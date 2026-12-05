@@ -2,6 +2,7 @@ package net.candyperfumeboy.novamterram.worldgen;
 
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.SpireConfiguration;
 import net.candyperfumeboy.novamterram.worldgen.tree.*;
 import net.minecraft.core.*;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -27,6 +28,9 @@ import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
+import net.minecraft.world.level.levelgen.GeodeBlockSettings;
+import net.minecraft.world.level.levelgen.GeodeCrackSettings;
+import net.minecraft.world.level.levelgen.GeodeLayerSettings;
 import java.util.List;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import java.util.ArrayList;
@@ -137,15 +141,99 @@ final class NTConfiguredTerrain {
                                         .setValue(RotatedPillarBlock.AXIS, Direction.Axis.X)))),
                         Direction.EAST, BlockPredicate.replaceable(), true));
 
-        register(context, RED_PEAK_SPIRE_KEY,  NTFeatures.ANDEAN_SPIRE.get(), NoneFeatureConfiguration.INSTANCE);
+        // --- Rock formations: one Spire/Arch feature, a different SpireConfiguration for each look ---
+        // Andean spires: tall, narrowing, slightly leaning, with smaller spires gathered round and a bromeliad on top
+        register(context, ANDEAN_SPIRE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        Blocks.STONE, 45, Blocks.ANDESITE, 35, Blocks.TUFF, 15, NTBlocks.OPAL_ORE.get(), 5))
+                .height(15, 29).radius(0.2F).taper(1.0F).lean(3).foundation(8).satellites(2)
+                .crown(Blocks.DIRT.defaultBlockState(), NTBlocks.BROMELIAD.get().defaultBlockState())
+                .build());
 
-        register(context, ANDEAN_SPIRE_KEY,    NTFeatures.ANDEAN_SPIRE.get(), NoneFeatureConfiguration.INSTANCE);
+        // Red peaks (not placed in a biome yet): tall red rock with terracotta
+        register(context, RED_PEAK_SPIRE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        Blocks.RED_SANDSTONE, 50, Blocks.TERRACOTTA, 25, Blocks.ORANGE_TERRACOTTA, 25, Blocks.RED_SANDSTONE, 0))
+                .height(18, 30).radius(0.18F).taper(0.7F).lean(2).foundation(10)
+                .build());
+
+        // Amber Sands: striped pillars, hoodoos with a wide cap, and arches
+        register(context, CLIFF_SPIKE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(amberMix())
+                .height(12, 20).radius(0.12F).taper(0.25F).lean(1).foundation(10)
+                .build());
+
+        register(context, AMBER_HOODOO_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(amberMix())
+                .height(8, 13).radius(0.18F).neck(0.35F).cap(2).lean(1).foundation(10)
+                .build());
+
+        register(context, AMBER_ARCH_KEY, NTFeatures.NATURAL_ARCH.get(), SpireConfiguration.builder(amberMix())
+                .height(9, 14).radius(0.22F).foundation(10)
+                .build());
+
+        register(context, AMBER_OASIS_KEY, NTFeatures.AMBER_OASIS.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, AMBER_DUNES_KEY, NTFeatures.AMBER_DUNES.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, GIANT_BONES_KEY, NTFeatures.GIANT_BONES.get(), NoneFeatureConfiguration.INSTANCE);
+
+        // Amber geode: a hollow pocket lined with honey-coloured crystal, a calcite wall and a terracotta shell
+        register(context, AMBER_GEODE_KEY, Feature.GEODE, new GeodeConfiguration(
+                new GeodeBlockSettings(
+                        BlockStateProvider.simple(Blocks.AIR),
+                        BlockStateProvider.simple(Blocks.HONEYCOMB_BLOCK),
+                        BlockStateProvider.simple(Blocks.RAW_GOLD_BLOCK),
+                        BlockStateProvider.simple(Blocks.CALCITE),
+                        BlockStateProvider.simple(Blocks.ORANGE_TERRACOTTA),
+                        List.of(Blocks.HONEYCOMB_BLOCK.defaultBlockState()),
+                        BlockTags.FEATURES_CANNOT_REPLACE, BlockTags.GEODE_INVALID_BLOCKS),
+                new GeodeLayerSettings(1.5, 2.0, 2.8, 3.6),
+                new GeodeCrackSettings(0.9, 1.6, 2),
+                0.0, 0.12, true,
+                UniformInt.of(3, 4), UniformInt.of(3, 4), UniformInt.of(1, 2),
+                -3, 3, 0.05, 1));
+
+        // Cacti, 1 to 3 tall, only where one could really stand
+        register(context, AMBER_CACTUS_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(10, 7, 3,
+                PlacementUtils.filtered(Feature.BLOCK_COLUMN,
+                        BlockColumnConfiguration.simple(BiasedToBottomInt.of(1, 3), BlockStateProvider.simple(Blocks.CACTUS)),
+                        BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                                BlockPredicate.wouldSurvive(Blocks.CACTUS.defaultBlockState(), BlockPos.ZERO)))));
+
+        // Dry scrub on the patches of coarse dirt (ferns and grass cannot grow on sand)
+        register(context, AMBER_SCRUB_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(48, 7, 3,
+                PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(
+                        SimpleWeightedRandomList.<BlockState>builder()
+                                .add(Blocks.SHORT_GRASS.defaultBlockState(), 40)
+                                .add(Blocks.FERN.defaultBlockState(), 30)
+                                .add(Blocks.DEAD_BUSH.defaultBlockState(), 30))))));
+
+        // Copper and gold showing in the sandstone, cliffs and bands
+        RuleTest warmRock = new BlockMatchTest(NTBlocks.AMBER_SANDSTONE.get());
+        RuleTest redRock = new BlockMatchTest(Blocks.RED_SANDSTONE);
+        RuleTest clay = new BlockMatchTest(Blocks.TERRACOTTA);
+        register(context, AMBER_COPPER_KEY, Feature.ORE, new OreConfiguration(List.of(
+                OreConfiguration.target(warmRock, Blocks.COPPER_ORE.defaultBlockState()),
+                OreConfiguration.target(redRock, Blocks.COPPER_ORE.defaultBlockState()),
+                OreConfiguration.target(clay, Blocks.COPPER_ORE.defaultBlockState())), 9, 0.0F));
+        register(context, AMBER_GOLD_KEY, Feature.ORE, new OreConfiguration(List.of(
+                OreConfiguration.target(warmRock, Blocks.GOLD_ORE.defaultBlockState()),
+                OreConfiguration.target(redRock, Blocks.GOLD_ORE.defaultBlockState()),
+                OreConfiguration.target(clay, Blocks.GOLD_ORE.defaultBlockState())), 5, 0.0F));
+
+        // Caldera Grotto: basalt spikes and shorter obsidian columns
+        register(context, CALDERA_SPIKE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(
+                        BlockStateProvider.simple(Blocks.BASALT))
+                .band(Blocks.SMOOTH_BASALT.defaultBlockState(), 6, 3)
+                .height(12, 20).radius(0.12F).taper(0.2F).foundation(10)
+                .build());
+
+        register(context, OBSIDIAN_COLUMN_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        Blocks.OBSIDIAN, 60, Blocks.BASALT, 30, Blocks.MAGMA_BLOCK, 10, Blocks.OBSIDIAN, 0))
+                .height(5, 10).radius(0.2F).taper(0.5F).foundation(4)
+                .build());
+
+        // Andean Hills: a little trail-marker stack of stones
+        register(context, ANDEAN_CAIRN_KEY, NTFeatures.CAIRN.get(), NoneFeatureConfiguration.INSTANCE);
 
         register(context, SILVER_FOX_DEN_KEY,  NTFeatures.SILVER_FOX_DEN.get(), NoneFeatureConfiguration.INSTANCE);
 
         register(context, ANDEAN_BEAR_DEN_KEY, NTFeatures.BEAR_DEN.get(), NoneFeatureConfiguration.INSTANCE);
-
-        register(context, CLIFF_SPIKE_KEY,     NTFeatures.SPIKE_FEATURE.get(), NoneFeatureConfiguration.INSTANCE);
 
         register(context, OVERWORLD_LIGNITE_ORE_KEY, Feature.ORE,
                 new OreConfiguration(List.of(
@@ -172,6 +260,27 @@ final class NTConfiguredTerrain {
         register(context, GREAT_OAK_RING, NTFeatures.GREAT_OAK_RING.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, BLUEBELL_POND, NTFeatures.BLUEBELL_POND.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, BLUEBELL_RUIN, NTFeatures.BLUEBELL_RUIN.get(), NoneFeatureConfiguration.INSTANCE);
+    }
+
+    /** A weighted mix of up to four blocks (a weight of 0 means unused). */
+    /** Warm desert rock: mostly amber sandstone, with red sandstone and orange terracotta streaks. */
+    private static BlockStateProvider amberMix() {
+        return new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                .add(NTBlocks.AMBER_SANDSTONE.get().defaultBlockState(), 46)
+                .add(Blocks.RED_SANDSTONE.defaultBlockState(), 20)
+                .add(Blocks.ORANGE_TERRACOTTA.defaultBlockState(), 13)
+                .add(Blocks.TERRACOTTA.defaultBlockState(), 13)
+                .add(Blocks.COPPER_ORE.defaultBlockState(), 6)      // veins showing in the rock
+                .add(Blocks.GOLD_ORE.defaultBlockState(), 2));
+    }
+
+    private static BlockStateProvider rockMix(Block a, int wa, Block b, int wb, Block c, int wc, Block d, int wd) {
+        SimpleWeightedRandomList.Builder<BlockState> mix = SimpleWeightedRandomList.builder();
+        if (wa > 0) mix.add(a.defaultBlockState(), wa);
+        if (wb > 0) mix.add(b.defaultBlockState(), wb);
+        if (wc > 0) mix.add(c.defaultBlockState(), wc);
+        if (wd > 0) mix.add(d.defaultBlockState(), wd);
+        return new WeightedStateProvider(mix);
     }
 
     /** A 3 block birch log lying in this direction, only where all of it has soil underneath. */

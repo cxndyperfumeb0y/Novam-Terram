@@ -1,0 +1,177 @@
+package net.candyperfumeboy.novamterram.worldgen.biome.features;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.VineBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Shared tools for the hand-built trees. Logs go straight into the world; leaves are collected and written
+ * last, each with its correct "distance from a log", so cutting the trunk down makes them decay like vanilla leaves.
+ */
+final class TreeBuilder {
+    final WorldGenLevel level;
+    final RandomSource random;
+    private final Map<BlockPos, BlockState> leaves = new HashMap<>();
+    private final Set<BlockPos> logs = new HashSet<>();
+    private final BlockState leafA;
+    private final BlockState leafB;
+    private final float leafBChance;
+
+    TreeBuilder(WorldGenLevel level, RandomSource random, Block leafA, Block leafB, float leafBChance) {
+        this.level = level;
+        this.random = random;
+        this.leafA = leafA.defaultBlockState();
+        this.leafB = leafB.defaultBlockState();
+        this.leafBChance = leafBChance;
+    }
+
+    /** Air, leaves, grass and other things a tree may grow through. */
+    boolean canHold(BlockPos p) {
+        BlockState s = level.getBlockState(p);
+        return s.isAir() || s.is(BlockTags.REPLACEABLE_BY_TREES);
+    }
+
+    boolean log(BlockPos p, Block block, Direction.Axis axis) {
+        if (!canHold(p)) {
+            return false;
+        }
+        BlockPos at = p.immutable();
+        level.setBlock(at, block.defaultBlockState().setValue(RotatedPillarBlock.AXIS, axis), 2);
+        logs.add(at);
+        leaves.remove(at);
+        return true;
+    }
+
+    /** A straight run of logs from a to b. */
+    void line(BlockPos a, BlockPos b, Block block) {
+        int dx = b.getX() - a.getX(), dy = b.getY() - a.getY(), dz = b.getZ() - a.getZ();
+        int n = Math.max(Math.abs(dx), Math.max(Math.abs(dy), Math.abs(dz)));
+        Direction.Axis axis = Math.abs(dy) >= Math.abs(dx) && Math.abs(dy) >= Math.abs(dz) ? Direction.Axis.Y
+                : Math.abs(dx) >= Math.abs(dz) ? Direction.Axis.X : Direction.Axis.Z;
+        for (int i = 0; i <= n; i++) {
+            double t = n == 0 ? 0 : (double) i / n;
+            log(a.offset((int) Math.round(dx * t), (int) Math.round(dy * t), (int) Math.round(dz * t)), block, axis);
+        }
+    }
+
+    void leaf(BlockPos p) {
+        if (canHold(p) && !logs.contains(p)) {
+            leaves.putIfAbsent(p.immutable(), random.nextFloat() < leafBChance ? leafB : leafA);
+        }
+    }
+
+    boolean hasLeaf(BlockPos p) {
+        return leaves.containsKey(p);
+    }
+
+    /**
+     * A flat, rounded layer of leaves. Cells closer than {@code inner} to the centre are skipped (for hollow
+     * undersides), and {@code chance} thins the layer out.
+     */
+    void disc(BlockPos centre, double radius, double inner, float chance) {
+        int r = (int) Math.ceil(radius + 0.5);
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                double d = Math.sqrt(dx * dx + dz * dz);
+                if (d > radius + (random.nextDouble() - 0.5) * 0.8 || d < inner) {
+                    continue;
+                }
+                if (random.nextFloat() < chance) {
+                    leaf(centre.offset(dx, 0, dz));
+                }
+            }
+        }
+    }
+
+    /** Writes the leaves, working out how far each one is from a log. */
+    void finish() {
+        Map<BlockPos, Integer> distance = new HashMap<>();
+        Deque<BlockPos> queue = new ArrayDeque<>();
+        for (BlockPos log : logs) {
+            distance.put(log, 0);
+            queue.add(log);
+        }
+        while (!queue.isEmpty()) {
+            BlockPos p = queue.poll();
+            int d = distance.get(p);
+            if (d >= 6) {
+                continue;
+            }
+            for (Direction dir : Direction.values()) {
+                BlockPos n = p.relative(dir);
+                if (leaves.containsKey(n) && !distance.containsKey(n)) {
+                    distance.put(n, d + 1);
+                    queue.add(n);
+                }
+            }
+        }
+        for (Map.Entry<BlockPos, BlockState> e : leaves.entrySet()) {
+            int d = distance.getOrDefault(e.getKey(), 7);
+            BlockState s = e.getValue().setValue(LeavesBlock.DISTANCE, Math.min(d, 7)).setValue(LeavesBlock.PERSISTENT, d > 6);
+            level.setBlock(e.getKey(), s, 2);
+        }
+    }
+
+    // ---- Hanging decoration (call after finish) ----
+
+    /** A short curtain of ordinary vines hanging off the side of a leaf. */
+    void hangVine(BlockPos leaf, Direction side, int length) {
+        BlockPos start = leaf.relative(side);
+        BlockState vine = Blocks.VINE.defaultBlockState().setValue(VineBlock.getPropertyForFace(side.getOpposite()), true);
+        for (int i = 0; i < length; i++) {
+            BlockPos p = start.below(i);
+            if (!level.isEmptyBlock(p)) {
+                return;
+            }
+            level.setBlock(p, vine, 2);
+        }
+    }
+
+    /** Glow berry vines hanging from a leaf. */
+    void hangGlowVine(BlockPos leaf, int length) {
+        for (int i = 0; i < length; i++) {
+            BlockPos p = leaf.below(i + 1);
+            if (!level.isEmptyBlock(p)) {
+                return;
+            }
+            boolean last = i == length - 1;
+            boolean berries = random.nextFloat() < (last ? 0.6F : 0.3F);
+            level.setBlock(p, last
+                    ? Blocks.CAVE_VINES.defaultBlockState().setValue(BlockStateProperties.AGE_25, 25).setValue(BlockStateProperties.BERRIES, berries)
+                    : Blocks.CAVE_VINES_PLANT.defaultBlockState().setValue(BlockStateProperties.BERRIES, berries), 2);
+        }
+    }
+
+    /** A hanging root that grows down from a branch until it meets the ground (or gives up). */
+    void aerialRoot(BlockPos start, int maxLength, boolean mustReachGround) {
+        BlockPos.MutableBlockPos p = start.mutable();
+        int placed = 0;
+        for (int i = 0; i < maxLength; i++) {
+            if (!level.isEmptyBlock(p) && !level.getBlockState(p).is(BlockTags.REPLACEABLE_BY_TREES)) {
+                return;
+            }
+            level.setBlock(p, Blocks.MANGROVE_ROOTS.defaultBlockState(), 2);
+            placed++;
+            p.move(Direction.DOWN);
+            if (!mustReachGround && placed > 3 && random.nextFloat() < 0.25F) {
+                return;
+            }
+        }
+    }
+}

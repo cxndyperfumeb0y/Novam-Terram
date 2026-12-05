@@ -1,4 +1,46 @@
 {
-  "type": "novamterram:andean_spire",
-  "config": {}
+  "type": "novamterram:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:stone"
+          },
+          "weight": 45
+        },
+        {
+          "data": {
+            "Name": "minecraft:andesite"
+          },
+          "weight": 35
+        },
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 15
+        },
+        {
+          "data": {
+            "Name": "novamterram:opal_ore"
+          },
+          "weight": 5
+        }
+      ]
+    },
+    "crown": {
+      "Name": "minecraft:dirt"
+    },
+    "crown_plant": {
+      "Name": "novamterram:bromeliad"
+    },
+    "lean": 3,
+    "max_height": 29,
+    "min_height": 15,
+    "radius_ratio": 0.2,
+    "satellites": 2,
+    "taper": 1.0
+  }
 }

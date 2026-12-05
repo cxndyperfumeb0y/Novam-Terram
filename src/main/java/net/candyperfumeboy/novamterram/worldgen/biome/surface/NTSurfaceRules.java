@@ -2,519 +2,443 @@ package net.candyperfumeboy.novamterram.worldgen.biome.surface;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Noises;
 import net.minecraft.world.level.levelgen.SurfaceRules;
+import net.minecraft.world.level.levelgen.SurfaceRules.ConditionSource;
+import net.minecraft.world.level.levelgen.SurfaceRules.RuleSource;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * What the ground is made of in each Novam Terram biome.
+ * <p>
+ * Every biome has the same shape: a rule for the top block ("floor") and a rule for the layers
+ * just under it. Skipping the under-floor rule exposes raw stone one block down, so every biome
+ * gives one. Noise names (PATCH, SURFACE, ...) are just different random maps; a higher number
+ * means a smaller, rarer patch.
+ */
 public class NTSurfaceRules {
 
     // ========================================================================================
-    // 1. BLOCK STATES
+    // 1. BLOCKS
     // ========================================================================================
 
-    // --- Vanilla blocks ---
-    private static final SurfaceRules.RuleSource GRASS        = SurfaceRules.state(Blocks.GRASS_BLOCK.defaultBlockState());
-    private static final SurfaceRules.RuleSource DIRT         = SurfaceRules.state(Blocks.DIRT.defaultBlockState());
-    private static final SurfaceRules.RuleSource COARSE_DIRT  = SurfaceRules.state(Blocks.COARSE_DIRT.defaultBlockState());
-    private static final SurfaceRules.RuleSource MUD          = SurfaceRules.state(Blocks.MUD.defaultBlockState());
-    private static final SurfaceRules.RuleSource ROOTED_DIRT  = SurfaceRules.state(Blocks.ROOTED_DIRT.defaultBlockState());
-    private static final SurfaceRules.RuleSource CLAY         = SurfaceRules.state(Blocks.CLAY.defaultBlockState());
-    private static final SurfaceRules.RuleSource GRAVEL       = SurfaceRules.state(Blocks.GRAVEL.defaultBlockState());
-    private static final SurfaceRules.RuleSource SAND         = SurfaceRules.state(Blocks.SAND.defaultBlockState());
-    private static final SurfaceRules.RuleSource RED_SAND     = SurfaceRules.state(Blocks.RED_SAND.defaultBlockState());
-    private static final SurfaceRules.RuleSource PODZOL       = SurfaceRules.state(Blocks.PODZOL.defaultBlockState());
-    private static final SurfaceRules.RuleSource ANDESITE     = SurfaceRules.state(Blocks.ANDESITE.defaultBlockState());
-    private static final SurfaceRules.RuleSource GRANITE      = SurfaceRules.state(Blocks.GRANITE.defaultBlockState());
-    private static final SurfaceRules.RuleSource CALCITE      = SurfaceRules.state(Blocks.CALCITE.defaultBlockState());
-    private static final SurfaceRules.RuleSource TUFF         = SurfaceRules.state(Blocks.TUFF.defaultBlockState());
-    private static final SurfaceRules.RuleSource MOSSY_COBBLE = SurfaceRules.state(Blocks.MOSSY_COBBLESTONE.defaultBlockState());
-    private static final SurfaceRules.RuleSource SNOW_BLOCK   = SurfaceRules.state(Blocks.SNOW_BLOCK.defaultBlockState());
-    private static final SurfaceRules.RuleSource PACKED_ICE   = SurfaceRules.state(Blocks.PACKED_ICE.defaultBlockState());
-    private static final SurfaceRules.RuleSource ICE          = SurfaceRules.state(Blocks.ICE.defaultBlockState());
-    private static final SurfaceRules.RuleSource STONE        = SurfaceRules.state(Blocks.STONE.defaultBlockState());
-    private static final SurfaceRules.RuleSource BASALT       = SurfaceRules.state(Blocks.BASALT.defaultBlockState());
-    private static final SurfaceRules.RuleSource SMOOTH_BASALT = SurfaceRules.state(Blocks.SMOOTH_BASALT.defaultBlockState());
-    private static final SurfaceRules.RuleSource MYCELIUM     = SurfaceRules.state(Blocks.MYCELIUM.defaultBlockState());
+    private static final RuleSource GRASS        = block(Blocks.GRASS_BLOCK);
+    private static final RuleSource DIRT         = block(Blocks.DIRT);
+    private static final RuleSource COARSE_DIRT  = block(Blocks.COARSE_DIRT);
+    private static final RuleSource ROOTED_DIRT  = block(Blocks.ROOTED_DIRT);
+    private static final RuleSource PODZOL       = block(Blocks.PODZOL);
+    private static final RuleSource MUD          = block(Blocks.MUD);
+    private static final RuleSource MYCELIUM     = block(Blocks.MYCELIUM);
+    private static final RuleSource CLAY         = block(Blocks.CLAY);
+    private static final RuleSource GRAVEL       = block(Blocks.GRAVEL);
+    private static final RuleSource SAND         = block(Blocks.SAND);
+    private static final RuleSource STONE        = block(Blocks.STONE);
+    private static final RuleSource ANDESITE     = block(Blocks.ANDESITE);
+    private static final RuleSource CALCITE      = block(Blocks.CALCITE);
+    private static final RuleSource TUFF         = block(Blocks.TUFF);
+    private static final RuleSource BASALT       = block(Blocks.BASALT);
+    private static final RuleSource MOSSY_COBBLE = block(Blocks.MOSSY_COBBLESTONE);
+    private static final RuleSource SNOW_BLOCK   = block(Blocks.SNOW_BLOCK);
+    private static final RuleSource PACKED_ICE   = block(Blocks.PACKED_ICE);
+    private static final RuleSource MOSS_BLOCK   = block(Blocks.MOSS_BLOCK);
+    private static final RuleSource RED_SANDSTONE      = block(Blocks.RED_SANDSTONE);
+    private static final RuleSource ORANGE_TERRACOTTA  = block(Blocks.ORANGE_TERRACOTTA);
+    private static final RuleSource BROWN_TERRACOTTA   = block(Blocks.BROWN_TERRACOTTA);
+    private static final RuleSource TERRACOTTA         = block(Blocks.TERRACOTTA);
 
-    // --- NT custom blocks ---
-    private static final SurfaceRules.RuleSource OLIVINE_SAND      = SurfaceRules.state(NTBlocks.OLIVINE_SAND.get().defaultBlockState());
-    private static final SurfaceRules.RuleSource OLIVINE_SANDSTONE = SurfaceRules.state(NTBlocks.OLIVINE_SANDSTONE.get().defaultBlockState());
-    private static final SurfaceRules.RuleSource SAFFRON_MOSS      = SurfaceRules.state(NTBlocks.SAFFRON_MOSS.get().defaultBlockState());
-    private static final SurfaceRules.RuleSource AMBER_SAND        = SurfaceRules.state(NTBlocks.AMBER_SAND.get().defaultBlockState());
-    private static final SurfaceRules.RuleSource AMBER_SANDSTONE   = SurfaceRules.state(NTBlocks.AMBER_SANDSTONE.get().defaultBlockState());
-    private static final SurfaceRules.RuleSource BLUE_PODZOL       = SurfaceRules.state(NTBlocks.BLUE_PODZOL.get().defaultBlockState());
-    private static final SurfaceRules.RuleSource WHITE_SAND       = SurfaceRules.state(NTBlocks.WHITE_SAND.get().defaultBlockState());
-    private static final SurfaceRules.RuleSource WHITE_SANDSTONE       = SurfaceRules.state(NTBlocks.WHITE_SANDSTONE.get().defaultBlockState());
+    private static final RuleSource OLIVINE_SAND     = block(NTBlocks.OLIVINE_SAND.get());
+    private static final RuleSource SAFFRON_MOSS     = block(NTBlocks.SAFFRON_MOSS.get());
+    private static final RuleSource AMBER_SAND       = block(NTBlocks.AMBER_SAND.get());
+    private static final RuleSource AMBER_SANDSTONE  = block(NTBlocks.AMBER_SANDSTONE.get());
+    private static final RuleSource BLUE_PODZOL      = block(NTBlocks.BLUE_PODZOL.get());
+    private static final RuleSource WHITE_SAND       = block(NTBlocks.WHITE_SAND.get());
 
+    /** Stripes of amber sandstone, red sandstone and terracotta for the Amber Sands cliffs. */
+    private static final RuleSource AMBER_BANDS = amberBands();
 
-    // ========================================================================================
-    // 2. MAIN RULE GENERATION
-    // ========================================================================================
-
-    public static SurfaceRules.RuleSource makeRules() {
-        // Only paint the real surface, so these blocks don't show up in caves
-        // or replace the deep layers and bedrock.
-        return SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(), biomeRules());
+    private static RuleSource block(Block block) {
+        return SurfaceRules.state(block.defaultBlockState());
     }
 
-    private static SurfaceRules.RuleSource biomeRules() {
-        return SurfaceRules.sequence(
+    // ========================================================================================
+    // 2. SHORTHANDS (these just make the biome rules below shorter to read)
+    // ========================================================================================
 
-                // -----------------------------------------------------------------------
-                // A. GLOBAL CLIFF / STEEP FACE OVERRIDES
-                //    Applied to all NT biomes before any biome-specific rule.
-                //    When a face is steep and exposed (not underwater), show the
-                //    geologically appropriate rock for that biome.
-                // -----------------------------------------------------------------------
-                SurfaceRules.ifTrue(SurfaceRules.steep(),
-                        SurfaceRules.ifTrue(SurfaceRules.waterBlockCheck(0, 0),
-                                SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, true, CaveSurface.FLOOR),
-                                        SurfaceRules.sequence(
-                                                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.AEGEAN, NTBiomes.MAQUIS),   CALCITE),
-                                                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.ANDEAN_HILLS),              ANDESITE),
-                                                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.AMBER_SANDS),               AMBER_SANDSTONE),
-                                                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.CALDERA_GROTTO),            BASALT),
-                                                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.ROYAL_FOREST),              MOSSY_COBBLE),
-                                                STONE // fallback for all other NT biomes
-                                        )
-                                )
-                        )
-                ),
-
-
-                // -----------------------------------------------------------------------
-                // B. BIOME-SPECIFIC SURFACE SEQUENCES
-                //    Order: cold/snowy → wetlands → forests → grasslands →
-                //           mediterranean → arid/volcanic → fungal
-                // -----------------------------------------------------------------------
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.BLUE_GROVE),       blueGroveRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.ANDEAN_HILLS),     andeanHillsRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.AUTUMNAL_TAIGA),   autumnalTaigaRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.MIRROR_MIRE),      mirrorMireRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.CYPRESS_FEN),      cypressFenRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.RAINFOREST),       rainforestRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.ROYAL_FOREST),     royalForestRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.MYRTLE_FIELDS),    myrtleFieldsRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.HEATH),            heathRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.AEGEAN),           aegeanRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.MAQUIS),           maquisRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.SAFFRON_GROVE),    saffronGroveRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.AMBER_SANDS),      amberSandsRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.CALDERA_GROTTO),   calderaGrottoRules()),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(NTBiomes.FUNGAL_REACH),     fungalReachRules())
-        );
+    /** "If this, then that." */
+    private static RuleSource when(ConditionSource condition, RuleSource rule) {
+        return SurfaceRules.ifTrue(condition, rule);
     }
 
+    /** True where this noise map is at least {@code min}. */
+    private static ConditionSource noise(ResourceKey<NormalNoise.NoiseParameters> noise, double min) {
+        return SurfaceRules.noiseCondition(noise, min);
+    }
 
-    // ========================================================================================
-    // 3. UTILITY METHODS
-    // ========================================================================================
+    /** True where this noise map is between {@code min} and {@code max}. */
+    private static ConditionSource noise(ResourceKey<NormalNoise.NoiseParameters> noise, double min, double max) {
+        return SurfaceRules.noiseCondition(noise, min, max);
+    }
 
-    /**
-     * Wraps an above-water surface rule set so that:
-     *  - Above water: the provided rule applies
-     *  - At/below water level: a varied seabed applies (clay patches, gravel, sand, dirt)
-     *
-     * Used by biomes that have rivers/lakes so their underwater floors feel natural.
-     */
-    private static SurfaceRules.RuleSource wrapUnderwater(SurfaceRules.RuleSource aboveWater) {
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.waterBlockCheck(0, 0), aboveWater),
-                // Underwater seabed: clay pockets > gravel > sand > dirt fallback
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SWAMP,   0.4D), CLAY),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.0D), GRAVEL),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH,   0.0D), SAND),
-                DIRT
-        );
+    /** True at or above this height. */
+    private static ConditionSource atOrAbove(int y) {
+        return SurfaceRules.yBlockCheck(VerticalAnchor.absolute(y), 0);
+    }
+
+    private static RuleSource sequence(RuleSource... rules) {
+        return SurfaceRules.sequence(rules);
     }
 
     /**
-     * A calcite-flavoured underwater wrapper for Aegean and similar Mediterranean
-     * coastal biomes. Calcite/sand seabed instead of the generic dirt fallback.
+     * The shoreline: the thin band of ground right around sea level, wet or dry.
+     * (A surface rule only knows about its own block, so height is the way to find a shore.)
      */
-    private static SurfaceRules.RuleSource wrapUnderwaterCalcite(SurfaceRules.RuleSource aboveWater) {
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.waterBlockCheck(0, 0), aboveWater),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH,   0.3D), GRAVEL),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.0D), SAND),
-                CALCITE
-        );
+    private static RuleSource onShore(RuleSource rule) {
+        return when(atOrAbove(62), when(SurfaceRules.not(atOrAbove(66)), rule));
     }
 
+    /** The usual shape of a biome: {@code top} on the floor, {@code under} for the layers below it. */
+    private static RuleSource surface(RuleSource top, RuleSource under) {
+        return sequence(
+                when(SurfaceRules.ON_FLOOR, top),
+                when(SurfaceRules.UNDER_FLOOR, under));
+    }
+
+    /** Same, but lake and sea floors get a natural seabed instead of grass. */
+    private static RuleSource landSurface(RuleSource top, RuleSource under) {
+        return surface(wrapUnderwater(top), under);
+    }
+
+    /** Dry ground gets {@code aboveWater}; the floor under water gets clay pockets, gravel, sand or dirt. */
+    private static RuleSource wrapUnderwater(RuleSource aboveWater) {
+        return sequence(
+                when(SurfaceRules.waterBlockCheck(0, 0), aboveWater),
+                when(noise(Noises.SWAMP,   0.4), CLAY),
+                when(noise(Noises.SURFACE, 0.0), GRAVEL),
+                when(noise(Noises.PATCH,   0.0), SAND),
+                DIRT);
+    }
+
+    /** Aegean version of the above: stony seabed. */
+    private static RuleSource wrapUnderwaterCalcite(RuleSource aboveWater) {
+        return sequence(
+                when(SurfaceRules.waterBlockCheck(0, 0), aboveWater),
+                when(noise(Noises.PATCH,   0.3), GRAVEL),
+                when(noise(Noises.SURFACE, 0.0), SAND),
+                CALCITE);
+    }
 
     // ========================================================================================
-    // 4. BIOME SURFACE RULES
-    //    Each rule must define:  ON_FLOOR  |  UNDER_FLOOR  |  (DEEP_UNDER_FLOOR if notable)
-    //    Skipping UNDER_FLOOR will expose raw STONE when the player digs one block down.
+    // 3. THE RULES
     // ========================================================================================
 
-    // ---- BLUE GROVE -----------------------------------------------------------------------
-    // Cold, snowy, mystical spruce grove.
-    // Surface: blue podzol in ~50 % of the biome, coarse dirt patches, grass otherwise.
-    // Elevation snow: above y=130 the floor gets a snow cap — sells the "cold highland" feel.
-    // Under: dirt subsurface so digging feels organic, not hollow.
-    private static SurfaceRules.RuleSource blueGroveRules() {
-        // Snow cap for high-elevation sections of the biome (Andean Hills can push it up).
-        // yBlockCheck(absolute(130), 0) = "at or above y=130"
-        SurfaceRules.ConditionSource isHighAltitude = SurfaceRules.yBlockCheck(
-                VerticalAnchor.absolute(130), 0);
+    public static RuleSource makeRules() {
+        // Only paint the real surface, so none of this shows up in caves or the deep layers
+        return when(SurfaceRules.abovePreliminarySurface(), biomeRules());
+    }
 
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, wrapUnderwater(SurfaceRules.sequence(
-                        // High-altitude snow cap
-                        SurfaceRules.ifTrue(isHighAltitude,
-                                SurfaceRules.sequence(
-                                        // At very high peaks, solid snow block
-                                        SurfaceRules.ifTrue(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(160), 0), SNOW_BLOCK),
-                                        // Mid-high: noisy mix of snow and blue podzol
-                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.POWDER_SNOW, 0.35D), SNOW_BLOCK),
-                                        BLUE_PODZOL
-                                )
-                        ),
-                        // Normal elevation: blue podzol and coarse dirt patches
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.0D),  BLUE_PODZOL),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH,   0.3D),  COARSE_DIRT),
-                        GRASS
-                ))),
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, DIRT)
+    private static RuleSource biomeRules() {
+        return sequence(
+                cliffs(),
+
+                // cold -> wet -> forest -> grassland -> mediterranean -> arid / volcanic -> fungal
+                forBiome(NTBiomes.BLUE_GROVE,    blueGrove()),
+                forBiome(NTBiomes.ANDEAN_HILLS,  andeanHills()),
+                forBiome(NTBiomes.AUTUMNAL_TAIGA, autumnalTaiga()),
+                forBiome(NTBiomes.MIRROR_MIRE,   mirrorMire()),
+                forBiome(NTBiomes.CYPRESS_FEN,   cypressFen()),
+                forBiome(NTBiomes.RAINFOREST,    rainforest()),
+                forBiome(NTBiomes.ROYAL_FOREST,  royalForest()),
+                forBiome(NTBiomes.MYRTLE_FIELDS, myrtleFields()),
+                forBiome(NTBiomes.HEATH,         heath()),
+                forBiome(NTBiomes.AEGEAN,        aegean()),
+                forBiome(NTBiomes.MAQUIS,        maquis()),
+                forBiome(NTBiomes.SAFFRON_GROVE, saffronGrove()),
+                forBiome(NTBiomes.AMBER_SANDS,   amberSands()),
+                forBiome(NTBiomes.CALDERA_GROTTO, calderaGrotto()),
+                forBiome(NTBiomes.FUNGAL_REACH,  fungalReach()),
+                forBiome(NTBiomes.BLUEBELL_WOODS, bluebellWoods()),
+                forBiome(NTBiomes.BLACK_FOREST,  blackForest()),
+                forBiome(NTBiomes.CLOUD_FOREST,  cloudForest()),
+                forBiome(NTBiomes.CEDAR_SLOPES,  cedarSlopes())
+                // Biomes with no rule here keep the normal grass and dirt
         );
     }
 
-    // ---- ANDEAN HILLS ---------------------------------------------------------------------
-    // Cold, high-altitude alpine plateau. Temperature is 0.25f so snow appears below ~y=95
-    // in vanilla logic, but with our explicit snowcap rule it starts at y=150 visually.
-    // Andesite appears heavily at high elevations and under the surface to sell rocky peaks.
-    // Under: andesite layer (2-3 blocks deep) gives a satisfying mountain core feel.
-    private static SurfaceRules.RuleSource andeanHillsRules() {
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.sequence(
-                        // 1. High Altitude Check: Above 170, it becomes Andesite
-                        SurfaceRules.ifTrue(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(170), 0), ANDESITE),
-
-                        // 2. Mid-Mountain: Patchy Rooted Dirt for texture
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, 0.45D), ROOTED_DIRT),
-
-                        // 3. Fallback: Grass for the valley and slopes
-                        GRASS
-                )),
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, DIRT)
-        );
+    private static RuleSource forBiome(ResourceKey<Biome> biome, RuleSource rules) {
+        return when(SurfaceRules.isBiome(biome), rules);
     }
 
-    // ---- AUTUMNAL TAIGA -------------------------------------------------------------------
-    // Cool mixed forest with autumn tones. Podzol and coarse dirt break up the grass.
-    // Under: simple dirt subsurface.
-    private static SurfaceRules.RuleSource autumnalTaigaRules() {
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, wrapUnderwater(SurfaceRules.sequence(
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.2D), PODZOL),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH,   0.4D), COARSE_DIRT),
-                        GRASS
-                ))),
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, DIRT)
-        );
+    /**
+     * Steep, dry slopes show bare rock. Runs before the biome rules and applies to every
+     * Novam Terram biome (the last line, plain stone, is the fallback for the ones not listed).
+     */
+    private static RuleSource cliffs() {
+        return when(SurfaceRules.steep(),
+                when(SurfaceRules.waterBlockCheck(0, 0),
+                        when(SurfaceRules.stoneDepthCheck(0, true, CaveSurface.FLOOR),
+                                sequence(
+                                        forBiome(NTBiomes.AEGEAN, CALCITE),
+                                        forBiome(NTBiomes.MAQUIS, CALCITE),
+                                        forBiome(NTBiomes.ANDEAN_HILLS, ANDESITE),
+                                        forBiome(NTBiomes.AMBER_SANDS, AMBER_BANDS),
+                                        forBiome(NTBiomes.CALDERA_GROTTO, BASALT),
+                                        forBiome(NTBiomes.ROYAL_FOREST, MOSSY_COBBLE),
+                                        STONE))));
     }
 
-    // ---- MIRROR MIRE ----------------------------------------------------------------------
-    // Cold, still, glassy bog. Temp = -0.05f so it's just below freezing.
-    // Surface: clay near water edges, gravel patches on higher ground, grass base.
-    // NEW: Packed ice patches appear via noise — mirrors the biome's "frozen mirror" name.
-    // NEW: Mud subsurface ensures digging feels boggy, not rocky.
-    private static SurfaceRules.RuleSource mirrorMireRules() {
-        // Packed ice patches: high threshold = tight clusters in ~15% of the biome
-        SurfaceRules.ConditionSource isIcePatch = SurfaceRules.noiseCondition(Noises.SURFACE, 0.7D, 1.0D);
-
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.sequence(
-                        // Water edges: clay and mud
-                        SurfaceRules.ifTrue(SurfaceRules.waterBlockCheck(-1, 0), SurfaceRules.sequence(
-                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH,   0.4D), CLAY),
-                                MUD
-                        )),
-                        // Frozen patches on land — the "mirror" effect
-                        SurfaceRules.ifTrue(isIcePatch, PACKED_ICE),
-                        // Scattered gravel
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH,   0.5D), GRAVEL),
-                        GRASS
-                )),
-                // Mud subsurface — boggy all the way down
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, MUD)
-        );
+    // ---- Blue Grove: blue podzol and coarse dirt, with a snow cap on the high ground ----------
+    private static RuleSource blueGrove() {
+        return landSurface(sequence(
+                when(atOrAbove(130), sequence(
+                        when(atOrAbove(160), SNOW_BLOCK),
+                        when(noise(Noises.POWDER_SNOW, 0.35), SNOW_BLOCK),
+                        BLUE_PODZOL)),
+                when(noise(Noises.SURFACE, 0.0), BLUE_PODZOL),
+                when(noise(Noises.PATCH,   0.3), COARSE_DIRT),
+                GRASS), DIRT);
     }
 
-    // ---- CYPRESS FEN ----------------------------------------------------------------------
-    // Warm, waterlogged bayou. Temperature 0.8f. Mud and sand near water, rooted dirt
-    // and coarse dirt on land. Coniferous-swamp feel.
-    // Under: mud subsurface continues the waterlogged-ground theme.
-    private static SurfaceRules.RuleSource cypressFenRules() {
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.sequence(
-                        // Near/at water: mud pockets and sandy channels
-                        SurfaceRules.ifTrue(SurfaceRules.waterBlockCheck(-1, 0), SurfaceRules.sequence(
-                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH,   0.2D), MUD),
-                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.1D), SAND)
-                        )),
-                        // Upland: rooted dirt and coarse dirt give a mossy bayou floor
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH,       0.4D), ROOTED_DIRT),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.NETHERRACK, 0.45D), COARSE_DIRT),
-                        GRASS
-                )),
-                // Mud subsurface — swampy all the way down
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, MUD)
-        );
+    // ---- Andean Hills: andesite peaks, patches of rooted dirt on the slopes -------------------
+    private static RuleSource andeanHills() {
+        return surface(sequence(
+                when(atOrAbove(170), ANDESITE),
+                when(noise(Noises.PATCH, 0.45), ROOTED_DIRT),
+                GRASS), DIRT);
     }
 
-    // ---- RAINFOREST -----------------------------------------------------------------------
-    // Hot, dense tropical forest. High mud/rooted dirt content at the surface.
-    // NEW: the UNDER_FLOOR fix — stoneDepthCheck needs addSurfaceDepth=true to actually
-    //      give a 3-block tuff layer. The original used false (only 1 block).
-    // Under: 3-block tuff layer (volcanic red soil aesthetic), then stone.
-    private static SurfaceRules.RuleSource rainforestRules() {
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, wrapUnderwater(SurfaceRules.sequence(
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH,       0.15D, 0.5D), MUD),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.NETHERRACK, 0.40D, 0.5D), ROOTED_DIRT),
-                        GRASS
-                ))),
-                // FIXED: was stoneDepthCheck(0, false, 3, ...) — false means only 1 block depth.
-                //        true = include the surface in the depth count, giving a proper 3-block layer.
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR,
-                        SurfaceRules.ifTrue(
-                                SurfaceRules.stoneDepthCheck(0, true, 3, CaveSurface.FLOOR),
-                                TUFF))
-        );
+    // ---- Autumnal Taiga: podzol and coarse dirt break up the grass ----------------------------
+    private static RuleSource autumnalTaiga() {
+        return landSurface(sequence(
+                when(noise(Noises.SURFACE, 0.2), PODZOL),
+                when(noise(Noises.PATCH,   0.4), COARSE_DIRT),
+                GRASS), DIRT);
     }
 
-    // ---- ROYAL FOREST ---------------------------------------------------------------------
-    // Temperate, stately woodland. Rolling terrain with a carpet of roots and bare soil.
-    // NEW: mossy cobblestone near-water edge (the stale comment from the original now
-    //      has an actual implementation: MOSSY_COBBLE where waterBlockCheck(-1,0)).
-    // NEW: rooted dirt for the forest floor feel.
-    // Under: dirt subsurface.
-    private static SurfaceRules.RuleSource royalForestRules() {
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, wrapUnderwater(SurfaceRules.sequence(
-                        // Mossy banks where water meets land
-                        SurfaceRules.ifTrue(SurfaceRules.waterBlockCheck(-1, 0),
-                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, 0.3D), ROOTED_DIRT)
-                        ),
-                        // Bare soil patches and exposed roots on the forest floor
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.5D), DIRT),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH,   0.3D), ROOTED_DIRT),
-                        GRASS
-                ))),
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, DIRT)
-        );
+    // ---- Mirror Mire: clay and mud at the water, frozen patches and gravel on land, mud below -
+    private static RuleSource mirrorMire() {
+        return landSurface(sequence(
+                onShore(sequence(
+                        when(noise(Noises.PATCH, 0.4), CLAY),
+                        MUD)),
+                when(noise(Noises.SURFACE, 0.7, 1.0), PACKED_ICE),
+                when(noise(Noises.PATCH,   0.5), GRAVEL),
+                GRASS), MUD);
     }
 
-    // ---- MYRTLE FIELDS --------------------------------------------------------------------
-    // Open temperate meadow. Mostly grass with coarse dirt variation.
-    // NEW: UNDER_FLOOR added — the original was missing this entirely.
-    private static SurfaceRules.RuleSource myrtleFieldsRules() {
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, wrapUnderwater(SurfaceRules.sequence(
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.7D), COARSE_DIRT),
-                        GRASS
-                ))),
-                // FIXED: was missing UNDER_FLOOR entirely — exposed stone when digging.
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, DIRT)
-        );
+    // ---- Cypress Fen: mud and sand at the water, rooted and coarse dirt inland, mud below -----
+    private static RuleSource cypressFen() {
+        return landSurface(sequence(
+                onShore(sequence(
+                        when(noise(Noises.PATCH,   0.2), MUD),
+                        when(noise(Noises.SURFACE, 0.1), SAND))),
+                when(noise(Noises.PATCH,      0.4),  ROOTED_DIRT),
+                when(noise(Noises.NETHERRACK, 0.45), COARSE_DIRT),
+                GRASS), MUD);
     }
 
-    // ---- HEATH ----------------------------------------------------------------------------
-    // Exposed upland moor. Mud tracks carve through heather-covered ground.
-    // Gravel patches add to the moorland texture.
-    // NEW: UNDER_FLOOR added — the original was missing this entirely.
-    private static SurfaceRules.RuleSource heathRules() {
-        // Mud tracks: noise band between -0.1 and 0.1 creates narrow sinuous lines
-        SurfaceRules.ConditionSource isMudTrack = SurfaceRules.noiseCondition(Noises.SWAMP, -0.1D, 0.1D);
-
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, wrapUnderwater(SurfaceRules.sequence(
-                        // Mud tracks are highest priority — they cut through everything
-                        SurfaceRules.ifTrue(isMudTrack, MUD),
-                        // Coarse patches: exposed bare earth on the upland
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.0D),  COARSE_DIRT),
-                        // Scattered gravel for moorland texture
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.GRAVEL,  0.4D),  GRAVEL),
-                        GRASS
-                ))),
-                // FIXED: was missing UNDER_FLOOR entirely — exposed stone when digging.
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, DIRT)
-        );
+    // ---- Rainforest: mud and rooted dirt patches, a layer of tuff under the soil --------------
+    private static RuleSource rainforest() {
+        return surface(
+                wrapUnderwater(sequence(
+                        when(noise(Noises.PATCH,      0.15, 0.5), MUD),
+                        when(noise(Noises.NETHERRACK, 0.40, 0.5), ROOTED_DIRT),
+                        GRASS)),
+                // "true" counts the surface layer, which is what makes this up to 3 blocks thick
+                when(SurfaceRules.stoneDepthCheck(0, true, 3, CaveSurface.FLOOR), TUFF));
     }
 
-    // ---- AEGEAN ---------------------------------------------------------------------------
-    // Warm Mediterranean coast. Calcite-dominant with sandy/gravelly edges.
-    // FIXED: underwater floor now uses calcite fallback via wrapUnderwaterCalcite
-    //        instead of the generic dirt fallback — Aegean seafloor should feel stony/sandy.
-    // Under: calcite subsurface gives the limestone Mediterranean bedrock feel.
-    private static SurfaceRules.RuleSource aegeanRules() {
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, wrapUnderwaterCalcite(SurfaceRules.sequence(
-
-                        // 1. Beach: only the low ground near sea level
-                        SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(66), 0)),
-                                SurfaceRules.sequence(
-                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, 0.6D), GRAVEL),
-                                        WHITE_SAND
-                                )
-                        ),
-
-                        // 2. Rocky heights
-                        SurfaceRules.ifTrue(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(84), 0),
-                                SurfaceRules.sequence(
-                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.3D), STONE),
-                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, -0.3D), CALCITE),
-                                        GRASS
-                                )
-                        ),
-
-                        // 3. Slopes: grass with calcite outcrops
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.5D), CALCITE),
-                        GRASS
-                ))),
-
-                // Subsurface: Calcite bedrock
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, CALCITE)
-        );
-
+    // ---- Royal Forest: bare soil and exposed roots on the forest floor ------------------------
+    private static RuleSource royalForest() {
+        return landSurface(sequence(
+                when(noise(Noises.SURFACE, 0.5), DIRT),
+                when(noise(Noises.PATCH,   0.3), ROOTED_DIRT),
+                GRASS), DIRT);
     }
 
-    // ---- MAQUIS ---------------------------------------------------------------------------
-    // Hot, scrubby Mediterranean hillside. Andesite rock outcrops on dry upland zones.
-    // Under: dirt subsurface.
-    private static SurfaceRules.RuleSource maquisRules() {
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, wrapUnderwater(SurfaceRules.sequence(
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE,     0.3D), COARSE_DIRT),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH,       0.4D), ROOTED_DIRT),
-                        // Rock outcrops on the driest zones
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.TEMPERATURE, 0.5D), ANDESITE),
-                        GRASS
-                ))),
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, DIRT)
-        );
+    // ---- Myrtle Fields: open meadow, a little coarse dirt -------------------------------------
+    private static RuleSource myrtleFields() {
+        return landSurface(sequence(
+                when(noise(Noises.SURFACE, 0.7), COARSE_DIRT),
+                GRASS), DIRT);
     }
 
-    // ---- SAFFRON GROVE --------------------------------------------------------------------
-    // Warm, open grove with saffron flowers. Mossy and lush.
-    // FIXED: saffron moss threshold raised from 0.2 to 0.4 — at 0.2 it covered ~50% of
-    //        the biome making it the dominant surface rather than a patch.
-    // Under: dirt subsurface.
-    private static SurfaceRules.RuleSource saffronGroveRules() {
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, wrapUnderwater(SurfaceRules.sequence(
-                        // Saffron moss: special patches, not wall-to-wall coverage
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH,   0.4D), SAFFRON_MOSS),
-                        // Podzol: shaded spots under the grove canopy
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.3D), PODZOL),
-                        GRASS
-                ))),
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, DIRT)
-        );
+    // ---- Heath: narrow mud tracks through coarse dirt and gravel moorland ---------------------
+    private static RuleSource heath() {
+        return landSurface(sequence(
+                when(noise(Noises.SWAMP,   -0.1, 0.1), MUD),   // thin winding lines
+                when(noise(Noises.SURFACE,  0.0), COARSE_DIRT),
+                when(noise(Noises.GRAVEL,   0.4), GRAVEL),
+                GRASS), DIRT);
     }
 
-    // ---- AMBER SANDS ----------------------------------------------------------------------
-    // Hot, amber-coloured desert with canyon pillars and dune variation.
-    // FIXED: underwater check in section C uses waterBlockCheck(0, 0) instead of (-1, 0)
-    //        for the deep-underwater amber sand rule — (-1,0) is a near-water edge check.
-    // Retained: banded sandstone pillars, canyon floor logic, dune mix.
-    private static SurfaceRules.RuleSource amberSandsRules() {
-        // Sand pockets: "drifts" of vanilla sand across the amber surface
-        SurfaceRules.ConditionSource isSandPocket = SurfaceRules.noiseCondition(Noises.SURFACE, 0.4D, 1.0D);
-
-        // Banded sandstone: used on pillar walls and steep cliffs
-        SurfaceRules.RuleSource bandedSandstone = SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(5), 5), AMBER_SANDSTONE),
-                SurfaceRules.ifTrue(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(2), 5), RED_SAND),
-                AMBER_SANDSTONE
-        );
-
-        return SurfaceRules.sequence(
-                // A. PILLARS & CLIFFS — 3D structure built first
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.BADLANDS_PILLAR, -0.2D, 1.5D), bandedSandstone),
-                SurfaceRules.ifTrue(SurfaceRules.steep(), bandedSandstone),
-
-                // B. FLOOR SURFACE
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.sequence(
-                        // Canyon/low areas below y=65
-                        SurfaceRules.ifTrue(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(65), -64),
-                                SurfaceRules.sequence(
-                                        SurfaceRules.ifTrue(isSandPocket, SAND),
-                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, 0.7D), AMBER_SANDSTONE),
-                                        AMBER_SAND
-                                )
-                        ),
-                        // Dune tops: amber and vanilla sand mix
-                        SurfaceRules.ifTrue(isSandPocket, SAND),
-                        AMBER_SAND
-                )),
-
-                // C. UNDERWATER & UNDERGROUND
-                // FIXED: was waterBlockCheck(-1, 0) — near-edge check, not deep-underwater.
-                //        (0, 0) correctly fires for blocks fully submerged.
-                
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, AMBER_SANDSTONE)
-        );
+    // ---- Aegean: white sand beaches, bare rock on the heights, calcite everywhere -------------
+    private static RuleSource aegean() {
+        return surface(wrapUnderwaterCalcite(sequence(
+                // Beach: low ground only
+                when(SurfaceRules.not(atOrAbove(66)), sequence(
+                        when(noise(Noises.PATCH, 0.6), GRAVEL),
+                        WHITE_SAND)),
+                // Rocky heights
+                when(atOrAbove(84), sequence(
+                        when(noise(Noises.SURFACE,  0.3), STONE),
+                        when(noise(Noises.SURFACE, -0.3), CALCITE),
+                        GRASS)),
+                // Slopes: grass with calcite outcrops
+                when(noise(Noises.SURFACE, 0.5), CALCITE),
+                GRASS)), CALCITE);
     }
 
-    // ---- CALDERA GROTTO -------------------------------------------------------------------
-    // Hot volcanic jungle crater. Basalt column injection, olivine sand in geothermal pools.
-    // FIXED: pillar injection yBlockCheck was VerticalAnchor.absolute(62) with range 320,
-    //        meaning it fired from y=62 all the way to y=382 — columns intruded into all
-    //        surface terrain. Changed to absolute(50) with range 80 so columns only form
-    //        in the mid-altitude caldera walls, not on every hill in the biome.
-    // Under: dirt then olivine sandstone deep layer.
-    private static SurfaceRules.RuleSource calderaGrottoRules() {
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.sequence(
-                        // These act as "Overlays" – they only trigger if the noise is HIGH
-                        // Try 0.55 or higher to make the pockets smaller and rarer
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SWAMP, 0.55D), MUD),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, 0.6D), OLIVINE_SAND),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, 0.7D), WHITE_SAND),
-
-
-                        // If neither of the above noise conditions are met, it falls through to this:
-                        GRASS
-                )),
-
-                // Sub-surface logic
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, ROOTED_DIRT)
-        );
+    // ---- Maquis: scrubby hillside with rock outcrops on the driest ground ---------------------
+    private static RuleSource maquis() {
+        return landSurface(sequence(
+                when(noise(Noises.SURFACE,     0.3), COARSE_DIRT),
+                when(noise(Noises.PATCH,       0.4), ROOTED_DIRT),
+                when(noise(Noises.TEMPERATURE, 0.5), ANDESITE),
+                GRASS), DIRT);
     }
-    // ---- FUNGAL REACH ---------------------------------------------------------------------
-    // Cold, dark mushroom forest. Layered surface: mycelium hotspots, rooted dirt,
-    // mud near water. One of the best-written original rules — mostly preserved,
-    // with UNDER_FLOOR enhanced to include a rooted dirt layer before stone.
-    private static SurfaceRules.RuleSource fungalReachRules() {
-        SurfaceRules.ConditionSource isMyceliumSpot = SurfaceRules.noiseCondition(Noises.SURFACE, 0.55D, 1.0D);
-        SurfaceRules.ConditionSource isMudPatch     = SurfaceRules.noiseCondition(Noises.SWAMP,   0.1D,  1.0D);
-        SurfaceRules.ConditionSource isRootedDirt   = SurfaceRules.noiseCondition(Noises.PATCH,   0.3D,  1.0D);
 
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.sequence(
-                        // Water's edge: mycelium creeping into the mud
-                        SurfaceRules.ifTrue(SurfaceRules.waterBlockCheck(-1, 0), SurfaceRules.sequence(
-                                SurfaceRules.ifTrue(isMyceliumSpot, MYCELIUM),
-                                MUD
-                        )),
-                        // Land: mycelium hotspots → exposed roots → mud patches → grass
-                        SurfaceRules.ifTrue(isMyceliumSpot, MYCELIUM),
-                        SurfaceRules.ifTrue(isRootedDirt,   ROOTED_DIRT),
-                        SurfaceRules.ifTrue(isMudPatch,     MUD),
-                        GRASS
-                )),
-                // UNDER_FLOOR: rooted dirt layer before falling through to stone
-                // Enhanced from original: was just mud+dirt, now rooted dirt layer added
-                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, SurfaceRules.sequence(
-                        SurfaceRules.ifTrue(isMudPatch,   MUD),
-                        SurfaceRules.ifTrue(isRootedDirt, ROOTED_DIRT),
-                        DIRT
-                ))
-        );
+    // ---- Saffron Grove: patches of saffron moss and podzol ------------------------------------
+    private static RuleSource saffronGrove() {
+        return landSurface(sequence(
+                when(noise(Noises.PATCH,   0.4), SAFFRON_MOSS),
+                when(noise(Noises.SURFACE, 0.3), PODZOL),
+                GRASS), DIRT);
+    }
+
+    // ---- Amber Sands: a golden dune desert. Mostly loose amber sand; sandstone only on rare
+    //      outcrops and steep faces, striped in warm amber / red / orange. ---------
+    private static RuleSource amberSands() {
+        ConditionSource sandPocket = noise(Noises.SURFACE, 0.4, 1.0);
+
+        return sequence(
+                // Pillars and steep faces, all the way down
+                when(noise(Noises.BADLANDS_PILLAR, 0.6, 1.5), AMBER_BANDS),   // rare outcrops (raise 0.6 for fewer)
+                when(SurfaceRules.steep(), AMBER_BANDS),
+
+                when(SurfaceRules.ON_FLOOR, sequence(
+                        // Baked flats: dry clay pans, a mix of terracotta shades
+                        when(noise(Noises.BADLANDS_SURFACE, 0.45, 1.5), sequence(
+                                when(noise(Noises.SURFACE, 0.45, 1.0), ORANGE_TERRACOTTA),
+                                when(noise(Noises.SURFACE, -1.0, -0.4), BROWN_TERRACOTTA),
+                                TERRACOTTA)),
+                        when(noise(Noises.SURFACE, 0.55, 1.0), COARSE_DIRT),   // dry scrub patches: ferns and grass can root here
+                        when(sandPocket, SAND),
+                        when(noise(Noises.PATCH, 0.85), AMBER_SANDSTONE),
+                        AMBER_SAND)),
+                when(SurfaceRules.UNDER_FLOOR, AMBER_SANDSTONE));
+    }
+
+    /** Horizontal stripes, from low to high, like layered canyon walls. */
+    private static RuleSource amberBands() {
+        RuleSource[] palette = {AMBER_SANDSTONE, RED_SANDSTONE, AMBER_SANDSTONE, ORANGE_TERRACOTTA,
+                AMBER_SANDSTONE, TERRACOTTA, RED_SANDSTONE, AMBER_SANDSTONE};
+        int[] thickness = {5, 2, 4, 1, 4, 1, 2, 3};
+
+        List<Integer> starts = new ArrayList<>();
+        List<RuleSource> blocks = new ArrayList<>();
+        int y = 50;
+        for (int i = 0; y < 180; i++) {
+            starts.add(y);
+            blocks.add(palette[i % palette.length]);
+            y += thickness[i % thickness.length];
+        }
+
+        // A sequence takes the first match, so list the highest stripe first
+        List<RuleSource> rules = new ArrayList<>();
+        for (int i = starts.size() - 1; i >= 0; i--) {
+            rules.add(when(atOrAbove(starts.get(i)), blocks.get(i)));
+        }
+        rules.add(AMBER_SANDSTONE);
+        return SurfaceRules.sequence(rules.toArray(new RuleSource[0]));
+    }
+
+    // ---- Caldera Grotto: grass with mud pockets and olivine / white sand patches -------------
+    private static RuleSource calderaGrotto() {
+        return landSurface(sequence(
+                when(noise(Noises.SWAMP, 0.55), MUD),
+                // Rarest first, otherwise the rarer one can never be reached
+                when(noise(Noises.PATCH, 0.7), WHITE_SAND),
+                when(noise(Noises.PATCH, 0.6), OLIVINE_SAND),
+                GRASS), ROOTED_DIRT);
+    }
+
+    // ---- Bluebell Woods: podzol and bare roots in the shade, like the ground under big old oaks -
+    // (Podzol and rooted dirt both count as soil, so the bluebell floor still grows on them)
+    private static RuleSource bluebellWoods() {
+        return landSurface(sequence(
+                when(noise(Noises.PATCH,   0.55), PODZOL),
+                when(noise(Noises.SURFACE, 0.6),  ROOTED_DIRT),
+                GRASS), DIRT);
+    }
+
+    // ---- Black Forest: dark, poor soil -------------------------------------------------------
+    private static RuleSource blackForest() {
+        return landSurface(sequence(
+                when(noise(Noises.PATCH,   0.35), PODZOL),
+                when(noise(Noises.SURFACE, 0.45), COARSE_DIRT),
+                GRASS), DIRT);
+    }
+
+    // ---- Cloud Forest: mossy and wet low down, bare earth and stone on the upper slopes -------
+    private static RuleSource cloudForest() {
+        return landSurface(sequence(
+                // High: stone showing through
+                when(atOrAbove(120), sequence(
+                        when(noise(Noises.SURFACE, 0.0), STONE),
+                        when(noise(Noises.PATCH,   0.0), MOSS_BLOCK),
+                        GRASS)),
+                // Middle: roots and bare earth
+                when(atOrAbove(95), sequence(
+                        when(noise(Noises.PATCH,   0.2), ROOTED_DIRT),
+                        when(noise(Noises.SURFACE, 0.2), COARSE_DIRT),
+                        GRASS)),
+                // Low: damp ground, moss and mud
+                when(noise(Noises.SWAMP,   0.45), MUD),
+                when(noise(Noises.PATCH,   0.3),  MOSS_BLOCK),
+                when(noise(Noises.SURFACE, 0.4),  PODZOL),
+                GRASS), DIRT);
+    }
+
+    // ---- Cedar Slopes: forest soil low down, gravel and bare rock higher up ------------------
+    private static RuleSource cedarSlopes() {
+        return landSurface(sequence(
+                when(atOrAbove(155), sequence(
+                        when(noise(Noises.SURFACE, -0.2), STONE),
+                        GRAVEL)),
+                when(atOrAbove(130), sequence(
+                        when(noise(Noises.PATCH,   0.1), GRAVEL),
+                        when(noise(Noises.SURFACE, 0.2), COARSE_DIRT),
+                        GRASS)),
+                when(noise(Noises.SURFACE, 0.4), PODZOL),
+                GRASS), DIRT);
+    }
+
+    // ---- Fungal Reach: mycelium hotspots, exposed roots and mud, mud at the water -------------
+    private static RuleSource fungalReach() {
+        ConditionSource myceliumSpot = noise(Noises.SURFACE, 0.55, 1.0);
+        ConditionSource mudPatch     = noise(Noises.SWAMP,   0.1,  1.0);
+        ConditionSource rootedPatch  = noise(Noises.PATCH,   0.3,  1.0);
+
+        return landSurface(sequence(
+                        onShore(sequence(
+                                when(myceliumSpot, MYCELIUM),
+                                MUD)),
+                        when(myceliumSpot, MYCELIUM),
+                        when(rootedPatch,  ROOTED_DIRT),
+                        when(mudPatch,     MUD),
+                        GRASS),
+                sequence(
+                        when(mudPatch,    MUD),
+                        when(rootedPatch, ROOTED_DIRT),
+                        DIRT));
     }
 }

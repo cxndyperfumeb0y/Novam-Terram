@@ -209,7 +209,7 @@ final class NTPlacedTrees {
 
         register(context, GROTTO_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GROTTO_TREE_KEY),
                 List.of(
-                        PlacementUtils.countExtra(8, 0.1f, 2),
+                        PlacementUtils.countExtra(3, 0.2f, 1),   // big trees, so fewer of them
                         InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(0),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
@@ -222,7 +222,7 @@ final class NTPlacedTrees {
 
         register(context, FUNGAL_CANOPY_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FUNGAL_CANOPY_TREE),
                 List.of(
-                        CountPlacement.of(8),
+                        CountPlacement.of(5),
                         InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(0),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
@@ -230,7 +230,7 @@ final class NTPlacedTrees {
                                 new BlockPos(0, -1, 0), BlockTags.DIRT)),
                         BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
                                 BlockPredicate.matchesBlocks(new BlockPos(0, 5, 0), Blocks.AIR),
-                                BlockPredicate.matchesBlocks(new BlockPos(0, 8, 0), Blocks.AIR))),
+                                BlockPredicate.matchesBlocks(new BlockPos(0, 10, 0), Blocks.AIR))),
                         BiomeFilter.biome()));
 
         // --- Bluebell Woods ---

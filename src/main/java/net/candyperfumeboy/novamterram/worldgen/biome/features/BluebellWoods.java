@@ -41,15 +41,7 @@ public final class BluebellWoods {
 
     /** The empty block just above the real ground, looking through any tree standing there. */
     static int groundY(WorldGenLevel level, int x, int z) {
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
-        while (p.getY() > level.getMinBuildHeight()) {
-            BlockState below = level.getBlockState(p.below());
-            if (!below.is(BlockTags.LOGS) && !below.is(BlockTags.LEAVES)) {
-                break;
-            }
-            p.move(Direction.DOWN);
-        }
-        return p.getY();
+        return FeatureUtil.groundY(level, x, z);
     }
 
     /**
@@ -63,7 +55,8 @@ public final class BluebellWoods {
         private static final double GLADE_SIZE = 34;     // bigger = bigger glades, further apart
         private static final double ZONE_SIZE = 90;      // size of the thick and open stretches of forest
 
-        private record Noises(long seed, SimplexNoise glade, SimplexNoise zone, SimplexNoise moss, SimplexNoise pools) {}
+        private record Noises(long seed, SimplexNoise glade, SimplexNoise zone, SimplexNoise moss, SimplexNoise pools,
+                              SimplexNoise paths, SimplexNoise drifts, SimplexNoise purples) {}
 
         private static volatile Noises cache;
 
@@ -74,13 +67,21 @@ public final class BluebellWoods {
                         new SimplexNoise(RandomSource.create(seed + 404)),
                         new SimplexNoise(RandomSource.create(seed + 505)),
                         new SimplexNoise(RandomSource.create(seed + 606)),
-                        new SimplexNoise(RandomSource.create(seed + 707)));
+                        new SimplexNoise(RandomSource.create(seed + 707)),
+                        new SimplexNoise(RandomSource.create(seed + 101)),
+                        new SimplexNoise(RandomSource.create(seed + 202)),
+                        new SimplexNoise(RandomSource.create(seed + 303)));
                 cache = n;
             }
             return n;
         }
 
         private Zones() {}
+
+        /** The noise maps the floor feature reads (cached, so a chunk does not rebuild them). */
+        public static SimplexNoise paths(long seed) { return noises(seed).paths; }
+        public static SimplexNoise drifts(long seed) { return noises(seed).drifts; }
+        public static SimplexNoise purples(long seed) { return noises(seed).purples; }
 
         /** Above GLADE_CUTOFF you are standing in a glade. */
         public static double glade(long seed, int x, int z) {
@@ -156,9 +157,9 @@ public final class BluebellWoods {
             RandomSource random = context.random();
             BlockPos corner = context.origin();
 
-            SimplexNoise paths = new SimplexNoise(RandomSource.create(level.getSeed() + 101));
-            SimplexNoise drifts = new SimplexNoise(RandomSource.create(level.getSeed() + 202));
-            SimplexNoise purples = new SimplexNoise(RandomSource.create(level.getSeed() + 303));
+            SimplexNoise paths = Zones.paths(level.getSeed());
+            SimplexNoise drifts = Zones.drifts(level.getSeed());
+            SimplexNoise purples = Zones.purples(level.getSeed());
             long seed = level.getSeed();
 
             BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();

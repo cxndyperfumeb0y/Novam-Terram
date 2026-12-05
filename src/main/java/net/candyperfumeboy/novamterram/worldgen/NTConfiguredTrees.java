@@ -248,43 +248,12 @@ final class NTConfiguredTrees {
                 .ignoreVines().build());
 
         // Fungal Reach: Canopy tree with spore blossoms and cocoa
-        register(context, FUNGAL_CANOPY_TREE, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.JUNGLE_LOG),
-                new FungalReachTrunkPlacer(10, 2, 2),
-                BlockStateProvider.simple(Blocks.JUNGLE_LEAVES),
-                new BlobFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), 3),
-                new TwoLayersFeatureSize(1, 0, 1))
-                .decorators(List.of(
-                        // Lowered vine chance slightly to reduce "popping"
-                        new LeaveVineDecorator(0.20F),
-                        new CocoaDecorator(0.1F), // Fungal biomes don't usually need many cocoa beans
-                        new AttachedToLeavesDecorator(
-                                0.25F, // Increased to make the "spore clouds" more prominent
-                                1, 0,
-                                BlockStateProvider.simple(Blocks.SPORE_BLOSSOM),
-                                2, // Increased attempts to ensure they find a spot
-                                List.of(Direction.DOWN))
-                ))
-                // This is important: ignoreVines() tells the tree
-                // not to let vines block the growth of branches.
-                .ignoreVines()
-                .build());
+        // (hand-built: see SporecapTree)
+        register(context, FUNGAL_CANOPY_TREE, NTFeatures.SPORECAP_TREE.get(), NoneFeatureConfiguration.INSTANCE);
 
         // Caldera Grotto: Forked jungle tree with lush cave feel
-        register(context, GROTTO_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.JUNGLE_LOG),
-                new ForkingTrunkPlacer(7, 3, 3),
-                BlockStateProvider.simple(Blocks.JUNGLE_LEAVES),
-                new MegaJungleFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 2),
-                new TwoLayersFeatureSize(1, 0, 1))
-                .decorators(List.of(
-                        new TrunkVineDecorator(),
-                        new LeaveVineDecorator(0.25F),
-                        new CocoaDecorator(0.2F),
-                        new AttachedToLeavesDecorator(0.1F, 1, 0,
-                                BlockStateProvider.simple(Blocks.SPORE_BLOSSOM.defaultBlockState()),
-                                1, List.of(Direction.DOWN))
-                )).ignoreVines().build());
+        // (hand-built: see CalderaBanyan)
+        register(context, GROTTO_TREE_KEY, NTFeatures.CALDERA_BANYAN.get(), NoneFeatureConfiguration.INSTANCE);
 
         register(context, TALL_OAK_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.OAK_LOG),

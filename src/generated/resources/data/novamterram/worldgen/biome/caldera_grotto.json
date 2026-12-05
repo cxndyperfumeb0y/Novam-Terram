@@ -78,7 +78,8 @@
     ],
     [
       "minecraft:glow_lichen",
-      "novamterram:cliff_spike_placed",
+      "novamterram:caldera_spike_placed",
+      "novamterram:obsidian_column_placed",
       "novamterram:geothermal_vent_placed",
       "novamterram:grotto_vegetation_placed",
       "novamterram:rainforest_grass_placed",

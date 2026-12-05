@@ -168,15 +168,26 @@ public class NTBiomeFactory {
         MobSpawnSettings.Builder spawns = baseSpawns();
         BiomeDefaultFeatures.desertSpawns(spawns);
 
+        spawn(spawns, MobCategory.CREATURE, NTEntities.DESERT_FOX.get(), 10, 1, 3);
+
+        add(gen, Decoration.SURFACE_STRUCTURES, NTPlacedFeatures.AMBER_DUNES_PLACED);   // first, so everything else sits on the dunes
+        add(gen, Decoration.UNDERGROUND_ORES, NTPlacedFeatures.AMBER_COPPER_PLACED, NTPlacedFeatures.AMBER_GOLD_PLACED);
+        add(gen, Decoration.UNDERGROUND_STRUCTURES, NTPlacedFeatures.AMBER_GEODE_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.CLIFF_SPIKE_PLACED,
-                NTPlacedFeatures.AMBER_SANDS_VEGETATION_PLACED);
+                NTPlacedFeatures.AMBER_HOODOO_PLACED,
+                NTPlacedFeatures.AMBER_ARCH_PLACED,
+                NTPlacedFeatures.AMBER_OASIS_PLACED,
+                NTPlacedFeatures.AMBER_SANDS_VEGETATION_PLACED,
+                NTPlacedFeatures.AMBER_CACTUS_PLACED,
+                NTPlacedFeatures.AMBER_SCRUB_PLACED,
+                NTPlacedFeatures.GIANT_BONES_PLACED);
         // TODO: Uncomment when features are implemented:
         // gen.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, features.getOrThrow(NTPlacedFeatures.PETRIFIED_CACTUS_PLACED));
         // gen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, features.getOrThrow(NTPlacedFeatures.AMBER_ORE_PLACED));
 
         return biome(climate(false, 2.0f, 0.0f),
-                colors(0x43D5EE, 0x3E2723, 0xFFCC88, 0x77ADFF, 0xC6A15B, 0xBA8B02)
+                colors(0x43D5EE, 0x3E2723, 0xE9C58E, 0x8FB4E8, 0xC6A15B, 0xBA8B02)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_BADLANDS)),
                 spawns, gen);
     }
@@ -278,7 +289,8 @@ public class NTBiomeFactory {
 
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.PERIDOT_SPRING_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTPlacedFeatures.CLIFF_SPIKE_PLACED,
+                NTPlacedFeatures.CALDERA_SPIKE_PLACED,
+                NTPlacedFeatures.OBSIDIAN_COLUMN_PLACED,
                 NTPlacedFeatures.GEOTHERMAL_VENT_PLACED,
                 NTPlacedFeatures.GROTTO_VEGETATION_PLACED,
                 NTPlacedFeatures.RAINFOREST_GRASS_PLACED,
@@ -306,10 +318,10 @@ public class NTBiomeFactory {
         add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.BLUE_GROVE_LARGE_FERN);
         add(gen, Decoration.LAKES, MiscOverworldPlacements.SPRING_WATER);
         add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.SILVER_FOX_DEN_PLACED,   // before the trees, so it gets a clear spot
                 NTPlacedFeatures.BLUESPRUCE_TAIGA_PLACED_KEY,
                 NTPlacedFeatures.MEGA_BLUE_SPRUCE_PLACED_KEY,
                 NTPlacedFeatures.SILVER_ASPEN_PLACED_KEY,
-                NTPlacedFeatures.SILVER_FOX_DEN_PLACED,
                 NTPlacedFeatures.BLUE_GROVE_GRASS_PLACED,
                 NTPlacedFeatures.BLUE_GROVE_FLOWER_PATCH_PLACED,
                 NTPlacedFeatures.ASTER_PETALS_PLACED,
@@ -415,6 +427,7 @@ public class NTBiomeFactory {
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.ANDEAN_BEAR_CAVE_PLACED,
                 NTPlacedFeatures.TUFF_BOULDER_PLACED,
+                NTPlacedFeatures.ANDEAN_CAIRN_PLACED,
                 NTPlacedFeatures.ANDEAN_GRASS_PLACED,
                 NTPlacedFeatures.ANDEAN_VEGETATION_PLACED);
 
@@ -529,8 +542,8 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 3, 1, 2); // a rare, lucky sighting
 
         return biome(climate(true, 0.6f, 0.6f),
-                colors(0x3F8FE4, 0x0A2A4A, 0xDCE4F0, 0x9DBFF0, 0x5CA83A, 0x6DB83F)
-                        .ambientParticle(new AmbientParticleSettings(ParticleTypes.SPORE_BLOSSOM_AIR, 0.002f))
+                colors(0x3F8FE4, 0x0A2A4A, 0xDCE4F0, 0x9DBFF0, 0x66AE45, 0x6DB83F)
+
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_FLOWER_FOREST)),
                 spawns, gen);
     }

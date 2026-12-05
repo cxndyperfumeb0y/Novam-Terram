@@ -124,6 +124,19 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVER_FOX_DEN_KEY        = registerKey("silver_fox_den");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ANDEAN_BEAR_DEN_KEY       = registerKey("andean_bear_den");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CLIFF_SPIKE_KEY           = registerKey("cliff_spike");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_HOODOO_KEY          = registerKey("amber_hoodoo");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_ARCH_KEY            = registerKey("amber_arch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_GEODE_KEY           = registerKey("amber_geode");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_BONES_KEY           = registerKey("giant_bones");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_DUNES_KEY           = registerKey("amber_dunes");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_CACTUS_KEY          = registerKey("amber_cactus");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_SCRUB_KEY           = registerKey("amber_scrub");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_COPPER_KEY          = registerKey("amber_copper");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_GOLD_KEY            = registerKey("amber_gold");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_OASIS_KEY           = registerKey("amber_oasis");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CALDERA_SPIKE_KEY         = registerKey("caldera_spike");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OBSIDIAN_COLUMN_KEY       = registerKey("obsidian_column");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ANDEAN_CAIRN_KEY          = registerKey("andean_cairn");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_HIGHLAND_BAMBOO = registerKey("tall_highland_bamboo");
 
     // --- BLUEBELL WOODS ---

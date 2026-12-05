@@ -148,13 +148,27 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> AMBER_SANDS_VEGETATION_PLACED = registerKey("amber_sands_vegetation_placed");
 
     // --- CALDERA GROTTO ---
-    // Note: PERIDOT_SPRING rarity of 3 is intentional — it's a common lush spring feature
-    // that defines the caldera floor. Generation quality is tuned in NTFeatures.PERIDOT_SPRING.
+    // Note: the Peridot Spring is deliberately common (rarity 3) - it defines the caldera floor.
     public static final ResourceKey<PlacedFeature> GROTTO_TREE_PLACED      = registerKey("grotto_tree_placed");
     public static final ResourceKey<PlacedFeature> PERIDOT_SPRING_PLACED   = registerKey("peridot_spring_placed");
     public static final ResourceKey<PlacedFeature> GEOTHERMAL_VENT_PLACED  = registerKey("geothermal_vent_placed");
     public static final ResourceKey<PlacedFeature> GROTTO_VEGETATION_PLACED = registerKey("grotto_vegetation_placed");
     public static final ResourceKey<PlacedFeature> CLIFF_SPIKE_PLACED      = registerKey("cliff_spike_placed");
+    public static final ResourceKey<PlacedFeature> CALDERA_SPIKE_PLACED    = registerKey("caldera_spike_placed");
+    public static final ResourceKey<PlacedFeature> OBSIDIAN_COLUMN_PLACED  = registerKey("obsidian_column_placed");
+    // --- AMBER SANDS ROCKS ---
+    public static final ResourceKey<PlacedFeature> AMBER_HOODOO_PLACED     = registerKey("amber_hoodoo_placed");
+    public static final ResourceKey<PlacedFeature> AMBER_ARCH_PLACED       = registerKey("amber_arch_placed");
+    public static final ResourceKey<PlacedFeature> AMBER_GEODE_PLACED      = registerKey("amber_geode_placed");
+    public static final ResourceKey<PlacedFeature> GIANT_BONES_PLACED      = registerKey("giant_bones_placed");
+    public static final ResourceKey<PlacedFeature> AMBER_DUNES_PLACED      = registerKey("amber_dunes_placed");
+    public static final ResourceKey<PlacedFeature> AMBER_CACTUS_PLACED     = registerKey("amber_cactus_placed");
+    public static final ResourceKey<PlacedFeature> AMBER_SCRUB_PLACED      = registerKey("amber_scrub_placed");
+    public static final ResourceKey<PlacedFeature> AMBER_COPPER_PLACED     = registerKey("amber_copper_placed");
+    public static final ResourceKey<PlacedFeature> AMBER_GOLD_PLACED       = registerKey("amber_gold_placed");
+    public static final ResourceKey<PlacedFeature> AMBER_OASIS_PLACED      = registerKey("amber_oasis_placed");
+    // --- ANDEAN CAIRNS ---
+    public static final ResourceKey<PlacedFeature> ANDEAN_CAIRN_PLACED     = registerKey("andean_cairn_placed");
 
     // --- FUNGAL REACH ---
     public static final ResourceKey<PlacedFeature> FUNGAL_REACH_VEGETATION_PLACED = registerKey("fungal_reach_vegetation_placed");

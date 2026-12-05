@@ -10,6 +10,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.*;
+import net.minecraft.util.valueproviders.UniformInt;
 import java.util.List;
 
 import static net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures.*;
@@ -53,8 +54,7 @@ final class NTPlacedTerrain {
         register(context, BLUE_GROVE_SNOW_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BLUE_GROVE_SNOW_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(4)));
 
-        // Rarity 3 is intentional — Peridot Spring is a defining lush feature of the caldera floor,
-        // not a rare landmark. Generation quality is controlled in NTFeatures.PERIDOT_SPRING.
+        // Rarity 3 is intentional: the Peridot Spring is a defining feature of the caldera floor, not a rare landmark.
         register(context, PERIDOT_SPRING_PLACED, configured.getOrThrow(NTConfiguredFeatures.PERIDOT_SPRING_CONFIGURED),
                 onSurface(RarityFilter.onAverageOnceEvery(3)));
 
@@ -106,14 +106,60 @@ final class NTPlacedTerrain {
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
 
         register(context, CLIFF_SPIKE_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLIFF_SPIKE_KEY),
+                onSurface(RarityFilter.onAverageOnceEvery(17)));
+
+        register(context, SILVER_FOX_DEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_FOX_DEN_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(7), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                        BiomeFilter.biome()));
+
+        register(context, ANDEAN_BEAR_CAVE_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_BEAR_DEN_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(10)));
+
+        // --- Rock formations ---
+        register(context, CALDERA_SPIKE_PLACED, configured.getOrThrow(NTConfiguredFeatures.CALDERA_SPIKE_KEY),
                 onSurface(RarityFilter.onAverageOnceEvery(10)));
 
-        // Note: In NTBiomeFactory, use features.getOrThrow(SILVER_FOX_DEN_PLACED) not the raw field
-        register(context, SILVER_FOX_DEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_FOX_DEN_KEY),
-                onGround(RarityFilter.onAverageOnceEvery(14)));
+        register(context, OBSIDIAN_COLUMN_PLACED, configured.getOrThrow(NTConfiguredFeatures.OBSIDIAN_COLUMN_KEY),
+                onSurface(RarityFilter.onAverageOnceEvery(12)));
 
-        // Note: In NTBiomeFactory, use features.getOrThrow(ANDEAN_BEAR_CAVE_PLACED) not the raw field
-        register(context, ANDEAN_BEAR_CAVE_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_BEAR_DEN_KEY),
+        register(context, AMBER_HOODOO_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_HOODOO_KEY),
+                onSurface(RarityFilter.onAverageOnceEvery(13)));
+
+        register(context, AMBER_ARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_ARCH_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(34)));
+
+        // The dunes walk the whole chunk themselves, so they need no placement rules
+        register(context, AMBER_DUNES_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_DUNES_KEY), List.of());
+
+        register(context, GIANT_BONES_PLACED, configured.getOrThrow(NTConfiguredFeatures.GIANT_BONES_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(55)));
+
+        // Geodes are buried 3 to 6 blocks down, so the ones near the surface crack open onto the sand
+        register(context, AMBER_GEODE_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_GEODE_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(14), InSquarePlacement.spread(),
+                        PlacementUtils.HEIGHTMAP_WORLD_SURFACE, RandomOffsetPlacement.vertical(UniformInt.of(-6, -3)),
+                        BiomeFilter.biome()));
+
+        register(context, AMBER_CACTUS_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_CACTUS_KEY),
+                onSurface(CountPlacement.of(2)));
+        register(context, AMBER_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_SCRUB_KEY),
+                onSurface(CountPlacement.of(4)));
+
+        // Ore pockets start 1 to 4 blocks under the surface so some of them show in cliffs and dune troughs
+        register(context, AMBER_COPPER_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_COPPER_KEY),
+                List.of(CountPlacement.of(8), InSquarePlacement.spread(),
+                        PlacementUtils.HEIGHTMAP_WORLD_SURFACE, RandomOffsetPlacement.vertical(UniformInt.of(-4, -1)),
+                        BiomeFilter.biome()));
+        register(context, AMBER_GOLD_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_GOLD_KEY),
+                List.of(CountPlacement.of(3), InSquarePlacement.spread(),
+                        PlacementUtils.HEIGHTMAP_WORLD_SURFACE, RandomOffsetPlacement.vertical(UniformInt.of(-4, -1)),
+                        BiomeFilter.biome()));
+
+        register(context, AMBER_OASIS_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_OASIS_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(20)));
+
+        register(context, ANDEAN_CAIRN_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_CAIRN_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(10)));
 
         // --- Bluebell Woods ---

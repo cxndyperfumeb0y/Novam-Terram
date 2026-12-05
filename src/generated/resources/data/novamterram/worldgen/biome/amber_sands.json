@@ -8,7 +8,7 @@
   },
   "downfall": 0.0,
   "effects": {
-    "fog_color": 16764040,
+    "fog_color": 15320462,
     "foliage_color": 12225282,
     "grass_color": 13017435,
     "music": {
@@ -17,7 +17,7 @@
       "replace_current_music": true,
       "sound": "minecraft:music.overworld.badlands"
     },
-    "sky_color": 7843327,
+    "sky_color": 9417960,
     "water_color": 4445678,
     "water_fog_color": 4073251
   },
@@ -32,9 +32,12 @@
     ],
     [
       "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "minecraft:monster_room_deep",
+      "novamterram:amber_geode_placed"
     ],
-    [],
+    [
+      "novamterram:amber_dunes_placed"
+    ],
     [],
     [
       "minecraft:ore_dirt",
@@ -62,7 +65,9 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma"
+      "minecraft:underwater_magma",
+      "novamterram:amber_copper_placed",
+      "novamterram:amber_gold_placed"
     ],
     [],
     [
@@ -72,7 +77,13 @@
     [
       "minecraft:glow_lichen",
       "novamterram:cliff_spike_placed",
-      "novamterram:amber_sands_vegetation_placed"
+      "novamterram:amber_hoodoo_placed",
+      "novamterram:amber_arch_placed",
+      "novamterram:amber_oasis_placed",
+      "novamterram:amber_sands_vegetation_placed",
+      "novamterram:amber_cactus_placed",
+      "novamterram:amber_scrub_placed",
+      "novamterram:giant_bones_placed"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -126,6 +137,12 @@
         "maxCount": 3,
         "minCount": 2,
         "weight": 4
+      },
+      {
+        "type": "novamterram:desert_fox",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 10
       }
     ],
     "misc": [],

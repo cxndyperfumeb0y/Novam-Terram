@@ -52,7 +52,7 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_CLOUD_FOREST = BUILDER
             .comment("Should the misty Cloud Forest (Andean variant) generate?")
-            .define("biomes.enable_cloud_forest", false);
+            .define("biomes.enable_cloud_forest", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_CEDAR_SLOPES = BUILDER
             .comment("Should the steep Cedar Slopes generate?")
@@ -119,7 +119,7 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_CALDERA_GROTTO = BUILDER
             .comment("Should the Caldera Grotto generate?")
-            .define("biomes.enable_caldera_grotto", false);
+            .define("biomes.enable_caldera_grotto", true);
 
     // --- REGION SETTINGS ---
 

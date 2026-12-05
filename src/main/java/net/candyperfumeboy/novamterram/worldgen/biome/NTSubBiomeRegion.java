@@ -24,8 +24,7 @@ public class NTSubBiomeRegion extends Region {
     public void addBiomes(Registry<Biome> registry, Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         NTSlotRules slots = new NTSlotRules();
 
-        slots.give(NTBiomes.CALDERA_GROTTO, Config.ENABLE_CALDERA_GROTTO::get, Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE)
-                .erosion(-1.0F, -0.375F);
+        // Caldera Grotto is no longer here: it only generates on tropical islands (NTSpecialPlacement).
         slots.give(NTBiomes.FUNGAL_REACH, Config.ENABLE_FUNGAL_REACH::get, Biomes.SPARSE_JUNGLE)
                 .weirdness(0.4F, 1.0F);
         slots.give(NTBiomes.FUNGAL_REACH, Config.ENABLE_FUNGAL_REACH::get, Biomes.MUSHROOM_FIELDS)

@@ -14,17 +14,34 @@ public class NTFeatures {
     public static final DeferredRegister<Feature<?>> FEATURES =
             DeferredRegister.create(Registries.FEATURE, NovamTerram.MOD_ID);
 
-    // This registers the "AndeanSpireFeature" logic under the name "andean_spire"
-    public static final DeferredHolder<Feature<?>, AndeanSpires> ANDEAN_SPIRE =
-            FEATURES.register("andean_spire", () -> new AndeanSpires(NoneFeatureConfiguration.CODEC));
+    // One configurable rock feature for spires, hoodoos and pillars, and one for arches (see SpireConfiguration)
+    public static final DeferredHolder<Feature<?>, Spire> SPIRE =
+            FEATURES.register("spire", () -> new Spire(SpireConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, NaturalArch> NATURAL_ARCH =
+            FEATURES.register("natural_arch", () -> new NaturalArch(SpireConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, AmberOasis> AMBER_OASIS =
+            FEATURES.register("amber_oasis", () -> new AmberOasis(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, AmberDunes> AMBER_DUNES =
+            FEATURES.register("amber_dunes", () -> new AmberDunes(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, GiantBones> GIANT_BONES =
+            FEATURES.register("giant_bones", () -> new GiantBones(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, CalderaBanyan> CALDERA_BANYAN =
+            FEATURES.register("caldera_banyan", () -> new CalderaBanyan(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, SporecapTree> SPORECAP_TREE =
+            FEATURES.register("sporecap_tree", () -> new SporecapTree(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Cairn> CAIRN =
+            FEATURES.register("cairn", () -> new Cairn(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, SilverFoxDen> SILVER_FOX_DEN =
             FEATURES.register("silver_fox_den_feature",
                     () -> new SilverFoxDen(NoneFeatureConfiguration.CODEC));
-
-    public static final DeferredHolder<Feature<?>, SpikeFeature> SPIKE_FEATURE =
-            FEATURES.register("spike_feature",
-                    () -> new SpikeFeature(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, PeridotSpring> PERIDOT_SPRING =
             FEATURES.register("peridot_spring_feature",

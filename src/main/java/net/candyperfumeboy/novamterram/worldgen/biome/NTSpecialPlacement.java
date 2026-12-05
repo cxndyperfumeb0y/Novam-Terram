@@ -27,6 +27,10 @@ public final class NTSpecialPlacement {
     private static final float ISLAND_CENTRE_LIFT = 0.40F; // high ground, about y=86 and up
     private static final float MAQUIS_MIN_HUMIDITY = -0.05F; // lower this to get Maquis centres more often
 
+    // ---- Tropical volcano islands: only on the hottest islands (terrain boosted by tropical_island_boost.json) ----
+    private static final float TROPICAL_MIN_TEMP = 0.50F;  // raise for rarer volcano islands
+    private static final float CLOUD_MIN_LIFT = 0.55F;      // the mountain core; the Caldera Grotto is the ring below it
+
     // ---- Blue Grove (a narrow cold, slightly humid pocket) ----
     private static final float GROVE_T_MIN = -0.42F, GROVE_T_MAX = -0.18F;
     private static final float GROVE_H_MIN =  0.11F, GROVE_H_MAX =  0.29F;
@@ -76,7 +80,12 @@ public final class NTSpecialPlacement {
     /** Returns the special biome for this climate, or null to leave the normal choice. */
     static ResourceKey<Biome> pick(float lift, float t, float h, float c, float e, float w) {
         if (c >= ISLAND_C_MIN && c <= ISLAND_C_MAX) {
-            if (t < ISLAND_MIN_TEMP || lift < ISLAND_SHORE_LIFT || !Config.ENABLE_AEGEAN.get()) return null;
+            if (t < ISLAND_MIN_TEMP || lift < ISLAND_SHORE_LIFT) return null;
+            if (t >= TROPICAL_MIN_TEMP && Config.ENABLE_CALDERA_GROTTO.get()) {
+                if (lift >= CLOUD_MIN_LIFT && Config.ENABLE_CLOUD_FOREST.get()) return NTBiomes.CLOUD_FOREST;
+                return NTBiomes.CALDERA_GROTTO;
+            }
+            if (!Config.ENABLE_AEGEAN.get()) return null;
             boolean maquis = lift >= ISLAND_CENTRE_LIFT && h >= MAQUIS_MIN_HUMIDITY && Config.ENABLE_MAQUIS.get();
             return maquis ? NTBiomes.MAQUIS : NTBiomes.AEGEAN;
         }

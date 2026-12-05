@@ -34,8 +34,6 @@ public class NTOverworldRegion extends Region {
                 .temperature(0.2F, 1.0F)
                 .humidity(-0.1F, 1.0F)
                 .weirdness(0.05F, 0.2667F);
-        slots.give(NTBiomes.CLOUD_FOREST, Config.ENABLE_CLOUD_FOREST::get, Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE)
-                .erosion(-1.0F, -0.2225F);
         slots.give(NTBiomes.ROYAL_FOREST, Config.ENABLE_ROYAL_FOREST::get, Biomes.FOREST)
                 .temperature(-0.15F, 0.2F)
                 .weirdness(0.4F, 1.0F);
@@ -102,6 +100,8 @@ public class NTOverworldRegion extends Region {
         Climate.ParameterPoint never = Climate.parameters(any, any, any, any,
                 Climate.Parameter.point(0.0F), any, 1.0F);
         if (Config.ENABLE_AEGEAN.get()) mapper.accept(Pair.of(never, NTBiomes.AEGEAN));
+        if (Config.ENABLE_CALDERA_GROTTO.get()) mapper.accept(Pair.of(never, NTBiomes.CALDERA_GROTTO));
+        if (Config.ENABLE_CLOUD_FOREST.get()) mapper.accept(Pair.of(never, NTBiomes.CLOUD_FOREST));
         if (Config.ENABLE_BLUE_GROVE.get()) mapper.accept(Pair.of(never, NTBiomes.BLUE_GROVE));
         if (Config.ENABLE_MIRROR_MIRE.get()) mapper.accept(Pair.of(never, NTBiomes.MIRROR_MIRE));
     }
