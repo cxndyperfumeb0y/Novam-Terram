@@ -23,59 +23,68 @@ import java.util.List;
 
 import static net.candyperfumeboy.novamterram.worldgen.NTConfiguredFeatures.*;
 
-/** Shapes of the trees and shrubs. The keys are listed in NTConfiguredFeatures. */
+/**
+ * Shapes of the trees and shrubs, grouped by biome. The keys are listed in NTConfiguredFeatures.
+ * Trees built by hand (not from vanilla trunk and foliage parts) live in worldgen/tree.
+ */
 final class NTConfiguredTrees {
     static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
         HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
 
-        register(context, HIGHLAND_BIRCH_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.BIRCH_LOG),
-                // 1. TRUNK: Base 8, plus 0-4 random.
-                // This lands between 8 and 12 blocks (Vanilla is usually 5-7).
-                new StraightTrunkPlacer(9, 4, 0),
-                BlockStateProvider.simple(Blocks.BIRCH_LEAVES),
-                // 2. FOLIAGE: Classic Birch Blob
-                // Radius 2, Offset 0, Height 3 is the "Golden Ratio" for Birch.
+        // =====================================================================================
+        //  FOREST AND BIRCH TREES (the revamped vanilla forests, Bluebell Woods)
+        // =====================================================================================
+        register(context, HIGHLAND_BIRCH_KEY, Feature.TREE, birch(9, 4, List.of()));
+        register(context, TALL_BIRCH_KEY, Feature.TREE, birch(10, 4, List.of(
+                new LeaveVineDecorator(0.20F), new TrunkVineDecorator(), new BeehiveDecorator(0.05F))));
+        register(context, BIRCH_SHRUB_KEY, Feature.TREE, shrub(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES));
+
+        register(context, TALL_OAK_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.OAK_LOG),
+                new StraightTrunkPlacer(6, 3, 2),
+                BlockStateProvider.simple(Blocks.OAK_LEAVES),
                 new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
-                // 3. SIZE: 1, 0, 2 is the standard Minecraft logic for Birch.
-                new TwoLayersFeatureSize(1, 0, 2)
-        )
-                .ignoreVines()
-                .build());
+                new TwoLayersFeatureSize(1, 1, 1))
+                .forceDirt().build());
 
-        // Tiny Birch Shrub
-        register(context, BIRCH_SHRUB_KEY, Feature.TREE,
-                shrub(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES));
+        register(context, SLENDER_DARK_OAK, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
+                new StraightTrunkPlacer(8, 4, 2),
+                BlockStateProvider.simple(Blocks.DARK_OAK_LEAVES),
+                new PineFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), ConstantInt.of(4)),
+                new TwoLayersFeatureSize(1, 1, 1))
+                .forceDirt().build());
 
-        register(context, TALL_BIRCH_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.BIRCH_LOG),
-                // 1. TRUNK: Base 8, plus 0-4 random.
-                // This lands between 8 and 12 blocks (Vanilla is usually 5-7).
-                new StraightTrunkPlacer(10, 4, 0),
-                BlockStateProvider.simple(Blocks.BIRCH_LEAVES),
-                // 2. FOLIAGE: Classic Birch Blob
-                // Radius 2, Offset 0, Height 3 is the "Golden Ratio" for Birch.
-                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
-                // 3. SIZE: 1, 0, 2 is the standard Minecraft logic for Birch.
-                new TwoLayersFeatureSize(1, 0, 2)
-        )
-                .decorators(List.of(
-                        new LeaveVineDecorator(0.20F),
-                        new TrunkVineDecorator(),
-                        new BeehiveDecorator(0.05F)
-                ))
-                .build());
-
+        // A mix of fancy oak, plain oak and our tall oak
         register(context, FOREST_TREE_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.FANCY_OAK)), 0.40F),
-                // Short Oak (Vanilla Oak)
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.OAK)), 0.15F)
-        ),
-                // Fallback: Your Custom Tall Oak
-                PlacementUtils.inlinePlaced(configured.getOrThrow(TALL_OAK_KEY))
-        ));
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.OAK)), 0.15F)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(TALL_OAK_KEY))));
 
+        // Bluebell Woods: mostly tall slim birches, some oaks (several can hold bee nests), a few paulownias
+        register(context, BLUEBELL_TREES, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.OAK_BEES_002)), 0.18F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.FANCY_OAK_BEES_002)), 0.12F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.BIRCH_BEES_002)), 0.2F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(PAULOWNIA_TREE_KEY)), 0.08F)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(HIGHLAND_BIRCH_KEY))));
+        register(context, BLUEBELL_SHRUB, Feature.TREE, shrub(Blocks.OAK_LOG, Blocks.OAK_LEAVES));
+
+        // =====================================================================================
+        //  SWAMP: Mirror Mire cypress
+        // =====================================================================================
+        register(context, CYPRESS_TREE_CONFIGURED, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.OAK_LOG),
+                new CypressTrunkPlacer(12, 4, 3),
+                // Persistent, so the swamp canopy never decays away
+                BlockStateProvider.simple(Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true)),
+                new RandomSpreadFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), ConstantInt.of(2), 80),
+                new TwoLayersFeatureSize(1, 1, 2))
+                .decorators(List.of(new LeaveVineDecorator(0.4F), new TrunkVineDecorator()))
+                .build());
+
+        // A bare, dead cypress (no leaves) for atmosphere
         register(context, GHOST_CYPRESS_CONFIGURED, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.OAK_LOG),
                 new CypressTrunkPlacer(8, 4, 2),
@@ -83,26 +92,14 @@ final class NTConfiguredTrees {
                 new BlobFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), 0),
                 new TwoLayersFeatureSize(1, 0, 1)).build());
 
-        register(context, CYPRESS_TREE_CONFIGURED, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.OAK_LOG.defaultBlockState()),
-                new CypressTrunkPlacer(12, 4, 3),
-                // 1. ADD PERSISTENT FLAG: This prevents the decay logic entirely
-                BlockStateProvider.simple(Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true)),
-                new RandomSpreadFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), ConstantInt.of(2), 80),
-                new TwoLayersFeatureSize(1, 1, 2))
-                .decorators(List.of(
-                        new LeaveVineDecorator(0.4F),
-                        new TrunkVineDecorator()
-                ))
-                // 2. REMOVE .ignoreVines(): This was likely forcing vines to detach
-                .build());
-
-        // Weighted selector: 80% full cypress, 20% ghost (bare) cypress for atmosphere
         register(context, MIRROR_MIRE_TREE_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(CYPRESS_TREE_CONFIGURED)), 0.8F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(GHOST_CYPRESS_CONFIGURED)), 0.2F)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(GHOST_CYPRESS_CONFIGURED))));
 
+        // =====================================================================================
+        //  COLD FORESTS: Blue Grove, Autumnal Taiga
+        // =====================================================================================
         register(context, SILVER_ASPEN_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.ASPEN.log.get()),
                 new StraightTrunkPlacer(10, 3, 0),
@@ -128,116 +125,79 @@ final class NTConfiguredTrees {
                 List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(NTPlacedFeatures.MEGA_BLUE_SPRUCE_PLACED_KEY), 0.2F)),
                 placedFeatures.getOrThrow(NTPlacedFeatures.BLUESPRUCE_TAIGA_PLACED_KEY)));
 
-        register(context, ORANGE_AUTUMNAL_PINE, Feature.TREE,
-                autumnPine(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), 20, 8, 12, 14));
+        register(context, ORANGE_AUTUMNAL_PINE, Feature.TREE, autumnPine(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), 20, 8, 12, 14));
+        register(context, YELLOW_AUTUMNAL_PINE, Feature.TREE, autumnPine(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), 18, 6, 10, 12));
+        register(context, SMALL_ORANGE_PINE, Feature.TREE, smallPine(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get()));
+        register(context, SMALL_YELLOW_PINE, Feature.TREE, smallPine(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
 
-        register(context, YELLOW_AUTUMNAL_PINE, Feature.TREE,
-                autumnPine(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), 18, 6, 10, 12));
-
-        // Selector: orange, yellow, or a standard vanilla spruce for variety
+        // Orange, yellow, or a vanilla spruce for variety
         register(context, AUTUMNAL_PINE_SELECTOR, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
-                PlacementUtils.inlinePlaced(configured.getOrThrow(NTConfiguredFeatures.ORANGE_AUTUMNAL_PINE)),
-                PlacementUtils.inlinePlaced(configured.getOrThrow(NTConfiguredFeatures.YELLOW_AUTUMNAL_PINE)),
-                PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.SPRUCE))
-        )));
-
-        register(context, SMALL_ORANGE_PINE, Feature.TREE,
-                smallPine(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get()));
-
-        register(context, SMALL_YELLOW_PINE, Feature.TREE,
-                smallPine(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
+                PlacementUtils.inlinePlaced(configured.getOrThrow(ORANGE_AUTUMNAL_PINE)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(YELLOW_AUTUMNAL_PINE)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.SPRUCE)))));
 
         register(context, SMALL_PINE_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                // 40% chance for Orange
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(NTConfiguredFeatures.SMALL_ORANGE_PINE)), 0.4F),
-                // 40% chance for Yellow
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(NTConfiguredFeatures.SMALL_YELLOW_PINE)), 0.4F)
-        ),
-                // 20% fallback to Vanilla Spruce
-                PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.SPRUCE))
-        ));
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(SMALL_ORANGE_PINE)), 0.4F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(SMALL_YELLOW_PINE)), 0.4F)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.SPRUCE))));
 
-        // Royal Forest: Large magical oak with beehives and spore blossoms
+        // =====================================================================================
+        //  ROYAL FOREST AND MYRTLE FIELDS (blossom trees)
+        // =====================================================================================
+        // Large magical oak with beehives and spore blossoms
         register(context, ANCIENT_OAK, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.OAK_LOG),
                 new AncientOakTrunkPlacer(8, 4, 3),
                 BlockStateProvider.simple(Blocks.OAK_LEAVES),
                 new AncientOakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(6)),
-                // Reduced the limit to 1 to allow more "air" space detection
                 new TwoLayersFeatureSize(1, 0, 1))
                 .decorators(List.of(
-                        new BeehiveDecorator(0.05F), // Reduced from 1.0F (100%) to 5% so not every tree has a hive
-                        new AttachedToLeavesDecorator(
-                                0.35F, // Increased probability to 35% to account for failed attempts
-                                1,     // Exclusion radius
-                                0,     // Exclusion radius vertical
+                        new BeehiveDecorator(0.05F),
+                        new AttachedToLeavesDecorator(0.35F, 1, 0,
                                 BlockStateProvider.simple(Blocks.SPORE_BLOSSOM.defaultBlockState()),
-                                3,     // Number of attempts per foliage cluster
-                                List.of(Direction.DOWN)
-                        )
-                ))
-                .ignoreVines() // Helps the decorator not get confused by vine growth
-                .build());
+                                3, List.of(Direction.DOWN))))
+                .ignoreVines().build());
 
-        register(context, WHITE_MYRTLE_TREE_KEY, Feature.TREE,
-                blossomTree(Blocks.OAK_LOG, NTBlocks.WHITE_MYRTLE_LEAVES.get(), 0.1F));
-
-        register(context, RED_MYRTLE_TREE_KEY, Feature.TREE,
-                blossomTree(Blocks.OAK_LOG, NTBlocks.RED_MYRTLE_LEAVES.get(), 0.1F));
-
-        register(context, PURPLE_MYRTLE_TREE_KEY, Feature.TREE,
-                blossomTree(Blocks.OAK_LOG, NTBlocks.PURPLE_MYRTLE_LEAVES.get(), 0.1F));
-
+        // Hand-built (see worldgen/tree): umbrella paulownia, vase-shaped myrtles
+        register(context, PAULOWNIA_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
+                hand(Blocks.OAK_LOG, NTBlocks.PAULOWNIA_LEAVES.get(), 8, 3.2F, 0.08F));
+        register(context, WHITE_MYRTLE_TREE_KEY, NTFeatures.MYRTLE_TREE.get(),
+                hand(Blocks.OAK_LOG, NTBlocks.WHITE_MYRTLE_LEAVES.get(), 5, 2.3F, 0.1F));
+        register(context, RED_MYRTLE_TREE_KEY, NTFeatures.MYRTLE_TREE.get(),
+                hand(Blocks.OAK_LOG, NTBlocks.RED_MYRTLE_LEAVES.get(), 5, 2.3F, 0.1F));
+        register(context, PURPLE_MYRTLE_TREE_KEY, NTFeatures.MYRTLE_TREE.get(),
+                hand(Blocks.OAK_LOG, NTBlocks.PURPLE_MYRTLE_LEAVES.get(), 5, 2.3F, 0.1F));
         register(context, MYRTLE_TREES_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(WHITE_MYRTLE_TREE_KEY)), 0.4F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(RED_MYRTLE_TREE_KEY)), 0.3F)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(PURPLE_MYRTLE_TREE_KEY))));
 
-        register(context, CHERRY_TREE_KEY, Feature.TREE,
-                blossomTree(Blocks.CHERRY_LOG, Blocks.CHERRY_LEAVES, 0.1F));
+        // The cherry keeps the cherry-style shape
+        register(context, CHERRY_TREE_KEY, Feature.TREE, cherry(Blocks.CHERRY_LOG, Blocks.CHERRY_LEAVES, 0.1F));
 
-        // Royal Forest: Paulownia with cherry-style trunk and ornamental foliage
-        register(context, PAULOWNIA_TREE_KEY, Feature.TREE,
-                blossomTree(Blocks.OAK_LOG, NTBlocks.PAULOWNIA_LEAVES.get(), 0.08F));
+        // =====================================================================================
+        //  MEDITERRANEAN: Aegean, Maquis, Coastal Chaparral
+        // =====================================================================================
+        register(context, OLIVE_TREE_KEY, NTFeatures.OLIVE_TREE.get(),
+                hand(Blocks.OAK_LOG, NTBlocks.OLIVE_LEAVES.get(), 4, 2.6F, 0F));
+        register(context, MAQUIS_SHRUB_KEY, Feature.TREE, shrub(Blocks.OAK_LOG, Blocks.OAK_LEAVES));
 
-        // Olive tree with hanging olive fruit decorator
-        register(context, OLIVE_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.OAK_LOG),
-                new MyrtleTrunkPlacer(3, 1, 1),
-                BlockStateProvider.simple(NTBlocks.OLIVE_LEAVES.get()),
-                new MyrtleFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0)),
-                new TwoLayersFeatureSize(1, 0, 1))
-                .ignoreVines()
-                .decorators(List.of(
-                        new AttachedToLeavesDecorator(0.25F, 1, 0,
-                                BlockStateProvider.simple(NTBlocks.OLIVE_HANGING.get().defaultBlockState()),
-                                1, List.of(Direction.DOWN))
-                )).build());
+        // =====================================================================================
+        //  JUNGLE AND RAINFOREST: Rainforest, Caldera Grotto, Fungal Reach
+        // =====================================================================================
+        // Hand-built (see worldgen/tree): tall canopy trees, a volcanic banyan, a mushroom-crowned sporecap
+        register(context, TEAK_TREE_KEY, NTFeatures.CANOPY_TREE.get(),
+                hand(NTBlocks.TEAK.log.get(), NTBlocks.TEAK.leaves.get(), 14, 5.0F, 0F));
+        register(context, BALSA_TREE_KEY, NTFeatures.CANOPY_TREE.get(),
+                hand(NTBlocks.BALSA.log.get(), NTBlocks.BALSA.leaves.get(), 11, 3.2F, 0F));
+        register(context, MAHOGANY_SHRUB_KEY, Feature.TREE, shrub(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get()));
+        register(context, GROTTO_TREE_KEY, NTFeatures.CALDERA_BANYAN.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, FUNGAL_CANOPY_TREE, NTFeatures.SPORECAP_TREE.get(), NoneFeatureConfiguration.INSTANCE);
 
-        // Dry scrubby shrubs for Maquis understorey
-        register(context, MAQUIS_SHRUB_KEY, Feature.TREE,
-                shrub(Blocks.OAK_LOG, Blocks.OAK_LEAVES));
-
-        register(context, TEAK_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(NTBlocks.TEAK.log.get()),
-                new FancyTrunkPlacer(10, 4, 4),
-                BlockStateProvider.simple(NTBlocks.TEAK.leaves.get()),
-                new FancyFoliagePlacer(ConstantInt.of(3), ConstantInt.of(4), 4),
-                new TwoLayersFeatureSize(1, 0, 1))
-                .decorators(List.of(TrunkVineDecorator.INSTANCE, new LeaveVineDecorator(0.25F), new CocoaDecorator(0.2F))).build());
-
-        register(context, BALSA_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(NTBlocks.BALSA.log.get()),
-                new ForkingTrunkPlacer(8, 3, 3),
-                BlockStateProvider.simple(NTBlocks.BALSA.leaves.get()),
-                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
-                new TwoLayersFeatureSize(1, 0, 1))
-                .decorators(List.of(TrunkVineDecorator.INSTANCE, new LeaveVineDecorator(0.15F))).build());
-
-        register(context, MAHOGANY_SHRUB_KEY, Feature.TREE,
-                shrub(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get()));
-
-        // Andean Hills: Twisted azalea tree with vine decorators
+        // =====================================================================================
+        //  ANDEAN HILLS
+        // =====================================================================================
+        // Twisted azalea tree with vines and the odd beehive
         register(context, ANDEAN_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
                 new BendingTrunkPlacer(2, 1, 1, 3, ConstantInt.of(1)),
@@ -246,51 +206,29 @@ final class NTConfiguredTrees {
                 new TwoLayersFeatureSize(1, 0, 1))
                 .decorators(List.of(new BeehiveDecorator(0.20F), new TrunkVineDecorator(), new LeaveVineDecorator(0.25F)))
                 .ignoreVines().build());
-
-        // Fungal Reach: Canopy tree with spore blossoms and cocoa
-        // (hand-built: see SporecapTree)
-        register(context, FUNGAL_CANOPY_TREE, NTFeatures.SPORECAP_TREE.get(), NoneFeatureConfiguration.INSTANCE);
-
-        // Caldera Grotto: Forked jungle tree with lush cave feel
-        // (hand-built: see CalderaBanyan)
-        register(context, GROTTO_TREE_KEY, NTFeatures.CALDERA_BANYAN.get(), NoneFeatureConfiguration.INSTANCE);
-
-        register(context, TALL_OAK_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.OAK_LOG),
-                new StraightTrunkPlacer(6, 3, 2),
-                BlockStateProvider.simple(Blocks.OAK_LEAVES),
-                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
-                // Limit 1 is safe, but 0 is even safer for dense forests
-                new TwoLayersFeatureSize(1, 1, 1))
-                .forceDirt()
-                .build());
-
-        register(context, SLENDER_DARK_OAK, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
-                new StraightTrunkPlacer(8, 4, 2),
-                BlockStateProvider.simple(Blocks.DARK_OAK_LEAVES),
-                new PineFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), ConstantInt.of(4)),
-                // FIX: Changed (1, 1, 2) to (1, 0, 1) to allow closer neighbors
-                new TwoLayersFeatureSize(1, 1, 1))
-                .forceDirt()
-                .build());
-
-        // Bluebell Woods: mostly tall slim birches, with some oaks (several can hold bee nests)
-        register(context, BLUEBELL_TREES, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.OAK_BEES_002)), 0.18F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.FANCY_OAK_BEES_002)), 0.12F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.BIRCH_BEES_002)), 0.2F),
-                // A few purple-blossom paulownias echo the bluebells
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(PAULOWNIA_TREE_KEY)), 0.08F)),
-                PlacementUtils.inlinePlaced(configured.getOrThrow(HIGHLAND_BIRCH_KEY))));
-
-        // Young hazel-like bushes
-        register(context, BLUEBELL_SHRUB, Feature.TREE, shrub(Blocks.OAK_LOG, Blocks.OAK_LEAVES));
     }
 
     // ----------------------------------------------------------------------------------------
-    // Shapes used by more than one tree
+    //  Shapes used by more than one tree
     // ----------------------------------------------------------------------------------------
+
+    /** The settings for a hand-built tree: log, leaves, base height, crown radius, bee nest chance. */
+    private static HandTreeConfiguration hand(Block log, Block leaves, int baseHeight, float radius, float beeChance) {
+        return HandTreeConfiguration.of(log, leaves, baseHeight, radius, beeChance);
+    }
+
+    /** A straight birch with a round crown. Height is base + 0 to rand. */
+    private static TreeConfiguration birch(int base, int rand, List<TreeDecorator> decorators) {
+        return new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.BIRCH_LOG),
+                new StraightTrunkPlacer(base, rand, 0),
+                BlockStateProvider.simple(Blocks.BIRCH_LEAVES),
+                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                new TwoLayersFeatureSize(1, 0, 2))
+                .decorators(decorators)
+                .ignoreVines()
+                .build();
+    }
 
     /** One log high with a low, bushy top. */
     private static TreeConfiguration shrub(Block log, Block leaves) {
@@ -303,8 +241,8 @@ final class NTConfiguredTrees {
                 .build();
     }
 
-    /** Cherry-shaped tree (myrtle, paulownia, cherry). */
-    private static TreeConfiguration blossomTree(Block log, Block leaves, float beehiveChance) {
+    /** Cherry-style tree (a Y-shaped trunk with a wide crown). */
+    private static TreeConfiguration cherry(Block log, Block leaves, float beehiveChance) {
         return new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(log),
                 new CherryTrunkPlacer(7, 1, 0, ConstantInt.of(3), ConstantInt.of(2), UniformInt.of(-2, 0), ConstantInt.of(1)),

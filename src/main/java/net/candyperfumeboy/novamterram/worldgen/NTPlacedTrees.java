@@ -21,10 +21,6 @@ import static net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures.*;
 /** Where trees and shrubs grow. The keys are listed in NTPlacedFeatures. */
 final class NTPlacedTrees {
 
-    /**
-     * Keeps new trees from sprouting right beside existing ones: skips a spot if a trunk is within
-     * two blocks, or if another tree's leaves hang close above it.
-     */
     /** The same rules plus the Bluebell Woods glade/density map. */
     private static List<PlacementModifier> withDensity(List<PlacementModifier> rules) {
         List<PlacementModifier> all = new ArrayList<>(rules);
@@ -32,6 +28,17 @@ final class NTPlacedTrees {
         return all;
     }
 
+    /** Dry ground, with trees kept apart: same as onDryGround plus the spacing rule. */
+    private static List<PlacementModifier> spacedDryGround(PlacementModifier howOften) {
+        List<PlacementModifier> all = new ArrayList<>(onDryGround(howOften));
+        all.add(all.size() - 1, spaced());   // before the biome filter
+        return all;
+    }
+
+    /**
+     * Keeps new trees from sprouting right beside existing ones: skips a spot if a trunk is within
+     * two blocks, or if another tree's leaves hang close above it.
+     */
     static PlacementModifier spaced() {
         return BlockPredicateFilter.forPredicate(BlockPredicate.not(BlockPredicate.anyOf(
                 nearby(BlockTags.LOGS, 2, 0), nearby(BlockTags.LOGS, -2, 0), nearby(BlockTags.LOGS, 0, 2), nearby(BlockTags.LOGS, 0, -2),
@@ -77,7 +84,7 @@ final class NTPlacedTrees {
                 ));
 
         register(context, MEGA_BLUE_SPRUCE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MEGA_BLUE_SPRUCE_KEY),
-                onDryGround(PlacementUtils.countExtra(6, 0.1f, 1)));
+                onDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
 
         register(context, BLUESPRUCE_TAIGA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BLUESPRUCE_TAIGA_KEY),
                 VegetationPlacements.treePlacement(PlacementUtils.countExtra(4, 0.1f, 1), NTBlocks.BLUE_SPRUCE.sapling.get()));
@@ -91,7 +98,7 @@ final class NTPlacedTrees {
 
         register(context, CYPRESS_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.CYPRESS_TREE_CONFIGURED),
                 List.of(PlacementUtils.countExtra(2, 0.1f, 1), InSquarePlacement.spread(),
-                        SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
+                        SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
 
         // Sapling survival checks for bonemeal compatibility
         register(context, ORANGE_PINE_CHECKED, configured.getOrThrow(NTConfiguredFeatures.ORANGE_AUTUMNAL_PINE),
@@ -118,6 +125,7 @@ final class NTPlacedTrees {
                         // This prevents the "merging" of different colored trees
                         SurfaceWaterDepthFilter.forMaxDepth(0),
                         BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT)),
+                        spaced(),
                         BiomeFilter.biome()
                 ));
 
@@ -178,6 +186,7 @@ final class NTPlacedTrees {
                         BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
                                 BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT),
                                 BlockPredicate.matchesBlocks(Blocks.AIR))),
+                        spaced(),
                         BiomeFilter.biome()));
 
         register(context, CHERRY_TREE_RARE_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHERRY_TREE_KEY),
@@ -189,23 +198,23 @@ final class NTPlacedTrees {
                         BiomeFilter.biome()));
 
         register(context, OLIVE_TREE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.OLIVE_TREE_KEY),
-                onDryGround(RarityFilter.onAverageOnceEvery(6)));
+                spacedDryGround(RarityFilter.onAverageOnceEvery(6)));
 
         register(context, MAQUIS_SHRUB_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MAQUIS_SHRUB_KEY),
                 onDryGround(PlacementUtils.countExtra(6, 0.1f, 1)));
 
         register(context, TEAK_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.TEAK_TREE_KEY),
-                onDryGround(RarityFilter.onAverageOnceEvery(2)));
+                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
 
         register(context, BALSA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
-                onDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
+                spacedDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
 
         register(context, MAHOGANY_SHRUB_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MAHOGANY_SHRUB_KEY),
-                onDryGround(PlacementUtils.countExtra(10, 0.1f, 2)));
+                onDryGround(PlacementUtils.countExtra(6, 0.1f, 2)));   // shrubs: fewer than before, they were very dense
 
         register(context, ANDEAN_TREE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_TREE_KEY),
                 List.of(RarityFilter.onAverageOnceEvery(9), InSquarePlacement.spread(),
-                        SurfaceWaterDepthFilter.forMaxDepth(1), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome()));
+                        SurfaceWaterDepthFilter.forMaxDepth(1), PlacementUtils.HEIGHTMAP_TOP_SOLID, spaced(), BiomeFilter.biome()));
 
         register(context, GROTTO_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GROTTO_TREE_KEY),
                 List.of(
@@ -218,6 +227,7 @@ final class NTPlacedTrees {
                                 BlockPredicate.hasSturdyFace(new BlockPos(0, -1, 0), Direction.UP),
                                 BlockPredicate.matchesBlocks(new BlockPos(0, 4, 0), Blocks.AIR),
                                 BlockPredicate.matchesBlocks(new BlockPos(0, 6, 0), Blocks.AIR))),
+                        spaced(),
                         BiomeFilter.biome()));
 
         register(context, FUNGAL_CANOPY_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FUNGAL_CANOPY_TREE),
@@ -231,6 +241,7 @@ final class NTPlacedTrees {
                         BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
                                 BlockPredicate.matchesBlocks(new BlockPos(0, 5, 0), Blocks.AIR),
                                 BlockPredicate.matchesBlocks(new BlockPos(0, 10, 0), Blocks.AIR))),
+                        spaced(),
                         BiomeFilter.biome()));
 
         // --- Bluebell Woods ---

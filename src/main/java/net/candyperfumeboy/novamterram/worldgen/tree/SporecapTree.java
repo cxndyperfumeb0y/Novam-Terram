@@ -1,4 +1,4 @@
-package net.candyperfumeboy.novamterram.worldgen.biome.features;
+package net.candyperfumeboy.novamterram.worldgen.tree;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
@@ -31,7 +31,7 @@ public class SporecapTree extends Feature<NoneFeatureConfiguration> {
         BlockPos origin = context.origin();
 
         int height = 14 + random.nextInt(5);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.TreeBuilder tree = new net.candyperfumeboy.novamterram.worldgen.biome.features.TreeBuilder(level, random, Blocks.JUNGLE_LEAVES, Blocks.FLOWERING_AZALEA_LEAVES, 0.08F);
+        TreeBuilder tree = new TreeBuilder(level, random, Blocks.JUNGLE_LEAVES, Blocks.FLOWERING_AZALEA_LEAVES, 0.08F);
 
         for (int y = 0; y <= height; y++) {
             if (!tree.canHold(origin.above(y))) {
@@ -149,7 +149,7 @@ public class SporecapTree extends Feature<NoneFeatureConfiguration> {
     }
 
     /** A mushroom-shaped crown: domed top, wide rim, hollow underside. */
-    private static void cap(net.candyperfumeboy.novamterram.worldgen.biome.features.TreeBuilder tree, BlockPos centre, double radius) {
+    private static void cap(TreeBuilder tree, BlockPos centre, double radius) {
         tree.disc(centre.above(2), radius - 3.4, 0, 1.0F);
         tree.disc(centre.above(), radius - 1.6, 0, 1.0F);
         tree.disc(centre, radius, 0, 1.0F);

@@ -2,107 +2,47 @@ package net.candyperfumeboy.novamterram.worldgen.tree;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.worldgen.NTConfiguredFeatures;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
 import java.util.Optional;
 
-public class NTTreeGrowers {
+/**
+ * What each sapling grows into. A grower picks a tree shape by its configured-feature key
+ * (the keys live in NTConfiguredFeatures; the shapes are in NTConfiguredTrees).
+ */
+public final class NTTreeGrowers {
+    private NTTreeGrowers() {}
 
-    // BLUE SPRUCE: Regular Taiga tree, with a Mega variant for 2x2
-    public static final TreeGrower BLUE_SPRUCE = new TreeGrower(
-            NovamTerram.MOD_ID + ":blue_spruce",
-            Optional.of(NTConfiguredFeatures.MEGA_BLUE_SPRUCE_KEY),
-            Optional.of(NTConfiguredFeatures.BLUESPRUCE_TAIGA_KEY),
-            Optional.empty()
-    );
+    // ---- Single trees (one sapling grows one shape) ----
+    public static final TreeGrower TEAK = single("teak", NTConfiguredFeatures.TEAK_TREE_KEY);
+    public static final TreeGrower BALSA = single("balsa", NTConfiguredFeatures.BALSA_TREE_KEY);
+    public static final TreeGrower MAHOGANY = single("mahogany", NTConfiguredFeatures.MAHOGANY_SHRUB_KEY);
+    public static final TreeGrower ASPEN = single("aspen", NTConfiguredFeatures.SILVER_ASPEN_KEY);
+    public static final TreeGrower OLIVE = single("olive", NTConfiguredFeatures.OLIVE_TREE_KEY);
+    public static final TreeGrower PAULOWNIA = single("paulownia", NTConfiguredFeatures.PAULOWNIA_TREE_KEY);
 
-    // TEAK
-    public static final TreeGrower TEAK = new TreeGrower(
-            NovamTerram.MOD_ID + ":teak",
-            Optional.empty(),
-            Optional.of(NTConfiguredFeatures.TEAK_TREE_KEY),
-            Optional.empty()
-    );
+    // ---- Flowering myrtles ----
+    public static final TreeGrower WHITE_MYRTLE = single("white_myrtle", NTConfiguredFeatures.WHITE_MYRTLE_TREE_KEY);
+    public static final TreeGrower RED_MYRTLE = single("red_myrtle", NTConfiguredFeatures.RED_MYRTLE_TREE_KEY);
+    public static final TreeGrower PURPLE_MYRTLE = single("purple_myrtle", NTConfiguredFeatures.PURPLE_MYRTLE_TREE_KEY);
 
-    // BALSA
-    public static final TreeGrower BALSA = new TreeGrower(
-            NovamTerram.MOD_ID + ":balsa",
-            Optional.empty(),
-            Optional.of(NTConfiguredFeatures.BALSA_TREE_KEY),
-            Optional.empty()
-    );
+    // ---- Trees with a big 2x2 version ----
+    /** Blue spruce: a regular taiga tree, or a giant one from four saplings in a square. */
+    public static final TreeGrower BLUE_SPRUCE = withMega("blue_spruce",
+            NTConfiguredFeatures.MEGA_BLUE_SPRUCE_KEY, NTConfiguredFeatures.BLUESPRUCE_TAIGA_KEY);
+    /** The autumnal pines grow a tall pine from four saplings, or a small one from one. */
+    public static final TreeGrower ORANGE_AUTUMNAL_PINE = withMega("orange_autumnal_pine",
+            NTConfiguredFeatures.ORANGE_AUTUMNAL_PINE, NTConfiguredFeatures.SMALL_ORANGE_PINE);
+    public static final TreeGrower YELLOW_AUTUMNAL_PINE = withMega("yellow_autumnal_pine",
+            NTConfiguredFeatures.YELLOW_AUTUMNAL_PINE, NTConfiguredFeatures.SMALL_YELLOW_PINE);
 
-    // MAHOGANY
-    public static final TreeGrower MAHOGANY = new TreeGrower(
-            NovamTerram.MOD_ID + ":mahogany",
-            Optional.empty(),
-            Optional.of(NTConfiguredFeatures.MAHOGANY_SHRUB_KEY),
-            Optional.empty()
-    );
+    private static TreeGrower single(String name, ResourceKey<ConfiguredFeature<?, ?>> tree) {
+        return new TreeGrower(NovamTerram.MOD_ID + ":" + name, Optional.empty(), Optional.of(tree), Optional.empty());
+    }
 
-    // ASPEN
-    public static final TreeGrower ASPEN = new TreeGrower(
-            NovamTerram.MOD_ID + ":aspen",
-            Optional.empty(),
-            Optional.of(NTConfiguredFeatures.SILVER_ASPEN_KEY),
-            Optional.empty()
-    );
-
-    // OLIVE
-    public static final TreeGrower OLIVE = new TreeGrower(
-            NovamTerram.MOD_ID + ":olive",
-            Optional.empty(),
-            Optional.of(NTConfiguredFeatures.OLIVE_TREE_KEY),
-            Optional.empty()
-    );
-
-    // ORANGE AUTUMNAL PINE
-    public static final TreeGrower ORANGE_AUTUMNAL_PINE = new TreeGrower(
-            NovamTerram.MOD_ID + ":orange_autumnal_pine",
-            Optional.of(NTConfiguredFeatures.ORANGE_AUTUMNAL_PINE),
-            Optional.of(NTConfiguredFeatures.SMALL_ORANGE_PINE),
-            Optional.empty()
-    );
-
-    // YELLOW AUTUMNAL PINE
-    public static final TreeGrower YELLOW_AUTUMNAL_PINE = new TreeGrower(
-            NovamTerram.MOD_ID + ":yellow_autumnal_pine",
-            Optional.of(NTConfiguredFeatures.YELLOW_AUTUMNAL_PINE),
-            Optional.of(NTConfiguredFeatures.SMALL_YELLOW_PINE),
-            Optional.empty()
-    );
-
-    // PAULOWNIA
-    public static final TreeGrower PAULOWNIA = new TreeGrower(
-            NovamTerram.MOD_ID + ":paulownia",
-            Optional.empty(),
-            Optional.of(NTConfiguredFeatures.PAULOWNIA_TREE_KEY),
-            Optional.empty()
-    );
-
-    // --- NEW: FLOWERING MYRTLE TRIO ---
-
-    // WHITE MYRTLE
-    public static final TreeGrower WHITE_MYRTLE = new TreeGrower(
-            NovamTerram.MOD_ID + ":white_myrtle",
-            Optional.empty(),
-            Optional.of(NTConfiguredFeatures.WHITE_MYRTLE_TREE_KEY),
-            Optional.empty()
-    );
-
-    // RED MYRTLE
-    public static final TreeGrower RED_MYRTLE = new TreeGrower(
-            NovamTerram.MOD_ID + ":red_myrtle",
-            Optional.empty(),
-            Optional.of(NTConfiguredFeatures.RED_MYRTLE_TREE_KEY),
-            Optional.empty()
-    );
-
-    // PURPLE MYRTLE
-    public static final TreeGrower PURPLE_MYRTLE = new TreeGrower(
-            NovamTerram.MOD_ID + ":purple_myrtle",
-            Optional.empty(),
-            Optional.of(NTConfiguredFeatures.PURPLE_MYRTLE_TREE_KEY),
-            Optional.empty()
-    );
+    private static TreeGrower withMega(String name, ResourceKey<ConfiguredFeature<?, ?>> mega, ResourceKey<ConfiguredFeature<?, ?>> tree) {
+        return new TreeGrower(NovamTerram.MOD_ID + ":" + name, Optional.of(mega), Optional.of(tree), Optional.empty());
+    }
 }

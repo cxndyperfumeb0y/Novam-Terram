@@ -2,6 +2,7 @@ package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.*;
+import net.candyperfumeboy.novamterram.worldgen.tree.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
@@ -30,11 +31,24 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, GiantBones> GIANT_BONES =
             FEATURES.register("giant_bones", () -> new GiantBones(NoneFeatureConfiguration.CODEC));
 
+    // Hand-built trees (see worldgen/tree)
     public static final DeferredHolder<Feature<?>, CalderaBanyan> CALDERA_BANYAN =
             FEATURES.register("caldera_banyan", () -> new CalderaBanyan(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, SporecapTree> SPORECAP_TREE =
             FEATURES.register("sporecap_tree", () -> new SporecapTree(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, PaulowniaTree> PAULOWNIA_TREE =
+            FEATURES.register("paulownia_tree", () -> new PaulowniaTree(HandTreeConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, MyrtleTree> MYRTLE_TREE =
+            FEATURES.register("myrtle_tree", () -> new MyrtleTree(HandTreeConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, OliveTree> OLIVE_TREE =
+            FEATURES.register("olive_tree", () -> new OliveTree(HandTreeConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, CanopyTree> CANOPY_TREE =
+            FEATURES.register("canopy_tree", () -> new CanopyTree(HandTreeConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, Cairn> CAIRN =
             FEATURES.register("cairn", () -> new Cairn(NoneFeatureConfiguration.CODEC));

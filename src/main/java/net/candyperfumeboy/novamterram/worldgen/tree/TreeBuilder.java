@@ -1,15 +1,17 @@
-package net.candyperfumeboy.novamterram.worldgen.biome.features;
+package net.candyperfumeboy.novamterram.worldgen.tree;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.VineBlock;
+import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
@@ -24,7 +26,7 @@ import java.util.Set;
  * Shared tools for the hand-built trees. Logs go straight into the world; leaves are collected and written
  * last, each with its correct "distance from a log", so cutting the trunk down makes them decay like vanilla leaves.
  */
-final class TreeBuilder {
+public final class TreeBuilder {
     final WorldGenLevel level;
     final RandomSource random;
     private final Map<BlockPos, BlockState> leaves = new HashMap<>();
@@ -99,6 +101,56 @@ final class TreeBuilder {
         }
     }
 
+
+    /** An egg-shaped clump of leaves. rx/ry/rz are the radii in blocks. */
+    void blob(BlockPos centre, double rx, double ry, double rz, float chance) {
+        int mx = (int) Math.ceil(rx + 1), my = (int) Math.ceil(ry + 1), mz = (int) Math.ceil(rz + 1);
+        for (int dx = -mx; dx <= mx; dx++) {
+            for (int dy = -my; dy <= my; dy++) {
+                for (int dz = -mz; dz <= mz; dz++) {
+                    double d = (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry) + (dz * dz) / (rz * rz);
+                    if (d <= 1.0 + (random.nextDouble() - 0.5) * 0.4 && random.nextFloat() < chance) {
+                        leaf(centre.offset(dx, dy, dz));
+                    }
+                }
+            }
+        }
+    }
+
+    /** Where leaves have been planned (for placing fruit and the like after finish()). */
+    Set<BlockPos> leafPositions() {
+        return leaves.keySet();
+    }
+
+    /** A bee nest on the side of the trunk, with a few bees at home. */
+    void beeNest(BlockPos trunk, Direction side) {
+        BlockPos p = trunk.relative(side);
+        if (!level.isEmptyBlock(p)) {
+            return;
+        }
+        level.setBlock(p, Blocks.BEE_NEST.defaultBlockState().setValue(BeehiveBlock.FACING, side), 2);
+        if (level.getBlockEntity(p) instanceof BeehiveBlockEntity hive) {
+            for (int i = 2 + random.nextInt(2); i > 0; i--) {
+                hive.storeBee(BeehiveBlockEntity.Occupant.create(random.nextInt(599)));
+            }
+        }
+    }
+
+    /** Short hanging clusters of the tree's own leaves (flower panicles, fruit-heavy twigs). */
+    void hangLeaves(BlockPos leaf, Block block, int length) {
+        for (int i = 0; i < length; i++) {
+            BlockPos p = leaf.below(i + 1);
+            if (!level.isEmptyBlock(p)) {
+                return;
+            }
+            BlockState s = block.defaultBlockState();
+            if (s.hasProperty(LeavesBlock.DISTANCE) && s.hasProperty(LeavesBlock.PERSISTENT)) {
+                s = s.setValue(LeavesBlock.DISTANCE, Math.min(7, i + 2)).setValue(LeavesBlock.PERSISTENT, true);
+            }
+            level.setBlock(p, s, 2);
+        }
+    }
+
     /** Writes the leaves, working out how far each one is from a log. */
     void finish() {
         Map<BlockPos, Integer> distance = new HashMap<>();
@@ -123,7 +175,10 @@ final class TreeBuilder {
         }
         for (Map.Entry<BlockPos, BlockState> e : leaves.entrySet()) {
             int d = distance.getOrDefault(e.getKey(), 7);
-            BlockState s = e.getValue().setValue(LeavesBlock.DISTANCE, Math.min(d, 7)).setValue(LeavesBlock.PERSISTENT, d > 6);
+            BlockState s = e.getValue();
+            if (s.hasProperty(LeavesBlock.DISTANCE) && s.hasProperty(LeavesBlock.PERSISTENT)) {
+                s = s.setValue(LeavesBlock.DISTANCE, Math.min(d, 7)).setValue(LeavesBlock.PERSISTENT, d > 6);
+            }
             level.setBlock(e.getKey(), s, 2);
         }
     }

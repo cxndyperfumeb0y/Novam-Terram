@@ -19,27 +19,17 @@ public class NTTreePlacers {
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<CypressTrunkPlacer>> CYPRESS_TRUNK_PLACER =
             TRUNK_PLACERS.register("cypress_trunk_placer", () -> new TrunkPlacerType<>(CypressTrunkPlacer.CODEC));
 
-    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<MyrtleTrunkPlacer>> MYRTLE_TRUNK_PLACER =
-            TRUNK_PLACERS.register("myrtle_trunk_placer", () -> new TrunkPlacerType<>(MyrtleTrunkPlacer.CODEC));
-
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<KinkedPineTrunkPlacer>> KINKED_PINE_TRUNK_PLACER =
             TRUNK_PLACERS.register("kinked_pine_trunk_placer", () -> new TrunkPlacerType<>(KinkedPineTrunkPlacer.CODEC));
 
-    // NEW: Ancient Oak Trunk
+    // Ancient Oak
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<AncientOakTrunkPlacer>> ANCIENT_OAK_TRUNK_PLACER =
             TRUNK_PLACERS.register("ancient_oak_trunk_placer", () -> new TrunkPlacerType<>(AncientOakTrunkPlacer.CODEC));
 
-    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<FungalReachTrunkPlacer>> FUNGAL_REACH_TRUNK_PLACER =
-            TRUNK_PLACERS.register("fungal_reach_trunk_placer", () -> new TrunkPlacerType<>(FungalReachTrunkPlacer.CODEC));
-
     // --- FOLIAGE ---
-    public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<MyrtleFoliagePlacer>> MYRTLE_FOLIAGE_PLACER =
-            FOLIAGE_PLACERS.register("myrtle_foliage_placer", () -> new FoliagePlacerType<>(MyrtleFoliagePlacer.CODEC));
-
     public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<KinkedFoliagePlacer>> KINKED_FOLIAGE_PLACER =
             FOLIAGE_PLACERS.register("kinked_foliage_placer", () -> new FoliagePlacerType<>(KinkedFoliagePlacer.CODEC));
 
-    // NEW: Ancient Oak Foliage
     public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<AncientOakFoliagePlacer>> ANCIENT_OAK_FOLIAGE_PLACER =
             FOLIAGE_PLACERS.register("ancient_oak_foliage_placer", () -> new FoliagePlacerType<>(AncientOakFoliagePlacer.CODEC));
 

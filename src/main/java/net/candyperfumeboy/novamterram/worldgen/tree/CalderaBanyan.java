@@ -1,4 +1,4 @@
-package net.candyperfumeboy.novamterram.worldgen.biome.features;
+package net.candyperfumeboy.novamterram.worldgen.tree;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
@@ -106,7 +106,7 @@ public class CalderaBanyan extends Feature<NoneFeatureConfiguration> {
     }
 
     /** A wide, flat canopy: thick on top, with a hollow underside whose rim droops. */
-    private static void umbrella(net.candyperfumeboy.novamterram.worldgen.biome.features.TreeBuilder tree, BlockPos centre, double radius) {
+    private static void umbrella(TreeBuilder tree, BlockPos centre, double radius) {
         tree.disc(centre.above(), radius - 1.2, 0, 0.95F);
         tree.disc(centre, radius, 0, 1.0F);
         tree.disc(centre.below(), radius, radius - 1.6, 0.6F);
