@@ -170,6 +170,8 @@ final class NTConfiguredTerrain {
         // Bluebell Woods: the flower floor and the ancient oak with its fairy ring (see biome/features)
         register(context, BLUEBELL_FLOOR, NTFeatures.BLUEBELL_FLOOR.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, GREAT_OAK_RING, NTFeatures.GREAT_OAK_RING.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, BLUEBELL_POND, NTFeatures.BLUEBELL_POND.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, BLUEBELL_RUIN, NTFeatures.BLUEBELL_RUIN.get(), NoneFeatureConfiguration.INSTANCE);
     }
 
     /** A 3 block birch log lying in this direction, only where all of it has soil underneath. */

@@ -510,12 +510,16 @@ public class NTBiomeFactory {
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
-        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.BLUEBELL_BOULDER_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS,
+                NTPlacedFeatures.BLUEBELL_BOULDER_PLACED,
+                NTPlacedFeatures.BLUEBELL_POND_PLACED,
+                NTPlacedFeatures.BLUEBELL_RUIN_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.GREAT_OAK_RING_PLACED,   // first, so the big oak gets its space
                 NTPlacedFeatures.BLUEBELL_TREES_PLACED,
                 NTPlacedFeatures.BLUEBELL_SHRUBS_PLACED,
-                NTPlacedFeatures.BLUEBELL_FALLEN_LOG_PLACED);
+                NTPlacedFeatures.BLUEBELL_FALLEN_LOG_PLACED,
+                NTPlacedFeatures.FLORAL_FAIRY_RING_PLACED);   // mushroom fairy rings dotted through the woods
         // After everything else, so the flowers grow around the trees, rocks and logs
         add(gen, Decoration.TOP_LAYER_MODIFICATION, NTPlacedFeatures.BLUEBELL_FLOOR_PLACED);
 
@@ -525,7 +529,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 3, 1, 2); // a rare, lucky sighting
 
         return biome(climate(true, 0.6f, 0.6f),
-                colors(0x3F8FE4, 0x0A2A4A, 0xC4D4FF, 0x8DB6FF, 0x6FBF4A, 0x8FD058)
+                colors(0x3F8FE4, 0x0A2A4A, 0xDCE4F0, 0x9DBFF0, 0x5CA83A, 0x6DB83F)
                         .ambientParticle(new AmbientParticleSettings(ParticleTypes.SPORE_BLOSSOM_AIR, 0.002f))
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_FLOWER_FOREST)),
                 spawns, gen);

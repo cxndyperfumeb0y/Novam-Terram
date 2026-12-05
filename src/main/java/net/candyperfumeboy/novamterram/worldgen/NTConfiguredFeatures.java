@@ -132,6 +132,8 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUEBELL_FALLEN_LOG = registerKey("bluebell_fallen_log");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUEBELL_FLOOR = registerKey("bluebell_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GREAT_OAK_RING = registerKey("great_oak_ring");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLUEBELL_POND = registerKey("bluebell_pond");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLUEBELL_RUIN = registerKey("bluebell_ruin");
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         NTConfiguredTrees.bootstrap(context);

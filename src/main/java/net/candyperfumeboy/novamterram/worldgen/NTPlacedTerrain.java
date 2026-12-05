@@ -125,6 +125,12 @@ final class NTPlacedTerrain {
                         HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
                         BiomeFilter.biome()));
 
+        register(context, BLUEBELL_POND_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_POND),
+                onGround(RarityFilter.onAverageOnceEvery(9)));
+
+        register(context, BLUEBELL_RUIN_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_RUIN),
+                onGround(RarityFilter.onAverageOnceEvery(40)));
+
         // No placement rules on purpose: the feature itself walks over every block of the chunk
         register(context, BLUEBELL_FLOOR_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_FLOOR),
                 List.of());

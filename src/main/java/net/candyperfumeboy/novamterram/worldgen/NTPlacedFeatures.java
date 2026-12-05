@@ -182,6 +182,8 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> BLUEBELL_BOULDER_PLACED = registerKey("bluebell_boulder_placed");
     public static final ResourceKey<PlacedFeature> BLUEBELL_FLOOR_PLACED = registerKey("bluebell_floor_placed");
     public static final ResourceKey<PlacedFeature> GREAT_OAK_RING_PLACED = registerKey("great_oak_ring_placed");
+    public static final ResourceKey<PlacedFeature> BLUEBELL_POND_PLACED = registerKey("bluebell_pond_placed");
+    public static final ResourceKey<PlacedFeature> BLUEBELL_RUIN_PLACED = registerKey("bluebell_ruin_placed");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         NTPlacedTrees.bootstrap(context);

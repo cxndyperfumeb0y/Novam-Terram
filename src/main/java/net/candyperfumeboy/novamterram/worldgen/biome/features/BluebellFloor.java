@@ -30,10 +30,10 @@ public class BluebellFloor extends Feature<NoneFeatureConfiguration> {
     // ---- Numbers you can play with ----
     private static final double PATH_SIZE = 48;     // bigger = longer, lazier paths
     private static final double PATH_WIDTH = 0.07;  // bigger = wider paths
-    private static final double DRIFT_SIZE = 28;    // bigger = bigger bluebell drifts
-    private static final double DRIFT_CUTOFF = -0.2; // lower = more of the woods covered in bluebells
+    private static final double DRIFT_SIZE = 16;    // bigger = bigger bluebell drifts
+    private static final double DRIFT_CUTOFF = 0.15; // lower = more of the woods covered in bluebells
     private static final double PURPLE_SIZE = 18;
-    private static final double PURPLE_CUTOFF = 0.6; // lower = more purple pockets
+    private static final double PURPLE_CUTOFF = 0.65; // lower = more purple pockets
 
     public BluebellFloor(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -70,7 +70,7 @@ public class BluebellFloor extends Feature<NoneFeatureConfiguration> {
                 boolean onPath = Math.abs(paths.getValue(x / PATH_SIZE, z / PATH_SIZE)) < PATH_WIDTH;
                 // The second, small noise gives the drifts ragged edges
                 double drift = drifts.getValue(x / DRIFT_SIZE, z / DRIFT_SIZE)
-                        + 0.25 * drifts.getValue(x / 6.0, z / 6.0);
+                        + 0.3 * drifts.getValue(x / 5.0, z / 5.0);
 
                 if (onPath) {
                     pathPlant(level, random, pos);
@@ -88,11 +88,11 @@ public class BluebellFloor extends Feature<NoneFeatureConfiguration> {
     /** @param depth how far inside the drift we are; edges are thinner than the middle */
     private void bluebells(WorldGenLevel level, RandomSource random, BlockPos pos, double depth, boolean purple) {
         float roll = random.nextFloat();
-        float clusterChance = depth < 0.15 ? 0.35F : 0.7F;
+        float clusterChance = depth < 0.15 ? 0.2F : 0.45F;
 
         if (roll < clusterChance) {
             Block cluster = purple ? NTBlocks.PURPLE_BLUEBELL_CLUSTER.get() : NTBlocks.BLUEBELL_CLUSTER.get();
-            int amount = depth < 0.15 ? 1 + random.nextInt(2) : 2 + random.nextInt(3);
+            int amount = depth < 0.15 ? 1 : 1 + random.nextInt(3);
             level.setBlock(pos, cluster.defaultBlockState()
                     .setValue(PinkPetalsBlock.AMOUNT, amount)
                     .setValue(PinkPetalsBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(random)), 2);

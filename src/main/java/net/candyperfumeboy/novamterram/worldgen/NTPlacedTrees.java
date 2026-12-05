@@ -12,12 +12,41 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.*;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.BluebellWoods;
+import java.util.ArrayList;
 import java.util.List;
 
 import static net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures.*;
 
 /** Where trees and shrubs grow. The keys are listed in NTPlacedFeatures. */
 final class NTPlacedTrees {
+
+    /**
+     * Keeps new trees from sprouting right beside existing ones: skips a spot if a trunk is within
+     * two blocks, or if another tree's leaves hang close above it.
+     */
+    /** The same rules plus the Bluebell Woods glade/density map. */
+    private static List<PlacementModifier> withDensity(List<PlacementModifier> rules) {
+        List<PlacementModifier> all = new ArrayList<>(rules);
+        all.add(BluebellWoods.DensityFilter.INSTANCE);
+        return all;
+    }
+
+    static PlacementModifier spaced() {
+        return BlockPredicateFilter.forPredicate(BlockPredicate.not(BlockPredicate.anyOf(
+                nearby(BlockTags.LOGS, 2, 0), nearby(BlockTags.LOGS, -2, 0), nearby(BlockTags.LOGS, 0, 2), nearby(BlockTags.LOGS, 0, -2),
+                nearby(BlockTags.LOGS, 1, 1), nearby(BlockTags.LOGS, -1, -1), nearby(BlockTags.LOGS, 1, -1), nearby(BlockTags.LOGS, -1, 1),
+                nearby(BlockTags.LEAVES, 0, 0, 4), nearby(BlockTags.LEAVES, 2, 0, 4), nearby(BlockTags.LEAVES, -2, 0, 4),
+                nearby(BlockTags.LEAVES, 0, 2, 4), nearby(BlockTags.LEAVES, 0, -2, 4))));
+    }
+
+    private static BlockPredicate nearby(net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> tag, int dx, int dz) {
+        return nearby(tag, dx, dz, 1);
+    }
+
+    private static BlockPredicate nearby(net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> tag, int dx, int dz, int dy) {
+        return BlockPredicate.matchesTag(new BlockPos(dx, dy, dz), tag);
+    }
     static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
 
@@ -35,7 +64,7 @@ final class NTPlacedTrees {
 
         register(context, REVAMPED_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_TREE_SELECTOR),
                 List.of(
-                        PlacementUtils.countExtra(8, 0.1f, 1), // Bumped to 10 for a denser "Revamped" look
+                        PlacementUtils.countExtra(5, 0.1f, 1), // fewer attempts; spaced() below stops them bunching up
                         InSquarePlacement.spread(),
                         // 1. First, find the top solid block
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
@@ -43,6 +72,7 @@ final class NTPlacedTrees {
                         SurfaceWaterDepthFilter.forMaxDepth(0),
                         // 3. Finally, check if that specific surface block is Dirt
                         BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT)),
+                        spaced(),
                         BiomeFilter.biome()
                 ));
 
@@ -211,12 +241,14 @@ final class NTPlacedTrees {
                         BiomeFilter.biome()));
 
         register(context, BLUEBELL_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_TREES),
-                List.of(PlacementUtils.countExtra(6, 0.1f, 1), InSquarePlacement.spread(),
+                List.of(PlacementUtils.countExtra(9, 0.1f, 1), InSquarePlacement.spread(),
+                        BluebellWoods.DensityFilter.INSTANCE, // glades and open stretches: see BluebellWoods.Zones
                         SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
                         PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING),
+                        spaced(),
                         BiomeFilter.biome()));
 
         register(context, BLUEBELL_SHRUBS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_SHRUB),
-                onDryGround(RarityFilter.onAverageOnceEvery(2)));
+                withDensity(onDryGround(RarityFilter.onAverageOnceEvery(2))));
     }
 }
