@@ -1,0 +1,50 @@
+{
+  "type": "novamterram:natural_arch",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "novamterram:amber_sandstone"
+          },
+          "weight": 46
+        },
+        {
+          "data": {
+            "Name": "minecraft:red_sandstone"
+          },
+          "weight": 20
+        },
+        {
+          "data": {
+            "Name": "minecraft:orange_terracotta"
+          },
+          "weight": 13
+        },
+        {
+          "data": {
+            "Name": "minecraft:terracotta"
+          },
+          "weight": 13
+        },
+        {
+          "data": {
+            "Name": "minecraft:copper_ore"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "minecraft:gold_ore"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "foundation": 10,
+    "max_height": 14,
+    "min_height": 9,
+    "radius_ratio": 0.22
+  }
+}
