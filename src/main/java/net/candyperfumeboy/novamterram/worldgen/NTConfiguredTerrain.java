@@ -203,6 +203,17 @@ final class NTConfiguredTerrain {
                                 .add(Blocks.FERN.defaultBlockState(), 30)
                                 .add(Blocks.DEAD_BUSH.defaultBlockState(), 30))))));
 
+        // Cloud Forest floor: thick ferns and tall ferns, a little grass, and the odd orchid
+        register(context, CLOUD_UNDERGROWTH_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3,
+                PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(
+                        SimpleWeightedRandomList.<BlockState>builder()
+                                .add(Blocks.FERN.defaultBlockState(), 46)
+                                .add(Blocks.LARGE_FERN.defaultBlockState(), 22)
+                                .add(Blocks.SHORT_GRASS.defaultBlockState(), 14)
+                                .add(Blocks.MOSS_CARPET.defaultBlockState(), 10)
+                                .add(Blocks.BLUE_ORCHID.defaultBlockState(), 5)
+                                .add(Blocks.RED_MUSHROOM.defaultBlockState(), 3))))));
+
         // Copper and gold showing in the sandstone, cliffs and bands
         RuleTest warmRock = new BlockMatchTest(NTBlocks.AMBER_SANDSTONE.get());
         RuleTest redRock = new BlockMatchTest(Blocks.RED_SANDSTONE);

@@ -146,6 +146,9 @@ final class NTPlacedTerrain {
         register(context, AMBER_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_SCRUB_KEY),
                 onSurface(CountPlacement.of(4)));
 
+        register(context, CLOUD_UNDERGROWTH_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_UNDERGROWTH_KEY),
+                onSurface(CountPlacement.of(8)));
+
         // Ore pockets start 1 to 4 blocks under the surface so some of them show in cliffs and dune troughs
         register(context, AMBER_COPPER_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_COPPER_KEY),
                 List.of(CountPlacement.of(8), InSquarePlacement.spread(),

@@ -209,6 +209,12 @@ final class NTPlacedTrees {
         register(context, BALSA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
                 spacedDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
 
+        // Cloud Forest: a few huge mahogany giants, with slim balsa trees filling in beneath them
+        register(context, CLOUD_GIANT_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_GIANT_TREE_KEY),
+                spacedDryGround(PlacementUtils.countExtra(1, 0.2f, 1)));
+        register(context, CLOUD_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
+                spacedDryGround(PlacementUtils.countExtra(5, 0.1f, 1)));
+
         register(context, MAHOGANY_SHRUB_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MAHOGANY_SHRUB_KEY),
                 onDryGround(PlacementUtils.countExtra(6, 0.1f, 2)));   // shrubs: fewer than before, they were very dense
 

@@ -2,7 +2,7 @@ package net.candyperfumeboy.novamterram.worldgen.biome.features;
 
 import com.mojang.serialization.Codec;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
-import net.candyperfumeboy.novamterram.entities.custom.SpectacledBearEntity;
+import net.candyperfumeboy.novamterram.entities.custom.bears.SpectacledBearEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;

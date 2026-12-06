@@ -2,7 +2,7 @@ package net.candyperfumeboy.novamterram.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.candyperfumeboy.novamterram.entities.custom.SongbirdEntity;
+import net.candyperfumeboy.novamterram.entities.custom.songbird.SongbirdEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.Parrot;
 import net.minecraft.world.level.Level;

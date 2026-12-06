@@ -156,48 +156,62 @@ public final class BluebellWoods {
             WorldGenLevel level = context.level();
             RandomSource random = context.random();
             BlockPos corner = context.origin();
-
-            SimplexNoise paths = Zones.paths(level.getSeed());
-            SimplexNoise drifts = Zones.drifts(level.getSeed());
-            SimplexNoise purples = Zones.purples(level.getSeed());
             long seed = level.getSeed();
 
+            SimplexNoise paths = Zones.paths(seed);
+            SimplexNoise drifts = Zones.drifts(seed);
+            SimplexNoise purples = Zones.purples(seed);
+
+            // Biomes are stored in 4x4 blocks, so ask once per 4x4 square instead of once per block.
+            // 0 = not asked yet, 1 = Bluebell Woods, 2 = something else.
+            byte[] woods = new byte[16];
+
             BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+            BlockPos.MutableBlockPos side = new BlockPos.MutableBlockPos();
             for (int dx = 0; dx < 16; dx++) {
                 for (int dz = 0; dz < 16; dz++) {
                     int x = corner.getX() + dx;
                     int z = corner.getZ() + dz;
                     pos.set(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
 
-                    // Only empty spots on soil, and only inside Bluebell Woods
-                    if (!level.isEmptyBlock(pos)
-                            || !level.getBlockState(pos.below()).is(BlockTags.DIRT)
-                            || !level.getBiome(pos).is(NTBiomes.BLUEBELL_WOODS)) {
+                    // Cheap checks first: an empty spot on soil
+                    if (!level.isEmptyBlock(pos) || !level.getBlockState(pos.below()).is(BlockTags.DIRT)) {
+                        continue;
+                    }
+                    int square = (dx >> 2) * 4 + (dz >> 2);
+                    if (woods[square] == 0) {
+                        woods[square] = (byte) (level.getBiome(pos).is(NTBiomes.BLUEBELL_WOODS) ? 1 : 2);
+                    }
+                    if (woods[square] != 1) {
                         continue;
                     }
 
-                    if (mushroomBesideLog(level, random, pos) || mossBesideStone(level, random, pos)) {
+                    if (besideLogOrStone(level, random, pos, side)) {
                         continue;
                     }
 
+                    // Noise is only sampled for the layers that are actually reached
                     double glade = Zones.glade(seed, x, z);
-
-                    boolean onPath = Math.abs(paths.getValue(x / PATH_SIZE, z / PATH_SIZE)) < PATH_WIDTH;
+                    if (glade > Zones.GLADE_CUTOFF) {
+                        // Sunny clearing: a thick carpet of bluebells, with more purple pockets
+                        double purpleness = purples.getValue(x / PURPLE_SIZE, z / PURPLE_SIZE);
+                        bluebells(level, random, pos, glade - Zones.GLADE_CUTOFF, purpleness > PURPLE_CUTOFF - 0.2, true);
+                        continue;
+                    }
+                    if (Math.abs(paths.getValue(x / PATH_SIZE, z / PATH_SIZE)) < PATH_WIDTH) {
+                        pathPlant(level, random, pos);
+                        continue;
+                    }
                     // The second, small noise gives the drifts ragged edges
                     double drift = drifts.getValue(x / DRIFT_SIZE, z / DRIFT_SIZE)
                             + 0.3 * drifts.getValue(x / 5.0, z / 5.0);
-
-                    double purpleness = purples.getValue(x / PURPLE_SIZE, z / PURPLE_SIZE);
-                    double moss = Zones.moss(seed, x, z);
-
-                    if (glade > Zones.GLADE_CUTOFF) {
-                        // Sunny clearing: a thick carpet of bluebells, with more purple pockets
-                        bluebells(level, random, pos, glade - Zones.GLADE_CUTOFF, purpleness > PURPLE_CUTOFF - 0.2, true);
-                    } else if (onPath) {
-                        pathPlant(level, random, pos);
-                    } else if (drift > DRIFT_CUTOFF) {
+                    if (drift > DRIFT_CUTOFF) {
+                        double purpleness = purples.getValue(x / PURPLE_SIZE, z / PURPLE_SIZE);
                         bluebells(level, random, pos, drift - DRIFT_CUTOFF, purpleness > PURPLE_CUTOFF, false);
-                    } else if (moss > MOSS_CUTOFF) {
+                        continue;
+                    }
+                    double moss = Zones.moss(seed, x, z);
+                    if (moss > MOSS_CUTOFF) {
                         mossPatch(level, random, pos, moss - MOSS_CUTOFF);
                     } else {
                         gapPlant(level, random, pos, Zones.pools(seed, x, z) > POOL_CUTOFF);
@@ -245,22 +259,6 @@ public final class BluebellWoods {
             }
         }
 
-        /** Moss creeps up around the boulders and fallen logs. */
-        private boolean mossBesideStone(WorldGenLevel level, RandomSource random, BlockPos pos) {
-            for (Direction side : Direction.Plane.HORIZONTAL) {
-                BlockState next = level.getBlockState(pos.relative(side));
-                if (next.is(Blocks.MOSSY_COBBLESTONE) || next.is(BlockTags.LOGS)) {
-                    if (random.nextFloat() >= 0.4F) {
-                        return false;
-                    }
-                    level.setBlock(pos.below(), Blocks.MOSS_BLOCK.defaultBlockState(), 2);
-                    level.setBlock(pos, Blocks.MOSS_CARPET.defaultBlockState(), 2);
-                    return true;
-                }
-            }
-            return false;
-        }
-
         private void pathPlant(WorldGenLevel level, RandomSource random, BlockPos pos) {
             float roll = random.nextFloat();
             if (roll < 0.12F) {
@@ -296,18 +294,34 @@ public final class BluebellWoods {
             }
         }
 
-        /** A few mushrooms along fallen birch logs. They get podzol so they don't pop off in daylight. */
-        private boolean mushroomBesideLog(WorldGenLevel level, RandomSource random, BlockPos pos) {
-            for (Direction side : Direction.Plane.HORIZONTAL) {
-                BlockState next = level.getBlockState(pos.relative(side));
+        /**
+         * Looks at the four neighbours once. Fallen birch logs get a few mushrooms (on podzol so they
+         * survive daylight), and moss creeps up around boulders and logs. True if this spot was used.
+         */
+        private boolean besideLogOrStone(WorldGenLevel level, RandomSource random, BlockPos pos, BlockPos.MutableBlockPos side) {
+            boolean birchLog = false;
+            boolean mossy = false;
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                BlockState next = level.getBlockState(side.setWithOffset(pos, direction));
                 if (next.is(Blocks.BIRCH_LOG) && next.getValue(RotatedPillarBlock.AXIS).isHorizontal()) {
-                    if (random.nextFloat() >= 0.2F) {
-                        return false;
-                    }
-                    level.setBlock(pos.below(), Blocks.PODZOL.defaultBlockState(), 2);
-                    level.setBlock(pos, (random.nextInt(3) == 0 ? Blocks.RED_MUSHROOM : Blocks.BROWN_MUSHROOM).defaultBlockState(), 2);
-                    return true;
+                    birchLog = true;
                 }
+                if (next.is(Blocks.MOSSY_COBBLESTONE) || next.is(BlockTags.LOGS)) {
+                    mossy = true;
+                }
+            }
+            if (!birchLog && !mossy) {
+                return false;
+            }
+            if (birchLog && random.nextFloat() < 0.2F) {
+                level.setBlock(pos.below(), Blocks.PODZOL.defaultBlockState(), 2);
+                level.setBlock(pos, (random.nextInt(3) == 0 ? Blocks.RED_MUSHROOM : Blocks.BROWN_MUSHROOM).defaultBlockState(), 2);
+                return true;
+            }
+            if (mossy && random.nextFloat() < 0.4F) {
+                level.setBlock(pos.below(), Blocks.MOSS_BLOCK.defaultBlockState(), 2);
+                level.setBlock(pos, Blocks.MOSS_CARPET.defaultBlockState(), 2);
+                return true;
             }
             return false;
         }

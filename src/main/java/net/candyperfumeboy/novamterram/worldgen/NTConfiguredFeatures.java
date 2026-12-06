@@ -131,6 +131,8 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_DUNES_KEY           = registerKey("amber_dunes");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_CACTUS_KEY          = registerKey("amber_cactus");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_SCRUB_KEY           = registerKey("amber_scrub");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUD_GIANT_TREE_KEY      = registerKey("cloud_giant_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUD_UNDERGROWTH_KEY     = registerKey("cloud_undergrowth");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_COPPER_KEY          = registerKey("amber_copper");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_GOLD_KEY            = registerKey("amber_gold");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_OASIS_KEY           = registerKey("amber_oasis");

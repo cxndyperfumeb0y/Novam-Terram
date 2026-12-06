@@ -1,6 +1,6 @@
 package net.candyperfumeboy.novamterram.mixin;
 
-import net.candyperfumeboy.novamterram.entities.custom.AbstractNTFox;
+import net.candyperfumeboy.novamterram.entities.custom.foxes.AbstractNTFox;
 import net.candyperfumeboy.novamterram.util.INTFox;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;

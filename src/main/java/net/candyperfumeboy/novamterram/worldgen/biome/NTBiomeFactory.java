@@ -637,13 +637,20 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
+        // Mossy boulders, then the giants and the slimmer trees under them, then the ferny floor and vines
+        add(gen, Decoration.LOCAL_MODIFICATIONS, MiscOverworldPlacements.FOREST_ROCK);
         add(gen, Decoration.VEGETAL_DECORATION,
-                VegetationPlacements.TREES_JUNGLE,
+                NTPlacedFeatures.CLOUD_GIANT_PLACED,
+                NTPlacedFeatures.CLOUD_TREE_PLACED,
+                NTPlacedFeatures.CLOUD_UNDERGROWTH_PLACED,
                 VegetationPlacements.VINES);
 
+        spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 20, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 8, 1, 2);
+
+        // The pale grey-green fog is what makes it feel like standing in cloud
         return biome(climate(true, 0.8f, 1.0f),
                 colors(0x2f5a5a, 0x0c1a1a, 0x7ea3a3, 0x94b8b8, 0x4d8a5a, 0x3b7546)
-                        .ambientParticle(new AmbientParticleSettings(ParticleTypes.WHITE_ASH, 0.008f))
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_JUNGLE)),
                 spawns, gen);
     }

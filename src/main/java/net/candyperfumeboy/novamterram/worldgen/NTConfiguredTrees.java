@@ -190,6 +190,9 @@ final class NTConfiguredTrees {
                 hand(NTBlocks.TEAK.log.get(), NTBlocks.TEAK.leaves.get(), 14, 5.0F, 0F));
         register(context, BALSA_TREE_KEY, NTFeatures.CANOPY_TREE.get(),
                 hand(NTBlocks.BALSA.log.get(), NTBlocks.BALSA.leaves.get(), 11, 3.2F, 0F));
+        // Cloud Forest emergent giants: dark mahogany, tall enough to rise out of the mist
+        register(context, CLOUD_GIANT_TREE_KEY, NTFeatures.CANOPY_TREE.get(),
+                hand(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get(), 20, 4.6F, 0F));
         register(context, MAHOGANY_SHRUB_KEY, Feature.TREE, shrub(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get()));
         register(context, GROTTO_TREE_KEY, NTFeatures.CALDERA_BANYAN.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, FUNGAL_CANOPY_TREE, NTFeatures.SPORECAP_TREE.get(), NoneFeatureConfiguration.INSTANCE);

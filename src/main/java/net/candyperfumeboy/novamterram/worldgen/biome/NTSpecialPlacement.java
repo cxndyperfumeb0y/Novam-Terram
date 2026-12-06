@@ -29,7 +29,7 @@ public final class NTSpecialPlacement {
 
     // ---- Tropical volcano islands: only on the hottest islands (terrain boosted by tropical_island_boost.json) ----
     private static final float TROPICAL_MIN_TEMP = 0.50F;  // raise for rarer volcano islands
-    private static final float CLOUD_MIN_LIFT = 0.55F;      // the mountain core; the Caldera Grotto is the ring below it
+    private static final float CLOUD_MIN_LIFT = 0.58F;      // the highland core; the Caldera Grotto is the ring below it
 
     // ---- Blue Grove (a narrow cold, slightly humid pocket) ----
     private static final float GROVE_T_MIN = -0.42F, GROVE_T_MAX = -0.18F;

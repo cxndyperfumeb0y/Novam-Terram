@@ -2,7 +2,13 @@ package net.candyperfumeboy.novamterram.entities;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
-import net.candyperfumeboy.novamterram.entities.custom.*;
+import net.candyperfumeboy.novamterram.entities.custom.bears.BrownBearEntity;
+import net.candyperfumeboy.novamterram.entities.custom.bears.SpectacledBearEntity;
+import net.candyperfumeboy.novamterram.entities.custom.faun.FaunEntity;
+import net.candyperfumeboy.novamterram.entities.custom.foxes.DesertFoxEntity;
+import net.candyperfumeboy.novamterram.entities.custom.foxes.SilverFoxEntity;
+import net.candyperfumeboy.novamterram.entities.custom.hyena.HyenaEntity;
+import net.candyperfumeboy.novamterram.entities.custom.songbird.SongbirdEntity;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
