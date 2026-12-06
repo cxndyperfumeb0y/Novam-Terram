@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:add",
+  "argument1": "novamterram:tropical_island_boost",
+  "argument2": "novamterram:andean_boost"
+}

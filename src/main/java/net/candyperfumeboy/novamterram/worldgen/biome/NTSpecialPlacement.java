@@ -22,14 +22,17 @@ public final class NTSpecialPlacement {
     // ---- Ocean islands (raised by data/minecraft/worldgen/density_function/overworld/offset.json) ----
     private static final float VANILLA_DEEP_OCEAN_OFFSET = -0.72595F; // flat vanilla sea floor, about y=35
     private static final float ISLAND_C_MIN = -1.0F, ISLAND_C_MAX = -0.48F;
-    private static final float ISLAND_MIN_TEMP = -0.15F;
-    private static final float ISLAND_SHORE_LIFT = 0.15F;  // Aegean starts in the shallows around the island
-    private static final float ISLAND_CENTRE_LIFT = 0.40F; // high ground, about y=86 and up
-    private static final float MAQUIS_MIN_HUMIDITY = -0.05F; // lower this to get Maquis centres more often
+    private static final float ISLAND_SHORE_LIFT = 0.15F;  // islands start in the shallows around the land
+    private static final float ISLAND_CENTRE_LIFT = 0.34F; // high ground, about y=78 and up
+    // Two kinds of island, kept apart by climate (the matching masks are island_climate.json / island_wet.json):
+    //   hot and DRY  -> Aegean and Maquis      hot and WET -> Caldera Grotto and Cloud Forest
+    private static final float DRY_MIN_TEMP = 0.17F, DRY_MAX_HUMIDITY = -0.04F;
+    private static final float MAQUIS_MIN_HUMIDITY = -0.30F; // lower this to get Maquis centres more often
 
     // ---- Tropical volcano islands: only on the hottest islands (terrain boosted by tropical_island_boost.json) ----
-    private static final float TROPICAL_MIN_TEMP = 0.50F;  // raise for rarer volcano islands
-    private static final float CLOUD_MIN_LIFT = 0.58F;      // the highland core; the Caldera Grotto is the ring below it
+    private static final float TROPICAL_MIN_TEMP = 0.38F;      // raise for rarer wet islands
+    private static final float TROPICAL_MIN_HUMIDITY = 0.07F;  // raise for rarer wet islands
+    private static final float CLOUD_MIN_LIFT = 0.47F;          // the highland core; the Caldera Grotto is the ring below it
 
     // ---- Blue Grove (a narrow cold, slightly humid pocket) ----
     private static final float GROVE_T_MIN = -0.42F, GROVE_T_MAX = -0.18F;
@@ -80,12 +83,15 @@ public final class NTSpecialPlacement {
     /** Returns the special biome for this climate, or null to leave the normal choice. */
     static ResourceKey<Biome> pick(float lift, float t, float h, float c, float e, float w) {
         if (c >= ISLAND_C_MIN && c <= ISLAND_C_MAX) {
-            if (t < ISLAND_MIN_TEMP || lift < ISLAND_SHORE_LIFT) return null;
-            if (t >= TROPICAL_MIN_TEMP && Config.ENABLE_CALDERA_GROTTO.get()) {
+            if (lift < ISLAND_SHORE_LIFT) return null;
+            boolean wet = t >= TROPICAL_MIN_TEMP && h >= TROPICAL_MIN_HUMIDITY;
+            boolean dry = t >= DRY_MIN_TEMP && h <= DRY_MAX_HUMIDITY;
+            if (wet && Config.ENABLE_CALDERA_GROTTO.get()) {
                 if (lift >= CLOUD_MIN_LIFT && Config.ENABLE_CLOUD_FOREST.get()) return NTBiomes.CLOUD_FOREST;
                 return NTBiomes.CALDERA_GROTTO;
             }
-            if (!Config.ENABLE_AEGEAN.get()) return null;
+            // (with the wet islands switched off, they fall back to Aegean so the land is not left bare)
+            if (!(dry || wet) || !Config.ENABLE_AEGEAN.get()) return null;
             boolean maquis = lift >= ISLAND_CENTRE_LIFT && h >= MAQUIS_MIN_HUMIDITY && Config.ENABLE_MAQUIS.get();
             return maquis ? NTBiomes.MAQUIS : NTBiomes.AEGEAN;
         }

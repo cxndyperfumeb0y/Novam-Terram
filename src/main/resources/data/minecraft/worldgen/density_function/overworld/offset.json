@@ -1540,23 +1540,23 @@
             },
             {
               "location": 0.32,
-              "value": 0.3,
+              "value": 0.26,
               "derivative": 0.0
             },
             {
               "location": 0.42,
-              "value": 0.46,
+              "value": 0.39,
               "derivative": 0.0
             },
             {
               "location": 0.6,
-              "value": 0.6,
+              "value": 0.5,
               "derivative": 0.0
             }
           ]
         }
       }
     },
-    "argument2": "novamterram:tropical_island_boost"
+    "argument2": "novamterram:terrain_boosts"
   }
 }

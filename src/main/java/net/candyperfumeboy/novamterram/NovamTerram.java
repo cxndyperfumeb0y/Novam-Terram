@@ -68,6 +68,11 @@ public class NovamTerram {
             // 2. Wood Logic Registration (Axe Stripping & Flammability)
             NTBlocks.registerWoodLogic();
 
+            // 3. Villagers in the Blue Spruce villages wear taiga clothing (not plains)
+            net.minecraft.world.entity.npc.VillagerType.BY_BIOME.put(
+                    net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLUE_GROVE,
+                    net.minecraft.world.entity.npc.VillagerType.TAIGA);
+
             LOGGER.info("Novam Terram common setup complete: Wood logic and Biomes initialized.");
         });
     }

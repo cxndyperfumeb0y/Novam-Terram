@@ -107,7 +107,7 @@ public class NTOcelotEvents {
         return (IOcelotMixin) ocelot;
     }
 
-    static boolean isTamed(Ocelot ocelot) {
+    public static boolean isTamed(Ocelot ocelot) {
         return ocelot.getPersistentData().getBoolean(NBT_IS_TAMED);
     }
 

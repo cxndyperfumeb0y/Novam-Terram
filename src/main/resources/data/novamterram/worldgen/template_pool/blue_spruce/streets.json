@@ -1,6 +1,6 @@
 {
   "name": "novamterram:blue_spruce/streets",
-  "fallback": "minecraft:village/taiga/terminators",
+  "fallback": "novamterram:blue_spruce/terminators",
   "elements": [
     {
       "weight": 2,

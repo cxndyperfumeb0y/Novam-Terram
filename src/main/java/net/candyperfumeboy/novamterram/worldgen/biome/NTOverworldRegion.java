@@ -47,8 +47,9 @@ public class NTOverworldRegion extends Region {
                 .continentalness(0.03F, 1.0F);
         slots.give(NTBiomes.BLACK_FOREST, Config.ENABLE_BLACK_FOREST::get, Biomes.DARK_FOREST)
                 .weirdness(-1.0F, 0.0F);
+        // Ozark is a conifer forest, so it takes the cool and mild forest slots (not the warm ones)
         slots.give(NTBiomes.OZARK_FOREST, Config.ENABLE_OZARK_FOREST::get, Biomes.FOREST)
-                .temperature(0.2F, 0.55F)
+                .temperature(-0.45F, 0.2F)
                 .weirdness(-1.0F, 0.0F);
         slots.give(NTBiomes.LARCH_FOREST, Config.ENABLE_LARCH_FOREST::get, Biomes.SNOWY_TAIGA)
                 .weirdness(-1.0F, 0.0F);
@@ -76,10 +77,10 @@ public class NTOverworldRegion extends Region {
                 .weirdness(-1.0F, 0.0F);
         slots.give(NTBiomes.AMBER_SANDS, Config.ENABLE_AMBER_SANDS::get, Biomes.ERODED_BADLANDS)
                 .weirdness(0.4F, 1.0F);
-        slots.give(NTBiomes.ANDEAN_HILLS, Config.ENABLE_ANDEAN_HILLS::get, Biomes.STONY_PEAKS, Biomes.SAVANNA_PLATEAU)
-                .weirdness(-1.0F, 0.0F);
-        slots.give(NTBiomes.ANDEAN_HILLS, Config.ENABLE_ANDEAN_HILLS::get, Biomes.WINDSWEPT_SAVANNA)
-                .weirdness(0.4F, 1.0F);
+        // Andean Hills: all of the warm peaks, plateaus and shattered highlands (the extra height for
+        // these comes from andean_boost.json)
+        slots.give(NTBiomes.ANDEAN_HILLS, Config.ENABLE_ANDEAN_HILLS::get,
+                Biomes.STONY_PEAKS, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA);
 
         // ---- Wetlands ----
         slots.give(NTBiomes.SILVER_BIRCH_WETLAND, Config.ENABLE_SILVER_BIRCH_WETLAND::get, Biomes.SWAMP)

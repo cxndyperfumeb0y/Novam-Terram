@@ -17,12 +17,6 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.jungle"
     },
-    "particle": {
-      "options": {
-        "type": "minecraft:white_ash"
-      },
-      "probability": 0.008
-    },
     "sky_color": 9746616,
     "water_color": 3103322,
     "water_fog_color": 793114
@@ -34,7 +28,8 @@
       "minecraft:lake_lava_surface"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "minecraft:forest_rock"
     ],
     [
       "minecraft:monster_room",
@@ -77,7 +72,9 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:trees_jungle",
+      "novamterram:cloud_giant_placed",
+      "novamterram:cloud_tree_placed",
+      "novamterram:cloud_undergrowth_placed",
       "minecraft:vines"
     ],
     [
@@ -119,6 +116,18 @@
         "type": "minecraft:cow",
         "maxCount": 4,
         "minCount": 4,
+        "weight": 8
+      },
+      {
+        "type": "minecraft:parrot",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 20
+      },
+      {
+        "type": "minecraft:ocelot",
+        "maxCount": 2,
+        "minCount": 1,
         "weight": 8
       }
     ],
