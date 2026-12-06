@@ -670,19 +670,23 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
-        // A tall, close canopy of teak and balsa over a shrubby, grassy, fern-filled floor, with vines
-        // hanging off the trees and reeds at the water. Around it the land is open savanna or desert.
+        // Wide umbrella-crowned acacia-wood trees, spaced apart so sunlight reaches a grassy floor, with a few vines
+        // hanging off them and reeds at the water. Around it the land is open savanna or desert. (Deliberately nothing
+        // like the Rainforest: no tall jungle trees, no ferns, no dense shrubs.)
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTPlacedFeatures.GALLERY_TEAK_PLACED,
-                NTPlacedFeatures.GALLERY_BALSA_PLACED,
-                NTPlacedFeatures.MAHOGANY_SHRUB_PLACED_KEY,
+                NTPlacedFeatures.GALLERY_FIG_PLACED,
+                NTPlacedFeatures.GALLERY_CROWN_PLACED,
+                NTPlacedFeatures.GALLERY_SHRUB_PLACED,
                 NTPlacedFeatures.GALLERY_UNDERGROWTH_PLACED,
-                VegetationPlacements.VINES,
-                VegetationPlacements.PATCH_SUGAR_CANE);
+                // Reeds before vines: this is the order the vanilla jungles use, and a different order
+                // makes Minecraft refuse to load ("feature order cycle")
+                VegetationPlacements.PATCH_SUGAR_CANE,
+                VegetationPlacements.VINES);
 
-        spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 20, 1, 2);
-        spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 6, 1, 2);
-        spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 6, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 6, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 4, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 10, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.DONKEY, 5, 1, 3);
 
         return biome(climate(true, 0.9f, 0.7f),
                 colors(0x3d8fb8, 0x0b2f3d, 0xc9e8cf, 0x7fb8f0, 0x6fb84a, 0x4fa83a)

@@ -97,6 +97,7 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_OAK_KEY = registerKey("tall_oak");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SLENDER_DARK_OAK = registerKey("slender_dark_oak");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FOREST_TREE_SELECTOR = registerKey("forest_tree_selector");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWER_FOREST_TREE_SELECTOR = registerKey("flower_forest_tree_selector");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FOREST_SHRUBS = registerKey("forest_shrubs");
     // --- BOULDERS, PILES, COLUMNS, STRUCTURES ---
     public static final ResourceKey<ConfiguredFeature<?, ?>> CALCITE_BOULDER           = registerKey("calcite_boulder");
@@ -133,6 +134,9 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_SCRUB_KEY           = registerKey("amber_scrub");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUD_GIANT_TREE_KEY      = registerKey("cloud_giant_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUD_UNDERGROWTH_KEY     = registerKey("cloud_undergrowth");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GALLERY_FIG_KEY = registerKey("gallery_fig");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GALLERY_CROWN_KEY = registerKey("gallery_crown");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GALLERY_SHRUB_KEY = registerKey("gallery_shrub");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GALLERY_UNDERGROWTH_KEY   = registerKey("gallery_undergrowth");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_COPPER_KEY          = registerKey("amber_copper");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_GOLD_KEY            = registerKey("amber_gold");

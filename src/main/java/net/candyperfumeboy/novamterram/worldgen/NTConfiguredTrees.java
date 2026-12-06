@@ -13,6 +13,7 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.*;
+import net.minecraft.world.level.levelgen.feature.featuresize.ThreeLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.*;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.levelgen.feature.treedecorators.*;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.*;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import java.util.List;
+import java.util.OptionalInt;
 
 import static net.candyperfumeboy.novamterram.worldgen.NTConfiguredFeatures.*;
 
@@ -71,6 +73,14 @@ final class NTConfiguredTrees {
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.BIRCH_BEES_0002)), 0.4286F)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(TALL_OAK_KEY))));
 
+        // Flower Forest: lighter and brighter, with more birch and oak and the beehive-heavy vanilla trees.
+        // (Works out to: oak 35%, birch 30%, fancy oak 14%, tall oak 21%.)
+        register(context, FLOWER_FOREST_TREE_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.OAK_BEES_002)), 0.35F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.BIRCH_BEES_002)), 0.4615F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.FANCY_OAK_BEES_002)), 0.4F)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(TALL_OAK_KEY))));
+
         // Bluebell Woods: mostly tall slim birches, some oaks (several can hold bee nests), a few paulownias
         register(context, BLUEBELL_TREES, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.OAK_BEES_002)), 0.18F),
@@ -111,9 +121,10 @@ final class NTConfiguredTrees {
         // =====================================================================================
         register(context, SILVER_ASPEN_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.ASPEN.log.get()),
-                new StraightTrunkPlacer(10, 3, 0),
+                new StraightTrunkPlacer(8, 3, 2),
                 BlockStateProvider.simple(NTBlocks.ASPEN.leaves.get()),
-                new SpruceFoliagePlacer(ConstantInt.of(2), ConstantInt.of(2), ConstantInt.of(3)),
+                // a slim white trunk with a rounded, leafy crown (the old spruce-shaped crown made aspens look like pale spruces)
+                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
                 new TwoLayersFeatureSize(1, 0, 1)).ignoreVines().build());
 
         register(context, BLUESPRUCE_TAIGA_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
@@ -204,6 +215,24 @@ final class NTConfiguredTrees {
         // Cloud Forest emergent giants: dark mahogany, tall enough to rise out of the mist
         register(context, CLOUD_GIANT_TREE_KEY, NTFeatures.CANOPY_TREE.get(),
                 hand(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get(), 20, 4.6F, 0F));
+        // Gallery Forest: riverside trees with wide, flat, umbrella-shaped crowns in acacia wood (not the tall jungle teak
+        // and balsa of the rainforest). Leafy vines hang from them. The "fig" has a forking trunk, the "crown" a thick one.
+        register(context, GALLERY_FIG_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.ACACIA_LOG),
+                new ForkingTrunkPlacer(7, 3, 3),
+                BlockStateProvider.simple(Blocks.ACACIA_LEAVES),
+                new AcaciaFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
+                new TwoLayersFeatureSize(1, 0, 2))
+                .decorators(List.of(new LeaveVineDecorator(0.12F))).ignoreVines().build());
+        register(context, GALLERY_CROWN_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.ACACIA_LOG),
+                new DarkOakTrunkPlacer(6, 2, 1),
+                BlockStateProvider.simple(Blocks.ACACIA_LEAVES),
+                new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
+                new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))
+                .decorators(List.of(new LeaveVineDecorator(0.1F))).ignoreVines().build());
+        register(context, GALLERY_SHRUB_KEY, Feature.TREE, shrub(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES));
+
         register(context, MAHOGANY_SHRUB_KEY, Feature.TREE, shrub(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get()));
         register(context, GROTTO_TREE_KEY, NTFeatures.CALDERA_BANYAN.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, FUNGAL_CANOPY_TREE, NTFeatures.SPORECAP_TREE.get(), NoneFeatureConfiguration.INSTANCE);

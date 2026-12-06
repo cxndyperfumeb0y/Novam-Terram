@@ -20,9 +20,6 @@ final class NTPlacedTerrain {
     static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
 
-        register(context, FOREST_ROOTED_DIRT_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ROOTED_DIRT_PATCH),
-                onSurface(CountPlacement.of(2)));
-
         // Vanilla Forest and Flower Forest: an occasional fallen birch log and a rare mossy boulder
         register(context, FOREST_FALLEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_FALLEN_LOG),
                 List.of(RarityFilter.onAverageOnceEvery(12), InSquarePlacement.spread(),
@@ -117,7 +114,7 @@ final class NTPlacedTerrain {
                 onSurface(RarityFilter.onAverageOnceEvery(17)));
 
         register(context, SILVER_FOX_DEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_FOX_DEN_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(7), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(45), InSquarePlacement.spread(),   // rare: a den is a find, not a feature of every walk
                         HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
                         BiomeFilter.biome()));
 
