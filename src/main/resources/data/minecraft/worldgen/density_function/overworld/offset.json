@@ -1540,17 +1540,17 @@
             },
             {
               "location": 0.32,
-              "value": 0.26,
+              "value": 0.22,
               "derivative": 0.0
             },
             {
               "location": 0.42,
-              "value": 0.39,
+              "value": 0.33,
               "derivative": 0.0
             },
             {
               "location": 0.6,
-              "value": 0.5,
+              "value": 0.42,
               "derivative": 0.0
             }
           ]

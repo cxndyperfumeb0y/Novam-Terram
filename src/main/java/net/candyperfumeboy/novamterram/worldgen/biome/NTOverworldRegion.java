@@ -46,8 +46,9 @@ public class NTOverworldRegion extends Region {
         slots.give(NTBiomes.BLUEBELL_WOODS, Config.ENABLE_BLUEBELL_WOODS::get, Biomes.BIRCH_FOREST)
                 .continentalness(0.03F, 1.0F);
 
+        // Ozark is a conifer forest, so it takes the cool and mild forest slots (not the warm ones)
         slots.give(NTBiomes.OZARK_FOREST, Config.ENABLE_OZARK_FOREST::get, Biomes.FOREST)
-                .temperature(0.2F, 0.55F)
+                .temperature(-0.45F, 0.2F)
                 .weirdness(-1.0F, 0.0F);
 
         slots.give(NTBiomes.AUTUMNAL_TAIGA, Config.ENABLE_AUTUMNAL_TAIGA::get, Biomes.OLD_GROWTH_SPRUCE_TAIGA)
@@ -60,8 +61,6 @@ public class NTOverworldRegion extends Region {
                 .weirdness(-1.0F, 0.0F);
         slots.give(NTBiomes.MYRTLE_FIELDS, Config.ENABLE_MYRTLE_FIELDS::get, Biomes.SUNFLOWER_PLAINS)
                 .weirdness(0.4F, 1.0F);
-        slots.give(NTBiomes.MAQUIS, Config.ENABLE_MAQUIS::get, Biomes.SAVANNA)
-                .weirdness(-1.0F, 0.0F);
         slots.give(NTBiomes.RAINFOREST, Config.ENABLE_RAINFOREST::get, Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE)
                 .humidity(0.3F, 1.0F)
                 .weirdness(-1.0F, 0.0F);
@@ -73,13 +72,13 @@ public class NTOverworldRegion extends Region {
                 .weirdness(-1.0F, 0.0F);
         slots.give(NTBiomes.AMBER_SANDS, Config.ENABLE_AMBER_SANDS::get, Biomes.ERODED_BADLANDS)
                 .weirdness(0.4F, 1.0F);
-        slots.give(NTBiomes.ANDEAN_HILLS, Config.ENABLE_ANDEAN_HILLS::get, Biomes.STONY_PEAKS, Biomes.SAVANNA_PLATEAU)
-                .weirdness(-1.0F, 0.0F);
-        slots.give(NTBiomes.ANDEAN_HILLS, Config.ENABLE_ANDEAN_HILLS::get, Biomes.WINDSWEPT_SAVANNA)
-                .weirdness(0.4F, 1.0F);
+        // Andean Hills: all of the warm peaks, plateaus and shattered highlands (the extra height for
+        // these comes from andean_boost.json)
+        slots.give(NTBiomes.ANDEAN_HILLS, Config.ENABLE_ANDEAN_HILLS::get,
+                Biomes.STONY_PEAKS, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA);
 
         // ---- Wetlands ----
-;
+        ;
         slots.give(NTBiomes.CYPRESS_FEN, Config.ENABLE_CYPRESS_FEN::get, Biomes.SWAMP)
                 .weirdness(0.4F, 1.0F);
 
@@ -95,6 +94,7 @@ public class NTOverworldRegion extends Region {
         Climate.ParameterPoint never = Climate.parameters(any, any, any, any,
                 Climate.Parameter.point(0.0F), any, 1.0F);
         if (Config.ENABLE_AEGEAN.get()) mapper.accept(Pair.of(never, NTBiomes.AEGEAN));
+        if (Config.ENABLE_MAQUIS.get()) mapper.accept(Pair.of(never, NTBiomes.MAQUIS));
         if (Config.ENABLE_CALDERA_GROTTO.get()) mapper.accept(Pair.of(never, NTBiomes.CALDERA_GROTTO));
         if (Config.ENABLE_CLOUD_FOREST.get()) mapper.accept(Pair.of(never, NTBiomes.CLOUD_FOREST));
         if (Config.ENABLE_BLUE_GROVE.get()) mapper.accept(Pair.of(never, NTBiomes.BLUE_GROVE));

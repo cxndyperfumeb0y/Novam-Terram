@@ -144,7 +144,7 @@ final class NTConfiguredTerrain {
         // --- Rock formations: one Spire/Arch feature, a different SpireConfiguration for each look ---
         // Andean spires: tall, narrowing, slightly leaning, with smaller spires gathered round and a bromeliad on top
         register(context, ANDEAN_SPIRE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
-                        Blocks.STONE, 45, Blocks.ANDESITE, 35, Blocks.TUFF, 15, NTBlocks.OPAL_ORE.get(), 5))
+                        Blocks.STONE, 450, Blocks.ANDESITE, 350, Blocks.TUFF, 150, NTBlocks.OPAL_ORE.get(), 3))
                 .height(15, 29).radius(0.2F).taper(1.0F).lean(3).foundation(8).satellites(2)
                 .crown(Blocks.DIRT.defaultBlockState(), NTBlocks.BROMELIAD.get().defaultBlockState())
                 .build());
@@ -232,11 +232,11 @@ final class NTConfiguredTerrain {
         register(context, AMBER_COPPER_KEY, Feature.ORE, new OreConfiguration(List.of(
                 OreConfiguration.target(warmRock, Blocks.COPPER_ORE.defaultBlockState()),
                 OreConfiguration.target(redRock, Blocks.COPPER_ORE.defaultBlockState()),
-                OreConfiguration.target(clay, Blocks.COPPER_ORE.defaultBlockState())), 9, 0.0F));
+                OreConfiguration.target(clay, Blocks.COPPER_ORE.defaultBlockState())), 6, 0.0F));
         register(context, AMBER_GOLD_KEY, Feature.ORE, new OreConfiguration(List.of(
                 OreConfiguration.target(warmRock, Blocks.GOLD_ORE.defaultBlockState()),
                 OreConfiguration.target(redRock, Blocks.GOLD_ORE.defaultBlockState()),
-                OreConfiguration.target(clay, Blocks.GOLD_ORE.defaultBlockState())), 5, 0.0F));
+                OreConfiguration.target(clay, Blocks.GOLD_ORE.defaultBlockState())), 3, 0.0F));
 
         // Caldera Grotto: basalt spikes and shorter obsidian columns
         register(context, CALDERA_SPIKE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(
@@ -288,12 +288,12 @@ final class NTConfiguredTerrain {
     /** Warm desert rock: mostly amber sandstone, with red sandstone and orange terracotta streaks. */
     private static BlockStateProvider amberMix() {
         return new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
-                .add(NTBlocks.AMBER_SANDSTONE.get().defaultBlockState(), 46)
-                .add(Blocks.RED_SANDSTONE.defaultBlockState(), 20)
-                .add(Blocks.ORANGE_TERRACOTTA.defaultBlockState(), 13)
-                .add(Blocks.TERRACOTTA.defaultBlockState(), 13)
-                .add(Blocks.COPPER_ORE.defaultBlockState(), 6)      // veins showing in the rock
-                .add(Blocks.GOLD_ORE.defaultBlockState(), 2));
+                .add(NTBlocks.AMBER_SANDSTONE.get().defaultBlockState(), 460)
+                .add(Blocks.RED_SANDSTONE.defaultBlockState(), 200)
+                .add(Blocks.ORANGE_TERRACOTTA.defaultBlockState(), 130)
+                .add(Blocks.TERRACOTTA.defaultBlockState(), 130)
+                .add(Blocks.COPPER_ORE.defaultBlockState(), 3)      // the odd vein showing in the rock (0.3%)
+                .add(Blocks.GOLD_ORE.defaultBlockState(), 1));      // very rare (0.1%)
     }
 
     private static BlockStateProvider rockMix(Block a, int wa, Block b, int wb, Block c, int wc, Block d, int wd) {

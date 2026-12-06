@@ -30,7 +30,7 @@ public class CalderaBanyan extends Feature<NoneFeatureConfiguration> {
         BlockPos origin = context.origin();
 
         int height = 9 + random.nextInt(4);
-        TreeBuilder tree = new TreeBuilder(level, random, Blocks.JUNGLE_LEAVES, Blocks.FLOWERING_AZALEA_LEAVES, 0.06F);
+        TreeBuilder tree = new TreeBuilder(level, random, Blocks.JUNGLE_LEAVES, Blocks.JUNGLE_LEAVES, 0F);
 
         // Room for the trunk
         for (int y = 0; y <= height; y++) {

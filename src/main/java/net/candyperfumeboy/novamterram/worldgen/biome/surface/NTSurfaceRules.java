@@ -391,12 +391,12 @@ public class NTSurfaceRules {
     private static RuleSource cloudForest() {
         return landSurface(sequence(
                 // High: stone showing through
-                when(atOrAbove(128), sequence(
+                when(atOrAbove(98), sequence(
                         when(noise(Noises.SURFACE, 0.0), STONE),
                         when(noise(Noises.PATCH,   0.0), MOSS_BLOCK),
                         GRASS)),
                 // Middle: roots and bare earth
-                when(atOrAbove(116), sequence(
+                when(atOrAbove(92), sequence(
                         when(noise(Noises.PATCH,   0.2), ROOTED_DIRT),
                         when(noise(Noises.SURFACE, 0.2), COARSE_DIRT),
                         GRASS)),

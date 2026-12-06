@@ -148,12 +148,14 @@ final class NTConfiguredTrees {
         register(context, ANCIENT_OAK, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.OAK_LOG),
                 new AncientOakTrunkPlacer(8, 4, 3),
-                BlockStateProvider.simple(Blocks.OAK_LEAVES),
+                // Persistent, so the outer leaves (far from the trunk) never decay away
+                BlockStateProvider.simple(Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true)),
                 new AncientOakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(6)),
                 new TwoLayersFeatureSize(1, 0, 1))
                 .decorators(List.of(
                         new BeehiveDecorator(0.05F),
-                        new AttachedToLeavesDecorator(0.35F, 1, 0,
+                        new AttachedToLeavesDecorator(0.04F, 2, 1,   // a few spore blossoms, not hundreds (each gives off particles)
+
                                 BlockStateProvider.simple(Blocks.SPORE_BLOSSOM.defaultBlockState()),
                                 3, List.of(Direction.DOWN))))
                 .ignoreVines().build());

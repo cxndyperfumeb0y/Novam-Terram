@@ -18,12 +18,12 @@
           },
           "points": [
             {
-              "location": 0.35,
+              "location": 0.3,
               "value": 0.0,
               "derivative": 0.0
             },
             {
-              "location": 0.45,
+              "location": 0.4,
               "value": 1.0,
               "derivative": 0.0
             }
@@ -44,12 +44,12 @@
           },
           "points": [
             {
-              "location": 0.05,
+              "location": 0.12,
               "value": 0.0,
               "derivative": 0.0
             },
             {
-              "location": 0.13,
+              "location": 0.2,
               "value": 1.0,
               "derivative": 0.0
             }

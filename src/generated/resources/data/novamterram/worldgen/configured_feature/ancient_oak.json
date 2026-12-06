@@ -17,9 +17,9 @@
         "directions": [
           "down"
         ],
-        "exclusion_radius_xz": 1,
-        "exclusion_radius_y": 0,
-        "probability": 0.35,
+        "exclusion_radius_xz": 2,
+        "exclusion_radius_y": 1,
+        "probability": 0.04,
         "required_empty_blocks": 3
       }
     ],
@@ -41,7 +41,7 @@
         "Name": "minecraft:oak_leaves",
         "Properties": {
           "distance": "7",
-          "persistent": "false",
+          "persistent": "true",
           "waterlogged": "false"
         }
       }

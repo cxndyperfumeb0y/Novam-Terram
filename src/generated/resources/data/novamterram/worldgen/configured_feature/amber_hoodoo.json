@@ -8,37 +8,37 @@
           "data": {
             "Name": "novamterram:amber_sandstone"
           },
-          "weight": 46
+          "weight": 460
         },
         {
           "data": {
             "Name": "minecraft:red_sandstone"
           },
-          "weight": 20
+          "weight": 200
         },
         {
           "data": {
             "Name": "minecraft:orange_terracotta"
           },
-          "weight": 13
+          "weight": 130
         },
         {
           "data": {
             "Name": "minecraft:terracotta"
           },
-          "weight": 13
+          "weight": 130
         },
         {
           "data": {
             "Name": "minecraft:copper_ore"
           },
-          "weight": 6
+          "weight": 3
         },
         {
           "data": {
             "Name": "minecraft:gold_ore"
           },
-          "weight": 2
+          "weight": 1
         }
       ]
     },

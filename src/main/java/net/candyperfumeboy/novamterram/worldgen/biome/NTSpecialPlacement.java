@@ -23,16 +23,16 @@ public final class NTSpecialPlacement {
     private static final float VANILLA_DEEP_OCEAN_OFFSET = -0.72595F; // flat vanilla sea floor, about y=35
     private static final float ISLAND_C_MIN = -1.0F, ISLAND_C_MAX = -0.48F;
     private static final float ISLAND_SHORE_LIFT = 0.15F;  // islands start in the shallows around the land
-    private static final float ISLAND_CENTRE_LIFT = 0.34F; // high ground, about y=78 and up
+    private static final float ISLAND_CENTRE_LIFT = 0.28F; // high ground, about y=71 and up
     // Two kinds of island, kept apart by climate (the matching masks are island_climate.json / island_wet.json):
     //   hot and DRY  -> Aegean and Maquis      hot and WET -> Caldera Grotto and Cloud Forest
-    private static final float DRY_MIN_TEMP = 0.17F, DRY_MAX_HUMIDITY = -0.04F;
-    private static final float MAQUIS_MIN_HUMIDITY = -0.30F; // lower this to get Maquis centres more often
+    private static final float DRY_MIN_TEMP = 0.17F, DRY_MAX_HUMIDITY = -0.17F;
+    private static final float MAQUIS_MIN_HUMIDITY = -0.40F; // lower this to get Maquis centres more often
 
     // ---- Tropical volcano islands: only on the hottest islands (terrain boosted by tropical_island_boost.json) ----
-    private static final float TROPICAL_MIN_TEMP = 0.38F;      // raise for rarer wet islands
-    private static final float TROPICAL_MIN_HUMIDITY = 0.07F;  // raise for rarer wet islands
-    private static final float CLOUD_MIN_LIFT = 0.47F;          // the highland core; the Caldera Grotto is the ring below it
+    private static final float TROPICAL_MIN_TEMP = 0.33F;      // raise for rarer wet islands
+    private static final float TROPICAL_MIN_HUMIDITY = 0.15F;  // raise for rarer wet islands (the gap to the dry islands is humidity -0.17 to 0.15)
+    private static final float CLOUD_MIN_LIFT = 0.40F;          // the highland core; the Caldera Grotto is the ring below it
 
     // ---- Blue Grove (a narrow cold, slightly humid pocket) ----
     private static final float GROVE_T_MIN = -0.42F, GROVE_T_MAX = -0.18F;

@@ -8,25 +8,25 @@
           "data": {
             "Name": "minecraft:stone"
           },
-          "weight": 45
+          "weight": 450
         },
         {
           "data": {
             "Name": "minecraft:andesite"
           },
-          "weight": 35
+          "weight": 350
         },
         {
           "data": {
             "Name": "minecraft:tuff"
           },
-          "weight": 15
+          "weight": 150
         },
         {
           "data": {
             "Name": "novamterram:opal_ore"
           },
-          "weight": 5
+          "weight": 3
         }
       ]
     },

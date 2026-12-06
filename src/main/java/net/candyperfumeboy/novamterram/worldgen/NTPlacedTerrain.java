@@ -154,11 +154,11 @@ final class NTPlacedTerrain {
 
         // Ore pockets start 1 to 4 blocks under the surface so some of them show in cliffs and dune troughs
         register(context, AMBER_COPPER_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_COPPER_KEY),
-                List.of(CountPlacement.of(8), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE, RandomOffsetPlacement.vertical(UniformInt.of(-4, -1)),
                         BiomeFilter.biome()));
         register(context, AMBER_GOLD_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_GOLD_KEY),
-                List.of(CountPlacement.of(3), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(6), InSquarePlacement.spread(),
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE, RandomOffsetPlacement.vertical(UniformInt.of(-4, -1)),
                         BiomeFilter.biome()));
 

@@ -31,7 +31,7 @@ public class SporecapTree extends Feature<NoneFeatureConfiguration> {
         BlockPos origin = context.origin();
 
         int height = 14 + random.nextInt(5);
-        TreeBuilder tree = new TreeBuilder(level, random, Blocks.JUNGLE_LEAVES, Blocks.FLOWERING_AZALEA_LEAVES, 0.08F);
+        TreeBuilder tree = new TreeBuilder(level, random, Blocks.JUNGLE_LEAVES, Blocks.JUNGLE_LEAVES, 0F);
 
         for (int y = 0; y <= height; y++) {
             if (!tree.canHold(origin.above(y))) {
