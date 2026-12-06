@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.*;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.*;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.*;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.*;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -46,6 +47,12 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(Blocks.OAK_LEAVES),
                 new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
                 new TwoLayersFeatureSize(1, 1, 1))
+                // The ground around the trunk gets some coarse dirt and the odd rooted dirt, the rest stays grass
+                .decorators(List.of(new AlterGroundDecorator(new WeightedStateProvider(
+                        net.minecraft.util.random.SimpleWeightedRandomList.<net.minecraft.world.level.block.state.BlockState>builder()
+                                .add(Blocks.COARSE_DIRT.defaultBlockState(), 5)
+                                .add(Blocks.ROOTED_DIRT.defaultBlockState(), 2)
+                                .add(Blocks.GRASS_BLOCK.defaultBlockState(), 6)))))
                 .forceDirt().build());
 
         register(context, SLENDER_DARK_OAK, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
@@ -56,10 +63,12 @@ final class NTConfiguredTrees {
                 new TwoLayersFeatureSize(1, 1, 1))
                 .forceDirt().build());
 
-        // A mix of fancy oak, plain oak and our tall oak
+        // Vanilla Forest and Flower Forest: mostly oak and birch like vanilla, with a few more big oaks.
+        // (Each chance is tested in order, so these work out to: oak 32%, fancy oak 26%, birch 18%, tall oak 24%.)
         register(context, FOREST_TREE_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.FANCY_OAK)), 0.40F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.OAK)), 0.15F)),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.OAK_BEES_0002)), 0.32F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.FANCY_OAK_BEES_0002)), 0.3824F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.BIRCH_BEES_0002)), 0.4286F)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(TALL_OAK_KEY))));
 
         // Bluebell Woods: mostly tall slim birches, some oaks (several can hold bee nests), a few paulownias

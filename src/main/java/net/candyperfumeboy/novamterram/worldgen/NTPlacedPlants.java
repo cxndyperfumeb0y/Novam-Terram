@@ -49,8 +49,9 @@ final class NTPlacedPlants {
         register(context, MYRTLE_TALL_GRASS, configured.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
                 onSurface(RarityFilter.onAverageOnceEvery(32)));
 
-        register(context, FOREST_SHRUBS_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_SHRUBS),
-                onSurface(PlacementUtils.countExtra(1, 0.05f, 1)));
+        // Low leafy oak shrubs for the forest understory (this used to be a single dead bush per chunk)
+        register(context, FOREST_SHRUBS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_SHRUB),
+                onDryGround(PlacementUtils.countExtra(3, 0.1f, 1)));
 
         register(context, MYRTLE_MELON, configured.getOrThrow(VegetationFeatures.PATCH_MELON),
                 onSurface(RarityFilter.onAverageOnceEvery(64)));

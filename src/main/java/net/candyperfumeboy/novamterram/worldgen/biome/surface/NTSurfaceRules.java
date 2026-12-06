@@ -2,6 +2,7 @@ package net.candyperfumeboy.novamterram.worldgen.biome.surface;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -167,7 +168,11 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.FUNGAL_REACH,  fungalReach()),
                 forBiome(NTBiomes.BLUEBELL_WOODS, bluebellWoods()),
                 forBiome(NTBiomes.CLOUD_FOREST,  cloudForest()),
-                forBiome(NTBiomes.GALLERY_FOREST, galleryForest())
+                forBiome(NTBiomes.GALLERY_FOREST, galleryForest()),
+
+                // Vanilla Forest and Flower Forest keep their grass and dirt, with a little variation
+                forBiome(Biomes.FOREST,          forestFloor()),
+                forBiome(Biomes.FLOWER_FOREST,   forestFloor())
                 // Biomes with no rule here keep the normal grass and dirt
         );
     }
@@ -404,6 +409,14 @@ public class NTSurfaceRules {
                 when(noise(Noises.SWAMP,   0.45), MUD),
                 when(noise(Noises.PATCH,   0.3),  MOSS_BLOCK),
                 when(noise(Noises.SURFACE, 0.4),  PODZOL),
+                GRASS), DIRT);
+    }
+
+    // ---- Vanilla Forest and Flower Forest: grass, with small coarse dirt patches and tiny rooted dirt clumps ----
+    private static RuleSource forestFloor() {
+        return landSurface(sequence(
+                when(noise(Noises.PATCH,   0.82, 1.0), ROOTED_DIRT),   // rare, 1 to 3 blocks
+                when(noise(Noises.SURFACE, 0.58, 1.0), COARSE_DIRT),   // small scattered patches
                 GRASS), DIRT);
     }
 

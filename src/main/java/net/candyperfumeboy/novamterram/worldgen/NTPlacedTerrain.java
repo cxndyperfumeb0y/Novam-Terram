@@ -23,6 +23,14 @@ final class NTPlacedTerrain {
         register(context, FOREST_ROOTED_DIRT_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ROOTED_DIRT_PATCH),
                 onSurface(CountPlacement.of(2)));
 
+        // Vanilla Forest and Flower Forest: an occasional fallen birch log and a rare mossy boulder
+        register(context, FOREST_FALLEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_FALLEN_LOG),
+                List.of(RarityFilter.onAverageOnceEvery(12), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                        BiomeFilter.biome()));
+        register(context, FOREST_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.MOSSY_COBBLESTONE_BOULDER),
+                onGround(RarityFilter.onAverageOnceEvery(24)));
+
         register(context, LIGNITE_ORE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.OVERWORLD_LIGNITE_ORE_KEY),
                 NTOrePlacement.commonOrePlacement(12,
                         HeightRangePlacement.triangle(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(80))));

@@ -71,7 +71,7 @@ final class NTPlacedTrees {
 
         register(context, REVAMPED_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_TREE_SELECTOR),
                 List.of(
-                        PlacementUtils.countExtra(5, 0.1f, 1), // fewer attempts; spaced() below stops them bunching up
+                        NoiseBasedCountPlacement.of(11, 160.0D, 0.65D), // thick stands and open clearings, about 9 a chunk on average; spaced() below stops them bunching up
                         InSquarePlacement.spread(),
                         // 1. First, find the top solid block
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE,

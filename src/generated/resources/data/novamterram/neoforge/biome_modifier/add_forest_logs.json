@@ -4,6 +4,6 @@
     "minecraft:forest",
     "minecraft:flower_forest"
   ],
-  "features": "novamterram:forest_rooted_dirt_placed",
+  "features": "novamterram:forest_fallen_log_placed",
   "step": "vegetal_decoration"
 }

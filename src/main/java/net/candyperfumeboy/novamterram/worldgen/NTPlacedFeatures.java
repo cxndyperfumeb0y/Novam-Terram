@@ -66,6 +66,8 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> FLORAL_FAIRY_RING_PLACED  = registerKey("floral_fairy_ring_placed");
     public static final ResourceKey<PlacedFeature> ROYAL_TALL_GRASS          = registerKey("royal_tall_grass");
     public static final ResourceKey<PlacedFeature> FOREST_ROOTED_DIRT_PLACED = registerKey("forest_rooted_dirt_placed");
+    public static final ResourceKey<PlacedFeature> FOREST_FALLEN_LOG_PLACED  = registerKey("forest_fallen_log_placed");
+    public static final ResourceKey<PlacedFeature> FOREST_BOULDER_PLACED     = registerKey("forest_boulder_placed");
 
     // --- BLUE GROVE ---
     public static final ResourceKey<PlacedFeature> BLUESPRUCE_TAIGA_PLACED_KEY  = registerKey("bluespruce_taiga_placed");

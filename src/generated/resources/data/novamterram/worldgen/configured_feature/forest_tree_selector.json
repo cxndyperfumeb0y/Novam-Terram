@@ -7,16 +7,23 @@
     },
     "features": [
       {
-        "chance": 0.4,
+        "chance": 0.32,
         "feature": {
-          "feature": "minecraft:fancy_oak",
+          "feature": "minecraft:oak_bees_0002",
           "placement": []
         }
       },
       {
-        "chance": 0.15,
+        "chance": 0.3824,
         "feature": {
-          "feature": "minecraft:oak",
+          "feature": "minecraft:fancy_oak_bees_0002",
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.4286,
+        "feature": {
+          "feature": "minecraft:birch_bees_0002",
           "placement": []
         }
       }

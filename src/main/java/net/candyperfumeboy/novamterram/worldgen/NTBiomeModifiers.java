@@ -36,6 +36,8 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> FOREST_VISION_CLEANUP = registerKey("00_forest_vision_cleanup");
     public static final ResourceKey<BiomeModifier> APPLY_FOREST_VISION = registerKey("01_apply_forest_vision");
     public static final ResourceKey<BiomeModifier> ADD_FOREST_DIRT_PATCHES = registerKey("add_forest_dirt_patches");
+    public static final ResourceKey<BiomeModifier> ADD_FOREST_LOGS = registerKey("add_forest_logs");
+    public static final ResourceKey<BiomeModifier> ADD_FOREST_BOULDERS = registerKey("add_forest_boulders");
 
     //BIRCH FOREST
     public static final ResourceKey<BiomeModifier> BIRCH_VISION_CLEANUP = registerKey("birch_forest_cleanup");
@@ -127,11 +129,17 @@ public class NTBiomeModifiers {
                 // Decoration step for small ground plants
                 GenerationStep.Decoration.VEGETAL_DECORATION
         ));
-        // 3. Add Noisy Rooted Dirt Patches
-        context.register(ADD_FOREST_DIRT_PATCHES, new BiomeModifiers.AddFeaturesBiomeModifier(
+        // (The big rooted dirt patches that used to be added here were removed: they looked out of place.
+        //  Small coarse and rooted dirt patches now come from the surface rules instead.)
+        context.register(ADD_FOREST_LOGS, new BiomeModifiers.AddFeaturesBiomeModifier(
                 HolderSet.direct(biomes.getOrThrow(Biomes.FOREST), biomes.getOrThrow(Biomes.FLOWER_FOREST)),
-                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FOREST_ROOTED_DIRT_PLACED)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FOREST_FALLEN_LOG_PLACED)),
                 GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+        context.register(ADD_FOREST_BOULDERS, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST), biomes.getOrThrow(Biomes.FLOWER_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FOREST_BOULDER_PLACED)),
+                GenerationStep.Decoration.LOCAL_MODIFICATIONS
         ));
     }
     private static void registerBirchRevampModifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
@@ -155,7 +163,7 @@ public class NTBiomeModifiers {
                 HolderSet.direct(biomes.getOrThrow(Biomes.BIRCH_FOREST), biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
                 HolderSet.direct(
                         features.getOrThrow(NTPlacedFeatures.TALL_BIRCH_TREES_PLACED),
-                      features.getOrThrow(NTPlacedFeatures.HIGHLAND_BIRCH_PLACED)
+                        features.getOrThrow(NTPlacedFeatures.HIGHLAND_BIRCH_PLACED)
                 ),
                 GenerationStep.Decoration.VEGETAL_DECORATION
         ));
