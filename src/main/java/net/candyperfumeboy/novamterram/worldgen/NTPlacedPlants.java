@@ -268,6 +268,9 @@ final class NTPlacedPlants {
         register(context, AUTUMNAL_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_LEAF_PILE_KEY),
                 underLeaves(8, NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
 
+        register(context, GOLDEN_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_LEAF_PILE_KEY),
+                underLeaves(10, NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
+
         register(context, MYRTLE_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_LEAF_PILE_KEY),
                 underLeaves(48, NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.RED_MYRTLE_LEAVES.get(),
                         NTBlocks.PURPLE_MYRTLE_LEAVES.get()));

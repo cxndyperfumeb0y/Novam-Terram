@@ -216,6 +216,10 @@ final class NTConfiguredPlants {
                 patch(24, 4, 2, leafCarpet(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(),
                         NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get())));
 
+        // Golden birch stands: only yellow carpets under the yellow leaves
+        register(context, GOLDEN_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
+                patch(24, 4, 2, leafCarpet(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get())));
+
         register(context, MYRTLE_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
                 patch(32, 4, 2, leafCarpet(NTBlocks.MYRTLE_LEAF_CARPET.get())));
 

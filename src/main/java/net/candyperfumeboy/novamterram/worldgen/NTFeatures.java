@@ -78,6 +78,24 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, BluebellWoods.Pond> BLUEBELL_POND =
             FEATURES.register("bluebell_pond", () -> new BluebellWoods.Pond(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, ForestDetails.HollowLog> FOREST_HOLLOW_LOG =
+            FEATURES.register("forest_hollow_log", () -> new ForestDetails.HollowLog(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, ForestDetails.Stump> FOREST_STUMP =
+            FEATURES.register("forest_stump", () -> new ForestDetails.Stump(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, ForestDetails.Apiary> FOREST_APIARY =
+            FEATURES.register("forest_apiary", () -> new ForestDetails.Apiary(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, ForestDetails.MushroomRing> FOREST_MUSHROOM_RING =
+            FEATURES.register("forest_mushroom_ring", () -> new ForestDetails.MushroomRing(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, ForestDetails.Stream> FOREST_STREAM =
+            FEATURES.register("forest_stream", () -> new ForestDetails.Stream(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, ForestDetails.Arch> FOREST_ARCH =
+            FEATURES.register("forest_arch", () -> new ForestDetails.Arch(NoneFeatureConfiguration.CODEC));
+
     public static final DeferredHolder<Feature<?>, BluebellWoods.Ruin> BLUEBELL_RUIN =
             FEATURES.register("bluebell_ruin", () -> new BluebellWoods.Ruin(NoneFeatureConfiguration.CODEC));
 

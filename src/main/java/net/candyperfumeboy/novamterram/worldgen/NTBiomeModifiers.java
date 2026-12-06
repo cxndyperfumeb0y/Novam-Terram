@@ -46,6 +46,21 @@ public class NTBiomeModifiers {
     //BIRCH FOREST
     public static final ResourceKey<BiomeModifier> BIRCH_VISION_CLEANUP = registerKey("birch_forest_cleanup");
     public static final ResourceKey<BiomeModifier> APPLY_BIRCH_VISION = registerKey("apply_birch_vision");
+    public static final ResourceKey<BiomeModifier> APPLY_OLD_BIRCH_VISION = registerKey("apply_old_birch_vision");
+    public static final ResourceKey<BiomeModifier> ADD_WOODLAND_DETAILS = registerKey("add_woodland_details");
+    public static final ResourceKey<BiomeModifier> ADD_WOODLAND_RINGS = registerKey("add_woodland_rings");
+    public static final ResourceKey<BiomeModifier> ADD_WOODLAND_STREAMS = registerKey("add_woodland_streams");
+    public static final ResourceKey<BiomeModifier> ADD_WOODLAND_ARCHES = registerKey("add_woodland_arches");
+    public static final ResourceKey<BiomeModifier> ADD_FLOWER_ARCHES = registerKey("add_flower_arches");
+    public static final ResourceKey<BiomeModifier> ADD_FLOWER_APIARIES = registerKey("add_flower_apiaries");
+    public static final ResourceKey<BiomeModifier> ADD_RARE_APIARIES = registerKey("add_rare_apiaries");
+    // These three have "zy" and "zz" names on purpose: modifiers run in name order, and the golden trees must be
+    // planted after the normal trees, and the leaf litter after the golden trees (it only appears under yellow leaves).
+    public static final ResourceKey<BiomeModifier> GOLDEN_BIRCH_TREES = registerKey("zy_golden_birch");
+    public static final ResourceKey<BiomeModifier> GOLDEN_OLD_BIRCH_TREES = registerKey("zy_golden_old_birch");
+    public static final ResourceKey<BiomeModifier> GOLDEN_LEAF_LITTER = registerKey("zz_golden_leaf_litter");
+    public static final ResourceKey<BiomeModifier> ADD_BIRCH_VARIETY = registerKey("add_birch_variety");
+    public static final ResourceKey<BiomeModifier> ADD_OLD_BIRCH_UNDERGROWTH = registerKey("add_old_birch_undergrowth");
     public static final ResourceKey<BiomeModifier> ADD_BIRCH_SHRUBS = registerKey("add_birch_shrubs");
     public static final ResourceKey<BiomeModifier> BIRCH_BAMBOO_GROVES = registerKey("add_birch_bamboo");
     public static final ResourceKey<BiomeModifier> ADD_BIRCH_GEOLOGY = registerKey("add_birch_geology");
@@ -197,11 +212,101 @@ public class NTBiomeModifiers {
 
         // 2. Apply Custom Tall Birches
         context.register(APPLY_BIRCH_VISION, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.BIRCH_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.BIRCH_FOREST_TREES_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+        context.register(APPLY_OLD_BIRCH_VISION, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.OLD_BIRCH_TREES_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        // Both: grassy glades where the trees thin out, and the odd fallen birch log
+        context.register(ADD_BIRCH_VARIETY, new BiomeModifiers.AddFeaturesBiomeModifier(
                 HolderSet.direct(biomes.getOrThrow(Biomes.BIRCH_FOREST), biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
                 HolderSet.direct(
-                        features.getOrThrow(NTPlacedFeatures.TALL_BIRCH_TREES_PLACED),
-                        features.getOrThrow(NTPlacedFeatures.HIGHLAND_BIRCH_PLACED)
-                ),
+                        features.getOrThrow(NTPlacedFeatures.FOREST_CLEARING_GRASS_PLACED),
+                        features.getOrThrow(NTPlacedFeatures.FOREST_FALLEN_LOG_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        // Hollow logs, stumps and ponds in all four woodland biomes
+        context.register(ADD_WOODLAND_DETAILS, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST), biomes.getOrThrow(Biomes.FLOWER_FOREST),
+                        biomes.getOrThrow(Biomes.BIRCH_FOREST), biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
+                HolderSet.direct(
+                        features.getOrThrow(NTPlacedFeatures.FOREST_HOLLOW_LOG_PLACED),
+                        features.getOrThrow(NTPlacedFeatures.FOREST_STUMP_PLACED),
+                        features.getOrThrow(NTPlacedFeatures.FOREST_POND_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        // Mushroom fairy rings (not in Flower Forest, which has its own flower rings)
+        context.register(ADD_WOODLAND_RINGS, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST), biomes.getOrThrow(Biomes.BIRCH_FOREST),
+                        biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FOREST_RING_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        // Small winding streams in all four woodland biomes
+        context.register(ADD_WOODLAND_STREAMS, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST), biomes.getOrThrow(Biomes.FLOWER_FOREST),
+                        biomes.getOrThrow(Biomes.BIRCH_FOREST), biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FOREST_STREAM_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        // Flower arches: fairly common in Flower Forest, a rare find elsewhere
+        context.register(ADD_FLOWER_ARCHES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FLOWER_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FOREST_ARCH_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+        context.register(ADD_WOODLAND_ARCHES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST), biomes.getOrThrow(Biomes.BIRCH_FOREST),
+                        biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FOREST_ARCH_RARE_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        // Bee-keeper's meadows: common in Flower Forest, a rare find elsewhere
+        context.register(ADD_FLOWER_APIARIES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FLOWER_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FOREST_APIARY_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+        context.register(ADD_RARE_APIARIES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST), biomes.getOrThrow(Biomes.BIRCH_FOREST),
+                        biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FOREST_APIARY_RARE_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        // Golden birch stands, then the fallen yellow leaves under them
+        context.register(GOLDEN_BIRCH_TREES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.BIRCH_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.GOLDEN_BIRCH_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+        context.register(GOLDEN_OLD_BIRCH_TREES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.GOLDEN_BIRCH_OLD_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+        context.register(GOLDEN_LEAF_LITTER, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.BIRCH_FOREST), biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.GOLDEN_LEAF_PILE_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        // Old Growth only: ferns and mushrooms in the deep shade
+        context.register(ADD_OLD_BIRCH_UNDERGROWTH, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
+                HolderSet.direct(
+                        features.getOrThrow(NTPlacedFeatures.FOREST_FERNS_PLACED),
+                        features.getOrThrow(NTPlacedFeatures.FOREST_MUSHROOMS_PLACED)),
                 GenerationStep.Decoration.VEGETAL_DECORATION
         ));
         // 3. Add Tiny Birch Shrubs

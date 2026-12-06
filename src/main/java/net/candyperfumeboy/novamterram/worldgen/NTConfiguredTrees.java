@@ -41,6 +41,32 @@ final class NTConfiguredTrees {
         register(context, HIGHLAND_BIRCH_KEY, Feature.TREE, birch(9, 4, List.of()));
         register(context, TALL_BIRCH_KEY, Feature.TREE, birch(10, 4, List.of(
                 new LeaveVineDecorator(0.20F), new TrunkVineDecorator(), new BeehiveDecorator(0.05F))));
+        // Golden birch: the same slim birch, but with yellow autumn leaves (and the odd orange one), for the golden stands
+        register(context, GOLDEN_BIRCH_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.BIRCH_LOG),
+                new StraightTrunkPlacer(8, 4, 0),
+                new WeightedStateProvider(net.minecraft.util.random.SimpleWeightedRandomList.<net.minecraft.world.level.block.state.BlockState>builder()
+                        .add(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get().defaultBlockState(), 6)
+                        .add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get().defaultBlockState(), 1)),
+                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                new TwoLayersFeatureSize(1, 0, 2))
+                .ignoreVines().build());
+
+        // A medium birch, between the short vanilla one and the tall highland one
+        register(context, BIRCH_MID_KEY, Feature.TREE, birch(7, 3, List.of(new BeehiveDecorator(0.002F))));
+
+        // Birch Forest: a mix of heights, so the canopy is uneven (short 45%, medium 30%, tall 25%)
+        register(context, BIRCH_FOREST_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.BIRCH_BEES_0002)), 0.45F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(BIRCH_MID_KEY)), 0.5455F)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(HIGHLAND_BIRCH_KEY))));
+
+        // Old Growth Birch Forest: tall birches only, a third each of highland, vined tall and the vanilla giant birch
+        register(context, OLD_BIRCH_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(HIGHLAND_BIRCH_KEY)), 0.35F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TALL_BIRCH_KEY)), 0.5F)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.SUPER_BIRCH_BEES_0002))));
+
         register(context, BIRCH_SHRUB_KEY, Feature.TREE, shrub(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES));
 
         register(context, TALL_OAK_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
@@ -119,13 +145,10 @@ final class NTConfiguredTrees {
         // =====================================================================================
         //  COLD FORESTS: Blue Grove, Autumnal Taiga
         // =====================================================================================
-        register(context, SILVER_ASPEN_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(NTBlocks.ASPEN.log.get()),
-                new StraightTrunkPlacer(8, 3, 2),
-                BlockStateProvider.simple(NTBlocks.ASPEN.leaves.get()),
-                // a slim white trunk with a rounded, leafy crown (the old spruce-shaped crown made aspens look like pale spruces)
-                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
-                new TwoLayersFeatureSize(1, 0, 1)).ignoreVines().build());
+        // a slim white trunk with a rounded, leafy crown (the old spruce-shaped crown made aspens look like pale spruces).
+        // Blue Grove: silver leaves (the aspen leaf texture itself is silver). Saffron Grove: golden-yellow leaves.
+        register(context, SILVER_ASPEN_KEY, Feature.TREE, aspen(NTBlocks.ASPEN.leaves.get()));
+        register(context, GOLDEN_ASPEN_KEY, Feature.TREE, aspen(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
 
         register(context, BLUESPRUCE_TAIGA_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
@@ -298,6 +321,15 @@ final class NTConfiguredTrees {
     }
 
     /** Tall, kinked autumn pine that turns the ground to podzol. */
+    private static TreeConfiguration aspen(Block leaves) {
+        return new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.ASPEN.log.get()),
+                new StraightTrunkPlacer(8, 3, 2),
+                BlockStateProvider.simple(leaves),
+                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                new TwoLayersFeatureSize(1, 0, 1)).ignoreVines().build();
+    }
+
     private static TreeConfiguration autumnPine(Block leaves, int height, int extraHeight, int minFoliage, int maxFoliage) {
         return new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.SPRUCE_LOG),

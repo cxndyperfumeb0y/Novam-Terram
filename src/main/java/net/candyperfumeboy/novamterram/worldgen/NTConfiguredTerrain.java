@@ -264,6 +264,12 @@ final class NTConfiguredTerrain {
         // Bluebell Woods: the flower floor and the ancient oak with its fairy ring (see biome/features)
         register(context, BLUEBELL_FLOOR, NTFeatures.BLUEBELL_FLOOR.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, GREAT_OAK_RING, NTFeatures.GREAT_OAK_RING.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, FOREST_HOLLOW_LOG, NTFeatures.FOREST_HOLLOW_LOG.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, FOREST_STUMP, NTFeatures.FOREST_STUMP.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, FOREST_MUSHROOM_RING, NTFeatures.FOREST_MUSHROOM_RING.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, FOREST_STREAM, NTFeatures.FOREST_STREAM.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, FOREST_ARCH, NTFeatures.FOREST_ARCH.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, FOREST_APIARY, NTFeatures.FOREST_APIARY.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, BLUEBELL_POND, NTFeatures.BLUEBELL_POND.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, BLUEBELL_RUIN, NTFeatures.BLUEBELL_RUIN.get(), NoneFeatureConfiguration.INSTANCE);
     }

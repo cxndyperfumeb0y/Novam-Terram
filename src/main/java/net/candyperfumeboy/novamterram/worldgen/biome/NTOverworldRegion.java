@@ -30,9 +30,13 @@ public class NTOverworldRegion extends Region {
         // the ribbon wider.
         slots.give(NTBiomes.GALLERY_FOREST, Config.ENABLE_GALLERY_FOREST::get, Biomes.SAVANNA, Biomes.FOREST, Biomes.DESERT)
                 .temperature(0.2F, 1.0F)
+                .continentalness(-0.19F, 1.0F)   // not out at sea
+                .erosion(-1.0F, 0.55F)           // rivers only run through erosion 0 to 5; flatter valleys are swamp, not river
                 .weirdness(-0.16F, -0.05F);
         slots.give(NTBiomes.GALLERY_FOREST, Config.ENABLE_GALLERY_FOREST::get, Biomes.SAVANNA, Biomes.FOREST, Biomes.DESERT)
                 .temperature(0.2F, 1.0F)
+                .continentalness(-0.19F, 1.0F)
+                .erosion(-1.0F, 0.55F)
                 .weirdness(0.05F, 0.16F);
         slots.give(NTBiomes.ROYAL_FOREST, Config.ENABLE_ROYAL_FOREST::get, Biomes.FOREST)
                 .temperature(-0.15F, 0.2F)

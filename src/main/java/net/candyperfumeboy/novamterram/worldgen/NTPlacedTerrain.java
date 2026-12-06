@@ -182,6 +182,26 @@ final class NTPlacedTerrain {
                         HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
                         BiomeFilter.biome()));
 
+        // Woodland details for the vanilla forests (hollow logs, stumps, ponds, bee-keeper's meadows)
+        register(context, FOREST_HOLLOW_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_HOLLOW_LOG),
+                onGround(RarityFilter.onAverageOnceEvery(24)));
+        register(context, FOREST_STUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STUMP),
+                onGround(RarityFilter.onAverageOnceEvery(7)));
+        register(context, FOREST_POND_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_POND),
+                onGround(RarityFilter.onAverageOnceEvery(14)));
+        register(context, FOREST_RING_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_MUSHROOM_RING),
+                onGround(RarityFilter.onAverageOnceEvery(20)));
+        register(context, FOREST_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
+                onGround(RarityFilter.onAverageOnceEvery(16)));
+        register(context, FOREST_ARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ARCH),
+                onGround(RarityFilter.onAverageOnceEvery(16)));
+        register(context, FOREST_ARCH_RARE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ARCH),
+                onGround(RarityFilter.onAverageOnceEvery(70)));
+        register(context, FOREST_APIARY_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_APIARY),
+                onGround(RarityFilter.onAverageOnceEvery(10)));
+        register(context, FOREST_APIARY_RARE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_APIARY),
+                onGround(RarityFilter.onAverageOnceEvery(45)));
+
         register(context, BLUEBELL_POND_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_POND),
                 onGround(RarityFilter.onAverageOnceEvery(9)));
 

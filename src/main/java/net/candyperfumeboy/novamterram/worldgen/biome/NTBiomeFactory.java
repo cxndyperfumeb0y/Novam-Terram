@@ -194,7 +194,7 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
-        add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.SILVER_ASPEN_PLACED_KEY);
+        add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.GOLDEN_ASPEN_PLACED_KEY);
         add(gen, Decoration.LAKES, MiscOverworldPlacements.SPRING_WATER);
         add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.SAFFRON_VEGETATION_PLACED);
 

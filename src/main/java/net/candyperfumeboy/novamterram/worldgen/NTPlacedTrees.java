@@ -80,13 +80,18 @@ final class NTPlacedTrees {
     static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
 
-        // Tall Birches (Main Canopy) - Denser placement
-        // This is your main canopy.
-        register(context, HIGHLAND_BIRCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.HIGHLAND_BIRCH_KEY),
-                onDryGround(CountPlacement.of(7)));
+        // Birch Forest: lighter stands and open glades. Old Growth Birch: thicker, taller stands.
+        // Both use the same slow noise as the Forest, so tree density, ferns and clearings line up.
+        register(context, BIRCH_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.BIRCH_FOREST_SELECTOR),
+                forestTrees(NoiseBasedCountPlacement.of(10, 160.0D, 0.5D)));
+        register(context, OLD_BIRCH_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.OLD_BIRCH_SELECTOR),
+                forestTrees(NoiseBasedCountPlacement.of(9, 160.0D, 0.55D)));
 
-        register(context, TALL_BIRCH_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.TALL_BIRCH_KEY),
-                onDryGround(CountPlacement.of(1)));
+        // Golden birch stands (about 50 blocks across): a few in Birch Forest, plenty in Old Growth
+        register(context, GOLDEN_BIRCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_BIRCH_KEY),
+                forestTrees(NoiseBasedCountPlacement.of(5, 110.0D, -0.45D)));
+        register(context, GOLDEN_BIRCH_OLD_PLACED, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_BIRCH_KEY),
+                forestTrees(NoiseBasedCountPlacement.of(8, 110.0D, -0.3D)));
 
         // Birch Shrubs (Understory) - No longer aquatic!
         register(context, BIRCH_SHRUBS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BIRCH_SHRUB_KEY),
@@ -109,6 +114,12 @@ final class NTPlacedTrees {
         // Aspens grow in their own stands (noise-driven, about 40 blocks across) instead of scattered through the spruces,
         // and never where another tree's trunk or canopy is in the way.
         register(context, SILVER_ASPEN_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.SILVER_ASPEN_KEY),
+                List.of(NoiseBasedCountPlacement.of(8, 80.0D, -0.2D), InSquarePlacement.spread(),
+                        SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
+                        spaced(), clearOfCanopy(), BiomeFilter.biome()));
+
+        // Saffron Grove's golden aspens use the same stand-style placement.
+        register(context, GOLDEN_ASPEN_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_ASPEN_KEY),
                 List.of(NoiseBasedCountPlacement.of(8, 80.0D, -0.2D), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
                         spaced(), clearOfCanopy(), BiomeFilter.biome()));

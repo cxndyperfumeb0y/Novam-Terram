@@ -172,7 +172,9 @@ public class NTSurfaceRules {
 
                 // Vanilla Forest and Flower Forest keep their grass and dirt, with a little variation
                 forBiome(Biomes.FOREST,          forestFloor()),
-                forBiome(Biomes.FLOWER_FOREST,   flowerForestFloor())
+                forBiome(Biomes.FLOWER_FOREST,   flowerForestFloor()),
+                forBiome(Biomes.BIRCH_FOREST,    birchFloor()),
+                forBiome(Biomes.OLD_GROWTH_BIRCH_FOREST, oldBirchFloor())
                 // Biomes with no rule here keep the normal grass and dirt
         );
     }
@@ -417,6 +419,21 @@ public class NTSurfaceRules {
         return landSurface(sequence(
                 when(noise(Noises.PATCH,   0.82, 1.0), ROOTED_DIRT),   // rare, 1 to 3 blocks
                 when(noise(Noises.SURFACE, 0.58, 1.0), COARSE_DIRT),   // small scattered patches
+                GRASS), DIRT);
+    }
+
+    // ---- Birch Forest: grass with a few small coarse dirt patches ----
+    private static RuleSource birchFloor() {
+        return landSurface(sequence(
+                when(noise(Noises.SURFACE, 0.66, 1.0), COARSE_DIRT),
+                GRASS), DIRT);
+    }
+
+    // ---- Old Growth Birch Forest: deeper soil, with podzol patches under the thick stands and a little coarse dirt ----
+    private static RuleSource oldBirchFloor() {
+        return landSurface(sequence(
+                when(noise(Noises.PATCH,   0.78, 1.0), COARSE_DIRT),
+                when(noise(Noises.SURFACE, 0.55, 1.0), PODZOL),
                 GRASS), DIRT);
     }
 

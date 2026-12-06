@@ -7,6 +7,7 @@ import net.candyperfumeboy.novamterram.worldgen.NTFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -349,7 +350,8 @@ public final class BluebellWoods {
             int cz = context.origin().getZ();
             int cy = groundY(level, cx, cz);
 
-            if (!level.getBiome(new BlockPos(cx, cy, cz)).is(NTBiomes.BLUEBELL_WOODS)
+            var biome = level.getBiome(new BlockPos(cx, cy, cz));
+            if (!(biome.is(NTBiomes.BLUEBELL_WOODS) || biome.is(BiomeTags.IS_FOREST))   // Bluebell Woods and the vanilla forests
                     || !level.getBlockState(new BlockPos(cx, cy - 1, cz)).is(BlockTags.DIRT)) {
                 return false;
             }
