@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-06T13:31:08.9603596	Tags for minecraft:worldgen/biome mod id novamterram
+// 1.21.1	2026-12-07T14:30:46.990336	Tags for minecraft:worldgen/biome mod id novamterram
 9a235c43a17d6405c08616a900ae67867317678b data/c/tags/worldgen/biome/is_aquatic.json
 81fd8aaf0c72e67798c59d974c8f0476ae355452 data/c/tags/worldgen/biome/is_cold/overworld.json
 bed89a2cdf60c2bfa1db7ed0d9cf47b7bb9fead2 data/c/tags/worldgen/biome/is_dense_vegetation/overworld.json
@@ -48,3 +48,10 @@ bf45b246c321938229d6cd9a3bb2647ed2521cda data/minecraft/tags/worldgen/biome/is_m
 944ce65034eceaf6561a06d74363455520e382ce data/minecraft/tags/worldgen/biome/is_savanna.json
 44dc9ee6feb4e1945d90df81366d7f451b558487 data/minecraft/tags/worldgen/biome/is_taiga.json
 26a5e872ea7c06fee65357ca5feebbb81a62805e data/minecraft/tags/worldgen/biome/spawns_warm_variant_frogs.json
+f5c1b0d6b3e4b8f40219ac2e6ed39b87669589f9 data/novamterram/tags/worldgen/biome/has_gneiss.json
+759c23ef14aa6d130c95c2c0bd85693d9f65e655 data/novamterram/tags/worldgen/biome/has_limestone.json
+d7093eb6d335ce4f2c7e183cf34cf9bda3ba0982 data/novamterram/tags/worldgen/biome/has_marble.json
+e708af25e5174c207d50230b7c8e59561fb2cec2 data/novamterram/tags/worldgen/biome/has_rhyolite.json
+1d70cdab0773818454ac352fd7fb69394b333c08 data/novamterram/tags/worldgen/biome/has_serpentinite.json
+704a45ff8e60faec996f8705febf6975df73ba2b data/novamterram/tags/worldgen/biome/has_slate.json
+e4ce13640b15eda0b0479398ddec85e10fde91ba data/novamterram/tags/worldgen/biome/has_travertine.json

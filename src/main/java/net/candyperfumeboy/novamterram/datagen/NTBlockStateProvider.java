@@ -3,6 +3,7 @@ package net.candyperfumeboy.novamterram.datagen;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.custom.OliveHangingBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -87,6 +88,40 @@ public class NTBlockStateProvider extends BlockStateProvider {
         podzolVariant(NTBlocks.SAFFRON_MOSS.get(), "saffron");
         petrifiedCactusBlock(NTBlocks.PETRIFIED_CACTUS.get());
 
+        // --- ROCKS ---
+        for (NTRockSet rock : NTBlocks.ROCK_SETS) {
+            blockWithItem(rock.rock);
+            blockWithItem(rock.cobble);
+            stairsBlock(rock.cobbleStairs.get(), blockTexture(rock.cobble.get()));
+            slabBlock(rock.cobbleSlab.get(), blockTexture(rock.cobble.get()), blockTexture(rock.cobble.get()));
+            wallBlock(rock.cobbleWall.get(), blockTexture(rock.cobble.get()));
+            blockItem(rock.cobbleStairs);
+            blockItem(rock.cobbleSlab);
+            blockWithItem(rock.polished);
+            blockWithItem(rock.bricks);
+            blockWithItem(rock.chiseled);
+
+            stairsBlock(rock.stairs.get(), blockTexture(rock.rock.get()));
+            slabBlock(rock.slab.get(), blockTexture(rock.rock.get()), blockTexture(rock.rock.get()));
+            wallBlock(rock.wall.get(), blockTexture(rock.rock.get()));
+            blockItem(rock.stairs);
+            blockItem(rock.slab);
+
+            stairsBlock(rock.polishedStairs.get(), blockTexture(rock.polished.get()));
+            slabBlock(rock.polishedSlab.get(), blockTexture(rock.polished.get()), blockTexture(rock.polished.get()));
+            blockItem(rock.polishedStairs);
+            blockItem(rock.polishedSlab);
+
+            stairsBlock(rock.brickStairs.get(), blockTexture(rock.bricks.get()));
+            slabBlock(rock.brickSlab.get(), blockTexture(rock.bricks.get()), blockTexture(rock.bricks.get()));
+            wallBlock(rock.brickWall.get(), blockTexture(rock.bricks.get()));
+            blockItem(rock.brickStairs);
+            blockItem(rock.brickSlab);
+        }
+        for (DeferredBlock<Block> hostOre : NTBlocks.HOST_ORES) {
+            blockWithItem(hostOre);
+        }
+
         // --- WOOD LOOP (Full Sets) ---
         for (NTWoodSet set : NTBlocks.WOOD_SETS) {
             Block log = set.log.get();
@@ -136,6 +171,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
         leafCarpetBlock(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.ORANGE_AUTUMNAL_LEAVES.get());
 
         leavesBlock(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
+        leavesBlock(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
         saplingBlock(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
         leafCarpetBlock(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
 

@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.item;
 
+import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
@@ -54,6 +55,27 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.DEEPSLATE_LIGNITE_ORE.get());
                         output.accept(NTBlocks.LIGNITE_NETHER_ORE.get());
                         output.accept(NTBlocks.LIGNITE_END_ORE.get());
+
+                        // --- ROCKS & GEM ORES IN ROCK ---
+                        for (NTRockSet rock : NTBlocks.ROCK_SETS) {
+                            output.accept(rock.rock.get());
+                            output.accept(rock.cobble.get());
+                            output.accept(rock.cobbleStairs.get());
+                            output.accept(rock.cobbleSlab.get());
+                            output.accept(rock.cobbleWall.get());
+                            output.accept(rock.stairs.get());
+                            output.accept(rock.slab.get());
+                            output.accept(rock.wall.get());
+                            output.accept(rock.polished.get());
+                            output.accept(rock.polishedStairs.get());
+                            output.accept(rock.polishedSlab.get());
+                            output.accept(rock.bricks.get());
+                            output.accept(rock.brickStairs.get());
+                            output.accept(rock.brickSlab.get());
+                            output.accept(rock.brickWall.get());
+                            output.accept(rock.chiseled.get());
+                        }
+                        NTBlocks.HOST_ORES.forEach(ore -> output.accept(ore.get()));
 
                         // --- SANDS, SOILS & STONE ---
                         output.accept(NTBlocks.BLUE_PODZOL.get());
@@ -122,6 +144,7 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get());
 
                         output.accept(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
+                        output.accept(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
                         output.accept(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
                         output.accept(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get());
 

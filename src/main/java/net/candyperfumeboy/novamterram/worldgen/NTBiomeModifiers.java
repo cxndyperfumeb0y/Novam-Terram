@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
+import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomeTags;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -31,6 +32,33 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_NETHER_LIGNITE_ORE = registerKey("add_nether_lignite_ore");
     public static final ResourceKey<BiomeModifier> ADD_END_LIGNITE_ORE = registerKey("add_end_lignite_ore");
     public static final ResourceKey<BiomeModifier> ADD_OPAL_ORE = registerKey("add_opal_ore");
+
+    // --- GEOLOGY ---
+    // The names matter: modifiers are applied in alphabetical order, and keeping every biome's feature list in the same
+    // order (rocks first, then the gems inside them, then gems in plain stone) avoids "feature order cycle" errors.
+    public static final ResourceKey<BiomeModifier> ROCK_MARBLE = registerKey("rock_00_marble");
+    public static final ResourceKey<BiomeModifier> ROCK_LIMESTONE = registerKey("rock_01_limestone");
+    public static final ResourceKey<BiomeModifier> ROCK_SLATE = registerKey("rock_02_slate");
+    public static final ResourceKey<BiomeModifier> ROCK_SERPENTINITE = registerKey("rock_03_serpentinite");
+    public static final ResourceKey<BiomeModifier> GEM_LIMESTONE_OPAL = registerKey("rock_10_limestone_opal");
+    public static final ResourceKey<BiomeModifier> GEM_SLATE_IOLITE = registerKey("rock_11_slate_iolite");
+    public static final ResourceKey<BiomeModifier> GEM_SLATE_KYANITE = registerKey("rock_12_slate_kyanite");
+    public static final ResourceKey<BiomeModifier> GEM_MARBLE_KYANITE = registerKey("rock_13_marble_kyanite");
+    public static final ResourceKey<BiomeModifier> GEM_SERPENTINITE_JADEITE = registerKey("rock_14_serpentinite_jadeite");
+    public static final ResourceKey<BiomeModifier> GEM_LIMESTONE_RHODOCHROSITE = registerKey("rock_15_limestone_rhodochrosite");
+    public static final ResourceKey<BiomeModifier> GEM_MARBLE_RHODOCHROSITE = registerKey("rock_16_marble_rhodochrosite");
+    public static final ResourceKey<BiomeModifier> GEM_STONE_IOLITE = registerKey("rock_20_stone_iolite");
+    public static final ResourceKey<BiomeModifier> GEM_STONE_KYANITE = registerKey("rock_21_stone_kyanite");
+    public static final ResourceKey<BiomeModifier> GEM_STONE_JADEITE = registerKey("rock_22_stone_jadeite");
+    public static final ResourceKey<BiomeModifier> GEM_STONE_RHODOCHROSITE = registerKey("rock_23_stone_rhodochrosite");
+    // Rhyolite, gneiss and travertine (names keep them in the same order in every biome)
+    public static final ResourceKey<BiomeModifier> ROCK_RHYOLITE = registerKey("rock_04_rhyolite");
+    public static final ResourceKey<BiomeModifier> ROCK_GNEISS = registerKey("rock_05_gneiss");
+    public static final ResourceKey<BiomeModifier> ROCK_TRAVERTINE = registerKey("rock_06_travertine");
+    public static final ResourceKey<BiomeModifier> GEM_RHYOLITE_OPAL = registerKey("rock_17_rhyolite_opal");
+    public static final ResourceKey<BiomeModifier> GEM_TRAVERTINE_RHODOCHROSITE = registerKey("rock_18_travertine_rhodochrosite");
+    public static final ResourceKey<BiomeModifier> GEM_GNEISS_KYANITE = registerKey("rock_19_gneiss_kyanite");
+    public static final ResourceKey<BiomeModifier> GEM_GNEISS_IOLITE = registerKey("rock_1a_gneiss_iolite");
 
     // --- FOREST & FLOWER FOREST REVAMP ---
     public static final ResourceKey<BiomeModifier> FOREST_VISION_CLEANUP = registerKey("00_forest_vision_cleanup");
@@ -71,7 +99,7 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_ENCHANTED_FLORA_FEATURES = registerKey("add_enchanted_flora_features");
     public static final ResourceKey<BiomeModifier> ADD_MAGICAL_GEOLOGY = registerKey("add_magical_geology");
     public static final ResourceKey<BiomeModifier> ADD_FOREST_SHRUBS = registerKey("add_forest_shrubs");
-    public static final ResourceKey<BiomeModifier> ADD_FOREST_GRASS = registerKey("add_forest_grass");
+    public static final ResourceKey<BiomeModifier> ADD_FOREST_GRASS = registerKey("add_silver_grass");
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
         var placedFeatures = context.lookup(Registries.PLACED_FEATURE);
@@ -81,6 +109,7 @@ public class NTBiomeModifiers {
         registerForestRevampModifiers(context, biomes, placedFeatures);
         registerFlowerForestExclusives(context, biomes, placedFeatures);
         registerBirchRevampModifiers(context, biomes, placedFeatures);
+        registerGeologyModifiers(context, biomes, placedFeatures);
 
     }
 
@@ -344,6 +373,54 @@ public class NTBiomeModifiers {
                 ),
                 GenerationStep.Decoration.LOCAL_MODIFICATIONS));
     }
+    private static void registerGeologyModifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
+        HolderSet<Biome> marble = biomes.getOrThrow(NTBiomeTags.HAS_MARBLE);
+        HolderSet<Biome> limestone = biomes.getOrThrow(NTBiomeTags.HAS_LIMESTONE);
+        HolderSet<Biome> slate = biomes.getOrThrow(NTBiomeTags.HAS_SLATE);
+        HolderSet<Biome> serpentinite = biomes.getOrThrow(NTBiomeTags.HAS_SERPENTINITE);
+        HolderSet<Biome> rhyolite = biomes.getOrThrow(NTBiomeTags.HAS_RHYOLITE);
+        HolderSet<Biome> gneiss = biomes.getOrThrow(NTBiomeTags.HAS_GNEISS);
+        HolderSet<Biome> travertine = biomes.getOrThrow(NTBiomeTags.HAS_TRAVERTINE);
+
+        // Rock bodies
+        undergroundOre(context, features, ROCK_MARBLE, marble, NTPlacedFeatures.MARBLE_ROCK_PLACED);
+        undergroundOre(context, features, ROCK_LIMESTONE, limestone, NTPlacedFeatures.LIMESTONE_ROCK_PLACED);
+        undergroundOre(context, features, ROCK_SLATE, slate, NTPlacedFeatures.SLATE_ROCK_PLACED);
+        undergroundOre(context, features, ROCK_SERPENTINITE, serpentinite, NTPlacedFeatures.SERPENTINITE_ROCK_PLACED);
+
+        // Gems inside their host rock (same biomes as the rock)
+        undergroundOre(context, features, GEM_LIMESTONE_OPAL, limestone, NTPlacedFeatures.LIMESTONE_OPAL_ORE_PLACED);
+        undergroundOre(context, features, GEM_SLATE_IOLITE, slate, NTPlacedFeatures.SLATE_IOLITE_ORE_PLACED);
+        undergroundOre(context, features, GEM_SLATE_KYANITE, slate, NTPlacedFeatures.SLATE_KYANITE_ORE_PLACED);
+        undergroundOre(context, features, GEM_MARBLE_KYANITE, marble, NTPlacedFeatures.MARBLE_KYANITE_ORE_PLACED);
+        undergroundOre(context, features, GEM_SERPENTINITE_JADEITE, serpentinite, NTPlacedFeatures.SERPENTINITE_JADEITE_ORE_PLACED);
+        undergroundOre(context, features, GEM_LIMESTONE_RHODOCHROSITE, limestone, NTPlacedFeatures.LIMESTONE_RHODOCHROSITE_ORE_PLACED);
+        undergroundOre(context, features, GEM_MARBLE_RHODOCHROSITE, marble, NTPlacedFeatures.MARBLE_RHODOCHROSITE_ORE_PLACED);
+
+        // Rhyolite, gneiss and travertine, with their gems
+        undergroundOre(context, features, ROCK_RHYOLITE, rhyolite, NTPlacedFeatures.RHYOLITE_ROCK_PLACED);
+        undergroundOre(context, features, ROCK_GNEISS, gneiss, NTPlacedFeatures.GNEISS_ROCK_PLACED);
+        undergroundOre(context, features, ROCK_TRAVERTINE, travertine, NTPlacedFeatures.TRAVERTINE_ROCK_PLACED);
+        undergroundOre(context, features, GEM_RHYOLITE_OPAL, rhyolite, NTPlacedFeatures.RHYOLITE_OPAL_ORE_PLACED);
+        undergroundOre(context, features, GEM_TRAVERTINE_RHODOCHROSITE, travertine, NTPlacedFeatures.TRAVERTINE_RHODOCHROSITE_ORE_PLACED);
+        undergroundOre(context, features, GEM_GNEISS_KYANITE, gneiss, NTPlacedFeatures.GNEISS_KYANITE_ORE_PLACED);
+        undergroundOre(context, features, GEM_GNEISS_IOLITE, gneiss, NTPlacedFeatures.GNEISS_IOLITE_ORE_PLACED);
+
+        // Rarer gems in plain stone
+        undergroundOre(context, features, GEM_STONE_IOLITE, slate, NTPlacedFeatures.IOLITE_STONE_ORE_PLACED);
+        undergroundOre(context, features, GEM_STONE_KYANITE, marble, NTPlacedFeatures.KYANITE_STONE_ORE_PLACED);
+        undergroundOre(context, features, GEM_STONE_JADEITE, serpentinite, NTPlacedFeatures.JADEITE_STONE_ORE_PLACED);
+        undergroundOre(context, features, GEM_STONE_RHODOCHROSITE, biomes.getOrThrow(BiomeTags.IS_OVERWORLD), NTPlacedFeatures.RHODOCHROSITE_STONE_ORE_PLACED);
+    }
+
+    private static void undergroundOre(BootstrapContext<BiomeModifier> context, HolderGetter<PlacedFeature> features,
+                                       ResourceKey<BiomeModifier> key, HolderSet<Biome> biomes, ResourceKey<PlacedFeature> feature) {
+        context.register(key, new BiomeModifiers.AddFeaturesBiomeModifier(
+                biomes,
+                HolderSet.direct(features.getOrThrow(feature)),
+                GenerationStep.Decoration.UNDERGROUND_ORES));
+    }
+
     private static void registerFlowerForestExclusives(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
         // Double-Density Ancient Oaks for Flower Forests
         context.register(ADD_ANCIENT_OAK_FLOWER_FOREST, new BiomeModifiers.AddFeaturesBiomeModifier(

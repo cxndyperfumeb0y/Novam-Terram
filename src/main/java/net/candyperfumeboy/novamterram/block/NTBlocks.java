@@ -39,15 +39,15 @@ public class NTBlocks {
     // ==========================================
     // GEMS & ORES
     // ==========================================
-    public static final DeferredBlock<Block> OPAL_BLOCK = gemBlock("opal_block");
+    public static final DeferredBlock<Block> OPAL_BLOCK = gemBlock("opal_block", AuraBlock.GemAura.OPAL);
     public static final DeferredBlock<Block> OPAL_ORE = ore("opal_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> IOLITE_BLOCK = gemBlock("iolite_block");
+    public static final DeferredBlock<Block> IOLITE_BLOCK = gemBlock("iolite_block", AuraBlock.GemAura.IOLITE);
     public static final DeferredBlock<Block> IOLITE_ORE = ore("iolite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> KYANITE_BLOCK = gemBlock("kyanite_block");
+    public static final DeferredBlock<Block> KYANITE_BLOCK = gemBlock("kyanite_block", AuraBlock.GemAura.KYANITE);
     public static final DeferredBlock<Block> KYANITE_ORE = ore("kyanite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> JADEITE_BLOCK = gemBlock("jadeite_block");
+    public static final DeferredBlock<Block> JADEITE_BLOCK = gemBlock("jadeite_block", AuraBlock.GemAura.JADEITE);
     public static final DeferredBlock<Block> JADEITE_ORE = ore("jadeite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> RHODOCHROSITE_BLOCK = gemBlock("rhodochrosite_block");
+    public static final DeferredBlock<Block> RHODOCHROSITE_BLOCK = gemBlock("rhodochrosite_block", AuraBlock.GemAura.RHODOCHROSITE);
     public static final DeferredBlock<Block> RHODOCHROSITE_ORE = ore("rhodochrosite_ore", SoundType.STONE);
     public static final DeferredBlock<Block> LIGNITE_BLOCK = registerBlock("lignite_block", () -> new Block(BlockBehaviour.Properties.of().strength(4f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
     public static final DeferredBlock<Block> LIGNITE_ORE = ore("lignite_ore", SoundType.STONE);
@@ -55,12 +55,49 @@ public class NTBlocks {
     public static final DeferredBlock<Block> LIGNITE_END_ORE = ore("lignite_end_ore", SoundType.STONE);
     public static final DeferredBlock<Block> DEEPSLATE_LIGNITE_ORE = ore("deepslate_lignite_ore", SoundType.DEEPSLATE);
 
+    // ROCKS: each type of rock, with its polished, brick, chiseled, stair, slab and wall forms
+    public static final NTRockSet MARBLE = new NTRockSet("marble", MapColor.QUARTZ, 1.5F);
+    public static final NTRockSet LIMESTONE = new NTRockSet("limestone", MapColor.SAND, 1.2F);
+    public static final NTRockSet SLATE = new NTRockSet("slate", MapColor.DEEPSLATE, 2.0F);
+    public static final NTRockSet SERPENTINITE = new NTRockSet("serpentinite", MapColor.COLOR_GREEN, 1.8F);
+    public static final NTRockSet RHYOLITE = new NTRockSet("rhyolite", MapColor.TERRACOTTA_PINK, 2.2F);
+    public static final NTRockSet GNEISS = new NTRockSet("gneiss", MapColor.COLOR_GRAY, 2.0F);
+    public static final NTRockSet TRAVERTINE = new NTRockSet("travertine", MapColor.TERRACOTTA_YELLOW, 1.3F);
+    public static final List<NTRockSet> ROCK_SETS = List.of(MARBLE, LIMESTONE, SLATE, SERPENTINITE, RHYOLITE, GNEISS, TRAVERTINE);
+
+    // GEM ORES THAT FORM INSIDE A SPECIFIC ROCK (named after the rock first, like "deepslate_iron_ore")
+    public static final DeferredBlock<Block> LIMESTONE_OPAL_ORE = ore("limestone_opal_ore", SoundType.STONE);
+    public static final DeferredBlock<Block> SLATE_IOLITE_ORE = ore("slate_iolite_ore", SoundType.STONE);
+    public static final DeferredBlock<Block> SLATE_KYANITE_ORE = ore("slate_kyanite_ore", SoundType.STONE);
+    public static final DeferredBlock<Block> MARBLE_KYANITE_ORE = ore("marble_kyanite_ore", SoundType.STONE);
+    public static final DeferredBlock<Block> SERPENTINITE_JADEITE_ORE = ore("serpentinite_jadeite_ore", SoundType.STONE);
+    public static final DeferredBlock<Block> LIMESTONE_RHODOCHROSITE_ORE = ore("limestone_rhodochrosite_ore", SoundType.STONE);
+    public static final DeferredBlock<Block> MARBLE_RHODOCHROSITE_ORE = ore("marble_rhodochrosite_ore", SoundType.STONE);
+    public static final DeferredBlock<Block> RHYOLITE_OPAL_ORE = ore("rhyolite_opal_ore", SoundType.STONE);
+    public static final DeferredBlock<Block> TRAVERTINE_RHODOCHROSITE_ORE = ore("travertine_rhodochrosite_ore", SoundType.STONE);
+    public static final DeferredBlock<Block> GNEISS_KYANITE_ORE = ore("gneiss_kyanite_ore", SoundType.STONE);
+    public static final DeferredBlock<Block> GNEISS_IOLITE_ORE = ore("gneiss_iolite_ore", SoundType.STONE);
+    public static final List<DeferredBlock<Block>> HOST_ORES = List.of(RHYOLITE_OPAL_ORE, TRAVERTINE_RHODOCHROSITE_ORE,
+            GNEISS_KYANITE_ORE, GNEISS_IOLITE_ORE, LIMESTONE_OPAL_ORE, SLATE_IOLITE_ORE, SLATE_KYANITE_ORE,
+            MARBLE_KYANITE_ORE, SERPENTINITE_JADEITE_ORE, LIMESTONE_RHODOCHROSITE_ORE, MARBLE_RHODOCHROSITE_ORE);
+
+    // THE GEM ORES AS THEY APPEAR IN DEEPSLATE
+    public static final DeferredBlock<Block> DEEPSLATE_OPAL_ORE = ore("deepslate_opal_ore", SoundType.DEEPSLATE);
+    public static final DeferredBlock<Block> DEEPSLATE_IOLITE_ORE = ore("deepslate_iolite_ore", SoundType.DEEPSLATE);
+    public static final DeferredBlock<Block> DEEPSLATE_KYANITE_ORE = ore("deepslate_kyanite_ore", SoundType.DEEPSLATE);
+    public static final DeferredBlock<Block> DEEPSLATE_JADEITE_ORE = ore("deepslate_jadeite_ore", SoundType.DEEPSLATE);
+    public static final DeferredBlock<Block> DEEPSLATE_RHODOCHROSITE_ORE = ore("deepslate_rhodochrosite_ore", SoundType.DEEPSLATE);
+    public static final List<DeferredBlock<Block>> DEEPSLATE_GEM_ORES = List.of(DEEPSLATE_OPAL_ORE, DEEPSLATE_IOLITE_ORE,
+            DEEPSLATE_KYANITE_ORE, DEEPSLATE_JADEITE_ORE, DEEPSLATE_RHODOCHROSITE_ORE);
+
     // ==========================================
     // HIGHLANDS & TAIGA FLORA
     // ==========================================
     // Autumnal Pine
     public static final DeferredBlock<Block> ORANGE_AUTUMNAL_LEAVES = leaves("orange_autumnal_leaves", Blocks.SPRUCE_LEAVES, NTParticles.ORANGE_LEAF);
     public static final DeferredBlock<Block> YELLOW_AUTUMNAL_LEAVES = leaves("yellow_autumnal_leaves", Blocks.SPRUCE_LEAVES, NTParticles.YELLOW_LEAF);
+    /** The yellow leaves of Saffron Grove's golden aspens. */
+    public static final DeferredBlock<Block> GOLDEN_ASPEN_LEAVES = leaves("golden_aspen_leaves", Blocks.OAK_LEAVES, NTParticles.YELLOW_LEAF);
     public static final DeferredBlock<Block> ORANGE_AUTUMNAL_PINE_SAPLING = sapling("orange_autumnal_pine_sapling", NTTreeGrowers.ORANGE_AUTUMNAL_PINE, Blocks.SPRUCE_SAPLING);
     public static final DeferredBlock<Block> YELLOW_AUTUMNAL_PINE_SAPLING = sapling("yellow_autumnal_pine_sapling", NTTreeGrowers.YELLOW_AUTUMNAL_PINE, Blocks.SPRUCE_SAPLING);
     public static final DeferredBlock<Block> ORANGE_AUTUMNAL_LEAF_CARPET = petals("orange_autumnal_leaf_carpet", MapColor.COLOR_ORANGE);
@@ -180,7 +217,7 @@ public class NTBlocks {
             fire.setFlammable(set.leaves.get(), 30, 60);
         }
 
-        for (DeferredBlock<Block> leaves : List.of(ORANGE_AUTUMNAL_LEAVES, YELLOW_AUTUMNAL_LEAVES, PAULOWNIA_LEAVES,
+        for (DeferredBlock<Block> leaves : List.of(ORANGE_AUTUMNAL_LEAVES, YELLOW_AUTUMNAL_LEAVES, GOLDEN_ASPEN_LEAVES, PAULOWNIA_LEAVES,
                 WHITE_MYRTLE_LEAVES, RED_MYRTLE_LEAVES, PURPLE_MYRTLE_LEAVES, OLIVE_LEAVES)) {
             fire.setFlammable(leaves.get(), 30, 60);
         }
@@ -196,9 +233,9 @@ public class NTBlocks {
         return registered;
     }
 
-    private static DeferredBlock<Block> gemBlock(String name) {
+    private static DeferredBlock<Block> gemBlock(String name, AuraBlock.GemAura aura) {
         return registerBlock(name, () -> new AuraBlock(BlockBehaviour.Properties.of()
-                .strength(4f).lightLevel(state -> 5).requiresCorrectToolForDrops().randomTicks().sound(SoundType.AMETHYST)));
+                .strength(4f).lightLevel(state -> 5).requiresCorrectToolForDrops().randomTicks().sound(SoundType.AMETHYST), aura));
     }
 
     private static DeferredBlock<Block> ore(String name, SoundType sound) {

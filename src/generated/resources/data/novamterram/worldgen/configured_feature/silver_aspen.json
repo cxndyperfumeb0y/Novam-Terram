@@ -9,8 +9,12 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:blob_foliage_placer",
-      "height": 3,
+      "type": "novamterram:aspen_foliage_placer",
+      "crown_height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 9,
+        "min_inclusive": 7
+      },
       "offset": 0,
       "radius": 2
     },
@@ -34,8 +38,8 @@
       "upper_size": 1
     },
     "trunk_placer": {
-      "type": "minecraft:straight_trunk_placer",
-      "base_height": 8,
+      "type": "novamterram:aspen_trunk_placer",
+      "base_height": 11,
       "height_rand_a": 3,
       "height_rand_b": 2
     },

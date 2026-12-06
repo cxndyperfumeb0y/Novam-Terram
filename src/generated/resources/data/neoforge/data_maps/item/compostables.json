@@ -36,6 +36,9 @@
     "novamterram:bromeliad": {
       "chance": 0.65
     },
+    "novamterram:golden_aspen_leaves": {
+      "chance": 0.3
+    },
     "novamterram:heather": {
       "chance": 0.65
     },

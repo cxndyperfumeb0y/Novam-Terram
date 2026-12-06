@@ -24,6 +24,32 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> END_LIGNITE_ORE_KEY       = registerKey("end_lignite_ore");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OPAL_ORE_KEY              = registerKey("opal_ore");
 
+    // --- GEOLOGY: rock bodies and the gem ores inside them ---
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MARBLE_ROCK_KEY       = registerKey("marble_rock");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LIMESTONE_ROCK_KEY    = registerKey("limestone_rock");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SLATE_ROCK_KEY        = registerKey("slate_rock");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SERPENTINITE_ROCK_KEY = registerKey("serpentinite_rock");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LIMESTONE_OPAL_ORE_KEY          = registerKey("limestone_opal_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SLATE_IOLITE_ORE_KEY            = registerKey("slate_iolite_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SLATE_KYANITE_ORE_KEY           = registerKey("slate_kyanite_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MARBLE_KYANITE_ORE_KEY          = registerKey("marble_kyanite_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SERPENTINITE_JADEITE_ORE_KEY    = registerKey("serpentinite_jadeite_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LIMESTONE_RHODOCHROSITE_ORE_KEY = registerKey("limestone_rhodochrosite_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MARBLE_RHODOCHROSITE_ORE_KEY    = registerKey("marble_rhodochrosite_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> IOLITE_STONE_ORE_KEY            = registerKey("iolite_stone_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> KYANITE_STONE_ORE_KEY           = registerKey("kyanite_stone_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> JADEITE_STONE_ORE_KEY           = registerKey("jadeite_stone_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RHODOCHROSITE_STONE_ORE_KEY     = registerKey("rhodochrosite_stone_ore");
+
+    // --- GEOLOGY: rhyolite, gneiss and travertine ---
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RHYOLITE_ROCK_KEY    = registerKey("rhyolite_rock");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GNEISS_ROCK_KEY      = registerKey("gneiss_rock");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TRAVERTINE_ROCK_KEY  = registerKey("travertine_rock");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RHYOLITE_OPAL_ORE_KEY           = registerKey("rhyolite_opal_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TRAVERTINE_RHODOCHROSITE_ORE_KEY = registerKey("travertine_rhodochrosite_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GNEISS_KYANITE_ORE_KEY          = registerKey("gneiss_kyanite_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GNEISS_IOLITE_ORE_KEY           = registerKey("gneiss_iolite_ore");
+
     // --- TREES ---
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUESPRUCE_TAIGA_KEY      = registerKey("bluespruce_taiga");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_SPRUCE_KEY      = registerKey("mega_blue_spruce");

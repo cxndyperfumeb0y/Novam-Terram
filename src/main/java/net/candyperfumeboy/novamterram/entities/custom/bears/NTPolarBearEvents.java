@@ -249,8 +249,9 @@ public class NTPolarBearEvents {
             if (bear.getTarget() == null && isCalm(bear)) return false;
             List<ItemEntity> items = bear.level().getEntitiesOfClass(ItemEntity.class, bear.getBoundingBox().inflate(8.0D),
                     i -> i.getItem().is(Items.SALMON) || i.getItem().is(Items.COD));
-            bait = items.isEmpty() ? null : items.get(0);
-            return bait != null;
+            if (items.isEmpty()) return false;
+            bait = items.get(0);
+            return true;
         }
 
         @Override public boolean canContinueToUse() { return bait != null && bait.isAlive() && ticks < 200; }
@@ -263,6 +264,8 @@ public class NTPolarBearEvents {
         }
 
         @Override public void tick() {
+            // The fish can be picked up, eaten by something else or despawn between ticks.
+            if (bait == null || !bait.isAlive()) { bait = null; return; }
             if (ticks++ % 10 == 0) {
                 dropTargets();
                 bear.getNavigation().moveTo(bait, 1.2D);

@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.datagen;
 
+import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
@@ -70,11 +71,11 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         // ==========================================
         // MINERALS & ORES
         // ==========================================
-        List<ItemLike> OPAL_SMELTABLES = List.of(NTItems.RAW_OPAL, NTBlocks.OPAL_ORE);
-        List<ItemLike> KYANITE_SMELTABLES = List.of(NTItems.RAW_KYANITE, NTBlocks.KYANITE_ORE);
-        List<ItemLike> JADEITE_SMELTABLES = List.of(NTItems.RAW_JADEITE, NTBlocks.JADEITE_ORE);
-        List<ItemLike> RHODOCHROSITE_SMELTABLES = List.of(NTItems.RAW_RHODOCHROSITE, NTBlocks.RHODOCHROSITE_ORE);
-        List<ItemLike> IOLITE_SMELTABLES = List.of(NTItems.RAW_IOLITE, NTBlocks.IOLITE_ORE);
+        List<ItemLike> OPAL_SMELTABLES = List.of(NTItems.RAW_OPAL, NTBlocks.RHYOLITE_OPAL_ORE, NTBlocks.OPAL_ORE, NTBlocks.DEEPSLATE_OPAL_ORE, NTBlocks.LIMESTONE_OPAL_ORE);
+        List<ItemLike> KYANITE_SMELTABLES = List.of(NTItems.RAW_KYANITE, NTBlocks.GNEISS_KYANITE_ORE, NTBlocks.KYANITE_ORE, NTBlocks.DEEPSLATE_KYANITE_ORE, NTBlocks.SLATE_KYANITE_ORE, NTBlocks.MARBLE_KYANITE_ORE);
+        List<ItemLike> JADEITE_SMELTABLES = List.of(NTItems.RAW_JADEITE, NTBlocks.JADEITE_ORE, NTBlocks.DEEPSLATE_JADEITE_ORE, NTBlocks.SERPENTINITE_JADEITE_ORE);
+        List<ItemLike> RHODOCHROSITE_SMELTABLES = List.of(NTItems.RAW_RHODOCHROSITE, NTBlocks.TRAVERTINE_RHODOCHROSITE_ORE, NTBlocks.RHODOCHROSITE_ORE, NTBlocks.DEEPSLATE_RHODOCHROSITE_ORE, NTBlocks.LIMESTONE_RHODOCHROSITE_ORE, NTBlocks.MARBLE_RHODOCHROSITE_ORE);
+        List<ItemLike> IOLITE_SMELTABLES = List.of(NTItems.RAW_IOLITE, NTBlocks.GNEISS_IOLITE_ORE, NTBlocks.IOLITE_ORE, NTBlocks.DEEPSLATE_IOLITE_ORE, NTBlocks.SLATE_IOLITE_ORE);
         List<ItemLike> LIGNITE_SMELTABLES = List.of(NTBlocks.LIGNITE_ORE, NTBlocks.DEEPSLATE_LIGNITE_ORE, NTBlocks.LIGNITE_NETHER_ORE, NTBlocks.LIGNITE_END_ORE);
         List<ItemLike> GLASS_SMELTABLES = List.of(NTBlocks.OLIVINE_SAND, NTBlocks.AMBER_SAND, NTBlocks.WHITE_SAND);
 
@@ -114,6 +115,26 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         registerSandstoneRecipes(recipeOutput, NTBlocks.OLIVINE_SAND, NTBlocks.OLIVINE_SANDSTONE, NTBlocks.OLIVINE_SANDSTONE_STAIRS, NTBlocks.OLIVINE_SANDSTONE_SLAB, NTBlocks.OLIVINE_SANDSTONE_BUTTON, NTBlocks.OLIVINE_SANDSTONE_PRESSURE_PLATE, NTBlocks.OLIVINE_SANDSTONE_FENCE, NTBlocks.OLIVINE_SANDSTONE_FENCE_GATE, NTBlocks.OLIVINE_SANDSTONE_WALL, NTBlocks.OLIVINE_SANDSTONE_DOOR, NTBlocks.OLIVINE_SANDSTONE_TRAP_DOOR, NTBlocks.CUT_OLIVINE_SANDSTONE, NTBlocks.CHISELED_OLIVINE_SANDSTONE);
         registerSandstoneRecipes(recipeOutput, NTBlocks.AMBER_SAND, NTBlocks.AMBER_SANDSTONE, NTBlocks.AMBER_SANDSTONE_STAIRS, NTBlocks.AMBER_SANDSTONE_SLAB, null, null, null, null, NTBlocks.AMBER_SANDSTONE_WALL, null, null, NTBlocks.CUT_AMBER_SANDSTONE, NTBlocks.CHISELED_AMBER_SANDSTONE);
         registerSandstoneRecipes(recipeOutput, NTBlocks.WHITE_SAND, NTBlocks.WHITE_SANDSTONE, NTBlocks.WHITE_SANDSTONE_STAIRS, NTBlocks.WHITE_SANDSTONE_SLAB, null, null, null, null, NTBlocks.WHITE_SANDSTONE_WALL, null, null, NTBlocks.CUT_WHITE_SANDSTONE, NTBlocks.CHISELED_WHITE_SANDSTONE);
+
+        // ==========================================
+        // GEM DYES
+        // ==========================================
+        gemDye(recipeOutput, NTItems.OPAL.get(), Items.CYAN_DYE, "opal");
+        gemDye(recipeOutput, NTItems.IOLITE.get(), Items.PURPLE_DYE, "iolite");
+        gemDye(recipeOutput, NTItems.KYANITE.get(), Items.BLUE_DYE, "kyanite");
+        gemDye(recipeOutput, NTItems.JADEITE.get(), Items.GREEN_DYE, "jadeite");
+        gemDye(recipeOutput, NTItems.RHODOCHROSITE.get(), Items.PINK_DYE, "rhodochrosite");
+
+        // ==========================================
+        // ROCKS (each rock has a gem that is set into its chiseled block)
+        // ==========================================
+        rockRecipes(recipeOutput, NTBlocks.MARBLE, NTItems.KYANITE.get());
+        rockRecipes(recipeOutput, NTBlocks.LIMESTONE, NTItems.OPAL.get());
+        rockRecipes(recipeOutput, NTBlocks.SLATE, NTItems.IOLITE.get());
+        rockRecipes(recipeOutput, NTBlocks.SERPENTINITE, NTItems.JADEITE.get());
+        rockRecipes(recipeOutput, NTBlocks.RHYOLITE, NTItems.OPAL.get());
+        rockRecipes(recipeOutput, NTBlocks.GNEISS, NTItems.KYANITE.get());
+        rockRecipes(recipeOutput, NTBlocks.TRAVERTINE, NTItems.RHODOCHROSITE.get());
 
         // ==========================================
         // THE WOOD LOOP
@@ -164,6 +185,115 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                     .requires(boat).requires(Blocks.CHEST).group("chest_boat")
                     .unlockedBy("has_boat", has(boat)).save(recipeOutput);
         }
+    }
+
+    // --- ROCK AND GEM HELPERS ---
+
+    private void gemDye(RecipeOutput out, Item gem, Item dye, String name) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, dye, 2)
+                .requires(gem)
+                .unlockedBy("has_" + name, has(gem))
+                .save(out, NovamTerram.MOD_ID + ":" + name + "_to_dye");
+    }
+
+    private void rockRecipes(RecipeOutput out, NTRockSet rock, Item gem) {
+        Block raw = rock.rock.get();
+        Block polished = rock.polished.get();
+        Block bricks = rock.bricks.get();
+
+        // Cobbled rock: smelt it back into rock, and build stairs, slabs and walls from it
+        Block cobble = rock.cobble.get();
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(cobble), RecipeCategory.BUILDING_BLOCKS, raw, 0.1f, 200)
+                .unlockedBy("has_cobble", has(cobble)).save(out, NovamTerram.MOD_ID + ":" + rock.name + "_from_smelting_cobble");
+        stairBuilder(rock.cobbleStairs.get(), Ingredient.of(cobble)).unlockedBy("has_cobble", has(cobble)).save(out);
+        slab(out, RecipeCategory.BUILDING_BLOCKS, rock.cobbleSlab.get(), cobble);
+        wall(out, RecipeCategory.DECORATIONS, rock.cobbleWall.get(), cobble);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.cobbleStairs.get(), cobble);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.cobbleSlab.get(), cobble, 2);
+        stonecutterResultFromBase(out, RecipeCategory.DECORATIONS, rock.cobbleWall.get(), cobble);
+
+        // Mossy cobbled rock, made like vanilla's: cobbled rock with moss or a vine
+        Block mossy = rock.mossyCobble.get();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, mossy)
+                .requires(cobble).requires(Items.MOSS_BLOCK)
+                .unlockedBy("has_moss_block", has(Items.MOSS_BLOCK)).save(out, NovamTerram.MOD_ID + ":" + rock.name + "_mossy_from_moss");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, mossy)
+                .requires(cobble).requires(Items.VINE)
+                .unlockedBy("has_vine", has(Items.VINE)).save(out, NovamTerram.MOD_ID + ":" + rock.name + "_mossy_from_vine");
+        stairBuilder(rock.mossyStairs.get(), Ingredient.of(mossy)).unlockedBy("has_mossy", has(mossy)).save(out);
+        slab(out, RecipeCategory.BUILDING_BLOCKS, rock.mossySlab.get(), mossy);
+        wall(out, RecipeCategory.DECORATIONS, rock.mossyWall.get(), mossy);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.mossyStairs.get(), mossy);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.mossySlab.get(), mossy, 2);
+        stonecutterResultFromBase(out, RecipeCategory.DECORATIONS, rock.mossyWall.get(), mossy);
+
+        // Pillar: two polished blocks on top of each other, like a quartz pillar
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, rock.pillar.get(), 2)
+                .pattern("P").pattern("P")
+                .define('P', polished)
+                .unlockedBy("has_polished", has(polished)).save(out);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.pillar.get(), raw);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.pillar.get(), polished);
+
+        // Tiles: four polished slabs in a square
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, rock.tiles.get(), 4)
+                .pattern("SS").pattern("SS")
+                .define('S', rock.polishedSlab.get())
+                .unlockedBy("has_polished_slab", has(rock.polishedSlab.get())).save(out);
+        Block tiles = rock.tiles.get();
+        stairBuilder(rock.tileStairs.get(), Ingredient.of(tiles)).unlockedBy("has_tiles", has(tiles)).save(out);
+        slab(out, RecipeCategory.BUILDING_BLOCKS, rock.tileSlab.get(), tiles);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, tiles, raw);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, tiles, polished);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.tileStairs.get(), raw);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.tileStairs.get(), polished);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.tileStairs.get(), tiles);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.tileSlab.get(), raw, 2);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.tileSlab.get(), polished, 2);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.tileSlab.get(), tiles, 2);
+
+        // Polished rock and bricks, like granite
+        polished(out, RecipeCategory.BUILDING_BLOCKS, polished, raw);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, bricks, 4)
+                .pattern("PP").pattern("PP")
+                .define('P', polished)
+                .unlockedBy("has_polished", has(polished)).save(out);
+        // A gem set between two brick slabs gives two chiseled blocks
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, rock.chiseled.get(), 2)
+                .pattern("S").pattern("G").pattern("S")
+                .define('S', rock.brickSlab.get()).define('G', gem)
+                .unlockedBy("has_brick_slab", has(rock.brickSlab.get())).save(out);
+
+        // Stairs, slabs and walls: crafting table and stonecutter
+        stairBuilder(rock.stairs.get(), Ingredient.of(raw)).unlockedBy("has_rock", has(raw)).save(out);
+        slab(out, RecipeCategory.BUILDING_BLOCKS, rock.slab.get(), raw);
+        wall(out, RecipeCategory.DECORATIONS, rock.wall.get(), raw);
+        stairBuilder(rock.polishedStairs.get(), Ingredient.of(polished)).unlockedBy("has_polished", has(polished)).save(out);
+        slab(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedSlab.get(), polished);
+        stairBuilder(rock.brickStairs.get(), Ingredient.of(bricks)).unlockedBy("has_bricks", has(bricks)).save(out);
+        slab(out, RecipeCategory.BUILDING_BLOCKS, rock.brickSlab.get(), bricks);
+        wall(out, RecipeCategory.DECORATIONS, rock.brickWall.get(), bricks);
+
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, polished, raw);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, bricks, raw);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, bricks, polished);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.chiseled.get(), raw);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.stairs.get(), raw);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.slab.get(), raw, 2);
+        stonecutterResultFromBase(out, RecipeCategory.DECORATIONS, rock.wall.get(), raw);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedStairs.get(), raw);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedSlab.get(), raw, 2);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedStairs.get(), polished);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedSlab.get(), polished, 2);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.brickStairs.get(), raw);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.brickSlab.get(), raw, 2);
+        stonecutterResultFromBase(out, RecipeCategory.DECORATIONS, rock.brickWall.get(), raw);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.brickStairs.get(), polished);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.brickSlab.get(), polished, 2);
+        stonecutterResultFromBase(out, RecipeCategory.DECORATIONS, rock.brickWall.get(), polished);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.brickStairs.get(), bricks);
+        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.brickSlab.get(), bricks, 2);
+        stonecutterResultFromBase(out, RecipeCategory.DECORATIONS, rock.brickWall.get(), bricks);
     }
 
     // --- CUSTOM HELPERS ---

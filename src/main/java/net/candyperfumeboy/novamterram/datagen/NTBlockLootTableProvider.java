@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.datagen;
 
+import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.block.custom.OliveHangingBlock;
@@ -95,6 +96,55 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.RHODOCHROSITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_RHODOCHROSITE.get(), 1, 3));
         add(NTBlocks.IOLITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_IOLITE.get(), 1, 3));
 
+        // Gem ores that formed inside a specific rock drop the same raw gems
+        add(NTBlocks.LIMESTONE_OPAL_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_OPAL.get(), 1, 3));
+        add(NTBlocks.SLATE_IOLITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_IOLITE.get(), 1, 3));
+        add(NTBlocks.SLATE_KYANITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_KYANITE.get(), 1, 3));
+        add(NTBlocks.MARBLE_KYANITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_KYANITE.get(), 1, 3));
+        add(NTBlocks.SERPENTINITE_JADEITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_JADEITE.get(), 1, 3));
+        add(NTBlocks.LIMESTONE_RHODOCHROSITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_RHODOCHROSITE.get(), 1, 3));
+        add(NTBlocks.MARBLE_RHODOCHROSITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_RHODOCHROSITE.get(), 1, 3));
+        add(NTBlocks.RHYOLITE_OPAL_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_OPAL.get(), 1, 3));
+        add(NTBlocks.TRAVERTINE_RHODOCHROSITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_RHODOCHROSITE.get(), 1, 3));
+        add(NTBlocks.GNEISS_KYANITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_KYANITE.get(), 1, 3));
+        add(NTBlocks.GNEISS_IOLITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_IOLITE.get(), 1, 3));
+
+        // The same gems in deepslate
+        add(NTBlocks.DEEPSLATE_OPAL_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_OPAL.get(), 1, 3));
+        add(NTBlocks.DEEPSLATE_IOLITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_IOLITE.get(), 1, 3));
+        add(NTBlocks.DEEPSLATE_KYANITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_KYANITE.get(), 1, 3));
+        add(NTBlocks.DEEPSLATE_JADEITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_JADEITE.get(), 1, 3));
+        add(NTBlocks.DEEPSLATE_RHODOCHROSITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_RHODOCHROSITE.get(), 1, 3));
+
+        // Rocks drop themselves
+        for (NTRockSet rock : NTBlocks.ROCK_SETS) {
+            // Mining the rock gives cobbled rock (silk touch gives the rock itself), like stone
+            add(rock.rock.get(), block -> createSingleItemTableWithSilkTouch(block, rock.cobble.get()));
+            dropSelf(rock.cobble.get());
+            dropSelf(rock.cobbleStairs.get());
+            dropSelf(rock.cobbleWall.get());
+            dropSelf(rock.mossyCobble.get());
+            dropSelf(rock.mossyStairs.get());
+            dropSelf(rock.mossyWall.get());
+            add(rock.mossySlab.get(), this::createSlabItemTable);
+            dropSelf(rock.pillar.get());
+            dropSelf(rock.tiles.get());
+            dropSelf(rock.tileStairs.get());
+            add(rock.tileSlab.get(), this::createSlabItemTable);
+            add(rock.cobbleSlab.get(), this::createSlabItemTable);
+            dropSelf(rock.polished.get());
+            dropSelf(rock.bricks.get());
+            dropSelf(rock.chiseled.get());
+            dropSelf(rock.stairs.get());
+            dropSelf(rock.polishedStairs.get());
+            dropSelf(rock.brickStairs.get());
+            dropSelf(rock.wall.get());
+            dropSelf(rock.brickWall.get());
+            add(rock.slab.get(), this::createSlabItemTable);
+            add(rock.polishedSlab.get(), this::createSlabItemTable);
+            add(rock.brickSlab.get(), this::createSlabItemTable);
+        }
+
         // ==========================================
         // WOODS & FLORA
         // ==========================================
@@ -125,6 +175,7 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
 
         add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        add(NTBlocks.GOLDEN_ASPEN_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.ASPEN.sapling.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get());
         dropSelf(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
         add(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(), this::createPetalsDrops);

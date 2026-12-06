@@ -26,6 +26,10 @@ public class NTTreePlacers {
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<AncientOakTrunkPlacer>> ANCIENT_OAK_TRUNK_PLACER =
             TRUNK_PLACERS.register("ancient_oak_trunk_placer", () -> new TrunkPlacerType<>(AncientOakTrunkPlacer.CODEC));
 
+    // Aspen
+    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<AspenTrunkPlacer>> ASPEN_TRUNK_PLACER =
+            TRUNK_PLACERS.register("aspen_trunk_placer", () -> new TrunkPlacerType<>(AspenTrunkPlacer.CODEC));
+
     // --- FOLIAGE ---
     public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<KinkedFoliagePlacer>> KINKED_FOLIAGE_PLACER =
             FOLIAGE_PLACERS.register("kinked_foliage_placer", () -> new FoliagePlacerType<>(KinkedFoliagePlacer.CODEC));
@@ -34,8 +38,10 @@ public class NTTreePlacers {
             FOLIAGE_PLACERS.register("ancient_oak_foliage_placer", () -> new FoliagePlacerType<>(AncientOakFoliagePlacer.CODEC));
 
 
+    public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<AspenFoliagePlacer>> ASPEN_FOLIAGE_PLACER =
+            FOLIAGE_PLACERS.register("aspen_foliage_placer", () -> new FoliagePlacerType<>(AspenFoliagePlacer.CODEC));
+
     public static void register(IEventBus eventBus) {
         TRUNK_PLACERS.register(eventBus);
         FOLIAGE_PLACERS.register(eventBus);
-    }
-}
+    }}

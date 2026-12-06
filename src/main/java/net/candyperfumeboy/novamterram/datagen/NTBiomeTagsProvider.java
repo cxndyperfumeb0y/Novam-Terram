@@ -1,5 +1,7 @@
 package net.candyperfumeboy.novamterram.datagen;
 
+import net.minecraft.world.level.biome.Biomes;
+import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomeTags;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.minecraft.core.HolderLookup;
@@ -88,6 +90,69 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // from under-generating in worlds heavy with NT biomes.
         this.tag(BiomeTags.HAS_STRONGHOLD)
                 .addTag(BiomeTags.IS_OVERWORLD);
+
+        // ============================================================
+        // 1b. GEOLOGY: where each type of rock forms (see NTBiomeTags)
+        // ============================================================
+        this.tag(NTBiomeTags.HAS_MARBLE)
+                .addTag(BiomeTags.IS_MOUNTAIN)
+                .addTag(BiomeTags.IS_HILL)
+                .addOptional(NTBiomes.ANDEAN_HILLS.location())
+                .addOptional(NTBiomes.CLOUD_FOREST.location());
+
+        this.tag(NTBiomeTags.HAS_LIMESTONE)
+                .addTag(BiomeTags.IS_RIVER)
+                .addTag(BiomeTags.IS_BEACH)
+                .addTag(BiomeTags.IS_OCEAN)
+                .addTag(BiomeTags.IS_JUNGLE)
+                .addTag(Tags.Biomes.IS_SWAMP)
+                .addOptional(NTBiomes.AEGEAN.location())
+                .addOptional(NTBiomes.MAQUIS.location())
+                .addOptional(NTBiomes.COASTAL_CHAPARRAL.location())
+                .addOptional(NTBiomes.GALLERY_FOREST.location())
+                .addOptional(NTBiomes.RAINFOREST.location())
+                .addOptional(NTBiomes.CYPRESS_FEN.location());
+
+        this.tag(NTBiomeTags.HAS_SLATE)
+                .addTag(BiomeTags.IS_TAIGA)
+                .addTag(Tags.Biomes.IS_COLD_OVERWORLD)
+                .addOptional(NTBiomes.BLUE_GROVE.location())
+                .addOptional(NTBiomes.AUTUMNAL_TAIGA.location())
+                .addOptional(NTBiomes.MIRROR_MIRE.location())
+                .addOptional(NTBiomes.FUNGAL_REACH.location());
+
+        this.tag(NTBiomeTags.HAS_SERPENTINITE)
+                .addTag(BiomeTags.IS_BADLANDS)
+                .addTag(BiomeTags.IS_SAVANNA)
+                .addTag(Tags.Biomes.IS_DESERT)
+                .addOptional(NTBiomes.AMBER_SANDS.location())
+                .addOptional(NTBiomes.CALDERA_GROTTO.location())
+                .addOptional(NTBiomes.SAFFRON_GROVE.location());
+
+        this.tag(NTBiomeTags.HAS_RHYOLITE)
+                .addTag(BiomeTags.IS_BADLANDS)
+                .addOptional(Biomes.STONY_PEAKS.location())
+                .addOptional(Biomes.WINDSWEPT_SAVANNA.location())
+                .addOptional(NTBiomes.CALDERA_GROTTO.location())
+                .addOptional(NTBiomes.SAFFRON_GROVE.location())
+                .addOptional(NTBiomes.HEATH.location());
+
+        this.tag(NTBiomeTags.HAS_GNEISS)
+                .addTag(BiomeTags.IS_FOREST)
+                .addOptional(Biomes.WINDSWEPT_HILLS.location())
+                .addOptional(Biomes.WINDSWEPT_FOREST.location())
+                .addOptional(Biomes.WINDSWEPT_GRAVELLY_HILLS.location())
+                .addOptional(NTBiomes.ROYAL_FOREST.location())
+                .addOptional(NTBiomes.OZARK_FOREST.location())
+                .addOptional(NTBiomes.BLUEBELL_WOODS.location());
+
+        this.tag(NTBiomeTags.HAS_TRAVERTINE)
+                .addTag(Tags.Biomes.IS_DESERT)
+                .addTag(BiomeTags.IS_SAVANNA)
+                .addOptional(NTBiomes.AMBER_SANDS.location())
+                .addOptional(NTBiomes.MYRTLE_FIELDS.location())
+                .addOptional(NTBiomes.MAQUIS.location())
+                .addOptional(NTBiomes.HEATH.location());
 
 
         // ============================================================

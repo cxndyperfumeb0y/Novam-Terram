@@ -1,5 +1,8 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.SpireConfiguration;
@@ -255,7 +258,45 @@ final class NTConfiguredTerrain {
                         NTBlocks.LIGNITE_END_ORE.get().defaultBlockState(), 9));
 
         register(context, OPAL_ORE_KEY, Feature.ORE,
-                new OreConfiguration(stone, NTBlocks.OPAL_ORE.get().defaultBlockState(), 12));
+                stoneAndDeepslate(stone, deepslate, NTBlocks.OPAL_ORE, NTBlocks.DEEPSLATE_OPAL_ORE, 12));
+
+        // ======================================================================
+        //  GEOLOGY
+        //  Bodies of marble, limestone, slate and serpentinite replace the plain stone and deepslate
+        //  (the biomes each one forms in are set by the has_<rock> biome tags).
+        // ======================================================================
+        register(context, MARBLE_ROCK_KEY, Feature.ORE, rockBody(stone, deepslate, NTBlocks.MARBLE));
+        register(context, LIMESTONE_ROCK_KEY, Feature.ORE, rockBody(stone, deepslate, NTBlocks.LIMESTONE));
+        register(context, SLATE_ROCK_KEY, Feature.ORE, rockBody(stone, deepslate, NTBlocks.SLATE));
+        register(context, SERPENTINITE_ROCK_KEY, Feature.ORE, rockBody(stone, deepslate, NTBlocks.SERPENTINITE));
+
+        // Gems that only form inside their host rock
+        register(context, LIMESTONE_OPAL_ORE_KEY, Feature.ORE, hostOre(NTBlocks.LIMESTONE, NTBlocks.LIMESTONE_OPAL_ORE, 8));
+        register(context, SLATE_IOLITE_ORE_KEY, Feature.ORE, hostOre(NTBlocks.SLATE, NTBlocks.SLATE_IOLITE_ORE, 7));
+        register(context, SLATE_KYANITE_ORE_KEY, Feature.ORE, hostOre(NTBlocks.SLATE, NTBlocks.SLATE_KYANITE_ORE, 7));
+        register(context, MARBLE_KYANITE_ORE_KEY, Feature.ORE, hostOre(NTBlocks.MARBLE, NTBlocks.MARBLE_KYANITE_ORE, 7));
+        register(context, SERPENTINITE_JADEITE_ORE_KEY, Feature.ORE, hostOre(NTBlocks.SERPENTINITE, NTBlocks.SERPENTINITE_JADEITE_ORE, 7));
+        register(context, LIMESTONE_RHODOCHROSITE_ORE_KEY, Feature.ORE, hostOre(NTBlocks.LIMESTONE, NTBlocks.LIMESTONE_RHODOCHROSITE_ORE, 6));
+        register(context, MARBLE_RHODOCHROSITE_ORE_KEY, Feature.ORE, hostOre(NTBlocks.MARBLE, NTBlocks.MARBLE_RHODOCHROSITE_ORE, 6));
+
+        // Rarer gems in plain stone, in the same kinds of places
+        register(context, IOLITE_STONE_ORE_KEY, Feature.ORE,
+                stoneAndDeepslate(new BlockMatchTest(Blocks.STONE), deepslate, NTBlocks.IOLITE_ORE, NTBlocks.DEEPSLATE_IOLITE_ORE, 5));
+        register(context, KYANITE_STONE_ORE_KEY, Feature.ORE,
+                stoneAndDeepslate(new BlockMatchTest(Blocks.STONE), deepslate, NTBlocks.KYANITE_ORE, NTBlocks.DEEPSLATE_KYANITE_ORE, 5));
+        register(context, JADEITE_STONE_ORE_KEY, Feature.ORE,
+                stoneAndDeepslate(new BlockMatchTest(Blocks.STONE), deepslate, NTBlocks.JADEITE_ORE, NTBlocks.DEEPSLATE_JADEITE_ORE, 5));
+        register(context, RHODOCHROSITE_STONE_ORE_KEY, Feature.ORE,
+                stoneAndDeepslate(new BlockMatchTest(Blocks.STONE), deepslate, NTBlocks.RHODOCHROSITE_ORE, NTBlocks.DEEPSLATE_RHODOCHROSITE_ORE, 4));
+
+        // Rhyolite, gneiss and travertine, and the gems that form in them
+        register(context, RHYOLITE_ROCK_KEY, Feature.ORE, rockBody(stone, deepslate, NTBlocks.RHYOLITE));
+        register(context, GNEISS_ROCK_KEY, Feature.ORE, rockBody(stone, deepslate, NTBlocks.GNEISS));
+        register(context, TRAVERTINE_ROCK_KEY, Feature.ORE, rockBody(stone, deepslate, NTBlocks.TRAVERTINE));
+        register(context, RHYOLITE_OPAL_ORE_KEY, Feature.ORE, hostOre(NTBlocks.RHYOLITE, NTBlocks.RHYOLITE_OPAL_ORE, 8));
+        register(context, TRAVERTINE_RHODOCHROSITE_ORE_KEY, Feature.ORE, hostOre(NTBlocks.TRAVERTINE, NTBlocks.TRAVERTINE_RHODOCHROSITE_ORE, 6));
+        register(context, GNEISS_KYANITE_ORE_KEY, Feature.ORE, hostOre(NTBlocks.GNEISS, NTBlocks.GNEISS_KYANITE_ORE, 7));
+        register(context, GNEISS_IOLITE_ORE_KEY, Feature.ORE, hostOre(NTBlocks.GNEISS, NTBlocks.GNEISS_IOLITE_ORE, 7));
 
         // Bluebell Woods: fallen birch logs, lying either way
         register(context, BLUEBELL_FALLEN_LOG, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(
@@ -310,5 +351,23 @@ final class NTConfiguredTerrain {
                                         .setValue(RotatedPillarBlock.AXIS, way.getAxis())))),
                         way, BlockPredicate.replaceable(), true),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(checks)));
+    }
+
+    private static OreConfiguration rockBody(RuleTest stone, RuleTest deepslate, NTRockSet rock) {
+        return new OreConfiguration(List.of(
+                OreConfiguration.target(stone, rock.rock.get().defaultBlockState()),
+                OreConfiguration.target(deepslate, rock.rock.get().defaultBlockState())), 64);
+    }
+
+    private static OreConfiguration hostOre(NTRockSet host, DeferredBlock<Block> ore, int size) {
+        return new OreConfiguration(new BlockMatchTest(host.rock.get()), ore.get().defaultBlockState(), size);
+    }
+
+    /** A gem ore that is the plain version in stone and the dark version in deepslate. */
+    private static OreConfiguration stoneAndDeepslate(RuleTest stoneTest, RuleTest deepslateTest,
+                                                      DeferredBlock<Block> stoneOre, DeferredBlock<Block> deepslateOre, int size) {
+        return new OreConfiguration(List.of(
+                OreConfiguration.target(stoneTest, stoneOre.get().defaultBlockState()),
+                OreConfiguration.target(deepslateTest, deepslateOre.get().defaultBlockState())), size);
     }
 }

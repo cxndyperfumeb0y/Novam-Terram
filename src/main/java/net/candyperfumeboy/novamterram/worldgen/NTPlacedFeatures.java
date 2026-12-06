@@ -25,6 +25,32 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> END_LIGNITE_ORE_PLACED_KEY    = registerKey("end_lignite_ore_placed");
     public static final ResourceKey<PlacedFeature> OPAL_ORE_PLACED_KEY           = registerKey("opal_ore_placed");
 
+    // --- GEOLOGY ---
+    public static final ResourceKey<PlacedFeature> MARBLE_ROCK_PLACED       = registerKey("marble_rock_placed");
+    public static final ResourceKey<PlacedFeature> LIMESTONE_ROCK_PLACED    = registerKey("limestone_rock_placed");
+    public static final ResourceKey<PlacedFeature> SLATE_ROCK_PLACED        = registerKey("slate_rock_placed");
+    public static final ResourceKey<PlacedFeature> SERPENTINITE_ROCK_PLACED = registerKey("serpentinite_rock_placed");
+    public static final ResourceKey<PlacedFeature> LIMESTONE_OPAL_ORE_PLACED          = registerKey("limestone_opal_ore_placed");
+    public static final ResourceKey<PlacedFeature> SLATE_IOLITE_ORE_PLACED            = registerKey("slate_iolite_ore_placed");
+    public static final ResourceKey<PlacedFeature> SLATE_KYANITE_ORE_PLACED           = registerKey("slate_kyanite_ore_placed");
+    public static final ResourceKey<PlacedFeature> MARBLE_KYANITE_ORE_PLACED          = registerKey("marble_kyanite_ore_placed");
+    public static final ResourceKey<PlacedFeature> SERPENTINITE_JADEITE_ORE_PLACED    = registerKey("serpentinite_jadeite_ore_placed");
+    public static final ResourceKey<PlacedFeature> LIMESTONE_RHODOCHROSITE_ORE_PLACED = registerKey("limestone_rhodochrosite_ore_placed");
+    public static final ResourceKey<PlacedFeature> MARBLE_RHODOCHROSITE_ORE_PLACED    = registerKey("marble_rhodochrosite_ore_placed");
+    public static final ResourceKey<PlacedFeature> IOLITE_STONE_ORE_PLACED            = registerKey("iolite_stone_ore_placed");
+    public static final ResourceKey<PlacedFeature> KYANITE_STONE_ORE_PLACED           = registerKey("kyanite_stone_ore_placed");
+    public static final ResourceKey<PlacedFeature> JADEITE_STONE_ORE_PLACED           = registerKey("jadeite_stone_ore_placed");
+    public static final ResourceKey<PlacedFeature> RHODOCHROSITE_STONE_ORE_PLACED     = registerKey("rhodochrosite_stone_ore_placed");
+
+    // --- GEOLOGY: rhyolite, gneiss and travertine ---
+    public static final ResourceKey<PlacedFeature> RHYOLITE_ROCK_PLACED   = registerKey("rhyolite_rock_placed");
+    public static final ResourceKey<PlacedFeature> GNEISS_ROCK_PLACED     = registerKey("gneiss_rock_placed");
+    public static final ResourceKey<PlacedFeature> TRAVERTINE_ROCK_PLACED = registerKey("travertine_rock_placed");
+    public static final ResourceKey<PlacedFeature> RHYOLITE_OPAL_ORE_PLACED           = registerKey("rhyolite_opal_ore_placed");
+    public static final ResourceKey<PlacedFeature> TRAVERTINE_RHODOCHROSITE_ORE_PLACED = registerKey("travertine_rhodochrosite_ore_placed");
+    public static final ResourceKey<PlacedFeature> GNEISS_KYANITE_ORE_PLACED          = registerKey("gneiss_kyanite_ore_placed");
+    public static final ResourceKey<PlacedFeature> GNEISS_IOLITE_ORE_PLACED           = registerKey("gneiss_iolite_ore_placed");
+
     // --- AUTUMNAL TAIGA ---
     public static final ResourceKey<PlacedFeature> AUTUMNAL_PINE_PLACED      = registerKey("autumnal_pine_placed");
     public static final ResourceKey<PlacedFeature> SMALL_PINE_PLACED         = registerKey("small_autumnal_pine_placed");

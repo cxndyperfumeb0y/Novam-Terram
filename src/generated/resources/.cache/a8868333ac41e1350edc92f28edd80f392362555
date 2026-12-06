@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-06T13:31:08.9401318	Tags for minecraft:item mod id novamterram
+// 1.21.1	2026-12-07T14:30:46.9510191	Tags for minecraft:item mod id novamterram
 e090e80dd4abc0965592818d627c42493983401f data/c/tags/item/dyes/green.json
 99afeea3b7beef0148a1fc0df5507a80dbf8264e data/c/tags/item/dyes/light_blue.json
 fb733b4458f0e89f26fe434ba9f23c7556f351c0 data/c/tags/item/dyes/light_gray.json
@@ -24,19 +24,19 @@ df4ef0c70dbd30f1ca9f0e6aa33c43cb2df9064f data/minecraft/tags/item/doors.json
 d1b2be53ee49ba1c6a8077e555fb5a2bfe897132 data/minecraft/tags/item/fence_gates.json
 7ad6a0052195393c5ac83c022a9e83fd6797a814 data/minecraft/tags/item/flowers.json
 077267403abb587171162eaad7fc8b67d659907e data/minecraft/tags/item/hanging_signs.json
-09602d85d6c295366ac2375640cc8f5d4ad2068b data/minecraft/tags/item/leaves.json
+f98700ff04c792052eaba101bb791c6ebf6f3c39 data/minecraft/tags/item/leaves.json
 a711f22e25bde110d024e750378bd3b14550f281 data/minecraft/tags/item/logs_that_burn.json
 972e35e1a3e4e263b32b08ee7dffa0c89713355c data/minecraft/tags/item/piglin_food.json
 00fc5de1da486c9f07d6eab351264c5d3e08cbbc data/minecraft/tags/item/planks.json
 64f6ec16516bcab86f2c44cbbeee906cd72476da data/minecraft/tags/item/sand.json
 8eb2f1f2ebed234ed2ea78b1c8a64a75643ddc97 data/minecraft/tags/item/saplings.json
 d31a1a6527f6fc402fcc894860077f0b86742d5c data/minecraft/tags/item/signs.json
-9b3b5e215f535cf94778141be4997471b01ee161 data/minecraft/tags/item/slabs.json
+e49948707ecadfeb58d5aa19b2c01378b26dec2a data/minecraft/tags/item/slabs.json
 fcf5c64595d15bb57c9b4774c7a4c920a13d2d96 data/minecraft/tags/item/small_flowers.json
-5462e5f5a2111f5e0d23b5025ed734e0b1a5984a data/minecraft/tags/item/stairs.json
+48ea2b6394fbb417dd3ce1f92e57fb32e1a386d9 data/minecraft/tags/item/stairs.json
 2d56f25f05018305969f83e14f46efb6d0a816d9 data/minecraft/tags/item/tall_flowers.json
 eceac8522b1ed01a41c9036dcb804e0d1d35a926 data/minecraft/tags/item/trapdoors.json
-e105c88d08245077dd579aeb41a116a30f03db92 data/minecraft/tags/item/walls.json
+65fd8dac0b0e3ae1062488bafa98a60cf63d0370 data/minecraft/tags/item/walls.json
 0caff774675d29e6506b49b6b17d41d21a730afa data/minecraft/tags/item/wooden_buttons.json
 8de7a5266850774e5b56a5eae423681a0d29edae data/minecraft/tags/item/wooden_doors.json
 134ced7da9250f1da988bd5b8c9900c920c50f10 data/minecraft/tags/item/wooden_fences.json

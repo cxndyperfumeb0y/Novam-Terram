@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.datagen;
 
+import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
@@ -40,6 +41,13 @@ public class NTItemModelProvider extends ItemModelProvider {
         // White
         wallItem(NTBlocks.WHITE_SANDSTONE_WALL, NTBlocks.WHITE_SANDSTONE);
 
+
+        // --- ROCKS (walls need their own inventory model) ---
+        for (NTRockSet rock : NTBlocks.ROCK_SETS) {
+            wallItem(rock.wall, rock.rock);
+            wallItem(rock.cobbleWall, rock.cobble);
+            wallItem(rock.brickWall, rock.bricks);
+        }
 
         // --- WOOD LOOP ---
         for (NTWoodSet set : NTBlocks.WOOD_SETS) {
