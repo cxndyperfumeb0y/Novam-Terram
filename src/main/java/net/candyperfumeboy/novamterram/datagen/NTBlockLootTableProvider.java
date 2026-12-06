@@ -125,6 +125,7 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
 
         add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        add(NTBlocks.GOLDEN_ASPEN_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.ASPEN.sapling.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get());
         dropSelf(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
         add(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(), this::createPetalsDrops);

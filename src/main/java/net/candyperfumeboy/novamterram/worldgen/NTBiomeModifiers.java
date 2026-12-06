@@ -71,7 +71,7 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_ENCHANTED_FLORA_FEATURES = registerKey("add_enchanted_flora_features");
     public static final ResourceKey<BiomeModifier> ADD_MAGICAL_GEOLOGY = registerKey("add_magical_geology");
     public static final ResourceKey<BiomeModifier> ADD_FOREST_SHRUBS = registerKey("add_forest_shrubs");
-    public static final ResourceKey<BiomeModifier> ADD_FOREST_GRASS = registerKey("add_forest_grass");
+    public static final ResourceKey<BiomeModifier> ADD_FOREST_GRASS = registerKey("add_silver_grass");
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
         var placedFeatures = context.lookup(Registries.PLACED_FEATURE);

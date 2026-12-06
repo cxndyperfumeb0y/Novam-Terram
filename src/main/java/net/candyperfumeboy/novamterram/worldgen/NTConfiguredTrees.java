@@ -148,7 +148,7 @@ final class NTConfiguredTrees {
         // a slim white trunk with a rounded, leafy crown (the old spruce-shaped crown made aspens look like pale spruces).
         // Blue Grove: silver leaves (the aspen leaf texture itself is silver). Saffron Grove: golden-yellow leaves.
         register(context, SILVER_ASPEN_KEY, Feature.TREE, aspen(NTBlocks.ASPEN.leaves.get()));
-        register(context, GOLDEN_ASPEN_KEY, Feature.TREE, aspen(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
+        register(context, GOLDEN_ASPEN_KEY, Feature.TREE, aspen(NTBlocks.GOLDEN_ASPEN_LEAVES.get()));
 
         register(context, BLUESPRUCE_TAIGA_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
@@ -324,9 +324,10 @@ final class NTConfiguredTrees {
     private static TreeConfiguration aspen(Block leaves) {
         return new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.ASPEN.log.get()),
-                new StraightTrunkPlacer(8, 3, 2),
+                // tall slim trunk (11-16 blocks) topped by a narrow oval crown, see AspenTrunkPlacer / AspenFoliagePlacer
+                new AspenTrunkPlacer(11, 3, 2),
                 BlockStateProvider.simple(leaves),
-                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                new AspenFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), UniformInt.of(7, 9)),
                 new TwoLayersFeatureSize(1, 0, 1)).ignoreVines().build();
     }
 

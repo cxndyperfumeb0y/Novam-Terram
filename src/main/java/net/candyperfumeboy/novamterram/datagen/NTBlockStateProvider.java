@@ -136,6 +136,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
         leafCarpetBlock(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.ORANGE_AUTUMNAL_LEAVES.get());
 
         leavesBlock(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
+        leavesBlock(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
         saplingBlock(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
         leafCarpetBlock(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
 

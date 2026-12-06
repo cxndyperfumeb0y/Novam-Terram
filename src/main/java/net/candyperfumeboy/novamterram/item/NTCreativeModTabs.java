@@ -122,6 +122,7 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get());
 
                         output.accept(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
+                        output.accept(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
                         output.accept(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
                         output.accept(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get());
 
