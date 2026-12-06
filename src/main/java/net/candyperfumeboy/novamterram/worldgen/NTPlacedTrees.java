@@ -209,6 +209,12 @@ final class NTPlacedTrees {
         register(context, BALSA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
                 spacedDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
 
+        // Gallery Forest: a tall, close canopy of teak with slim balsa between them, hugging the river
+        register(context, GALLERY_TEAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.TEAK_TREE_KEY),
+                spacedDryGround(PlacementUtils.countExtra(3, 0.1f, 1)));
+        register(context, GALLERY_BALSA_PLACED, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
+                spacedDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
+
         // Cloud Forest: a few huge mahogany giants, with slim balsa trees filling in beneath them
         register(context, CLOUD_GIANT_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_GIANT_TREE_KEY),
                 spacedDryGround(PlacementUtils.countExtra(1, 0.2f, 1)));

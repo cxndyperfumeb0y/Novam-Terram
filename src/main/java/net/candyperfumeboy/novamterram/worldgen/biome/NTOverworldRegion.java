@@ -25,15 +25,15 @@ public class NTOverworldRegion extends Region {
         NTSlotRules slots = new NTSlotRules();
 
         // ---- Uncommon and shape-specific first (earlier rules win) ----
-        // Gallery forests line warm river valleys
-        slots.give(NTBiomes.GALLERY_FOREST, Config.ENABLE_GALLERY_FOREST::get, Biomes.JUNGLE, Biomes.SAVANNA, Biomes.FOREST)
+        // Gallery forests are narrow ribbons of tall trees along warm rivers, through savanna, warm forest
+        // and desert country (in wet jungle country everything is forest anyway). Widen the bands to make
+        // the ribbon wider.
+        slots.give(NTBiomes.GALLERY_FOREST, Config.ENABLE_GALLERY_FOREST::get, Biomes.SAVANNA, Biomes.FOREST, Biomes.DESERT)
                 .temperature(0.2F, 1.0F)
-                .humidity(-0.1F, 1.0F)
-                .weirdness(-0.2667F, -0.05F);
-        slots.give(NTBiomes.GALLERY_FOREST, Config.ENABLE_GALLERY_FOREST::get, Biomes.JUNGLE, Biomes.SAVANNA, Biomes.FOREST)
+                .weirdness(-0.16F, -0.05F);
+        slots.give(NTBiomes.GALLERY_FOREST, Config.ENABLE_GALLERY_FOREST::get, Biomes.SAVANNA, Biomes.FOREST, Biomes.DESERT)
                 .temperature(0.2F, 1.0F)
-                .humidity(-0.1F, 1.0F)
-                .weirdness(0.05F, 0.2667F);
+                .weirdness(0.05F, 0.16F);
         slots.give(NTBiomes.ROYAL_FOREST, Config.ENABLE_ROYAL_FOREST::get, Biomes.FOREST)
                 .temperature(-0.15F, 0.2F)
                 .weirdness(0.4F, 1.0F);
@@ -45,20 +45,16 @@ public class NTOverworldRegion extends Region {
         // ---- Common: roughly half of a similar vanilla biome ----
         slots.give(NTBiomes.BLUEBELL_WOODS, Config.ENABLE_BLUEBELL_WOODS::get, Biomes.BIRCH_FOREST)
                 .continentalness(0.03F, 1.0F);
-        slots.give(NTBiomes.BLACK_FOREST, Config.ENABLE_BLACK_FOREST::get, Biomes.DARK_FOREST)
-                .weirdness(-1.0F, 0.0F);
-        // Ozark is a conifer forest, so it takes the cool and mild forest slots (not the warm ones)
+
         slots.give(NTBiomes.OZARK_FOREST, Config.ENABLE_OZARK_FOREST::get, Biomes.FOREST)
-                .temperature(-0.45F, 0.2F)
+                .temperature(0.2F, 0.55F)
                 .weirdness(-1.0F, 0.0F);
-        slots.give(NTBiomes.LARCH_FOREST, Config.ENABLE_LARCH_FOREST::get, Biomes.SNOWY_TAIGA)
-                .weirdness(-1.0F, 0.0F);
+
         slots.give(NTBiomes.AUTUMNAL_TAIGA, Config.ENABLE_AUTUMNAL_TAIGA::get, Biomes.OLD_GROWTH_SPRUCE_TAIGA)
                 .continentalness(0.03F, 1.0F);
         slots.give(NTBiomes.AUTUMNAL_TAIGA, Config.ENABLE_AUTUMNAL_TAIGA::get, Biomes.OLD_GROWTH_PINE_TAIGA)
                 .weirdness(0.4F, 1.0F);
-        slots.give(NTBiomes.CEDAR_SLOPES, Config.ENABLE_CEDAR_SLOPES::get, Biomes.GROVE)
-                .weirdness(-1.0F, 0.0F);
+
         slots.give(NTBiomes.MYRTLE_FIELDS, Config.ENABLE_MYRTLE_FIELDS::get, Biomes.PLAINS)
                 .temperature(-0.15F, 0.2F)
                 .weirdness(-1.0F, 0.0F);
@@ -77,18 +73,16 @@ public class NTOverworldRegion extends Region {
                 .weirdness(-1.0F, 0.0F);
         slots.give(NTBiomes.AMBER_SANDS, Config.ENABLE_AMBER_SANDS::get, Biomes.ERODED_BADLANDS)
                 .weirdness(0.4F, 1.0F);
-        // Andean Hills: all of the warm peaks, plateaus and shattered highlands (the extra height for
-        // these comes from andean_boost.json)
-        slots.give(NTBiomes.ANDEAN_HILLS, Config.ENABLE_ANDEAN_HILLS::get,
-                Biomes.STONY_PEAKS, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA);
+        slots.give(NTBiomes.ANDEAN_HILLS, Config.ENABLE_ANDEAN_HILLS::get, Biomes.STONY_PEAKS, Biomes.SAVANNA_PLATEAU)
+                .weirdness(-1.0F, 0.0F);
+        slots.give(NTBiomes.ANDEAN_HILLS, Config.ENABLE_ANDEAN_HILLS::get, Biomes.WINDSWEPT_SAVANNA)
+                .weirdness(0.4F, 1.0F);
 
         // ---- Wetlands ----
-        slots.give(NTBiomes.SILVER_BIRCH_WETLAND, Config.ENABLE_SILVER_BIRCH_WETLAND::get, Biomes.SWAMP)
-                .weirdness(-1.0F, 0.0F);
+;
         slots.give(NTBiomes.CYPRESS_FEN, Config.ENABLE_CYPRESS_FEN::get, Biomes.SWAMP)
                 .weirdness(0.4F, 1.0F);
-        slots.give(NTBiomes.MANGROVE_LAGOON, Config.ENABLE_MANGROVE_LAGOON::get, Biomes.MANGROVE_SWAMP)
-                .weirdness(-1.0F, 0.0F);
+
 
         // Start from the full vanilla layout and hand over only the parts named above.
         this.addModifiedVanillaOverworldBiomes(

@@ -168,6 +168,10 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> CLOUD_GIANT_PLACED      = registerKey("cloud_giant_placed");
     public static final ResourceKey<PlacedFeature> CLOUD_TREE_PLACED       = registerKey("cloud_tree_placed");
     public static final ResourceKey<PlacedFeature> CLOUD_UNDERGROWTH_PLACED = registerKey("cloud_undergrowth_placed");
+    // --- GALLERY FOREST ---
+    public static final ResourceKey<PlacedFeature> GALLERY_TEAK_PLACED     = registerKey("gallery_teak_placed");
+    public static final ResourceKey<PlacedFeature> GALLERY_BALSA_PLACED    = registerKey("gallery_balsa_placed");
+    public static final ResourceKey<PlacedFeature> GALLERY_UNDERGROWTH_PLACED = registerKey("gallery_undergrowth_placed");
     public static final ResourceKey<PlacedFeature> AMBER_COPPER_PLACED     = registerKey("amber_copper_placed");
     public static final ResourceKey<PlacedFeature> AMBER_GOLD_PLACED       = registerKey("amber_gold_placed");
     public static final ResourceKey<PlacedFeature> AMBER_OASIS_PLACED      = registerKey("amber_oasis_placed");

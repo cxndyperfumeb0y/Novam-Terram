@@ -45,14 +45,12 @@ public class NTBiomeFactory {
         context.register(NTBiomes.FUNGAL_REACH,     createFungalReach(features, carvers));
         context.register(NTBiomes.CALDERA_GROTTO,   createCalderaGrotto(features, carvers));
         context.register(NTBiomes.BLUEBELL_WOODS,        createBluebellWoods(features, carvers));
-        context.register(NTBiomes.BLACK_FOREST,          createBlackForest(features, carvers));
-        context.register(NTBiomes.SILVER_BIRCH_WETLAND,  createSilverBirchWetland(features, carvers));
+
         context.register(NTBiomes.COASTAL_CHAPARRAL,     createCoastalChaparral(features, carvers));
-        context.register(NTBiomes.MANGROVE_LAGOON,       createMangroveLagoon(features, carvers));
-        context.register(NTBiomes.LARCH_FOREST,          createLarchForest(features, carvers));
+
         context.register(NTBiomes.OZARK_FOREST,          createOzarkForest(features, carvers));
         context.register(NTBiomes.CLOUD_FOREST,          createCloudForest(features, carvers));
-        context.register(NTBiomes.CEDAR_SLOPES,          createCedarSlopes(features, carvers));
+
         context.register(NTBiomes.GALLERY_FOREST,        createGalleryForest(features, carvers));
     }
 
@@ -672,12 +670,22 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
+        // A tall, close canopy of teak and balsa over a shrubby, grassy, fern-filled floor, with vines
+        // hanging off the trees and reeds at the water. Around it the land is open savanna or desert.
         add(gen, Decoration.VEGETAL_DECORATION,
-                VegetationPlacements.TREES_JUNGLE,
+                NTPlacedFeatures.GALLERY_TEAK_PLACED,
+                NTPlacedFeatures.GALLERY_BALSA_PLACED,
+                NTPlacedFeatures.MAHOGANY_SHRUB_PLACED_KEY,
+                NTPlacedFeatures.GALLERY_UNDERGROWTH_PLACED,
+                VegetationPlacements.VINES,
                 VegetationPlacements.PATCH_SUGAR_CANE);
 
-        return biome(climate(true, 0.95f, 0.9f),
-                colors(0x1bb33a, 0x052b10, 0xdbf0e5, 0x75cdff, 0x33cc33, 0x22aa55)
+        spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 20, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 6, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 6, 2, 4);
+
+        return biome(climate(true, 0.9f, 0.7f),
+                colors(0x3d8fb8, 0x0b2f3d, 0xc9e8cf, 0x7fb8f0, 0x6fb84a, 0x4fa83a)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_SPARSE_JUNGLE)),
                 spawns, gen);
     }

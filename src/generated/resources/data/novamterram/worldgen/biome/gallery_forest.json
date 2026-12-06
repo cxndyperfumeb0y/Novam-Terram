@@ -6,20 +6,20 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 0.9,
+  "downfall": 0.7,
   "effects": {
-    "fog_color": 14414053,
-    "foliage_color": 2271829,
-    "grass_color": 3394611,
+    "fog_color": 13232335,
+    "foliage_color": 5220410,
+    "grass_color": 7321674,
     "music": {
       "max_delay": 24000,
       "min_delay": 12000,
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.sparse_jungle"
     },
-    "sky_color": 7720447,
-    "water_color": 1815354,
-    "water_fog_color": 338704
+    "sky_color": 8370416,
+    "water_color": 4034488,
+    "water_fog_color": 732989
   },
   "features": [
     [],
@@ -71,7 +71,11 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:trees_jungle",
+      "novamterram:gallery_teak_placed",
+      "novamterram:gallery_balsa_placed",
+      "novamterram:mahogany_shrub_placed",
+      "novamterram:gallery_undergrowth_placed",
+      "minecraft:vines",
       "minecraft:patch_sugar_cane"
     ],
     [
@@ -114,6 +118,24 @@
         "maxCount": 4,
         "minCount": 4,
         "weight": 8
+      },
+      {
+        "type": "minecraft:parrot",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 20
+      },
+      {
+        "type": "minecraft:ocelot",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 6
+      },
+      {
+        "type": "minecraft:horse",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 6
       }
     ],
     "misc": [],
@@ -178,5 +200,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.95
+  "temperature": 0.9
 }

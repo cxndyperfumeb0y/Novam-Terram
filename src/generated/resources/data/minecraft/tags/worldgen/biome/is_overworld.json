@@ -5,23 +5,7 @@
       "required": false
     },
     {
-      "id": "novamterram:black_forest",
-      "required": false
-    },
-    {
-      "id": "novamterram:silver_birch_wetland",
-      "required": false
-    },
-    {
       "id": "novamterram:coastal_chaparral",
-      "required": false
-    },
-    {
-      "id": "novamterram:mangrove_lagoon",
-      "required": false
-    },
-    {
-      "id": "novamterram:larch_forest",
       "required": false
     },
     {
@@ -30,10 +14,6 @@
     },
     {
       "id": "novamterram:cloud_forest",
-      "required": false
-    },
-    {
-      "id": "novamterram:cedar_slopes",
       "required": false
     },
     {

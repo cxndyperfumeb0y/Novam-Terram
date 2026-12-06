@@ -61,14 +61,12 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         this.tag(BiomeTags.IS_OVERWORLD)
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location())
-                .addOptional(NTBiomes.BLACK_FOREST.location())
-                .addOptional(NTBiomes.SILVER_BIRCH_WETLAND.location())
+
                 .addOptional(NTBiomes.COASTAL_CHAPARRAL.location())
-                .addOptional(NTBiomes.MANGROVE_LAGOON.location())
-                .addOptional(NTBiomes.LARCH_FOREST.location())
+
                 .addOptional(NTBiomes.OZARK_FOREST.location())
                 .addOptional(NTBiomes.CLOUD_FOREST.location())
-                .addOptional(NTBiomes.CEDAR_SLOPES.location())
+
                 .addOptional(NTBiomes.GALLERY_FOREST.location())
                 .addOptional(NTBiomes.BLUE_GROVE.location())
                 .addOptional(NTBiomes.AEGEAN.location())
@@ -101,8 +99,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         // --- Taiga-class (coniferous, cold forest) ---
         this.tag(BiomeTags.IS_TAIGA)
-                .addOptional(NTBiomes.LARCH_FOREST.location())
-                .addOptional(NTBiomes.CEDAR_SLOPES.location())
+
                 .addOptional(NTBiomes.BLUE_GROVE.location())      // cold spruce-like grove
                 .addOptional(NTBiomes.AUTUMNAL_TAIGA.location()); // classic cool forest
 
@@ -114,7 +111,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // --- Forest-class (deciduous / mixed woodland) ---
         this.tag(BiomeTags.IS_FOREST)
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location())
-                .addOptional(NTBiomes.BLACK_FOREST.location())
+
                 .addOptional(NTBiomes.OZARK_FOREST.location())
                 .addOptional(NTBiomes.GALLERY_FOREST.location())
                 .addOptional(NTBiomes.ROYAL_FOREST.location())    // dense temperate woodland
@@ -161,9 +158,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.CYPRESS_FEN.location())
                 .addOptional(NTBiomes.MIRROR_MIRE.location())
                 .addOptional(NTBiomes.FUNGAL_REACH.location());
-        this.tag(Tags.Biomes.IS_SWAMP)
-                .addOptional(NTBiomes.SILVER_BIRCH_WETLAND.location())
-                .addOptional(NTBiomes.CYPRESS_FEN.location())
+        this.tag(Tags.Biomes.IS_SWAMP).addOptional(NTBiomes.CYPRESS_FEN.location())
                 .addOptional(NTBiomes.MIRROR_MIRE.location())
                 .addOptional(NTBiomes.FUNGAL_REACH.location());
 
@@ -181,7 +176,6 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         //                   AMBER_SANDS 1.5, CALDERA_GROTTO 0.95
         this.tag(Tags.Biomes.IS_HOT_OVERWORLD)
                 .addOptional(NTBiomes.COASTAL_CHAPARRAL.location())
-                .addOptional(NTBiomes.MANGROVE_LAGOON.location())
                 .addOptional(NTBiomes.GALLERY_FOREST.location())
                 .addOptional(NTBiomes.MAQUIS.location())
                 .addOptional(NTBiomes.RAINFOREST.location())
@@ -193,8 +187,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         //                            MYRTLE_FIELDS 0.7, ROYAL_FOREST 0.7
         this.tag(Tags.Biomes.IS_TEMPERATE_OVERWORLD)
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location())
-                .addOptional(NTBiomes.BLACK_FOREST.location())
-                .addOptional(NTBiomes.SILVER_BIRCH_WETLAND.location())
+
                 .addOptional(NTBiomes.OZARK_FOREST.location())
                 .addOptional(NTBiomes.CLOUD_FOREST.location())
                 .addOptional(NTBiomes.AEGEAN.location())
@@ -206,8 +199,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // Cold (temp < 0.5): BLUE_GROVE 0.25, ANDEAN_HILLS 0.25,
         //                    MIRROR_MIRE 0.3, AUTUMNAL_TAIGA 0.4, FUNGAL_REACH 0.3
         this.tag(Tags.Biomes.IS_COLD_OVERWORLD)
-                .addOptional(NTBiomes.LARCH_FOREST.location())
-                .addOptional(NTBiomes.CEDAR_SLOPES.location())
+
                 .addOptional(NTBiomes.BLUE_GROVE.location())
                 .addOptional(NTBiomes.ANDEAN_HILLS.location())
                 .addOptional(NTBiomes.MIRROR_MIRE.location())
@@ -367,10 +359,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // (all too waterlogged/swampy for a tower structure to feel right).
         this.tag(BiomeTags.HAS_PILLAGER_OUTPOST)
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location())
-                .addOptional(NTBiomes.BLACK_FOREST.location())
-                .addOptional(NTBiomes.LARCH_FOREST.location())
+
                 .addOptional(NTBiomes.OZARK_FOREST.location())
-                .addOptional(NTBiomes.CEDAR_SLOPES.location())
                 .addOptional(NTBiomes.BLUE_GROVE.location())
                 .addOptional(NTBiomes.MAQUIS.location())
                 .addOptional(NTBiomes.HEATH.location())

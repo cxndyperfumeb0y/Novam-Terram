@@ -37,17 +37,10 @@ public class NTBiomes {
         public static final ResourceKey<Biome> AMBER_SANDS = registerKey("amber_sands");
         public static final ResourceKey<Biome> FUNGAL_REACH = registerKey("fungal_reach");
         public static final ResourceKey<Biome> CALDERA_GROTTO = registerKey("caldera_grotto");
-        public static final ResourceKey<Biome> SNOWBLOSSOM_GROVE = registerKey("snowblossom_grove");
-        public static final ResourceKey<Biome> SILVER_BIRCH_VELD = registerKey("silver_birch_veld");
         public static final ResourceKey<Biome> BLUEBELL_WOODS = registerKey("bluebell_woods");
-        public static final ResourceKey<Biome> BLACK_FOREST = registerKey("black_forest");
-        public static final ResourceKey<Biome> SILVER_BIRCH_WETLAND = registerKey("silver_birch_wetland");
         public static final ResourceKey<Biome> COASTAL_CHAPARRAL = registerKey("coastal_chaparral");
-        public static final ResourceKey<Biome> MANGROVE_LAGOON = registerKey("mangrove_lagoon");
-        public static final ResourceKey<Biome> LARCH_FOREST = registerKey("larch_forest");
         public static final ResourceKey<Biome> OZARK_FOREST = registerKey("ozark_forest");
         public static final ResourceKey<Biome> CLOUD_FOREST = registerKey("cloud_forest");
-        public static final ResourceKey<Biome> CEDAR_SLOPES = registerKey("cedar_slopes");
         public static final ResourceKey<Biome> GALLERY_FOREST = registerKey("gallery_forest");
 
         // Helper method to create keys

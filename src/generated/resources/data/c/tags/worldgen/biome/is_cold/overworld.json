@@ -1,14 +1,6 @@
 {
   "values": [
     {
-      "id": "novamterram:larch_forest",
-      "required": false
-    },
-    {
-      "id": "novamterram:cedar_slopes",
-      "required": false
-    },
-    {
       "id": "novamterram:blue_grove",
       "required": false
     },

@@ -214,6 +214,17 @@ final class NTConfiguredTerrain {
                                 .add(Blocks.BLUE_ORCHID.defaultBlockState(), 5)
                                 .add(Blocks.RED_MUSHROOM.defaultBlockState(), 3))))));
 
+        // Gallery Forest floor: lush tall grass and ferns on the damp river banks, with a few wildflowers
+        register(context, GALLERY_UNDERGROWTH_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3,
+                PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(
+                        SimpleWeightedRandomList.<BlockState>builder()
+                                .add(Blocks.SHORT_GRASS.defaultBlockState(), 34)
+                                .add(Blocks.TALL_GRASS.defaultBlockState(), 22)
+                                .add(Blocks.FERN.defaultBlockState(), 20)
+                                .add(Blocks.LARGE_FERN.defaultBlockState(), 12)
+                                .add(Blocks.AZURE_BLUET.defaultBlockState(), 4)
+                                .add(Blocks.CORNFLOWER.defaultBlockState(), 4))))));
+
         // Copper and gold showing in the sandstone, cliffs and bands
         RuleTest warmRock = new BlockMatchTest(NTBlocks.AMBER_SANDSTONE.get());
         RuleTest redRock = new BlockMatchTest(Blocks.RED_SANDSTONE);

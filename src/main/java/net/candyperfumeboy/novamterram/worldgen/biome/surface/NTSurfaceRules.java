@@ -166,9 +166,8 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.CALDERA_GROTTO, calderaGrotto()),
                 forBiome(NTBiomes.FUNGAL_REACH,  fungalReach()),
                 forBiome(NTBiomes.BLUEBELL_WOODS, bluebellWoods()),
-                forBiome(NTBiomes.BLACK_FOREST,  blackForest()),
                 forBiome(NTBiomes.CLOUD_FOREST,  cloudForest()),
-                forBiome(NTBiomes.CEDAR_SLOPES,  cedarSlopes())
+                forBiome(NTBiomes.GALLERY_FOREST, galleryForest())
                 // Biomes with no rule here keep the normal grass and dirt
         );
     }
@@ -392,12 +391,12 @@ public class NTSurfaceRules {
     private static RuleSource cloudForest() {
         return landSurface(sequence(
                 // High: stone showing through
-                when(atOrAbove(112), sequence(
+                when(atOrAbove(128), sequence(
                         when(noise(Noises.SURFACE, 0.0), STONE),
                         when(noise(Noises.PATCH,   0.0), MOSS_BLOCK),
                         GRASS)),
                 // Middle: roots and bare earth
-                when(atOrAbove(102), sequence(
+                when(atOrAbove(116), sequence(
                         when(noise(Noises.PATCH,   0.2), ROOTED_DIRT),
                         when(noise(Noises.SURFACE, 0.2), COARSE_DIRT),
                         GRASS)),
@@ -405,6 +404,14 @@ public class NTSurfaceRules {
                 when(noise(Noises.SWAMP,   0.45), MUD),
                 when(noise(Noises.PATCH,   0.3),  MOSS_BLOCK),
                 when(noise(Noises.SURFACE, 0.4),  PODZOL),
+                GRASS), DIRT);
+    }
+
+    // ---- Gallery Forest: damp mud at the river's edge, rich grass, roots under the big trees --
+    private static RuleSource galleryForest() {
+        return landSurface(sequence(
+                onShore(when(noise(Noises.SWAMP, 0.0), MUD)),
+                when(noise(Noises.PATCH, 0.35), ROOTED_DIRT),
                 GRASS), DIRT);
     }
 
