@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:forest",
+  "features": [
+    "novamterram:forest_ferns_placed",
+    "novamterram:forest_berries_placed",
+    "novamterram:forest_mushrooms_placed"
+  ],
+  "step": "vegetal_decoration"
+}

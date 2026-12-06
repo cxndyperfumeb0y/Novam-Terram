@@ -1,0 +1,38 @@
+{
+  "feature": "novamterram:autumnal_leaf_pile",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 8
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "minecraft:environment_scan",
+      "allowed_search_condition": {
+        "type": "minecraft:replaceable"
+      },
+      "direction_of_search": "up",
+      "max_steps": 20,
+      "target_condition": {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+          "novamterram:orange_autumnal_leaves",
+          "novamterram:yellow_autumnal_leaves"
+        ]
+      }
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

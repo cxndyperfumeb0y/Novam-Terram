@@ -1,0 +1,52 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "novamterram:amber_sandstone"
+          },
+          "weight": 460
+        },
+        {
+          "data": {
+            "Name": "minecraft:red_sandstone"
+          },
+          "weight": 200
+        },
+        {
+          "data": {
+            "Name": "minecraft:orange_terracotta"
+          },
+          "weight": 130
+        },
+        {
+          "data": {
+            "Name": "minecraft:terracotta"
+          },
+          "weight": 130
+        },
+        {
+          "data": {
+            "Name": "minecraft:copper_ore"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:gold_ore"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "foundation": 10,
+    "lean": 1,
+    "max_height": 20,
+    "min_height": 12,
+    "radius_ratio": 0.12,
+    "taper": 0.25
+  }
+}
