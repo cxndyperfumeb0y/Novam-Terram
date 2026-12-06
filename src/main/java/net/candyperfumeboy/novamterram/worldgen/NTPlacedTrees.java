@@ -47,6 +47,17 @@ final class NTPlacedTrees {
                 nearby(BlockTags.LEAVES, 0, 2, 4), nearby(BlockTags.LEAVES, 0, -2, 4))));
     }
 
+    /** For tall trees: also skips a spot if another tree's leaves sit anywhere up the height the new trunk would pass through. */
+    static PlacementModifier clearOfCanopy() {
+        return BlockPredicateFilter.forPredicate(BlockPredicate.not(BlockPredicate.anyOf(
+                nearby(BlockTags.LEAVES, 0, 0, 3), nearby(BlockTags.LEAVES, 0, 0, 5), nearby(BlockTags.LEAVES, 0, 0, 7),
+                nearby(BlockTags.LEAVES, 0, 0, 9), nearby(BlockTags.LEAVES, 0, 0, 11),
+                nearby(BlockTags.LEAVES, 3, 0, 6), nearby(BlockTags.LEAVES, -3, 0, 6),
+                nearby(BlockTags.LEAVES, 0, 3, 6), nearby(BlockTags.LEAVES, 0, -3, 6),
+                nearby(BlockTags.LEAVES, 3, 0, 9), nearby(BlockTags.LEAVES, -3, 0, 9),
+                nearby(BlockTags.LEAVES, 0, 3, 9), nearby(BlockTags.LEAVES, 0, -3, 9))));
+    }
+
     private static BlockPredicate nearby(net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> tag, int dx, int dz) {
         return nearby(tag, dx, dz, 1);
     }
@@ -54,6 +65,18 @@ final class NTPlacedTrees {
     private static BlockPredicate nearby(net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> tag, int dx, int dz, int dy) {
         return BlockPredicate.matchesTag(new BlockPos(dx, dy, dz), tag);
     }
+    /** Shared tree rules for Forest and Flower Forest: dry dirt only, kept apart by spaced(). */
+    private static List<PlacementModifier> forestTrees(PlacementModifier howMany) {
+        return List.of(
+                howMany,
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+                SurfaceWaterDepthFilter.forMaxDepth(0),
+                BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT)),
+                spaced(),
+                BiomeFilter.biome());
+    }
+
     static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
 
@@ -69,19 +92,13 @@ final class NTPlacedTrees {
         register(context, BIRCH_SHRUBS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BIRCH_SHRUB_KEY),
                 onDryGround(PlacementUtils.countExtra(1, 0.05f, 1)));
 
+        // Forest: thick stands and open clearings, about 9 trees a chunk on average
         register(context, REVAMPED_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_TREE_SELECTOR),
-                List.of(
-                        NoiseBasedCountPlacement.of(11, 160.0D, 0.65D), // thick stands and open clearings, about 9 a chunk on average; spaced() below stops them bunching up
-                        InSquarePlacement.spread(),
-                        // 1. First, find the top solid block
-                        PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
-                        // 2. Then, ensure it's not underwater
-                        SurfaceWaterDepthFilter.forMaxDepth(0),
-                        // 3. Finally, check if that specific surface block is Dirt
-                        BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT)),
-                        spaced(),
-                        BiomeFilter.biome()
-                ));
+                forestTrees(NoiseBasedCountPlacement.of(11, 160.0D, 0.65D)));
+
+        // Flower Forest: fewer trees, so the same noise leaves wide open meadows (none at all in the deepest clearings)
+        register(context, FLOWER_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FLOWER_FOREST_TREE_SELECTOR),
+                forestTrees(NoiseBasedCountPlacement.of(6, 160.0D, 0.25D)));
 
         register(context, MEGA_BLUE_SPRUCE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MEGA_BLUE_SPRUCE_KEY),
                 onDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
@@ -89,8 +106,12 @@ final class NTPlacedTrees {
         register(context, BLUESPRUCE_TAIGA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BLUESPRUCE_TAIGA_KEY),
                 VegetationPlacements.treePlacement(PlacementUtils.countExtra(4, 0.1f, 1), NTBlocks.BLUE_SPRUCE.sapling.get()));
 
+        // Aspens grow in their own stands (noise-driven, about 40 blocks across) instead of scattered through the spruces,
+        // and never where another tree's trunk or canopy is in the way.
         register(context, SILVER_ASPEN_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.SILVER_ASPEN_KEY),
-                onDryGround(RarityFilter.onAverageOnceEvery(2)));
+                List.of(NoiseBasedCountPlacement.of(8, 80.0D, -0.2D), InSquarePlacement.spread(),
+                        SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
+                        spaced(), clearOfCanopy(), BiomeFilter.biome()));
 
         register(context, MIRROR_MIRE_TREES, configured.getOrThrow(NTConfiguredFeatures.MIRROR_MIRE_TREE_SELECTOR),
                 List.of(RarityFilter.onAverageOnceEvery(8), InSquarePlacement.spread(),
@@ -209,11 +230,11 @@ final class NTPlacedTrees {
         register(context, BALSA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
                 spacedDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
 
-        // Gallery Forest: a tall, close canopy of teak with slim balsa between them, hugging the river
-        register(context, GALLERY_TEAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.TEAK_TREE_KEY),
-                spacedDryGround(PlacementUtils.countExtra(3, 0.1f, 1)));
-        register(context, GALLERY_BALSA_PLACED, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
-                spacedDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
+        // Gallery Forest: wide umbrella-crowned trees along the river, with open sunny gaps between them
+        register(context, GALLERY_FIG_PLACED, configured.getOrThrow(NTConfiguredFeatures.GALLERY_FIG_KEY),
+                spacedDryGround(PlacementUtils.countExtra(2, 0.1f, 1)));
+        register(context, GALLERY_CROWN_PLACED, configured.getOrThrow(NTConfiguredFeatures.GALLERY_CROWN_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
 
         // Cloud Forest: a few huge mahogany giants, with slim balsa trees filling in beneath them
         register(context, CLOUD_GIANT_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_GIANT_TREE_KEY),

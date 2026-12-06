@@ -21,6 +21,12 @@ import static net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures.*;
 
 /** Where grass, flowers, mushrooms and other plants grow. The keys are listed in NTPlacedFeatures. */
 final class NTPlacedPlants {
+    /** Ground cover that should sit under the leaves, so it looks at the ground, not the treetops. */
+    private static List<PlacementModifier> underCanopy(PlacementModifier howOften) {
+        return List.of(howOften, InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(0),
+                HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.biome());
+    }
+
     static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
 
@@ -52,6 +58,36 @@ final class NTPlacedPlants {
         // Low leafy oak shrubs for the forest understory (this used to be a single dead bush per chunk)
         register(context, FOREST_SHRUBS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_SHRUB),
                 onDryGround(PlacementUtils.countExtra(3, 0.1f, 1)));
+
+        // ---- Forest and Flower Forest ground cover ----------------------------------------------------
+        // All of these read the same slow noise as the tree count (the "160" below matches it), so they line up:
+        // positive counts mean "where the trees are dense", negative counts mean "where the trees thin out".
+
+        // Light grass and tall grass in the open spots between stands of trees
+        register(context, FOREST_CLEARING_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
+                onSurface(NoiseBasedCountPlacement.of(-8, 160.0D, 0.15D)));
+
+        // Ferns under the thickest trees
+        register(context, FOREST_FERNS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
+                underCanopy(NoiseBasedCountPlacement.of(5, 160.0D, -0.15D)));
+
+        // Sweet berry bushes, scattered thinly
+        register(context, FOREST_BERRIES_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_BERRY_BUSH),
+                underCanopy(RarityFilter.onAverageOnceEvery(12)));
+
+        // Mushroom clumps in the deepest shade
+        register(context, FOREST_MUSHROOMS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_BROWN_MUSHROOM),
+                underCanopy(NoiseBasedCountPlacement.of(4, 160.0D, -0.25D)));
+
+        // Flower Forest meadows: wherever the trees thin out, wildflowers fill the gap
+        register(context, FLOWER_MEADOW_PLACED, configured.getOrThrow(VegetationFeatures.FLOWER_FLOWER_FOREST),
+                onSurface(NoiseBasedCountPlacement.of(-10, 160.0D, 0.05D)));
+        register(context, FLOWER_MEADOW_TALL_PLACED, configured.getOrThrow(VegetationFeatures.FOREST_FLOWERS),
+                onSurface(NoiseBasedCountPlacement.of(-4, 160.0D, 0.0D)));
+
+        // Low acacia shrubs scattered through the Gallery Forest
+        register(context, GALLERY_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.GALLERY_SHRUB_KEY),
+                onDryGround(PlacementUtils.countExtra(3, 0.1f, 2)));
 
         register(context, MYRTLE_MELON, configured.getOrThrow(VegetationFeatures.PATCH_MELON),
                 onSurface(RarityFilter.onAverageOnceEvery(64)));

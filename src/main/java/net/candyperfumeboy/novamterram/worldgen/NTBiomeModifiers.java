@@ -36,6 +36,10 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> FOREST_VISION_CLEANUP = registerKey("00_forest_vision_cleanup");
     public static final ResourceKey<BiomeModifier> APPLY_FOREST_VISION = registerKey("01_apply_forest_vision");
     public static final ResourceKey<BiomeModifier> ADD_FOREST_DIRT_PATCHES = registerKey("add_forest_dirt_patches");
+    public static final ResourceKey<BiomeModifier> APPLY_FLOWER_FOREST_VISION = registerKey("apply_flower_forest_vision");
+    public static final ResourceKey<BiomeModifier> ADD_FOREST_CLEARINGS = registerKey("add_forest_clearings");
+    public static final ResourceKey<BiomeModifier> ADD_FOREST_UNDERGROWTH = registerKey("add_forest_undergrowth");
+    public static final ResourceKey<BiomeModifier> ADD_FLOWER_MEADOWS = registerKey("add_flower_meadows");
     public static final ResourceKey<BiomeModifier> ADD_FOREST_LOGS = registerKey("add_forest_logs");
     public static final ResourceKey<BiomeModifier> ADD_FOREST_BOULDERS = registerKey("add_forest_boulders");
 
@@ -100,8 +104,41 @@ public class NTBiomeModifiers {
 
         // 2. Inject New Tall Oak Vision
         context.register(APPLY_FOREST_VISION, new BiomeModifiers.AddFeaturesBiomeModifier(
-                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST), biomes.getOrThrow(Biomes.FLOWER_FOREST)),
+                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST)),
                 HolderSet.direct(features.getOrThrow(NTPlacedFeatures.REVAMPED_FOREST_TREES_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        // Flower Forest has its own, sparser trees so its meadows stay open
+        context.register(APPLY_FLOWER_FOREST_VISION, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FLOWER_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FLOWER_FOREST_TREES_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        // Grassy spots where the trees thin out (both biomes)
+        context.register(ADD_FOREST_CLEARINGS, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST), biomes.getOrThrow(Biomes.FLOWER_FOREST)),
+                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FOREST_CLEARING_GRASS_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        // Forest only: ferns, berry bushes and mushrooms under the canopy
+        context.register(ADD_FOREST_UNDERGROWTH, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST)),
+                HolderSet.direct(
+                        features.getOrThrow(NTPlacedFeatures.FOREST_FERNS_PLACED),
+                        features.getOrThrow(NTPlacedFeatures.FOREST_BERRIES_PLACED),
+                        features.getOrThrow(NTPlacedFeatures.FOREST_MUSHROOMS_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        // Flower Forest only: wildflower meadows in the open
+        context.register(ADD_FLOWER_MEADOWS, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.FLOWER_FOREST)),
+                HolderSet.direct(
+                        features.getOrThrow(NTPlacedFeatures.FLOWER_MEADOW_PLACED),
+                        features.getOrThrow(NTPlacedFeatures.FLOWER_MEADOW_TALL_PLACED)),
                 GenerationStep.Decoration.VEGETAL_DECORATION
         ));
 
@@ -132,12 +169,12 @@ public class NTBiomeModifiers {
         // (The big rooted dirt patches that used to be added here were removed: they looked out of place.
         //  Small coarse and rooted dirt patches now come from the surface rules instead.)
         context.register(ADD_FOREST_LOGS, new BiomeModifiers.AddFeaturesBiomeModifier(
-                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST), biomes.getOrThrow(Biomes.FLOWER_FOREST)),
+                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST)),
                 HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FOREST_FALLEN_LOG_PLACED)),
                 GenerationStep.Decoration.VEGETAL_DECORATION
         ));
         context.register(ADD_FOREST_BOULDERS, new BiomeModifiers.AddFeaturesBiomeModifier(
-                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST), biomes.getOrThrow(Biomes.FLOWER_FOREST)),
+                HolderSet.direct(biomes.getOrThrow(Biomes.FOREST)),
                 HolderSet.direct(features.getOrThrow(NTPlacedFeatures.FOREST_BOULDER_PLACED)),
                 GenerationStep.Decoration.LOCAL_MODIFICATIONS
         ));

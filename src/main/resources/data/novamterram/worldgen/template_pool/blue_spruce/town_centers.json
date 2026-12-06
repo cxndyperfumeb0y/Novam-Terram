@@ -1,32 +1,22 @@
 {
-  "name": "novamterram:blue_spruce/town_centers",
-  "fallback": "novamterram:blue_spruce/terminators",
+  "fallback": "minecraft:empty",
   "elements": [
     {
-      "weight": 50,
+      "weight": 49,
       "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
         "location": "minecraft:village/taiga/town_centers/taiga_meeting_point_1",
         "processors": "novamterram:blue_spruce_village",
-        "projection": "rigid",
-        "element_type": "minecraft:single_pool_element"
+        "projection": "rigid"
       }
     },
     {
-      "weight": 50,
+      "weight": 49,
       "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
         "location": "minecraft:village/taiga/town_centers/taiga_meeting_point_2",
         "processors": "novamterram:blue_spruce_village",
-        "projection": "rigid",
-        "element_type": "minecraft:single_pool_element"
-      }
-    },
-    {
-      "weight": 50,
-      "element": {
-        "location": "minecraft:village/taiga/town_centers/taiga_meeting_point_3",
-        "processors": "novamterram:blue_spruce_village",
-        "projection": "rigid",
-        "element_type": "minecraft:single_pool_element"
+        "projection": "rigid"
       }
     }
   ]

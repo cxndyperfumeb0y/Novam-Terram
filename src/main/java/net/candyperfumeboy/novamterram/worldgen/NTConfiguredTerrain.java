@@ -52,22 +52,6 @@ final class NTConfiguredTerrain {
                         PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK,
                                 new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.SNOW.defaultBlockState())))));
 
-        register(context, FOREST_ROOTED_DIRT_PATCH, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        BlockTags.DIRT,
-                        BlockStateProvider.simple(Blocks.ROOTED_DIRT),
-                        // Fix 1: Use PlacementUtils.inlinePlaced to wrap NO_OP
-                        PlacementUtils.inlinePlaced(Feature.NO_OP, FeatureConfiguration.NONE),
-                        CaveSurface.FLOOR,
-                        // Fix 2: Use actual IntProviders, not their codecs
-                        UniformInt.of(3, 6), // Radius
-                        0.5f,
-                        1,
-                        0.0f,
-                        ConstantInt.of(1),    // Extra thickness (switched to ConstantInt for simplicity)
-                        0.8f
-                ));
-
         // Mirror Mire: Blue ice disk patches forming frozen pools
         register(context, MIRROR_ICE_PATCH, Feature.DISK,
                 new DiskConfiguration(
@@ -218,12 +202,12 @@ final class NTConfiguredTerrain {
         register(context, GALLERY_UNDERGROWTH_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3,
                 PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(
                         SimpleWeightedRandomList.<BlockState>builder()
-                                .add(Blocks.SHORT_GRASS.defaultBlockState(), 34)
-                                .add(Blocks.TALL_GRASS.defaultBlockState(), 22)
-                                .add(Blocks.FERN.defaultBlockState(), 20)
-                                .add(Blocks.LARGE_FERN.defaultBlockState(), 12)
-                                .add(Blocks.AZURE_BLUET.defaultBlockState(), 4)
-                                .add(Blocks.CORNFLOWER.defaultBlockState(), 4))))));
+                                .add(Blocks.SHORT_GRASS.defaultBlockState(), 52)
+                                .add(Blocks.TALL_GRASS.defaultBlockState(), 34)
+                                .add(Blocks.FERN.defaultBlockState(), 3)
+                                .add(Blocks.AZURE_BLUET.defaultBlockState(), 5)
+                                .add(Blocks.CORNFLOWER.defaultBlockState(), 3)
+                                .add(Blocks.WHITE_TULIP.defaultBlockState(), 3))))));
 
         // Copper and gold showing in the sandstone, cliffs and bands
         RuleTest warmRock = new BlockMatchTest(NTBlocks.AMBER_SANDSTONE.get());

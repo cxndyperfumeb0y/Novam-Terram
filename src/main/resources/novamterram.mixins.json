@@ -9,7 +9,8 @@
     "PlayerShoulderMixin",
     "ParrotImitateMixin",
     "FoxMixin",
-    "NTBiomePlacementMixin"
+    "NTBiomePlacementMixin",
+    "SweetBerryBushMixin"
   ],
   "injectors": {
     "defaultRequire": 1

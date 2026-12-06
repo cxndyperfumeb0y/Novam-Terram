@@ -172,7 +172,7 @@ public class NTSurfaceRules {
 
                 // Vanilla Forest and Flower Forest keep their grass and dirt, with a little variation
                 forBiome(Biomes.FOREST,          forestFloor()),
-                forBiome(Biomes.FLOWER_FOREST,   forestFloor())
+                forBiome(Biomes.FLOWER_FOREST,   flowerForestFloor())
                 // Biomes with no rule here keep the normal grass and dirt
         );
     }
@@ -417,6 +417,13 @@ public class NTSurfaceRules {
         return landSurface(sequence(
                 when(noise(Noises.PATCH,   0.82, 1.0), ROOTED_DIRT),   // rare, 1 to 3 blocks
                 when(noise(Noises.SURFACE, 0.58, 1.0), COARSE_DIRT),   // small scattered patches
+                GRASS), DIRT);
+    }
+
+    // ---- Flower Forest: lush grass, with only a few coarse dirt patches (no rooted dirt) ----
+    private static RuleSource flowerForestFloor() {
+        return landSurface(sequence(
+                when(noise(Noises.SURFACE, 0.72, 1.0), COARSE_DIRT),
                 GRASS), DIRT);
     }
 

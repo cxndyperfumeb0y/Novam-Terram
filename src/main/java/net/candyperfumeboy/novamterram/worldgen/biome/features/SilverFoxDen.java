@@ -18,11 +18,15 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
- * A fox den: a shelter of three birch logs side by side with a hollow tunnel through the middle, on a
- * bed of podzol, with berry bushes at the entrances and one or two sleeping silver foxes inside.
- * Finds the true ground through trees, levels small bumps, and only needs reasonably flat dry soil.
+ * A fox den: a low, lumpy mound of earth and roots, grassed over on top, with a small round chamber inside
+ * and a tunnel leading out to a mouth framed by a birch log. One or two sleeping silver foxes live in the
+ * chamber, and berry bushes and ferns grow near the entrance. The mound is rounded and uneven, not a box:
+ * its outline and height are roughed up with noise, and it sits on whatever flat-ish soil it finds.
  */
 public class SilverFoxDen extends Feature<NoneFeatureConfiguration> {
+    private static final int LENGTH = 5;   // how far the mound reaches from its middle along the tunnel
+    private static final int WIDTH = 4;    // and to each side
+
     public SilverFoxDen(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }
@@ -30,102 +34,152 @@ public class SilverFoxDen extends Feature<NoneFeatureConfiguration> {
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
-        BlockPos pos = context.origin();
+        BlockPos origin = context.origin();
         RandomSource random = context.random();
 
-        Direction along = random.nextBoolean() ? Direction.EAST : Direction.SOUTH;
-        Direction side = along.getClockWise();
+        Direction into = Direction.Plane.HORIZONTAL.getRandomDirection(random);   // from the mouth towards the chamber
+        Direction side = into.getClockWise();
 
-        // 1. Find the real ground (looking through trees) and check it is soil that can be levelled.
-        int floorY = FeatureUtil.groundY(level, pos.getX(), pos.getZ());
-        pos = new BlockPos(pos.getX(), floorY, pos.getZ());
+        int floorY = FeatureUtil.groundY(level, origin.getX(), origin.getZ());
+        BlockPos centre = new BlockPos(origin.getX(), floorY, origin.getZ());
+
+        // Each column of the mound gets a rough outline and height. Done first so we can check the site before building.
+        int w = 2 * LENGTH + 1;
+        int d = 2 * WIDTH + 1;
+        int[][] height = new int[w][d];
+        for (int a = -LENGTH; a <= LENGTH; a++) {
+            for (int s = -WIDTH; s <= WIDTH; s++) {
+                double ra = a / (LENGTH - 0.5);
+                double rs = s / (WIDTH - 0.5);
+                double r2 = ra * ra + rs * rs + (random.nextDouble() - 0.5) * 0.28;   // ragged edge
+                int h = r2 >= 1.0 ? 0 : (int) Math.round(4.3 * (1.0 - r2) + random.nextDouble() * 0.6 - 0.3);
+                height[a + LENGTH][s + WIDTH] = Math.max(0, h);
+            }
+        }
+        // The chamber area always gets full height so the roof is thick enough
         for (int a = -2; a <= 2; a++) {
-            for (int s = -2; s <= 2; s++) {
-                if (Math.abs(a) == 2 && Math.abs(s) == 2) continue;
-                int x = pos.getX() + along.getStepX() * a + side.getStepX() * s;
-                int z = pos.getZ() + along.getStepZ() * a + side.getStepZ() * s;
-                int g = FeatureUtil.groundY(level, x, z);
-                BlockState ground = level.getBlockState(new BlockPos(x, g - 1, z));
-                if (Math.abs(g - floorY) > 2 || !isSoil(ground) || !level.getFluidState(new BlockPos(x, g, z)).isEmpty()) {
+            for (int s = -1; s <= 1; s++) {
+                height[a + LENGTH][s + WIDTH] = Math.max(height[a + LENGTH][s + WIDTH], 4);
+            }
+        }
+        // The tunnel from the mouth to the chamber
+        for (int a = -LENGTH + 1; a <= -2; a++) {
+            for (int s = -1; s <= 1; s++) {
+                height[a + LENGTH][s + WIDTH] = Math.max(height[a + LENGTH][s + WIDTH], 3);   // floor-to-roof walls either side
+            }
+        }
+
+        // 1. Site check: flat, dry soil under every column that gets a block
+        for (int a = -LENGTH; a <= LENGTH; a++) {
+            for (int s = -WIDTH; s <= WIDTH; s++) {
+                if (height[a + LENGTH][s + WIDTH] == 0) continue;
+                BlockPos col = centre.relative(into, a).relative(side, s);
+                int g = FeatureUtil.groundY(level, col.getX(), col.getZ());
+                BlockState ground = level.getBlockState(new BlockPos(col.getX(), g - 1, col.getZ()));
+                boolean core = Math.abs(a) <= 2 && Math.abs(s) <= 1;
+                if (Math.abs(g - floorY) > (core ? 1 : 2) || !isSoil(ground)
+                        || !level.getFluidState(new BlockPos(col.getX(), g, col.getZ())).isEmpty()) {
                     return false;
                 }
             }
         }
-        // Level the 3x3 footprint: clear leaves, snow and plants above it, and fill gaps below it
-        for (int a = -1; a <= 1; a++) {
-            for (int s = -1; s <= 1; s++) {
-                BlockPos spot = pos.relative(along, a).relative(side, s);
-                for (int dy = 0; dy <= 3; dy++) {
-                    BlockPos up = spot.above(dy);
+
+        // 2. Build the mound column by column
+        for (int a = -LENGTH; a <= LENGTH; a++) {
+            for (int s = -WIDTH; s <= WIDTH; s++) {
+                int h = height[a + LENGTH][s + WIDTH];
+                if (h == 0) continue;
+                BlockPos base = centre.relative(into, a).relative(side, s);
+                // clear leaves and plants above, and fill any dip below
+                for (int dy = 0; dy <= h + 2; dy++) {
+                    BlockPos up = base.above(dy);
                     BlockState st = level.getBlockState(up);
                     if (FeatureUtil.canReplace(st) || st.is(BlockTags.LEAVES) || st.is(BlockTags.SNOW)) {
                         level.setBlock(up, Blocks.AIR.defaultBlockState(), 2);
                     }
                 }
                 for (int dy = 1; dy <= 3; dy++) {
-                    BlockPos down = spot.below(dy);
+                    BlockPos down = base.below(dy);
                     if (FeatureUtil.canReplace(level.getBlockState(down)) || level.getBlockState(down).is(BlockTags.SNOW)) {
                         level.setBlock(down, Blocks.DIRT.defaultBlockState(), 2);
                     }
                 }
-            }
-        }
-
-        // 2. The bed of the den
-        for (int a = -3; a <= 3; a++) {
-            for (int s = -3; s <= 3; s++) {
-                if (a * a + s * s > 8) {
-                    continue;
-                }
-                BlockPos floor = pos.relative(along, a).relative(side, s).below();
-                if (isSoil(level.getBlockState(floor))) {
-                    float roll = random.nextFloat();
-                    level.setBlock(floor, (roll < 0.55F ? Blocks.PODZOL : roll < 0.8F ? Blocks.COARSE_DIRT : Blocks.ROOTED_DIRT).defaultBlockState(), 2);
+                for (int dy = 0; dy < h; dy++) {
+                    boolean top = dy == h - 1;
+                    level.setBlock(base.above(dy), mound(random, top), 2);
                 }
             }
         }
 
-        // 3. The log shelter: two logs on the ground, one row across the top, a hollow tunnel between
-        BlockState log = Blocks.BIRCH_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, along.getAxis());
-        for (int a = -1; a <= 1; a++) {
+        // 3. Carve the tunnel (two high at the mouth so it can be entered, one high further in) and the chamber
+        for (int a = -LENGTH; a <= -2; a++) {
+            BlockPos spot = centre.relative(into, a);
+            if (height[a + LENGTH][WIDTH] == 0) continue;
+            level.setBlock(spot, Blocks.AIR.defaultBlockState(), 2);
+            if (a <= -4) {
+                level.setBlock(spot.above(), Blocks.AIR.defaultBlockState(), 2);
+            }
+        }
+        for (int a = -1; a <= 2; a++) {
             for (int s = -1; s <= 1; s++) {
-                BlockPos spot = pos.relative(along, a).relative(side, s);
-                if (s != 0) {
-                    level.setBlock(spot, log, 2);
-                }
-                level.setBlock(spot.above(), log, 2);
-                // A little moss on the roof
-                if (random.nextFloat() < 0.4F && level.isEmptyBlock(spot.above(2))) {
-                    level.setBlock(spot.above(2), Blocks.MOSS_CARPET.defaultBlockState(), 2);
+                if (Math.abs(s) == 1 && (a == -1 || a == 2) ) continue;   // round off the chamber's corners
+                BlockPos spot = centre.relative(into, a).relative(side, s);
+                level.setBlock(spot, Blocks.AIR.defaultBlockState(), 2);
+                level.setBlock(spot.above(), Blocks.AIR.defaultBlockState(), 2);
+                level.setBlock(spot.below(), random.nextFloat() < 0.5F ? Blocks.PODZOL.defaultBlockState() : Blocks.MOSS_BLOCK.defaultBlockState(), 2);
+                if (random.nextFloat() < 0.35F) {
+                    level.setBlock(spot.above(), Blocks.HANGING_ROOTS.defaultBlockState(), 2);
+                    level.setBlock(spot.above(2), Blocks.ROOTED_DIRT.defaultBlockState(), 2);
                 }
             }
         }
 
-        // 4. Berry bushes and ferns at both entrances
-        for (int end = -1; end <= 1; end += 2) {
-            for (int s = -1; s <= 1; s++) {
-                BlockPos spot = pos.relative(along, 2 * end).relative(side, s);
-                if (s == 0 || !level.isEmptyBlock(spot) || !isSoil(level.getBlockState(spot.below()))) {
-                    continue;   // keep the tunnel mouth clear
-                }
-                level.setBlock(spot, random.nextFloat() < 0.7F
+        // 4. The mouth: a birch log laid across the top of the entrance, with roots dangling from it
+        BlockPos mouth = centre.relative(into, -LENGTH + 1);
+        BlockState log = Blocks.BIRCH_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, side.getAxis());
+        for (int s = -1; s <= 1; s++) {
+            level.setBlock(mouth.relative(side, s).above(2), log, 2);
+        }
+        if (level.isEmptyBlock(mouth.above()) && random.nextBoolean()) {
+            level.setBlock(mouth.above(), Blocks.HANGING_ROOTS.defaultBlockState(), 2);
+        }
+
+        // 5. Berry bushes and ferns around the mouth
+        BlockPos front = centre.relative(into, -LENGTH);
+        for (int s = -2; s <= 2; s++) {
+            if (s == 0 || random.nextFloat() < 0.35F) continue;
+            BlockPos spot = front.relative(side, s).relative(into, -random.nextInt(2));
+            int g = FeatureUtil.groundY(level, spot.getX(), spot.getZ());
+            spot = new BlockPos(spot.getX(), g, spot.getZ());
+            if (level.isEmptyBlock(spot) && isSoil(level.getBlockState(spot.below()))) {
+                level.setBlock(spot, random.nextFloat() < 0.6F
                         ? Blocks.SWEET_BERRY_BUSH.defaultBlockState().setValue(SweetBerryBushBlock.AGE, 3)
                         : Blocks.FERN.defaultBlockState(), 2);
             }
         }
 
-        // 5. The foxes, asleep in the tunnel
+        // 6. The foxes, asleep in the chamber
+        BlockPos bed = centre.relative(into, 1);
         for (int i = 1 + random.nextInt(2); i > 0; i--) {
             SilverFoxEntity fox = NTEntities.SILVER_FOX.get().create(level.getLevel());
             if (fox != null) {
-                fox.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+                fox.moveTo(bed.getX() + 0.5, bed.getY(), bed.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
                 fox.setPersistenceRequired();
-                fox.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.CHUNK_GENERATION, null);
+                fox.finalizeSpawn(level, level.getCurrentDifficultyAt(bed), MobSpawnType.CHUNK_GENERATION, null);
                 fox.setSleeping(true);   // allowed by the access transformer
                 level.addFreshEntity(fox);
             }
         }
         return true;
+    }
+
+    /** One block of the mound: grass and moss on top, mostly dirt, coarse dirt and roots below. */
+    private static BlockState mound(RandomSource random, boolean top) {
+        float roll = random.nextFloat();
+        if (top) {
+            return (roll < 0.55F ? Blocks.GRASS_BLOCK : roll < 0.72F ? Blocks.MOSS_BLOCK : roll < 0.87F ? Blocks.PODZOL : Blocks.COARSE_DIRT).defaultBlockState();
+        }
+        return (roll < 0.55F ? Blocks.DIRT : roll < 0.8F ? Blocks.COARSE_DIRT : roll < 0.93F ? Blocks.ROOTED_DIRT : Blocks.PODZOL).defaultBlockState();
     }
 
     /** Soil the den may sit on: any dirt (grass, podzol, blue podzol, moss...) or snowy ground. */

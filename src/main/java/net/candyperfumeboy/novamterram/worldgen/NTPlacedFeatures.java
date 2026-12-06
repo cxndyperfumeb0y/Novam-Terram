@@ -107,7 +107,15 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> MAQUIS_SHRUB_PLACED_KEY = registerKey("maquis_shrub_placed");
     public static final ResourceKey<PlacedFeature> MAQUIS_SUNFLOWER        = registerKey("maquis_sunflower");
     public static final ResourceKey<PlacedFeature> MAQUIS_SUGAR_CANE       = registerKey("maquis_sugar_cane");
+    public static final ResourceKey<PlacedFeature> GALLERY_SHRUB_PLACED = registerKey("gallery_shrub_placed");
     public static final ResourceKey<PlacedFeature> FOREST_SHRUBS_PLACED = registerKey("forest_shrubs_placed");
+    public static final ResourceKey<PlacedFeature> FLOWER_FOREST_TREES_PLACED   = registerKey("flower_forest_trees_placed");
+    public static final ResourceKey<PlacedFeature> FOREST_CLEARING_GRASS_PLACED = registerKey("forest_clearing_grass_placed");
+    public static final ResourceKey<PlacedFeature> FOREST_FERNS_PLACED          = registerKey("forest_ferns_placed");
+    public static final ResourceKey<PlacedFeature> FOREST_BERRIES_PLACED        = registerKey("forest_berries_placed");
+    public static final ResourceKey<PlacedFeature> FOREST_MUSHROOMS_PLACED      = registerKey("forest_mushrooms_placed");
+    public static final ResourceKey<PlacedFeature> FLOWER_MEADOW_PLACED         = registerKey("flower_meadow_placed");
+    public static final ResourceKey<PlacedFeature> FLOWER_MEADOW_TALL_PLACED    = registerKey("flower_meadow_tall_placed");
     // --- ANDEAN HILLS ---
     // Note: ANDEAN_VEGETATION height clamp (Y 80-180) is intentional — andesite surface rules
     // only apply at high altitude, so vegetation is restricted to match that zone.
@@ -171,8 +179,8 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> CLOUD_TREE_PLACED       = registerKey("cloud_tree_placed");
     public static final ResourceKey<PlacedFeature> CLOUD_UNDERGROWTH_PLACED = registerKey("cloud_undergrowth_placed");
     // --- GALLERY FOREST ---
-    public static final ResourceKey<PlacedFeature> GALLERY_TEAK_PLACED     = registerKey("gallery_teak_placed");
-    public static final ResourceKey<PlacedFeature> GALLERY_BALSA_PLACED    = registerKey("gallery_balsa_placed");
+    public static final ResourceKey<PlacedFeature> GALLERY_FIG_PLACED      = registerKey("gallery_fig_placed");
+    public static final ResourceKey<PlacedFeature> GALLERY_CROWN_PLACED    = registerKey("gallery_crown_placed");
     public static final ResourceKey<PlacedFeature> GALLERY_UNDERGROWTH_PLACED = registerKey("gallery_undergrowth_placed");
     public static final ResourceKey<PlacedFeature> AMBER_COPPER_PLACED     = registerKey("amber_copper_placed");
     public static final ResourceKey<PlacedFeature> AMBER_GOLD_PLACED       = registerKey("amber_gold_placed");
