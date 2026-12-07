@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.datagen;
 
+import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
@@ -45,6 +46,19 @@ public class NTItemTagProvider extends ItemTagsProvider {
         copy(BlockTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_TRAPDOORS);
         copy(BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES);
         copy(BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
+        copy(Tags.Blocks.ORES, Tags.Items.ORES);
+        copy(Tags.Blocks.ORES_IN_GROUND_STONE, Tags.Items.ORES_IN_GROUND_STONE);
+        copy(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, Tags.Items.ORES_IN_GROUND_DEEPSLATE);
+        copy(Tags.Blocks.ORES_IN_GROUND_NETHERRACK, Tags.Items.ORES_IN_GROUND_NETHERRACK);
+        copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
+        copy(Tags.Blocks.STONES, Tags.Items.STONES);
+        copy(Tags.Blocks.COBBLESTONES, Tags.Items.COBBLESTONES);
+
+        // Cobbled rock works for stone tools and stone-style crafting, like cobblestone
+        for (NTRockSet rock : NTBlocks.ROCK_SETS) {
+            this.tag(ItemTags.STONE_TOOL_MATERIALS).add(rock.cobble.get().asItem());
+            this.tag(ItemTags.STONE_CRAFTING_MATERIALS).add(rock.cobble.get().asItem());
+        }
 
         // ==========================================
         // AEGEAN ITEMS (Olive)

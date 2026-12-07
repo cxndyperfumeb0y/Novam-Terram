@@ -63,6 +63,14 @@ public class NTCreativeModTabs {
                             output.accept(rock.cobbleStairs.get());
                             output.accept(rock.cobbleSlab.get());
                             output.accept(rock.cobbleWall.get());
+                            output.accept(rock.mossyCobble.get());
+                            output.accept(rock.mossyStairs.get());
+                            output.accept(rock.mossySlab.get());
+                            output.accept(rock.mossyWall.get());
+                            output.accept(rock.pillar.get());
+                            output.accept(rock.tiles.get());
+                            output.accept(rock.tileStairs.get());
+                            output.accept(rock.tileSlab.get());
                             output.accept(rock.stairs.get());
                             output.accept(rock.slab.get());
                             output.accept(rock.wall.get());
@@ -76,6 +84,7 @@ public class NTCreativeModTabs {
                             output.accept(rock.chiseled.get());
                         }
                         NTBlocks.HOST_ORES.forEach(ore -> output.accept(ore.get()));
+                        NTBlocks.DEEPSLATE_GEM_ORES.forEach(ore -> output.accept(ore.get()));
 
                         // --- SANDS, SOILS & STONE ---
                         output.accept(NTBlocks.BLUE_PODZOL.get());

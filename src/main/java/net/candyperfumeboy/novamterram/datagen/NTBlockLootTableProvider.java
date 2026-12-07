@@ -1,5 +1,9 @@
 package net.candyperfumeboy.novamterram.datagen;
 
+import net.minecraft.world.level.block.SlabBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import java.util.List;
 import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
@@ -90,59 +94,31 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.LIGNITE_NETHER_ORE.get(), block -> createOreDrop(block, NTItems.LIGNITE_COAL.get()));
         add(NTBlocks.LIGNITE_END_ORE.get(), block -> createOreDrop(block, NTItems.LIGNITE_COAL.get()));
 
-        add(NTBlocks.OPAL_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_OPAL.get(), 1, 3));
-        add(NTBlocks.KYANITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_KYANITE.get(), 1, 3));
-        add(NTBlocks.JADEITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_JADEITE.get(), 1, 3));
-        add(NTBlocks.RHODOCHROSITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_RHODOCHROSITE.get(), 1, 3));
-        add(NTBlocks.IOLITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_IOLITE.get(), 1, 3));
+        // Every ore that holds a gem drops that gem's raw form: in stone, in deepslate and inside a rock
+        gemOres(NTItems.RAW_OPAL, NTBlocks.OPAL_ORE, NTBlocks.DEEPSLATE_OPAL_ORE, NTBlocks.LIMESTONE_OPAL_ORE, NTBlocks.RHYOLITE_OPAL_ORE);
+        gemOres(NTItems.RAW_IOLITE, NTBlocks.IOLITE_ORE, NTBlocks.DEEPSLATE_IOLITE_ORE, NTBlocks.SLATE_IOLITE_ORE, NTBlocks.GNEISS_IOLITE_ORE);
+        gemOres(NTItems.RAW_KYANITE, NTBlocks.KYANITE_ORE, NTBlocks.DEEPSLATE_KYANITE_ORE, NTBlocks.SLATE_KYANITE_ORE,
+                NTBlocks.MARBLE_KYANITE_ORE, NTBlocks.GNEISS_KYANITE_ORE);
+        gemOres(NTItems.RAW_JADEITE, NTBlocks.JADEITE_ORE, NTBlocks.DEEPSLATE_JADEITE_ORE, NTBlocks.SERPENTINITE_JADEITE_ORE);
+        gemOres(NTItems.RAW_RHODOCHROSITE, NTBlocks.RHODOCHROSITE_ORE, NTBlocks.DEEPSLATE_RHODOCHROSITE_ORE,
+                NTBlocks.LIMESTONE_RHODOCHROSITE_ORE, NTBlocks.MARBLE_RHODOCHROSITE_ORE, NTBlocks.TRAVERTINE_RHODOCHROSITE_ORE);
 
-        // Gem ores that formed inside a specific rock drop the same raw gems
-        add(NTBlocks.LIMESTONE_OPAL_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_OPAL.get(), 1, 3));
-        add(NTBlocks.SLATE_IOLITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_IOLITE.get(), 1, 3));
-        add(NTBlocks.SLATE_KYANITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_KYANITE.get(), 1, 3));
-        add(NTBlocks.MARBLE_KYANITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_KYANITE.get(), 1, 3));
-        add(NTBlocks.SERPENTINITE_JADEITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_JADEITE.get(), 1, 3));
-        add(NTBlocks.LIMESTONE_RHODOCHROSITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_RHODOCHROSITE.get(), 1, 3));
-        add(NTBlocks.MARBLE_RHODOCHROSITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_RHODOCHROSITE.get(), 1, 3));
-        add(NTBlocks.RHYOLITE_OPAL_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_OPAL.get(), 1, 3));
-        add(NTBlocks.TRAVERTINE_RHODOCHROSITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_RHODOCHROSITE.get(), 1, 3));
-        add(NTBlocks.GNEISS_KYANITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_KYANITE.get(), 1, 3));
-        add(NTBlocks.GNEISS_IOLITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_IOLITE.get(), 1, 3));
-
-        // The same gems in deepslate
-        add(NTBlocks.DEEPSLATE_OPAL_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_OPAL.get(), 1, 3));
-        add(NTBlocks.DEEPSLATE_IOLITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_IOLITE.get(), 1, 3));
-        add(NTBlocks.DEEPSLATE_KYANITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_KYANITE.get(), 1, 3));
-        add(NTBlocks.DEEPSLATE_JADEITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_JADEITE.get(), 1, 3));
-        add(NTBlocks.DEEPSLATE_RHODOCHROSITE_ORE.get(), block -> createMultipleOreDrops(block, NTItems.RAW_RHODOCHROSITE.get(), 1, 3));
-
-        // Rocks drop themselves
+        // Rocks: mining the rock gives cobbled rock (silk touch gives the rock itself), like stone
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
-            // Mining the rock gives cobbled rock (silk touch gives the rock itself), like stone
             add(rock.rock.get(), block -> createSingleItemTableWithSilkTouch(block, rock.cobble.get()));
-            dropSelf(rock.cobble.get());
-            dropSelf(rock.cobbleStairs.get());
-            dropSelf(rock.cobbleWall.get());
-            dropSelf(rock.mossyCobble.get());
-            dropSelf(rock.mossyStairs.get());
-            dropSelf(rock.mossyWall.get());
-            add(rock.mossySlab.get(), this::createSlabItemTable);
-            dropSelf(rock.pillar.get());
-            dropSelf(rock.tiles.get());
-            dropSelf(rock.tileStairs.get());
-            add(rock.tileSlab.get(), this::createSlabItemTable);
-            add(rock.cobbleSlab.get(), this::createSlabItemTable);
-            dropSelf(rock.polished.get());
-            dropSelf(rock.bricks.get());
-            dropSelf(rock.chiseled.get());
-            dropSelf(rock.stairs.get());
-            dropSelf(rock.polishedStairs.get());
-            dropSelf(rock.brickStairs.get());
-            dropSelf(rock.wall.get());
-            dropSelf(rock.brickWall.get());
-            add(rock.slab.get(), this::createSlabItemTable);
-            add(rock.polishedSlab.get(), this::createSlabItemTable);
-            add(rock.brickSlab.get(), this::createSlabItemTable);
+            for (DeferredBlock<? extends Block> block : List.<DeferredBlock<? extends Block>>of(
+                    rock.cobble, rock.cobbleStairs, rock.cobbleWall,
+                    rock.mossyCobble, rock.mossyStairs, rock.mossyWall,
+                    rock.polished, rock.polishedStairs,
+                    rock.bricks, rock.brickStairs, rock.brickWall,
+                    rock.stairs, rock.wall, rock.chiseled, rock.pillar,
+                    rock.tiles, rock.tileStairs)) {
+                dropSelf(block.get());
+            }
+            for (DeferredBlock<SlabBlock> slab : List.of(rock.slab, rock.cobbleSlab, rock.mossySlab,
+                    rock.polishedSlab, rock.brickSlab, rock.tileSlab)) {
+                add(slab.get(), this::createSlabItemTable);
+            }
         }
 
         // ==========================================
@@ -217,6 +193,14 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.SILVER_SAGE.get());
         dropSelf(NTBlocks.BLEEDING_HEART.get());
         add(NTBlocks.IRIS.get(), block -> createDoublePlantWithSeedDrops(block, block));
+    }
+
+    /** Gives each of these ores the same drops: 1 to 3 of the raw gem, more with Fortune, the ore itself with Silk Touch. */
+    @SafeVarargs
+    private void gemOres(DeferredItem<Item> rawGem, DeferredBlock<Block>... ores) {
+        for (DeferredBlock<Block> ore : ores) {
+            add(ore.get(), block -> createMultipleOreDrops(block, rawGem.get(), 1, 3));
+        }
     }
 
     protected LootTable.Builder createPetalsDrops(Block block) {

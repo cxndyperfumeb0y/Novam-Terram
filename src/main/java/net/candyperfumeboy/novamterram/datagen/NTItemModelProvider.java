@@ -46,6 +46,7 @@ public class NTItemModelProvider extends ItemModelProvider {
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
             wallItem(rock.wall, rock.rock);
             wallItem(rock.cobbleWall, rock.cobble);
+            wallItem(rock.mossyWall, rock.mossyCobble);
             wallItem(rock.brickWall, rock.bricks);
         }
 

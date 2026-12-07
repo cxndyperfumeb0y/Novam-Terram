@@ -353,10 +353,14 @@ final class NTConfiguredTerrain {
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(checks)));
     }
 
+    /**
+     * A body of rock. It only replaces plain stone and deepslate. The tag-based tests would also match the other
+     * rocks (they are in STONE_ORE_REPLACEABLES so ores can generate in them), and one rock would overwrite another.
+     */
     private static OreConfiguration rockBody(RuleTest stone, RuleTest deepslate, NTRockSet rock) {
         return new OreConfiguration(List.of(
-                OreConfiguration.target(stone, rock.rock.get().defaultBlockState()),
-                OreConfiguration.target(deepslate, rock.rock.get().defaultBlockState())), 64);
+                OreConfiguration.target(new BlockMatchTest(Blocks.STONE), rock.rock.get().defaultBlockState()),
+                OreConfiguration.target(new BlockMatchTest(Blocks.DEEPSLATE), rock.rock.get().defaultBlockState())), 64);
     }
 
     private static OreConfiguration hostOre(NTRockSet host, DeferredBlock<Block> ore, int size) {

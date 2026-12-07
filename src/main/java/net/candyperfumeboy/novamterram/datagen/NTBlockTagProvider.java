@@ -8,6 +8,7 @@ import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -103,6 +104,29 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                 NTBlocks.SLATE_KYANITE_ORE.get(), NTBlocks.MARBLE_KYANITE_ORE.get());
         tag(BlockTags.NEEDS_DIAMOND_TOOL).add(NTBlocks.SERPENTINITE_JADEITE_ORE.get(),
                 NTBlocks.LIMESTONE_RHODOCHROSITE_ORE.get(), NTBlocks.MARBLE_RHODOCHROSITE_ORE.get());
+
+        // --- COMMON TAGS (so other mods, recipes and tools recognise our ores, storage blocks and stones) ---
+        var stoneOres = new java.util.ArrayList<Block>(List.of(NTBlocks.OPAL_ORE.get(), NTBlocks.IOLITE_ORE.get(), NTBlocks.KYANITE_ORE.get(),
+                NTBlocks.JADEITE_ORE.get(), NTBlocks.RHODOCHROSITE_ORE.get(), NTBlocks.LIGNITE_ORE.get()));
+        NTBlocks.HOST_ORES.forEach(ore -> stoneOres.add(ore.get()));
+        var deepslateOres = new java.util.ArrayList<Block>(List.of(NTBlocks.DEEPSLATE_LIGNITE_ORE.get()));
+        NTBlocks.DEEPSLATE_GEM_ORES.forEach(ore -> deepslateOres.add(ore.get()));
+        for (Block ore : stoneOres) {
+            tag(Tags.Blocks.ORES).add(ore);
+            tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(ore);
+        }
+        for (Block ore : deepslateOres) {
+            tag(Tags.Blocks.ORES).add(ore);
+            tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(ore);
+        }
+        tag(Tags.Blocks.ORES).add(NTBlocks.LIGNITE_NETHER_ORE.get(), NTBlocks.LIGNITE_END_ORE.get());
+        tag(Tags.Blocks.ORES_IN_GROUND_NETHERRACK).add(NTBlocks.LIGNITE_NETHER_ORE.get());
+        tag(Tags.Blocks.STORAGE_BLOCKS).add(NTBlocks.LIGNITE_BLOCK.get(), NTBlocks.OPAL_BLOCK.get(), NTBlocks.IOLITE_BLOCK.get(),
+                NTBlocks.KYANITE_BLOCK.get(), NTBlocks.JADEITE_BLOCK.get(), NTBlocks.RHODOCHROSITE_BLOCK.get());
+        for (NTRockSet rock : NTBlocks.ROCK_SETS) {
+            tag(Tags.Blocks.STONES).add(rock.rock.get());
+            tag(Tags.Blocks.COBBLESTONES).add(rock.cobble.get(), rock.mossyCobble.get());
+        }
 
         // --- SAND & DIRT ---
         tag(BlockTags.SAND).add(NTBlocks.OLIVINE_SAND.get(), NTBlocks.AMBER_SAND.get(), NTBlocks.WHITE_SAND.get());

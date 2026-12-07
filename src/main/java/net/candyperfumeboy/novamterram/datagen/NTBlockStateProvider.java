@@ -90,37 +90,20 @@ public class NTBlockStateProvider extends BlockStateProvider {
 
         // --- ROCKS ---
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
-            blockWithItem(rock.rock);
-            blockWithItem(rock.cobble);
-            stairsBlock(rock.cobbleStairs.get(), blockTexture(rock.cobble.get()));
-            slabBlock(rock.cobbleSlab.get(), blockTexture(rock.cobble.get()), blockTexture(rock.cobble.get()));
-            wallBlock(rock.cobbleWall.get(), blockTexture(rock.cobble.get()));
-            blockItem(rock.cobbleStairs);
-            blockItem(rock.cobbleSlab);
-            blockWithItem(rock.polished);
-            blockWithItem(rock.bricks);
+            stoneFamily(rock.rock, rock.stairs, rock.slab, rock.wall);
+            stoneFamily(rock.cobble, rock.cobbleStairs, rock.cobbleSlab, rock.cobbleWall);
+            stoneFamily(rock.mossyCobble, rock.mossyStairs, rock.mossySlab, rock.mossyWall);
+            stoneFamily(rock.polished, rock.polishedStairs, rock.polishedSlab, null);
+            stoneFamily(rock.bricks, rock.brickStairs, rock.brickSlab, rock.brickWall);
+            stoneFamily(rock.tiles, rock.tileStairs, rock.tileSlab, null);
             blockWithItem(rock.chiseled);
 
-            stairsBlock(rock.stairs.get(), blockTexture(rock.rock.get()));
-            slabBlock(rock.slab.get(), blockTexture(rock.rock.get()), blockTexture(rock.rock.get()));
-            wallBlock(rock.wall.get(), blockTexture(rock.rock.get()));
-            blockItem(rock.stairs);
-            blockItem(rock.slab);
-
-            stairsBlock(rock.polishedStairs.get(), blockTexture(rock.polished.get()));
-            slabBlock(rock.polishedSlab.get(), blockTexture(rock.polished.get()), blockTexture(rock.polished.get()));
-            blockItem(rock.polishedStairs);
-            blockItem(rock.polishedSlab);
-
-            stairsBlock(rock.brickStairs.get(), blockTexture(rock.bricks.get()));
-            slabBlock(rock.brickSlab.get(), blockTexture(rock.bricks.get()), blockTexture(rock.bricks.get()));
-            wallBlock(rock.brickWall.get(), blockTexture(rock.bricks.get()));
-            blockItem(rock.brickStairs);
-            blockItem(rock.brickSlab);
+            // Pillar: {name}_pillar.png is the side and {name}_pillar_top.png the ends
+            logBlock(rock.pillar.get());
+            blockItem(rock.pillar);
         }
-        for (DeferredBlock<Block> hostOre : NTBlocks.HOST_ORES) {
-            blockWithItem(hostOre);
-        }
+        NTBlocks.HOST_ORES.forEach(this::blockWithItem);
+        NTBlocks.DEEPSLATE_GEM_ORES.forEach(this::blockWithItem);
 
         // --- WOOD LOOP (Full Sets) ---
         for (NTWoodSet set : NTBlocks.WOOD_SETS) {
@@ -295,11 +278,28 @@ public class NTBlockStateProvider extends BlockStateProvider {
     }
 
     private void blockItem(DeferredBlock<?> deferredBlock) {
-        simpleBlockItem(deferredBlock.get(), new ModelFile.UncheckedModelFile("novamterram:block/" + deferredBlock.getId().getPath()));
+        blockItem(deferredBlock, "");
     }
 
     private void blockItem(DeferredBlock<?> deferredBlock, String appendix) {
-        simpleBlockItem(deferredBlock.get(), new ModelFile.UncheckedModelFile("novamterram:block/" + deferredBlock.getId().getPath() + appendix));
+        simpleBlockItem(deferredBlock.get(), new ModelFile.UncheckedModelFile(modLoc("block/" + deferredBlock.getId().getPath() + appendix)));
+    }
+
+    /**
+     * A full block with its stairs, slab and (optionally) wall, all using the block's texture.
+     * Item models for the walls are made in NTItemModelProvider.
+     */
+    private void stoneFamily(DeferredBlock<Block> base, DeferredBlock<StairBlock> stairs, DeferredBlock<SlabBlock> slab,
+                             DeferredBlock<WallBlock> wall) {
+        blockWithItem(base);
+        ResourceLocation texture = blockTexture(base.get());
+        stairsBlock(stairs.get(), texture);
+        slabBlock(slab.get(), texture, texture);
+        blockItem(stairs);
+        blockItem(slab);
+        if (wall != null) {
+            wallBlock(wall.get(), texture);
+        }
     }
 
     private void podzolVariant(Block block, String name) {

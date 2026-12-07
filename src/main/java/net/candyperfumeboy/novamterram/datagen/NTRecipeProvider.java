@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.datagen;
 
+import net.minecraft.resources.ResourceLocation;
 import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
@@ -85,13 +86,14 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         oreSmelting(recipeOutput, RHODOCHROSITE_SMELTABLES, RecipeCategory.MISC, NTItems.RHODOCHROSITE.get(), 0.7f, 200, "rhodochrosite");
         oreSmelting(recipeOutput, IOLITE_SMELTABLES, RecipeCategory.MISC, NTItems.IOLITE.get(), 0.7f, 200, "iolite");
         oreSmelting(recipeOutput, LIGNITE_SMELTABLES, RecipeCategory.MISC, NTItems.LIGNITE_COAL.get(), 0.15f, 200, "lignite");
-        oreSmelting(recipeOutput, GLASS_SMELTABLES, RecipeCategory.MISC, Blocks.GLASS, 0.1f, 200, "olivine");
+        oreSmelting(recipeOutput, GLASS_SMELTABLES, RecipeCategory.MISC, Blocks.GLASS, 0.1f, 200, "glass");
 
         oreBlasting(recipeOutput, OPAL_SMELTABLES, RecipeCategory.MISC, NTItems.OPAL.get(), 0.7f, 100, "opal");
         oreBlasting(recipeOutput, KYANITE_SMELTABLES, RecipeCategory.MISC, NTItems.KYANITE.get(), 0.7f, 100, "kyanite");
         oreBlasting(recipeOutput, JADEITE_SMELTABLES, RecipeCategory.MISC, NTItems.JADEITE.get(), 0.7f, 100, "jadeite");
         oreBlasting(recipeOutput, RHODOCHROSITE_SMELTABLES, RecipeCategory.MISC, NTItems.RHODOCHROSITE.get(), 0.7f, 100, "rhodochrosite");
         oreBlasting(recipeOutput, IOLITE_SMELTABLES, RecipeCategory.MISC, NTItems.IOLITE.get(), 0.7f, 100, "iolite");
+        oreBlasting(recipeOutput, LIGNITE_SMELTABLES, RecipeCategory.MISC, NTItems.LIGNITE_COAL.get(), 0.15f, 100, "lignite");
 
         registerGemRecipes(recipeOutput, NTItems.OPAL.get(), NTBlocks.OPAL_BLOCK.get(), "opal");
         registerGemRecipes(recipeOutput, NTItems.KYANITE.get(), NTBlocks.KYANITE_BLOCK.get(), "kyanite");
@@ -208,9 +210,9 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         stairBuilder(rock.cobbleStairs.get(), Ingredient.of(cobble)).unlockedBy("has_cobble", has(cobble)).save(out);
         slab(out, RecipeCategory.BUILDING_BLOCKS, rock.cobbleSlab.get(), cobble);
         wall(out, RecipeCategory.DECORATIONS, rock.cobbleWall.get(), cobble);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.cobbleStairs.get(), cobble);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.cobbleSlab.get(), cobble, 2);
-        stonecutterResultFromBase(out, RecipeCategory.DECORATIONS, rock.cobbleWall.get(), cobble);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.cobbleStairs.get(), cobble);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.cobbleSlab.get(), cobble, 2);
+        stonecut(out, RecipeCategory.DECORATIONS, rock.cobbleWall.get(), cobble);
 
         // Mossy cobbled rock, made like vanilla's: cobbled rock with moss or a vine
         Block mossy = rock.mossyCobble.get();
@@ -223,17 +225,17 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         stairBuilder(rock.mossyStairs.get(), Ingredient.of(mossy)).unlockedBy("has_mossy", has(mossy)).save(out);
         slab(out, RecipeCategory.BUILDING_BLOCKS, rock.mossySlab.get(), mossy);
         wall(out, RecipeCategory.DECORATIONS, rock.mossyWall.get(), mossy);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.mossyStairs.get(), mossy);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.mossySlab.get(), mossy, 2);
-        stonecutterResultFromBase(out, RecipeCategory.DECORATIONS, rock.mossyWall.get(), mossy);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.mossyStairs.get(), mossy);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.mossySlab.get(), mossy, 2);
+        stonecut(out, RecipeCategory.DECORATIONS, rock.mossyWall.get(), mossy);
 
         // Pillar: two polished blocks on top of each other, like a quartz pillar
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, rock.pillar.get(), 2)
                 .pattern("P").pattern("P")
                 .define('P', polished)
                 .unlockedBy("has_polished", has(polished)).save(out);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.pillar.get(), raw);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.pillar.get(), polished);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.pillar.get(), raw);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.pillar.get(), polished);
 
         // Tiles: four polished slabs in a square
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, rock.tiles.get(), 4)
@@ -243,14 +245,14 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         Block tiles = rock.tiles.get();
         stairBuilder(rock.tileStairs.get(), Ingredient.of(tiles)).unlockedBy("has_tiles", has(tiles)).save(out);
         slab(out, RecipeCategory.BUILDING_BLOCKS, rock.tileSlab.get(), tiles);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, tiles, raw);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, tiles, polished);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.tileStairs.get(), raw);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.tileStairs.get(), polished);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.tileStairs.get(), tiles);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.tileSlab.get(), raw, 2);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.tileSlab.get(), polished, 2);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.tileSlab.get(), tiles, 2);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, tiles, raw);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, tiles, polished);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.tileStairs.get(), raw);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.tileStairs.get(), polished);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.tileStairs.get(), tiles);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.tileSlab.get(), raw, 2);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.tileSlab.get(), polished, 2);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.tileSlab.get(), tiles, 2);
 
         // Polished rock and bricks, like granite
         polished(out, RecipeCategory.BUILDING_BLOCKS, polished, raw);
@@ -274,29 +276,43 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         slab(out, RecipeCategory.BUILDING_BLOCKS, rock.brickSlab.get(), bricks);
         wall(out, RecipeCategory.DECORATIONS, rock.brickWall.get(), bricks);
 
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, polished, raw);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, bricks, raw);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, bricks, polished);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.chiseled.get(), raw);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.stairs.get(), raw);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.slab.get(), raw, 2);
-        stonecutterResultFromBase(out, RecipeCategory.DECORATIONS, rock.wall.get(), raw);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedStairs.get(), raw);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedSlab.get(), raw, 2);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedStairs.get(), polished);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedSlab.get(), polished, 2);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.brickStairs.get(), raw);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.brickSlab.get(), raw, 2);
-        stonecutterResultFromBase(out, RecipeCategory.DECORATIONS, rock.brickWall.get(), raw);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.brickStairs.get(), polished);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.brickSlab.get(), polished, 2);
-        stonecutterResultFromBase(out, RecipeCategory.DECORATIONS, rock.brickWall.get(), polished);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.brickStairs.get(), bricks);
-        stonecutterResultFromBase(out, RecipeCategory.BUILDING_BLOCKS, rock.brickSlab.get(), bricks, 2);
-        stonecutterResultFromBase(out, RecipeCategory.DECORATIONS, rock.brickWall.get(), bricks);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, polished, raw);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, bricks, raw);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, bricks, polished);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.chiseled.get(), raw);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.stairs.get(), raw);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.slab.get(), raw, 2);
+        stonecut(out, RecipeCategory.DECORATIONS, rock.wall.get(), raw);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedStairs.get(), raw);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedSlab.get(), raw, 2);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedStairs.get(), polished);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.polishedSlab.get(), polished, 2);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.brickStairs.get(), raw);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.brickSlab.get(), raw, 2);
+        stonecut(out, RecipeCategory.DECORATIONS, rock.brickWall.get(), raw);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.brickStairs.get(), polished);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.brickSlab.get(), polished, 2);
+        stonecut(out, RecipeCategory.DECORATIONS, rock.brickWall.get(), polished);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.brickStairs.get(), bricks);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.brickSlab.get(), bricks, 2);
+        stonecut(out, RecipeCategory.DECORATIONS, rock.brickWall.get(), bricks);
     }
 
     // --- CUSTOM HELPERS ---
+
+    /**
+     * Stonecutter recipe saved under this mod's name. The vanilla helper (stonecutterResultFromBase) saves it under
+     * "minecraft", which scatters hundreds of files into data/minecraft.
+     */
+    private static void stonecut(RecipeOutput out, RecipeCategory category, ItemLike result, ItemLike base) {
+        stonecut(out, category, result, base, 1);
+    }
+
+    private static void stonecut(RecipeOutput out, RecipeCategory category, ItemLike result, ItemLike base, int count) {
+        SingleItemRecipeBuilder.stonecutting(Ingredient.of(base), category, result, count)
+                .unlockedBy(getHasName(base), has(base))
+                .save(out, ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, getConversionRecipeName(result, base) + "_stonecutting"));
+    }
 
     private void registerSandstoneRecipes(RecipeOutput out,
                                           DeferredHolder<Block, ? extends Block> sand,
