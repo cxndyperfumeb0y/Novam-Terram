@@ -4,6 +4,7 @@ import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.tags.BlockTags;
@@ -235,11 +236,23 @@ final class NTPlacedTrees {
         register(context, MAQUIS_SHRUB_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MAQUIS_SHRUB_KEY),
                 onDryGround(PlacementUtils.countExtra(6, 0.1f, 1)));
 
+        // Rainforest: a dense canopy of teak and balsa, with a few huge mahogany giants rising out of it
         register(context, TEAK_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.TEAK_TREE_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
+                spacedDryGround(PlacementUtils.countExtra(1, 0.5f, 1)));
 
         register(context, BALSA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
+                spacedDryGround(PlacementUtils.countExtra(8, 0.1f, 2)));
+
+        register(context, RAINFOREST_GIANT_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_GIANT_TREE_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
+
+        // Ozark Forest: oak and hickory woods with shortleaf pine on the drier ridges
+        register(context, OZARK_OAK_PLACED, configured.getOrThrow(TreeFeatures.OAK),
                 spacedDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
+        register(context, OZARK_HICKORY_PLACED, configured.getOrThrow(TreeFeatures.FANCY_OAK),
+                spacedDryGround(PlacementUtils.countExtra(1, 0.25f, 1)));
+        register(context, OZARK_PINE_PLACED, configured.getOrThrow(TreeFeatures.PINE),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
 
         // Gallery Forest: wide umbrella-crowned trees along the river, with open sunny gaps between them
         register(context, GALLERY_FIG_PLACED, configured.getOrThrow(NTConfiguredFeatures.GALLERY_FIG_KEY),

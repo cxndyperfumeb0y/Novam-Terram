@@ -258,7 +258,8 @@ public class NTBlockStateProvider extends BlockStateProvider {
         ResourceLocation leafTex = blockTexture(leafSource);
         ModelFile model = models().withExistingParent(name, mcLoc("block/carpet"))
                 .texture("wool", leafTex)
-                .texture("particle", leafTex);
+                .texture("particle", leafTex)
+                .renderType("cutout");   // see-through where the leaf texture has gaps
         simpleBlock(carpetBlock, model);
         simpleBlockItem(carpetBlock, model);
     }

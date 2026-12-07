@@ -56,6 +56,7 @@ public class NTSurfaceRules {
     private static final RuleSource BROWN_TERRACOTTA   = block(Blocks.BROWN_TERRACOTTA);
     private static final RuleSource TERRACOTTA         = block(Blocks.TERRACOTTA);
 
+    private static final RuleSource LIMESTONE     = block(NTBlocks.LIMESTONE.rock.get());
     private static final RuleSource OLIVINE_SAND     = block(NTBlocks.OLIVINE_SAND.get());
     private static final RuleSource SAFFRON_MOSS     = block(NTBlocks.SAFFRON_MOSS.get());
     private static final RuleSource AMBER_SAND       = block(NTBlocks.AMBER_SAND.get());
@@ -169,6 +170,7 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.BLUEBELL_WOODS, bluebellWoods()),
                 forBiome(NTBiomes.CLOUD_FOREST,  cloudForest()),
                 forBiome(NTBiomes.GALLERY_FOREST, galleryForest()),
+                forBiome(NTBiomes.OZARK_FOREST,  ozarkForest()),
 
                 // Vanilla Forest and Flower Forest keep their grass and dirt, with a little variation
                 forBiome(Biomes.FOREST,          forestFloor()),
@@ -198,7 +200,19 @@ public class NTSurfaceRules {
                                         forBiome(NTBiomes.AMBER_SANDS, AMBER_BANDS),
                                         forBiome(NTBiomes.CALDERA_GROTTO, BASALT),
                                         forBiome(NTBiomes.ROYAL_FOREST, MOSSY_COBBLE),
-                                        STONE))));
+                                        forBiome(NTBiomes.OZARK_FOREST, LIMESTONE),
+                                        // Every other Novam Terram biome. (This used to be a bare STONE, which also
+                                        // turned steep ground in vanilla biomes to stone.)
+                                        when(SurfaceRules.isBiome((ResourceKey<Biome>) NTBiomes.ALL), STONE)))));
+    }
+
+    // ---- Ozark Forest: woodland floor with rocky cedar glades; the bluffs are limestone (see cliffs()) ----
+    private static RuleSource ozarkForest() {
+        return landSurface(sequence(
+                when(noise(Noises.SURFACE, 0.62), sequence(      // glades: thin, stony ground
+                        when(noise(Noises.GRAVEL, 0.3), GRAVEL),
+                        COARSE_DIRT)),
+                GRASS), DIRT);
     }
 
     // ---- Blue Grove: blue podzol and coarse dirt, with a snow cap on the high ground ----------
@@ -251,10 +265,14 @@ public class NTSurfaceRules {
                 GRASS), MUD);
     }
 
-    // ---- Rainforest: mud and rooted dirt patches, a layer of tuff under the soil --------------
+    // ---- Rainforest: muddy river banks, mud and rooted dirt patches, a layer of tuff under the soil --
     private static RuleSource rainforest() {
         return surface(
                 wrapUnderwater(sequence(
+                        // River banks: wet mud and clay at the water's edge
+                        onShore(sequence(
+                                when(noise(Noises.PATCH, -0.1), MUD),
+                                when(noise(Noises.SWAMP,  0.25), CLAY))),
                         when(noise(Noises.PATCH,      0.15, 0.5), MUD),
                         when(noise(Noises.NETHERRACK, 0.40, 0.5), ROOTED_DIRT),
                         GRASS)),

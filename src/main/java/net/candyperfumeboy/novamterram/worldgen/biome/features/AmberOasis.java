@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 
 /**
  * A small desert oasis: a pool with a grassy rim, sugar cane at the water and a few leaning palms.
- * Only built where the sand is level, so the water cannot run off.
+ * The ground is levelled first so the water cannot run off, so it works on gently rolling sand.
  */
 public class AmberOasis extends Feature<NoneFeatureConfiguration> {
     public AmberOasis(Codec<NoneFeatureConfiguration> codec) {
@@ -35,34 +35,46 @@ public class AmberOasis extends Feature<NoneFeatureConfiguration> {
         }
         int radius = 3 + random.nextInt(2);
 
-        // 1. Look first: level sand, solid underneath, no water or trees
-        for (int dx = -radius - 3; dx <= radius + 3; dx++) {
-            for (int dz = -radius - 3; dz <= radius + 3; dz++) {
-                double dist = Math.sqrt(dx * dx + dz * dz);
-                if (dist > radius + 3) {
+        // 1. Look first: sand that is not too steep, solid underneath, no water or trees.
+        //    The ground is then levelled for the pool, so ordinary rolling dunes are fine.
+        int reach = radius + 3;
+        for (int dx = -reach; dx <= reach; dx++) {
+            for (int dz = -reach; dz <= reach; dz++) {
+                if (Math.sqrt(dx * dx + dz * dz) > reach) {
                     continue;
                 }
                 int x = cx + dx;
                 int z = cz + dz;
                 int gy = FeatureUtil.groundY(level, x, z);
-                int lowest = dist <= radius + 2 ? cy : cy - 1;   // around the water the ground may not dip, or the pool would leak
-                if (gy < lowest || gy > cy + 1 || !FeatureUtil.isTerrain(level.getBlockState(new BlockPos(x, gy - 1, z)))) {
-                    return false;
-                }
-                if (dist <= radius && !FeatureUtil.isTerrain(level.getBlockState(new BlockPos(x, cy - 3, z)))) {
+                if (gy < cy - 3 || gy > cy + 3 || !FeatureUtil.isTerrain(level.getBlockState(new BlockPos(x, gy - 1, z)))) {
                     return false;
                 }
             }
         }
 
-        // 2. The pool, a grassy rim and plants
+        // 2. Level the site, then build the pool, a grassy rim and plants
+        BlockPos.MutableBlockPos cell = new BlockPos.MutableBlockPos();
+        for (int dx = -reach; dx <= reach; dx++) {
+            for (int dz = -reach; dz <= reach; dz++) {
+                if (Math.sqrt(dx * dx + dz * dz) > reach) {
+                    continue;
+                }
+                int x = cx + dx;
+                int z = cz + dz;
+                int gy = FeatureUtil.groundY(level, x, z);
+                for (int y = gy; y < cy; y++) {                       // low spots are filled with sand
+                    level.setBlock(cell.set(x, y, z), Blocks.SAND.defaultBlockState(), 2);
+                }
+                for (int y = cy; y < gy + 2; y++) {                   // high spots are cut down, plants on top go too
+                    level.setBlock(cell.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+                }
+            }
+        }
+
         for (int dx = -radius - 2; dx <= radius + 2; dx++) {
             for (int dz = -radius - 2; dz <= radius + 2; dz++) {
                 double dist = Math.sqrt(dx * dx + dz * dz) + (random.nextDouble() - 0.5) * 0.5;
                 BlockPos ground = new BlockPos(cx + dx, cy - 1, cz + dz);
-                if (FeatureUtil.groundY(level, ground.getX(), ground.getZ()) != cy) {
-                    continue;
-                }
                 if (dist <= radius) {
                     level.setBlock(ground, Blocks.WATER.defaultBlockState(), 2);
                     level.setBlock(ground.below(), dist < radius - 1.5 ? Blocks.WATER.defaultBlockState() : Blocks.SAND.defaultBlockState(), 2);
@@ -75,9 +87,6 @@ public class AmberOasis extends Feature<NoneFeatureConfiguration> {
                 } else if (dist <= radius + 1.8) {
                     level.setBlock(ground, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
                     BlockPos above = ground.above();
-                    if (!level.isEmptyBlock(above)) {
-                        continue;
-                    }
                     if (touchesWater(level, ground) && random.nextFloat() < 0.35F) {
                         int canes = 1 + random.nextInt(3);
                         for (int i = 0; i < canes && level.isEmptyBlock(above.above(i)); i++) {
@@ -95,6 +104,7 @@ public class AmberOasis extends Feature<NoneFeatureConfiguration> {
             double angle = random.nextDouble() * Math.PI * 2;
             double distance = radius + 1 + random.nextInt(2);
             BlockPos at = new BlockPos(cx + (int) Math.round(Math.cos(angle) * distance), cy, cz + (int) Math.round(Math.sin(angle) * distance));
+
             if (level.getBlockState(at.below()).is(Blocks.GRASS_BLOCK) && level.isEmptyBlock(at)) {
                 palm(level, random, at);
             }

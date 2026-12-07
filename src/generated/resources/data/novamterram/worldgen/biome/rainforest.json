@@ -76,11 +76,14 @@
       "minecraft:glow_lichen",
       "novamterram:rainforest_melon",
       "novamterram:rainforest_waterlily",
+      "novamterram:rainforest_giant_placed",
       "novamterram:teak_placed",
       "novamterram:balsa_placed",
       "novamterram:mahogany_shrub_placed",
       "novamterram:rainforest_grass_placed",
-      "minecraft:flower_meadow"
+      "minecraft:flower_meadow",
+      "novamterram:rainforest_sugar_cane",
+      "minecraft:vines"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -201,8 +204,22 @@
         "weight": 10
       }
     ],
-    "water_ambient": [],
-    "water_creature": []
+    "water_ambient": [
+      {
+        "type": "minecraft:tropical_fish",
+        "maxCount": 8,
+        "minCount": 4,
+        "weight": 25
+      }
+    ],
+    "water_creature": [
+      {
+        "type": "minecraft:squid",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 8
+      }
+    ]
   },
   "temperature": 0.95
 }

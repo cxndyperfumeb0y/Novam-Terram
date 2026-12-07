@@ -1,5 +1,13 @@
 {
   "type": "minecraft:add",
-  "argument1": "novamterram:tropical_island_boost",
-  "argument2": "novamterram:andean_boost"
+  "argument1": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:add",
+      "argument1": "novamterram:tropical_island_boost",
+      "argument2": "novamterram:andean_boost"
+    },
+    "argument2": "novamterram:rainforest_river_boost"
+  },
+  "argument2": "novamterram:ozark_plateau_boost"
 }

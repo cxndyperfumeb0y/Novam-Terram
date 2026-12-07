@@ -9,8 +9,8 @@
           "Name": "novamterram:serpentinite"
         },
         "target": {
-          "predicate_type": "minecraft:tag_match",
-          "tag": "minecraft:stone_ore_replaceables"
+          "block": "minecraft:stone",
+          "predicate_type": "minecraft:block_match"
         }
       },
       {
@@ -18,8 +18,8 @@
           "Name": "novamterram:serpentinite"
         },
         "target": {
-          "predicate_type": "minecraft:tag_match",
-          "tag": "minecraft:deepslate_ore_replaceables"
+          "block": "minecraft:deepslate",
+          "predicate_type": "minecraft:block_match"
         }
       }
     ]

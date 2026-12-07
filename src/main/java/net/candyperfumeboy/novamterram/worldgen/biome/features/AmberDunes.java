@@ -72,6 +72,8 @@ public class AmberDunes extends Feature<NoneFeatureConfiguration> {
         BlockState sand = NTBlocks.AMBER_SAND.get().defaultBlockState();
 
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        // Biomes are stored in 4x4 blocks, so ask once per 4x4 square. 0 = not asked yet, 1 = Amber Sands, 2 = other.
+        byte[] inAmber = new byte[16];
         boolean placed = false;
         for (int dx = 0; dx < 16; dx++) {
             for (int dz = 0; dz < 16; dz++) {
@@ -84,7 +86,14 @@ public class AmberDunes extends Feature<NoneFeatureConfiguration> {
                 int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
                 pos.set(x, top - 1, z);
                 // Only on sand (not rock, water or trees), and only inside Amber Sands
-                if (!level.getBlockState(pos).is(BlockTags.SAND) || !level.getBiome(pos).is(NTBiomes.AMBER_SANDS)) {
+                if (!level.getBlockState(pos).is(BlockTags.SAND)) {
+                    continue;
+                }
+                int square = (dx >> 2) * 4 + (dz >> 2);
+                if (inAmber[square] == 0) {
+                    inAmber[square] = (byte) (level.getBiome(pos).is(NTBiomes.AMBER_SANDS) ? 1 : 2);
+                }
+                if (inAmber[square] != 1) {
                     continue;
                 }
                 for (int i = 0; i < height; i++) {

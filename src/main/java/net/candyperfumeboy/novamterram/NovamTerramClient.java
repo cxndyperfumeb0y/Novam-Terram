@@ -24,9 +24,14 @@ import net.minecraft.client.model.BoatModel;
 import net.minecraft.client.model.ChestBoatModel;
 import net.minecraft.client.model.FoxModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.CherryParticle;
+import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.SignRenderer;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.api.distmarker.Dist;
@@ -35,6 +40,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
 
@@ -103,24 +109,18 @@ public class NovamTerramClient {
     @SubscribeEvent
     public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
         // Every falling leaf drifts the same way as vanilla cherry petals, only the picture differs
-        for (var particle : List.of(NTParticles.BLUE_SPRUCE_LEAF, NTParticles.ORANGE_LEAF, NTParticles.YELLOW_LEAF,
+        for (DeferredHolder<ParticleType<?>, SimpleParticleType> particle : List.of(
+                NTParticles.BLUE_SPRUCE_LEAF, NTParticles.ORANGE_LEAF, NTParticles.YELLOW_LEAF,
                 NTParticles.PAULOWNIA_LEAF, NTParticles.MYRTLE_LEAF, NTParticles.RED_MYRTLE_LEAF,
                 NTParticles.PURPLE_MYRTLE_LEAF)) {
-            event.registerSpriteSet(particle.get(), FallingLeafProvider::new);
+            event.registerSpriteSet(particle.get(), sprites ->
+                    (type, level, x, y, z, dx, dy, dz) -> new FallingLeafParticle(level, x, y, z, sprites));
         }
     }
 
-    private static class FallingLeafProvider implements net.minecraft.client.particle.ParticleProvider<net.minecraft.core.particles.SimpleParticleType> {
-        private final net.minecraft.client.particle.SpriteSet sprites;
-        public FallingLeafProvider(net.minecraft.client.particle.SpriteSet sprites) { this.sprites = sprites; }
-        @Override
-        public net.minecraft.client.particle.Particle createParticle(net.minecraft.core.particles.SimpleParticleType type, net.minecraft.client.multiplayer.ClientLevel level, double x, double y, double z, double dx, double dy, double dz) {
-            return new FallingLeafParticle(level, x, y, z, this.sprites);
-        }
-    }
-
-    private static class FallingLeafParticle extends net.minecraft.client.particle.CherryParticle {
-        protected FallingLeafParticle(net.minecraft.client.multiplayer.ClientLevel level, double x, double y, double z, net.minecraft.client.particle.SpriteSet sprites) {
+    /** CherryParticle's constructor is protected, so it needs this small subclass to be created from here. */
+    private static class FallingLeafParticle extends CherryParticle {
+        FallingLeafParticle(ClientLevel level, double x, double y, double z, SpriteSet sprites) {
             super(level, x, y, z, sprites);
         }
     }

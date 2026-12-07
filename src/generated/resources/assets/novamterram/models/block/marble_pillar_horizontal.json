@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "novamterram:block/marble_pillar_top",
+    "side": "novamterram:block/marble_pillar"
+  }
+}

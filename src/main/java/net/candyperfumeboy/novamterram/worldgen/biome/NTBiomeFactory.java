@@ -445,15 +445,23 @@ public class NTBiomeFactory {
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
+        // Giants first, then the canopy, the undergrowth, reeds along the banks and vines hanging over it all
+        // (vines last, the same as the Cloud and Gallery forests, or Minecraft refuses to load: "feature order cycle")
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.RAINFOREST_MELON,
                 NTPlacedFeatures.RAINFOREST_WATERLILY,
+                NTPlacedFeatures.RAINFOREST_GIANT_PLACED,
                 NTPlacedFeatures.TEAK_PLACED_KEY,
                 NTPlacedFeatures.BALSA_PLACED_KEY,
                 NTPlacedFeatures.MAHOGANY_SHRUB_PLACED_KEY,
                 NTPlacedFeatures.RAINFOREST_GRASS_PLACED,
-                VegetationPlacements.FLOWER_MEADOW);
+                VegetationPlacements.FLOWER_MEADOW,
+                NTPlacedFeatures.RAINFOREST_SUGAR_CANE,
+                VegetationPlacements.VINES);
 
+        // The wide rivers need something living in them
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.TROPICAL_FISH, 25, 4, 8);
+        spawn(spawns, MobCategory.WATER_CREATURE, EntityType.SQUID, 8, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.PANDA, 5, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 25, 3, 6);
         spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 10, 4, 8);
@@ -622,8 +630,22 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
+        // Mossy boulders; then creeks, the oak and hickory woods with pine on the ridges, and the forest floor.
+        // (Only this biome's own placed features here, so there is no feature-order clash with other biomes.)
         add(gen, Decoration.LOCAL_MODIFICATIONS, MiscOverworldPlacements.FOREST_ROCK);
-        add(gen, Decoration.VEGETAL_DECORATION, VegetationPlacements.TREES_WINDSWEPT_FOREST);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.OZARK_STREAM_PLACED,
+                NTPlacedFeatures.OZARK_HICKORY_PLACED,
+                NTPlacedFeatures.OZARK_OAK_PLACED,
+                NTPlacedFeatures.OZARK_PINE_PLACED,
+                NTPlacedFeatures.OZARK_GRASS_PLACED,
+                NTPlacedFeatures.OZARK_FERN_PLACED,
+                NTPlacedFeatures.OZARK_REDBUD_PLACED,
+                NTPlacedFeatures.OZARK_BERRY_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 5, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
 
         return biome(climate(true, 0.7f, 0.6f),
                 colors(0x4a6a8a, 0x102130, 0xdde6ed, 0x77adff, 0x7fb058, 0x6b9e4a)

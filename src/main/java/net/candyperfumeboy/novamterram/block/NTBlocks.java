@@ -100,13 +100,13 @@ public class NTBlocks {
     public static final DeferredBlock<Block> GOLDEN_ASPEN_LEAVES = leaves("golden_aspen_leaves", Blocks.OAK_LEAVES, NTParticles.YELLOW_LEAF);
     public static final DeferredBlock<Block> ORANGE_AUTUMNAL_PINE_SAPLING = sapling("orange_autumnal_pine_sapling", NTTreeGrowers.ORANGE_AUTUMNAL_PINE, Blocks.SPRUCE_SAPLING);
     public static final DeferredBlock<Block> YELLOW_AUTUMNAL_PINE_SAPLING = sapling("yellow_autumnal_pine_sapling", NTTreeGrowers.YELLOW_AUTUMNAL_PINE, Blocks.SPRUCE_SAPLING);
-    public static final DeferredBlock<Block> ORANGE_AUTUMNAL_LEAF_CARPET = petals("orange_autumnal_leaf_carpet", MapColor.COLOR_ORANGE);
-    public static final DeferredBlock<Block> YELLOW_AUTUMNAL_LEAF_CARPET = petals("yellow_autumnal_leaf_carpet", MapColor.COLOR_YELLOW);
+    public static final DeferredBlock<Block> ORANGE_AUTUMNAL_LEAF_CARPET = leafCarpet("orange_autumnal_leaf_carpet", MapColor.COLOR_ORANGE);
+    public static final DeferredBlock<Block> YELLOW_AUTUMNAL_LEAF_CARPET = leafCarpet("yellow_autumnal_leaf_carpet", MapColor.COLOR_YELLOW);
 
     // Paulownia
     public static final DeferredBlock<Block> PAULOWNIA_LEAVES = leaves("paulownia_leaves", Blocks.OAK_LEAVES, NTParticles.PAULOWNIA_LEAF);
     public static final DeferredBlock<Block> PAULOWNIA_SAPLING = sapling("paulownia_sapling", NTTreeGrowers.PAULOWNIA, Blocks.OAK_SAPLING);
-    public static final DeferredBlock<Block> PAULOWNIA_LEAF_CARPET = petals("paulownia_leaf_carpet", MapColor.COLOR_PURPLE);
+    public static final DeferredBlock<Block> PAULOWNIA_LEAF_CARPET = leafCarpet("paulownia_leaf_carpet", MapColor.COLOR_PURPLE);
 
     // Myrtle
     public static final DeferredBlock<Block> WHITE_MYRTLE_LEAVES = leaves("white_myrtle_leaves", Blocks.CHERRY_LEAVES, NTParticles.MYRTLE_LEAF);
@@ -115,7 +115,7 @@ public class NTBlocks {
     public static final DeferredBlock<Block> RED_MYRTLE_SAPLING = sapling("red_myrtle_sapling", NTTreeGrowers.RED_MYRTLE, Blocks.OAK_SAPLING);
     public static final DeferredBlock<Block> PURPLE_MYRTLE_LEAVES = leaves("purple_myrtle_leaves", Blocks.CHERRY_LEAVES, NTParticles.PURPLE_MYRTLE_LEAF);
     public static final DeferredBlock<Block> PURPLE_MYRTLE_SAPLING = sapling("purple_myrtle_sapling", NTTreeGrowers.PURPLE_MYRTLE, Blocks.OAK_SAPLING);
-    public static final DeferredBlock<Block> MYRTLE_LEAF_CARPET = petals("myrtle_leaf_carpet", MapColor.PLANT);
+    public static final DeferredBlock<Block> MYRTLE_LEAF_CARPET = leafCarpet("myrtle_leaf_carpet", MapColor.PLANT);
 
     // ==========================================
     // FLOWERS & PETALS
@@ -251,8 +251,9 @@ public class NTBlocks {
         return registerBlock(name, () -> new SaplingBlock(grower, BlockBehaviour.Properties.ofFullCopy(copyFrom)));
     }
 
-    private static DeferredBlock<Block> petals(String name, MapColor color) {
-        return registerBlock(name, () -> new PinkPetalsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS).mapColor(color)));
+    /** A fallen-leaf carpet: one thin layer like moss carpet, with the leaf texture's gaps showing through. */
+    private static DeferredBlock<Block> leafCarpet(String name, MapColor color) {
+        return registerBlock(name, () -> new CarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_CARPET).mapColor(color)));
     }
 
     private static DeferredBlock<Block> bluebellCluster(String name, MapColor color) {

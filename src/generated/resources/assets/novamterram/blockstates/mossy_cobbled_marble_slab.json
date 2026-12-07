@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/mossy_cobbled_marble_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/mossy_cobbled_marble"
+    },
+    "type=top": {
+      "model": "novamterram:block/mossy_cobbled_marble_slab_top"
+    }
+  }
+}

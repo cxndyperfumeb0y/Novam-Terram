@@ -154,11 +154,11 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.GOLDEN_ASPEN_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.ASPEN.sapling.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get());
         dropSelf(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
-        add(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(), this::createPetalsDrops);
-        add(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get(), this::createPetalsDrops);
+        dropSelf(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get());
+        dropSelf(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get());
         add(NTBlocks.PAULOWNIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.PAULOWNIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(NTBlocks.PAULOWNIA_SAPLING.get());
-        add(NTBlocks.PAULOWNIA_LEAF_CARPET.get(), this::createPetalsDrops);
+        dropSelf(NTBlocks.PAULOWNIA_LEAF_CARPET.get());
         add(NTBlocks.WHITE_MYRTLE_LEAVES.get(), block ->
                 createLeavesDrops(block, NTBlocks.WHITE_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(NTBlocks.WHITE_MYRTLE_SAPLING.get());
@@ -172,7 +172,7 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.PURPLE_MYRTLE_LEAVES.get(), block ->
                 createLeavesDrops(block, NTBlocks.PURPLE_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(NTBlocks.PURPLE_MYRTLE_SAPLING.get());
-        add(NTBlocks.MYRTLE_LEAF_CARPET.get(), this::createPetalsDrops);
+        dropSelf(NTBlocks.MYRTLE_LEAF_CARPET.get());
 
         dropSelf(NTBlocks.HEATHER.get());
         dropSelf(NTBlocks.LAVENDER.get());

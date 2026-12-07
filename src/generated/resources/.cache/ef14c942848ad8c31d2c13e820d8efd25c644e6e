@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-07T14:30:46.990336	Item Models: novamterram
+// 1.21.1	2026-12-07T14:43:45.0621673	Item Models: novamterram
 3eb19c298f23b07560182f3587ffb449cfdb95ec assets/novamterram/models/item/amber_sandstone_wall.json
 627628324c58f48e8c5172b11acc8e0c6a9006e7 assets/novamterram/models/item/aspen_boat.json
 7f0328ea285b57ce5cef0d968a1ad6bc3f7768a4 assets/novamterram/models/item/aspen_button.json
@@ -62,6 +62,13 @@ f981c842bbfc50a22c64987bd9bda8f0a029742f assets/novamterram/models/item/mahogany
 b365de906c41642783b53e3b11ff4c9067d71d66 assets/novamterram/models/item/mahogany_sign.json
 4b4efa82c079080d7c74ffd8f4ffd5f240c495c2 assets/novamterram/models/item/marble_brick_wall.json
 9a8cb751fd2017cb05a212ab182032ab70105a49 assets/novamterram/models/item/marble_wall.json
+3305e039c4a19cb8eb1c421c7c006b5edc849716 assets/novamterram/models/item/mossy_cobbled_gneiss_wall.json
+e2c9c59c9cc9b6f8936a497ff9ae8541e9098a69 assets/novamterram/models/item/mossy_cobbled_limestone_wall.json
+a1d9d091615fdca971899586fcf6ac22e71c68c3 assets/novamterram/models/item/mossy_cobbled_marble_wall.json
+17bd9e832e43bcd5377924d8fc23ce7cb74e5e28 assets/novamterram/models/item/mossy_cobbled_rhyolite_wall.json
+f3dcb9f79e8faed33fe81fe92fdf6688e91f402d assets/novamterram/models/item/mossy_cobbled_serpentinite_wall.json
+2195ef53afe2961ab497dfbae559e4dbad8c9ea5 assets/novamterram/models/item/mossy_cobbled_slate_wall.json
+3eea5be08035c3b9bffed6ded4f6827c7bab5937 assets/novamterram/models/item/mossy_cobbled_travertine_wall.json
 2990e44a47430e8a41fba16bf61e5b251bfeb04c assets/novamterram/models/item/myrtle_leaf_carpet.json
 e148c5f643385d87b4b82bf22c955f8b39cb7ec5 assets/novamterram/models/item/olive.json
 f06e4193ae0a61d71b55d3ca7f630b9923118626 assets/novamterram/models/item/olive_leaves.json

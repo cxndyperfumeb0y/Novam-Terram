@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/carpet",
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "novamterram:block/orange_autumnal_leaves",
     "wool": "novamterram:block/orange_autumnal_leaves"

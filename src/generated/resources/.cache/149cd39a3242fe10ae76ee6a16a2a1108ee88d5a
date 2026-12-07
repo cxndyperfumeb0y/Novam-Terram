@@ -1,6 +1,11 @@
-// 1.21.1	2026-12-07T14:30:46.9535049	Tags for minecraft:block mod id novamterram
-71bea1b939bf6e7df1b291a03de2d6b3b75ae163 data/c/tags/block/ores.json
-63505d771a8e73d9c5966fabec08e964eb2f78d0 data/c/tags/block/storage_blocks.json
+// 1.21.1	2026-12-07T14:43:45.0207779	Tags for minecraft:block mod id novamterram
+de0e43b9d0db932ad20bb76b5ac53aaf428a8a8e data/c/tags/block/cobblestones.json
+4f884869477b4adab5227ca0ea3c8a0772ae52a0 data/c/tags/block/ores.json
+d96442e5900cf6c0d07de0b756507c62c57a3663 data/c/tags/block/ores_in_ground/deepslate.json
+fa2afce89fffac025ea1890723627faf6ab57a2a data/c/tags/block/ores_in_ground/netherrack.json
+2a8ac34959eb0bcc3ca9d905cae0d7df88b7b2c4 data/c/tags/block/ores_in_ground/stone.json
+7ee34ed83a6845d87d81c6804b1e886fdeff80e0 data/c/tags/block/stones.json
+df08355f0398e20baccda0c8c7f9905af867805a data/c/tags/block/storage_blocks.json
 c332e27104379b93180538f34d5e673b9fc37ba4 data/minecraft/tags/block/beacon_base_blocks.json
 c36a605765205e483f8efc338d08499befa3b1f4 data/minecraft/tags/block/buttons.json
 e90014a35016faccc0efd60464b728f3db41147c data/minecraft/tags/block/camel_sand_step_sound_blocks.json

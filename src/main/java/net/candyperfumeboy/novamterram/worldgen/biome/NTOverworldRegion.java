@@ -65,7 +65,11 @@ public class NTOverworldRegion extends Region {
                 .weirdness(-1.0F, 0.0F);
         slots.give(NTBiomes.MYRTLE_FIELDS, Config.ENABLE_MYRTLE_FIELDS::get, Biomes.SUNFLOWER_PLAINS)
                 .weirdness(0.4F, 1.0F);
-        slots.give(NTBiomes.RAINFOREST, Config.ENABLE_RAINFOREST::get, Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE)
+        // All the wet jungle country is rainforest, on both sides of its rivers (rivers are widened by
+        // rainforest_river_boost.json). Only the drier fringe stays vanilla jungle.
+        slots.give(NTBiomes.RAINFOREST, Config.ENABLE_RAINFOREST::get, Biomes.JUNGLE)
+                .humidity(0.3F, 1.0F);
+        slots.give(NTBiomes.RAINFOREST, Config.ENABLE_RAINFOREST::get, Biomes.BAMBOO_JUNGLE)
                 .humidity(0.3F, 1.0F)
                 .weirdness(-1.0F, 0.0F);
         slots.give(NTBiomes.RAINFOREST, Config.ENABLE_RAINFOREST::get, Biomes.BAMBOO_JUNGLE)

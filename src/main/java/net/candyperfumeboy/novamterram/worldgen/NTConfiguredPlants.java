@@ -261,17 +261,11 @@ final class NTConfiguredPlants {
         return mix;
     }
 
-    /** Leaf carpets facing every direction with 1 to 4 clumps, so they don't look copy-pasted. */
+    /** A mix of these leaf carpets (each is one flat layer, like moss carpet). */
     private static SimpleWeightedRandomList.Builder<BlockState> leafCarpet(Block... carpets) {
         SimpleWeightedRandomList.Builder<BlockState> mix = mix();
         for (Block carpet : carpets) {
-            for (Direction facing : Direction.Plane.HORIZONTAL) {
-                for (int amount = 1; amount <= 4; amount++) {
-                    mix.add(carpet.defaultBlockState()
-                            .setValue(PinkPetalsBlock.FACING, facing)
-                            .setValue(PinkPetalsBlock.AMOUNT, amount), 1);
-                }
-            }
+            mix.add(carpet.defaultBlockState(), 1);
         }
         return mix;
     }

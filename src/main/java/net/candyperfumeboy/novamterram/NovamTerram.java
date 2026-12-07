@@ -15,6 +15,7 @@ import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTTerrablender;
 import net.candyperfumeboy.novamterram.worldgen.biome.surface.NTSurfaceRules;
 import net.candyperfumeboy.novamterram.worldgen.tree.NTTreePlacers;
+import net.minecraft.world.entity.npc.VillagerType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -33,16 +34,15 @@ public class NovamTerram {
         NTBlocks.register(modEventBus);
         NTItems.register(modEventBus);
         NTEntities.register(modEventBus);
-        NTBoatEntities.ENTITY_TYPES.register(modEventBus);
+        NTBoatEntities.register(modEventBus);
         NTSignBlockEntities.register(modEventBus);
         NTParticles.register(modEventBus);
 
         // Worldgen & Biomes
-        NTBiomes.register(modEventBus); // Updated to use static helper
+        NTBiomes.register(modEventBus);
         NTFeatures.register(modEventBus);
         NTProcessors.PROCESSORS.register(modEventBus);
-        NTTreePlacers.TRUNK_PLACERS.register(modEventBus);
-        NTTreePlacers.FOLIAGE_PLACERS.register(modEventBus);
+        NTTreePlacers.register(modEventBus);
 
         // Systems
         NTCreativeModTabs.register(modEventBus);
@@ -69,11 +69,9 @@ public class NovamTerram {
             NTBlocks.registerWoodLogic();
 
             // 3. Villagers in the Blue Spruce villages wear taiga clothing (not plains)
-            net.minecraft.world.entity.npc.VillagerType.BY_BIOME.put(
-                    net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLUE_GROVE,
-                    net.minecraft.world.entity.npc.VillagerType.TAIGA);
+            VillagerType.BY_BIOME.put(NTBiomes.BLUE_GROVE, VillagerType.TAIGA);
 
-            LOGGER.info("Novam Terram common setup complete: Wood logic and Biomes initialized.");
+            LOGGER.info("Novam Terram common setup complete.");
         });
     }
 }

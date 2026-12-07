@@ -125,8 +125,22 @@ final class NTPlacedPlants {
         register(context, RAINFOREST_MELON, configured.getOrThrow(VegetationFeatures.PATCH_MELON),
                 onSurface(CountPlacement.of(2)));
 
+        // Ozark Forest floor: grass and ferns, redbud blossom drifts, wild berries
+        register(context, OZARK_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
+                onSurface(CountPlacement.of(3)));
+        register(context, OZARK_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
+                onSurface(RarityFilter.onAverageOnceEvery(3)));
+        register(context, OZARK_REDBUD_PLACED, configured.getOrThrow(VegetationFeatures.FLOWER_CHERRY),
+                onSurface(RarityFilter.onAverageOnceEvery(4)));
+        register(context, OZARK_BERRY_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_BERRY_BUSH),
+                onSurface(RarityFilter.onAverageOnceEvery(10)));
+
         register(context, RAINFOREST_WATERLILY, configured.getOrThrow(VegetationFeatures.PATCH_WATERLILY),
                 onSurface(CountPlacement.of(4)));
+
+        // Sugar cane only grows next to water, so this puts reeds along the river banks
+        register(context, RAINFOREST_SUGAR_CANE, configured.getOrThrow(VegetationFeatures.PATCH_SUGAR_CANE),
+                onSurface(CountPlacement.of(6)));
 
         register(context, CYPRESS_WATERLILY, configured.getOrThrow(VegetationFeatures.PATCH_WATERLILY),
                 onSurface(CountPlacement.of(10)));

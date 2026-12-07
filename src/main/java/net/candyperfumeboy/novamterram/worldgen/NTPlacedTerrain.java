@@ -198,7 +198,7 @@ final class NTPlacedTerrain {
                         BiomeFilter.biome()));
 
         register(context, AMBER_OASIS_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_OASIS_KEY),
-                onGround(RarityFilter.onAverageOnceEvery(20)));
+                onGround(RarityFilter.onAverageOnceEvery(10)));
 
         register(context, ANDEAN_CAIRN_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_CAIRN_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(10)));
@@ -223,6 +223,9 @@ final class NTPlacedTerrain {
                 onGround(RarityFilter.onAverageOnceEvery(20)));
         register(context, FOREST_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
                 onGround(RarityFilter.onAverageOnceEvery(16)));
+        // Ozark creeks: clear streams running down the hollows
+        register(context, OZARK_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
+                onGround(RarityFilter.onAverageOnceEvery(4)));
         register(context, FOREST_ARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ARCH),
                 onGround(RarityFilter.onAverageOnceEvery(16)));
         register(context, FOREST_ARCH_RARE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ARCH),

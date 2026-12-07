@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/mossy_cobbled_rhyolite_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/mossy_cobbled_rhyolite"
+    },
+    "type=top": {
+      "model": "novamterram:block/mossy_cobbled_rhyolite_slab_top"
+    }
+  }
+}

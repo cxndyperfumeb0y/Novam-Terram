@@ -1,4 +1,5 @@
-// 1.21.1	2026-12-07T14:30:46.9510191	Tags for minecraft:item mod id novamterram
+// 1.21.1	2026-12-07T14:43:45.0157686	Tags for minecraft:item mod id novamterram
+de0e43b9d0db932ad20bb76b5ac53aaf428a8a8e data/c/tags/item/cobblestones.json
 e090e80dd4abc0965592818d627c42493983401f data/c/tags/item/dyes/green.json
 99afeea3b7beef0148a1fc0df5507a80dbf8264e data/c/tags/item/dyes/light_blue.json
 fb733b4458f0e89f26fe434ba9f23c7556f351c0 data/c/tags/item/dyes/light_gray.json
@@ -11,8 +12,14 @@ c7dea4c4f837b8da75c96ad29666fe86ed9af6ed data/c/tags/item/dyes/white.json
 d9e0e37dbbbba4f38da87360cf1d2d6bd3ad723b data/c/tags/item/dyes/yellow.json
 e090e80dd4abc0965592818d627c42493983401f data/c/tags/item/foods.json
 f06f08dd7e916e6147d87b39f22f3db5de95fc37 data/c/tags/item/gems.json
+4f884869477b4adab5227ca0ea3c8a0772ae52a0 data/c/tags/item/ores.json
+d96442e5900cf6c0d07de0b756507c62c57a3663 data/c/tags/item/ores_in_ground/deepslate.json
+fa2afce89fffac025ea1890723627faf6ab57a2a data/c/tags/item/ores_in_ground/netherrack.json
+2a8ac34959eb0bcc3ca9d905cae0d7df88b7b2c4 data/c/tags/item/ores_in_ground/stone.json
 960c7b5337d15d5a55a1174d5a10508e004a7c03 data/c/tags/item/raw_materials.json
 e090e80dd4abc0965592818d627c42493983401f data/c/tags/item/seeds.json
+7ee34ed83a6845d87d81c6804b1e886fdeff80e0 data/c/tags/item/stones.json
+df08355f0398e20baccda0c8c7f9905af867805a data/c/tags/item/storage_blocks.json
 0f16302fae80bf8cad5cfb049cd299a51ffcbddd data/minecraft/tags/item/boats.json
 c36a605765205e483f8efc338d08499befa3b1f4 data/minecraft/tags/item/buttons.json
 f0befde9f18291fd1b535ad5538e672de209b36a data/minecraft/tags/item/chest_boats.json
@@ -34,6 +41,8 @@ d31a1a6527f6fc402fcc894860077f0b86742d5c data/minecraft/tags/item/signs.json
 e49948707ecadfeb58d5aa19b2c01378b26dec2a data/minecraft/tags/item/slabs.json
 fcf5c64595d15bb57c9b4774c7a4c920a13d2d96 data/minecraft/tags/item/small_flowers.json
 48ea2b6394fbb417dd3ce1f92e57fb32e1a386d9 data/minecraft/tags/item/stairs.json
+ba4ae767f82f7698d404a8b90f6fcaf96479587a data/minecraft/tags/item/stone_crafting_materials.json
+ba4ae767f82f7698d404a8b90f6fcaf96479587a data/minecraft/tags/item/stone_tool_materials.json
 2d56f25f05018305969f83e14f46efb6d0a816d9 data/minecraft/tags/item/tall_flowers.json
 eceac8522b1ed01a41c9036dcb804e0d1d35a926 data/minecraft/tags/item/trapdoors.json
 65fd8dac0b0e3ae1062488bafa98a60cf63d0370 data/minecraft/tags/item/walls.json
