@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "novamterram:marble"
+  },
+  "result": {
+    "count": 1,
+    "id": "novamterram:marble_brick_wall"
+  }
+}

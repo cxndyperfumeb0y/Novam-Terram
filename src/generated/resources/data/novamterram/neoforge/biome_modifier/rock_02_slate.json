@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#novamterram:has_slate",
+  "features": "novamterram:slate_rock_placed",
+  "step": "underground_ores"
+}

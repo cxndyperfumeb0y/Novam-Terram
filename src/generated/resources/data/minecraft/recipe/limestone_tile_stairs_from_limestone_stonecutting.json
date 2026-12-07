@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "novamterram:limestone"
+  },
+  "result": {
+    "count": 1,
+    "id": "novamterram:limestone_tile_stairs"
+  }
+}

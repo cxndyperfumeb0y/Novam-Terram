@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:slate_tile_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:slate_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tiles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:slate_tile_stairs"
+    ]
+  }
+}

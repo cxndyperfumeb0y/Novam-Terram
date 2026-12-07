@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gneiss": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:gneiss"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minecraft:chiseled_gneiss_from_gneiss_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gneiss"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:chiseled_gneiss_from_gneiss_stonecutting"
+    ]
+  }
+}

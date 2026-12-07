@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "novamterram:mossy_cobbled_serpentinite"
+  },
+  "result": {
+    "count": 2,
+    "id": "novamterram:mossy_cobbled_serpentinite_slab"
+  }
+}

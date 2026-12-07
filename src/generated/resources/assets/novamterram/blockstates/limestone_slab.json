@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/limestone_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/limestone"
+    },
+    "type=top": {
+      "model": "novamterram:block/limestone_slab_top"
+    }
+  }
+}

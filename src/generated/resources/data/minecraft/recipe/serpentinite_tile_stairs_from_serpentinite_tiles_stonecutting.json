@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "novamterram:serpentinite_tiles"
+  },
+  "result": {
+    "count": 1,
+    "id": "novamterram:serpentinite_tile_stairs"
+  }
+}

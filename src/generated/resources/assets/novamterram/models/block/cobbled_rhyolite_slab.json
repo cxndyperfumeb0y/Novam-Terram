@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "novamterram:block/cobbled_rhyolite",
+    "side": "novamterram:block/cobbled_rhyolite",
+    "top": "novamterram:block/cobbled_rhyolite"
+  }
+}
