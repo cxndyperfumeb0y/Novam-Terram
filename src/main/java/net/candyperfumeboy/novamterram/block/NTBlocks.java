@@ -135,6 +135,9 @@ public class NTBlocks {
     public static final DeferredBlock<Block> OLIVE_LEAVES = registerBlock("olive_leaves",
             () -> new OliveLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).randomTicks()));
     public static final DeferredBlock<Block> SILVER_SAGE = flower("silver_sage", MobEffects.ABSORPTION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> PURPLE_CONEFLOWER = flower("purple_coneflower", MobEffects.REGENERATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> WILD_COLUMBINE = flower("wild_columbine", MobEffects.REGENERATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> CARDINAL_FLOWER = flower("cardinal_flower", MobEffects.REGENERATION, Blocks.DANDELION);
     public static final DeferredBlock<Block> BLEEDING_HEART = flower("bleeding_heart", MobEffects.REGENERATION, Blocks.DANDELION);
     public static final DeferredBlock<Block> IRIS = registerBlock("iris",
             () -> new TallFlowerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PEONY).noCollission().instabreak()));
@@ -153,13 +156,7 @@ public class NTBlocks {
     public static final DeferredBlock<Block> CHISELED_OLIVINE_SANDSTONE = stoneBlock("chiseled_olivine_sandstone", Blocks.CHISELED_SANDSTONE);
     public static final DeferredBlock<StairBlock> OLIVINE_SANDSTONE_STAIRS = registerBlock("olivine_sandstone_stairs", () -> new StairBlock(OLIVINE_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_STAIRS)));
     public static final DeferredBlock<SlabBlock> OLIVINE_SANDSTONE_SLAB = registerBlock("olivine_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_SLAB)));
-    public static final DeferredBlock<PressurePlateBlock> OLIVINE_SANDSTONE_PRESSURE_PLATE = registerBlock("olivine_sandstone_pressure_plate", () -> new PressurePlateBlock(BlockSetType.STONE, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_PRESSURE_PLATE)));
-    public static final DeferredBlock<ButtonBlock> OLIVINE_SANDSTONE_BUTTON = registerBlock("olivine_sandstone_button", () -> new ButtonBlock(BlockSetType.STONE, 20, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BUTTON)));
     public static final DeferredBlock<WallBlock> OLIVINE_SANDSTONE_WALL = registerBlock("olivine_sandstone_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_WALL)));
-    public static final DeferredBlock<FenceBlock> OLIVINE_SANDSTONE_FENCE = registerBlock("olivine_sandstone_fence", () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_WALL)));
-    public static final DeferredBlock<FenceGateBlock> OLIVINE_SANDSTONE_FENCE_GATE = registerBlock("olivine_sandstone_gate", () -> new FenceGateBlock(WoodType.ACACIA, BlockBehaviour.Properties.ofFullCopy(Blocks.ACACIA_FENCE_GATE).sound(SoundType.STONE)));
-    public static final DeferredBlock<DoorBlock> OLIVINE_SANDSTONE_DOOR = registerBlock("olivine_sandstone_door", () -> new DoorBlock(BlockSetType.STONE, BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE).noOcclusion()));
-    public static final DeferredBlock<TrapDoorBlock> OLIVINE_SANDSTONE_TRAP_DOOR = registerBlock("olivine_sandstone_trap_door", () -> new TrapDoorBlock(BlockSetType.STONE, BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE).noOcclusion()));
     public static final DeferredBlock<Block> BLUE_PODZOL = registerBlock("blue_podzol", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.PODZOL).sound(SoundType.ROOTED_DIRT)));
     public static final DeferredBlock<Block> WHITE_SAND = sand("white_sand", 0xFFFFFF);
 
@@ -197,8 +194,13 @@ public class NTBlocks {
     public static final NTWoodSet ASPEN = new NTWoodSet("aspen", NTWoodTypes.ASPEN_SET, NTWoodTypes.ASPEN,
             NTTreeGrowers.ASPEN, Blocks.BIRCH_LOG, Blocks.BIRCH_PLANKS, null);
 
+    public static final NTWoodSet HICKORY = new NTWoodSet("hickory", NTWoodTypes.HICKORY_SET, NTWoodTypes.HICKORY,
+            NTTreeGrowers.HICKORY, Blocks.OAK_LOG, Blocks.OAK_PLANKS, null);
+    public static final NTWoodSet RED_CEDAR = new NTWoodSet("red_cedar", NTWoodTypes.RED_CEDAR_SET, NTWoodTypes.RED_CEDAR,
+            NTTreeGrowers.RED_CEDAR, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS, null);
+
     /** Loop over this to do something for every wood (models, tags, recipes, creative tab...). */
-    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN);
+    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR);
 
     // ==========================================
     // FIRE
@@ -252,8 +254,9 @@ public class NTBlocks {
     }
 
     /** A fallen-leaf carpet: one thin layer like moss carpet, with the leaf texture's gaps showing through. */
+    /** noOcclusion: the carpet has see-through gaps, so it must not hide the top of the block under it. */
     private static DeferredBlock<Block> leafCarpet(String name, MapColor color) {
-        return registerBlock(name, () -> new CarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_CARPET).mapColor(color)));
+        return registerBlock(name, () -> new CarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_CARPET).mapColor(color).noOcclusion()));
     }
 
     private static DeferredBlock<Block> bluebellCluster(String name, MapColor color) {

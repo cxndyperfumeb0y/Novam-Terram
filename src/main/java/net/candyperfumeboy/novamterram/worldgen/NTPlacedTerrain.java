@@ -165,7 +165,7 @@ final class NTPlacedTerrain {
                 onGround(RarityFilter.onAverageOnceEvery(34)));
 
         // The dunes walk the whole chunk themselves, so they need no placement rules
-        register(context, AMBER_DUNES_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_DUNES_KEY), List.of());
+        register(context, AMBER_DUNES_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_DUNES_KEY), List.of(BiomeFilter.biome()));
 
         register(context, GIANT_BONES_PLACED, configured.getOrThrow(NTConfiguredFeatures.GIANT_BONES_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(55)));
@@ -226,6 +226,23 @@ final class NTPlacedTerrain {
         // Ozark creeks: clear streams running down the hollows
         register(context, OZARK_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
                 onGround(RarityFilter.onAverageOnceEvery(4)));
+        // Ozark limestone country: sinkholes, bluffs and springs
+        register(context, OZARK_SINKHOLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_SINKHOLE),
+                onGround(RarityFilter.onAverageOnceEvery(14)));
+        register(context, OZARK_OUTCROP_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_OUTCROP),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, OZARK_FALLEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FALLEN_LOG),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, OZARK_STUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_STUMP),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
+        register(context, OZARK_SPRING_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_SPRING),
+                onGround(RarityFilter.onAverageOnceEvery(7)));
+
+        // Rainforest: streams across the forest floor, and vines hung from whatever trees are overhead
+        register(context, RAINFOREST_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
+        register(context, RAINFOREST_VINES_PLACED, configured.getOrThrow(NTConfiguredFeatures.CANOPY_VINES),
+                List.of(CountPlacement.of(12), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome()));
         register(context, FOREST_ARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ARCH),
                 onGround(RarityFilter.onAverageOnceEvery(16)));
         register(context, FOREST_ARCH_RARE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ARCH),
@@ -243,7 +260,7 @@ final class NTPlacedTerrain {
 
         // No placement rules on purpose: the feature itself walks over every block of the chunk
         register(context, BLUEBELL_FLOOR_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_FLOOR),
-                List.of());
+                List.of(BiomeFilter.biome()));
     }
 
     /** Placement for rock bodies and gem ores: this many attempts per chunk, anywhere between the two heights. */

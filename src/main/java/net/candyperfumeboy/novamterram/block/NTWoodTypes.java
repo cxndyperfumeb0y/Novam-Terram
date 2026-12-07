@@ -17,6 +17,13 @@ public class NTWoodTypes {
     public static final BlockSetType MAHOGANY_SET = BlockSetType.register(new BlockSetType("mahogany"));
     public static final WoodType MAHOGANY = WoodType.register(new WoodType("novamterram:mahogany", MAHOGANY_SET));
 
+    // OZARK TYPES
+    public static final BlockSetType HICKORY_SET = BlockSetType.register(new BlockSetType("hickory"));
+    public static final WoodType HICKORY = WoodType.register(new WoodType("novamterram:hickory", HICKORY_SET));
+
+    public static final BlockSetType RED_CEDAR_SET = BlockSetType.register(new BlockSetType("red_cedar"));
+    public static final WoodType RED_CEDAR = WoodType.register(new WoodType("novamterram:red_cedar", RED_CEDAR_SET));
+
     public static final BlockSetType ASPEN_SET = BlockSetType.register(new BlockSetType("aspen"));
     public static final WoodType ASPEN = WoodType.register(new WoodType("novamterram:aspen", ASPEN_SET));
 

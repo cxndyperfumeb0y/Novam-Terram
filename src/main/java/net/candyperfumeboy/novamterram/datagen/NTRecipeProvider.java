@@ -49,6 +49,9 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         flowerToDye(recipeOutput, NTBlocks.BROMELIAD, Items.RED_DYE, "bromeliad");
         flowerToDye(recipeOutput, NTBlocks.SILVER_SAGE, Items.LIGHT_GRAY_DYE, "silver_sage");
         flowerToDye(recipeOutput, NTBlocks.BLEEDING_HEART, Items.PINK_DYE, "bleeding_heart");
+        flowerToDye(recipeOutput, NTBlocks.PURPLE_CONEFLOWER, Items.MAGENTA_DYE, "purple_coneflower");
+        flowerToDye(recipeOutput, NTBlocks.WILD_COLUMBINE, Items.ORANGE_DYE, "wild_columbine");
+        flowerToDye(recipeOutput, NTBlocks.CARDINAL_FLOWER, Items.RED_DYE, "cardinal_flower");
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.GREEN_DYE)
                 .requires(NTItems.OLIVE.get())
@@ -114,7 +117,7 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         // SANDSTONE SETS
         // ==========================================
 
-        registerSandstoneRecipes(recipeOutput, NTBlocks.OLIVINE_SAND, NTBlocks.OLIVINE_SANDSTONE, NTBlocks.OLIVINE_SANDSTONE_STAIRS, NTBlocks.OLIVINE_SANDSTONE_SLAB, NTBlocks.OLIVINE_SANDSTONE_BUTTON, NTBlocks.OLIVINE_SANDSTONE_PRESSURE_PLATE, NTBlocks.OLIVINE_SANDSTONE_FENCE, NTBlocks.OLIVINE_SANDSTONE_FENCE_GATE, NTBlocks.OLIVINE_SANDSTONE_WALL, NTBlocks.OLIVINE_SANDSTONE_DOOR, NTBlocks.OLIVINE_SANDSTONE_TRAP_DOOR, NTBlocks.CUT_OLIVINE_SANDSTONE, NTBlocks.CHISELED_OLIVINE_SANDSTONE);
+        registerSandstoneRecipes(recipeOutput, NTBlocks.OLIVINE_SAND, NTBlocks.OLIVINE_SANDSTONE, NTBlocks.OLIVINE_SANDSTONE_STAIRS, NTBlocks.OLIVINE_SANDSTONE_SLAB, null, null, null, null, NTBlocks.OLIVINE_SANDSTONE_WALL, null, null, NTBlocks.CUT_OLIVINE_SANDSTONE, NTBlocks.CHISELED_OLIVINE_SANDSTONE);
         registerSandstoneRecipes(recipeOutput, NTBlocks.AMBER_SAND, NTBlocks.AMBER_SANDSTONE, NTBlocks.AMBER_SANDSTONE_STAIRS, NTBlocks.AMBER_SANDSTONE_SLAB, null, null, null, null, NTBlocks.AMBER_SANDSTONE_WALL, null, null, NTBlocks.CUT_AMBER_SANDSTONE, NTBlocks.CHISELED_AMBER_SANDSTONE);
         registerSandstoneRecipes(recipeOutput, NTBlocks.WHITE_SAND, NTBlocks.WHITE_SANDSTONE, NTBlocks.WHITE_SANDSTONE_STAIRS, NTBlocks.WHITE_SANDSTONE_SLAB, null, null, null, null, NTBlocks.WHITE_SANDSTONE_WALL, null, null, NTBlocks.CUT_WHITE_SANDSTONE, NTBlocks.CHISELED_WHITE_SANDSTONE);
 

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "novamterram:block/cobbled_gneiss",
-    "side": "novamterram:block/cobbled_gneiss",
-    "top": "novamterram:block/cobbled_gneiss"
-  }
-}

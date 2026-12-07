@@ -181,6 +181,12 @@ public class NTSurfaceRules {
         );
     }
 
+    /** True in any Novam Terram biome. (isBiome only takes a plain list of keys, so the list is converted here.) */
+    @SuppressWarnings("unchecked")
+    private static SurfaceRules.ConditionSource anyNovamTerramBiome() {
+        return SurfaceRules.isBiome(NTBiomes.ALL.toArray(new ResourceKey[0]));
+    }
+
     private static RuleSource forBiome(ResourceKey<Biome> biome, RuleSource rules) {
         return when(SurfaceRules.isBiome(biome), rules);
     }
@@ -203,7 +209,7 @@ public class NTSurfaceRules {
                                         forBiome(NTBiomes.OZARK_FOREST, LIMESTONE),
                                         // Every other Novam Terram biome. (This used to be a bare STONE, which also
                                         // turned steep ground in vanilla biomes to stone.)
-                                        when(SurfaceRules.isBiome((ResourceKey<Biome>) NTBiomes.ALL), STONE)))));
+                                        when(anyNovamTerramBiome(), STONE)))));
     }
 
     // ---- Ozark Forest: woodland floor with rocky cedar glades; the bluffs are limestone (see cliffs()) ----
@@ -212,6 +218,7 @@ public class NTSurfaceRules {
                 when(noise(Noises.SURFACE, 0.62), sequence(      // glades: thin, stony ground
                         when(noise(Noises.GRAVEL, 0.3), GRAVEL),
                         COARSE_DIRT)),
+                when(noise(Noises.PATCH, 0.45, 0.7), PODZOL),    // leaf-litter floor under the oaks
                 GRASS), DIRT);
     }
 

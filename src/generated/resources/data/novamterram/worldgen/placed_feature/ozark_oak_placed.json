@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft:oak",
+  "feature": "novamterram:post_oak_tree",
   "placement": [
     {
       "type": "minecraft:count",

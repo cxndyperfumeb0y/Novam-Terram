@@ -36,12 +36,12 @@ public final class NTSpecialPlacement {
 
     // ---- Blue Grove (a narrow cold, slightly humid pocket) ----
     private static final float GROVE_T_MIN = -0.42F, GROVE_T_MAX = -0.18F;
-    private static final float GROVE_H_MIN =  0.11F, GROVE_H_MAX =  0.29F;
+    private static final float GROVE_H_MIN =  0.11F, GROVE_H_MAX =  0.23F;   // stays well clear of the Autumnal Taiga (humidity 0.37 and up)
     private static final float GROVE_C_MIN = -0.11F;
 
     // ---- Mirror Mire: strictly inside the Blue Grove box, leaving a ring of grove around it ----
     private static final float MIRE_T_MIN = -0.37F, MIRE_T_MAX = -0.23F;
-    private static final float MIRE_H_MIN =  0.15F, MIRE_H_MAX =  0.25F;
+    private static final float MIRE_H_MIN =  0.14F, MIRE_H_MAX =  0.20F;
     private static final float MIRE_C_MIN =  0.03F;
     private static final float MIRE_E_MIN =  0.05F;   // flat ground only
     private static final float MIRE_W_MIN =  0.27F;   // keeps it away from rivers

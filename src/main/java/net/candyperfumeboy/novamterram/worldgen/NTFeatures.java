@@ -93,6 +93,21 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, ForestDetails.Stream> FOREST_STREAM =
             FEATURES.register("forest_stream", () -> new ForestDetails.Stream(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, OzarkFeatures.Sinkhole> OZARK_SINKHOLE =
+            FEATURES.register("ozark_sinkhole", () -> new OzarkFeatures.Sinkhole(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkFeatures.Outcrop> OZARK_OUTCROP =
+            FEATURES.register("ozark_outcrop", () -> new OzarkFeatures.Outcrop(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkFeatures.Spring> OZARK_SPRING =
+            FEATURES.register("ozark_spring", () -> new OzarkFeatures.Spring(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, OzarkForestFloor.FallenLog> OZARK_FALLEN_LOG =
+            FEATURES.register("ozark_fallen_log", () -> new OzarkForestFloor.FallenLog(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForestFloor.Stump> OZARK_STUMP =
+            FEATURES.register("ozark_stump", () -> new OzarkForestFloor.Stump(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, CanopyVines> CANOPY_VINES =
+            FEATURES.register("canopy_vines", () -> new CanopyVines(NoneFeatureConfiguration.CODEC));
+
     public static final DeferredHolder<Feature<?>, ForestDetails.Arch> FOREST_ARCH =
             FEATURES.register("forest_arch", () -> new ForestDetails.Arch(NoneFeatureConfiguration.CODEC));
 

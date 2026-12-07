@@ -58,8 +58,6 @@ public class NTLanguageProvider extends LanguageProvider {
         addBlock(NTBlocks.LIGNITE_NETHER_ORE, "Nether Lignite Ore");
         addBlock(NTBlocks.LIGNITE_END_ORE, "End Lignite Ore");
         addItem(NTItems.LIGNITE_COAL, "Lignite");
-        addBlock(NTBlocks.OLIVINE_SANDSTONE_FENCE_GATE, "Olivine Sandstone Fence Gate");
-        addBlock(NTBlocks.OLIVINE_SANDSTONE_TRAP_DOOR, "Olivine Sandstone Trapdoor");
         addBlock(NTBlocks.OLIVE_HANGING, "Hanging Olives");
     }
 

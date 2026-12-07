@@ -56,13 +56,7 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.CUT_OLIVINE_SANDSTONE.get());
         dropSelf(NTBlocks.OLIVINE_SANDSTONE_STAIRS.get());
         add(NTBlocks.OLIVINE_SANDSTONE_SLAB.get(), block -> createSlabItemTable(NTBlocks.OLIVINE_SANDSTONE_SLAB.get()));
-        dropSelf(NTBlocks.OLIVINE_SANDSTONE_BUTTON.get());
-        dropSelf(NTBlocks.OLIVINE_SANDSTONE_TRAP_DOOR.get());
-        dropSelf(NTBlocks.OLIVINE_SANDSTONE_FENCE.get());
-        dropSelf(NTBlocks.OLIVINE_SANDSTONE_FENCE_GATE.get());
         dropSelf(NTBlocks.OLIVINE_SANDSTONE_WALL.get());
-        dropSelf(NTBlocks.OLIVINE_SANDSTONE_PRESSURE_PLATE.get());
-        add(NTBlocks.OLIVINE_SANDSTONE_DOOR.get(), block -> createDoorTable(NTBlocks.OLIVINE_SANDSTONE_DOOR.get()));
 
         // Amber Set
         dropSelf(NTBlocks.AMBER_SAND.get());
@@ -192,6 +186,10 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropOther(NTBlocks.BLUE_PODZOL.get(), Blocks.DIRT);
         dropSelf(NTBlocks.SILVER_SAGE.get());
         dropSelf(NTBlocks.BLEEDING_HEART.get());
+        dropSelf(NTBlocks.PURPLE_CONEFLOWER.get());
+        dropSelf(NTBlocks.WILD_COLUMBINE.get());
+        dropSelf(NTBlocks.CARDINAL_FLOWER.get());
+
         add(NTBlocks.IRIS.get(), block -> createDoublePlantWithSeedDrops(block, block));
     }
 

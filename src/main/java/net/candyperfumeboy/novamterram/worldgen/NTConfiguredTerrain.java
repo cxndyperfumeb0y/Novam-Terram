@@ -309,6 +309,12 @@ final class NTConfiguredTerrain {
         register(context, FOREST_STUMP, NTFeatures.FOREST_STUMP.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, FOREST_MUSHROOM_RING, NTFeatures.FOREST_MUSHROOM_RING.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, FOREST_STREAM, NTFeatures.FOREST_STREAM.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, CANOPY_VINES, NTFeatures.CANOPY_VINES.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, OZARK_SINKHOLE, NTFeatures.OZARK_SINKHOLE.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, OZARK_OUTCROP, NTFeatures.OZARK_OUTCROP.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, OZARK_SPRING, NTFeatures.OZARK_SPRING.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, OZARK_FALLEN_LOG, NTFeatures.OZARK_FALLEN_LOG.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, OZARK_STUMP, NTFeatures.OZARK_STUMP.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, FOREST_ARCH, NTFeatures.FOREST_ARCH.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, FOREST_APIARY, NTFeatures.FOREST_APIARY.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, BLUEBELL_POND, NTFeatures.BLUEBELL_POND.get(), NoneFeatureConfiguration.INSTANCE);

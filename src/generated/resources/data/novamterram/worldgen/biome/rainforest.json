@@ -82,8 +82,9 @@
       "novamterram:mahogany_shrub_placed",
       "novamterram:rainforest_grass_placed",
       "minecraft:flower_meadow",
+      "novamterram:rainforest_stream_placed",
       "novamterram:rainforest_sugar_cane",
-      "minecraft:vines"
+      "novamterram:rainforest_vines_placed"
     ],
     [
       "minecraft:freeze_top_layer"

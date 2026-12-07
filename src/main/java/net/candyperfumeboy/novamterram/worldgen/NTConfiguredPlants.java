@@ -162,6 +162,12 @@ final class NTConfiguredPlants {
                         .add(NTBlocks.TRILLIUM.get().defaultBlockState(), 3)
                         .add(NTBlocks.THISTLE.get().defaultBlockState(), 1)));
 
+        register(context, OZARK_FLOWER_PATCH, Feature.FLOWER,
+                patch(40, 6, 2, mix()
+                        .add(NTBlocks.PURPLE_CONEFLOWER.get().defaultBlockState(), 4)
+                        .add(NTBlocks.WILD_COLUMBINE.get().defaultBlockState(), 3)
+                        .add(NTBlocks.CARDINAL_FLOWER.get().defaultBlockState(), 2)));
+
         register(context, SILVER_SAGE_PATCH, Feature.RANDOM_PATCH,
                 FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK,
                         new SimpleBlockConfiguration(BlockStateProvider.simple(NTBlocks.SILVER_SAGE.get()))));

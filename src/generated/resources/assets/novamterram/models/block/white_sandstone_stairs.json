@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "novamterram:block/white_sandstone",
-    "side": "novamterram:block/white_sandstone",
-    "top": "novamterram:block/white_sandstone"
-  }
-}

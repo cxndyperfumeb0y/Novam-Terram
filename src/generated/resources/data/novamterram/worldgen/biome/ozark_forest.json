@@ -8,18 +8,18 @@
   },
   "downfall": 0.6,
   "effects": {
-    "fog_color": 14542573,
-    "foliage_color": 7052874,
-    "grass_color": 8368216,
+    "fog_color": 13622243,
+    "foliage_color": 8824380,
+    "grass_color": 10204490,
     "music": {
       "max_delay": 24000,
       "min_delay": 12000,
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.forest"
     },
-    "sky_color": 7843327,
-    "water_color": 4876938,
-    "water_fog_color": 1057072
+    "sky_color": 8368360,
+    "water_color": 3121092,
+    "water_fog_color": 998738
   },
   "features": [
     [],
@@ -29,7 +29,10 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "minecraft:forest_rock"
+      "minecraft:forest_rock",
+      "novamterram:ozark_sinkhole_placed",
+      "novamterram:ozark_outcrop_placed",
+      "novamterram:ozark_spring_placed"
     ],
     [
       "minecraft:monster_room",
@@ -75,9 +78,21 @@
       "novamterram:ozark_stream_placed",
       "novamterram:ozark_hickory_placed",
       "novamterram:ozark_oak_placed",
+      "novamterram:ozark_great_oak_placed",
+      "novamterram:ozark_snag_placed",
       "novamterram:ozark_pine_placed",
+      "novamterram:ozark_cedar_placed",
+      "novamterram:ozark_flower_patch_placed",
+      "novamterram:ozark_dogwood_placed",
+      "novamterram:ozark_redbud_tree_placed",
+      "novamterram:ozark_fallen_log_placed",
+      "novamterram:ozark_stump_placed",
       "novamterram:ozark_grass_placed",
       "novamterram:ozark_fern_placed",
+      "novamterram:ozark_wildflowers_placed",
+      "novamterram:ozark_sage_placed",
+      "novamterram:ozark_bleeding_heart_placed",
+      "novamterram:ozark_iris_placed",
       "novamterram:ozark_redbud_placed",
       "novamterram:ozark_berry_placed"
     ],
@@ -121,6 +136,12 @@
         "maxCount": 4,
         "minCount": 4,
         "weight": 8
+      },
+      {
+        "type": "novamterram:faun",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 12
       },
       {
         "type": "minecraft:wolf",

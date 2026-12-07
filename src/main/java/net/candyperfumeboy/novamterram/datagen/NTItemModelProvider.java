@@ -32,10 +32,7 @@ public class NTItemModelProvider extends ItemModelProvider {
 
         // --- SANDSTONE SETS ---
         // Olivine
-        buttonItem(NTBlocks.OLIVINE_SANDSTONE_BUTTON, NTBlocks.OLIVINE_SANDSTONE);
-        fenceItem(NTBlocks.OLIVINE_SANDSTONE_FENCE, NTBlocks.OLIVINE_SANDSTONE);
         wallItem(NTBlocks.OLIVINE_SANDSTONE_WALL, NTBlocks.OLIVINE_SANDSTONE);
-        basicItem(NTBlocks.OLIVINE_SANDSTONE_DOOR.asItem());
         // Amber
         wallItem(NTBlocks.AMBER_SANDSTONE_WALL, NTBlocks.AMBER_SANDSTONE);
         // White
@@ -75,6 +72,10 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicBlockItem(NTBlocks.BLUEBELL_CLUSTER); basicBlockItem(NTBlocks.PURPLE_BLUEBELL_CLUSTER);
         basicBlockItem(NTBlocks.SILVER_SAGE); basicBlockItem(NTBlocks.BLEEDING_HEART);
         irisItem(NTBlocks.IRIS);
+        basicBlockItem(NTBlocks.PURPLE_CONEFLOWER);
+        basicBlockItem(NTBlocks.WILD_COLUMBINE);
+        basicBlockItem(NTBlocks.CARDINAL_FLOWER);
+
     }
 
     // --- HELPERS ---

@@ -98,12 +98,6 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.OLIVINE_SANDSTONE_STAIRS.get());
                         output.accept(NTBlocks.OLIVINE_SANDSTONE_SLAB.get());
                         output.accept(NTBlocks.OLIVINE_SANDSTONE_WALL.get());
-                        output.accept(NTBlocks.OLIVINE_SANDSTONE_FENCE.get());
-                        output.accept(NTBlocks.OLIVINE_SANDSTONE_FENCE_GATE.get());
-                        output.accept(NTBlocks.OLIVINE_SANDSTONE_DOOR.get());
-                        output.accept(NTBlocks.OLIVINE_SANDSTONE_TRAP_DOOR.get());
-                        output.accept(NTBlocks.OLIVINE_SANDSTONE_PRESSURE_PLATE.get());
-                        output.accept(NTBlocks.OLIVINE_SANDSTONE_BUTTON.get());
 
                         // Amber Set
                         output.accept(NTBlocks.AMBER_SAND.get());
@@ -185,6 +179,9 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.SILVER_SAGE.get());
                         output.accept(NTBlocks.IRIS.get());
                         output.accept(NTBlocks.BLEEDING_HEART.get());
+                        output.accept(NTBlocks.PURPLE_CONEFLOWER.get());
+                        output.accept(NTBlocks.WILD_COLUMBINE.get());
+                        output.accept(NTBlocks.CARDINAL_FLOWER.get());
                         output.accept(NTBlocks.BLUEBELL.get());
                         output.accept(NTBlocks.PURPLE_BLUEBELL.get());
                         output.accept(NTBlocks.BLUEBELL_CLUSTER.get());

@@ -89,5 +89,9 @@ public class NTDataMapProvider extends DataMapProvider {
         composters.add(NTBlocks.SILVER_SAGE.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.BLEEDING_HEART.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.IRIS.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.PURPLE_CONEFLOWER.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.WILD_COLUMBINE.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.CARDINAL_FLOWER.getId(), new Compostable(0.65F), false);
+
     }
 }

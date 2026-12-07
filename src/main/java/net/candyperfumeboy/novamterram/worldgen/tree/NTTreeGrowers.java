@@ -20,6 +20,8 @@ public final class NTTreeGrowers {
     public static final TreeGrower BALSA = single("balsa", NTConfiguredFeatures.BALSA_TREE_KEY);
     public static final TreeGrower MAHOGANY = single("mahogany", NTConfiguredFeatures.MAHOGANY_SHRUB_KEY);
     public static final TreeGrower ASPEN = single("aspen", NTConfiguredFeatures.SILVER_ASPEN_KEY);
+    public static final TreeGrower HICKORY = single("hickory", NTConfiguredFeatures.HICKORY_TREE_KEY);
+    public static final TreeGrower RED_CEDAR = single("red_cedar", NTConfiguredFeatures.RED_CEDAR_TREE_KEY);
     public static final TreeGrower OLIVE = single("olive", NTConfiguredFeatures.OLIVE_TREE_KEY);
     public static final TreeGrower PAULOWNIA = single("paulownia", NTConfiguredFeatures.PAULOWNIA_TREE_KEY);
 

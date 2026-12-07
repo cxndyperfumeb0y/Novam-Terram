@@ -41,10 +41,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                         NTBlocks.AMBER_SANDSTONE_SLAB.get(), NTBlocks.AMBER_SANDSTONE_WALL.get(),
                         NTBlocks.WHITE_SANDSTONE.get(), NTBlocks.CUT_WHITE_SANDSTONE.get(),
                         NTBlocks.CHISELED_WHITE_SANDSTONE.get(), NTBlocks.WHITE_SANDSTONE_STAIRS.get(),
-                        NTBlocks.WHITE_SANDSTONE_SLAB.get(), NTBlocks.WHITE_SANDSTONE_WALL.get(),
-                        NTBlocks.OLIVINE_SANDSTONE_FENCE.get(), NTBlocks.OLIVINE_SANDSTONE_FENCE_GATE.get(),
-                        NTBlocks.OLIVINE_SANDSTONE_DOOR.get(), NTBlocks.OLIVINE_SANDSTONE_TRAP_DOOR.get(),
-                        NTBlocks.OLIVINE_SANDSTONE_PRESSURE_PLATE.get(), NTBlocks.OLIVINE_SANDSTONE_BUTTON.get());
+                        NTBlocks.WHITE_SANDSTONE_SLAB.get(), NTBlocks.WHITE_SANDSTONE_WALL.get());
 
         // --- SHOVEL MINEABLE ---
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
@@ -134,15 +131,9 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.DIRT).add(NTBlocks.BLUE_PODZOL.get(), NTBlocks.SAFFRON_MOSS.get());
 
         // --- INFRASTRUCTURE ---
-        tag(BlockTags.FENCES).add(NTBlocks.OLIVINE_SANDSTONE_FENCE.get());
-        tag(BlockTags.FENCE_GATES).add(NTBlocks.OLIVINE_SANDSTONE_FENCE_GATE.get());
         tag(BlockTags.WALLS).add(NTBlocks.OLIVINE_SANDSTONE_WALL.get(), NTBlocks.AMBER_SANDSTONE_WALL.get(), NTBlocks.WHITE_SANDSTONE_WALL.get());
         tag(BlockTags.STAIRS).add(NTBlocks.OLIVINE_SANDSTONE_STAIRS.get(), NTBlocks.AMBER_SANDSTONE_STAIRS.get(), NTBlocks.WHITE_SANDSTONE_STAIRS.get());
         tag(BlockTags.SLABS).add(NTBlocks.OLIVINE_SANDSTONE_SLAB.get(), NTBlocks.AMBER_SANDSTONE_SLAB.get(), NTBlocks.WHITE_SANDSTONE_SLAB.get());
-        tag(BlockTags.DOORS).add(NTBlocks.OLIVINE_SANDSTONE_DOOR.get());
-        tag(BlockTags.TRAPDOORS).add(NTBlocks.OLIVINE_SANDSTONE_TRAP_DOOR.get());
-        tag(BlockTags.PRESSURE_PLATES).add(NTBlocks.OLIVINE_SANDSTONE_PRESSURE_PLATE.get());
-        tag(BlockTags.BUTTONS).add(NTBlocks.OLIVINE_SANDSTONE_BUTTON.get());
 
         // --- BEACON & ORES ---
         tag(BlockTags.BEACON_BASE_BLOCKS).add(NTBlocks.OPAL_BLOCK.get(), NTBlocks.IOLITE_BLOCK.get(), NTBlocks.KYANITE_BLOCK.get(), NTBlocks.JADEITE_BLOCK.get(), NTBlocks.RHODOCHROSITE_BLOCK.get());
@@ -150,7 +141,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(Tags.Blocks.STORAGE_BLOCKS).add(NTBlocks.OPAL_BLOCK.get(), NTBlocks.IOLITE_BLOCK.get(), NTBlocks.KYANITE_BLOCK.get(), NTBlocks.JADEITE_BLOCK.get(), NTBlocks.RHODOCHROSITE_BLOCK.get(), NTBlocks.LIGNITE_BLOCK.get());
 
         // --- FLORA ---
-        tag(BlockTags.SMALL_FLOWERS).add(NTBlocks.HEATHER.get(), NTBlocks.PURPLE_BLUEBELL.get(), NTBlocks.BLUEBELL.get(), NTBlocks.LAVENDER.get(), NTBlocks.ASTER.get(), NTBlocks.THISTLE.get(), NTBlocks.BROMELIAD.get(), NTBlocks.TRILLIUM.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get());
+        tag(BlockTags.SMALL_FLOWERS).add(NTBlocks.HEATHER.get(), NTBlocks.PURPLE_BLUEBELL.get(), NTBlocks.BLUEBELL.get(), NTBlocks.LAVENDER.get(), NTBlocks.ASTER.get(), NTBlocks.THISTLE.get(), NTBlocks.BROMELIAD.get(), NTBlocks.TRILLIUM.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.PURPLE_CONEFLOWER.get(), NTBlocks.WILD_COLUMBINE.get(), NTBlocks.CARDINAL_FLOWER.get());
         tag(BlockTags.TALL_FLOWERS).add(NTBlocks.IRIS.get());
         // Same tags vanilla gives pink petals: bees like them, trees can grow through them
         for (var tag : List.of(BlockTags.FLOWERS, BlockTags.SWORD_EFFICIENT, BlockTags.INSIDE_STEP_SOUND_BLOCKS,

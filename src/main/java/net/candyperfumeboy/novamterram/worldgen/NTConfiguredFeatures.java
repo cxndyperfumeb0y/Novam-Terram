@@ -97,6 +97,7 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> HEATHER_PETALS_PATCH      = registerKey("heather_petals_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> LAVENDER_PATCH            = registerKey("lavender_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> LAVENDER_PETALS_PATCH     = registerKey("lavender_petals_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OZARK_FLOWER_PATCH = registerKey("ozark_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_GROVE_FLOWER_PATCH   = registerKey("blue_grove_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ASTER_PETALS_PATCH        = registerKey("aster_petals_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CYPRESS_LILY_PATCH        = registerKey("cypress_lily_patch");
@@ -150,6 +151,19 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> FOREST_STUMP = registerKey("forest_stump");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FOREST_MUSHROOM_RING = registerKey("forest_mushroom_ring");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FOREST_STREAM = registerKey("forest_stream");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CANOPY_VINES = registerKey("canopy_vines");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OZARK_SINKHOLE = registerKey("ozark_sinkhole");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OZARK_OUTCROP  = registerKey("ozark_outcrop");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OZARK_FALLEN_LOG = registerKey("ozark_fallen_log");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OZARK_STUMP      = registerKey("ozark_stump");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> POST_OAK_TREE_KEY  = registerKey("post_oak_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GREAT_OAK_TREE_KEY = registerKey("great_oak_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> DEAD_SNAG_TREE_KEY = registerKey("dead_snag_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OZARK_SPRING   = registerKey("ozark_spring");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HICKORY_TREE_KEY  = registerKey("hickory_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RED_CEDAR_TREE_KEY = registerKey("red_cedar_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> DOGWOOD_TREE_KEY = registerKey("dogwood_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> REDBUD_TREE_KEY  = registerKey("redbud_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FOREST_ARCH = registerKey("forest_arch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FOREST_APIARY = registerKey("forest_apiary");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_MID_KEY = registerKey("birch_mid");

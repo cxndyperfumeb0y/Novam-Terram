@@ -49,13 +49,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
         blockWithItem(NTBlocks.CUT_OLIVINE_SANDSTONE);
         stairsBlock(NTBlocks.OLIVINE_SANDSTONE_STAIRS.get(), blockTexture(NTBlocks.OLIVINE_SANDSTONE.get()));
         slabBlock(NTBlocks.OLIVINE_SANDSTONE_SLAB.get(), blockTexture(NTBlocks.OLIVINE_SANDSTONE.get()), blockTexture(NTBlocks.OLIVINE_SANDSTONE.get()));
-        buttonBlock(NTBlocks.OLIVINE_SANDSTONE_BUTTON.get(), blockTexture(NTBlocks.OLIVINE_SANDSTONE.get()));
-        pressurePlateBlock(NTBlocks.OLIVINE_SANDSTONE_PRESSURE_PLATE.get(), blockTexture(NTBlocks.OLIVINE_SANDSTONE.get()));
-        fenceBlock(NTBlocks.OLIVINE_SANDSTONE_FENCE.get(), blockTexture(NTBlocks.OLIVINE_SANDSTONE.get()));
-        fenceGateBlock(NTBlocks.OLIVINE_SANDSTONE_FENCE_GATE.get(), blockTexture(NTBlocks.OLIVINE_SANDSTONE.get()));
         wallBlock(NTBlocks.OLIVINE_SANDSTONE_WALL.get(), blockTexture(NTBlocks.OLIVINE_SANDSTONE.get()));
-        doorBlockWithRenderType(NTBlocks.OLIVINE_SANDSTONE_DOOR.get(), modLoc("block/olivine_sandstone_door_bottom"), modLoc("block/olivine_sandstone_door_top"), "cutout");
-        trapdoorBlockWithRenderType(NTBlocks.OLIVINE_SANDSTONE_TRAP_DOOR.get(), modLoc("block/olivine_sandstone_trapdoor"), true, "cutout");
         blockWithItem(NTBlocks.WHITE_SAND);
         blockWithItem(NTBlocks.WHITE_SANDSTONE);
         blockWithItem(NTBlocks.CHISELED_WHITE_SANDSTONE);
@@ -68,9 +62,6 @@ public class NTBlockStateProvider extends BlockStateProvider {
         blockItem(NTBlocks.WHITE_SANDSTONE_SLAB);
         blockItem(NTBlocks.OLIVINE_SANDSTONE_STAIRS);
         blockItem(NTBlocks.OLIVINE_SANDSTONE_SLAB);
-        blockItem(NTBlocks.OLIVINE_SANDSTONE_PRESSURE_PLATE);
-        blockItem(NTBlocks.OLIVINE_SANDSTONE_FENCE_GATE);
-        blockItem(NTBlocks.OLIVINE_SANDSTONE_TRAP_DOOR, "_bottom");
 
         // --- SANDSTONE SET (AMBER) ---
         blockWithItem(NTBlocks.AMBER_SAND);
@@ -180,6 +171,9 @@ public class NTBlockStateProvider extends BlockStateProvider {
         crossBlock(NTBlocks.THISTLE.get());
         crossBlock(NTBlocks.BROMELIAD.get());
         crossBlock(NTBlocks.BLUEBELL.get());
+        crossBlock(NTBlocks.PURPLE_CONEFLOWER.get());
+        crossBlock(NTBlocks.WILD_COLUMBINE.get());
+        crossBlock(NTBlocks.CARDINAL_FLOWER.get());
 
         crossBlock(NTBlocks.PURPLE_BLUEBELL.get());
 

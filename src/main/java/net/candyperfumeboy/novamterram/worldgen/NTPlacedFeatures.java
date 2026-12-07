@@ -102,6 +102,7 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> GOLDEN_ASPEN_PLACED_KEY      = registerKey("golden_aspen_placed");
     public static final ResourceKey<PlacedFeature> FALLEN_ASPEN_LOG_PLACED      = registerKey("fallen_aspen_log_placed");
     public static final ResourceKey<PlacedFeature> BLUE_GROVE_GRASS_PLACED      = registerKey("blue_grove_grass_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_FLOWER_PATCH_PLACED = registerKey("ozark_flower_patch_placed");
     public static final ResourceKey<PlacedFeature> BLUE_GROVE_FLOWER_PATCH_PLACED = registerKey("blue_grove_flower_patch_placed");
     public static final ResourceKey<PlacedFeature> ASTER_PETALS_PLACED          = registerKey("aster_petals_placed");
     public static final ResourceKey<PlacedFeature> OXEYE_DAISY_PLACED           = registerKey("oxeye_daisy_placed");
@@ -161,6 +162,8 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> RAINFOREST_MELON         = registerKey("rainforest_melon");
     public static final ResourceKey<PlacedFeature> RAINFOREST_WATERLILY     = registerKey("rainforest_waterlily");
     public static final ResourceKey<PlacedFeature> RAINFOREST_GIANT_PLACED  = registerKey("rainforest_giant_placed");
+    public static final ResourceKey<PlacedFeature> RAINFOREST_VINES_PLACED  = registerKey("rainforest_vines_placed");
+    public static final ResourceKey<PlacedFeature> RAINFOREST_STREAM_PLACED = registerKey("rainforest_stream_placed");
     public static final ResourceKey<PlacedFeature> RAINFOREST_SUGAR_CANE    = registerKey("rainforest_sugar_cane");
 
     // --- OZARK FOREST ---
@@ -172,6 +175,20 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> OZARK_REDBUD_PLACED   = registerKey("ozark_redbud_placed");
     public static final ResourceKey<PlacedFeature> OZARK_BERRY_PLACED    = registerKey("ozark_berry_placed");
     public static final ResourceKey<PlacedFeature> OZARK_STREAM_PLACED   = registerKey("ozark_stream_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_SINKHOLE_PLACED = registerKey("ozark_sinkhole_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_OUTCROP_PLACED  = registerKey("ozark_outcrop_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_SPRING_PLACED   = registerKey("ozark_spring_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_FALLEN_LOG_PLACED = registerKey("ozark_fallen_log_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_STUMP_PLACED     = registerKey("ozark_stump_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_GREAT_OAK_PLACED  = registerKey("ozark_great_oak_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_SNAG_PLACED       = registerKey("ozark_snag_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_CEDAR_PLACED    = registerKey("ozark_cedar_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_DOGWOOD_PLACED  = registerKey("ozark_dogwood_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_REDBUD_TREE_PLACED = registerKey("ozark_redbud_tree_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_WILDFLOWERS_PLACED = registerKey("ozark_wildflowers_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_SAGE_PLACED     = registerKey("ozark_sage_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_BLEEDING_HEART_PLACED = registerKey("ozark_bleeding_heart_placed");
+    public static final ResourceKey<PlacedFeature> OZARK_IRIS_PLACED     = registerKey("ozark_iris_placed");
 
     // --- CYPRESS FEN ---
     public static final ResourceKey<PlacedFeature> CYPRESS_TREE_PLACED     = registerKey("cypress_tree_placed");

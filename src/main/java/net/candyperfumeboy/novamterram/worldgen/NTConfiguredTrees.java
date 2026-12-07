@@ -217,6 +217,46 @@ final class NTConfiguredTrees {
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(RED_MYRTLE_TREE_KEY)), 0.3F)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(PURPLE_MYRTLE_TREE_KEY))));
 
+        // Ozark canopy: hickory (tall oval crown with limbs) and red cedar (dense narrow cone), both with their own placers
+        register(context, HICKORY_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.HICKORY.log.get()),
+                new HickoryTrunkPlacer(9, 3, 1),
+                BlockStateProvider.simple(NTBlocks.HICKORY.leaves.get()),
+                new HickoryFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(4)),
+                new TwoLayersFeatureSize(1, 0, 2)).ignoreVines().build());
+        register(context, RED_CEDAR_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.RED_CEDAR.log.get()),
+                new RedCedarTrunkPlacer(8, 2, 0),
+                BlockStateProvider.simple(NTBlocks.RED_CEDAR.leaves.get()),
+                new RedCedarFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), UniformInt.of(6, 7)),
+                new TwoLayersFeatureSize(2, 0, 2)).ignoreVines().build());
+
+        // Post oak: the short, crooked, flat-topped oak of the Ozark ridges
+        register(context, POST_OAK_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.OAK_LOG),
+                new ForkingTrunkPlacer(3, 2, 1),
+                BlockStateProvider.simple(Blocks.OAK_LEAVES),
+                new AcaciaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0)),
+                new TwoLayersFeatureSize(1, 0, 2)).ignoreVines().build());
+        // Great oak: a rare, old, thick-trunked oak with a huge round crown
+        register(context, GREAT_OAK_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.OAK_LOG),
+                new DarkOakTrunkPlacer(7, 2, 1),
+                BlockStateProvider.simple(Blocks.OAK_LEAVES),
+                new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
+                new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty())).ignoreVines().build());
+        // Dead snag: a bare, forked, grey trunk with no leaves at all
+        register(context, DEAD_SNAG_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.SPRUCE_LOG),
+                new ForkingTrunkPlacer(4, 2, 2),
+                BlockStateProvider.simple(Blocks.AIR),
+                new BlobFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), 0),
+                new TwoLayersFeatureSize(1, 0, 1)).ignoreVines().build());
+
+        // Ozark understory: small flowering dogwood (white) and redbud (pink) under the oaks
+        register(context, DOGWOOD_TREE_KEY, Feature.TREE, understory(Blocks.DARK_OAK_LOG, NTBlocks.WHITE_MYRTLE_LEAVES.get()));
+        register(context, REDBUD_TREE_KEY, Feature.TREE, understory(Blocks.OAK_LOG, Blocks.CHERRY_LEAVES));
+
         // The cherry keeps the cherry-style shape
         register(context, CHERRY_TREE_KEY, Feature.TREE, cherry(Blocks.CHERRY_LOG, Blocks.CHERRY_LEAVES, 0.1F));
 
@@ -317,6 +357,18 @@ final class NTConfiguredTrees {
                 new TwoLayersFeatureSize(1, 0, 2))
                 .ignoreVines()
                 .decorators(List.of(new BeehiveDecorator(beehiveChance)))
+                .build();
+    }
+
+    /** A small, bushy flowering tree: the same Y-shaped cherry trunk, only shorter and with a tighter crown. */
+    private static TreeConfiguration understory(Block log, Block leaves) {
+        return new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(log),
+                new CherryTrunkPlacer(5, 1, 0, ConstantInt.of(2), ConstantInt.of(2), UniformInt.of(-3, -2), UniformInt.of(-1, 0)),
+                BlockStateProvider.simple(leaves),
+                new CherryFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(4), 0.25f, 0.5f, 0.16666667f, 0.33333334f),
+                new TwoLayersFeatureSize(1, 0, 2))
+                .ignoreVines()
                 .build();
     }
 

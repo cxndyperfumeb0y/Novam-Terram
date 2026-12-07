@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "novamterram:block/limestone_pillar_top",
-    "side": "novamterram:block/limestone_pillar"
-  }
-}

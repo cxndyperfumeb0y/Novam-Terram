@@ -238,21 +238,33 @@ final class NTPlacedTrees {
 
         // Rainforest: a dense canopy of teak and balsa, with a few huge mahogany giants rising out of it
         register(context, TEAK_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.TEAK_TREE_KEY),
-                spacedDryGround(PlacementUtils.countExtra(1, 0.5f, 1)));
+                spacedDryGround(PlacementUtils.countExtra(1, 0.25f, 1)));
 
         register(context, BALSA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
-                spacedDryGround(PlacementUtils.countExtra(8, 0.1f, 2)));
+                spacedDryGround(PlacementUtils.countExtra(5, 0.1f, 1)));
 
         register(context, RAINFOREST_GIANT_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_GIANT_TREE_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
+                spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
 
         // Ozark Forest: oak and hickory woods with shortleaf pine on the drier ridges
-        register(context, OZARK_OAK_PLACED, configured.getOrThrow(TreeFeatures.OAK),
+        register(context, OZARK_OAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.POST_OAK_TREE_KEY),
                 spacedDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
-        register(context, OZARK_HICKORY_PLACED, configured.getOrThrow(TreeFeatures.FANCY_OAK),
-                spacedDryGround(PlacementUtils.countExtra(1, 0.25f, 1)));
+        register(context, OZARK_GREAT_OAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.GREAT_OAK_TREE_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(14)));
+        register(context, OZARK_SNAG_PLACED, configured.getOrThrow(NTConfiguredFeatures.DEAD_SNAG_TREE_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(6)));
+        register(context, OZARK_HICKORY_PLACED, configured.getOrThrow(NTConfiguredFeatures.HICKORY_TREE_KEY),
+                spacedDryGround(PlacementUtils.countExtra(2, 0.2f, 1)));
+        register(context, OZARK_CEDAR_PLACED, configured.getOrThrow(NTConfiguredFeatures.RED_CEDAR_TREE_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
         register(context, OZARK_PINE_PLACED, configured.getOrThrow(TreeFeatures.PINE),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
+
+        // Ozark understory: dogwood and redbud in the gaps between the oaks
+        register(context, OZARK_DOGWOOD_PLACED, configured.getOrThrow(NTConfiguredFeatures.DOGWOOD_TREE_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, OZARK_REDBUD_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.REDBUD_TREE_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
 
         // Gallery Forest: wide umbrella-crowned trees along the river, with open sunny gaps between them
         register(context, GALLERY_FIG_PLACED, configured.getOrThrow(NTConfiguredFeatures.GALLERY_FIG_KEY),

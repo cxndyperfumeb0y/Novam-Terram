@@ -28,19 +28,23 @@ public class NTOverworldRegion extends Region {
         // Gallery forests are narrow ribbons of tall trees along warm rivers, through savanna, warm forest
         // and desert country (in wet jungle country everything is forest anyway). Widen the bands to make
         // the ribbon wider.
-        slots.give(NTBiomes.GALLERY_FOREST, Config.ENABLE_GALLERY_FOREST::get, Biomes.SAVANNA, Biomes.FOREST, Biomes.DESERT)
+        // Savanna and desert only (not forest), and only the strip right beside the river valley.
+        slots.give(NTBiomes.GALLERY_FOREST, Config.ENABLE_GALLERY_FOREST::get, Biomes.SAVANNA, Biomes.DESERT)
                 .temperature(0.2F, 1.0F)
                 .continentalness(-0.19F, 1.0F)   // not out at sea
                 .erosion(-1.0F, 0.55F)           // rivers only run through erosion 0 to 5; flatter valleys are swamp, not river
-                .weirdness(-0.16F, -0.05F);
-        slots.give(NTBiomes.GALLERY_FOREST, Config.ENABLE_GALLERY_FOREST::get, Biomes.SAVANNA, Biomes.FOREST, Biomes.DESERT)
+                .weirdness(-0.12F, -0.05F);
+        slots.give(NTBiomes.GALLERY_FOREST, Config.ENABLE_GALLERY_FOREST::get, Biomes.SAVANNA, Biomes.DESERT)
                 .temperature(0.2F, 1.0F)
                 .continentalness(-0.19F, 1.0F)
                 .erosion(-1.0F, 0.55F)
-                .weirdness(0.05F, 0.16F);
+                .weirdness(0.05F, 0.12F);
+        // A rare, special grove: only a small corner of the mild forest climate, far inland
         slots.give(NTBiomes.ROYAL_FOREST, Config.ENABLE_ROYAL_FOREST::get, Biomes.FOREST)
-                .temperature(-0.15F, 0.2F)
-                .weirdness(0.4F, 1.0F);
+                .temperature(-0.08F, 0.12F)
+                .humidity(-0.06F, 0.06F)
+                .continentalness(0.1F, 1.0F)
+                .weirdness(0.75F, 1.0F);
         slots.give(NTBiomes.SAFFRON_GROVE, Config.ENABLE_SAFFRON_GROVE::get, Biomes.SAVANNA)
                 .weirdness(0.4F, 1.0F);
         slots.give(NTBiomes.COASTAL_CHAPARRAL, Config.ENABLE_COASTAL_CHAPARRAL::get, Biomes.DESERT)
@@ -51,13 +55,18 @@ public class NTOverworldRegion extends Region {
                 .continentalness(0.03F, 1.0F);
 
         // Ozark is a conifer forest, so it takes the cool and mild forest slots (not the warm ones)
+        // (all of the cool and mild forest except the Royal Forest corner above, so the Ozarks are big)
         slots.give(NTBiomes.OZARK_FOREST, Config.ENABLE_OZARK_FOREST::get, Biomes.FOREST)
                 .temperature(-0.45F, 0.2F)
-                .weirdness(-1.0F, 0.0F);
+                .weirdness(-1.0F, 0.75F);
 
+        // Humidity from 0.37 up: the Blue Grove sits at 0.11 to 0.23, so the band in between stays ordinary
+        // vanilla taiga and the two never touch.
         slots.give(NTBiomes.AUTUMNAL_TAIGA, Config.ENABLE_AUTUMNAL_TAIGA::get, Biomes.OLD_GROWTH_SPRUCE_TAIGA)
+                .humidity(0.37F, 1.0F)
                 .continentalness(0.03F, 1.0F);
         slots.give(NTBiomes.AUTUMNAL_TAIGA, Config.ENABLE_AUTUMNAL_TAIGA::get, Biomes.OLD_GROWTH_PINE_TAIGA)
+                .humidity(0.37F, 1.0F)
                 .weirdness(0.4F, 1.0F);
 
         slots.give(NTBiomes.MYRTLE_FIELDS, Config.ENABLE_MYRTLE_FIELDS::get, Biomes.PLAINS)

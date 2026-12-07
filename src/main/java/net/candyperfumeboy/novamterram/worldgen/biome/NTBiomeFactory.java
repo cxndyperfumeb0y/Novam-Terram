@@ -456,8 +456,9 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.MAHOGANY_SHRUB_PLACED_KEY,
                 NTPlacedFeatures.RAINFOREST_GRASS_PLACED,
                 VegetationPlacements.FLOWER_MEADOW,
+                NTPlacedFeatures.RAINFOREST_STREAM_PLACED,
                 NTPlacedFeatures.RAINFOREST_SUGAR_CANE,
-                VegetationPlacements.VINES);
+                NTPlacedFeatures.RAINFOREST_VINES_PLACED);
 
         // The wide rivers need something living in them
         spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.TROPICAL_FISH, 25, 4, 8);
@@ -632,23 +633,41 @@ public class NTBiomeFactory {
 
         // Mossy boulders; then creeks, the oak and hickory woods with pine on the ridges, and the forest floor.
         // (Only this biome's own placed features here, so there is no feature-order clash with other biomes.)
-        add(gen, Decoration.LOCAL_MODIFICATIONS, MiscOverworldPlacements.FOREST_ROCK);
+        // Ground first: sinkholes dug, limestone bluffs and springs built, then the trees and plants go on top.
+        add(gen, Decoration.LOCAL_MODIFICATIONS,
+                MiscOverworldPlacements.FOREST_ROCK,
+                NTPlacedFeatures.OZARK_SINKHOLE_PLACED,
+                NTPlacedFeatures.OZARK_OUTCROP_PLACED,
+                NTPlacedFeatures.OZARK_SPRING_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.OZARK_STREAM_PLACED,
                 NTPlacedFeatures.OZARK_HICKORY_PLACED,
                 NTPlacedFeatures.OZARK_OAK_PLACED,
+                NTPlacedFeatures.OZARK_GREAT_OAK_PLACED,
+                NTPlacedFeatures.OZARK_SNAG_PLACED,
                 NTPlacedFeatures.OZARK_PINE_PLACED,
+                NTPlacedFeatures.OZARK_CEDAR_PLACED,
+                NTPlacedFeatures.OZARK_FLOWER_PATCH_PLACED,
+                NTPlacedFeatures.OZARK_DOGWOOD_PLACED,
+                NTPlacedFeatures.OZARK_REDBUD_TREE_PLACED,
+                NTPlacedFeatures.OZARK_FALLEN_LOG_PLACED,
+                NTPlacedFeatures.OZARK_STUMP_PLACED,
                 NTPlacedFeatures.OZARK_GRASS_PLACED,
                 NTPlacedFeatures.OZARK_FERN_PLACED,
+                NTPlacedFeatures.OZARK_WILDFLOWERS_PLACED,
+                NTPlacedFeatures.OZARK_SAGE_PLACED,
+                NTPlacedFeatures.OZARK_BLEEDING_HEART_PLACED,
+                NTPlacedFeatures.OZARK_IRIS_PLACED,
                 NTPlacedFeatures.OZARK_REDBUD_PLACED,
                 NTPlacedFeatures.OZARK_BERRY_PLACED);
 
+        spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 12, 1, 3);   // the Ozarks' deer
         spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 5, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
 
         return biome(climate(true, 0.7f, 0.6f),
-                colors(0x4a6a8a, 0x102130, 0xdde6ed, 0x77adff, 0x7fb058, 0x6b9e4a)
+                colors(0x2f9fc4, 0x0f3d52, 0xcfdbe3, 0x7fb0e8, 0x9bb54a, 0x86a63c)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST)),
                 spawns, gen);
     }

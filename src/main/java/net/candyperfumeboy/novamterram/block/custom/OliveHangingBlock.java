@@ -70,6 +70,12 @@ public class OliveHangingBlock extends Block implements BonemealableBlock {
         }
     }
 
+    /** Middle-click (pick block) gives an olive, since this block has no item of its own. */
+    @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+        return new ItemStack(NTItems.OLIVE.get());
+    }
+
     // --- BONEMEAL METHODS ---
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {

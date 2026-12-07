@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "novamterram:block/slate",
-    "side": "novamterram:block/slate",
-    "top": "novamterram:block/slate"
-  }
-}

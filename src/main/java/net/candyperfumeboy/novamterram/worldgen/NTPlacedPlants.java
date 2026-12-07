@@ -132,6 +132,14 @@ final class NTPlacedPlants {
                 onSurface(RarityFilter.onAverageOnceEvery(3)));
         register(context, OZARK_REDBUD_PLACED, configured.getOrThrow(VegetationFeatures.FLOWER_CHERRY),
                 onSurface(RarityFilter.onAverageOnceEvery(4)));
+        register(context, OZARK_WILDFLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_GROVE_FLOWER_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(3)));
+        register(context, OZARK_SAGE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_SAGE_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(9)));
+        register(context, OZARK_BLEEDING_HEART_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLEEDING_HEART_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(10)));
+        register(context, OZARK_IRIS_PLACED, configured.getOrThrow(NTConfiguredFeatures.IRIS_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(12)));
         register(context, OZARK_BERRY_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_BERRY_BUSH),
                 onSurface(RarityFilter.onAverageOnceEvery(10)));
 
@@ -140,7 +148,7 @@ final class NTPlacedPlants {
 
         // Sugar cane only grows next to water, so this puts reeds along the river banks
         register(context, RAINFOREST_SUGAR_CANE, configured.getOrThrow(VegetationFeatures.PATCH_SUGAR_CANE),
-                onSurface(CountPlacement.of(6)));
+                onSurface(CountPlacement.of(3)));
 
         register(context, CYPRESS_WATERLILY, configured.getOrThrow(VegetationFeatures.PATCH_WATERLILY),
                 onSurface(CountPlacement.of(10)));
@@ -213,6 +221,9 @@ final class NTPlacedPlants {
         register(context, BLUE_GROVE_FLOWER_PATCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_GROVE_FLOWER_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(4)));
 
+        register(context, OZARK_FLOWER_PATCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FLOWER_PATCH),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+
         register(context, ASTER_PETALS_PLACED, configured.getOrThrow(NTConfiguredFeatures.ASTER_PETALS_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(2)));
 
@@ -253,7 +264,7 @@ final class NTPlacedPlants {
                 onSurface(NoiseThresholdCountPlacement.of(-0.8D, 5, 10)));
 
         register(context, RAINFOREST_GRASS_PLACED, configured.getOrThrow(NTConfiguredFeatures.RAINFOREST_GRASS),
-                onSurface(NoiseThresholdCountPlacement.of(-0.8D, 12, 18)));
+                onSurface(NoiseThresholdCountPlacement.of(-0.8D, 5, 8)));
 
         register(context, ANDEAN_GRASS_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_GRASS),
                 onSurface(NoiseThresholdCountPlacement.of(-0.8D, 2, 4)));

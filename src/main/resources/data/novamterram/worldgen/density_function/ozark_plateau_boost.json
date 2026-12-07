@@ -13,27 +13,27 @@
             "points": [
               {
                 "location": -1.0,
-                "value": -0.1,
+                "value": -0.15,
                 "derivative": 0.0
               },
               {
                 "location": -0.8,
-                "value": -0.09,
+                "value": -0.13,
                 "derivative": 0.0
               },
               {
                 "location": -0.6,
-                "value": -0.03,
+                "value": -0.05,
                 "derivative": 0.0
               },
               {
                 "location": -0.4,
-                "value": 0.04,
+                "value": 0.06,
                 "derivative": 0.0
               },
               {
                 "location": 1.0,
-                "value": 0.05,
+                "value": 0.085,
                 "derivative": 0.0
               }
             ]

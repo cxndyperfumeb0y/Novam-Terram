@@ -15,22 +15,32 @@
               "points": [
                 {
                   "location": -1.0,
-                  "value": -0.055,
-                  "derivative": 0.0
-                },
-                {
-                  "location": -0.85,
-                  "value": -0.05,
+                  "value": -0.09,
                   "derivative": 0.0
                 },
                 {
                   "location": -0.7,
-                  "value": -0.03,
+                  "value": -0.08,
                   "derivative": 0.0
                 },
                 {
-                  "location": -0.55,
-                  "value": 0.0,
+                  "location": -0.4,
+                  "value": -0.055,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.0,
+                  "value": -0.05,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.5,
+                  "value": -0.065,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 1.0,
+                  "value": -0.08,
                   "derivative": 0.0
                 }
               ]
@@ -117,12 +127,12 @@
           "coordinate": "minecraft:overworld/erosion",
           "points": [
             {
-              "location": -0.45,
+              "location": -0.9,
               "value": 0.0,
               "derivative": 0.0
             },
             {
-              "location": -0.2,
+              "location": -0.6,
               "value": 1.0,
               "derivative": 0.0
             }
