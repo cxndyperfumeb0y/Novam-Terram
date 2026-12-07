@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "novamterram:block/mossy_cobbled_slate",
+    "side": "novamterram:block/mossy_cobbled_slate",
+    "top": "novamterram:block/mossy_cobbled_slate"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:rhodochrosite_from_blasting_travertine_rhodochrosite_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_travertine_rhodochrosite_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:travertine_rhodochrosite_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_travertine_rhodochrosite_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:rhodochrosite_from_blasting_travertine_rhodochrosite_ore"
+    ]
+  }
+}

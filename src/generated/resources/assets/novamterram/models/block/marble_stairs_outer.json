@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "novamterram:block/marble",
+    "side": "novamterram:block/marble",
+    "top": "novamterram:block/marble"
+  }
+}

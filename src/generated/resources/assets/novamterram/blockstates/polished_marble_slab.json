@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/polished_marble_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/polished_marble"
+    },
+    "type=top": {
+      "model": "novamterram:block/polished_marble_slab_top"
+    }
+  }
+}

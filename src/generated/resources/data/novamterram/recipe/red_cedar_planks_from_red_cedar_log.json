@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "novamterram:red_cedar_log"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "novamterram:red_cedar_planks"
+  }
+}

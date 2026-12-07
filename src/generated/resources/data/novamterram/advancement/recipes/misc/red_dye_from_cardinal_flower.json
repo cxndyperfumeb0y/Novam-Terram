@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cardinal_flower": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:cardinal_flower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:red_dye_from_cardinal_flower"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cardinal_flower"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:red_dye_from_cardinal_flower"
+    ]
+  }
+}

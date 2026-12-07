@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "novamterram:limestone_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "novamterram:limestone_brick_wall"
+  }
+}

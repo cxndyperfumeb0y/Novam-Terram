@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "novamterram:block/travertine",
+    "side": "novamterram:block/travertine",
+    "top": "novamterram:block/travertine"
+  }
+}

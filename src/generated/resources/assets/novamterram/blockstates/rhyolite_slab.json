@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/rhyolite_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/rhyolite"
+    },
+    "type=top": {
+      "model": "novamterram:block/rhyolite_slab_top"
+    }
+  }
+}

@@ -161,6 +161,11 @@ public class NTBlockTagProvider extends BlockTagsProvider {
             tag(BlockTags.LEAVES).add(set.leaves.get());
             tag(BlockTags.MINEABLE_WITH_HOE).add(set.leaves.get());
             tag(BlockTags.FENCE_GATES).add(set.fenceGate.get());
+            tag(BlockTags.FENCES).add(set.fence.get());
+            tag(BlockTags.DOORS).add(set.door.get());
+            tag(BlockTags.TRAPDOORS).add(set.trapdoor.get());
+            tag(BlockTags.BUTTONS).add(set.button.get());
+            tag(BlockTags.PRESSURE_PLATES).add(set.pressurePlate.get());
 
             // The "wooden" tags make fences connect to vanilla fences and let these burn as furnace fuel
             tag(BlockTags.WOODEN_FENCES).add(set.fence.get());

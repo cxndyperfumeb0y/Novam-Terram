@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "novamterram:block/rhyolite",
+    "side": "novamterram:block/rhyolite",
+    "top": "novamterram:block/rhyolite"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:travertine_brick_wall"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_travertine_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:travertine_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_travertine_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:travertine_brick_wall"
+    ]
+  }
+}

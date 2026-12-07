@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "novamterram:polished_rhyolite"
+  },
+  "result": {
+    "count": 1,
+    "id": "novamterram:rhyolite_brick_stairs"
+  }
+}

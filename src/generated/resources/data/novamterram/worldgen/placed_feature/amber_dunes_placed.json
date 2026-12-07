@@ -1,4 +1,8 @@
 {
   "feature": "novamterram:amber_dunes",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

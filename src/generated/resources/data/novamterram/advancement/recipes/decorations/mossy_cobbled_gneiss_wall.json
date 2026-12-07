@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mossy_cobbled_gneiss": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:mossy_cobbled_gneiss"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:mossy_cobbled_gneiss_wall"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mossy_cobbled_gneiss"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:mossy_cobbled_gneiss_wall"
+    ]
+  }
+}
