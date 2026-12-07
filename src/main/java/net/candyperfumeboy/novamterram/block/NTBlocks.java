@@ -202,12 +202,37 @@ public class NTBlocks {
     /** Loop over this to do something for every wood (models, tags, recipes, creative tab...). */
     public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR);
 
+    /** A flower-pot version of every sapling, so they can be potted like the vanilla ones. (No items: the pot is the block.) */
+    public static final List<DeferredBlock<FlowerPotBlock>> POTTED_SAPLINGS = pottedSaplings();
+
+    private static List<DeferredBlock<FlowerPotBlock>> pottedSaplings() {
+        List<DeferredBlock<? extends Block>> saplings = new java.util.ArrayList<>();
+        for (NTWoodSet set : WOOD_SETS) {
+            saplings.add(set.sapling);
+        }
+        saplings.addAll(List.of(ORANGE_AUTUMNAL_PINE_SAPLING, YELLOW_AUTUMNAL_PINE_SAPLING, PAULOWNIA_SAPLING,
+                WHITE_MYRTLE_SAPLING, RED_MYRTLE_SAPLING, PURPLE_MYRTLE_SAPLING));
+        List<DeferredBlock<FlowerPotBlock>> pots = new java.util.ArrayList<>();
+        for (DeferredBlock<? extends Block> sapling : saplings) {
+            pots.add(BLOCKS.register("potted_" + sapling.getId().getPath(),
+                    () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, sapling,
+                            BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING))));
+        }
+        return pots;
+    }
+
     // ==========================================
     // FIRE
     // ==========================================
     /** Called from common setup. Same numbers as the vanilla wood blocks. */
     public static void registerWoodLogic() {
         FireBlock fire = (FireBlock) Blocks.FIRE;
+
+        // Tell the empty flower pot about our potted saplings
+        FlowerPotBlock emptyPot = (FlowerPotBlock) Blocks.FLOWER_POT;
+        for (DeferredBlock<FlowerPotBlock> pot : POTTED_SAPLINGS) {
+            emptyPot.addPlant(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(pot.get().getPotted()), pot);
+        }
 
         for (NTWoodSet set : WOOD_SETS) {
             for (Supplier<? extends Block> log : List.<Supplier<? extends Block>>of(set.log, set.wood, set.strippedLog, set.strippedWood)) {

@@ -3,6 +3,9 @@ package net.candyperfumeboy.novamterram.worldgen.biome.features;
 import com.mojang.serialization.Codec;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -33,6 +36,24 @@ public final class OzarkFeatures {
         if (!level.ensureCanWrite(pos)) return false;
         level.setBlock(pos, state, 2);
         return true;
+    }
+
+    /**
+     * Removes plants (grass, flowers, tall plants, snow) standing from {@code from} upwards, so that nothing is left
+     * floating or half a tall plant left hanging when the block under it has been dug away or turned to rock.
+     */
+    private static void clearPlantsFrom(WorldGenLevel level, BlockPos from) {
+        BlockPos.MutableBlockPos p = from.mutable();
+        for (int i = 0; i < 4; i++) {
+            BlockState state = level.getBlockState(p);
+            if (state.isAir() || !state.getFluidState().isEmpty()) break;
+            if (state.getBlock() instanceof BushBlock || state.canBeReplaced()) {
+                put(level, p, Blocks.AIR.defaultBlockState());
+                p.move(Direction.UP);
+            } else {
+                break;
+            }
+        }
     }
 
     /** The ground block under {@code x, z} (not the air above it), or null if it is not natural ground. */
@@ -69,18 +90,23 @@ public final class OzarkFeatures {
                     BlockPos top = ground(level, centre.getX() + dx, centre.getZ() + dz);
                     if (top == null) continue;
                     if (d > radius + 0.5) continue;
+                    if (level.getBlockState(top.above()).is(BlockTags.LOGS)) continue;   // never undermine a tree
 
                     double t = Math.min(1.0, d / radius);
                     int dug = (int) Math.round(depth * (1.0 - t * t));
                     int bottomY = top.getY() - dug;
                     if (dug <= 0) {
                         // the rim: a little bare rock showing through the grass
-                        if (random.nextFloat() < 0.35F) put(level, top, limestone(random, false));
+                        if (random.nextFloat() < 0.35F) {
+                            put(level, top, limestone(random, false));
+                            clearPlantsFrom(level, top.above());
+                        }
                         continue;
                     }
                     for (int y = top.getY(); y > bottomY; y--) {
                         put(level, new BlockPos(top.getX(), y, top.getZ()), Blocks.AIR.defaultBlockState());
                     }
+                    clearPlantsFrom(level, top.above());
                     // the floor of this column, and the face that shows to the side
                     BlockPos floor = new BlockPos(top.getX(), bottomY, top.getZ());
                     boolean wet = pool && d <= poolRadius;
@@ -114,8 +140,8 @@ public final class OzarkFeatures {
             BlockPos ground = ground(level, origin.getX(), origin.getZ());
             if (ground == null || !level.getFluidState(ground.above()).isEmpty()) return false;
 
-            boolean falls = random.nextFloat() < 0.3F;    // some bluffs have a spring on top: a waterfall
-            int height = 3 + random.nextInt(5) + (falls ? 3 : 0);   // 3 to 7, or 6 to 10 with a waterfall
+            boolean falls = random.nextFloat() < 0.35F;   // some bluffs have a spring on top: a waterfall
+            int height = 3 + random.nextInt(5) + (falls ? 4 : 0);   // 3 to 7, or 7 to 11 with a waterfall
             double base = 2.2 + random.nextDouble() * 2.3;
             BlockPos topRock = null;
             double lean = (random.nextDouble() - 0.5) * 0.6;
@@ -135,10 +161,11 @@ public final class OzarkFeatures {
                         if (!level.getFluidState(pos).isEmpty()) continue;
                         if (put(level, pos, limestone(random, y > 0))) {
                             any = true;
+                            clearPlantsFrom(level, pos.above());
                             if (y == height - 1 && dx == 0 && dz == 0) topRock = pos;
                             // moss and ferns on anything open to the sky
                             BlockPos above = pos.above();
-                            if (level.isEmptyBlock(above) && random.nextFloat() < 0.4F) {
+                            if (!(falls && y >= height - 2) && level.isEmptyBlock(above) && random.nextFloat() < 0.4F) {
                                 put(level, above, random.nextInt(3) == 0 ? Blocks.FERN.defaultBlockState()
                                         : Blocks.MOSS_CARPET.defaultBlockState());
                             }
@@ -146,11 +173,49 @@ public final class OzarkFeatures {
                     }
                 }
             }
-            // The spring: one block of water on the highest rock. It runs over the edges and down the face.
-            if (falls && topRock != null && level.isEmptyBlock(topRock.above())) {
-                BlockPos water = topRock.above();
-                put(level, water, Blocks.WATER.defaultBlockState());
-                level.scheduleTick(water, Fluids.WATER, 0);
+            // The waterfall: a small basin of two spring blocks on the top of the bluff, walled in with rock except on
+            // one side, where the water spills over the edge and runs down the face into a pool at the foot.
+            if (falls && topRock != null) {
+                Direction spill = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+                BlockPos basin = topRock.above();
+                BlockPos back = basin.relative(spill.getOpposite());
+                BlockPos lip = basin.relative(spill);
+                boolean twoCells = !level.getBlockState(back.below()).isAir();
+                BlockPos[] water = twoCells ? new BlockPos[] {basin, back} : new BlockPos[] {basin};
+
+                // the rim round the basin (every open side but the spill side), and the two sides of the lip
+                for (BlockPos w : water) {
+                    for (Direction d : Direction.Plane.HORIZONTAL) {
+                        BlockPos n = w.relative(d);
+                        if (n.equals(lip) || n.equals(basin) || n.equals(back)) continue;
+                        clearPlantsFrom(level, n);
+                        put(level, n, limestone(random, false));
+                    }
+                }
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    if (d.getAxis() == spill.getAxis()) continue;
+                    clearPlantsFrom(level, lip.relative(d));
+                    put(level, lip.relative(d), limestone(random, false));
+                }
+                clearPlantsFrom(level, lip);
+                for (BlockPos w : water) {
+                    clearPlantsFrom(level, w);
+                    put(level, w, Blocks.WATER.defaultBlockState());
+                    level.scheduleTick(w, Fluids.WATER, 0);
+                }
+
+                // the pool where the water lands: two blocks sunk into the ground in front of the bluff
+                int out = (int) Math.ceil(base) + 2;
+                BlockPos land = ground(level, topRock.getX() + spill.getStepX() * out, topRock.getZ() + spill.getStepZ() * out);
+                if (land != null && level.getFluidState(land.above()).isEmpty()) {
+                    for (BlockPos pool : new BlockPos[] {land, land.relative(spill.getClockWise())}) {
+                        BlockPos g = ground(level, pool.getX(), pool.getZ());
+                        if (g == null || Math.abs(g.getY() - land.getY()) > 0) continue;
+                        clearPlantsFrom(level, g.above());
+                        put(level, g, Blocks.WATER.defaultBlockState());
+                        level.scheduleTick(g, Fluids.WATER, 0);
+                    }
+                }
             }
             return any;
         }

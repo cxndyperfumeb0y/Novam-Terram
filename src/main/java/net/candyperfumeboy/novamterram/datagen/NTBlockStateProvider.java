@@ -159,6 +159,9 @@ public class NTBlockStateProvider extends BlockStateProvider {
         saplingBlock(NTBlocks.RED_MYRTLE_SAPLING.get());
         leavesBlock(NTBlocks.PURPLE_MYRTLE_LEAVES.get());
         saplingBlock(NTBlocks.PURPLE_MYRTLE_SAPLING.get());
+        for (DeferredBlock<FlowerPotBlock> pot : NTBlocks.POTTED_SAPLINGS) {
+            pottedSapling(pot.get());
+        }
         leafCarpetBlock(NTBlocks.MYRTLE_LEAF_CARPET.get(), NTBlocks.WHITE_MYRTLE_LEAVES.get());
 
         // --- SPECIALS & FLOWERS ---
@@ -256,6 +259,13 @@ public class NTBlockStateProvider extends BlockStateProvider {
                 .renderType("cutout");   // see-through where the leaf texture has gaps
         simpleBlock(carpetBlock, model);
         simpleBlockItem(carpetBlock, model);
+    }
+
+    /** A sapling sitting in a flower pot. */
+    private void pottedSapling(FlowerPotBlock pot) {
+        String name = BuiltInRegistries.BLOCK.getKey(pot).getPath();
+        simpleBlock(pot, models().withExistingParent(name, mcLoc("block/flower_pot_cross"))
+                .texture("plant", blockTexture(pot.getPotted())).renderType("cutout"));
     }
 
     private void saplingBlock(Block block) {

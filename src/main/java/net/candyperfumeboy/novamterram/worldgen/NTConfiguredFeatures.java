@@ -156,6 +156,15 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> OZARK_OUTCROP  = registerKey("ozark_outcrop");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OZARK_FALLEN_LOG = registerKey("ozark_fallen_log");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OZARK_STUMP      = registerKey("ozark_stump");
+    // Autumnal Taiga revamp
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMNAL_FALLEN_LOG = registerKey("autumnal_fallen_log");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMNAL_STUMP      = registerKey("autumnal_stump");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMNAL_TARN       = registerKey("autumnal_tarn");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_MAPLE_TREE    = registerKey("orange_maple_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> YELLOW_MAPLE_TREE    = registerKey("yellow_maple_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MAPLE_SELECTOR       = registerKey("maple_selector");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ELDER_MAPLE_TREE     = registerKey("elder_maple_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMNAL_BRAMBLES    = registerKey("autumnal_brambles");
     public static final ResourceKey<ConfiguredFeature<?, ?>> POST_OAK_TREE_KEY  = registerKey("post_oak_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GREAT_OAK_TREE_KEY = registerKey("great_oak_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> DEAD_SNAG_TREE_KEY = registerKey("dead_snag_tree");

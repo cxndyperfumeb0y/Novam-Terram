@@ -166,6 +166,10 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.PURPLE_MYRTLE_LEAVES.get(), block ->
                 createLeavesDrops(block, NTBlocks.PURPLE_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(NTBlocks.PURPLE_MYRTLE_SAPLING.get());
+        // potted saplings drop an empty pot and the sapling
+        for (DeferredBlock<net.minecraft.world.level.block.FlowerPotBlock> pot : NTBlocks.POTTED_SAPLINGS) {
+            add(pot.get(), block -> createPotFlowerItemTable(((net.minecraft.world.level.block.FlowerPotBlock) block).getPotted()));
+        }
         dropSelf(NTBlocks.MYRTLE_LEAF_CARPET.get());
 
         dropSelf(NTBlocks.HEATHER.get());

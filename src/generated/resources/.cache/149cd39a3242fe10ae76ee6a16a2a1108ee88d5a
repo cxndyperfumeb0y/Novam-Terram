@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-07T16:33:01.0501719	Tags for minecraft:block mod id novamterram
+// 1.21.1	2026-12-07T17:03:59.6663136	Tags for minecraft:block mod id novamterram
 de0e43b9d0db932ad20bb76b5ac53aaf428a8a8e data/c/tags/block/cobblestones.json
 4f884869477b4adab5227ca0ea3c8a0772ae52a0 data/c/tags/block/ores.json
 d96442e5900cf6c0d07de0b756507c62c57a3663 data/c/tags/block/ores_in_ground/deepslate.json
@@ -15,6 +15,7 @@ ca04b0ef05bd80356416881c655564411ee8673f data/minecraft/tags/block/doors.json
 b8facb2e07a2cb2997990000119ca531c0771104 data/minecraft/tags/block/fences.json
 8b09e7881ca7875f2b0aff2f519912f341fabd60 data/minecraft/tags/block/fence_gates.json
 7ad6a0052195393c5ac83c022a9e83fd6797a814 data/minecraft/tags/block/flowers.json
+69d28274464cdb01d7d0700b0f8c3c7b303db3a0 data/minecraft/tags/block/flower_pots.json
 7ad6a0052195393c5ac83c022a9e83fd6797a814 data/minecraft/tags/block/inside_step_sound_blocks.json
 188c1f467393bbdf91831215ef101235ec9c9e50 data/minecraft/tags/block/leaves.json
 58c1627761faa6689cd8b4c6927310b26a7addb1 data/minecraft/tags/block/logs_that_burn.json

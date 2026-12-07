@@ -26,12 +26,8 @@
       }
     },
     "foliage_placer": {
-      "type": "novamterram:kinked_foliage_placer",
-      "crown_height": {
-        "type": "minecraft:uniform",
-        "max_inclusive": 12,
-        "min_inclusive": 10
-      },
+      "type": "novamterram:autumn_mega_foliage_placer",
+      "crown_height": 3,
       "offset": 0,
       "radius": 2
     },
@@ -47,7 +43,7 @@
       }
     },
     "force_dirt": false,
-    "ignore_vines": false,
+    "ignore_vines": true,
     "minimum_size": {
       "type": "minecraft:two_layers_feature_size",
       "limit": 1,
@@ -55,9 +51,9 @@
       "upper_size": 2
     },
     "trunk_placer": {
-      "type": "novamterram:kinked_pine_trunk_placer",
-      "base_height": 18,
-      "height_rand_a": 6,
+      "type": "novamterram:autumn_mega_trunk_placer",
+      "base_height": 23,
+      "height_rand_a": 7,
       "height_rand_b": 4
     },
     "trunk_provider": {

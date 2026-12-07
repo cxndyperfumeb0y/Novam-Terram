@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "novamterram:orange_maple_tree",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:orange_maple_tree",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:yellow_maple_tree",
+        "placement": []
+      }
+    ]
+  }
+}

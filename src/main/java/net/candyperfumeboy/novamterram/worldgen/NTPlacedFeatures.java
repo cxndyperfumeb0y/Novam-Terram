@@ -180,6 +180,14 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> OZARK_SPRING_PLACED   = registerKey("ozark_spring_placed");
     public static final ResourceKey<PlacedFeature> OZARK_FALLEN_LOG_PLACED = registerKey("ozark_fallen_log_placed");
     public static final ResourceKey<PlacedFeature> OZARK_STUMP_PLACED     = registerKey("ozark_stump_placed");
+    // Autumnal Taiga revamp
+    public static final ResourceKey<PlacedFeature> AUTUMNAL_FALLEN_LOG_PLACED = registerKey("autumnal_fallen_log_placed");
+    public static final ResourceKey<PlacedFeature> AUTUMNAL_STUMP_PLACED      = registerKey("autumnal_stump_placed");
+    public static final ResourceKey<PlacedFeature> AUTUMNAL_TARN_PLACED       = registerKey("autumnal_tarn_placed");
+    public static final ResourceKey<PlacedFeature> MAPLE_PLACED               = registerKey("maple_placed");
+    public static final ResourceKey<PlacedFeature> ELDER_MAPLE_PLACED         = registerKey("elder_maple_placed");
+    public static final ResourceKey<PlacedFeature> AUTUMNAL_LEAF_DRIFT_PLACED = registerKey("autumnal_leaf_drift_placed");
+    public static final ResourceKey<PlacedFeature> AUTUMNAL_BRAMBLES_PLACED   = registerKey("autumnal_brambles_placed");
     public static final ResourceKey<PlacedFeature> OZARK_GREAT_OAK_PLACED  = registerKey("ozark_great_oak_placed");
     public static final ResourceKey<PlacedFeature> OZARK_SNAG_PLACED       = registerKey("ozark_snag_placed");
     public static final ResourceKey<PlacedFeature> OZARK_CEDAR_PLACED    = registerKey("ozark_cedar_placed");

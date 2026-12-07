@@ -127,13 +127,13 @@ final class NTPlacedPlants {
 
         // Ozark Forest floor: grass and ferns, redbud blossom drifts, wild berries
         register(context, OZARK_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
-                onSurface(CountPlacement.of(3)));
+                onSurface(CountPlacement.of(2)));
         register(context, OZARK_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
-                onSurface(RarityFilter.onAverageOnceEvery(3)));
+                onSurface(RarityFilter.onAverageOnceEvery(4)));
         register(context, OZARK_REDBUD_PLACED, configured.getOrThrow(VegetationFeatures.FLOWER_CHERRY),
                 onSurface(RarityFilter.onAverageOnceEvery(4)));
         register(context, OZARK_WILDFLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_GROVE_FLOWER_PATCH),
-                onSurface(RarityFilter.onAverageOnceEvery(3)));
+                onSurface(RarityFilter.onAverageOnceEvery(6)));
         register(context, OZARK_SAGE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_SAGE_PATCH),
                 onSurface(RarityFilter.onAverageOnceEvery(9)));
         register(context, OZARK_BLEEDING_HEART_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLEEDING_HEART_PATCH),
@@ -222,7 +222,7 @@ final class NTPlacedPlants {
                 onGround(RarityFilter.onAverageOnceEvery(4)));
 
         register(context, OZARK_FLOWER_PATCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FLOWER_PATCH),
-                onGround(RarityFilter.onAverageOnceEvery(2)));
+                onGround(RarityFilter.onAverageOnceEvery(4)));
 
         register(context, ASTER_PETALS_PLACED, configured.getOrThrow(NTConfiguredFeatures.ASTER_PETALS_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(2)));
@@ -290,6 +290,10 @@ final class NTPlacedPlants {
 
         // Leaf carpets. The number is how many random spots are tried per chunk;
         // only spots that are underneath the right leaves get a patch. Raise it for more carpet.
+        register(context, AUTUMNAL_LEAF_DRIFT_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_LEAF_PILE_KEY),
+                underLeaves(24, NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
+        register(context, AUTUMNAL_BRAMBLES_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_BRAMBLES),
+                onSurface(RarityFilter.onAverageOnceEvery(7)));
         register(context, AUTUMNAL_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_LEAF_PILE_KEY),
                 underLeaves(8, NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
 

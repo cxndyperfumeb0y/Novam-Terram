@@ -8,24 +8,31 @@
   },
   "downfall": 0.4,
   "effects": {
-    "fog_color": 14279397,
-    "foliage_color": 10070596,
-    "grass_color": 11055195,
+    "fog_color": 14928802,
+    "foliage_color": 13204002,
+    "grass_color": 11901498,
     "music": {
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
       "sound": "minecraft:music.overworld.old_growth_taiga"
     },
-    "sky_color": 10400706,
-    "water_color": 6141935,
-    "water_fog_color": 1779246
+    "particle": {
+      "options": {
+        "type": "novamterram:orange_leaf"
+      },
+      "probability": 0.006
+    },
+    "sky_color": 13219733,
+    "water_color": 6196874,
+    "water_fog_color": 2371884
   },
   "features": [
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "novamterram:autumnal_tarn_placed"
     ],
     [
       "minecraft:amethyst_geode"
@@ -71,14 +78,21 @@
     ],
     [
       "minecraft:glow_lichen",
+      "novamterram:autumnal_fallen_log_placed",
+      "novamterram:autumnal_stump_placed",
       "novamterram:autumnal_large_fern",
       "novamterram:autumnal_dead_bush",
       "novamterram:autumnal_vegetation_placed",
+      "novamterram:elder_maple_placed",
+      "novamterram:maple_placed",
       "novamterram:autumnal_pine_placed",
       "novamterram:small_autumnal_pine_placed",
-      "novamterram:pumpkin_cluster_placed",
       "novamterram:autumnal_leaf_pile_placed",
+      "novamterram:autumnal_leaf_drift_placed",
+      "novamterram:mushroom_patch_placed",
+      "novamterram:autumnal_brambles_placed",
       "novamterram:autumnal_flowers_placed",
+      "novamterram:pumpkin_cluster_placed",
       "novamterram:autumnal_boulder_placed",
       "novamterram:autumnal_pumpkin_placed"
     ],
@@ -124,10 +138,28 @@
         "weight": 8
       },
       {
+        "type": "novamterram:faun",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 10
+      },
+      {
         "type": "minecraft:fox",
         "maxCount": 4,
         "minCount": 2,
         "weight": 8
+      },
+      {
+        "type": "minecraft:wolf",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 5
+      },
+      {
+        "type": "minecraft:rabbit",
+        "maxCount": 3,
+        "minCount": 2,
+        "weight": 4
       }
     ],
     "misc": [],

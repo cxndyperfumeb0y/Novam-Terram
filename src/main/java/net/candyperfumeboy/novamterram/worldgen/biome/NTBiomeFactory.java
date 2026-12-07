@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.worldgen.biome;
 
+import net.candyperfumeboy.novamterram.block.NTParticles;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
 import net.minecraft.core.HolderGetter;
@@ -141,24 +142,41 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
+        // Still tarns in the hollows between the ridges
+        add(gen, Decoration.LAKES, NTPlacedFeatures.AUTUMNAL_TARN_PLACED);
+
+        // Forest floor: rotting timber, leaf drifts, toadstools, brambles
         add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.AUTUMNAL_FALLEN_LOG_PLACED,
+                NTPlacedFeatures.AUTUMNAL_STUMP_PLACED,
                 NTPlacedFeatures.AUTUMNAL_LARGE_FERN,
                 NTPlacedFeatures.AUTUMNAL_DEAD_BUSH,
                 NTPlacedFeatures.AUTUMNAL_VEGETATION_PLACED,
+                // trees: maples are the canopy, a few giant elders, pines only as a minority
+                NTPlacedFeatures.ELDER_MAPLE_PLACED,
+                NTPlacedFeatures.MAPLE_PLACED,
                 NTPlacedFeatures.AUTUMNAL_PINE_PLACED,
                 NTPlacedFeatures.SMALL_PINE_PLACED,
-                NTPlacedFeatures.PUMPKIN_CLUSTER_PLACED,
+                // ground cover
                 NTPlacedFeatures.AUTUMNAL_LEAF_PILE_PLACED,
+                NTPlacedFeatures.AUTUMNAL_LEAF_DRIFT_PLACED,
+                NTPlacedFeatures.MUSHROOM_PATCH_PLACED,
+                NTPlacedFeatures.AUTUMNAL_BRAMBLES_PLACED,
                 NTPlacedFeatures.AUTUMNAL_FLOWERS_PLACED,
+                NTPlacedFeatures.PUMPKIN_CLUSTER_PLACED,
                 NTPlacedFeatures.AUTUMNAL_BOULDER_PLACED,
                 NTPlacedFeatures.AUTUMNAL_PUMPKIN_PLACED);
 
+        spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 10, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 8, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 5, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 4, 2, 3);
 
+        // Amber haze, a pale smoky sky, golden-olive grass and burnt-orange foliage; leaves drift through the air
         return biome(climate(true, 0.3f, 0.4f),
-                colors(0x5DB7EF, 0x1B262E, 0xD9E2E5, 0x9EB3C2, 0xA8B05B, 0x99AA44)
-                        .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_OLD_GROWTH_TAIGA)),
-                spawns, gen);
+                colors(0x5E8E8A, 0x24312C, 0xE3CBA2, 0xC9B795, 0xB59A3A, 0xC97A22)
+                        .ambientParticle(new AmbientParticleSettings(NTParticles.ORANGE_LEAF.get(), 0.006f))
+                        .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_OLD_GROWTH_TAIGA)), spawns, gen);
     }
 
     private static Biome createAmberSands(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
@@ -648,8 +666,6 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.OZARK_PINE_PLACED,
                 NTPlacedFeatures.OZARK_CEDAR_PLACED,
                 NTPlacedFeatures.OZARK_FLOWER_PATCH_PLACED,
-                NTPlacedFeatures.OZARK_DOGWOOD_PLACED,
-                NTPlacedFeatures.OZARK_REDBUD_TREE_PLACED,
                 NTPlacedFeatures.OZARK_FALLEN_LOG_PLACED,
                 NTPlacedFeatures.OZARK_STUMP_PLACED,
                 NTPlacedFeatures.OZARK_GRASS_PLACED,
@@ -658,7 +674,6 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.OZARK_SAGE_PLACED,
                 NTPlacedFeatures.OZARK_BLEEDING_HEART_PLACED,
                 NTPlacedFeatures.OZARK_IRIS_PLACED,
-                NTPlacedFeatures.OZARK_REDBUD_PLACED,
                 NTPlacedFeatures.OZARK_BERRY_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 12, 1, 3);   // the Ozarks' deer
@@ -666,7 +681,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
 
-        return biome(climate(true, 0.7f, 0.6f),
+        return biome(climate(true, 0.6f, 0.55f),
                 colors(0x2f9fc4, 0x0f3d52, 0xcfdbe3, 0x7fb0e8, 0x9bb54a, 0x86a63c)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST)),
                 spawns, gen);

@@ -105,6 +105,13 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, OzarkForestFloor.Stump> OZARK_STUMP =
             FEATURES.register("ozark_stump", () -> new OzarkForestFloor.Stump(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, OzarkForestFloor.FallenLog> AUTUMNAL_FALLEN_LOG =
+            FEATURES.register("autumnal_fallen_log", () -> new OzarkForestFloor.FallenLog(NoneFeatureConfiguration.CODEC, true));
+    public static final DeferredHolder<Feature<?>, OzarkForestFloor.Stump> AUTUMNAL_STUMP =
+            FEATURES.register("autumnal_stump", () -> new OzarkForestFloor.Stump(NoneFeatureConfiguration.CODEC, true));
+    public static final DeferredHolder<Feature<?>, AutumnalFeatures.Tarn> AUTUMNAL_TARN =
+            FEATURES.register("autumnal_tarn", () -> new AutumnalFeatures.Tarn(NoneFeatureConfiguration.CODEC));
+
     public static final DeferredHolder<Feature<?>, CanopyVines> CANOPY_VINES =
             FEATURES.register("canopy_vines", () -> new CanopyVines(NoneFeatureConfiguration.CODEC));
 

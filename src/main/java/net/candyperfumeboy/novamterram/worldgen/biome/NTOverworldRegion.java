@@ -56,9 +56,12 @@ public class NTOverworldRegion extends Region {
 
         // Ozark is a conifer forest, so it takes the cool and mild forest slots (not the warm ones)
         // (all of the cool and mild forest except the Royal Forest corner above, so the Ozarks are big)
+        // The Ozarks are a rare inland highland: only the cool-mild band (-0.15..0.2), well inland, and only part of the
+        // weirdness range, so they show up as occasional plateau regions rather than a huge share of the forest.
         slots.give(NTBiomes.OZARK_FOREST, Config.ENABLE_OZARK_FOREST::get, Biomes.FOREST)
-                .temperature(-0.45F, 0.2F)
-                .weirdness(-1.0F, 0.75F);
+                .temperature(-0.15F, 0.2F)
+                .continentalness(0.1F, 1.0F)
+                .weirdness(-0.5F, 0.45F);
 
         // Humidity from 0.37 up: the Blue Grove sits at 0.11 to 0.23, so the band in between stays ordinary
         // vanilla taiga and the two never touch.

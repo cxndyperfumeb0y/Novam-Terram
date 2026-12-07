@@ -207,6 +207,7 @@ public class NTSurfaceRules {
                                         forBiome(NTBiomes.CALDERA_GROTTO, BASALT),
                                         forBiome(NTBiomes.ROYAL_FOREST, MOSSY_COBBLE),
                                         forBiome(NTBiomes.OZARK_FOREST, LIMESTONE),
+                                        forBiome(NTBiomes.AUTUMNAL_TAIGA, ANDESITE),
                                         // Every other Novam Terram biome. (This used to be a bare STONE, which also
                                         // turned steep ground in vanilla biomes to stone.)
                                         when(anyNovamTerramBiome(), STONE)))));
@@ -215,7 +216,7 @@ public class NTSurfaceRules {
     // ---- Ozark Forest: woodland floor with rocky cedar glades; the bluffs are limestone (see cliffs()) ----
     private static RuleSource ozarkForest() {
         return landSurface(sequence(
-                when(noise(Noises.SURFACE, 0.62), sequence(      // glades: thin, stony ground
+                when(noise(Noises.SURFACE, 0.35), sequence(      // glades: thin, stony ground
                         when(noise(Noises.GRAVEL, 0.3), GRAVEL),
                         COARSE_DIRT)),
                 when(noise(Noises.PATCH, 0.45, 0.7), PODZOL),    // leaf-litter floor under the oaks
@@ -245,8 +246,9 @@ public class NTSurfaceRules {
     // ---- Autumnal Taiga: podzol and coarse dirt break up the grass ----------------------------
     private static RuleSource autumnalTaiga() {
         return landSurface(sequence(
-                when(noise(Noises.SURFACE, 0.2), PODZOL),
-                when(noise(Noises.PATCH,   0.4), COARSE_DIRT),
+                when(noise(Noises.PATCH, 0.62), ROOTED_DIRT),         // gnarled root-knotted ground
+                when(noise(Noises.SURFACE, 0.05), PODZOL),            // thick leaf-litter podzol
+                when(noise(Noises.PATCH, 0.25), COARSE_DIRT),
                 GRASS), DIRT);
     }
 

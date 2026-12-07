@@ -19,8 +19,9 @@ public class NTTreePlacers {
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<CypressTrunkPlacer>> CYPRESS_TRUNK_PLACER =
             TRUNK_PLACERS.register("cypress_trunk_placer", () -> new TrunkPlacerType<>(CypressTrunkPlacer.CODEC));
 
-    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<KinkedPineTrunkPlacer>> KINKED_PINE_TRUNK_PLACER =
-            TRUNK_PLACERS.register("kinked_pine_trunk_placer", () -> new TrunkPlacerType<>(KinkedPineTrunkPlacer.CODEC));
+    // The mega autumn trees
+    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<AutumnMegaTrunkPlacer>> AUTUMN_MEGA_TRUNK_PLACER =
+            TRUNK_PLACERS.register("autumn_mega_trunk_placer", () -> new TrunkPlacerType<>(AutumnMegaTrunkPlacer.CODEC));
 
     // Ancient Oak
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<AncientOakTrunkPlacer>> ANCIENT_OAK_TRUNK_PLACER =
@@ -37,8 +38,8 @@ public class NTTreePlacers {
             TRUNK_PLACERS.register("red_cedar_trunk_placer", () -> new TrunkPlacerType<>(RedCedarTrunkPlacer.CODEC));
 
     // --- FOLIAGE ---
-    public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<KinkedFoliagePlacer>> KINKED_FOLIAGE_PLACER =
-            FOLIAGE_PLACERS.register("kinked_foliage_placer", () -> new FoliagePlacerType<>(KinkedFoliagePlacer.CODEC));
+    public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<AutumnMegaFoliagePlacer>> AUTUMN_MEGA_FOLIAGE_PLACER =
+            FOLIAGE_PLACERS.register("autumn_mega_foliage_placer", () -> new FoliagePlacerType<>(AutumnMegaFoliagePlacer.CODEC));
 
     public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<AncientOakFoliagePlacer>> ANCIENT_OAK_FOLIAGE_PLACER =
             FOLIAGE_PLACERS.register("ancient_oak_foliage_placer", () -> new FoliagePlacerType<>(AncientOakFoliagePlacer.CODEC));

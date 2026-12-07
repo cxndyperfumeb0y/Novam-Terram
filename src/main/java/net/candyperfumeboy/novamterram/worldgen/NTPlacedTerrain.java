@@ -225,18 +225,24 @@ final class NTPlacedTerrain {
                 onGround(RarityFilter.onAverageOnceEvery(16)));
         // Ozark creeks: clear streams running down the hollows
         register(context, OZARK_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
-                onGround(RarityFilter.onAverageOnceEvery(4)));
+                onGround(RarityFilter.onAverageOnceEvery(7)));
         // Ozark limestone country: sinkholes, bluffs and springs
         register(context, OZARK_SINKHOLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_SINKHOLE),
                 onGround(RarityFilter.onAverageOnceEvery(14)));
         register(context, OZARK_OUTCROP_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_OUTCROP),
-                onGround(RarityFilter.onAverageOnceEvery(2)));
+                onGround(RarityFilter.onAverageOnceEvery(4)));
         register(context, OZARK_FALLEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FALLEN_LOG),
-                onGround(RarityFilter.onAverageOnceEvery(2)));
+                onGround(RarityFilter.onAverageOnceEvery(4)));
         register(context, OZARK_STUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_STUMP),
+                onGround(RarityFilter.onAverageOnceEvery(6)));
+        register(context, AUTUMNAL_FALLEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_FALLEN_LOG),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, AUTUMNAL_STUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_STUMP),
                 onGround(RarityFilter.onAverageOnceEvery(3)));
+        register(context, AUTUMNAL_TARN_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_TARN),
+                onGround(RarityFilter.onAverageOnceEvery(9)));
         register(context, OZARK_SPRING_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_SPRING),
-                onGround(RarityFilter.onAverageOnceEvery(7)));
+                onGround(RarityFilter.onAverageOnceEvery(10)));
 
         // Rainforest: streams across the forest floor, and vines hung from whatever trees are overhead
         register(context, RAINFOREST_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),

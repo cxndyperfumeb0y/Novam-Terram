@@ -226,6 +226,11 @@ final class NTConfiguredPlants {
         register(context, GOLDEN_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
                 patch(24, 4, 2, leafCarpet(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get())));
 
+        // Brambles: low sweet berry thickets among the leaf litter
+        register(context, AUTUMNAL_BRAMBLES, Feature.RANDOM_PATCH,
+                patch(20, 4, 2, BlockStateProvider.simple(Blocks.SWEET_BERRY_BUSH.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.SweetBerryBushBlock.AGE, 3))));
+
         register(context, MYRTLE_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
                 patch(32, 4, 2, leafCarpet(NTBlocks.MYRTLE_LEAF_CARPET.get())));
 

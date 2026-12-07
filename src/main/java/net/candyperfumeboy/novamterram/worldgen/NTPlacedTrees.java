@@ -141,17 +141,23 @@ final class NTPlacedTrees {
                 List.of(PlacementUtils.filteredByBlockSurvival(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get())));
 
         register(context, AUTUMNAL_PINE_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_PINE_SELECTOR),
-                List.of(NoiseThresholdCountPlacement.of(-0.8D, 2, 3), InSquarePlacement.spread(),
+                List.of(NoiseThresholdCountPlacement.of(-0.8D, 1, 1), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(0),
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
                         BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT)),
                         BiomeFilter.biome()));
 
+        // Maples are the main canopy now; the old pines are thinned out to a minority
+        register(context, MAPLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MAPLE_SELECTOR),
+                spacedDryGround(PlacementUtils.countExtra(4, 0.25f, 2)));
+        register(context, ELDER_MAPLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.ELDER_MAPLE_TREE),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(14)));
+
         register(context, SMALL_PINE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SMALL_PINE_SELECTOR),
                 List.of(
                         // Use a fixed count or Noise to prevent "clumping"
                         // 8 trees per chunk is usually the sweet spot for a dense 'Nature Spirit' feel
-                        CountPlacement.of(5),
+                        CountPlacement.of(2),
                         InSquarePlacement.spread(),
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
                         // Ensure there is at least a 2-block gap around the trunk
@@ -248,17 +254,17 @@ final class NTPlacedTrees {
 
         // Ozark Forest: oak and hickory woods with shortleaf pine on the drier ridges
         register(context, OZARK_OAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.POST_OAK_TREE_KEY),
-                spacedDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
+                spacedDryGround(PlacementUtils.countExtra(2, 0.1f, 1)));
         register(context, OZARK_GREAT_OAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.GREAT_OAK_TREE_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(14)));
         register(context, OZARK_SNAG_PLACED, configured.getOrThrow(NTConfiguredFeatures.DEAD_SNAG_TREE_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(6)));
         register(context, OZARK_HICKORY_PLACED, configured.getOrThrow(NTConfiguredFeatures.HICKORY_TREE_KEY),
-                spacedDryGround(PlacementUtils.countExtra(2, 0.2f, 1)));
+                spacedDryGround(PlacementUtils.countExtra(1, 0.25f, 1)));
         register(context, OZARK_CEDAR_PLACED, configured.getOrThrow(NTConfiguredFeatures.RED_CEDAR_TREE_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
+                spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
         register(context, OZARK_PINE_PLACED, configured.getOrThrow(TreeFeatures.PINE),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
+                spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
 
         // Ozark understory: dogwood and redbud in the gaps between the oaks
         register(context, OZARK_DOGWOOD_PLACED, configured.getOrThrow(NTConfiguredFeatures.DOGWOOD_TREE_KEY),

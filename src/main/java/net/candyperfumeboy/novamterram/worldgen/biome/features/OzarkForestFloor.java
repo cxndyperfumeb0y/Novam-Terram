@@ -21,6 +21,20 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 public final class OzarkForestFloor {
     private OzarkForestFloor() {}
 
+    /** Autumnal Taiga logs: mostly oak and dark oak (the maples), some spruce and birch. */
+    private static Block pickAutumnLog(RandomSource random) {
+        float roll = random.nextFloat();
+        if (roll < 0.35F) return Blocks.OAK_LOG;
+        if (roll < 0.60F) return Blocks.DARK_OAK_LOG;
+        if (roll < 0.85F) return Blocks.SPRUCE_LOG;
+        return Blocks.BIRCH_LOG;
+    }
+
+    private static Block pickLog(RandomSource random, boolean autumn) {
+        if (autumn) return pickAutumnLog(random);
+        return pickLog(random);
+    }
+
     private static Block pickLog(RandomSource random) {
         float roll = random.nextFloat();
         if (roll < 0.55F) return Blocks.SPRUCE_LOG;
@@ -36,9 +50,21 @@ public final class OzarkForestFloor {
     }
 
     /** Moss, a mushroom or nothing on top of a log. */
-    private static void decorateTop(WorldGenLevel level, RandomSource random, BlockPos top) {
+    private static void decorateTop(WorldGenLevel level, RandomSource random, BlockPos top, boolean autumn) {
         if (!level.isEmptyBlock(top)) return;
         float roll = random.nextFloat();
+        if (autumn) {
+            // fallen leaves and toadstools instead of moss
+            if (roll < 0.45F) {
+                put(level, top, (random.nextBoolean() ? NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET : NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET)
+                        .get().defaultBlockState());
+            } else if (roll < 0.60F) {
+                put(level, top, Blocks.BROWN_MUSHROOM.defaultBlockState());
+            } else if (roll < 0.66F) {
+                put(level, top, Blocks.RED_MUSHROOM.defaultBlockState());
+            }
+            return;
+        }
         if (roll < 0.40F) {
             put(level, top, Blocks.MOSS_CARPET.defaultBlockState());
         } else if (roll < 0.52F) {
@@ -51,8 +77,15 @@ public final class OzarkForestFloor {
     // =========================================================================================
     /** A tree trunk lying on the ground, 3 to 7 blocks long, following the slope. */
     public static class FallenLog extends Feature<NoneFeatureConfiguration> {
+        private final boolean autumn;
+
         public FallenLog(Codec<NoneFeatureConfiguration> codec) {
+            this(codec, false);
+        }
+
+        public FallenLog(Codec<NoneFeatureConfiguration> codec, boolean autumn) {
             super(codec);
+            this.autumn = autumn;
         }
 
         @Override
@@ -63,7 +96,7 @@ public final class OzarkForestFloor {
             Direction dir = random.nextBoolean() ? Direction.EAST : Direction.SOUTH;
             Direction.Axis axis = dir.getAxis();
             int length = 3 + random.nextInt(5);
-            Block log = pickLog(random);
+            Block log = pickLog(random, autumn);
             BlockState state = log.defaultBlockState().setValue(RotatedPillarBlock.AXIS, axis);
 
             // Walk along the line and collect the spots; stop where the ground has a step of 2+ or is not natural.
@@ -87,7 +120,7 @@ public final class OzarkForestFloor {
 
             for (int i = 0; i < count; i++) {
                 put(level, spots[i], state);
-                decorateTop(level, random, spots[i].above());
+                decorateTop(level, random, spots[i].above(), autumn);
             }
             // a broken-off branch stub sticking up from the middle of the log, now and then
             if (random.nextFloat() < 0.3F) {
@@ -103,8 +136,15 @@ public final class OzarkForestFloor {
     // =========================================================================================
     /** What is left of a cut-down tree: one or two logs standing, with moss or fungi on top. */
     public static class Stump extends Feature<NoneFeatureConfiguration> {
+        private final boolean autumn;
+
         public Stump(Codec<NoneFeatureConfiguration> codec) {
+            this(codec, false);
+        }
+
+        public Stump(Codec<NoneFeatureConfiguration> codec, boolean autumn) {
             super(codec);
+            this.autumn = autumn;
         }
 
         @Override
@@ -117,20 +157,21 @@ public final class OzarkForestFloor {
             if (!FeatureUtil.isTerrain(level.getBlockState(ground))) return false;
             if (!level.getFluidState(ground.above()).isEmpty()) return false;
 
-            Block log = pickLog(random);
+            Block log = pickLog(random, autumn);
             int height = 1 + random.nextInt(2);
             for (int i = 0; i < height; i++) {
                 BlockPos pos = ground.above(i + 1);
                 if (!level.isEmptyBlock(pos) && !FeatureUtil.canReplace(level.getBlockState(pos))) return i > 0;
                 put(level, pos, log.defaultBlockState());
             }
-            decorateTop(level, random, ground.above(height + 1));
+            decorateTop(level, random, ground.above(height + 1), autumn);
             // roots spreading out: a little moss on the ground round the stump
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 if (random.nextFloat() < 0.35F) {
                     BlockPos side = ground.above().relative(d);
                     if (level.isEmptyBlock(side) && FeatureUtil.isTerrain(level.getBlockState(side.below()))) {
-                        put(level, side, Blocks.MOSS_CARPET.defaultBlockState());
+                        put(level, side, autumn ? NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get().defaultBlockState()
+                                : Blocks.MOSS_CARPET.defaultBlockState());
                     }
                 }
             }
