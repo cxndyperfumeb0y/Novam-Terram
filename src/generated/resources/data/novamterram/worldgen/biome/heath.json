@@ -27,10 +27,13 @@
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface",
       "minecraft:spring_water",
-      "novamterram:heath_pond_placed"
+      "novamterram:heath_pond_placed",
+      "novamterram:heath_bog_pool_placed"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "minecraft:forest_rock",
+      "novamterram:heath_tor_placed"
     ],
     [
       "minecraft:monster_room",
@@ -76,9 +79,10 @@
     ],
     [
       "minecraft:glow_lichen",
-      "novamterram:heath_dead_bush",
+      "minecraft:trees_plains",
       "novamterram:heath_grass_plain",
-      "novamterram:heath_pumpkin",
+      "novamterram:heath_scrub_placed",
+      "novamterram:heath_wildflowers_placed",
       "novamterram:heather_placed",
       "novamterram:heather_petals_placed",
       "novamterram:lavender_placed",

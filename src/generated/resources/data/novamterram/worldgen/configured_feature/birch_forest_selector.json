@@ -9,7 +9,7 @@
       {
         "chance": 0.45,
         "feature": {
-          "feature": "minecraft:birch_bees_0002",
+          "feature": "novamterram:birch_short",
           "placement": []
         }
       },

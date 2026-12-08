@@ -104,6 +104,17 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> MEGA_BLUE_SPRUCE_PLACED_KEY  = registerKey("mega_blue_spruce_placed");
     public static final ResourceKey<PlacedFeature> SILVER_ASPEN_PLACED_KEY      = registerKey("silver_aspen_placed");
     public static final ResourceKey<PlacedFeature> GOLDEN_ASPEN_PLACED_KEY      = registerKey("golden_aspen_placed");
+    public static final ResourceKey<PlacedFeature> HEATH_SCRUB_PLACED           = registerKey("heath_scrub_placed");
+    public static final ResourceKey<PlacedFeature> MANZANITA_PLACED             = registerKey("manzanita_placed");
+    public static final ResourceKey<PlacedFeature> CHAPARRAL_POPPY_FIELD_PLACED = registerKey("chaparral_poppy_field_placed");
+    public static final ResourceKey<PlacedFeature> CHAPARRAL_SCRUB_PLACED       = registerKey("chaparral_scrub_placed");
+    public static final ResourceKey<PlacedFeature> CHAPARRAL_SHRUB_PLACED       = registerKey("chaparral_shrub_placed");
+    public static final ResourceKey<PlacedFeature> CHAPARRAL_OAK_PLACED         = registerKey("chaparral_oak_placed");
+    public static final ResourceKey<PlacedFeature> CHAPARRAL_FLOWERS_PLACED     = registerKey("chaparral_flowers_placed");
+    public static final ResourceKey<PlacedFeature> HEATH_TOR_PLACED             = registerKey("heath_tor_placed");
+    public static final ResourceKey<PlacedFeature> HEATH_BOG_POOL_PLACED        = registerKey("heath_bog_pool_placed");
+    public static final ResourceKey<PlacedFeature> HEATH_WILDFLOWERS_PLACED     = registerKey("heath_wildflowers_placed");
+    public static final ResourceKey<PlacedFeature> CHAPARRAL_ROCK_PLACED        = registerKey("chaparral_rock_placed");
     public static final ResourceKey<PlacedFeature> BLUE_BOULDER_FIELD_PLACED    = registerKey("blue_boulder_field_placed");
     public static final ResourceKey<PlacedFeature> BLUE_POOL_PLACED             = registerKey("blue_pool_placed");
     public static final ResourceKey<PlacedFeature> HANGING_BLUE_LICHEN_PLACED   = registerKey("hanging_blue_lichen_placed");

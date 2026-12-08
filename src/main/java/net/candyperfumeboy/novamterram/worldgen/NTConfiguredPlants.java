@@ -202,6 +202,35 @@ final class NTConfiguredPlants {
                         .add(NTBlocks.WILD_COLUMBINE.get().defaultBlockState(), 2)
                         .add(NTBlocks.BLEEDING_HEART.get().defaultBlockState(), 1)));
 
+        // Chaparral wildflowers: poppies, lavender, sage, goldenrod and thistle among the scrub
+        register(context, CHAPARRAL_FLOWERS, Feature.FLOWER,
+                patch(40, 7, 2, mix()
+                        .add(Blocks.POPPY.defaultBlockState(), 5)
+                        .add(NTBlocks.LAVENDER.get().defaultBlockState(), 4)
+                        .add(NTBlocks.SILVER_SAGE.get().defaultBlockState(), 4)
+                        .add(NTBlocks.GOLDENROD.get().defaultBlockState(), 3)
+                        .add(NTBlocks.THISTLE.get().defaultBlockState(), 2)));
+        // Heath scrub: gorse, bracken and ferns among the grass
+        register(context, HEATH_SCRUB_PATCH, Feature.RANDOM_PATCH,
+                patch(44, 6, 2, new WeightedStateProvider(mix()
+                        .add(NTBlocks.GORSE.get().defaultBlockState(), 5)
+                        .add(NTBlocks.BRACKEN.get().defaultBlockState(), 5)
+                        .add(Blocks.FERN.defaultBlockState(), 2)
+                        .add(NTBlocks.THISTLE.get().defaultBlockState(), 1))));
+        register(context, CHAPARRAL_POPPY_FIELD, Feature.RANDOM_PATCH,
+                patch(60, 7, 2, BlockStateProvider.simple(NTBlocks.CALIFORNIA_POPPY.get().defaultBlockState())));
+        register(context, CHAPARRAL_SCRUB_PATCH, Feature.RANDOM_PATCH,
+                patch(48, 6, 2, new WeightedStateProvider(mix()
+                        .add(NTBlocks.SAGEBRUSH.get().defaultBlockState(), 5)
+                        .add(NTBlocks.DRY_GRASS.get().defaultBlockState(), 5)
+                        .add(NTBlocks.AGAVE.get().defaultBlockState(), 1))));
+        // Heath wildflowers: the pale and blue flowers of open moorland, beside the heather
+        register(context, HEATH_WILDFLOWERS, Feature.FLOWER,
+                patch(40, 7, 2, mix()
+                        .add(Blocks.CORNFLOWER.defaultBlockState(), 4)
+                        .add(Blocks.OXEYE_DAISY.defaultBlockState(), 4)
+                        .add(Blocks.AZURE_BLUET.defaultBlockState(), 3)
+                        .add(Blocks.LILY_OF_THE_VALLEY.defaultBlockState(), 1)));
         register(context, BLUE_MUSHROOM_PATCH, Feature.RANDOM_PATCH,
                 patch(24, 4, 2, new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
                         .add(Blocks.BROWN_MUSHROOM.defaultBlockState(), 3)

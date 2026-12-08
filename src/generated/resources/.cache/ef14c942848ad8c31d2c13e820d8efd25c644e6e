@@ -1,4 +1,5 @@
-// 1.21.1	2026-12-08T12:38:50.063586	Item Models: novamterram
+// 1.21.1	2026-12-08T14:14:48.8773871	Item Models: novamterram
+73ec7d1f749ac7ae99398ab9102acf710bcbc2ab assets/novamterram/models/item/agave.json
 baf2c72a70bd249c6f95515b347b5d3b76c7426e assets/novamterram/models/item/almond.json
 bb1eafd1811853da412db8c9e9323b6c454e7b42 assets/novamterram/models/item/almond_boat.json
 54fcd2b1b79fc715cbaee18f685de4450d7f78e7 assets/novamterram/models/item/almond_button.json
@@ -47,6 +48,7 @@ a017e442b17ae7573d008ed899415822db8b72e6 assets/novamterram/models/item/blue_spr
 11b2a9d86488ddfaf53852ba01bad0f6d176ccb3 assets/novamterram/models/item/blue_spruce_sign.json
 a09b1110a2ce76c9b08dd343f059116c071a273c assets/novamterram/models/item/bracken.json
 706b78afb499390b22d863bbaede160121db845a assets/novamterram/models/item/bromeliad.json
+73d8c4062c7afd7471e0730930027995fc219b61 assets/novamterram/models/item/california_poppy.json
 0426e4123eb5e45f61bba9946805d8272444e808 assets/novamterram/models/item/cardinal_flower.json
 c5b710a192e8b881bd9e9526e40c279f8d881373 assets/novamterram/models/item/chanterelle.json
 0a6dfde2e77005c594464de3d714b361e9fadd3f assets/novamterram/models/item/cobbled_gneiss_wall.json
@@ -56,12 +58,14 @@ d38bd783554e72c8f997d3716fdc488291381c4f assets/novamterram/models/item/cobbled_
 4c965c88a2649a3a9f3ddb197da2946d4053f889 assets/novamterram/models/item/cobbled_serpentinite_wall.json
 3b50b960b31193125a78b1ebd71e5de18117fe9e assets/novamterram/models/item/cobbled_slate_wall.json
 bb70c93e3b4f40d73205bf29c5c4854f3f530d89 assets/novamterram/models/item/cobbled_travertine_wall.json
+d3fa994426ae4a31b64973a5ef1757d75dd3c2a8 assets/novamterram/models/item/dry_grass.json
 d17869b220b9d929b4e44ccb7a253fe16bcb549b assets/novamterram/models/item/frostbell.json
 ce5e44ac11e5175ac0249b8f1d523e5a616efe7f assets/novamterram/models/item/frost_fern.json
 28e4a0110fb3efa98c2432c6cb62ada3cd97aac2 assets/novamterram/models/item/glacier_lily.json
 4dfe9fe55a9ebd04c28b3bea7880545601847f81 assets/novamterram/models/item/gneiss_brick_wall.json
 34dacee6c27f4cdd477f5337cbdb8ddce79eced6 assets/novamterram/models/item/gneiss_wall.json
 36e5adc722f4710a74c3b647cc973dc4ce617c8a assets/novamterram/models/item/goldenrod.json
+dc84f47c6d0b5a2164438f8fbad488098fbbb760 assets/novamterram/models/item/gorse.json
 33ca8036a73a13c8d007dfa45b9d7d349207b8fd assets/novamterram/models/item/hanging_blue_lichen.json
 ac5a9c771980e4022e0abd3a69eb6fcf3173a24c assets/novamterram/models/item/heather.json
 fa3f9fe7eb8ae02084b8bfded711ec9649172357 assets/novamterram/models/item/heather_petals.json
@@ -158,6 +162,7 @@ bd1e9a7fbc94963205c3f4b8f31eac31bb844d29 assets/novamterram/models/item/red_myrt
 609656d299f7d013d5fa61664a1d45e3d2811d8b assets/novamterram/models/item/saffron_crocus.json
 ba88e7c465ee599fa97297faa1a8a0cc23ccc153 assets/novamterram/models/item/saffron_stew.json
 01c3f828fbccece03eac9e6f0ee8b8fb267b80b8 assets/novamterram/models/item/saffron_threads.json
+e17380ebe75877a4fdffdd26555350e3fb3933b7 assets/novamterram/models/item/sagebrush.json
 d317311dd8a500713f56457c75f04b6f461addcc assets/novamterram/models/item/sauteed_chanterelle.json
 70bf665fc0a362d6839c34b4ea0aab2f0d0a57c0 assets/novamterram/models/item/serpentinite_brick_wall.json
 69ad06196a9a6cd2f397eecf62ad0099c1823941 assets/novamterram/models/item/serpentinite_wall.json

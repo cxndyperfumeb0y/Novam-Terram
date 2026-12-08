@@ -21,6 +21,7 @@ import net.minecraft.world.level.levelgen.feature.foliageplacers.*;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.*;
+import net.candyperfumeboy.novamterram.worldgen.tree.SafeBeehiveDecorator;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.*;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import java.util.List;
@@ -42,7 +43,7 @@ final class NTConfiguredTrees {
         // =====================================================================================
         register(context, HIGHLAND_BIRCH_KEY, Feature.TREE, birch(9, 4, List.of()));
         register(context, TALL_BIRCH_KEY, Feature.TREE, birch(10, 4, List.of(
-                new LeaveVineDecorator(0.20F), new TrunkVineDecorator(), new BeehiveDecorator(0.05F))));
+                new LeaveVineDecorator(0.20F), new TrunkVineDecorator(), new SafeBeehiveDecorator(0.05F))));
         // Golden birch: the same slim birch, but with yellow autumn leaves (and the odd orange one), for the golden stands
         register(context, GOLDEN_BIRCH_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.BIRCH_LOG),
@@ -54,12 +55,16 @@ final class NTConfiguredTrees {
                 new TwoLayersFeatureSize(1, 0, 2))
                 .ignoreVines().build());
 
+        // Own versions of the vanilla bee-nest birches (the vanilla decorator can crash; ours cannot)
+        register(context, BIRCH_SHORT_KEY, Feature.TREE, birch(5, 2, List.of(new SafeBeehiveDecorator(0.002F))));
+        register(context, BIRCH_GIANT_KEY, Feature.TREE, birch(11, 6, List.of(new SafeBeehiveDecorator(0.002F))));
+
         // A medium birch, between the short vanilla one and the tall highland one
-        register(context, BIRCH_MID_KEY, Feature.TREE, birch(7, 3, List.of(new BeehiveDecorator(0.002F))));
+        register(context, BIRCH_MID_KEY, Feature.TREE, birch(7, 3, List.of(new SafeBeehiveDecorator(0.002F))));
 
         // Birch Forest: a mix of heights, so the canopy is uneven (short 45%, medium 30%, tall 25%)
         register(context, BIRCH_FOREST_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.BIRCH_BEES_0002)), 0.45F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(BIRCH_SHORT_KEY)), 0.45F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(BIRCH_MID_KEY)), 0.5455F)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(HIGHLAND_BIRCH_KEY))));
 
@@ -67,7 +72,7 @@ final class NTConfiguredTrees {
         register(context, OLD_BIRCH_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(HIGHLAND_BIRCH_KEY)), 0.35F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TALL_BIRCH_KEY)), 0.5F)),
-                PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.SUPER_BIRCH_BEES_0002))));
+                PlacementUtils.inlinePlaced(configured.getOrThrow(BIRCH_GIANT_KEY))));
 
         register(context, BIRCH_SHRUB_KEY, Feature.TREE, shrub(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES));
 
@@ -109,12 +114,11 @@ final class NTConfiguredTrees {
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.FANCY_OAK_BEES_002)), 0.4F)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(TALL_OAK_KEY))));
 
-        // Bluebell Woods: mostly tall slim birches, some oaks (several can hold bee nests), a few paulownias
+        // Bluebell Woods: mostly tall slim birches, some oaks (several can hold bee nests), no paulownias
         register(context, BLUEBELL_TREES, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.OAK_BEES_002)), 0.18F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.FANCY_OAK_BEES_002)), 0.12F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.BIRCH_BEES_002)), 0.2F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(PAULOWNIA_TREE_KEY)), 0.08F)),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.BIRCH_BEES_002)), 0.2F)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(HIGHLAND_BIRCH_KEY))));
         register(context, BLUEBELL_SHRUB, Feature.TREE, shrub(Blocks.OAK_LOG, Blocks.OAK_LEAVES));
 
@@ -212,6 +216,8 @@ final class NTConfiguredTrees {
         register(context, MEGA_BLUE_SELECTOR_KEY, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_ELDER_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_STOUT_KEY)))));
 
@@ -270,7 +276,7 @@ final class NTConfiguredTrees {
                 new AncientOakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(6)),
                 new TwoLayersFeatureSize(1, 0, 1))
                 .decorators(List.of(
-                        new BeehiveDecorator(0.05F),
+                        new SafeBeehiveDecorator(0.05F),
                         new AttachedToLeavesDecorator(0.04F, 2, 1,   // a few spore blossoms, not hundreds (each gives off particles)
 
                                 BlockStateProvider.simple(Blocks.SPORE_BLOSSOM.defaultBlockState()),
@@ -315,7 +321,7 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(NTBlocks.ALMOND.leaves.get()),
                 new RandomSpreadFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(2), 70),
                 new TwoLayersFeatureSize(1, 0, 2))
-                .decorators(List.of(new BeehiveDecorator(0.04F)))
+                .decorators(List.of(new SafeBeehiveDecorator(0.04F)))
                 .ignoreVines().build());
         register(context, PISTACHIO_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.PISTACHIO.log.get()),
@@ -323,7 +329,7 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(NTBlocks.PISTACHIO.leaves.get()),
                 new BlobFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), 2),
                 new TwoLayersFeatureSize(1, 0, 2))
-                .decorators(List.of(new BeehiveDecorator(0.03F), new AlterGroundDecorator(new WeightedStateProvider(
+                .decorators(List.of(new SafeBeehiveDecorator(0.03F), new AlterGroundDecorator(new WeightedStateProvider(
                         SimpleWeightedRandomList.<BlockState>builder()
                                 .add(Blocks.COARSE_DIRT.defaultBlockState(), 3)
                                 .add(Blocks.GRASS_BLOCK.defaultBlockState(), 5)
@@ -365,6 +371,16 @@ final class NTConfiguredTrees {
         // =====================================================================================
         register(context, OLIVE_TREE_KEY, NTFeatures.OLIVE_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.OLIVE_LEAVES.get(), 4, 2.6F, 0F));
+        // Chaparral: low, tough, tangled scrub oak
+        // Manzanita: a gnarled, forking little tree with smooth red-orange bark
+        register(context, MANZANITA_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.STRIPPED_ACACIA_LOG),
+                new ForkingTrunkPlacer(3, 2, 2),
+                BlockStateProvider.simple(Blocks.OAK_LEAVES),
+                new RandomSpreadFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(2), 55),
+                new TwoLayersFeatureSize(1, 0, 1))
+                .ignoreVines().build());
+        register(context, CHAPARRAL_SHRUB_KEY, Feature.TREE, shrub(Blocks.OAK_LOG, Blocks.OAK_LEAVES));
         register(context, MAQUIS_SHRUB_KEY, Feature.TREE, shrub(Blocks.OAK_LOG, Blocks.OAK_LEAVES));
 
         // =====================================================================================
@@ -410,7 +426,7 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(Blocks.AZALEA_LEAVES),
                 new RandomSpreadFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(2), 50),
                 new TwoLayersFeatureSize(1, 0, 1))
-                .decorators(List.of(new BeehiveDecorator(0.20F), new TrunkVineDecorator(), new LeaveVineDecorator(0.25F)))
+                .decorators(List.of(new SafeBeehiveDecorator(0.20F), new TrunkVineDecorator(), new LeaveVineDecorator(0.25F)))
                 .ignoreVines().build());
     }
 
@@ -456,7 +472,7 @@ final class NTConfiguredTrees {
                 new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), ConstantInt.of(5), 0.25f, 0.5f, 0.16666667f, 0.33333334f),
                 new TwoLayersFeatureSize(1, 0, 2))
                 .ignoreVines()
-                .decorators(List.of(new BeehiveDecorator(beehiveChance)))
+                .decorators(List.of(new SafeBeehiveDecorator(beehiveChance)))
                 .build();
     }
 
@@ -492,7 +508,7 @@ final class NTConfiguredTrees {
                 new TwoLayersFeatureSize(1, 0, 2))
                 .decorators(List.of(
                         new AlterGroundDecorator(rootedGround()),
-                        new BeehiveDecorator(0.05F)))
+                        new SafeBeehiveDecorator(0.05F)))
                 .ignoreVines()
                 .build();
     }

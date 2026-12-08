@@ -10,7 +10,7 @@
         "type": "minecraft:trunk_vine"
       },
       {
-        "type": "minecraft:beehive",
+        "type": "novamterram:safe_beehive",
         "probability": 0.05
       }
     ],

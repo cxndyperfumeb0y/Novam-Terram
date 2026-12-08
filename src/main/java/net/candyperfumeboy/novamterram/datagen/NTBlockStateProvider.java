@@ -195,6 +195,11 @@ public class NTBlockStateProvider extends BlockStateProvider {
         }
         crossBlock(NTBlocks.AUTUMN_CROCUS.get());
         crossBlock(NTBlocks.BRACKEN.get());
+        crossBlock(NTBlocks.GORSE.get());
+        crossBlock(NTBlocks.CALIFORNIA_POPPY.get());
+        crossBlock(NTBlocks.SAGEBRUSH.get());
+        crossBlock(NTBlocks.AGAVE.get());
+        crossBlock(NTBlocks.DRY_GRASS.get());
         crossBlock(NTBlocks.BROMELIAD.get());
         crossBlock(NTBlocks.BLUEBELL.get());
         crossBlock(NTBlocks.PURPLE_CONEFLOWER.get());

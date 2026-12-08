@@ -98,11 +98,17 @@ final class NTPlacedTerrain {
         register(context, GEOTHERMAL_VENT_PLACED, configured.getOrThrow(NTConfiguredFeatures.GEOTHERMAL_VENT_CONFIGURED),
                 onSurface(RarityFilter.onAverageOnceEvery(10)));
 
+        register(context, CHAPARRAL_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHAPARRAL_ROCK),
+                onSurface(RarityFilter.onAverageOnceEvery(7)));
+        register(context, HEATH_TOR_PLACED, configured.getOrThrow(NTConfiguredFeatures.HEATH_TOR),
+                List.of(RarityFilter.onAverageOnceEvery(12), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
+        register(context, HEATH_BOG_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.HEATH_BOG_POOL),
+                onSurface(RarityFilter.onAverageOnceEvery(9)));
         register(context, BLUE_BOULDER_FIELD_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_BOULDER_FIELD),
                 onSurface(RarityFilter.onAverageOnceEvery(14)));
         register(context, BLUE_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_POOL),
-                List.of(RarityFilter.onAverageOnceEvery(14), InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
+                onSurface(RarityFilter.onAverageOnceEvery(12)));
         register(context, HANGING_BLUE_LICHEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.HANGING_BLUE_LICHEN_COLUMN),
                 List.of(CountPlacement.of(14), InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),

@@ -135,6 +135,16 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> DIORITE_MAGICAL_ROCK      = registerKey("diorite_magical_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> DIORITE_ROCK_B            = registerKey("diorite_rock_b");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ANDEAN_SPIRE_KEY          = registerKey("andean_spire");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HEATH_SCRUB_PATCH          = registerKey("heath_scrub_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MANZANITA_TREE_KEY         = registerKey("manzanita_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CHAPARRAL_POPPY_FIELD      = registerKey("chaparral_poppy_field");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CHAPARRAL_SCRUB_PATCH      = registerKey("chaparral_scrub_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CHAPARRAL_SHRUB_KEY        = registerKey("chaparral_shrub");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CHAPARRAL_FLOWERS         = registerKey("chaparral_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HEATH_TOR                 = registerKey("heath_tor");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HEATH_BOG_POOL            = registerKey("heath_bog_pool");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HEATH_WILDFLOWERS         = registerKey("heath_wildflowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CHAPARRAL_ROCK            = registerKey("chaparral_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_BOULDER_FIELD         = registerKey("blue_boulder_field");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_POOL                  = registerKey("blue_pool");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HANGING_BLUE_LICHEN_COLUMN = registerKey("hanging_blue_lichen_column");
@@ -206,6 +216,8 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_FOREST_SELECTOR = registerKey("birch_forest_selector");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OLD_BIRCH_SELECTOR = registerKey("old_birch_selector");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_BIRCH_KEY             = registerKey("tall_birch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_SHORT_KEY            = registerKey("birch_short");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_GIANT_KEY            = registerKey("birch_giant");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHLAND_BIRCH_KEY         = registerKey("highland_birch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_SHRUB_KEY            = registerKey("birch_shrub");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVER_FOREST_FLOWERS_KEY  = registerKey("silver_forest_flowers");

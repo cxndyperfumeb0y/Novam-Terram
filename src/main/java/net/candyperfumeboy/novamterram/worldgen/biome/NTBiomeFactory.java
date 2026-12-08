@@ -231,7 +231,7 @@ public class NTBiomeFactory {
 
         // A golden dusty haze, a pale warm sky, dry gold-olive grass and foliage
         return biome(climate(true, 0.85f, 0.25f),
-                colors(0x4FA3B5, 0x1D3B44, 0xF0DCA8, 0x8DB6E6, 0xC4B456, 0xA6A83E)
+                colors(0x4FA3B5, 0x1D3B44, 0xF0DCA8, 0x8DB6E6, 0xD2A94B, 0xA6A83E)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_FOREST)),
                 spawns, gen);
     }
@@ -346,7 +346,6 @@ public class NTBiomeFactory {
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.SILVER_FOX_DEN_PLACED,   // before the trees, so it gets a clear spot
                 NTPlacedFeatures.BLUESPRUCE_TAIGA_PLACED_KEY,
-                NTPlacedFeatures.BLUE_SPIRE_PLACED,
                 NTPlacedFeatures.BLUE_SNAG_PLACED,
                 NTPlacedFeatures.BLUE_STUMP_PLACED,
                 NTPlacedFeatures.HANGING_BLUE_LICHEN_PLACED,
@@ -384,14 +383,19 @@ public class NTBiomeFactory {
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
+        // Open, windswept moorland: a few lone trees, gorse and bracken scrub, mossy boulders
+        add(gen, Decoration.LOCAL_MODIFICATIONS, MiscOverworldPlacements.FOREST_ROCK);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTPlacedFeatures.HEATH_DEAD_BUSH,
+                VegetationPlacements.TREES_PLAINS,
                 NTPlacedFeatures.HEATH_GRASS_PLAIN,
-                NTPlacedFeatures.HEATH_PUMPKIN);
+                NTPlacedFeatures.HEATH_SCRUB_PLACED);
         add(gen, Decoration.LAKES,
                 MiscOverworldPlacements.SPRING_WATER,
-                NTPlacedFeatures.HEATH_POND_PLACED);
+                NTPlacedFeatures.HEATH_POND_PLACED,
+                NTPlacedFeatures.HEATH_BOG_POOL_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.HEATH_TOR_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.HEATH_WILDFLOWERS_PLACED,
                 NTPlacedFeatures.HEATHER_PATCH_PLACED,
                 NTPlacedFeatures.HEATHER_PETALS_PLACED,
                 NTPlacedFeatures.LAVENDER_PATCH_PLACED,
@@ -590,81 +594,36 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 3, 1, 2); // a rare, lucky sighting
 
         return biome(climate(true, 0.6f, 0.6f),
-                colors(0x3F8FE4, 0x0A2A4A, 0xDCE4F0, 0x9DBFF0, 0x66AE45, 0x6DB83F)
+                colors(0x3F8FE4, 0x0A2A4A, 0xDCE4F0, 0x9DBFF0, 0x79C05A, 0x59AE30)
 
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_FLOWER_FOREST)),
-                spawns, gen);
-    }
-
-    private static Biome createBlackForest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        MobSpawnSettings.Builder spawns = baseSpawns();
-
-        add(gen, Decoration.VEGETAL_DECORATION,
-                VegetationPlacements.DARK_FOREST_VEGETATION,
-                VegetationPlacements.PATCH_GRASS_JUNGLE);
-
-        return biome(climate(true, 0.5f, 0.8f),
-                colors(0x1e2b21, 0x050505, 0x1a1a1a, 0x2d3436, 0x497949, 0x2b642b)
-                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_OLD_GROWTH_TAIGA)),
-                spawns, gen);
-    }
-
-    private static Biome createSilverBirchWetland(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        MobSpawnSettings.Builder spawns = baseSpawns();
-
-        add(gen, Decoration.VEGETAL_DECORATION,
-                VegetationPlacements.BIRCH_TALL,
-                VegetationPlacements.PATCH_WATERLILY);
-
-        return biome(climate(true, 0.6f, 0.9f),
-                colors(0x617b64, 0x1d2d30, 0xd9e5d6, 0x9eb3c2, 0x7fb083, 0x699e6d)
-                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_SWAMP)),
                 spawns, gen);
     }
 
     private static Biome createCoastalChaparral(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
-        BiomeDefaultFeatures.desertSpawns(spawns);
 
+        // Sun-baked coastal scrub: dense oak chaparral, sage and wildflowers on rolling hills above the sea,
+        // with bare granite outcrops and red, dry slopes where the ridges climb
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.CHAPARRAL_ROCK_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                VegetationPlacements.TREES_WINDSWEPT_HILLS,
+                NTPlacedFeatures.CHAPARRAL_SHRUB_PLACED,
+                NTPlacedFeatures.CHAPARRAL_OAK_PLACED,
+                NTPlacedFeatures.MANZANITA_PLACED,
+                NTPlacedFeatures.CHAPARRAL_SCRUB_PLACED,
+                NTPlacedFeatures.CHAPARRAL_POPPY_FIELD_PLACED,
+                VegetationPlacements.PATCH_GRASS_PLAIN,
+                NTPlacedFeatures.CHAPARRAL_FLOWERS_PLACED,
                 VegetationPlacements.PATCH_DEAD_BUSH_2);
 
-        return biome(climate(false, 1.2f, 0.0f),
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 10, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.ARMADILLO, 6, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 4, 1, 3);
+
+        return biome(climate(true, 0.95f, 0.25f),
                 colors(0x3196c9, 0x052d3d, 0xdbcc9f, 0x88bbff, 0x9d9f5a, 0x8c8f4a)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_BADLANDS)),
-                spawns, gen);
-    }
-
-    private static Biome createMangroveLagoon(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        MobSpawnSettings.Builder spawns = baseSpawns();
-
-        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.TROPICAL_FISH, 25, 8, 8);
-
-        add(gen, Decoration.VEGETAL_DECORATION, VegetationPlacements.TREES_MANGROVE);
-
-        return biome(climate(true, 0.9f, 0.9f),
-                colors(0x11ffcc, 0x053322, 0xb2f0e0, 0x75cdff, 0x56ee56, 0x3eb13e)
-                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_SWAMP)),
-                spawns, gen);
-    }
-
-    private static Biome createLarchForest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        MobSpawnSettings.Builder spawns = baseSpawns();
-        // Use your custom Larch feature if available, else standard Spruce
-
-        add(gen, Decoration.VEGETAL_DECORATION,
-                VegetationPlacements.TREES_GROVE,
-                VegetationPlacements.PATCH_GRASS_TAIGA);
-
-        return biome(climate(true, 0.1f, 0.4f),
-                colors(0x3d567a, 0x101a2b, 0xc9d1d9, 0x9fb6c2, 0x8da173, 0x7a8c63)
-                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_OLD_GROWTH_TAIGA)),
                 spawns, gen);
     }
 
@@ -728,19 +687,6 @@ public class NTBiomeFactory {
         return biome(climate(true, 0.8f, 1.0f),
                 colors(0x2f5a5a, 0x0c1a1a, 0x7ea3a3, 0x94b8b8, 0x4d8a5a, 0x3b7546)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_JUNGLE)),
-                spawns, gen);
-    }
-
-    private static Biome createCedarSlopes(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        MobSpawnSettings.Builder spawns = baseSpawns();
-
-        add(gen, Decoration.VEGETAL_DECORATION, VegetationPlacements.TREES_WINDSWEPT_HILLS);
-        add(gen, Decoration.UNDERGROUND_ORES, OrePlacements.ORE_EMERALD);
-
-        return biome(climate(true, 0.1f, 0.3f),
-                colors(0x3e567a, 0x101a2b, 0xc9d1d9, 0x9fb6c2, 0x6e8e7c, 0x5a7a67)
-                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_GROVE)),
                 spawns, gen);
     }
 

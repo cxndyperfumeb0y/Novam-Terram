@@ -1,0 +1,41 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:granite"
+          },
+          "weight": 60
+        },
+        {
+          "data": {
+            "Name": "minecraft:andesite"
+          },
+          "weight": 20
+        },
+        {
+          "data": {
+            "Name": "minecraft:cobblestone"
+          },
+          "weight": 12
+        },
+        {
+          "data": {
+            "Name": "minecraft:mossy_cobblestone"
+          },
+          "weight": 8
+        }
+      ]
+    },
+    "foundation": 3,
+    "lean": 1,
+    "max_height": 9,
+    "min_height": 4,
+    "radius_ratio": 0.32,
+    "satellites": 3,
+    "taper": 0.35
+  }
+}

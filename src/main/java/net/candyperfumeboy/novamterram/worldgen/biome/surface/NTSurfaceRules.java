@@ -164,6 +164,7 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.HEATH,         heath()),
                 forBiome(NTBiomes.AEGEAN,        aegean()),
                 forBiome(NTBiomes.MAQUIS,        maquis()),
+                forBiome(NTBiomes.COASTAL_CHAPARRAL, coastalChaparral()),
                 forBiome(NTBiomes.SAFFRON_GROVE, saffronGrove()),
                 forBiome(NTBiomes.AMBER_SANDS,   amberSands()),
                 forBiome(NTBiomes.CALDERA_GROTTO, calderaGrotto()),
@@ -244,8 +245,14 @@ public class NTSurfaceRules {
 
     // ---- Andean Hills: andesite peaks, patches of rooted dirt on the slopes -------------------
     private static RuleSource andeanHills() {
+        // The higher the ground, the barer it gets: grassland, then scree and stony pasture, then andesite, then snow caps
         return surface(sequence(
-                when(atOrAbove(170), ANDESITE),
+                when(atOrAbove(215), block(Blocks.SNOW_BLOCK)),
+                when(atOrAbove(175), sequence(when(noise(Noises.PATCH, 0.3), block(Blocks.TUFF)), ANDESITE)),
+                when(atOrAbove(135), sequence(
+                        when(noise(Noises.PATCH, 0.2), block(Blocks.GRAVEL)),
+                        when(noise(Noises.PATCH, 0.5), block(Blocks.COARSE_DIRT)),
+                        GRASS)),
                 when(noise(Noises.PATCH, 0.45), ROOTED_DIRT),
                 GRASS), DIRT);
     }
@@ -316,10 +323,14 @@ public class NTSurfaceRules {
 
     // ---- Heath: narrow mud tracks through coarse dirt and gravel moorland ---------------------
     private static RuleSource heath() {
+        // Churned moorland: mud tracks (like the paths herds wear), trampled coarse dirt along their edges,
+        // peaty patches and gravelly washes between the grass
         return landSurface(sequence(
-                when(noise(Noises.SWAMP,   -0.1, 0.1), MUD),   // thin winding lines
-                when(noise(Noises.SURFACE,  0.0), COARSE_DIRT),
-                when(noise(Noises.GRAVEL,   0.4), GRAVEL),
+                when(noise(Noises.SWAMP,   -0.07, 0.07), MUD),
+                when(noise(Noises.SWAMP,   -0.15, 0.15), COARSE_DIRT),
+                when(noise(Noises.PATCH,    0.5), ROOTED_DIRT),
+                when(noise(Noises.SURFACE,  0.3), COARSE_DIRT),
+                when(noise(Noises.GRAVEL,   0.45), GRAVEL),
                 GRASS), DIRT);
     }
 
@@ -341,6 +352,22 @@ public class NTSurfaceRules {
     }
 
     // ---- Maquis: scrubby hillside with rock outcrops on the driest ground ---------------------
+    private static RuleSource coastalChaparral() {
+        return landSurface(sequence(
+                // beach and shore: pale sand, a few pebbles
+                when(SurfaceRules.not(atOrAbove(66)), sequence(
+                        when(noise(Noises.PATCH, 0.6), GRAVEL),
+                        SAND)),
+                // high ridges: bare, dry, banded red-brown ground
+                when(atOrAbove(100), sequence(
+                        when(noise(Noises.SURFACE, 0.1, 0.45), TERRACOTTA),
+                        when(noise(Noises.SURFACE, 0.45), ORANGE_TERRACOTTA),
+                        COARSE_DIRT)),
+                // slopes and flats: dry scrubland with patches of baked earth
+                when(noise(Noises.SURFACE, 0.45), COARSE_DIRT),
+                when(noise(Noises.PATCH, 0.55), block(Blocks.RED_SAND)),
+                GRASS), DIRT);
+    }
     private static RuleSource maquis() {
         return landSurface(sequence(
                 when(noise(Noises.SURFACE,     0.3), COARSE_DIRT),

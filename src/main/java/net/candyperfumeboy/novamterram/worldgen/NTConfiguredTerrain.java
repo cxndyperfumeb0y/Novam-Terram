@@ -140,6 +140,21 @@ final class NTConfiguredTerrain {
                                         .setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z)))),
                         Direction.SOUTH, BlockPredicate.replaceable(), true));
         register(context, BLUE_ERRATIC, Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.STONE.defaultBlockState()));
+        // Chaparral outcrops: weathered granite and sandstone
+        register(context, CHAPARRAL_ROCK, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
+                PlacementUtils.inlinePlaced(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.GRANITE.defaultBlockState())),
+                PlacementUtils.inlinePlaced(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.GRANITE.defaultBlockState())),
+                PlacementUtils.inlinePlaced(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.SANDSTONE.defaultBlockState())))));
+        // Heath tors: low, weathered granite outcrops standing out of the moor, with a few boulders round the foot
+        register(context, HEATH_TOR, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        Blocks.GRANITE, 60, Blocks.ANDESITE, 20, Blocks.COBBLESTONE, 12, Blocks.MOSSY_COBBLESTONE, 8))
+                .height(4, 9).radius(0.32F).taper(0.35F).lean(1).foundation(3).satellites(3)
+                .build());
+        // Bog pools: dark peaty pools ringed with mud
+        // (delta feature, not Feature.LAKE: the lake feature reads biomes far past the chunk edge and can crash worldgen)
+        register(context, HEATH_BOG_POOL, Feature.DELTA_FEATURE,
+                new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.MUD.defaultBlockState(),
+                        UniformInt.of(2, 5), UniformInt.of(1, 2)));
         // Boulder fields: a loose scatter of stone and mossy boulders in one spot
         register(context, BLUE_BOULDER_FIELD, Feature.RANDOM_PATCH, new RandomPatchConfiguration(9, 8, 3,
                 PlacementUtils.inlinePlaced(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
@@ -148,9 +163,9 @@ final class NTConfiguredTerrain {
                         PlacementUtils.inlinePlaced(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.MOSSY_COBBLESTONE.defaultBlockState())),
                         PlacementUtils.inlinePlaced(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.ANDESITE.defaultBlockState())))))));
         // Pools: small clear spring-fed ponds with mossy banks
-        register(context, BLUE_POOL, Feature.LAKE, new net.minecraft.world.level.levelgen.feature.LakeFeature.Configuration(
-                BlockStateProvider.simple(Blocks.WATER.defaultBlockState()),
-                BlockStateProvider.simple(NTBlocks.BLUE_MOSS_BLOCK.get().defaultBlockState())));
+        register(context, BLUE_POOL, Feature.DELTA_FEATURE,
+                new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), NTBlocks.BLUE_MOSS_BLOCK.get().defaultBlockState(),
+                        UniformInt.of(2, 5), UniformInt.of(1, 2)));
         // Lichen strands, 1 to 4 long, hanging down
         register(context, HANGING_BLUE_LICHEN_COLUMN, Feature.BLOCK_COLUMN, new BlockColumnConfiguration(
                 List.of(BlockColumnConfiguration.layer(UniformInt.of(1, 4), BlockStateProvider.simple(NTBlocks.HANGING_BLUE_LICHEN.get()))),

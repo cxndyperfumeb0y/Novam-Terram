@@ -4,6 +4,7 @@ import net.candyperfumeboy.novamterram.NovamTerram;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -14,6 +15,13 @@ public class NTTreePlacers {
 
     public static final DeferredRegister<FoliagePlacerType<?>> FOLIAGE_PLACERS =
             DeferredRegister.create(Registries.FOLIAGE_PLACER_TYPE, NovamTerram.MOD_ID);
+
+    public static final DeferredRegister<TreeDecoratorType<?>> DECORATORS =
+            DeferredRegister.create(Registries.TREE_DECORATOR_TYPE, NovamTerram.MOD_ID);
+
+    // A bee-nest decorator that cannot crash on trees with no logs
+    public static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<SafeBeehiveDecorator>> SAFE_BEEHIVE =
+            DECORATORS.register("safe_beehive", () -> new TreeDecoratorType<>(SafeBeehiveDecorator.CODEC));
 
     // --- TRUNKS ---
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<CypressTrunkPlacer>> CYPRESS_TRUNK_PLACER =
@@ -60,4 +68,5 @@ public class NTTreePlacers {
     public static void register(IEventBus eventBus) {
         TRUNK_PLACERS.register(eventBus);
         FOLIAGE_PLACERS.register(eventBus);
+        DECORATORS.register(eventBus);
     }}

@@ -14,14 +14,6 @@ public class NTTerrablender {
                 Config.OVERWORLD_REGION_WEIGHT.get()
         ));
 
-
-
-        // Sub-biome — Mirror Mire (rare frozen frost pockets inside Blue Grove zones)
-        // Low weight (3) makes it rare by construction — only ~7% of world bands
-        Regions.register(new NTSubBiomeRegion(
-                ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "subbiomes"),
-                Config.SUB_REGION_WEIGHT.get()
-        ));
     }
 }
 

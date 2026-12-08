@@ -59,6 +59,26 @@ final class NTPlacedTrees {
                 nearby(BlockTags.LEAVES, 0, 3, 9), nearby(BlockTags.LEAVES, 0, -3, 9))));
     }
 
+    /** For broad-crowned trees (almond, pistachio, cypress groves): keeps well clear of other trunks and wide canopies. */
+    static PlacementModifier spacedWide() {
+        List<BlockPredicate> blocked = new ArrayList<>();
+        int[][] ring = {{3,0},{-3,0},{0,3},{0,-3},{3,3},{-3,-3},{3,-3},{-3,3},{2,2},{-2,-2},{2,-2},{-2,2},{4,0},{-4,0},{0,4},{0,-4}};
+        for (int[] r : ring) {
+            blocked.add(nearby(BlockTags.LOGS, r[0], r[1]));
+            blocked.add(nearby(BlockTags.LEAVES, r[0], r[1], 3));
+            blocked.add(nearby(BlockTags.LEAVES, r[0], r[1], 5));
+        }
+        blocked.add(nearby(BlockTags.LEAVES, 0, 0, 3));
+        blocked.add(nearby(BlockTags.LEAVES, 0, 0, 5));
+        return BlockPredicateFilter.forPredicate(BlockPredicate.not(BlockPredicate.anyOf(blocked)));
+    }
+
+    private static List<PlacementModifier> wideSpacedDryGround(PlacementModifier howOften) {
+        List<PlacementModifier> all = new ArrayList<>(onDryGround(howOften));
+        all.add(all.size() - 1, spacedWide());   // before the biome filter
+        return all;
+    }
+
     private static BlockPredicate nearby(net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> tag, int dx, int dz) {
         return nearby(tag, dx, dz, 1);
     }
@@ -107,10 +127,12 @@ final class NTPlacedTrees {
                 forestTrees(NoiseBasedCountPlacement.of(6, 160.0D, 0.25D)));
 
         register(context, MEGA_BLUE_SPRUCE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MEGA_BLUE_SELECTOR_KEY),
-                onDryGround(PlacementUtils.countExtra(0, 0.2f, 1)));   // a rare giant, about one every five chunks
+                spacedDryGround(PlacementUtils.countExtra(2, 0.25f, 1)));   // old-growth giants, a couple per chunk, never inside another tree
 
-        register(context, BLUESPRUCE_TAIGA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BLUESPRUCE_TAIGA_KEY),
-                VegetationPlacements.treePlacement(NoiseBasedCountPlacement.of(10, 100.0D, 0.1D), NTBlocks.BLUE_SPRUCE.sapling.get()));   // loose stands with open clearings
+        List<PlacementModifier> blueTaiga = new ArrayList<>(VegetationPlacements.treePlacement(
+                NoiseBasedCountPlacement.of(14, 100.0D, 0.2D), NTBlocks.BLUE_SPRUCE.sapling.get()));   // stands with clearings
+        blueTaiga.add(blueTaiga.size() - 1, spaced());                                                // no trees inside each other
+        register(context, BLUESPRUCE_TAIGA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BLUESPRUCE_TAIGA_KEY), blueTaiga);
 
         // Aspens grow in their own stands (noise-driven, about 40 blocks across) instead of scattered through the spruces,
         // and never where another tree's trunk or canopy is in the way.
@@ -141,14 +163,14 @@ final class NTPlacedTrees {
 
         // Saffron Grove groves: slim cypress columns and old olives, in loose stands rather than scattered singly
         register(context, SAFFRON_CYPRESS_PLACED, configured.getOrThrow(NTConfiguredFeatures.CYPRESS_TREE_CONFIGURED),
-                spacedDryGround(NoiseThresholdCountPlacement.of(0.4D, 0, 1)));
+                wideSpacedDryGround(NoiseThresholdCountPlacement.of(0.4D, 0, 1)));
         register(context, SAFFRON_OLIVE_PLACED, configured.getOrThrow(NTConfiguredFeatures.OLIVE_TREE_KEY),
                 spacedDryGround(NoiseThresholdCountPlacement.of(0.3D, 0, 1)));
 
         register(context, SAFFRON_ALMOND_PLACED, configured.getOrThrow(NTConfiguredFeatures.ALMOND_TREE_KEY),
-                spacedDryGround(NoiseThresholdCountPlacement.of(0.1D, 0, 2)));
+                wideSpacedDryGround(NoiseThresholdCountPlacement.of(0.1D, 0, 2)));
         register(context, SAFFRON_PISTACHIO_PLACED, configured.getOrThrow(NTConfiguredFeatures.PISTACHIO_TREE_KEY),
-                spacedDryGround(NoiseThresholdCountPlacement.of(-0.1D, 0, 1)));
+                wideSpacedDryGround(NoiseThresholdCountPlacement.of(-0.1D, 0, 1)));
 
         register(context, MIRROR_MIRE_TREES, configured.getOrThrow(NTConfiguredFeatures.MIRROR_MIRE_TREE_SELECTOR),
                 List.of(RarityFilter.onAverageOnceEvery(8), InSquarePlacement.spread(),
@@ -269,6 +291,13 @@ final class NTPlacedTrees {
         register(context, OLIVE_TREE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.OLIVE_TREE_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(6)));
 
+        // Chaparral: dense scrub in patches with open ground between, and a few lone oaks
+        register(context, CHAPARRAL_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHAPARRAL_SHRUB_KEY),
+                onDryGround(NoiseBasedCountPlacement.of(14, 80.0D, 0.15D)));
+        register(context, MANZANITA_PLACED, configured.getOrThrow(NTConfiguredFeatures.MANZANITA_TREE_KEY),
+                spacedDryGround(PlacementUtils.countExtra(0, 0.25f, 1)));
+        register(context, CHAPARRAL_OAK_PLACED, configured.getOrThrow(TreeFeatures.OAK),
+                spacedDryGround(PlacementUtils.countExtra(0, 0.1f, 1)));
         register(context, MAQUIS_SHRUB_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MAQUIS_SHRUB_KEY),
                 onDryGround(PlacementUtils.countExtra(6, 0.1f, 1)));
 

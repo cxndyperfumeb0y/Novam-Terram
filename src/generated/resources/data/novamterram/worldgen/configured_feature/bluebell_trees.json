@@ -26,13 +26,6 @@
           "feature": "minecraft:birch_bees_002",
           "placement": []
         }
-      },
-      {
-        "chance": 0.08,
-        "feature": {
-          "feature": "novamterram:paulownia_tree",
-          "placement": []
-        }
       }
     ]
   }

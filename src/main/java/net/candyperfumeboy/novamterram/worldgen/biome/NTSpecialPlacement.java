@@ -34,6 +34,16 @@ public final class NTSpecialPlacement {
     private static final float TROPICAL_MIN_HUMIDITY = 0.15F;  // raise for rarer wet islands (the gap to the dry islands is humidity -0.17 to 0.15)
     private static final float CLOUD_MIN_LIFT = 0.40F;          // the highland core; the Caldera Grotto is the ring below it
 
+    // ---- Andean Hills: warm, inland, uneven ground becomes big rolling highlands (terrain: andean_boost.json) ----
+    private static final float ANDEAN_T_MIN = 0.22F, ANDEAN_T_MAX = 0.55F;
+    private static final float ANDEAN_C_MIN = 0.20F;
+    private static final float ANDEAN_E_MAX = -0.20F;
+
+    // ---- Coastal Chaparral: warm, dry-ish coast and near-coast (terrain: coastal_chaparral_boost.json) ----
+    private static final float CHAP_T_MIN = 0.4F, CHAP_T_MAX = 1.0F;   // warm and hot coasts only
+    private static final float CHAP_H_MAX = 0.02F;
+    private static final float CHAP_C_MIN = -0.12F, CHAP_C_MAX = -0.04F;   // a narrow strip right beside the ocean
+
     // ---- Blue Grove (a narrow cold, slightly humid pocket) ----
     private static final float GROVE_T_MIN = -0.45F, GROVE_T_MAX = -0.12F;
     private static final float GROVE_H_MIN =  0.02F, GROVE_H_MAX =  0.30F;   // stays well clear of the Autumnal Taiga (humidity 0.37 and up)
@@ -94,6 +104,16 @@ public final class NTSpecialPlacement {
             if (!(dry || wet) || !Config.ENABLE_AEGEAN.get()) return null;
             boolean maquis = lift >= ISLAND_CENTRE_LIFT && h >= MAQUIS_MIN_HUMIDITY && Config.ENABLE_MAQUIS.get();
             return maquis ? NTBiomes.MAQUIS : NTBiomes.AEGEAN;
+        }
+
+        if (Config.ENABLE_ANDEAN_HILLS.get() && c >= ANDEAN_C_MIN && e <= ANDEAN_E_MAX
+                && t >= ANDEAN_T_MIN && t <= ANDEAN_T_MAX) {
+            return NTBiomes.ANDEAN_HILLS;
+        }
+
+        if (Config.ENABLE_COASTAL_CHAPARRAL.get() && c >= CHAP_C_MIN && c <= CHAP_C_MAX
+                && t >= CHAP_T_MIN && t <= CHAP_T_MAX && h <= CHAP_H_MAX) {
+            return NTBiomes.COASTAL_CHAPARRAL;
         }
 
         if (!Config.ENABLE_BLUE_GROVE.get()) return null; // no grove means no mire either

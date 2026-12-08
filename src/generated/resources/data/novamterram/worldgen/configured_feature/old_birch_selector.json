@@ -2,7 +2,7 @@
   "type": "minecraft:random_selector",
   "config": {
     "default": {
-      "feature": "minecraft:super_birch_bees_0002",
+      "feature": "novamterram:birch_giant",
       "placement": []
     },
     "features": [

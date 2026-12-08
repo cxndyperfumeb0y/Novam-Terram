@@ -160,6 +160,12 @@ public class NTBlocks {
     public static final DeferredBlock<Block> BLEEDING_HEART = flower("bleeding_heart", MobEffects.REGENERATION, Blocks.DANDELION);
     public static final DeferredBlock<Block> IRIS = registerBlock("iris",
             () -> new TallFlowerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PEONY).noCollission().instabreak()));
+    public static final DeferredBlock<Block> GORSE = flower("gorse", MobEffects.SATURATION, Blocks.FERN);
+    // ---- Coastal Chaparral flora ----
+    public static final DeferredBlock<Block> CALIFORNIA_POPPY = flower("california_poppy", MobEffects.REGENERATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> SAGEBRUSH = flower("sagebrush", MobEffects.SATURATION, Blocks.FERN);
+    public static final DeferredBlock<Block> AGAVE = flower("agave", MobEffects.SATURATION, Blocks.FERN);
+    public static final DeferredBlock<Block> DRY_GRASS = flower("dry_grass", MobEffects.SATURATION, Blocks.FERN);
     // ---- Blue Grove flora ----
     public static final DeferredBlock<Block> BLUE_MOSS_BLOCK = registerBlock("blue_moss_block",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).mapColor(MapColor.COLOR_LIGHT_BLUE)));

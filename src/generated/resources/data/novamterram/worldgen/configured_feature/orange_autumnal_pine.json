@@ -32,7 +32,7 @@
         }
       },
       {
-        "type": "minecraft:beehive",
+        "type": "novamterram:safe_beehive",
         "probability": 0.05
       }
     ],

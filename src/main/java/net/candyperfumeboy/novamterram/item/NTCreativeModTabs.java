@@ -211,6 +211,11 @@ public class NTCreativeModTabs {
                         output.accept(NTItems.PISTACHIO.get());
                         output.accept(NTBlocks.AUTUMN_CROCUS.get());
                         output.accept(NTBlocks.BRACKEN.get());
+                        output.accept(NTBlocks.GORSE.get());
+                        output.accept(NTBlocks.CALIFORNIA_POPPY.get());
+                        output.accept(NTBlocks.SAGEBRUSH.get());
+                        output.accept(NTBlocks.AGAVE.get());
+                        output.accept(NTBlocks.DRY_GRASS.get());
                         output.accept(NTBlocks.BROMELIAD.get());
                         output.accept(NTBlocks.SILVER_SAGE.get());
                         output.accept(NTBlocks.IRIS.get());

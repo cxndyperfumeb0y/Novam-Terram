@@ -116,6 +116,14 @@ final class NTPlacedPlants {
         register(context, AEGEAN_SUGAR_CANE, configured.getOrThrow(VegetationFeatures.PATCH_SUGAR_CANE),
                 onSurface(CountPlacement.of(10)));
 
+        register(context, HEATH_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.HEATH_SCRUB_PATCH),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, CHAPARRAL_POPPY_FIELD_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHAPARRAL_POPPY_FIELD),
+                onGround(RarityFilter.onAverageOnceEvery(7)));
+        register(context, CHAPARRAL_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHAPARRAL_SCRUB_PATCH),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, CHAPARRAL_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHAPARRAL_FLOWERS),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
         register(context, MAQUIS_SUNFLOWER, configured.getOrThrow(VegetationFeatures.PATCH_SUNFLOWER),
                 onSurface(RarityFilter.onAverageOnceEvery(8)));
 
@@ -208,6 +216,9 @@ final class NTPlacedPlants {
 
         register(context, ALLIUM_PATCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.ALLIUM_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(8)));
+
+        register(context, HEATH_WILDFLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.HEATH_WILDFLOWERS),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
 
         register(context, HEATHER_PATCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.HEATHER_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(4)));
