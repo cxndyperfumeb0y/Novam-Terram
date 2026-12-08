@@ -2,20 +2,10 @@
   "feature": "novamterram:bluespruce_taiga",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:weighted_list",
-        "distribution": [
-          {
-            "data": 4,
-            "weight": 9
-          },
-          {
-            "data": 5,
-            "weight": 1
-          }
-        ]
-      }
+      "type": "minecraft:noise_based_count",
+      "noise_factor": 100.0,
+      "noise_offset": 0.1,
+      "noise_to_count_ratio": 10
     },
     {
       "type": "minecraft:in_square"

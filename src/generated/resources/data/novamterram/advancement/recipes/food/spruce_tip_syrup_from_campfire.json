@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spruce_tip_syrup_sap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:spruce_sap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:spruce_tip_syrup_from_campfire"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spruce_tip_syrup_sap"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:spruce_tip_syrup_from_campfire"
+    ]
+  }
+}

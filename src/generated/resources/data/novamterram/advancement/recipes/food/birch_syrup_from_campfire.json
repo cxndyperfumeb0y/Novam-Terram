@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_birch_syrup_sap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:birch_sap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:birch_syrup_from_campfire"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_birch_syrup_sap"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:birch_syrup_from_campfire"
+    ]
+  }
+}

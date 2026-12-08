@@ -2,6 +2,9 @@
   "values": {
     "novamterram:lignite_coal": {
       "burn_time": 1200
+    },
+    "novamterram:spruce_cone": {
+      "burn_time": 300
     }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "novamterram:mega_blue_spruce",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:mega_blue_spruce",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:mega_blue_elder",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:mega_blue_stout",
+        "placement": []
+      }
+    ]
+  }
+}

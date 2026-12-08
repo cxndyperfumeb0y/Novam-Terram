@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "novamterram:birch_sap"
+  },
+  "result": {
+    "count": 1,
+    "id": "novamterram:birch_syrup"
+  }
+}
