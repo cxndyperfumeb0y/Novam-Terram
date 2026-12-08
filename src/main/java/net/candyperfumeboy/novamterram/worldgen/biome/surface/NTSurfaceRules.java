@@ -58,6 +58,7 @@ public class NTSurfaceRules {
 
     private static final RuleSource LIMESTONE     = block(NTBlocks.LIMESTONE.rock.get());
     private static final RuleSource OLIVINE_SAND     = block(NTBlocks.OLIVINE_SAND.get());
+    private static final RuleSource BLUE_MOSS       = block(NTBlocks.BLUE_MOSS_BLOCK.get());
     private static final RuleSource SAFFRON_MOSS     = block(NTBlocks.SAFFRON_MOSS.get());
     private static final RuleSource AMBER_SAND       = block(NTBlocks.AMBER_SAND.get());
     private static final RuleSource AMBER_SANDSTONE  = block(NTBlocks.AMBER_SANDSTONE.get());
@@ -235,7 +236,9 @@ public class NTSurfaceRules {
                         when(noise(Noises.POWDER_SNOW, 0.35), SNOW_BLOCK),
                         BLUE_PODZOL)),
                 when(noise(Noises.SURFACE, 0.0), BLUE_PODZOL),
+                when(noise(Noises.PATCH,   0.45), BLUE_MOSS),        // mossy hollows
                 when(noise(Noises.PATCH,   0.3), COARSE_DIRT),
+                when(noise(Noises.NETHERRACK, 0.5), sequence(when(noise(Noises.POWDER_SNOW, 0.2), SNOW_BLOCK), BLUE_PODZOL)),   // frosted flats
                 GRASS), DIRT);
     }
 

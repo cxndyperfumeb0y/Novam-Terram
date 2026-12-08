@@ -59,7 +59,7 @@ public class MapleTrunkPlacer extends TrunkPlacer {
             int length = 3 + random.nextInt(2);
             BlockPos end = origin.above(forkY);
             for (int k = 1; k <= length; k++) {
-                int yy = forkY + (k + 1) / 2;
+                int yy = forkY + k;
                 int x = d[0] * k;
                 int z = d[1] * k;
                 Direction.Axis axis = d[0] != 0 && (d[1] == 0 || (k & 1) == 0) ? Direction.Axis.X : Direction.Axis.Z;

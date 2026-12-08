@@ -24,7 +24,8 @@ public class NTDataMapProvider extends DataMapProvider {
         // FURNACE FUELS
         // ==========================================
         this.builder(NeoForgeDataMaps.FURNACE_FUELS)
-                .add(NTItems.LIGNITE_COAL.getId(), new FurnaceFuel(1200), false);
+                .add(NTItems.LIGNITE_COAL.getId(), new FurnaceFuel(1200), false)
+                .add(NTItems.SPRUCE_CONE.getId(), new FurnaceFuel(300), false);
 
         // ==========================================
         // COMPOSTABLES
@@ -87,6 +88,15 @@ public class NTDataMapProvider extends DataMapProvider {
         composters.add(NTBlocks.GOLDENROD.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.SAFFRON_CROCUS.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.POMEGRANATE_SHRUB.getId(), new Compostable(0.5F), false);
+        composters.add(NTBlocks.BLUEBERRY_BUSH.getId(), new Compostable(0.5F), false);
+        composters.add(NTItems.BLUEBERRY.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.BLUE_MOSS_BLOCK.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.HANGING_BLUE_LICHEN.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.BLUE_LICHEN.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.GLACIER_LILY.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.FROSTBELL.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.FROST_FERN.getId(), new Compostable(0.5F), false);
+        composters.add(NTBlocks.FROST_LUPINE.getId(), new Compostable(0.65F), false);
         composters.add(NTItems.POMEGRANATE.getId(), new Compostable(0.5F), false);
         composters.add(NTItems.ALMOND.getId(), new Compostable(0.3F), false);
         composters.add(NTItems.PISTACHIO.getId(), new Compostable(0.3F), false);

@@ -180,6 +180,14 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.GOLDENROD.get());
         dropSelf(NTBlocks.SAFFRON_CROCUS.get());
         dropSelf(NTBlocks.POMEGRANATE_SHRUB.get());
+        dropSelf(NTBlocks.BLUE_MOSS_BLOCK.get());
+        dropSelf(NTBlocks.BLUE_LICHEN.get());
+        dropSelf(NTBlocks.HANGING_BLUE_LICHEN.get());
+        dropSelf(NTBlocks.GLACIER_LILY.get());
+        dropSelf(NTBlocks.FROSTBELL.get());
+        dropSelf(NTBlocks.FROST_FERN.get());
+        dropSelf(NTBlocks.BLUEBERRY_BUSH.get());
+        add(NTBlocks.FROST_LUPINE.get(), block -> createDoublePlantWithSeedDrops(block, block));
         dropSelf(NTBlocks.CHANTERELLE.get());
         dropSelf(NTBlocks.MAPLE_SPOUT.get());
         dropSelf(NTBlocks.MAPLE_SYRUP_BLOCK.get());

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-07T18:01:23.6209132	Loot Tables
+// 1.21.1	2026-12-08T12:38:50.0214357	Loot Tables
 bebf839de0f0288f30853cc11fcb8c0f7ea91545 data/novamterram/loot_table/blocks/almond_button.json
 bc7ba07df1066f8027d25e4b7a396ce53906ebd3 data/novamterram/loot_table/blocks/almond_door.json
 40422dbf97ac14929fa1e8daf982cafb8c8fc564 data/novamterram/loot_table/blocks/almond_fence.json
@@ -61,6 +61,9 @@ e4fcdc5e3c43f252de0988527f9a3020c41b1d00 data/novamterram/loot_table/blocks/bals
 9fb8b178cbfc457e73ca5dc4b64291b386a84230 data/novamterram/loot_table/blocks/bleeding_heart.json
 a451af9a07535169da0132494d017ed6b1088ce9 data/novamterram/loot_table/blocks/bluebell.json
 d0d7fb324d294501a4ec9a4ea6869acb4ddb2f52 data/novamterram/loot_table/blocks/bluebell_cluster.json
+3d06ad5a84cd0bbb88bff4603c509cf2405b31cb data/novamterram/loot_table/blocks/blueberry_bush.json
+08f5fdbb621ca63a546a4b85af1f405ae2f5a58d data/novamterram/loot_table/blocks/blue_lichen.json
+79957221415cf5fd89dfc0f6b264e1d90d37c373 data/novamterram/loot_table/blocks/blue_moss_block.json
 5d6c2edf2c4b18728c051982b29ad67850b0b56b data/novamterram/loot_table/blocks/blue_podzol.json
 ca49dc735595a1157dd39a0fcbd8d0cf4ee1b20b data/novamterram/loot_table/blocks/blue_spruce_button.json
 34d71a824bd23278fc6015ee9bcfa0f83c4a3bb4 data/novamterram/loot_table/blocks/blue_spruce_door.json
@@ -130,6 +133,10 @@ a3f6a7192e21cebc3b8f028726bbac7166da4a96 data/novamterram/loot_table/blocks/deep
 3ba7eacaff5ebe576eaccd0fe855a9044ed50498 data/novamterram/loot_table/blocks/deepslate_lignite_ore.json
 978e028bc5b316eb0066387dc5250dff20248ac5 data/novamterram/loot_table/blocks/deepslate_opal_ore.json
 09c4bc8bc51b3271dd387beadb54d8d9a83d40af data/novamterram/loot_table/blocks/deepslate_rhodochrosite_ore.json
+f925465bc66a51cf4a8c7620d9ec9fad22b5f3bf data/novamterram/loot_table/blocks/frostbell.json
+7550e82542e44f45b026d39a6db12bf247ac9b94 data/novamterram/loot_table/blocks/frost_fern.json
+eea95b6c7f8edc88a284e8870d8416b26a7579a4 data/novamterram/loot_table/blocks/frost_lupine.json
+a96e46bedddd4e7e275813268d49694cc4658dd5 data/novamterram/loot_table/blocks/glacier_lily.json
 52cde53c97d736211fe23f53a8db29e51e225d07 data/novamterram/loot_table/blocks/gneiss.json
 799b54a6d4d056d6bc0441d3d4fbd86fe0f13686 data/novamterram/loot_table/blocks/gneiss_bricks.json
 8d69824b94fa97b2338602c0c00e88b1fbb8bcde data/novamterram/loot_table/blocks/gneiss_brick_slab.json
@@ -146,6 +153,7 @@ b10cd6095d72f3074ea22ff388a9fc520c2f881d data/novamterram/loot_table/blocks/gnei
 b85dfe365b4c0dce190838c4bc54ba8d4c54f44d data/novamterram/loot_table/blocks/gneiss_wall.json
 f729a0beb42bb8ce5419f14401faf847193e297e data/novamterram/loot_table/blocks/goldenrod.json
 dceb1dcf04f32feaf99d905b64ea9ba52e8569bd data/novamterram/loot_table/blocks/golden_aspen_leaves.json
+e2f7a91774518247f141e65c4641859fb3e5dda8 data/novamterram/loot_table/blocks/hanging_blue_lichen.json
 2799286630d37cd6f8270a8332e6774551de8815 data/novamterram/loot_table/blocks/heather.json
 5b75bfb9f668146ce7cd5bbefd8b41fa1cc1f23d data/novamterram/loot_table/blocks/heather_petals.json
 41b00d1063efaf364615febe97a2ff06824a86b2 data/novamterram/loot_table/blocks/hickory_button.json

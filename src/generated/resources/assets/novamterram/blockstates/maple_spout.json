@@ -1,63 +1,123 @@
 {
   "variants": {
-    "facing=east,sap=0": {
+    "bucket=false,facing=east,sap=0": {
       "model": "novamterram:block/maple_spout",
       "y": 90
     },
-    "facing=east,sap=1": {
+    "bucket=false,facing=east,sap=1": {
       "model": "novamterram:block/maple_spout",
       "y": 90
     },
-    "facing=east,sap=2": {
+    "bucket=false,facing=east,sap=2": {
       "model": "novamterram:block/maple_spout",
       "y": 90
     },
-    "facing=east,sap=3": {
-      "model": "novamterram:block/maple_spout_full",
+    "bucket=false,facing=east,sap=3": {
+      "model": "novamterram:block/maple_spout",
       "y": 90
     },
-    "facing=north,sap=0": {
+    "bucket=false,facing=north,sap=0": {
       "model": "novamterram:block/maple_spout"
     },
-    "facing=north,sap=1": {
+    "bucket=false,facing=north,sap=1": {
       "model": "novamterram:block/maple_spout"
     },
-    "facing=north,sap=2": {
+    "bucket=false,facing=north,sap=2": {
       "model": "novamterram:block/maple_spout"
     },
-    "facing=north,sap=3": {
-      "model": "novamterram:block/maple_spout_full"
+    "bucket=false,facing=north,sap=3": {
+      "model": "novamterram:block/maple_spout"
     },
-    "facing=south,sap=0": {
+    "bucket=false,facing=south,sap=0": {
       "model": "novamterram:block/maple_spout",
       "y": 180
     },
-    "facing=south,sap=1": {
+    "bucket=false,facing=south,sap=1": {
       "model": "novamterram:block/maple_spout",
       "y": 180
     },
-    "facing=south,sap=2": {
+    "bucket=false,facing=south,sap=2": {
       "model": "novamterram:block/maple_spout",
       "y": 180
     },
-    "facing=south,sap=3": {
-      "model": "novamterram:block/maple_spout_full",
+    "bucket=false,facing=south,sap=3": {
+      "model": "novamterram:block/maple_spout",
       "y": 180
     },
-    "facing=west,sap=0": {
+    "bucket=false,facing=west,sap=0": {
       "model": "novamterram:block/maple_spout",
       "y": 270
     },
-    "facing=west,sap=1": {
+    "bucket=false,facing=west,sap=1": {
       "model": "novamterram:block/maple_spout",
       "y": 270
     },
-    "facing=west,sap=2": {
+    "bucket=false,facing=west,sap=2": {
       "model": "novamterram:block/maple_spout",
       "y": 270
     },
-    "facing=west,sap=3": {
-      "model": "novamterram:block/maple_spout_full",
+    "bucket=false,facing=west,sap=3": {
+      "model": "novamterram:block/maple_spout",
+      "y": 270
+    },
+    "bucket=true,facing=east,sap=0": {
+      "model": "novamterram:block/maple_spout_bucket_0",
+      "y": 90
+    },
+    "bucket=true,facing=east,sap=1": {
+      "model": "novamterram:block/maple_spout_bucket_1",
+      "y": 90
+    },
+    "bucket=true,facing=east,sap=2": {
+      "model": "novamterram:block/maple_spout_bucket_2",
+      "y": 90
+    },
+    "bucket=true,facing=east,sap=3": {
+      "model": "novamterram:block/maple_spout_bucket_3",
+      "y": 90
+    },
+    "bucket=true,facing=north,sap=0": {
+      "model": "novamterram:block/maple_spout_bucket_0"
+    },
+    "bucket=true,facing=north,sap=1": {
+      "model": "novamterram:block/maple_spout_bucket_1"
+    },
+    "bucket=true,facing=north,sap=2": {
+      "model": "novamterram:block/maple_spout_bucket_2"
+    },
+    "bucket=true,facing=north,sap=3": {
+      "model": "novamterram:block/maple_spout_bucket_3"
+    },
+    "bucket=true,facing=south,sap=0": {
+      "model": "novamterram:block/maple_spout_bucket_0",
+      "y": 180
+    },
+    "bucket=true,facing=south,sap=1": {
+      "model": "novamterram:block/maple_spout_bucket_1",
+      "y": 180
+    },
+    "bucket=true,facing=south,sap=2": {
+      "model": "novamterram:block/maple_spout_bucket_2",
+      "y": 180
+    },
+    "bucket=true,facing=south,sap=3": {
+      "model": "novamterram:block/maple_spout_bucket_3",
+      "y": 180
+    },
+    "bucket=true,facing=west,sap=0": {
+      "model": "novamterram:block/maple_spout_bucket_0",
+      "y": 270
+    },
+    "bucket=true,facing=west,sap=1": {
+      "model": "novamterram:block/maple_spout_bucket_1",
+      "y": 270
+    },
+    "bucket=true,facing=west,sap=2": {
+      "model": "novamterram:block/maple_spout_bucket_2",
+      "y": 270
+    },
+    "bucket=true,facing=west,sap=3": {
+      "model": "novamterram:block/maple_spout_bucket_3",
       "y": 270
     }
   }

@@ -128,7 +128,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         // --- SAND & DIRT ---
         tag(BlockTags.SAND).add(NTBlocks.OLIVINE_SAND.get(), NTBlocks.AMBER_SAND.get(), NTBlocks.WHITE_SAND.get());
         tag(BlockTags.CAMEL_SAND_STEP_SOUND_BLOCKS).add(NTBlocks.OLIVINE_SAND.get(), NTBlocks.AMBER_SAND.get(), NTBlocks.WHITE_SAND.get());
-        tag(BlockTags.DIRT).add(NTBlocks.BLUE_PODZOL.get(), NTBlocks.SAFFRON_MOSS.get());
+        tag(BlockTags.DIRT).add(NTBlocks.BLUE_PODZOL.get(), NTBlocks.SAFFRON_MOSS.get(), NTBlocks.BLUE_MOSS_BLOCK.get());
 
         // --- INFRASTRUCTURE ---
         tag(BlockTags.WALLS).add(NTBlocks.OLIVINE_SANDSTONE_WALL.get(), NTBlocks.AMBER_SANDSTONE_WALL.get(), NTBlocks.WHITE_SANDSTONE_WALL.get());
@@ -141,8 +141,9 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(Tags.Blocks.STORAGE_BLOCKS).add(NTBlocks.OPAL_BLOCK.get(), NTBlocks.IOLITE_BLOCK.get(), NTBlocks.KYANITE_BLOCK.get(), NTBlocks.JADEITE_BLOCK.get(), NTBlocks.RHODOCHROSITE_BLOCK.get(), NTBlocks.LIGNITE_BLOCK.get());
 
         // --- FLORA ---
-        tag(BlockTags.SMALL_FLOWERS).add(NTBlocks.HEATHER.get(), NTBlocks.PURPLE_BLUEBELL.get(), NTBlocks.BLUEBELL.get(), NTBlocks.LAVENDER.get(), NTBlocks.ASTER.get(), NTBlocks.THISTLE.get(), NTBlocks.GOLDENROD.get(), NTBlocks.AUTUMN_CROCUS.get(), NTBlocks.SAFFRON_CROCUS.get(), NTBlocks.BROMELIAD.get(), NTBlocks.TRILLIUM.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.PURPLE_CONEFLOWER.get(), NTBlocks.WILD_COLUMBINE.get(), NTBlocks.CARDINAL_FLOWER.get());
-        tag(BlockTags.TALL_FLOWERS).add(NTBlocks.IRIS.get());
+        tag(BlockTags.SMALL_FLOWERS).add(NTBlocks.HEATHER.get(), NTBlocks.PURPLE_BLUEBELL.get(), NTBlocks.BLUEBELL.get(), NTBlocks.LAVENDER.get(), NTBlocks.ASTER.get(), NTBlocks.THISTLE.get(), NTBlocks.GOLDENROD.get(), NTBlocks.AUTUMN_CROCUS.get(), NTBlocks.SAFFRON_CROCUS.get(), NTBlocks.BROMELIAD.get(), NTBlocks.TRILLIUM.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.PURPLE_CONEFLOWER.get(), NTBlocks.WILD_COLUMBINE.get(), NTBlocks.CARDINAL_FLOWER.get(), NTBlocks.GLACIER_LILY.get(), NTBlocks.FROSTBELL.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(NTBlocks.BLUE_MOSS_BLOCK.get());
+        tag(BlockTags.TALL_FLOWERS).add(NTBlocks.IRIS.get(), NTBlocks.FROST_LUPINE.get());
         // Same tags vanilla gives pink petals: bees like them, trees can grow through them
         for (var tag : List.of(BlockTags.FLOWERS, BlockTags.SWORD_EFFICIENT, BlockTags.INSIDE_STEP_SOUND_BLOCKS,
                 BlockTags.REPLACEABLE_BY_TREES, BlockTags.MINEABLE_WITH_HOE)) {
@@ -151,7 +152,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.MAPLE_SPOUT.get(), NTBlocks.WHITE_PUMPKIN.get(), NTBlocks.STRIPED_SQUASH.get());
         tag(BlockTags.SAPLINGS).add(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get(), NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get(), NTBlocks.PAULOWNIA_SAPLING.get(), NTBlocks.WHITE_MYRTLE_SAPLING.get(), NTBlocks.RED_MYRTLE_SAPLING.get(), NTBlocks.PURPLE_MYRTLE_SAPLING.get());
         tag(BlockTags.LEAVES).add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), NTBlocks.GOLDEN_ASPEN_LEAVES.get(), NTBlocks.PAULOWNIA_LEAVES.get(), NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.RED_MYRTLE_LEAVES.get(), NTBlocks.PURPLE_MYRTLE_LEAVES.get(), NTBlocks.OLIVE_LEAVES.get());
-        tag(BlockTags.REPLACEABLE).add(NTBlocks.HEATHER_PETALS.get(), NTBlocks.LAVENDER_PETALS.get(), NTBlocks.ASTER_PETALS.get(), NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.MAPLE_LEAF_CARPET.get(), NTBlocks.BRACKEN.get(), NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.PAULOWNIA_LEAF_CARPET.get(), NTBlocks.MYRTLE_LEAF_CARPET.get(), NTBlocks.OLIVE_HANGING.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.IRIS.get());
+        tag(BlockTags.REPLACEABLE).add(NTBlocks.HEATHER_PETALS.get(), NTBlocks.LAVENDER_PETALS.get(), NTBlocks.ASTER_PETALS.get(), NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.MAPLE_LEAF_CARPET.get(), NTBlocks.BRACKEN.get(), NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.PAULOWNIA_LEAF_CARPET.get(), NTBlocks.MYRTLE_LEAF_CARPET.get(), NTBlocks.OLIVE_HANGING.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.IRIS.get(), NTBlocks.BLUE_LICHEN.get(), NTBlocks.HANGING_BLUE_LICHEN.get(), NTBlocks.FROST_FERN.get(), NTBlocks.FROST_LUPINE.get());
 
         for (var pot : NTBlocks.POTTED_SAPLINGS) {
             tag(BlockTags.FLOWER_POTS).add(pot.get());

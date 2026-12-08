@@ -31,9 +31,17 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.OLIVE.get());
         basicItem(NTItems.MAPLE_SYRUP.get());
         basicItem(NTItems.MAPLE_SAP.get());
+        basicItem(NTItems.BIRCH_SAP.get()); basicItem(NTItems.BIRCH_SYRUP.get());
+        basicItem(NTItems.HICKORY_SAP.get()); basicItem(NTItems.HICKORY_SYRUP.get());
+        basicItem(NTItems.SPRUCE_SAP.get()); basicItem(NTItems.SPRUCE_TIP_SYRUP.get());
         basicItem(NTItems.SAFFRON_THREADS.get());
         basicItem(NTItems.SAFFRON_STEW.get());
         basicItem(NTItems.POMEGRANATE.get());
+        basicItem(NTItems.BLUEBERRY.get());
+        basicItem(NTItems.SPRUCE_CONE.get());
+        basicBlockItem(NTBlocks.HANGING_BLUE_LICHEN);
+        basicBlockItem(NTBlocks.GLACIER_LILY); basicBlockItem(NTBlocks.FROSTBELL); basicBlockItem(NTBlocks.FROST_FERN);
+        withExistingParent("blueberry_bush", mcLoc("item/generated")).texture("layer0", modLoc("item/blueberry_bush"));
         basicItem(NTItems.ALMOND.get());
         basicItem(NTItems.PISTACHIO.get());
         withExistingParent("pomegranate_shrub", mcLoc("item/generated")).texture("layer0", modLoc("item/pomegranate_shrub"));

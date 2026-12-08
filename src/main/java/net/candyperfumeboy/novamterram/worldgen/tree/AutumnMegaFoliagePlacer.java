@@ -36,13 +36,13 @@ public class AutumnMegaFoliagePlacer extends FoliagePlacer {
     protected void createFoliage(LevelSimulatedReader level, FoliageSetter setter, RandomSource random, TreeConfiguration config,
                                  int maxFreeTreeHeight, FoliageAttachment attachment, int foliageHeight, int foliageRadius, int offset) {
         int size = Math.max(1, attachment.radiusOffset());     // this cluster's own radius
-        int top = size >= 4 ? 2 : 1;
+        int top = size >= 3 ? 2 : 1;
         int bottom = size >= 4 ? -3 : size >= 3 ? -2 : -1;
         for (int ly = top; ly >= bottom; ly--) {
             int r;
             if (ly == top) {
-                r = size >= 4 ? 1 : Math.max(0, size - 2);          // the cap
-            } else if (ly == top - 1 && size >= 4) {
+                r = size >= 3 ? 1 : Math.max(0, size - 2);          // the cap
+            } else if (ly == top - 1 && size >= 3) {
                 r = size - 1;                                       // shoulder of the dome
             } else if (ly >= -1) {
                 r = size;                                           // the widest layers

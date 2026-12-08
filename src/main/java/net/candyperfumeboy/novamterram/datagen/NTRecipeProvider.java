@@ -29,6 +29,12 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
 
     @Override
     protected void buildRecipes(RecipeOutput recipeOutput) {
+        // Spruce cones: split into sticks
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.STICK, 2)
+                .requires(NTItems.SPRUCE_CONE.get())
+                .unlockedBy("has_spruce_cone", has(NTItems.SPRUCE_CONE.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":stick_from_spruce_cone");
+
 
         // ==========================================
         // DYES & FLORA
@@ -47,6 +53,20 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         flowerToDye(recipeOutput, NTBlocks.ASTER_PETALS, Items.WHITE_DYE, "aster_petals");
         flowerToDye(recipeOutput, NTBlocks.TRILLIUM, Items.LIGHT_GRAY_DYE, "trillium");
         flowerToDye(recipeOutput, NTBlocks.THISTLE, Items.PURPLE_DYE, "thistle");
+        // Gourds: seeds, and a pie, so they are worth picking
+        for (var gourd : java.util.List.of(NTBlocks.WHITE_PUMPKIN, NTBlocks.STRIPED_SQUASH)) {
+            String gn = gourd.getId().getPath();
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.PUMPKIN_SEEDS, 4)
+                    .requires(gourd.get())
+                    .unlockedBy("has_" + gn, has(gourd.get()))
+                    .save(recipeOutput, NovamTerram.MOD_ID + ":pumpkin_seeds_from_" + gn);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.PUMPKIN_PIE)
+                    .requires(gourd.get())
+                    .requires(Items.SUGAR)
+                    .requires(Items.EGG)
+                    .unlockedBy("has_" + gn, has(gourd.get()))
+                    .save(recipeOutput, NovamTerram.MOD_ID + ":pumpkin_pie_from_" + gn);
+        }
         // Sap tapping: the spout is copper and sticks; sap is cooked down into syrup
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, NTBlocks.MAPLE_SPOUT.get(), 2)
                 .pattern("CC")
@@ -55,6 +75,10 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .define('S', Items.STICK)
                 .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
                 .save(recipeOutput);
+        // Birch, hickory and spruce saps boil down the same way
+        boilSap(recipeOutput, NTItems.BIRCH_SAP.get(), NTItems.BIRCH_SYRUP.get(), "birch_syrup");
+        boilSap(recipeOutput, NTItems.HICKORY_SAP.get(), NTItems.HICKORY_SYRUP.get(), "hickory_syrup");
+        boilSap(recipeOutput, NTItems.SPRUCE_SAP.get(), NTItems.SPRUCE_TIP_SYRUP.get(), "spruce_tip_syrup");
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(NTItems.MAPLE_SAP.get()), RecipeCategory.FOOD, NTItems.MAPLE_SYRUP.get(), 0.1F, 300)
                 .unlockedBy("has_maple_sap", has(NTItems.MAPLE_SAP.get()))
                 .save(recipeOutput, NovamTerram.MOD_ID + ":maple_syrup_from_smelting");
@@ -412,6 +436,15 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .pattern("S").pattern("S")
                 .define('S', slab.get())
                 .unlockedBy("has_slab", has(slab.get())).save(out);
+    }
+
+    private void boilSap(RecipeOutput recipeOutput, Item sap, Item syrup, String name) {
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(sap), RecipeCategory.FOOD, syrup, 0.1F, 300)
+                .unlockedBy("has_" + name + "_sap", has(sap))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":" + name + "_from_smelting");
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(sap), RecipeCategory.FOOD, syrup, 0.1F, 600)
+                .unlockedBy("has_" + name + "_sap", has(sap))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":" + name + "_from_campfire");
     }
 
     private void flowerToDye(RecipeOutput recipeOutput, DeferredHolder<Block, Block> flower, Item dye, String name) {

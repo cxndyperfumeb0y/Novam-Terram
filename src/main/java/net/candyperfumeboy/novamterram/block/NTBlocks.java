@@ -160,6 +160,21 @@ public class NTBlocks {
     public static final DeferredBlock<Block> BLEEDING_HEART = flower("bleeding_heart", MobEffects.REGENERATION, Blocks.DANDELION);
     public static final DeferredBlock<Block> IRIS = registerBlock("iris",
             () -> new TallFlowerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PEONY).noCollission().instabreak()));
+    // ---- Blue Grove flora ----
+    public static final DeferredBlock<Block> BLUE_MOSS_BLOCK = registerBlock("blue_moss_block",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).mapColor(MapColor.COLOR_LIGHT_BLUE)));
+    public static final DeferredBlock<Block> HANGING_BLUE_LICHEN = registerBlock("hanging_blue_lichen",
+            () -> new net.candyperfumeboy.novamterram.block.custom.HangingBlueLichenBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.HANGING_ROOTS).mapColor(MapColor.COLOR_LIGHT_BLUE).noCollission().instabreak()));
+    public static final DeferredBlock<Block> BLUE_LICHEN = leafCarpet("blue_lichen", MapColor.COLOR_LIGHT_BLUE);
+    public static final DeferredBlock<Block> GLACIER_LILY = flower("glacier_lily", MobEffects.REGENERATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> FROSTBELL = flower("frostbell", MobEffects.REGENERATION, Blocks.CORNFLOWER);
+    public static final DeferredBlock<Block> FROST_FERN = flower("frost_fern", MobEffects.SATURATION, Blocks.FERN);
+    public static final DeferredBlock<Block> FROST_LUPINE = registerBlock("frost_lupine",
+            () -> new TallFlowerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PEONY).noCollission().instabreak()));
+    public static final DeferredBlock<Block> BLUEBERRY_BUSH = registerBlock("blueberry_bush",
+            () -> new net.candyperfumeboy.novamterram.block.custom.BlueberryBushBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
     public static final DeferredBlock<Block> BLUEBELL = flower("bluebell", MobEffects.REGENERATION, Blocks.CORNFLOWER);
     public static final DeferredBlock<Block> PURPLE_BLUEBELL = flower("purple_bluebell", MobEffects.REGENERATION, Blocks.CORNFLOWER);
     public static final DeferredBlock<Block> BLUEBELL_CLUSTER = bluebellCluster("bluebell_cluster", MapColor.COLOR_BLUE);

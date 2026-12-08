@@ -101,6 +101,9 @@
   "textures": {
     "0": "novamterram:block/maple_spout",
     "1": "novamterram:block/maple_sap_drop",
+    "2": "novamterram:block/spout_bucket",
+    "3": "novamterram:block/spout_bucket_inner",
+    "4": "novamterram:block/spout_sap",
     "particle": "novamterram:block/maple_spout"
   }
 }

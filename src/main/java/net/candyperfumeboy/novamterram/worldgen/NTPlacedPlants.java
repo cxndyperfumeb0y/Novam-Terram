@@ -181,8 +181,14 @@ final class NTPlacedPlants {
         register(context, MUSHROOM_PATCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_MUSHROOM_PATCH),
                 onSurface(RarityFilter.onAverageOnceEvery(4)));
 
+        // Taiga grass and ferns (vanilla patches under our own keys, so they can't clash with other biomes' feature order)
+        register(context, AUTUMNAL_TAIGA_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_TAIGA_GRASS),
+                List.of(CountPlacement.of(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
+        register(context, AUTUMNAL_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
+                List.of(RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
+
         register(context, AUTUMNAL_PUMPKIN_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_PUMPKIN_PATCH_CONFIG),
-                onSurface(RarityFilter.onAverageOnceEvery(10)));
+                onSurface(RarityFilter.onAverageOnceEvery(4)));
 
         register(context, AUTUMNAL_VEGETATION_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_VEGETATION_CONFIG),
                 onSurface(NoiseThresholdCountPlacement.of(-0.8D, 15, 4)));
@@ -220,6 +226,26 @@ final class NTPlacedPlants {
 
         register(context, BLUE_GROVE_FLOWER_PATCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_GROVE_FLOWER_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(4)));
+
+        register(context, BLUE_GROVE_MEADOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_GROVE_MEADOW),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
+        register(context, BLUE_GROVE_BERRIES_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(10)));
+        register(context, BLUE_MUSHROOM_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_MUSHROOM_PATCH),
+                onGround(RarityFilter.onAverageOnceEvery(6)));
+        register(context, BLUE_FROST_MEADOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_FROST_MEADOW),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, BLUE_LUPINE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_LUPINE_PATCH),
+                onGround(RarityFilter.onAverageOnceEvery(5)));
+        register(context, BLUE_LICHEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_LICHEN_PATCH),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, BLUE_SNOW_BOUGHS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_SNOW_BOUGH),
+                List.of(NoiseBasedCountPlacement.of(60, 80.0D, 0.3D), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
+                                BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                                BlockPredicate.matchesTag(new Vec3i(0, -1, 0), BlockTags.LEAVES))),
+                        BiomeFilter.biome()));
 
         register(context, OZARK_FLOWER_PATCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FLOWER_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(4)));

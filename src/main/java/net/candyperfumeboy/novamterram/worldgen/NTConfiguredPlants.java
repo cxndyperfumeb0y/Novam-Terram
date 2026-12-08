@@ -192,6 +192,40 @@ final class NTConfiguredPlants {
                         .add(NTBlocks.TRILLIUM.get().defaultBlockState(), 3)
                         .add(NTBlocks.THISTLE.get().defaultBlockState(), 1)));
 
+        // A varied cold meadow for the grove floor: blue and white flowers among the asters
+        register(context, BLUE_GROVE_MEADOW, Feature.FLOWER,
+                patch(40, 6, 2, mix()
+                        .add(Blocks.CORNFLOWER.defaultBlockState(), 4)
+                        .add(Blocks.AZURE_BLUET.defaultBlockState(), 3)
+                        .add(Blocks.LILY_OF_THE_VALLEY.defaultBlockState(), 2)
+                        .add(NTBlocks.SILVER_SAGE.get().defaultBlockState(), 3)
+                        .add(NTBlocks.WILD_COLUMBINE.get().defaultBlockState(), 2)
+                        .add(NTBlocks.BLEEDING_HEART.get().defaultBlockState(), 1)));
+
+        register(context, BLUE_MUSHROOM_PATCH, Feature.RANDOM_PATCH,
+                patch(24, 4, 2, new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                        .add(Blocks.BROWN_MUSHROOM.defaultBlockState(), 3)
+                        .add(Blocks.RED_MUSHROOM.defaultBlockState(), 1))));
+        // Blue Grove flora: cold-loving flowers, tall lupines, blueberry thickets and lichen mats
+        register(context, BLUE_FROST_MEADOW, Feature.FLOWER,
+                patch(36, 6, 2, mix()
+                        .add(NTBlocks.GLACIER_LILY.get().defaultBlockState(), 4)
+                        .add(NTBlocks.FROSTBELL.get().defaultBlockState(), 4)
+                        .add(NTBlocks.FROST_FERN.get().defaultBlockState(), 3)));
+        register(context, BLUE_LUPINE_PATCH, Feature.RANDOM_PATCH,
+                patch(40, 5, 2, BlockStateProvider.simple(NTBlocks.FROST_LUPINE.get().defaultBlockState())));
+        register(context, BLUEBERRY_PATCH, Feature.RANDOM_PATCH,
+                patch(8, 3, 1, new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                        .add(NTBlocks.BLUEBERRY_BUSH.get().defaultBlockState()
+                                .setValue(net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock.AGE, 3), 3)
+                        .add(NTBlocks.BLUEBERRY_BUSH.get().defaultBlockState()
+                                .setValue(net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock.AGE, 2), 2))));
+        register(context, BLUE_LICHEN_PATCH, Feature.RANDOM_PATCH,
+                carpetPatch(32, 5, leafCarpet(NTBlocks.BLUE_LICHEN.get())));
+        // a single snow layer on top of the spruce boughs
+        register(context, BLUE_SNOW_BOUGH, Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.SNOW.defaultBlockState())));
+
         register(context, OZARK_FLOWER_PATCH, Feature.FLOWER,
                 patch(40, 6, 2, mix()
                         .add(NTBlocks.PURPLE_CONEFLOWER.get().defaultBlockState(), 4)
@@ -236,7 +270,7 @@ final class NTConfiguredPlants {
                 patch(64, 7, 3, petals(NTBlocks.ASTER_PETALS.get())));
 
         register(context, AUTUMNAL_PUMPKIN_PATCH_CONFIG, Feature.RANDOM_PATCH,
-                new RandomPatchConfiguration(16, 4, 2,
+                new RandomPatchConfiguration(20, 5, 2,
                         PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
                                 new SimpleBlockConfiguration(new WeightedStateProvider(
                                         SimpleWeightedRandomList.<BlockState>builder()

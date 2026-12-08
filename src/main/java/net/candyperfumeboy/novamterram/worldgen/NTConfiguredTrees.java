@@ -160,6 +160,31 @@ final class NTConfiguredTrees {
                 new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new AlterGroundDecorator(blueGround())))
                 .ignoreVines().build());
 
+        // Elder: a towering, slender giant with a deep layered crown
+        register(context, MEGA_BLUE_ELDER_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
+                new AutumnMegaTrunkPlacer(27, 8, 4),
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
+                new AutumnMegaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), ConstantInt.of(3)),
+                new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new AlterGroundDecorator(blueGround())))
+                .ignoreVines().build());
+        // Stout: a short, broad, heavy old spruce
+        register(context, MEGA_BLUE_STOUT_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
+                new GiantTrunkPlacer(13, 5, 5),
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
+                new MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(7, 10)),
+                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new AlterGroundDecorator(blueGround())))
+                .ignoreVines().build());
+        // Stumps: a few broken, mossy trunk bases
+        register(context, BLUE_STUMP_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
+                new GiantTrunkPlacer(1, 1, 1),
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
+                new BlobFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), 0),
+                new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new AlterGroundDecorator(blueGround())))
+                .ignoreVines().build());
+
         register(context, MEGA_BLUE_SPRUCE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
                 new GiantTrunkPlacer(20, 8, 15),
@@ -167,6 +192,28 @@ final class NTConfiguredTrees {
                 new MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(13, 17)),
                 new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new AlterGroundDecorator(blueGround())))
                 .ignoreVines().build());
+
+        // Spires: tall, narrow blue spruces that break up the skyline
+        register(context, BLUE_SPIRE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
+                new StraightTrunkPlacer(12, 4, 2),
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
+                new SpruceFoliagePlacer(UniformInt.of(1, 2), UniformInt.of(0, 1), UniformInt.of(1, 2)),
+                new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new AlterGroundDecorator(blueGround())))
+                .ignoreVines().build());
+        // Snags: dead, leafless trunks (a bare top log instead of foliage)
+        register(context, BLUE_SNAG_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
+                new StraightTrunkPlacer(5, 3, 2),
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
+                new BlobFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), 0),
+                new TwoLayersFeatureSize(1, 0, 1)).ignoreVines().build());
+
+        register(context, MEGA_BLUE_SELECTOR_KEY, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
+                PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_ELDER_KEY)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_STOUT_KEY)))));
 
         register(context, BLUESPRUCE_SELECTOR_KEY, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
                 List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(NTPlacedFeatures.MEGA_BLUE_SPRUCE_PLACED_KEY), 0.2F)),
@@ -198,6 +245,13 @@ final class NTConfiguredTrees {
 
         // The giant red tree: very rare in the wild, and what a 2x2 of maple saplings grows
         register(context, RED_MEGA_TREE, Feature.TREE, autumnMega(NTBlocks.MAPLE.log.get(), NTBlocks.MAPLE.leaves.get(), 26, 8));
+
+        // The taiga backbone: ordinary spruces and pines with the odd small autumn pine
+        register(context, TAIGA_SPRUCE_MIX, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.SPRUCE)), 0.5F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.PINE)), 0.3F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(SMALL_ORANGE_PINE)), 0.1F)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(SMALL_YELLOW_PINE))));
 
         register(context, SMALL_PINE_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(SMALL_ORANGE_PINE)), 0.4F),
@@ -458,7 +512,7 @@ final class NTConfiguredTrees {
     private static TreeConfiguration maple(Block leaves) {
         return new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.MAPLE.log.get()),
-                new MapleTrunkPlacer(5, 1, 1),
+                new MapleTrunkPlacer(8, 2, 2),
                 BlockStateProvider.simple(leaves),
                 new AutumnMegaFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(3)),
                 new TwoLayersFeatureSize(1, 0, 2))

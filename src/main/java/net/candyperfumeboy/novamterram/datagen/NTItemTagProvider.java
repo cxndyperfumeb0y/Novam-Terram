@@ -66,7 +66,7 @@ public class NTItemTagProvider extends ItemTagsProvider {
         this.tag(Tags.Items.FOODS).add(NTItems.OLIVE.get());
         this.tag(Tags.Items.SEEDS).add(NTItems.OLIVE.get());
         this.tag(Tags.Items.DYES_GREEN).add(NTItems.OLIVE.get()); // Olives make green dye!
-        this.tag(ItemTags.TALL_FLOWERS).add(NTBlocks.IRIS.get().asItem());
+        this.tag(ItemTags.TALL_FLOWERS).add(NTBlocks.IRIS.get().asItem(), NTBlocks.FROST_LUPINE.get().asItem());
 
 
         // --- Royal Forest Dye Mappings ---

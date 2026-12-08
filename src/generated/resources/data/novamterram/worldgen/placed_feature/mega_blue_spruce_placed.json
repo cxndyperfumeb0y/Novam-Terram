@@ -1,5 +1,5 @@
 {
-  "feature": "novamterram:mega_blue_spruce",
+  "feature": "novamterram:mega_blue_selector",
   "placement": [
     {
       "type": "minecraft:count",
@@ -7,11 +7,11 @@
         "type": "minecraft:weighted_list",
         "distribution": [
           {
-            "data": 4,
-            "weight": 9
+            "data": 0,
+            "weight": 4
           },
           {
-            "data": 5,
+            "data": 1,
             "weight": 1
           }
         ]

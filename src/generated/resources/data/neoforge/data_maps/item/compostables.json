@@ -33,6 +33,12 @@
     "novamterram:bleeding_heart": {
       "chance": 0.65
     },
+    "novamterram:blue_lichen": {
+      "chance": 0.3
+    },
+    "novamterram:blue_moss_block": {
+      "chance": 0.65
+    },
     "novamterram:blue_spruce_leaves": {
       "chance": 0.3
     },
@@ -44,6 +50,12 @@
     },
     "novamterram:bluebell_cluster": {
       "chance": 0.3
+    },
+    "novamterram:blueberry": {
+      "chance": 0.3
+    },
+    "novamterram:blueberry_bush": {
+      "chance": 0.5
     },
     "novamterram:bracken": {
       "chance": 0.5
@@ -57,11 +69,26 @@
     "novamterram:chanterelle": {
       "chance": 0.65
     },
+    "novamterram:frost_fern": {
+      "chance": 0.5
+    },
+    "novamterram:frost_lupine": {
+      "chance": 0.65
+    },
+    "novamterram:frostbell": {
+      "chance": 0.65
+    },
+    "novamterram:glacier_lily": {
+      "chance": 0.65
+    },
     "novamterram:golden_aspen_leaves": {
       "chance": 0.3
     },
     "novamterram:goldenrod": {
       "chance": 0.65
+    },
+    "novamterram:hanging_blue_lichen": {
+      "chance": 0.3
     },
     "novamterram:heather": {
       "chance": 0.65

@@ -5,6 +5,8 @@ import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.candyperfumeboy.novamterram.item.custom.ContainerFoodItem;
 import net.candyperfumeboy.novamterram.item.custom.MapleSyrupItem;
 import net.candyperfumeboy.novamterram.item.custom.OliveItem;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.food.FoodProperties;
@@ -54,15 +56,43 @@ public class NTItems {
             () -> new MapleSyrupItem(new Item.Properties()
                     .stacksTo(16)
                     .craftRemainder(Items.GLASS_BOTTLE)
-                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f).build())));
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f)
+                            .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 300, 0), 1.0F).build())));
 
     /** A bottle of raw maple sap, collected with a spout. Cook it (furnace or campfire) to make syrup. */
     public static final DeferredItem<Item> MAPLE_SAP = ITEMS.register("maple_sap",
             () -> new Item(new Item.Properties().stacksTo(16)));
+    // ---- Saps (collected with a spout) and the syrups boiled from them. Each syrup gives a short effect. ----
+    public static final DeferredItem<Item> BIRCH_SAP = ITEMS.register("birch_sap",
+            () -> new MapleSyrupItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+                    .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2f)
+                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F).build())));
+    public static final DeferredItem<Item> BIRCH_SYRUP = ITEMS.register("birch_syrup",
+            () -> new MapleSyrupItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f)
+                            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0), 1.0F).build())));
+    public static final DeferredItem<Item> HICKORY_SAP = ITEMS.register("hickory_sap",
+            () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> HICKORY_SYRUP = ITEMS.register("hickory_syrup",
+            () -> new MapleSyrupItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f)
+                            .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 400, 0), 1.0F).build())));
+    public static final DeferredItem<Item> SPRUCE_SAP = ITEMS.register("spruce_sap",
+            () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> SPRUCE_TIP_SYRUP = ITEMS.register("spruce_tip_syrup",
+            () -> new MapleSyrupItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f)
+                            .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, 800, 0), 1.0F).build())));
+
     public static final DeferredItem<Item> HICKORY_NUT = ITEMS.register("hickory_nut",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).fast().build())));
     public static final DeferredItem<Item> SAUTEED_CHANTERELLE = ITEMS.register("sauteed_chanterelle",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build())));
+
+    // --- BLUE GROVE ---
+    public static final DeferredItem<Item> SPRUCE_CONE = ITEMS.register("spruce_cone", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> BLUEBERRY = ITEMS.register("blueberry",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
 
     // --- SAFFRON GROVE ---
     public static final DeferredItem<Item> SAFFRON_THREADS = ITEMS.register("saffron_threads",

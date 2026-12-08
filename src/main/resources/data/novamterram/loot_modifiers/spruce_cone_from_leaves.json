@@ -1,0 +1,26 @@
+{
+  "type": "novamterram:add_item",
+  "conditions": [
+    {
+      "condition": "minecraft:block_state_property",
+      "block": "novamterram:blue_spruce_leaves"
+    },
+    {
+      "condition": "minecraft:inverted",
+      "term": {
+        "condition": "minecraft:match_tool",
+        "predicate": {
+          "items": "minecraft:shears"
+        }
+      }
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.08
+    }
+  ],
+  "item": {
+    "count": 1,
+    "id": "novamterram:spruce_cone"
+  }
+}

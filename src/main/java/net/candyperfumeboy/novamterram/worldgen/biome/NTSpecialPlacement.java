@@ -35,9 +35,9 @@ public final class NTSpecialPlacement {
     private static final float CLOUD_MIN_LIFT = 0.40F;          // the highland core; the Caldera Grotto is the ring below it
 
     // ---- Blue Grove (a narrow cold, slightly humid pocket) ----
-    private static final float GROVE_T_MIN = -0.42F, GROVE_T_MAX = -0.18F;
-    private static final float GROVE_H_MIN =  0.11F, GROVE_H_MAX =  0.23F;   // stays well clear of the Autumnal Taiga (humidity 0.37 and up)
-    private static final float GROVE_C_MIN = -0.11F;
+    private static final float GROVE_T_MIN = -0.45F, GROVE_T_MAX = -0.12F;
+    private static final float GROVE_H_MIN =  0.02F, GROVE_H_MAX =  0.30F;   // stays well clear of the Autumnal Taiga (humidity 0.37 and up)
+    private static final float GROVE_C_MIN = -0.15F;
 
     // ---- Mirror Mire: strictly inside the Blue Grove box, leaving a ring of grove around it ----
     private static final float MIRE_T_MIN = -0.37F, MIRE_T_MAX = -0.23F;

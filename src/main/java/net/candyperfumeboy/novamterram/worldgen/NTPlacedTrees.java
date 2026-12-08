@@ -106,16 +106,16 @@ final class NTPlacedTrees {
         register(context, FLOWER_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FLOWER_FOREST_TREE_SELECTOR),
                 forestTrees(NoiseBasedCountPlacement.of(6, 160.0D, 0.25D)));
 
-        register(context, MEGA_BLUE_SPRUCE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MEGA_BLUE_SPRUCE_KEY),
-                onDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
+        register(context, MEGA_BLUE_SPRUCE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MEGA_BLUE_SELECTOR_KEY),
+                onDryGround(PlacementUtils.countExtra(0, 0.2f, 1)));   // a rare giant, about one every five chunks
 
         register(context, BLUESPRUCE_TAIGA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BLUESPRUCE_TAIGA_KEY),
-                VegetationPlacements.treePlacement(PlacementUtils.countExtra(4, 0.1f, 1), NTBlocks.BLUE_SPRUCE.sapling.get()));
+                VegetationPlacements.treePlacement(NoiseBasedCountPlacement.of(10, 100.0D, 0.1D), NTBlocks.BLUE_SPRUCE.sapling.get()));   // loose stands with open clearings
 
         // Aspens grow in their own stands (noise-driven, about 40 blocks across) instead of scattered through the spruces,
         // and never where another tree's trunk or canopy is in the way.
         register(context, SILVER_ASPEN_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.SILVER_ASPEN_KEY),
-                List.of(NoiseBasedCountPlacement.of(8, 80.0D, -0.2D), InSquarePlacement.spread(),
+                List.of(NoiseBasedCountPlacement.of(4, 80.0D, -0.3D), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
                         spaced(), clearOfCanopy(), BiomeFilter.biome()));
 
@@ -125,11 +125,25 @@ final class NTPlacedTrees {
                         SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
                         spaced(), clearOfCanopy(), BiomeFilter.biome()));
 
+        // Golden aspens scattered through vanilla birch forests (added by a biome modifier): loose stands, not carpets
+        register(context, GOLDEN_ASPEN_BIRCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_ASPEN_KEY),
+                List.of(NoiseBasedCountPlacement.of(3, 80.0D, 0.0D), InSquarePlacement.spread(),
+                        SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
+                        spaced(), clearOfCanopy(), BiomeFilter.biome()));
+
+        // Blue Grove: spires and snags among the ordinary spruces
+        register(context, BLUE_SPIRE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_SPIRE_KEY),
+                spacedDryGround(PlacementUtils.countExtra(0, 0.5f, 1)));
+        register(context, BLUE_STUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_STUMP_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(5)));
+        register(context, BLUE_SNAG_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_SNAG_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
+
         // Saffron Grove groves: slim cypress columns and old olives, in loose stands rather than scattered singly
         register(context, SAFFRON_CYPRESS_PLACED, configured.getOrThrow(NTConfiguredFeatures.CYPRESS_TREE_CONFIGURED),
-                spacedDryGround(NoiseThresholdCountPlacement.of(0.0D, 0, 1)));
+                spacedDryGround(NoiseThresholdCountPlacement.of(0.4D, 0, 1)));
         register(context, SAFFRON_OLIVE_PLACED, configured.getOrThrow(NTConfiguredFeatures.OLIVE_TREE_KEY),
-                spacedDryGround(NoiseThresholdCountPlacement.of(-0.2D, 0, 1)));
+                spacedDryGround(NoiseThresholdCountPlacement.of(0.3D, 0, 1)));
 
         register(context, SAFFRON_ALMOND_PLACED, configured.getOrThrow(NTConfiguredFeatures.ALMOND_TREE_KEY),
                 spacedDryGround(NoiseThresholdCountPlacement.of(0.1D, 0, 2)));
@@ -164,6 +178,10 @@ final class NTPlacedTrees {
         // The giant red tree: roughly one every 40 chunks
         register(context, RED_MEGA_PLACED, configured.getOrThrow(NTConfiguredFeatures.RED_MEGA_TREE),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(40)));
+
+        // Ordinary taiga conifers carry the biome; the maples are an accent among them
+        register(context, TAIGA_SPRUCE_PLACED, configured.getOrThrow(NTConfiguredFeatures.TAIGA_SPRUCE_MIX),
+                spacedDryGround(PlacementUtils.countExtra(4, 0.2f, 1)));
 
         register(context, SMALL_PINE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SMALL_PINE_SELECTOR),
                 List.of(

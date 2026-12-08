@@ -74,12 +74,10 @@
     ],
     [
       "minecraft:glow_lichen",
-      "novamterram:golden_aspen_placed",
       "novamterram:saffron_almond_placed",
       "novamterram:saffron_pistachio_placed",
       "novamterram:saffron_pomegranate_placed",
       "novamterram:saffron_cypress_placed",
-      "novamterram:saffron_olive_placed",
       "novamterram:saffron_vegetation_placed",
       "novamterram:saffron_crocus_field_placed",
       "novamterram:saffron_flowers_placed"

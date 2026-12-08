@@ -1,5 +1,9 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderSet;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.candyperfumeboy.novamterram.block.NTRockSet;
@@ -127,6 +131,30 @@ final class NTConfiguredTerrain {
                                 BlockStateProvider.simple(NTBlocks.ASPEN.log.get().defaultBlockState()
                                         .setValue(RotatedPillarBlock.AXIS, Direction.Axis.X)))),
                         Direction.EAST, BlockPredicate.replaceable(), true));
+
+        // Blue Grove: a fallen blue spruce log, and glacial boulders (erratics) left on the slopes
+        register(context, FALLEN_BLUE_LOG_KEY, Feature.BLOCK_COLUMN,
+                new BlockColumnConfiguration(List.of(
+                        BlockColumnConfiguration.layer(ConstantInt.of(4),
+                                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get().defaultBlockState()
+                                        .setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z)))),
+                        Direction.SOUTH, BlockPredicate.replaceable(), true));
+        register(context, BLUE_ERRATIC, Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.STONE.defaultBlockState()));
+        // Boulder fields: a loose scatter of stone and mossy boulders in one spot
+        register(context, BLUE_BOULDER_FIELD, Feature.RANDOM_PATCH, new RandomPatchConfiguration(9, 8, 3,
+                PlacementUtils.inlinePlaced(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
+                        PlacementUtils.inlinePlaced(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.STONE.defaultBlockState())),
+                        PlacementUtils.inlinePlaced(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.STONE.defaultBlockState())),
+                        PlacementUtils.inlinePlaced(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.MOSSY_COBBLESTONE.defaultBlockState())),
+                        PlacementUtils.inlinePlaced(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.ANDESITE.defaultBlockState())))))));
+        // Pools: small clear spring-fed ponds with mossy banks
+        register(context, BLUE_POOL, Feature.LAKE, new net.minecraft.world.level.levelgen.feature.LakeFeature.Configuration(
+                BlockStateProvider.simple(Blocks.WATER.defaultBlockState()),
+                BlockStateProvider.simple(NTBlocks.BLUE_MOSS_BLOCK.get().defaultBlockState())));
+        // Lichen strands, 1 to 4 long, hanging down
+        register(context, HANGING_BLUE_LICHEN_COLUMN, Feature.BLOCK_COLUMN, new BlockColumnConfiguration(
+                List.of(BlockColumnConfiguration.layer(UniformInt.of(1, 4), BlockStateProvider.simple(NTBlocks.HANGING_BLUE_LICHEN.get()))),
+                Direction.DOWN, BlockPredicate.ONLY_IN_AIR_PREDICATE, false));
 
         // --- Rock formations: one Spire/Arch feature, a different SpireConfiguration for each look ---
         // Andean spires: tall, narrowing, slightly leaning, with smaller spires gathered round and a bromeliad on top

@@ -53,11 +53,15 @@ public class NTPlacedFeatures {
 
     // --- AUTUMNAL TAIGA ---
     public static final ResourceKey<PlacedFeature> AUTUMNAL_PINE_PLACED      = registerKey("autumnal_pine_placed");
+    public static final ResourceKey<PlacedFeature> GOLDEN_ASPEN_BIRCH_PLACED  = registerKey("golden_aspen_birch_placed");
+    public static final ResourceKey<PlacedFeature> TAIGA_SPRUCE_PLACED        = registerKey("taiga_spruce_placed");
     public static final ResourceKey<PlacedFeature> SMALL_PINE_PLACED         = registerKey("small_autumnal_pine_placed");
     public static final ResourceKey<PlacedFeature> ORANGE_PINE_CHECKED       = registerKey("orange_autumnal_pine_placed");
     public static final ResourceKey<PlacedFeature> YELLOW_PINE_CHECKED       = registerKey("yellow_autumnal_pine_placed");
     public static final ResourceKey<PlacedFeature> AUTUMNAL_VEGETATION_PLACED = registerKey("autumnal_vegetation_placed");
     public static final ResourceKey<PlacedFeature> AUTUMNAL_FLOWERS_PLACED   = registerKey("autumnal_flowers_placed");
+    public static final ResourceKey<PlacedFeature> AUTUMNAL_TAIGA_GRASS_PLACED = registerKey("autumnal_taiga_grass_placed");
+    public static final ResourceKey<PlacedFeature> AUTUMNAL_FERN_PLACED       = registerKey("autumnal_fern_placed");
     public static final ResourceKey<PlacedFeature> AUTUMNAL_PUMPKIN_PLACED   = registerKey("autumnal_pumpkin_placed");
     public static final ResourceKey<PlacedFeature> AUTUMNAL_LEAF_PILE_PLACED = registerKey("autumnal_leaf_pile_placed");
     public static final ResourceKey<PlacedFeature> MYRTLE_LEAF_PILE_PLACED = registerKey("myrtle_leaf_pile_placed");
@@ -100,6 +104,22 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> MEGA_BLUE_SPRUCE_PLACED_KEY  = registerKey("mega_blue_spruce_placed");
     public static final ResourceKey<PlacedFeature> SILVER_ASPEN_PLACED_KEY      = registerKey("silver_aspen_placed");
     public static final ResourceKey<PlacedFeature> GOLDEN_ASPEN_PLACED_KEY      = registerKey("golden_aspen_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_BOULDER_FIELD_PLACED    = registerKey("blue_boulder_field_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_POOL_PLACED             = registerKey("blue_pool_placed");
+    public static final ResourceKey<PlacedFeature> HANGING_BLUE_LICHEN_PLACED   = registerKey("hanging_blue_lichen_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_STUMP_PLACED            = registerKey("blue_stump_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_MUSHROOM_PLACED         = registerKey("blue_mushroom_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_FROST_MEADOW_PLACED     = registerKey("blue_frost_meadow_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_LUPINE_PLACED           = registerKey("blue_lupine_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_LICHEN_PLACED           = registerKey("blue_lichen_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_SNOW_BOUGHS_PLACED      = registerKey("blue_snow_boughs_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_SPIRE_PLACED            = registerKey("blue_spire_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_SNAG_PLACED             = registerKey("blue_snag_placed");
+    public static final ResourceKey<PlacedFeature> FALLEN_BLUE_LOG_PLACED       = registerKey("fallen_blue_log_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_ERRATIC_PLACED          = registerKey("blue_erratic_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_MOSSY_ROCK_PLACED       = registerKey("blue_mossy_rock_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_GROVE_MEADOW_PLACED     = registerKey("blue_grove_meadow_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_GROVE_BERRIES_PLACED    = registerKey("blue_grove_berries_placed");
     public static final ResourceKey<PlacedFeature> FALLEN_ASPEN_LOG_PLACED      = registerKey("fallen_aspen_log_placed");
     public static final ResourceKey<PlacedFeature> BLUE_GROVE_GRASS_PLACED      = registerKey("blue_grove_grass_placed");
     public static final ResourceKey<PlacedFeature> OZARK_FLOWER_PATCH_PLACED = registerKey("ozark_flower_patch_placed");

@@ -1,5 +1,7 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
+import net.minecraft.core.Direction;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -95,6 +97,32 @@ final class NTPlacedTerrain {
 
         register(context, GEOTHERMAL_VENT_PLACED, configured.getOrThrow(NTConfiguredFeatures.GEOTHERMAL_VENT_CONFIGURED),
                 onSurface(RarityFilter.onAverageOnceEvery(10)));
+
+        register(context, BLUE_BOULDER_FIELD_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_BOULDER_FIELD),
+                onSurface(RarityFilter.onAverageOnceEvery(14)));
+        register(context, BLUE_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_POOL),
+                List.of(RarityFilter.onAverageOnceEvery(14), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
+        register(context, HANGING_BLUE_LICHEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.HANGING_BLUE_LICHEN_COLUMN),
+                List.of(CountPlacement.of(14), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
+                        EnvironmentScanPlacement.scanningFor(Direction.UP,
+                                BlockPredicate.anyOf(BlockPredicate.matchesTag(BlockTags.LEAVES), BlockPredicate.matchesTag(BlockTags.LOGS)),
+                                BlockPredicate.ONLY_IN_AIR_PREDICATE, 14),
+                        RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
+                        BiomeFilter.biome()));
+        register(context, BLUE_ERRATIC_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_ERRATIC),
+                onSurface(RarityFilter.onAverageOnceEvery(8)));
+        register(context, BLUE_MOSSY_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_BOULDER_CONFIG),
+                onSurface(RarityFilter.onAverageOnceEvery(14)));
+        register(context, FALLEN_BLUE_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FALLEN_BLUE_LOG_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(6), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
+                                BlockPredicate.matchesTag(new Vec3i(0, -1, 0), BlockTags.DIRT),
+                                BlockPredicate.matchesTag(new Vec3i(0, -1, 3), BlockTags.DIRT),
+                                BlockPredicate.replaceable(new Vec3i(0, 0, 3)))),
+                        BiomeFilter.biome()));
 
         register(context, FALLEN_ASPEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FALLEN_ASPEN_LOG_KEY),
                 List.of(RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(),

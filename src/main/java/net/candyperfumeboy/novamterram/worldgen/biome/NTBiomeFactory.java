@@ -212,12 +212,10 @@ public class NTBiomeFactory {
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.SAFFRON_BOULDER_PLACED);
         add(gen, Decoration.LAKES, MiscOverworldPlacements.SPRING_WATER, NTPlacedFeatures.SAFFRON_OASIS_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTPlacedFeatures.GOLDEN_ASPEN_PLACED_KEY,
                 NTPlacedFeatures.SAFFRON_ALMOND_PLACED,
                 NTPlacedFeatures.SAFFRON_PISTACHIO_PLACED,
                 NTPlacedFeatures.SAFFRON_POMEGRANATE_PLACED,
                 NTPlacedFeatures.SAFFRON_CYPRESS_PLACED,
-                NTPlacedFeatures.SAFFRON_OLIVE_PLACED,
                 NTPlacedFeatures.SAFFRON_VEGETATION_PLACED,
                 NTPlacedFeatures.SAFFRON_CROCUS_FIELD_PLACED,
                 NTPlacedFeatures.SAFFRON_FLOWERS_PLACED);
@@ -344,26 +342,39 @@ public class NTBiomeFactory {
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.BLUE_GROVE_LARGE_FERN);
-        add(gen, Decoration.LAKES, MiscOverworldPlacements.SPRING_WATER);
+        add(gen, Decoration.LAKES, MiscOverworldPlacements.SPRING_WATER, NTPlacedFeatures.BLUE_POOL_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.SILVER_FOX_DEN_PLACED,   // before the trees, so it gets a clear spot
                 NTPlacedFeatures.BLUESPRUCE_TAIGA_PLACED_KEY,
+                NTPlacedFeatures.BLUE_SPIRE_PLACED,
+                NTPlacedFeatures.BLUE_SNAG_PLACED,
+                NTPlacedFeatures.BLUE_STUMP_PLACED,
+                NTPlacedFeatures.HANGING_BLUE_LICHEN_PLACED,
+                NTPlacedFeatures.BLUE_BOULDER_FIELD_PLACED,
+                NTPlacedFeatures.BLUE_MUSHROOM_PLACED,
                 NTPlacedFeatures.MEGA_BLUE_SPRUCE_PLACED_KEY,
                 NTPlacedFeatures.SILVER_ASPEN_PLACED_KEY,
                 NTPlacedFeatures.BLUE_GROVE_GRASS_PLACED,
                 NTPlacedFeatures.BLUE_GROVE_FLOWER_PATCH_PLACED,
+                NTPlacedFeatures.BLUE_GROVE_MEADOW_PLACED,
+                NTPlacedFeatures.BLUE_FROST_MEADOW_PLACED,
+                NTPlacedFeatures.BLUE_LUPINE_PLACED,
+                NTPlacedFeatures.BLUE_LICHEN_PLACED,
+                NTPlacedFeatures.BLUE_GROVE_BERRIES_PLACED,
                 NTPlacedFeatures.ASTER_PETALS_PLACED,
                 NTPlacedFeatures.OXEYE_DAISY_PLACED);
-        add(gen, Decoration.TOP_LAYER_MODIFICATION, NTPlacedFeatures.BLUE_GROVE_SNOW_PLACED_KEY);
-        add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.FALLEN_ASPEN_LOG_PLACED);
+        add(gen, Decoration.TOP_LAYER_MODIFICATION, NTPlacedFeatures.BLUE_GROVE_SNOW_PLACED_KEY, NTPlacedFeatures.BLUE_SNOW_BOUGHS_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.BLUE_ERRATIC_PLACED, NTPlacedFeatures.BLUE_MOSSY_ROCK_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.FALLEN_ASPEN_LOG_PLACED, NTPlacedFeatures.FALLEN_BLUE_LOG_PLACED);
 
-        spawn(spawns, MobCategory.MONSTER, EntityType.STRAY, 80, 4, 4);
+        spawn(spawns, MobCategory.MONSTER, EntityType.STRAY, 20, 2, 3);
         spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 25, 3, 6);
         spawn(spawns, MobCategory.CREATURE, NTEntities.SILVER_FOX.get(), 15, 4, 6);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 12, 2, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 10, 4, 4);
 
         return biome(climate(true, 0.2f, 0.4f),
-                colors(0x34568B, 0x101820, 0xA3C5D9, 0x8AB9D1, 0x718E82, 0x536D6B)
+                colors(0x34568B, 0x101820, 0xC9DDEA, 0x8AB9D1, 0x718E82, 0x536D6B)   // a paler, mistier fog
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_GROVE)),
                 spawns, gen);
     }

@@ -98,6 +98,7 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_ANCIENT_OAK_FLOWER_FOREST = registerKey("add_ancient_oak_flower_forest");
     public static final ResourceKey<BiomeModifier> ADD_ENCHANTED_FLORA_FEATURES = registerKey("add_enchanted_flora_features");
     public static final ResourceKey<BiomeModifier> ADD_MAGICAL_GEOLOGY = registerKey("add_magical_geology");
+    public static final ResourceKey<BiomeModifier> ADD_GOLDEN_ASPEN_BIRCH = registerKey("add_golden_aspen_birch");
     public static final ResourceKey<BiomeModifier> ADD_FOREST_SHRUBS = registerKey("add_forest_shrubs");
     public static final ResourceKey<BiomeModifier> ADD_FOREST_GRASS = registerKey("add_silver_grass");
 
@@ -106,6 +107,12 @@ public class NTBiomeModifiers {
         var biomes = context.lookup(Registries.BIOME);
 
         registerOreModifiers(context, biomes, placedFeatures);
+
+        // Golden aspens grow in loose stands among the birches of vanilla birch forests
+        context.register(ADD_GOLDEN_ASPEN_BIRCH, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(Biomes.BIRCH_FOREST), biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
+                HolderSet.direct(placedFeatures.getOrThrow(NTPlacedFeatures.GOLDEN_ASPEN_BIRCH_PLACED)),
+                GenerationStep.Decoration.VEGETAL_DECORATION));
         registerForestRevampModifiers(context, biomes, placedFeatures);
         registerFlowerForestExclusives(context, biomes, placedFeatures);
         registerBirchRevampModifiers(context, biomes, placedFeatures);

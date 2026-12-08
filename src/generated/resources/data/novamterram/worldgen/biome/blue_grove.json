@@ -8,7 +8,7 @@
   },
   "downfall": 0.4,
   "effects": {
-    "fog_color": 10733017,
+    "fog_color": 13229546,
     "foliage_color": 5467499,
     "grass_color": 7442050,
     "music": {
@@ -26,10 +26,13 @@
     [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface",
-      "minecraft:spring_water"
+      "minecraft:spring_water",
+      "novamterram:blue_pool_placed"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "novamterram:blue_erratic_placed",
+      "novamterram:blue_mossy_rock_placed"
     ],
     [
       "minecraft:monster_room",
@@ -78,17 +81,30 @@
       "novamterram:blue_grove_large_fern",
       "novamterram:silver_fox_den_placed",
       "novamterram:bluespruce_taiga_placed",
+      "novamterram:blue_spire_placed",
+      "novamterram:blue_snag_placed",
+      "novamterram:blue_stump_placed",
+      "novamterram:hanging_blue_lichen_placed",
+      "novamterram:blue_boulder_field_placed",
+      "novamterram:blue_mushroom_placed",
       "novamterram:mega_blue_spruce_placed",
       "novamterram:silver_aspen_placed",
       "novamterram:blue_grove_grass_placed",
       "novamterram:blue_grove_flower_patch_placed",
+      "novamterram:blue_grove_meadow_placed",
+      "novamterram:blue_frost_meadow_placed",
+      "novamterram:blue_lupine_placed",
+      "novamterram:blue_lichen_placed",
+      "novamterram:blue_grove_berries_placed",
       "novamterram:aster_petals_placed",
       "novamterram:oxeye_daisy_placed",
-      "novamterram:fallen_aspen_log_placed"
+      "novamterram:fallen_aspen_log_placed",
+      "novamterram:fallen_blue_log_placed"
     ],
     [
       "minecraft:freeze_top_layer",
-      "novamterram:blue_grove_snow_placed"
+      "novamterram:blue_grove_snow_placed",
+      "novamterram:blue_snow_boughs_placed"
     ]
   ],
   "has_precipitation": true,
@@ -139,6 +155,12 @@
         "maxCount": 6,
         "minCount": 4,
         "weight": 15
+      },
+      {
+        "type": "minecraft:rabbit",
+        "maxCount": 3,
+        "minCount": 2,
+        "weight": 12
       },
       {
         "type": "minecraft:wolf",
@@ -199,9 +221,9 @@
       },
       {
         "type": "minecraft:stray",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 80
+        "maxCount": 3,
+        "minCount": 2,
+        "weight": 20
       }
     ],
     "underground_water_creature": [
