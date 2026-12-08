@@ -9,12 +9,18 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
 public class BrownBearRenderer extends MobRenderer<BrownBearEntity, NTBearModel<BrownBearEntity>> {
-    private static final ResourceLocation TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/bear/brown_bear.png");
+    // dark brown, cinnamon, blond, silver-tipped grizzly
+    private static final ResourceLocation[] COATS = {
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/bear/brown_bear.png"),
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/bear/brown_bear_1.png"),
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/bear/brown_bear_2.png"),
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/bear/brown_bear_3.png")};
+
+    private static final float ADULT_SCALE = 1.25F;
 
     public BrownBearRenderer(EntityRendererProvider.Context context) {
         // Now using your custom layer from NTModelLayers
-        super(context, new NTBearModel<>(context.bakeLayer(NTModelLayers.BROWN_BEAR_LAYER)), 0.7F);
+        super(context, new NTBearModel<>(context.bakeLayer(NTModelLayers.BROWN_BEAR_LAYER)), 0.9F);
     }
 
     @Override
@@ -34,12 +40,15 @@ public class BrownBearRenderer extends MobRenderer<BrownBearEntity, NTBearModel<
 
     @Override
     protected void scale(BrownBearEntity bear, PoseStack poseStack, float partialTickTime) {
-        if (bear.isBaby()) poseStack.scale(0.5F, 0.5F, 0.5F); // this model does not shrink babies by itself
+        // The model does not shrink babies by itself. Adults are drawn 25% bigger than the model's plain size
+        // (the vanilla polar bear, which this model comes from, is drawn at 1.2).
+        float size = bear.isBaby() ? ADULT_SCALE * 0.45F : ADULT_SCALE;
+        poseStack.scale(size, size, size);
         super.scale(bear, poseStack, partialTickTime);
     }
 
     @Override
     public ResourceLocation getTextureLocation(BrownBearEntity bear) {
-        return TEXTURE;
+        return COATS[Math.floorMod(bear.getCoat(), COATS.length)];
     }
 }

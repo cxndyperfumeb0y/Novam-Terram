@@ -190,7 +190,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
     @Override
     public void positionRider(Entity passenger, MoveFunction moveFunction) {
         if (!this.hasPassenger(passenger)) return;
-        double vOffset = (passenger instanceof SpectacledBearEntity) ? 0.3D : 0.9D;
+        double vOffset = (passenger instanceof SpectacledBearEntity) ? 0.4D : 1.1D;
         double bOffset = (passenger instanceof SpectacledBearEntity) ? -0.4D : 0.1D;
         float radian = this.yBodyRot * ((float)Math.PI / 180F);
         moveFunction.accept(passenger, this.getX() + (bOffset * Mth.sin(radian)), this.getY() + vOffset, this.getZ() - (bOffset * Mth.cos(radian)));

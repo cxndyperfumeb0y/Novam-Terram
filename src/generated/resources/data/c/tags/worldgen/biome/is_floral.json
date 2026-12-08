@@ -1,6 +1,14 @@
 {
   "values": [
     {
+      "id": "novamterram:bluebell_woods",
+      "required": false
+    },
+    {
+      "id": "novamterram:royal_forest",
+      "required": false
+    },
+    {
       "id": "novamterram:myrtle_fields",
       "required": false
     },

@@ -174,17 +174,63 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
         return stack.is(ItemTags.FISHES) || stack.is(ItemTags.FOX_FOOD);
     }
 
+    /* --- COAT COLOUR --- */
+    // 0 dark brown, 1 cinnamon, 2 blond, 3 silver-tipped grizzly
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> DATA_COAT =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(BrownBearEntity.class, net.minecraft.network.syncher.EntityDataSerializers.INT);
+
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_COAT, 0);
+    }
+
+    public int getCoat() { return this.entityData.get(DATA_COAT); }
+    public void setCoat(int coat) { this.entityData.set(DATA_COAT, Math.floorMod(coat, 4)); }
+
+    /** Wild bears take the colour that suits their forest. 0 dark brown, 1 cinnamon, 2 blond, 3 silver-tipped grizzly. */
+    private int coatForBiome(net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome) {
+        int[] odds;   // chances (out of 100) of dark brown, cinnamon, blond, grizzly
+        if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLUE_GROVE)) odds = new int[]{35, 10, 0, 55};
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.AUTUMNAL_TAIGA)) odds = new int[]{25, 60, 0, 15};
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.ROYAL_FOREST)) odds = new int[]{50, 35, 0, 15};
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MYRTLE_FIELDS)) odds = new int[]{15, 40, 45, 0};
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.OZARK_FOREST)) odds = new int[]{75, 20, 0, 5};
+        else if (biome.is(net.minecraft.world.level.biome.Biomes.SNOWY_TAIGA)) odds = new int[]{30, 10, 0, 60};
+        else if (biome.is(net.minecraft.tags.BiomeTags.IS_TAIGA)) odds = new int[]{40, 20, 0, 40};
+        else if (biome.is(net.minecraft.world.level.biome.Biomes.DARK_FOREST)) odds = new int[]{80, 10, 0, 10};
+        else if (biome.is(net.minecraft.world.level.biome.Biomes.BIRCH_FOREST)
+                || biome.is(net.minecraft.world.level.biome.Biomes.OLD_GROWTH_BIRCH_FOREST)
+                || biome.is(net.minecraft.world.level.biome.Biomes.FOREST)) odds = new int[]{45, 40, 15, 0};
+        else if (biome.is(net.minecraft.world.level.biome.Biomes.WINDSWEPT_FOREST)) odds = new int[]{45, 10, 0, 45};
+        else if (biome.is(net.minecraft.world.level.biome.Biomes.MEADOW) || biome.is(net.minecraft.world.level.biome.Biomes.GROVE)) odds = new int[]{0, 30, 40, 30};
+        else return this.randomCoat();
+        int roll = this.random.nextInt(100);
+        for (int coat = 0; coat < odds.length; coat++) {
+            roll -= odds[coat];
+            if (roll < 0) return coat;
+        }
+        return 0;
+    }
+
+    private int randomCoat() {
+        int roll = this.random.nextInt(100);
+        return roll < 45 ? 0 : roll < 65 ? 1 : roll < 80 ? 2 : 3;   // dark brown is the commonest, blond the rarest
+    }
+
     /* --- ANGER & BREEDING LOGIC --- */
     @Override
     public void addAdditionalSaveData(CompoundTag c) {
         super.addAdditionalSaveData(c);
         this.addPersistentAngerSaveData(c);
+        c.putInt("Coat", this.getCoat());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag c) {
         super.readAdditionalSaveData(c);
         this.readPersistentAngerSaveData(this.level(), c);
+        if (c.contains("Coat")) this.setCoat(c.getInt("Coat"));
     }
 
     @Override
@@ -216,7 +262,12 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel l, AgeableMob p) {
-        return NTEntities.BROWN_BEAR.get().create(l);
+        BrownBearEntity cub = NTEntities.BROWN_BEAR.get().create(l);
+        if (cub != null) {
+            // a cub takes after one of its parents
+            cub.setCoat(p instanceof BrownBearEntity other && this.random.nextBoolean() ? other.getCoat() : this.getCoat());
+        }
+        return cub;
     }
 
     /* --- SOUNDS --- */
@@ -235,6 +286,10 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
     @Override
     public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.DifficultyInstance difficulty,
                                                                    net.minecraft.world.entity.MobSpawnType spawnType, @Nullable net.minecraft.world.entity.SpawnGroupData data) {
+        boolean wild = spawnType == net.minecraft.world.entity.MobSpawnType.NATURAL
+                || spawnType == net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION;
+        if (wild) this.setCoat(this.coatForBiome(level.getBiome(this.blockPosition())));
+        else if (spawnType != net.minecraft.world.entity.MobSpawnType.BREEDING) this.setCoat(this.randomCoat());
         if (data == null) data = new AgeableMob.AgeableMobGroupData(0.25F);
         return super.finalizeSpawn(level, difficulty, spawnType, data);
     }
@@ -600,7 +655,22 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
             super.tick();
             BlockState s = bear.level().getBlockState(this.blockPos);
             if (this.isReachedTarget() && isValidTarget(bear.level(), this.blockPos)) {
+                boolean full = s.getValue(BeehiveBlock.HONEY_LEVEL) >= 5;
                 bear.level().setBlock(this.blockPos, s.setValue(BeehiveBlock.HONEY_LEVEL, 0), 3);
+                if (full && !bear.level().isClientSide) {
+                    // a full hive: the bear rips out some comb, and the bees come out angry
+                    bear.level().addFreshEntity(new ItemEntity(bear.level(), this.blockPos.getX() + 0.5D, this.blockPos.getY() + 0.5D,
+                            this.blockPos.getZ() + 0.5D, new ItemStack(Items.HONEYCOMB, 1 + bear.getRandom().nextInt(2))));
+                    if (bear.level().getBlockEntity(this.blockPos) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive) {
+                        hive.emptyAllLivingFromHive(null, s, net.minecraft.world.level.block.entity.BeehiveBlockEntity.BeeReleaseStatus.EMERGENCY);
+                    }
+                    for (net.minecraft.world.entity.animal.Bee bee : bear.level().getEntitiesOfClass(net.minecraft.world.entity.animal.Bee.class,
+                            new net.minecraft.world.phys.AABB(this.blockPos).inflate(8.0D))) {
+                        bee.setTarget(bear);
+                        bee.setPersistentAngerTarget(bear.getUUID());
+                        bee.startPersistentAngerTimer();
+                    }
+                }
                 bear.heal(4.0F);
                 bear.playSound(SoundEvents.HONEY_BLOCK_BREAK, 1.0F, 1.0F);
             }

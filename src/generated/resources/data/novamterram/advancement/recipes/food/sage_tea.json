@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_silver_sage": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:silver_sage"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:sage_tea"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_silver_sage"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:sage_tea"
+    ]
+  }
+}

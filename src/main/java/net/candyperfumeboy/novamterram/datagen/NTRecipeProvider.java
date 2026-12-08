@@ -37,6 +37,46 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
 
 
         // ==========================================
+
+        // BIRD FEEDER and HEATHER HONEY
+        NTBlocks.BIRD_FEEDERS.forEach((wood, feeder) -> {
+            ItemLike slab, planks;
+            if (NTBlocks.VANILLA_FEEDER_WOODS.contains(wood)) {
+                slab = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(wood + "_slab"));
+                planks = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(wood + "_planks"));
+            } else {
+                NTWoodSet set = NTBlocks.WOOD_SETS.stream().filter(w -> w.name.equals(wood)).findFirst().orElseThrow();
+                slab = set.slab.get();
+                planks = set.planks.get();
+            }
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, feeder.get())
+                    .pattern("SSS").pattern("P P").pattern(" T ")
+                    .define('S', slab).define('P', planks).define('T', Items.STICK)
+                    .unlockedBy("has_stick", has(Items.STICK))
+                    .save(recipeOutput);
+        });
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.HEATHER_HONEY.get())
+                .requires(Items.HONEY_BOTTLE).requires(NTBlocks.HEATHER.get(), 3)
+                .unlockedBy("has_heather", has(NTBlocks.HEATHER.get()))
+                .save(recipeOutput);
+
+        // HERBAL TEAS
+        teaRecipe(recipeOutput, NTItems.LAVENDER_TEA.get(), NTBlocks.LAVENDER.get(), 2, "lavender");
+        teaRecipe(recipeOutput, NTItems.HEATHER_TEA.get(), NTBlocks.HEATHER.get(), 2, "heather");
+        teaRecipe(recipeOutput, NTItems.GOLDENROD_TEA.get(), NTBlocks.GOLDENROD.get(), 2, "goldenrod");
+        teaRecipe(recipeOutput, NTItems.CONEFLOWER_TEA.get(), NTBlocks.PURPLE_CONEFLOWER.get(), 2, "purple_coneflower");
+        teaRecipe(recipeOutput, NTItems.COLUMBINE_TEA.get(), NTBlocks.WILD_COLUMBINE.get(), 2, "wild_columbine");
+        teaRecipe(recipeOutput, NTItems.FROSTBELL_TEA.get(), NTBlocks.FROSTBELL.get(), 2, "frostbell");
+        teaRecipe(recipeOutput, NTItems.SAFFRON_TEA.get(), NTItems.SAFFRON_THREADS.get(), 2, "saffron");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.SAGE_TEA.get())
+                .requires(net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(false,
+                        net.minecraft.core.component.DataComponents.POTION_CONTENTS,
+                        new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.WATER),
+                        Items.POTION))
+                .requires(Items.SUGAR).requires(NTBlocks.SILVER_SAGE.get()).requires(NTBlocks.SAGEBRUSH.get())
+                .unlockedBy("has_silver_sage", has(NTBlocks.SILVER_SAGE.get()))
+                .save(recipeOutput);
+
         // DYES & FLORA
         // ==========================================
         flowerToDye(recipeOutput, NTBlocks.HEATHER, Items.LIGHT_BLUE_DYE, "heather");
@@ -445,6 +485,19 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(sap), RecipeCategory.FOOD, syrup, 0.1F, 600)
                 .unlockedBy("has_" + name + "_sap", has(sap))
                 .save(recipeOutput, NovamTerram.MOD_ID + ":" + name + "_from_campfire");
+    }
+
+
+    /** Herbal tea: a bottle of water, a little sugar and the herbs. */
+    private void teaRecipe(RecipeOutput recipeOutput, Item tea, ItemLike herb, int herbCount, String name) {
+        Ingredient water =
+                net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(false,
+                        net.minecraft.core.component.DataComponents.POTION_CONTENTS,
+                        new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.WATER),
+                        Items.POTION);
+        ShapelessRecipeBuilder b = ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, tea)
+                .requires(water).requires(Items.SUGAR).requires(herb, herbCount);
+        b.unlockedBy("has_" + name, has(herb)).save(recipeOutput);
     }
 
     private void flowerToDye(RecipeOutput recipeOutput, DeferredHolder<Block, Block> flower, Item dye, String name) {

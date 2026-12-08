@@ -98,6 +98,71 @@ public final class SongbirdGoals {
         }
     }
 
+    /** Birds fly to a stocked bird feeder nearby, perch on it for a while and eat. */
+    static class FeederGoal extends Goal {
+        private final SongbirdEntity bird;
+        private BlockPos feeder;
+        private int nextCheck;
+        private int eatTicks;
+
+        FeederGoal(SongbirdEntity bird) {
+            this.bird = bird;
+            this.setFlags(EnumSet.of(Goal.Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.bird.tickCount < this.nextCheck || this.bird.isOrderedToSit() || this.bird.isPassenger()) return false;
+            this.nextCheck = this.bird.tickCount + 200 + this.bird.getRandom().nextInt(300);
+            BlockPos origin = this.bird.blockPosition();
+            BlockPos best = null;
+            double bestDist = Double.MAX_VALUE;
+            for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-12, -5, -12), origin.offset(12, 5, 12))) {
+                var state = this.bird.level().getBlockState(pos);
+                if (state.getBlock() instanceof net.candyperfumeboy.novamterram.block.custom.BirdFeederBlock
+                        && state.getValue(net.candyperfumeboy.novamterram.block.custom.BirdFeederBlock.LEVEL) > 0) {
+                    double d = pos.distSqr(origin);
+                    if (d < bestDist) { bestDist = d; best = pos.immutable(); }
+                }
+            }
+            this.feeder = best;
+            return best != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.feeder != null && !this.bird.isOrderedToSit() && this.eatTicks < 80
+                    && this.bird.level().getBlockState(this.feeder).getBlock() instanceof net.candyperfumeboy.novamterram.block.custom.BirdFeederBlock;
+        }
+
+        @Override
+        public void start() {
+            this.eatTicks = 0;
+        }
+
+        @Override
+        public void stop() {
+            this.feeder = null;
+            this.bird.getNavigation().stop();
+        }
+
+        @Override
+        public void tick() {
+            double x = this.feeder.getX() + 0.5D, y = this.feeder.getY() + 1.0D, z = this.feeder.getZ() + 0.5D;
+            if (this.bird.distanceToSqr(x, y, z) > 2.5D) {
+                this.bird.getNavigation().moveTo(x, y, z, 1.1D);
+                return;
+            }
+            this.bird.getNavigation().stop();
+            this.bird.getLookControl().setLookAt(x, y - 0.5D, z);
+            if (++this.eatTicks == 60) {
+                net.candyperfumeboy.novamterram.block.custom.BirdFeederBlock.eat(this.bird.level(), this.feeder);
+                this.bird.heal(2.0F);
+                this.bird.sing();
+            }
+        }
+    }
+
     /** Wild birds that have drifted apart fly back towards each other. */
     static class FlockGoal extends Goal {
         private final SongbirdEntity bird;

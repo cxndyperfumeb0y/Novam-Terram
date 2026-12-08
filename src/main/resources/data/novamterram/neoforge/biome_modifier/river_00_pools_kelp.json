@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:river",
+  "features": "novamterram:river_kelp_pools",
+  "step": "vegetal_decoration"
+}

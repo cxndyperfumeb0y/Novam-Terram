@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "novamterram:blue_grove",
+      "required": false
+    },
+    {
       "id": "novamterram:bluebell_woods",
       "required": false
     },

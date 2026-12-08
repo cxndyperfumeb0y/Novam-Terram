@@ -46,8 +46,6 @@ final class NTPlacedPlants {
         register(context, SILVER_FOREST_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_FOREST_FLOWERS_KEY),
                 onSurface(RarityFilter.onAverageOnceEvery(4)));
 
-        register(context, AUTUMNAL_LARGE_FERN, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
-                onSurface(NoiseThresholdCountPlacement.of(-0.8D, 5, 0)));
 
         register(context, AUTUMNAL_DEAD_BUSH, configured.getOrThrow(VegetationFeatures.PATCH_DEAD_BUSH),
                 onSurface(CountPlacement.of(4)));
@@ -98,11 +96,7 @@ final class NTPlacedPlants {
         register(context, BLUE_GROVE_LARGE_FERN, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
                 onSurface(RarityFilter.onAverageOnceEvery(8)));
 
-        register(context, HEATH_DEAD_BUSH, configured.getOrThrow(VegetationFeatures.PATCH_DEAD_BUSH),
-                onSurface(CountPlacement.of(4)));
 
-        register(context, HEATH_PUMPKIN, configured.getOrThrow(VegetationFeatures.PATCH_PUMPKIN),
-                onSurface(RarityFilter.onAverageOnceEvery(10)));
 
         register(context, HEATH_WATERLILY, configured.getOrThrow(VegetationFeatures.PATCH_WATERLILY),
                 onSurface(CountPlacement.of(4)));
@@ -138,8 +132,6 @@ final class NTPlacedPlants {
                 onSurface(CountPlacement.of(2)));
         register(context, OZARK_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
                 onSurface(RarityFilter.onAverageOnceEvery(4)));
-        register(context, OZARK_REDBUD_PLACED, configured.getOrThrow(VegetationFeatures.FLOWER_CHERRY),
-                onSurface(RarityFilter.onAverageOnceEvery(4)));
         register(context, OZARK_WILDFLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_GROVE_FLOWER_PATCH),
                 onSurface(RarityFilter.onAverageOnceEvery(6)));
         register(context, OZARK_SAGE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_SAGE_PATCH),
@@ -174,8 +166,6 @@ final class NTPlacedPlants {
         register(context, MIRROR_DEAD_BUSH, configured.getOrThrow(VegetationFeatures.PATCH_DEAD_BUSH),
                 onSurface(CountPlacement.of(1)));
 
-        register(context, HUGE_MUSHROOM_RARE_PLACED, configured.getOrThrow(TreeFeatures.HUGE_BROWN_MUSHROOM),
-                onSurface(RarityFilter.onAverageOnceEvery(20)));
 
         register(context, HUGE_MUSHROOM_COMMON_PLACED, configured.getOrThrow(TreeFeatures.HUGE_RED_MUSHROOM),
                 onSurface(RarityFilter.onAverageOnceEvery(2)));
@@ -190,10 +180,6 @@ final class NTPlacedPlants {
                 onSurface(RarityFilter.onAverageOnceEvery(4)));
 
         // Taiga grass and ferns (vanilla patches under our own keys, so they can't clash with other biomes' feature order)
-        register(context, AUTUMNAL_TAIGA_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_TAIGA_GRASS),
-                List.of(CountPlacement.of(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
-        register(context, AUTUMNAL_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
-                List.of(RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
 
         register(context, AUTUMNAL_PUMPKIN_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_PUMPKIN_PATCH_CONFIG),
                 onSurface(RarityFilter.onAverageOnceEvery(4)));
@@ -207,9 +193,6 @@ final class NTPlacedPlants {
         register(context, FROSTED_REEDS_PLACED, configured.getOrThrow(NTConfiguredFeatures.FROSTED_REEDS_CONFIGURED),
                 onSurface(CountPlacement.of(5)));
 
-        register(context, AEGEAN_CORAL_PLACED, configured.getOrThrow(NTConfiguredFeatures.AEGEAN_CORAL),
-                List.of(CountPlacement.of(20), InSquarePlacement.spread(),
-                        PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, BiomeFilter.biome()));
 
         register(context, ROYAL_FLOWER_PATCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.ROYAL_FLOWER_PATCH_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(2)));
@@ -272,6 +255,22 @@ final class NTPlacedPlants {
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
                         BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.WATER)),
                         BiomeFilter.biome()));
+
+        // Fen-only copies of the vanilla swamp plants. Sharing the vanilla placed features with other biomes
+        // causes "feature order cycle" crashes, so the fen gets its own.
+        register(context, FEN_TALL_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
+                onSurface(CountPlacement.of(2)));
+        register(context, FEN_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
+                onSurface(CountPlacement.of(1)));
+        register(context, FEN_FLOWERS_PLACED, configured.getOrThrow(VegetationFeatures.FLOWER_SWAMP),
+                onSurface(CountPlacement.of(1)));
+        register(context, FEN_CANE_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_SUGAR_CANE),
+                onSurface(CountPlacement.of(4)));
+        register(context, FEN_REEDS_PLACED, configured.getOrThrow(NTConfiguredFeatures.FROSTED_REEDS_CONFIGURED),
+                onSurface(CountPlacement.of(4)));
+
+        register(context, FEN_MOSS_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_MOSS),
+                onSurface(CountPlacement.of(4)));
 
         register(context, FEN_MUSHROOM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_MUSHROOM_PATCH),
                 onSurface(CountPlacement.of(2)));

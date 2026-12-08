@@ -90,13 +90,6 @@ final class NTConfiguredTrees {
                                 .add(Blocks.GRASS_BLOCK.defaultBlockState(), 6)))))
                 .forceDirt().build());
 
-        register(context, SLENDER_DARK_OAK, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
-                new StraightTrunkPlacer(8, 4, 2),
-                BlockStateProvider.simple(Blocks.DARK_OAK_LEAVES),
-                new PineFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), ConstantInt.of(4)),
-                new TwoLayersFeatureSize(1, 1, 1))
-                .forceDirt().build());
 
         // Vanilla Forest and Flower Forest: mostly oak and birch like vanilla, with a few more big oaks.
         // (Each chance is tested in order, so these work out to: oak 32%, fancy oak 26%, birch 18%, tall oak 24%.)
@@ -133,6 +126,16 @@ final class NTConfiguredTrees {
                 new RandomSpreadFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), ConstantInt.of(2), 80),
                 new TwoLayersFeatureSize(1, 1, 2))
                 .decorators(List.of(new LeaveVineDecorator(0.4F), new TrunkVineDecorator()))
+                .build());
+
+        // Bayou cypress: taller and broader, draped in heavy hanging vines (standing in for Spanish moss)
+        register(context, BAYOU_CYPRESS_CONFIGURED, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.OAK_LOG),
+                new CypressTrunkPlacer(14, 5, 4),
+                BlockStateProvider.simple(Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true)),
+                new RandomSpreadFoliagePlacer(ConstantInt.of(5), ConstantInt.of(0), ConstantInt.of(2), 90),
+                new TwoLayersFeatureSize(1, 1, 2))
+                .decorators(List.of(new LeaveVineDecorator(0.85F), new TrunkVineDecorator()))
                 .build());
 
         // A bare, dead cypress (no leaves) for atmosphere
@@ -198,13 +201,6 @@ final class NTConfiguredTrees {
                 .ignoreVines().build());
 
         // Spires: tall, narrow blue spruces that break up the skyline
-        register(context, BLUE_SPIRE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
-                new StraightTrunkPlacer(12, 4, 2),
-                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
-                new SpruceFoliagePlacer(UniformInt.of(1, 2), UniformInt.of(0, 1), UniformInt.of(1, 2)),
-                new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new AlterGroundDecorator(blueGround())))
-                .ignoreVines().build());
         // Snags: dead, leafless trunks (a bare top log instead of foliage)
         register(context, BLUE_SNAG_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
@@ -221,9 +217,6 @@ final class NTConfiguredTrees {
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_ELDER_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_STOUT_KEY)))));
 
-        register(context, BLUESPRUCE_SELECTOR_KEY, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(NTPlacedFeatures.MEGA_BLUE_SPRUCE_PLACED_KEY), 0.2F)),
-                placedFeatures.getOrThrow(NTPlacedFeatures.BLUESPRUCE_TAIGA_PLACED_KEY)));
 
         register(context, ORANGE_AUTUMNAL_PINE, Feature.TREE, autumnMega(Blocks.SPRUCE_LOG, NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), 26, 8));
         register(context, YELLOW_AUTUMNAL_PINE, Feature.TREE, autumnMega(Blocks.SPRUCE_LOG, NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), 23, 7));
@@ -231,10 +224,6 @@ final class NTConfiguredTrees {
         register(context, SMALL_YELLOW_PINE, Feature.TREE, smallPine(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
 
         // Orange, yellow, or a vanilla spruce for variety
-        register(context, AUTUMNAL_PINE_SELECTOR, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
-                PlacementUtils.inlinePlaced(configured.getOrThrow(ORANGE_AUTUMNAL_PINE)),
-                PlacementUtils.inlinePlaced(configured.getOrThrow(YELLOW_AUTUMNAL_PINE)),
-                PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.SPRUCE)))));
 
         // ---- Autumnal Taiga maples: broad, forking, round-crowned trees in orange or yellow ----
         register(context, ORANGE_MAPLE_TREE, Feature.TREE, maple(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get()));
@@ -253,11 +242,6 @@ final class NTConfiguredTrees {
         register(context, RED_MEGA_TREE, Feature.TREE, autumnMega(NTBlocks.MAPLE.log.get(), NTBlocks.MAPLE.leaves.get(), 26, 8));
 
         // The taiga backbone: ordinary spruces and pines with the odd small autumn pine
-        register(context, TAIGA_SPRUCE_MIX, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.SPRUCE)), 0.5F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.PINE)), 0.3F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(SMALL_ORANGE_PINE)), 0.1F)),
-                PlacementUtils.inlinePlaced(configured.getOrThrow(SMALL_YELLOW_PINE))));
 
         register(context, SMALL_PINE_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(SMALL_ORANGE_PINE)), 0.4F),
@@ -360,11 +344,8 @@ final class NTConfiguredTrees {
                 new TwoLayersFeatureSize(1, 0, 1)).ignoreVines().build());
 
         // Ozark understory: small flowering dogwood (white) and redbud (pink) under the oaks
-        register(context, DOGWOOD_TREE_KEY, Feature.TREE, understory(Blocks.DARK_OAK_LOG, NTBlocks.WHITE_MYRTLE_LEAVES.get()));
-        register(context, REDBUD_TREE_KEY, Feature.TREE, understory(Blocks.OAK_LOG, Blocks.CHERRY_LEAVES));
 
         // The cherry keeps the cherry-style shape
-        register(context, CHERRY_TREE_KEY, Feature.TREE, cherry(Blocks.CHERRY_LOG, Blocks.CHERRY_LEAVES, 0.1F));
 
         // =====================================================================================
         //  MEDITERRANEAN: Aegean, Maquis, Coastal Chaparral
@@ -420,14 +401,6 @@ final class NTConfiguredTrees {
         //  ANDEAN HILLS
         // =====================================================================================
         // Twisted azalea tree with vines and the odd beehive
-        register(context, ANDEAN_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
-                new BendingTrunkPlacer(2, 1, 1, 3, ConstantInt.of(1)),
-                BlockStateProvider.simple(Blocks.AZALEA_LEAVES),
-                new RandomSpreadFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(2), 50),
-                new TwoLayersFeatureSize(1, 0, 1))
-                .decorators(List.of(new SafeBeehiveDecorator(0.20F), new TrunkVineDecorator(), new LeaveVineDecorator(0.25F)))
-                .ignoreVines().build());
     }
 
     // ----------------------------------------------------------------------------------------
@@ -460,31 +433,6 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(leaves),
                 new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 2),
                 new TwoLayersFeatureSize(0, 0, 0))
-                .build();
-    }
-
-    /** Cherry-style tree (a Y-shaped trunk with a wide crown). */
-    private static TreeConfiguration cherry(Block log, Block leaves, float beehiveChance) {
-        return new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(log),
-                new CherryTrunkPlacer(7, 1, 0, ConstantInt.of(3), ConstantInt.of(2), UniformInt.of(-2, 0), ConstantInt.of(1)),
-                BlockStateProvider.simple(leaves),
-                new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), ConstantInt.of(5), 0.25f, 0.5f, 0.16666667f, 0.33333334f),
-                new TwoLayersFeatureSize(1, 0, 2))
-                .ignoreVines()
-                .decorators(List.of(new SafeBeehiveDecorator(beehiveChance)))
-                .build();
-    }
-
-    /** A small, bushy flowering tree: the same Y-shaped cherry trunk, only shorter and with a tighter crown. */
-    private static TreeConfiguration understory(Block log, Block leaves) {
-        return new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(log),
-                new CherryTrunkPlacer(5, 1, 0, ConstantInt.of(2), ConstantInt.of(2), UniformInt.of(-3, -2), UniformInt.of(-1, 0)),
-                BlockStateProvider.simple(leaves),
-                new CherryFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(4), 0.25f, 0.5f, 0.16666667f, 0.33333334f),
-                new TwoLayersFeatureSize(1, 0, 2))
-                .ignoreVines()
                 .build();
     }
 

@@ -164,6 +164,8 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.AUTUMNAL_BOULDER_PLACED,
                 NTPlacedFeatures.AUTUMNAL_PUMPKIN_PLACED);
 
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 6, 1, 2);
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 10, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 8, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 5, 2, 4);
@@ -221,6 +223,7 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.SAFFRON_FLOWERS_PLACED);
 
         // Steppe animals: wild herds and a few predators (not bears and parrots: this is open dry country)
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.SHEEP, 12, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 8, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.DONKEY, 6, 1, 2);
@@ -272,7 +275,8 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.MYRTLE_TREES_PLACED,
                 NTPlacedFeatures.MYRTLE_LEAF_PILE_PLACED);
 
-        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 25, 3, 6);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 12, 1, 5);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 8, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 15, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.BEE, 5, 1, 2);
 
@@ -299,7 +303,7 @@ public class NTBiomeFactory {
                 MiscOverworldPlacements.SPRING_WATER,
                 NTPlacedFeatures.HEATH_POND_PLACED);
 
-        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 25, 3, 6);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 8, 1, 2);
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 15, 1, 4);
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 15, 1, 6);
 
@@ -366,8 +370,9 @@ public class NTBiomeFactory {
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.BLUE_ERRATIC_PLACED, NTPlacedFeatures.BLUE_MOSSY_ROCK_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.FALLEN_ASPEN_LOG_PLACED, NTPlacedFeatures.FALLEN_BLUE_LOG_PLACED);
 
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
         spawn(spawns, MobCategory.MONSTER, EntityType.STRAY, 20, 2, 3);
-        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 25, 3, 6);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 8, 1, 2);
         spawn(spawns, MobCategory.CREATURE, NTEntities.SILVER_FOX.get(), 15, 4, 6);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 12, 2, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 10, 4, 4);
@@ -403,6 +408,7 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.ALLIUM_PATCH_PLACED,
                 NTPlacedFeatures.HEATH_WATERLILY);
 
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 100, 4, 6);
         spawn(spawns, MobCategory.CREATURE, EntityType.DONKEY, 25, 1, 2);
 
@@ -474,7 +480,8 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.ANDEAN_GRASS_PLACED,
                 NTPlacedFeatures.ANDEAN_VEGETATION_PLACED);
 
-        spawn(spawns, MobCategory.CREATURE, NTEntities.SPECTACLED_BEAR.get(), 25, 3, 6);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SPECTACLED_BEAR.get(), 8, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.GOAT, 25, 4, 6);
         spawn(spawns, MobCategory.CREATURE, EntityType.LLAMA, 25, 4, 6);
         // alpine climate — cold, misty highlands with precipitation (snow at elevation).
@@ -506,6 +513,7 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.RAINFOREST_VINES_PLACED);
 
         // The wide rivers need something living in them
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
         spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.TROPICAL_FISH, 25, 4, 8);
         spawn(spawns, MobCategory.WATER_CREATURE, EntityType.SQUID, 8, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.PANDA, 5, 1, 2);
@@ -523,19 +531,33 @@ public class NTBiomeFactory {
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
+        add(gen, Decoration.LAKES, MiscOverworldPlacements.SPRING_WATER, NTPlacedFeatures.FEN_POOL_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.SUNKEN_LOG_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTPlacedFeatures.CYPRESS_WATERLILY,
                 NTPlacedFeatures.CYPRESS_TREE_PLACED,
+                NTPlacedFeatures.FEN_GHOST_TREES_PLACED,
+                NTPlacedFeatures.FEN_KNEES_PLACED,
+                NTPlacedFeatures.FEN_MANGROVE_PLACED,
+                NTPlacedFeatures.FEN_MOSS_PLACED,
+                NTPlacedFeatures.CYPRESS_WATERLILY,
                 NTPlacedFeatures.CYPRESS_LILY_PLACED,
                 NTPlacedFeatures.FEN_MUSHROOM_PLACED,
-                NTPlacedFeatures.CYPRESS_GRASS_PLACED);
+                NTPlacedFeatures.CYPRESS_GRASS_PLACED,
+                NTPlacedFeatures.FEN_REEDS_PLACED,
+                NTPlacedFeatures.FEN_TALL_GRASS_PLACED,
+                NTPlacedFeatures.FEN_FERN_PLACED,
+                NTPlacedFeatures.FEN_FLOWERS_PLACED,
+                NTPlacedFeatures.FEN_CANE_PLACED);
 
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 3);
         spawn(spawns, MobCategory.MONSTER, EntityType.BOGGED, 20, 4, 4);
         spawn(spawns, MobCategory.MONSTER, EntityType.SLIME, 15, 1, 1);
         spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 50, 3, 5);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.COD, 15, 3, 5);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.SALMON, 8, 1, 3);
 
         return biome(climate(true, 0.8f, 0.9f),
-                colors(0x614E33, 0x302518, 0xC9B69B, 0xD6B88D, 0x6A7039, 0x565C2E)
+                colors(0x5B6B35, 0x252E1A, 0xB5B898, 0xC2BC8F, 0x6C7B35, 0x4F6A2C)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_SWAMP)),
                 spawns, gen);
     }
@@ -617,6 +639,7 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.CHAPARRAL_FLOWERS_PLACED,
                 VegetationPlacements.PATCH_DEAD_BUSH_2);
 
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 10, 2, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.ARMADILLO, 6, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 4, 1, 3);
@@ -657,6 +680,8 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.OZARK_IRIS_PLACED,
                 NTPlacedFeatures.OZARK_BERRY_PLACED);
 
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 15, 1, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 6, 1, 2);
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 12, 1, 3);   // the Ozarks' deer
         spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 5, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
@@ -707,6 +732,7 @@ public class NTBiomeFactory {
                 VegetationPlacements.PATCH_SUGAR_CANE,
                 VegetationPlacements.VINES);
 
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 6, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 4, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 10, 2, 4);

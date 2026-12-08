@@ -8,27 +8,30 @@
   },
   "downfall": 0.9,
   "effects": {
-    "fog_color": 13219483,
-    "foliage_color": 5659694,
-    "grass_color": 6975545,
+    "fog_color": 11909272,
+    "foliage_color": 5204524,
+    "grass_color": 7109429,
     "music": {
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
       "sound": "minecraft:music.overworld.swamp"
     },
-    "sky_color": 14071949,
-    "water_color": 6377011,
-    "water_fog_color": 3155224
+    "sky_color": 12762255,
+    "water_color": 5991221,
+    "water_fog_color": 2436634
   },
   "features": [
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "minecraft:spring_water",
+      "novamterram:fen_pool_placed"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "novamterram:sunken_log_placed"
     ],
     [
       "minecraft:monster_room",
@@ -74,11 +77,20 @@
     ],
     [
       "minecraft:glow_lichen",
-      "novamterram:cypress_waterlily",
       "novamterram:cypress_tree_placed",
+      "novamterram:fen_ghost_trees_placed",
+      "novamterram:fen_knees_placed",
+      "novamterram:fen_mangrove_placed",
+      "novamterram:fen_moss_placed",
+      "novamterram:cypress_waterlily",
       "novamterram:cypress_lily_placed",
       "novamterram:fen_mushroom_placed",
-      "novamterram:cypress_grass_placed"
+      "novamterram:cypress_grass_placed",
+      "novamterram:fen_reeds_placed",
+      "novamterram:fen_tall_grass_placed",
+      "novamterram:fen_fern_placed",
+      "novamterram:fen_flowers_placed",
+      "novamterram:fen_cane_placed"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -119,6 +131,12 @@
         "type": "minecraft:cow",
         "maxCount": 4,
         "minCount": 4,
+        "weight": 8
+      },
+      {
+        "type": "novamterram:songbird",
+        "maxCount": 3,
+        "minCount": 1,
         "weight": 8
       },
       {
@@ -199,7 +217,20 @@
         "weight": 10
       }
     ],
-    "water_ambient": [],
+    "water_ambient": [
+      {
+        "type": "minecraft:cod",
+        "maxCount": 5,
+        "minCount": 3,
+        "weight": 15
+      },
+      {
+        "type": "minecraft:salmon",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 8
+      }
+    ],
     "water_creature": []
   },
   "temperature": 0.8

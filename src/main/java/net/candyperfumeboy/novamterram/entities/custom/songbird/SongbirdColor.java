@@ -1,6 +1,7 @@
 package net.candyperfumeboy.novamterram.entities.custom.songbird;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
+import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
@@ -84,6 +85,22 @@ public enum SongbirdColor {
 
     /** The colours that suit a biome, for birds that spawn in the wild. */
     public static SongbirdColor forBiome(Holder<Biome> biome, BlockPos pos, RandomSource random) {
+        // --- Novam Terram biomes: each has its own birds ---
+        if (biome.is(NTBiomes.BLUE_GROVE) || biome.is(NTBiomes.MIRROR_MIRE)) return pick(random, CHICKADEE, CHICKADEE, BLUE, WHITE);
+        if (biome.is(NTBiomes.AUTUMNAL_TAIGA)) return pick(random, ROBIN, ROBIN, ORIOLE, CARDINAL);
+        if (biome.is(NTBiomes.ROYAL_FOREST)) return pick(random, BLUE, BLUE, CARDINAL, ROBIN, GOLDFINCH);
+        if (biome.is(NTBiomes.BLUEBELL_WOODS)) return pick(random, BLUE, GOLDFINCH, GOLDFINCH, ROBIN, CHICKADEE);
+        if (biome.is(NTBiomes.OZARK_FOREST)) return pick(random, CARDINAL, CARDINAL, BLUE, SPARROW, ROBIN);
+        if (biome.is(NTBiomes.MYRTLE_FIELDS)) return pick(random, GOLDFINCH, ORIOLE, SPARROW);
+        if (biome.is(NTBiomes.SAFFRON_GROVE) || biome.is(NTBiomes.MAQUIS) || biome.is(NTBiomes.AEGEAN)) return pick(random, SPARROW, GOLDFINCH, ORIOLE);
+        if (biome.is(NTBiomes.HEATH)) return pick(random, SPARROW, SPARROW, GOLDFINCH, CHICKADEE);
+        if (biome.is(NTBiomes.RAINFOREST) || biome.is(NTBiomes.CLOUD_FOREST) || biome.is(NTBiomes.CALDERA_GROTTO)) return pick(random, GREEN, GREEN, ORIOLE);
+        if (biome.is(NTBiomes.GALLERY_FOREST)) return pick(random, GREEN, ORIOLE, GOLDFINCH);
+        if (biome.is(NTBiomes.CYPRESS_FEN)) return pick(random, ORIOLE, GREEN, SPARROW, ROBIN);
+        if (biome.is(NTBiomes.ANDEAN_HILLS)) return pick(random, BLUE, GOLDFINCH, GREEN, SPARROW);
+        if (biome.is(NTBiomes.COASTAL_CHAPARRAL)) return pick(random, BLUE, SPARROW, GOLDFINCH);
+
+        // --- Vanilla biomes ---
         if (biome.value().coldEnoughToSnow(pos)) return pick(random, CARDINAL, CHICKADEE, WHITE);
         if (biome.is(BiomeTags.IS_TAIGA)) return pick(random, CHICKADEE, BLUE, ROBIN);
         if (biome.is(BiomeTags.IS_JUNGLE)) return pick(random, GREEN, ORIOLE);

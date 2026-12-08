@@ -121,7 +121,7 @@ public class NTBlocks {
     // ==========================================
     // FLOWERS & PETALS
     // ==========================================
-    public static final DeferredBlock<Block> HEATHER = flower("heather", MobEffects.REGENERATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> HEATHER = flower("heather", MobEffects.FIRE_RESISTANCE, Blocks.DANDELION);
     public static final DeferredBlock<Block> HEATHER_PETALS = registerBlock("heather_petals", () -> new PinkPetalsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS)));
     public static final DeferredBlock<Block> LAVENDER = flower("lavender", MobEffects.REGENERATION, Blocks.DANDELION);
     public static final DeferredBlock<Block> LAVENDER_PETALS = registerBlock("lavender_petals", () -> new PinkPetalsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS)));
@@ -136,7 +136,7 @@ public class NTBlocks {
     public static final DeferredBlock<Block> POMEGRANATE_SHRUB = registerBlock("pomegranate_shrub",
             () -> new net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock(
                     BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
-    public static final DeferredBlock<Block> GOLDENROD = flower("goldenrod", MobEffects.SATURATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> GOLDENROD = flower("goldenrod", MobEffects.MOVEMENT_SPEED, Blocks.DANDELION);
     public static final DeferredBlock<Block> AUTUMN_CROCUS = flower("autumn_crocus", MobEffects.REGENERATION, Blocks.DANDELION);
     /** A russet fern for the Autumnal Taiga floor (a plain no-collision plant; it is not a stew flower). */
     public static final DeferredBlock<Block> BRACKEN = flower("bracken", MobEffects.SATURATION, Blocks.FERN);
@@ -146,7 +146,7 @@ public class NTBlocks {
     public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> CHANTERELLE_ITEM = NTItems.ITEMS.register("chanterelle",
             () -> new BlockItem(CHANTERELLE.get(), new Item.Properties().food(
                     new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).build())));
-    public static final DeferredBlock<Block> THISTLE = flower("thistle", MobEffects.REGENERATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> THISTLE = flower("thistle", MobEffects.DIG_SPEED, Blocks.DANDELION);
     public static final DeferredBlock<Block> BROMELIAD = flower("bromeliad", MobEffects.REGENERATION, Blocks.DANDELION);
     // No block item: the olive item is what you get from it
     public static final DeferredBlock<Block> OLIVE_HANGING = BLOCKS.register("olive_hanging",
@@ -154,9 +154,9 @@ public class NTBlocks {
     public static final DeferredBlock<Block> OLIVE_LEAVES = registerBlock("olive_leaves",
             () -> new OliveLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).randomTicks()));
     public static final DeferredBlock<Block> SILVER_SAGE = flower("silver_sage", MobEffects.ABSORPTION, Blocks.DANDELION);
-    public static final DeferredBlock<Block> PURPLE_CONEFLOWER = flower("purple_coneflower", MobEffects.REGENERATION, Blocks.DANDELION);
-    public static final DeferredBlock<Block> WILD_COLUMBINE = flower("wild_columbine", MobEffects.REGENERATION, Blocks.DANDELION);
-    public static final DeferredBlock<Block> CARDINAL_FLOWER = flower("cardinal_flower", MobEffects.REGENERATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> PURPLE_CONEFLOWER = flower("purple_coneflower", MobEffects.DAMAGE_RESISTANCE, Blocks.DANDELION);
+    public static final DeferredBlock<Block> WILD_COLUMBINE = flower("wild_columbine", MobEffects.JUMP, Blocks.DANDELION);
+    public static final DeferredBlock<Block> CARDINAL_FLOWER = flower("cardinal_flower", MobEffects.DAMAGE_BOOST, Blocks.DANDELION);
     public static final DeferredBlock<Block> BLEEDING_HEART = flower("bleeding_heart", MobEffects.REGENERATION, Blocks.DANDELION);
     public static final DeferredBlock<Block> IRIS = registerBlock("iris",
             () -> new TallFlowerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PEONY).noCollission().instabreak()));
@@ -174,15 +174,15 @@ public class NTBlocks {
                     BlockBehaviour.Properties.ofFullCopy(Blocks.HANGING_ROOTS).mapColor(MapColor.COLOR_LIGHT_BLUE).noCollission().instabreak()));
     public static final DeferredBlock<Block> BLUE_LICHEN = leafCarpet("blue_lichen", MapColor.COLOR_LIGHT_BLUE);
     public static final DeferredBlock<Block> GLACIER_LILY = flower("glacier_lily", MobEffects.REGENERATION, Blocks.DANDELION);
-    public static final DeferredBlock<Block> FROSTBELL = flower("frostbell", MobEffects.REGENERATION, Blocks.CORNFLOWER);
+    public static final DeferredBlock<Block> FROSTBELL = flower("frostbell", MobEffects.WATER_BREATHING, Blocks.CORNFLOWER);
     public static final DeferredBlock<Block> FROST_FERN = flower("frost_fern", MobEffects.SATURATION, Blocks.FERN);
     public static final DeferredBlock<Block> FROST_LUPINE = registerBlock("frost_lupine",
             () -> new TallFlowerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PEONY).noCollission().instabreak()));
     public static final DeferredBlock<Block> BLUEBERRY_BUSH = registerBlock("blueberry_bush",
             () -> new net.candyperfumeboy.novamterram.block.custom.BlueberryBushBlock(
                     BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
-    public static final DeferredBlock<Block> BLUEBELL = flower("bluebell", MobEffects.REGENERATION, Blocks.CORNFLOWER);
-    public static final DeferredBlock<Block> PURPLE_BLUEBELL = flower("purple_bluebell", MobEffects.REGENERATION, Blocks.CORNFLOWER);
+    public static final DeferredBlock<Block> BLUEBELL = flower("bluebell", MobEffects.NIGHT_VISION, Blocks.CORNFLOWER);
+    public static final DeferredBlock<Block> PURPLE_BLUEBELL = flower("purple_bluebell", MobEffects.NIGHT_VISION, Blocks.CORNFLOWER);
     public static final DeferredBlock<Block> BLUEBELL_CLUSTER = bluebellCluster("bluebell_cluster", MapColor.COLOR_BLUE);
     public static final DeferredBlock<Block> PURPLE_BLUEBELL_CLUSTER = bluebellCluster("purple_bluebell_cluster", MapColor.COLOR_PURPLE);
 
@@ -264,6 +264,25 @@ public class NTBlocks {
 
     /** Loop over this to do something for every wood (models, tags, recipes, creative tab...). */
     public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO);
+
+    /** Vanilla woods that get a bird feeder (the mod's own woods are added from WOOD_SETS). */
+    public static final List<String> VANILLA_FEEDER_WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia",
+            "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped");
+
+    /** One bird feeder per wood, keyed by wood name (e.g. "oak", "teak"). */
+    public static final java.util.Map<String, DeferredBlock<Block>> BIRD_FEEDERS = birdFeeders();
+
+    private static java.util.Map<String, DeferredBlock<Block>> birdFeeders() {
+        java.util.Map<String, DeferredBlock<Block>> map = new java.util.LinkedHashMap<>();
+        List<String> names = new java.util.ArrayList<>(VANILLA_FEEDER_WOODS);
+        for (NTWoodSet set : WOOD_SETS) names.add(set.name);
+        for (String wood : names) {
+            map.put(wood, registerBlock(wood + "_bird_feeder",
+                    () -> new net.candyperfumeboy.novamterram.block.custom.BirdFeederBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.WOOD).strength(0.5F).sound(SoundType.WOOD).noOcclusion())));
+        }
+        return map;
+    }
 
     /** A flower-pot version of every sapling, so they can be potted like the vanilla ones. (No items: the pot is the block.) */
     public static final List<DeferredBlock<FlowerPotBlock>> POTTED_SAPLINGS = pottedSaplings();

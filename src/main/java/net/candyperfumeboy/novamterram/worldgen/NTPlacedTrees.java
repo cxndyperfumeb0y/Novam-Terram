@@ -142,10 +142,6 @@ final class NTPlacedTrees {
                         spaced(), clearOfCanopy(), BiomeFilter.biome()));
 
         // Saffron Grove's golden aspens use the same stand-style placement.
-        register(context, GOLDEN_ASPEN_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_ASPEN_KEY),
-                List.of(NoiseBasedCountPlacement.of(8, 80.0D, -0.2D), InSquarePlacement.spread(),
-                        SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
-                        spaced(), clearOfCanopy(), BiomeFilter.biome()));
 
         // Golden aspens scattered through vanilla birch forests (added by a biome modifier): loose stands, not carpets
         register(context, GOLDEN_ASPEN_BIRCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_ASPEN_KEY),
@@ -154,8 +150,6 @@ final class NTPlacedTrees {
                         spaced(), clearOfCanopy(), BiomeFilter.biome()));
 
         // Blue Grove: spires and snags among the ordinary spruces
-        register(context, BLUE_SPIRE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_SPIRE_KEY),
-                spacedDryGround(PlacementUtils.countExtra(0, 0.5f, 1)));
         register(context, BLUE_STUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_STUMP_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(5)));
         register(context, BLUE_SNAG_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_SNAG_KEY),
@@ -164,8 +158,6 @@ final class NTPlacedTrees {
         // Saffron Grove groves: slim cypress columns and old olives, in loose stands rather than scattered singly
         register(context, SAFFRON_CYPRESS_PLACED, configured.getOrThrow(NTConfiguredFeatures.CYPRESS_TREE_CONFIGURED),
                 wideSpacedDryGround(NoiseThresholdCountPlacement.of(0.4D, 0, 1)));
-        register(context, SAFFRON_OLIVE_PLACED, configured.getOrThrow(NTConfiguredFeatures.OLIVE_TREE_KEY),
-                spacedDryGround(NoiseThresholdCountPlacement.of(0.3D, 0, 1)));
 
         register(context, SAFFRON_ALMOND_PLACED, configured.getOrThrow(NTConfiguredFeatures.ALMOND_TREE_KEY),
                 wideSpacedDryGround(NoiseThresholdCountPlacement.of(0.1D, 0, 2)));
@@ -176,23 +168,22 @@ final class NTPlacedTrees {
                 List.of(RarityFilter.onAverageOnceEvery(8), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
 
-        register(context, CYPRESS_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.CYPRESS_TREE_CONFIGURED),
-                List.of(PlacementUtils.countExtra(2, 0.1f, 1), InSquarePlacement.spread(),
+        // A few mangroves standing in the bayou channels
+        register(context, FEN_MANGROVE_PLACED, configured.getOrThrow(TreeFeatures.MANGROVE),
+                List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
+                        SurfaceWaterDepthFilter.forMaxDepth(4), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, BiomeFilter.biome()));
+
+        register(context, FEN_GHOST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.GHOST_CYPRESS_CONFIGURED),
+                List.of(RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(),
+                        SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
+
+        register(context, CYPRESS_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BAYOU_CYPRESS_CONFIGURED),
+                List.of(PlacementUtils.countExtra(5, 0.2f, 2), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
 
         // Sapling survival checks for bonemeal compatibility
-        register(context, ORANGE_PINE_CHECKED, configured.getOrThrow(NTConfiguredFeatures.ORANGE_AUTUMNAL_PINE),
-                List.of(PlacementUtils.filteredByBlockSurvival(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get())));
 
-        register(context, YELLOW_PINE_CHECKED, configured.getOrThrow(NTConfiguredFeatures.YELLOW_AUTUMNAL_PINE),
-                List.of(PlacementUtils.filteredByBlockSurvival(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get())));
 
-        register(context, AUTUMNAL_PINE_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_PINE_SELECTOR),
-                List.of(NoiseThresholdCountPlacement.of(-0.8D, 1, 1), InSquarePlacement.spread(),
-                        SurfaceWaterDepthFilter.forMaxDepth(0),
-                        PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
-                        BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT)),
-                        BiomeFilter.biome()));
 
         // Maples are the main canopy now; the old pines are thinned out to a minority
         register(context, MAPLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MAPLE_SELECTOR),
@@ -202,8 +193,6 @@ final class NTPlacedTrees {
                 spacedDryGround(RarityFilter.onAverageOnceEvery(40)));
 
         // Ordinary taiga conifers carry the biome; the maples are an accent among them
-        register(context, TAIGA_SPRUCE_PLACED, configured.getOrThrow(NTConfiguredFeatures.TAIGA_SPRUCE_MIX),
-                spacedDryGround(PlacementUtils.countExtra(4, 0.2f, 1)));
 
         register(context, SMALL_PINE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SMALL_PINE_SELECTOR),
                 List.of(
@@ -232,14 +221,8 @@ final class NTPlacedTrees {
 
         // We use a simple 1-count for sapling growth logic
         // Use CountPlacement.of(1) to avoid the "Chance data" exception
-        register(context, WHITE_MYRTLE_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.WHITE_MYRTLE_TREE_KEY),
-                VegetationPlacements.treePlacement(CountPlacement.of(1)));
 
-        register(context, RED_MYRTLE_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.RED_MYRTLE_TREE_KEY),
-                VegetationPlacements.treePlacement(CountPlacement.of(1)));
 
-        register(context, PURPLE_MYRTLE_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.PURPLE_MYRTLE_TREE_KEY),
-                VegetationPlacements.treePlacement(CountPlacement.of(1)));
 
         register(context, MYRTLE_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_TREES_SELECTOR),
                 List.of(
@@ -280,13 +263,6 @@ final class NTPlacedTrees {
                         spaced(),
                         BiomeFilter.biome()));
 
-        register(context, CHERRY_TREE_RARE_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHERRY_TREE_KEY),
-                List.of(PlacementUtils.countExtra(0, 0.05f, 1), InSquarePlacement.spread(),
-                        SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
-                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
-                                BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT),
-                                BlockPredicate.matchesBlocks(Blocks.AIR))),
-                        BiomeFilter.biome()));
 
         register(context, OLIVE_TREE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.OLIVE_TREE_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(6)));
@@ -326,10 +302,6 @@ final class NTPlacedTrees {
                 spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
 
         // Ozark understory: dogwood and redbud in the gaps between the oaks
-        register(context, OZARK_DOGWOOD_PLACED, configured.getOrThrow(NTConfiguredFeatures.DOGWOOD_TREE_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
-        register(context, OZARK_REDBUD_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.REDBUD_TREE_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
 
         // Gallery Forest: wide umbrella-crowned trees along the river, with open sunny gaps between them
         register(context, GALLERY_FIG_PLACED, configured.getOrThrow(NTConfiguredFeatures.GALLERY_FIG_KEY),
@@ -346,9 +318,6 @@ final class NTPlacedTrees {
         register(context, MAHOGANY_SHRUB_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MAHOGANY_SHRUB_KEY),
                 onDryGround(PlacementUtils.countExtra(6, 0.1f, 2)));   // shrubs: fewer than before, they were very dense
 
-        register(context, ANDEAN_TREE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_TREE_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(9), InSquarePlacement.spread(),
-                        SurfaceWaterDepthFilter.forMaxDepth(1), PlacementUtils.HEIGHTMAP_TOP_SOLID, spaced(), BiomeFilter.biome()));
 
         register(context, GROTTO_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GROTTO_TREE_KEY),
                 List.of(

@@ -7,8 +7,11 @@ import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
+import java.util.HashSet;
+import java.util.Set;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -21,7 +24,14 @@ public class NTCreativeModTabs {
                     .title(Component.translatable("creativetab.novam_terram_tab"))
                     .icon(() -> new ItemStack(NTItems.OPAL.get()))
 
-                    .displayItems((parameters, output) -> {
+                    .displayItems((parameters, tabOutput) -> {
+
+                        // Remember everything that gets added below, so the catch-all at the end can find the rest.
+                        Set<Item> shown = new HashSet<>();
+                        CreativeModeTab.Output output = (stack, visibility) -> {
+                            shown.add(stack.getItem());
+                            tabOutput.accept(stack, visibility);
+                        };
 
                         // --- MINERALS & ORES ---
                         output.accept(NTItems.OPAL.get());
@@ -239,7 +249,12 @@ public class NTCreativeModTabs {
                         output.accept(NTItems.FAUN_SPAWN_EGG.get());
                         output.accept(NTItems.HYENA_SPAWN_EGG.get());
 
-
+                        // --- EVERYTHING ELSE ---
+                        // Any item of the mod that is not listed above lands here automatically, so a new block or item
+                        // can never be forgotten. Move it up into a proper section whenever you like.
+                        for (DeferredHolder<Item, ? extends Item> entry : NTItems.ITEMS.getEntries()) {
+                            if (!shown.contains(entry.get())) output.accept(entry.get());
+                        }
                     }).build());
 
     public static void register(IEventBus eventBus) {

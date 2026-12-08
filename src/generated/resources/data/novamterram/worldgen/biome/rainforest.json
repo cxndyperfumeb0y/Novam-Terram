@@ -128,6 +128,12 @@
         "weight": 8
       },
       {
+        "type": "novamterram:songbird",
+        "maxCount": 4,
+        "minCount": 1,
+        "weight": 10
+      },
+      {
         "type": "minecraft:panda",
         "maxCount": 2,
         "minCount": 1,

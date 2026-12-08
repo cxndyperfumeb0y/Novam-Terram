@@ -45,11 +45,7 @@ final class NTConfiguredPlants {
                         .add(Blocks.LILY_OF_THE_VALLEY.defaultBlockState(), 2)
                         .add(Blocks.WHITE_TULIP.defaultBlockState(), 1)));
 
-        register(context, FOREST_SHRUBS, Feature.SIMPLE_BLOCK,
-                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.DEAD_BUSH)));
 
-        register(context, AEGEAN_CORAL, Feature.RANDOM_PATCH,
-                patch(20, 5, 3, BlockStateProvider.simple(Blocks.TUBE_CORAL_FAN)));
 
         register(context, MYRTLE_GRASS_CONFIG, Feature.RANDOM_PATCH,
                 patch(32, 7, 3, BlockStateProvider.simple(Blocks.SHORT_GRASS)));
@@ -151,6 +147,10 @@ final class NTConfiguredPlants {
                 patch(32, 7, 3, mix()
                         .add(Blocks.BROWN_MUSHROOM.defaultBlockState(), 2)
                         .add(Blocks.RED_MUSHROOM.defaultBlockState(), 1)));
+
+        // Cypress Fen: moss carpeting the mud banks
+        register(context, FEN_MOSS, Feature.RANDOM_PATCH,
+                patch(48, 6, 2, BlockStateProvider.simple(Blocks.MOSS_CARPET)));
 
         register(context, FEN_MUSHROOM_PATCH, Feature.RANDOM_PATCH,
                 patch(16, 4, 2, mix()

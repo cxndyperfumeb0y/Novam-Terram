@@ -58,6 +58,21 @@ public class NTLanguageProvider extends LanguageProvider {
         addBlock(NTBlocks.LIGNITE_NETHER_ORE, "Nether Lignite Ore");
         addBlock(NTBlocks.LIGNITE_END_ORE, "End Lignite Ore");
         addItem(NTItems.LIGNITE_COAL, "Lignite");
+        NTBlocks.BIRD_FEEDERS.forEach((wood, feeder) -> {
+            StringBuilder title = new StringBuilder();
+            for (String part : wood.split("_")) title.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1)).append(' ');
+            addBlock(feeder, title + "Bird Feeder");
+        });
+        addItem(NTItems.HEATHER_HONEY, "Heather Honey");
+        addItem(NTItems.LAVENDER_TEA, "Lavender Tea");
+        addItem(NTItems.HEATHER_TEA, "Heather Tea");
+        addItem(NTItems.GOLDENROD_TEA, "Goldenrod Tea");
+        addItem(NTItems.CONEFLOWER_TEA, "Coneflower Tea");
+        addItem(NTItems.COLUMBINE_TEA, "Columbine Tea");
+        addItem(NTItems.FROSTBELL_TEA, "Frostbell Tea");
+        addItem(NTItems.SAFFRON_TEA, "Saffron Tea");
+        addItem(NTItems.SAGE_TEA, "Sage Tea");
+
         addBlock(NTBlocks.OLIVE_HANGING, "Hanging Olives");
     }
 

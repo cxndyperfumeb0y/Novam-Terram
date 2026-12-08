@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "novamterram:blue_grove",
+    "novamterram:autumnal_taiga",
+    "novamterram:ozark_forest",
+    "novamterram:royal_forest",
+    "novamterram:cloud_forest",
+    "novamterram:rainforest"
+  ],
+  "features": "novamterram:river_bank_ferns",
+  "step": "vegetal_decoration"
+}

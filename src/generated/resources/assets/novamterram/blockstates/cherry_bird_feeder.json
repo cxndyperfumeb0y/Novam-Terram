@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "novamterram:block/cherry_bird_feeder"
+    },
+    "level=1": {
+      "model": "novamterram:block/cherry_bird_feeder_full"
+    },
+    "level=2": {
+      "model": "novamterram:block/cherry_bird_feeder_full"
+    },
+    "level=3": {
+      "model": "novamterram:block/cherry_bird_feeder_full"
+    },
+    "level=4": {
+      "model": "novamterram:block/cherry_bird_feeder_full"
+    }
+  }
+}

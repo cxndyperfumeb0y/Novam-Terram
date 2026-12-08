@@ -187,6 +187,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
         pomegranateShrub(NTBlocks.POMEGRANATE_SHRUB.get());
         crossBlock(NTBlocks.CHANTERELLE.get());
         spoutBlock(NTBlocks.MAPLE_SPOUT.get());
+        NTBlocks.BIRD_FEEDERS.forEach((wood, feeder) -> birdFeederBlock(feeder.get(), wood));
         simpleBlockWithItem(NTBlocks.MAPLE_SYRUP_BLOCK.get(), models().cubeAll("maple_syrup_block",
                 modLoc("block/maple_syrup_block")).renderType("translucent"));
         for (var gourd : List.of(NTBlocks.WHITE_PUMPKIN, NTBlocks.STRIPED_SQUASH)) {
@@ -453,11 +454,11 @@ public class NTBlockStateProvider extends BlockStateProvider {
         if (level >= 0) {
             // a bucket hanging under the tip, built from plain boxes: a base, four thin walls and a rim
             m.element().from(5.5F, 0.5F, 7.5F).to(10.5F, 1.0F, 12.5F).allFaces((d, f) -> f.texture("#2")).end();      // base
-            m.element().from(5.5F, 1.0F, 7.5F).to(10.5F, 4.5F, 8.0F).allFaces((d, f) -> f.texture("#2")).end();      // walls
-            m.element().from(5.5F, 1.0F, 12.0F).to(10.5F, 4.5F, 12.5F).allFaces((d, f) -> f.texture("#2")).end();
-            m.element().from(5.5F, 1.0F, 8.0F).to(6.0F, 4.5F, 12.0F).allFaces((d, f) -> f.texture("#2")).end();
-            m.element().from(10.0F, 1.0F, 8.0F).to(10.5F, 4.5F, 12.0F).allFaces((d, f) -> f.texture("#2")).end();
-            m.element().from(5.25F, 4.0F, 7.25F).to(10.75F, 4.5F, 12.75F).allFaces((d, f) -> f.texture("#3")).end(); // dark rim
+            m.element().from(5.5F, 1.0F, 7.5F).to(10.5F, 4.0F, 8.0F).allFaces((d, f) -> f.texture("#2")).end();      // walls
+            m.element().from(5.5F, 1.0F, 12.0F).to(10.5F, 4.0F, 12.5F).allFaces((d, f) -> f.texture("#2")).end();
+            m.element().from(5.5F, 1.0F, 8.0F).to(6.0F, 4.0F, 12.0F).allFaces((d, f) -> f.texture("#2")).end();
+            m.element().from(10.0F, 1.0F, 8.0F).to(10.5F, 4.0F, 12.0F).allFaces((d, f) -> f.texture("#2")).end();
+            m.element().from(5.25F, 4.0F, 7.25F).to(10.75F, 4.5F, 12.75F).allFaces((d, f) -> f.texture("#3")).end(); // dark rim (sits on top of the walls, which stop at y=4, so no two faces share a plane)
             if (level > 0) {                                                                                           // the sap inside
                 float top = level == 1 ? 2.2F : level == 2 ? 3.3F : 4.2F;
                 m.element().from(6.0F, 1.0F, 8.0F).to(10.0F, top, 12.0F).allFaces((d, f) -> f.texture("#4")).end();
@@ -466,6 +467,43 @@ public class NTBlockStateProvider extends BlockStateProvider {
         if (withDrop) {
             m.element().from(7.5F, 2, 9.5F).to(8.5F, 5, 10.5F).allFaces((d, f) -> f.texture("#1")).end();
         }
+        return m;
+    }
+
+    /** A feeder on a post: a roofed tray, with a layer of seed in it when it holds any food. */
+    private void birdFeederBlock(Block block, String wood) {
+        ResourceLocation planks = NTBlocks.VANILLA_FEEDER_WOODS.contains(wood)
+                ? mcLoc("block/" + wood + "_planks") : modLoc("block/" + wood + "_planks");
+        ModelFile empty = feederModel(wood + "_bird_feeder", false, planks);
+        ModelFile full = feederModel(wood + "_bird_feeder_full", true, planks);
+        getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(net.candyperfumeboy.novamterram.block.custom.BirdFeederBlock.LEVEL) > 0 ? full : empty)
+                .build());
+        simpleBlockItem(block, empty);
+    }
+
+    private ModelFile feederModel(String name, boolean seeds, ResourceLocation planks) {
+        BlockModelBuilder m = models().getBuilder(name)
+                .parent(new ModelFile.UncheckedModelFile(mcLoc("block/block")))
+                .texture("particle", planks)
+                .texture("0", planks)
+                .texture("1", planks)
+                .texture("2", mcLoc("block/hay_block_side"))
+                .renderType("cutout");
+        m.element().from(7, 0, 7).to(9, 9, 9).allFaces((d, f) -> f.texture("#0")).end();         // the post
+        m.element().from(4, 9, 4).to(12, 10, 12).allFaces((d, f) -> f.texture("#1")).end();      // the tray
+        m.element().from(4, 10, 4).to(5, 12, 12).allFaces((d, f) -> f.texture("#1")).end();      // tray rims
+        m.element().from(11, 10, 4).to(12, 12, 12).allFaces((d, f) -> f.texture("#1")).end();
+        m.element().from(5, 10, 4).to(11, 12, 5).allFaces((d, f) -> f.texture("#1")).end();
+        m.element().from(5, 10, 11).to(11, 12, 12).allFaces((d, f) -> f.texture("#1")).end();
+        if (seeds) {
+            m.element().from(5, 10, 5).to(11, 11, 11).allFaces((d, f) -> f.texture("#2")).end(); // the seed
+        }
+        m.element().from(3, 13, 3).to(13, 14, 13).allFaces((d, f) -> f.texture("#0")).end();     // the roof
+        m.element().from(4, 12, 4).to(5, 13, 5).allFaces((d, f) -> f.texture("#0")).end();       // roof posts
+        m.element().from(11, 12, 4).to(12, 13, 5).allFaces((d, f) -> f.texture("#0")).end();
+        m.element().from(4, 12, 11).to(5, 13, 12).allFaces((d, f) -> f.texture("#0")).end();
+        m.element().from(11, 12, 11).to(12, 13, 12).allFaces((d, f) -> f.texture("#0")).end();
         return m;
     }
 

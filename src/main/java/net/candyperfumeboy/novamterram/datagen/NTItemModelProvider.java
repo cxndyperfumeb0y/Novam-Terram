@@ -36,6 +36,16 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.SPRUCE_SAP.get()); basicItem(NTItems.SPRUCE_TIP_SYRUP.get());
         basicItem(NTItems.SAFFRON_THREADS.get());
         basicItem(NTItems.SAFFRON_STEW.get());
+        basicItem(NTItems.HEATHER_HONEY.get());
+        basicItem(NTItems.LAVENDER_TEA.get());
+        basicItem(NTItems.HEATHER_TEA.get());
+        basicItem(NTItems.GOLDENROD_TEA.get());
+        basicItem(NTItems.CONEFLOWER_TEA.get());
+        basicItem(NTItems.COLUMBINE_TEA.get());
+        basicItem(NTItems.FROSTBELL_TEA.get());
+        basicItem(NTItems.SAFFRON_TEA.get());
+        basicItem(NTItems.SAGE_TEA.get());
+
         basicItem(NTItems.POMEGRANATE.get());
         basicItem(NTItems.BLUEBERRY.get());
         basicItem(NTItems.SPRUCE_CONE.get());

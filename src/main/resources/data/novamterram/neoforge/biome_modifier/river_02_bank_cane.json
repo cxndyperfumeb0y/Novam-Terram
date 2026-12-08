@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:river",
+  "features": "novamterram:river_bank_cane",
+  "step": "vegetal_decoration"
+}

@@ -13,6 +13,7 @@ public class NTOcelotRenderer extends OcelotRenderer {
     private static final ResourceLocation WHITE = texture("ocelot_white");
     private static final ResourceLocation GREY = texture("ocelot_grey");
     private static final ResourceLocation BROWN = texture("ocelot_brown");
+    private static final ResourceLocation BLACK = texture("ocelot_black");
 
     private static ResourceLocation texture(String name) {
         return ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/ocelot/" + name + ".png");
@@ -31,6 +32,7 @@ public class NTOcelotRenderer extends OcelotRenderer {
             case 1 -> WHITE;
             case 2 -> GREY;
             case 3 -> BROWN;
+            case 4 -> BLACK;
             default -> DEFAULT;
         };
     }

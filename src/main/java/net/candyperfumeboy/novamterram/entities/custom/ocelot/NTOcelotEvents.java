@@ -166,9 +166,9 @@ public class NTOcelotEvents {
 
         CompoundTag tag = ocelot.getPersistentData();
         if (!tag.contains(NBT_VARIANT)) {
-            // 70% vanilla, 10% each of white, grey and brown
+            // 60% vanilla, 10% each of white, grey, golden and black
             int roll = Math.abs(ocelot.getUUID().hashCode() % 10);
-            tag.putInt(NBT_VARIANT, roll < 7 ? 0 : roll - 6);
+            tag.putInt(NBT_VARIANT, roll < 6 ? 0 : roll - 5);
         }
         data(ocelot).novamterram$setVariant(tag.getInt(NBT_VARIANT));
         data(ocelot).novamterram$setCollar(isTamed(ocelot) ? collarColor(ocelot) : -1);
@@ -620,13 +620,28 @@ public class NTOcelotEvents {
         }
     }
 
-    // TODO: add Novam Terram items to the gift pool
     private static ItemStack rollMorningGift(Ocelot cat) {
-        float roll = cat.getRandom().nextFloat();
-        if (roll < 0.05F) return new ItemStack(Items.RABBIT_FOOT);
-        if (roll < 0.15F) return new ItemStack(Items.TROPICAL_FISH);
-        if (roll < 0.40F) return new ItemStack(Items.SALMON);
-        if (roll < 0.60F) return new ItemStack(Items.FEATHER);
+        var rnd = cat.getRandom();
+        float roll = rnd.nextFloat();
+        if (roll < 0.04F) return new ItemStack(Items.RABBIT_FOOT);
+        if (roll < 0.10F) return new ItemStack(Items.TROPICAL_FISH);
+        if (roll < 0.18F) {
+            // a flower or herb picked up on the way home
+            var flowers = java.util.List.of(net.candyperfumeboy.novamterram.block.NTBlocks.LAVENDER, net.candyperfumeboy.novamterram.block.NTBlocks.HEATHER,
+                    net.candyperfumeboy.novamterram.block.NTBlocks.BLUEBELL, net.candyperfumeboy.novamterram.block.NTBlocks.ASTER,
+                    net.candyperfumeboy.novamterram.block.NTBlocks.TRILLIUM, net.candyperfumeboy.novamterram.block.NTBlocks.GOLDENROD,
+                    net.candyperfumeboy.novamterram.block.NTBlocks.SAGEBRUSH, net.candyperfumeboy.novamterram.block.NTBlocks.FROSTBELL);
+            return new ItemStack(flowers.get(rnd.nextInt(flowers.size())).get());
+        }
+        if (roll < 0.23F) return new ItemStack(net.candyperfumeboy.novamterram.item.NTItems.BLUEBERRY.get(), 1 + rnd.nextInt(3));
+        if (roll < 0.27F) {
+            var teas = java.util.List.of(net.candyperfumeboy.novamterram.item.NTItems.LAVENDER_TEA, net.candyperfumeboy.novamterram.item.NTItems.HEATHER_TEA,
+                    net.candyperfumeboy.novamterram.item.NTItems.GOLDENROD_TEA, net.candyperfumeboy.novamterram.item.NTItems.SAGE_TEA);
+            return new ItemStack(teas.get(rnd.nextInt(teas.size())).get());
+        }
+        if (roll < 0.29F) return new ItemStack(net.candyperfumeboy.novamterram.item.NTItems.HEATHER_HONEY.get());
+        if (roll < 0.47F) return new ItemStack(Items.SALMON);
+        if (roll < 0.65F) return new ItemStack(Items.FEATHER);
         return new ItemStack(Items.COD);
     }
 }

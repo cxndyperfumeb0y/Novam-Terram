@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "novamterram:red_cedar_planks"
+    },
+    "S": {
+      "item": "novamterram:red_cedar_slab"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "P P",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:red_cedar_bird_feeder"
+  }
+}

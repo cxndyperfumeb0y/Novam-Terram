@@ -110,7 +110,7 @@ public abstract class AbstractNTBear extends Animal {
     protected void positionRider(Entity rider, Entity.MoveFunction moveFunction) {
         super.positionRider(rider, moveFunction);
         if (this.hasPassenger(rider)) {
-            float vOffset = this.isStanding() ? 1.1F : 0.35F;
+            float vOffset = this.isStanding() ? 1.4F : 0.45F;
             float bOffset = this.isStanding() ? 0.2F : 0.5F;
             float radian = this.yBodyRot * ((float)Math.PI / 180F);
             moveFunction.accept(rider, this.getX() + (bOffset * Mth.sin(radian)), this.getY() + vOffset, this.getZ() + (-bOffset * Mth.cos(radian)));

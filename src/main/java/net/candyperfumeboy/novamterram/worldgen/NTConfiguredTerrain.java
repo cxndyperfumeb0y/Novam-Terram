@@ -50,9 +50,6 @@ final class NTConfiguredTerrain {
         RuleTest stone = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
         RuleTest deepslate = new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
 
-        register(context, OLIVINE_SAND_PATCH_KEY, Feature.RANDOM_PATCH,
-                FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK,
-                        new SimpleBlockConfiguration(BlockStateProvider.simple(NTBlocks.OLIVINE_SAND.get()))));
 
         register(context, BLUE_GROVE_SNOW_PATCH, Feature.RANDOM_PATCH,
                 new RandomPatchConfiguration(32, 7, 3,
@@ -82,7 +79,6 @@ final class NTConfiguredTerrain {
 
         register(context, AUTUMNAL_BOULDER_CONFIG,  Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.MOSSY_COBBLESTONE.defaultBlockState()));
 
-        register(context, PUMPKIN_CLUSTER_CONFIG,   Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.PUMPKIN.defaultBlockState()));
 
         register(context, MOSSY_COBBLESTONE_BOULDER, Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.MOSSY_COBBLESTONE.defaultBlockState()));
 
@@ -93,13 +89,6 @@ final class NTConfiguredTerrain {
         register(context, DIORITE_ROCK_B,           Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.DIORITE.defaultBlockState()));
 
         // Cypress Fen: Muddy mangrove root knees growing from wet ground
-        register(context, CYPRESS_KNEE_CONFIGURED, Feature.BLOCK_COLUMN,
-                new BlockColumnConfiguration(List.of(
-                        BlockColumnConfiguration.layer(UniformInt.of(1, 2),
-                                SimpleStateProvider.simple(Blocks.MUDDY_MANGROVE_ROOTS.defaultBlockState()))),
-                        Direction.UP,
-                        BlockPredicate.matchesBlocks(Blocks.AIR, Blocks.WATER),
-                        true));
 
         // Mirror Mire: Frosted sugar cane reeds along frozen banks
         register(context, FROSTED_REEDS_CONFIGURED, Feature.RANDOM_PATCH,
@@ -150,6 +139,18 @@ final class NTConfiguredTerrain {
                         Blocks.GRANITE, 60, Blocks.ANDESITE, 20, Blocks.COBBLESTONE, 12, Blocks.MOSSY_COBBLESTONE, 8))
                 .height(4, 9).radius(0.32F).taper(0.35F).lean(1).foundation(3).satellites(3)
                 .build());
+        // Cypress Fen: wide, shallow black-water pools ringed with mud
+        register(context, FEN_POOL, Feature.DELTA_FEATURE,
+                new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.MUD.defaultBlockState(),
+                        UniformInt.of(4, 9), UniformInt.of(1, 3)));
+        // Cypress Fen: muddy mangrove root knees poking up out of the water
+        register(context, FEN_KNEES, Feature.BLOCK_COLUMN,
+                new BlockColumnConfiguration(List.of(
+                        BlockColumnConfiguration.layer(UniformInt.of(1, 2),
+                                BlockStateProvider.simple(Blocks.MUDDY_MANGROVE_ROOTS))),
+                        Direction.UP,
+                        BlockPredicate.matchesBlocks(List.of(Blocks.AIR, Blocks.WATER)),
+                        true));
         // Bog pools: dark peaty pools ringed with mud
         // (delta feature, not Feature.LAKE: the lake feature reads biomes far past the chunk edge and can crash worldgen)
         register(context, HEATH_BOG_POOL, Feature.DELTA_FEATURE,
@@ -180,10 +181,6 @@ final class NTConfiguredTerrain {
                 .build());
 
         // Red peaks (not placed in a biome yet): tall red rock with terracotta
-        register(context, RED_PEAK_SPIRE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
-                        Blocks.RED_SANDSTONE, 50, Blocks.TERRACOTTA, 25, Blocks.ORANGE_TERRACOTTA, 25, Blocks.RED_SANDSTONE, 0))
-                .height(18, 30).radius(0.18F).taper(0.7F).lean(2).foundation(10)
-                .build());
 
         // Amber Sands: striped pillars, hoodoos with a wide cap, and arches
         register(context, CLIFF_SPIKE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(amberMix())

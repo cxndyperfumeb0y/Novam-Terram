@@ -108,8 +108,9 @@ public class NTOverworldRegion extends Region {
 
         // ---- Wetlands ----
         ;
+        // Most of the swamp climate (it used to be only the top third of the weirdness range, which is why it was so rare)
         slots.give(NTBiomes.CYPRESS_FEN, Config.ENABLE_CYPRESS_FEN::get, Biomes.SWAMP)
-                .weirdness(0.4F, 1.0F);
+                .weirdness(-0.25F, 1.0F);
 
 
         // Cold mushroom islands become Fungal Reach

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-08T14:14:48.8773871	Item Models: novamterram
+// 1.21.1	2026-12-08T16:00:01.396669	Item Models: novamterram
 73ec7d1f749ac7ae99398ab9102acf710bcbc2ab assets/novamterram/models/item/agave.json
 baf2c72a70bd249c6f95515b347b5d3b76c7426e assets/novamterram/models/item/almond.json
 bb1eafd1811853da412db8c9e9323b6c454e7b42 assets/novamterram/models/item/almond_boat.json
@@ -58,17 +58,23 @@ d38bd783554e72c8f997d3716fdc488291381c4f assets/novamterram/models/item/cobbled_
 4c965c88a2649a3a9f3ddb197da2946d4053f889 assets/novamterram/models/item/cobbled_serpentinite_wall.json
 3b50b960b31193125a78b1ebd71e5de18117fe9e assets/novamterram/models/item/cobbled_slate_wall.json
 bb70c93e3b4f40d73205bf29c5c4854f3f530d89 assets/novamterram/models/item/cobbled_travertine_wall.json
+1f3bc386ada9e9ab0ddd6a2c63de3721fe3662eb assets/novamterram/models/item/columbine_tea.json
+44e47462d9c772d03c7d046b70bed1ea21b10410 assets/novamterram/models/item/coneflower_tea.json
 d3fa994426ae4a31b64973a5ef1757d75dd3c2a8 assets/novamterram/models/item/dry_grass.json
 d17869b220b9d929b4e44ccb7a253fe16bcb549b assets/novamterram/models/item/frostbell.json
+460657577ac5bde3bba36bf9966565f573981e96 assets/novamterram/models/item/frostbell_tea.json
 ce5e44ac11e5175ac0249b8f1d523e5a616efe7f assets/novamterram/models/item/frost_fern.json
 28e4a0110fb3efa98c2432c6cb62ada3cd97aac2 assets/novamterram/models/item/glacier_lily.json
 4dfe9fe55a9ebd04c28b3bea7880545601847f81 assets/novamterram/models/item/gneiss_brick_wall.json
 34dacee6c27f4cdd477f5337cbdb8ddce79eced6 assets/novamterram/models/item/gneiss_wall.json
 36e5adc722f4710a74c3b647cc973dc4ce617c8a assets/novamterram/models/item/goldenrod.json
+9b40d4545b532ec3953efab64fdbf0ec680381aa assets/novamterram/models/item/goldenrod_tea.json
 dc84f47c6d0b5a2164438f8fbad488098fbbb760 assets/novamterram/models/item/gorse.json
 33ca8036a73a13c8d007dfa45b9d7d349207b8fd assets/novamterram/models/item/hanging_blue_lichen.json
 ac5a9c771980e4022e0abd3a69eb6fcf3173a24c assets/novamterram/models/item/heather.json
+dd3c869e9d42e41e2e9bb09206c9db6b1da37f4a assets/novamterram/models/item/heather_honey.json
 fa3f9fe7eb8ae02084b8bfded711ec9649172357 assets/novamterram/models/item/heather_petals.json
+f091cbf662945df38d8c2ae854b13e2bb86a2c4c assets/novamterram/models/item/heather_tea.json
 539221894efdca655a7f5cb0ed243afd901f5fa5 assets/novamterram/models/item/hickory_boat.json
 61cfae907edbc01470311dc438fe91439f824c25 assets/novamterram/models/item/hickory_button.json
 81fad7b727cb1f31d1505cbafeaabc1245b27d1a assets/novamterram/models/item/hickory_chest_boat.json
@@ -86,6 +92,7 @@ c130684f56ec0c86fd470c525a32d842c97f507e assets/novamterram/models/item/iris.jso
 cb257154dcf36eaac5b405b2bae9575ca39a2ed4 assets/novamterram/models/item/kyanite.json
 c2a9b58386d9a98a4bf14f49ed76f316b2793e40 assets/novamterram/models/item/lavender.json
 37e363f3511fecbcfd6a4e24752c883073f05c69 assets/novamterram/models/item/lavender_petals.json
+1abf9631f8b60e3a8594cf67c196bfc191e43316 assets/novamterram/models/item/lavender_tea.json
 6155f81ed724a13c7b00731275335c7c23c0e149 assets/novamterram/models/item/lignite_coal.json
 c415994fb556de6724acea66ee48a0a26684c973 assets/novamterram/models/item/limestone_brick_wall.json
 7c42bebcd0b0ba7828fee407948f3ebe0e139c21 assets/novamterram/models/item/limestone_wall.json
@@ -161,8 +168,10 @@ bd1e9a7fbc94963205c3f4b8f31eac31bb844d29 assets/novamterram/models/item/red_myrt
 9fbe5ab263dd5484c3350dea62f120d7e7dca2d2 assets/novamterram/models/item/rhyolite_wall.json
 609656d299f7d013d5fa61664a1d45e3d2811d8b assets/novamterram/models/item/saffron_crocus.json
 ba88e7c465ee599fa97297faa1a8a0cc23ccc153 assets/novamterram/models/item/saffron_stew.json
+52f73a403af4d71c7b184406e2cd34f74956ac5c assets/novamterram/models/item/saffron_tea.json
 01c3f828fbccece03eac9e6f0ee8b8fb267b80b8 assets/novamterram/models/item/saffron_threads.json
 e17380ebe75877a4fdffdd26555350e3fb3933b7 assets/novamterram/models/item/sagebrush.json
+38d9a62a476b8ba6a0fd99a9e8335a2efc9f26bf assets/novamterram/models/item/sage_tea.json
 d317311dd8a500713f56457c75f04b6f461addcc assets/novamterram/models/item/sauteed_chanterelle.json
 70bf665fc0a362d6839c34b4ea0aab2f0d0a57c0 assets/novamterram/models/item/serpentinite_brick_wall.json
 69ad06196a9a6cd2f397eecf62ad0099c1823941 assets/novamterram/models/item/serpentinite_wall.json

@@ -19,8 +19,13 @@ public class NTChestBoatEntity extends ChestBoat {
         return BuiltInRegistries.ITEM.get(BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()));
     }
 
+    // Looked up once per boat type: the renderer asks for this every frame.
+    private static final java.util.Map<EntityType<?>, ResourceLocation> TEXTURES = new java.util.concurrent.ConcurrentHashMap<>();
+
     public ResourceLocation getBoatTexture() {
-        String wood = BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).getPath().replace("_chest_boat", "");
-        return ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/boat/" + wood + ".png");
+        return TEXTURES.computeIfAbsent(this.getType(), type -> {
+            String wood = BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath().replace("_chest_boat", "");
+            return ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/chest_boat/" + wood + ".png");
+        });
     }
 }

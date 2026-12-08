@@ -120,10 +120,16 @@
         "weight": 8
       },
       {
+        "type": "novamterram:songbird",
+        "maxCount": 5,
+        "minCount": 1,
+        "weight": 12
+      },
+      {
         "type": "novamterram:brown_bear",
-        "maxCount": 6,
-        "minCount": 3,
-        "weight": 25
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 8
       },
       {
         "type": "minecraft:rabbit",

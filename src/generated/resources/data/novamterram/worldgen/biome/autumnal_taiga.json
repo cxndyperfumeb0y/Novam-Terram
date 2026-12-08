@@ -129,6 +129,18 @@
         "weight": 8
       },
       {
+        "type": "novamterram:songbird",
+        "maxCount": 4,
+        "minCount": 1,
+        "weight": 10
+      },
+      {
+        "type": "novamterram:brown_bear",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 6
+      },
+      {
         "type": "novamterram:faun",
         "maxCount": 3,
         "minCount": 1,

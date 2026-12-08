@@ -71,6 +71,19 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_FOREST_LOGS = registerKey("add_forest_logs");
     public static final ResourceKey<BiomeModifier> ADD_FOREST_BOULDERS = registerKey("add_forest_boulders");
 
+    // --- SONGBIRDS AND BROWN BEARS IN VANILLA BIOMES ---
+    public static final ResourceKey<BiomeModifier> SONGBIRDS_WOODLAND = registerKey("songbirds_woodland");
+    public static final ResourceKey<BiomeModifier> SONGBIRDS_DARK_FOREST = registerKey("songbirds_dark_forest");
+    public static final ResourceKey<BiomeModifier> SONGBIRDS_PLAINS = registerKey("songbirds_plains");
+    public static final ResourceKey<BiomeModifier> SONGBIRDS_COLD = registerKey("songbirds_cold");
+    public static final ResourceKey<BiomeModifier> SONGBIRDS_TAIGA = registerKey("songbirds_taiga");
+    public static final ResourceKey<BiomeModifier> SONGBIRDS_JUNGLE = registerKey("songbirds_jungle");
+    public static final ResourceKey<BiomeModifier> SONGBIRDS_SAVANNA = registerKey("songbirds_savanna");
+    public static final ResourceKey<BiomeModifier> SONGBIRDS_WETLAND = registerKey("songbirds_wetland");
+    public static final ResourceKey<BiomeModifier> BEARS_TAIGA = registerKey("brown_bears_taiga");
+    public static final ResourceKey<BiomeModifier> BEARS_FOREST = registerKey("brown_bears_forest");
+    public static final ResourceKey<BiomeModifier> BEARS_HIGHLAND = registerKey("brown_bears_highland");
+
     //BIRCH FOREST
     public static final ResourceKey<BiomeModifier> BIRCH_VISION_CLEANUP = registerKey("birch_forest_cleanup");
     public static final ResourceKey<BiomeModifier> APPLY_BIRCH_VISION = registerKey("apply_birch_vision");
@@ -107,6 +120,7 @@ public class NTBiomeModifiers {
         var biomes = context.lookup(Registries.BIOME);
 
         registerOreModifiers(context, biomes, placedFeatures);
+        registerVanillaSpawns(context, biomes);
 
         // Golden aspens grow in loose stands among the birches of vanilla birch forests
         context.register(ADD_GOLDEN_ASPEN_BIRCH, new BiomeModifiers.AddFeaturesBiomeModifier(
@@ -140,6 +154,49 @@ public class NTBiomeModifiers {
                 HolderSet.direct(biomes.getOrThrow(Biomes.SWAMP), biomes.getOrThrow(Biomes.TAIGA), biomes.getOrThrow(Biomes.LUSH_CAVES)),
                 HolderSet.direct(features.getOrThrow(NTPlacedFeatures.OPAL_ORE_PLACED_KEY)),
                 GenerationStep.Decoration.UNDERGROUND_ORES));
+    }
+
+    /** Songbirds and brown bears also live in vanilla woodland. Songbird and bear colours follow the biome (see SongbirdColor and BrownBearEntity). */
+    private static void registerVanillaSpawns(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes) {
+        songbirds(context, biomes, SONGBIRDS_WOODLAND, 10, 4,
+                Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST,
+                Biomes.WINDSWEPT_FOREST, Biomes.CHERRY_GROVE, Biomes.MEADOW);
+        songbirds(context, biomes, SONGBIRDS_DARK_FOREST, 4, 3, Biomes.DARK_FOREST);
+        songbirds(context, biomes, SONGBIRDS_PLAINS, 6, 4, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+        songbirds(context, biomes, SONGBIRDS_COLD, 4, 3, Biomes.SNOWY_PLAINS, Biomes.GROVE);
+        songbirds(context, biomes, SONGBIRDS_TAIGA, 8, 4, Biomes.TAIGA, Biomes.SNOWY_TAIGA,
+                Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);
+        songbirds(context, biomes, SONGBIRDS_JUNGLE, 8, 4, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
+        songbirds(context, biomes, SONGBIRDS_SAVANNA, 5, 3, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA);
+        songbirds(context, biomes, SONGBIRDS_WETLAND, 5, 3, Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
+
+        // Brown bears: rare, alone or with a cub
+        bears(context, biomes, BEARS_TAIGA, 6, Biomes.TAIGA, Biomes.SNOWY_TAIGA,
+                Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);
+        bears(context, biomes, BEARS_FOREST, 4, Biomes.FOREST, Biomes.BIRCH_FOREST,
+                Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST);
+        bears(context, biomes, BEARS_HIGHLAND, 3, Biomes.WINDSWEPT_FOREST, Biomes.MEADOW, Biomes.GROVE);
+    }
+
+    @SafeVarargs
+    private static void songbirds(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes,
+                                  ResourceKey<BiomeModifier> key, int weight, int maxGroup, ResourceKey<Biome>... where) {
+        context.register(key, new BiomeModifiers.AddSpawnsBiomeModifier(biomeSet(biomes, where),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.candyperfumeboy.novamterram.entities.NTEntities.SONGBIRD.get(), weight, 1, maxGroup))));
+    }
+
+    @SafeVarargs
+    private static void bears(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes,
+                              ResourceKey<BiomeModifier> key, int weight, ResourceKey<Biome>... where) {
+        context.register(key, new BiomeModifiers.AddSpawnsBiomeModifier(biomeSet(biomes, where),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.candyperfumeboy.novamterram.entities.NTEntities.BROWN_BEAR.get(), weight, 1, 2))));
+    }
+
+    @SafeVarargs
+    private static HolderSet<Biome> biomeSet(HolderGetter<Biome> biomes, ResourceKey<Biome>... keys) {
+        return HolderSet.direct(java.util.Arrays.stream(keys).map(biomes::getOrThrow).toList());
     }
 
     private static void registerForestRevampModifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {

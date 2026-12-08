@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "novamterram:almond_planks"
+    },
+    "S": {
+      "item": "novamterram:almond_slab"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "P P",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:almond_bird_feeder"
+  }
+}

@@ -3,6 +3,7 @@ package net.candyperfumeboy.novamterram.item;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.candyperfumeboy.novamterram.item.custom.ContainerFoodItem;
+import net.candyperfumeboy.novamterram.item.custom.HerbalTeaItem;
 import net.candyperfumeboy.novamterram.item.custom.MapleSyrupItem;
 import net.candyperfumeboy.novamterram.item.custom.OliveItem;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -106,6 +107,31 @@ public class NTItems {
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
     public static final DeferredItem<Item> PISTACHIO = ITEMS.register("pistachio",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
+
+    // --- HERBAL TEAS (a glass bottle of water, sugar and herbs; see NTRecipeProvider) ---
+    public static final DeferredItem<Item> LAVENDER_TEA   = tea("lavender_tea",   MobEffects.REGENERATION, 300, false);
+    public static final DeferredItem<Item> HEATHER_TEA    = tea("heather_tea",    MobEffects.FIRE_RESISTANCE, 2400, false);
+    public static final DeferredItem<Item> GOLDENROD_TEA  = tea("goldenrod_tea",  MobEffects.MOVEMENT_SPEED, 1800, false);
+    public static final DeferredItem<Item> CONEFLOWER_TEA = tea("coneflower_tea", MobEffects.DAMAGE_RESISTANCE, 1200, false);
+    public static final DeferredItem<Item> COLUMBINE_TEA  = tea("columbine_tea",  MobEffects.JUMP, 1800, false);
+    public static final DeferredItem<Item> FROSTBELL_TEA  = tea("frostbell_tea",  MobEffects.WATER_BREATHING, 2400, false);
+    public static final DeferredItem<Item> SAFFRON_TEA    = tea("saffron_tea",    MobEffects.LUCK, 3600, false);
+    /** Sage tea also clears harmful effects (poison, wither, hunger and so on). */
+    public static final DeferredItem<Item> SAGE_TEA       = tea("sage_tea",       MobEffects.ABSORPTION, 1200, true);
+
+    /** Heather honey: honey infused with heather. Drinking it clears harmful effects. */
+    public static final DeferredItem<Item> HEATHER_HONEY = ITEMS.register("heather_honey",
+            () -> new HerbalTeaItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F).build()), true));
+
+    private static DeferredItem<Item> tea(String name, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,
+                                          int ticks, boolean cleansing) {
+        return ITEMS.register(name, () -> new HerbalTeaItem(new Item.Properties().stacksTo(16)
+                .craftRemainder(Items.GLASS_BOTTLE)
+                .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).alwaysEdible()
+                        .effect(() -> new MobEffectInstance(effect, ticks, 0), 1.0F).build()), cleansing));
+    }
 
     // --- SPAWN EGGS (name, mob, base colour, spot colour) ---
     public static final DeferredItem<DeferredSpawnEggItem> SILVER_FOX_SPAWN_EGG =

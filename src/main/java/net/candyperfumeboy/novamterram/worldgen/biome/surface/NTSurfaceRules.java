@@ -174,6 +174,8 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.GALLERY_FOREST, galleryForest()),
                 forBiome(NTBiomes.OZARK_FOREST,  ozarkForest()),
 
+                forBiome(Biomes.RIVER,           riverBed()),
+
                 // Vanilla Forest and Flower Forest keep their grass and dirt, with a little variation
                 forBiome(Biomes.FOREST,          forestFloor()),
                 forBiome(Biomes.FLOWER_FOREST,   flowerForestFloor()),
@@ -217,6 +219,31 @@ public class NTSurfaceRules {
                                         // Every other Novam Terram biome. (This used to be a bare STONE, which also
                                         // turned steep ground in vanilla biomes to stone.)
                                         when(anyNovamTerramBiome(), STONE)))));
+    }
+
+    // ---- Rivers: gravel, sand and clay beds, pebble and sand bars on the banks, mossy stone in gorges ----
+    private static RuleSource riverBed() {
+        return sequence(
+                when(SurfaceRules.steep(),
+                        when(SurfaceRules.waterBlockCheck(0, 0),
+                                when(SurfaceRules.stoneDepthCheck(0, true, CaveSurface.FLOOR),
+                                        sequence(
+                                                when(noise(Noises.PATCH, 0.25), MOSS_BLOCK),
+                                                when(noise(Noises.SURFACE, 0.1), ANDESITE),
+                                                STONE)))),
+                surface(
+                        sequence(
+                                when(SurfaceRules.waterBlockCheck(0, 0), sequence(
+                                        onShore(sequence(
+                                                when(noise(Noises.SWAMP, 0.4), CLAY),
+                                                when(noise(Noises.PATCH, 0.15), GRAVEL),
+                                                when(noise(Noises.SURFACE, 0.2), SAND))),
+                                        GRASS)),
+                                when(noise(Noises.SWAMP, 0.4), CLAY),
+                                when(noise(Noises.PATCH, 0.1), SAND),
+                                when(noise(Noises.SURFACE, -0.2), GRAVEL),
+                                DIRT),
+                        DIRT));
     }
 
     // ---- Ozark Forest: woodland floor with rocky cedar glades; the bluffs are limestone (see cliffs()) ----
@@ -284,9 +311,10 @@ public class NTSurfaceRules {
     private static RuleSource cypressFen() {
         return landSurface(sequence(
                 onShore(sequence(
-                        when(noise(Noises.PATCH,   0.2), MUD),
+                        when(noise(Noises.PATCH,   0.0), MUD),
                         when(noise(Noises.SURFACE, 0.1), SAND))),
                 when(noise(Noises.PATCH,      0.4),  ROOTED_DIRT),
+                when(noise(Noises.PATCH,      0.1),  MUD),
                 when(noise(Noises.NETHERRACK, 0.45), COARSE_DIRT),
                 GRASS), MUD);
     }

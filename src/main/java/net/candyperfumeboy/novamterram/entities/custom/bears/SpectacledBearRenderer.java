@@ -16,7 +16,7 @@ public class SpectacledBearRenderer extends MobRenderer<SpectacledBearEntity, NT
 
     public SpectacledBearRenderer(EntityRendererProvider.Context context) {
         // We pass the baked model layer here
-        super(context, new NTBearModel<>(context.bakeLayer(NTModelLayers.SPECTACLED_BEAR_LAYER)), 0.6F);
+        super(context, new NTBearModel<>(context.bakeLayer(NTModelLayers.SPECTACLED_BEAR_LAYER)), 0.8F);
     }
 
     @Override
@@ -40,9 +40,9 @@ public class SpectacledBearRenderer extends MobRenderer<SpectacledBearEntity, NT
     @Override
     protected void scale(SpectacledBearEntity bear, PoseStack poseStack, float partialTickTime) {
         if (bear.isBaby()) {
-            poseStack.scale(0.45F, 0.45F, 0.45F);
+            poseStack.scale(0.5F, 0.5F, 0.5F);
         } else {
-            poseStack.scale(0.82F, 0.82F, 0.82F);
+            poseStack.scale(1.0F, 1.0F, 1.0F);   // was 0.82, which made the bear look tiny
         }
         super.scale(bear, poseStack, partialTickTime);
     }

@@ -85,8 +85,6 @@ final class NTPlacedTerrain {
         register(context, HEATH_POND_PLACED, configured.getOrThrow(NTConfiguredFeatures.HEATH_POND_CONFIG),
                 onSurface(RarityFilter.onAverageOnceEvery(8)));
 
-        register(context, OLIVINE_SAND_PATCH_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.OLIVINE_SAND_PATCH_KEY),
-                onGround(CountPlacement.of(2)));
 
         register(context, BLUE_GROVE_SNOW_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BLUE_GROVE_SNOW_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(4)));
@@ -103,6 +101,13 @@ final class NTPlacedTerrain {
         register(context, HEATH_TOR_PLACED, configured.getOrThrow(NTConfiguredFeatures.HEATH_TOR),
                 List.of(RarityFilter.onAverageOnceEvery(12), InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
+        register(context, FEN_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_POOL),
+                onSurface(RarityFilter.onAverageOnceEvery(2)));
+        register(context, FEN_KNEES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_KNEES),
+                List.of(CountPlacement.of(6), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT)),
+                        BiomeFilter.biome()));
         register(context, HEATH_BOG_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.HEATH_BOG_POOL),
                 onSurface(RarityFilter.onAverageOnceEvery(9)));
         register(context, BLUE_BOULDER_FIELD_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_BOULDER_FIELD),
@@ -146,8 +151,6 @@ final class NTPlacedTerrain {
         register(context, SUNKEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.SUNKEN_LOG_CONFIGURED),
                 onSurface(RarityFilter.onAverageOnceEvery(5)));
 
-        register(context, CYPRESS_KNEE_PLACED, configured.getOrThrow(NTConfiguredFeatures.CYPRESS_KNEE_CONFIGURED),
-                onSurface(CountPlacement.of(8)));
 
         register(context, CALCITE_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.CALCITE_BOULDER),
                 onGround(CountPlacement.of(2)));
@@ -164,14 +167,10 @@ final class NTPlacedTerrain {
         register(context, SAFFRON_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.TUFF_BOULDER),
                 onSurface(RarityFilter.onAverageOnceEvery(10)));
 
-        register(context, PUMPKIN_CLUSTER_PLACED, configured.getOrThrow(NTConfiguredFeatures.PUMPKIN_CLUSTER_CONFIG),
-                onSurface(RarityFilter.onAverageOnceEvery(8)));
 
         register(context, DIORITE_MAGICAL_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.DIORITE_MAGICAL_ROCK),
                 onSurface(RarityFilter.onAverageOnceEvery(12)));
 
-        register(context, DIORITE_ROCK_B_PLACED, configured.getOrThrow(NTConfiguredFeatures.DIORITE_ROCK_B),
-                onSurface(RarityFilter.onAverageOnceEvery(16)));
 
         register(context, ANDEAN_SPIRE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_SPIRE_KEY),
                 List.of(RarityFilter.onAverageOnceEvery(15), InSquarePlacement.spread(),
@@ -266,8 +265,6 @@ final class NTPlacedTerrain {
         // Ozark limestone country: sinkholes, bluffs and springs
         register(context, OZARK_SINKHOLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_SINKHOLE),
                 onGround(RarityFilter.onAverageOnceEvery(14)));
-        register(context, OZARK_OUTCROP_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_OUTCROP),
-                onGround(RarityFilter.onAverageOnceEvery(4)));
         register(context, OZARK_FALLEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FALLEN_LOG),
                 onGround(RarityFilter.onAverageOnceEvery(4)));
         register(context, OZARK_STUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_STUMP),

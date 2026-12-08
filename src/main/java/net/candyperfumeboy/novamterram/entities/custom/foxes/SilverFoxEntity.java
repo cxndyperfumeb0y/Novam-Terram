@@ -108,7 +108,7 @@ public class SilverFoxEntity extends AbstractNTFox {
                         this.getPersistentData().putLong(NBT_NEXT_GIFT, now + GIFT_COOLDOWN);
                         v.getPersistentData().putLong(NBT_NEXT_GIFT, now + GIFT_COOLDOWN);
                         v.swing(InteractionHand.MAIN_HAND);
-                        this.spawnAtLocation(this.random.nextFloat() < 0.1F ? Items.EMERALD : Items.BREAD);
+                        this.spawnAtLocation(this.rollGift());
                         this.playSound(SoundEvents.VILLAGER_CELEBRATE, 1.0F, 1.0F);
                     }
                 }
@@ -118,6 +118,18 @@ public class SilverFoxEntity extends AbstractNTFox {
             this.playSound(SoundEvents.FOX_SCREECH, 1.5F, 1.2F);
             golem.setTarget(targetMonster);
         }
+    }
+
+    /** What a fox leaves for a villager's friend: mostly food and forage, now and then an emerald. */
+    private net.minecraft.world.item.ItemStack rollGift() {
+        float roll = this.random.nextFloat();
+        if (roll < 0.08F) return new net.minecraft.world.item.ItemStack(Items.EMERALD);
+        if (roll < 0.30F) return new net.minecraft.world.item.ItemStack(net.candyperfumeboy.novamterram.item.NTItems.BLUEBERRY.get(), 2 + this.random.nextInt(3));
+        if (roll < 0.40F) return new net.minecraft.world.item.ItemStack(Items.SWEET_BERRIES, 3);
+        if (roll < 0.48F) return new net.minecraft.world.item.ItemStack(net.candyperfumeboy.novamterram.item.NTItems.HEATHER_HONEY.get());
+        if (roll < 0.56F) return new net.minecraft.world.item.ItemStack(net.candyperfumeboy.novamterram.item.NTItems.HICKORY_NUT.get(), 2);
+        if (roll < 0.62F) return new net.minecraft.world.item.ItemStack(net.candyperfumeboy.novamterram.item.NTItems.LAVENDER_TEA.get());
+        return new net.minecraft.world.item.ItemStack(Items.BREAD);
     }
 
     private void trySocialize(LivingEntity target) {

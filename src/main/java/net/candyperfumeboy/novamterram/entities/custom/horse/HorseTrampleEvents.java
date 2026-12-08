@@ -46,7 +46,8 @@ public class HorseTrampleEvents {
         level.setBlockAndUpdate(below, next.defaultBlockState());
         // flatten any small plant that was growing on it
         BlockPos above = below.above();
-        if (level.getBlockState(above).canBeReplaced() && !level.getBlockState(above).isAir()) {
+        BlockState plant = level.getBlockState(above);
+        if (plant.canBeReplaced() && !plant.isAir() && plant.getFluidState().isEmpty()) {
             level.destroyBlock(above, false);
         }
     }

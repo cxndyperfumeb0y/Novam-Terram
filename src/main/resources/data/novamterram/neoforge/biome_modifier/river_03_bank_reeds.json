@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "novamterram:heath",
+    "novamterram:myrtle_fields",
+    "novamterram:bluebell_woods",
+    "novamterram:saffron_grove",
+    "novamterram:gallery_forest",
+    "novamterram:mirror_mire",
+    "novamterram:coastal_chaparral",
+    "novamterram:maquis",
+    "novamterram:aegean"
+  ],
+  "features": "novamterram:river_bank_reeds",
+  "step": "vegetal_decoration"
+}

@@ -1,6 +1,22 @@
 {
   "values": [
     {
+      "id": "novamterram:cypress_fen",
+      "required": false
+    },
+    {
+      "id": "novamterram:cloud_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:bluebell_woods",
+      "required": false
+    },
+    {
+      "id": "novamterram:mirror_mire",
+      "required": false
+    },
+    {
       "id": "novamterram:rainforest",
       "required": false
     },

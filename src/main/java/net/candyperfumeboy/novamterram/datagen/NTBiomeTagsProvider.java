@@ -93,6 +93,59 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addTag(BiomeTags.IS_OVERWORLD);
 
         // ============================================================
+        // TAG CLEAN-UP (gaps found in an audit of every biome)
+        // ============================================================
+        this.tag(BiomeTags.HAS_RUINED_PORTAL_SWAMP)
+                .addOptional(NTBiomes.CYPRESS_FEN.location())
+                .addOptional(NTBiomes.MIRROR_MIRE.location());
+
+        this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS)
+                .addOptional(NTBiomes.MIRROR_MIRE.location())
+                .addOptional(NTBiomes.FUNGAL_REACH.location());
+
+        this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD)
+                .addOptional(NTBiomes.CYPRESS_FEN.location())
+                .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.BLUEBELL_WOODS.location())
+                .addOptional(NTBiomes.MIRROR_MIRE.location());
+
+        this.tag(Tags.Biomes.IS_LUSH)
+                .addOptional(NTBiomes.CYPRESS_FEN.location())
+                .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.BLUEBELL_WOODS.location())
+                .addOptional(NTBiomes.ROYAL_FOREST.location())
+                .addOptional(NTBiomes.MYRTLE_FIELDS.location());
+
+        this.tag(Tags.Biomes.IS_WET_OVERWORLD)
+                .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.BLUEBELL_WOODS.location());
+
+        this.tag(Tags.Biomes.IS_JUNGLE_TREE)
+                .addOptional(NTBiomes.CLOUD_FOREST.location());
+
+        this.tag(Tags.Biomes.IS_FLORAL)
+                .addOptional(NTBiomes.BLUEBELL_WOODS.location())
+                .addOptional(NTBiomes.ROYAL_FOREST.location());
+
+        this.tag(Tags.Biomes.IS_DRY_OVERWORLD)
+                .addOptional(NTBiomes.COASTAL_CHAPARRAL.location())
+                .addOptional(NTBiomes.GALLERY_FOREST.location());
+
+        this.tag(Tags.Biomes.IS_SPARSE_VEGETATION_OVERWORLD)
+                .addOptional(NTBiomes.COASTAL_CHAPARRAL.location())
+                .addOptional(NTBiomes.GALLERY_FOREST.location());
+
+        this.tag(Tags.Biomes.IS_MOUNTAIN)
+                .addOptional(NTBiomes.CLOUD_FOREST.location());
+
+        this.tag(BiomeTags.IS_FOREST)
+                .addOptional(NTBiomes.BLUE_GROVE.location());
+
+        this.tag(Tags.Biomes.IS_SPOOKY)
+                .addOptional(NTBiomes.CYPRESS_FEN.location());
+
+
+        // ============================================================
         // 1b. GEOLOGY: where each type of rock forms (see NTBiomeTags)
         // ============================================================
         this.tag(NTBiomeTags.HAS_MARBLE)
@@ -221,10 +274,9 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // --- Swamp-class ---
         // All three wetland biomes qualify structurally as swamps.
         // Note: this grants swamp hut eligibility — see structure section below.
+        // Warm frogs live in the warm fen; the cold biomes get cold frogs (see the clean-up section above)
         this.tag(BiomeTags.SPAWNS_WARM_VARIANT_FROGS)
-                .addOptional(NTBiomes.CYPRESS_FEN.location())
-                .addOptional(NTBiomes.MIRROR_MIRE.location())
-                .addOptional(NTBiomes.FUNGAL_REACH.location());
+                .addOptional(NTBiomes.CYPRESS_FEN.location());
         this.tag(Tags.Biomes.IS_SWAMP).addOptional(NTBiomes.CYPRESS_FEN.location())
                 .addOptional(NTBiomes.MIRROR_MIRE.location())
                 .addOptional(NTBiomes.FUNGAL_REACH.location());
@@ -486,8 +538,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         // Igloo (cold forested areas)
         this.tag(BiomeTags.HAS_IGLOO)
-                .addOptional(NTBiomes.BLUE_GROVE.location())
-                .addOptional(NTBiomes.AUTUMNAL_TAIGA.location());
+                .addOptional(NTBiomes.BLUE_GROVE.location());
 
         // Trail ruins (overgrown, archaeological — suits old, lush biomes)
         this.tag(BiomeTags.HAS_TRAIL_RUINS)

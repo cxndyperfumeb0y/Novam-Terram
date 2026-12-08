@@ -144,10 +144,16 @@
         "weight": 8
       },
       {
+        "type": "novamterram:songbird",
+        "maxCount": 4,
+        "minCount": 1,
+        "weight": 10
+      },
+      {
         "type": "novamterram:brown_bear",
-        "maxCount": 6,
-        "minCount": 3,
-        "weight": 25
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 8
       },
       {
         "type": "novamterram:silver_fox",

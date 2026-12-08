@@ -134,6 +134,7 @@ public class SongbirdEntity extends Parrot {
         this.goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
         this.goalSelector.addGoal(2, new SongbirdGoals.SilverfishGoal(this));
         this.goalSelector.addGoal(2, new SongbirdGoals.SeedGiftGoal(this));
+        this.goalSelector.addGoal(3, new SongbirdGoals.FeederGoal(this));
         this.goalSelector.addGoal(2, new FollowOwnerGoal(this, 1.0D, 5.0F, 1.0F));
         this.goalSelector.addGoal(2, new BreedGoal(this, 1.0D));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.1D, FOOD_ITEMS, false));

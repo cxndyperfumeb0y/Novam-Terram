@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "novamterram:mahogany_planks"
+    },
+    "S": {
+      "item": "novamterram:mahogany_slab"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "P P",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:mahogany_bird_feeder"
+  }
+}
