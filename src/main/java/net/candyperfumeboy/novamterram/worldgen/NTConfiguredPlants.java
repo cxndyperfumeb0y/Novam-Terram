@@ -79,7 +79,8 @@ final class NTConfiguredPlants {
                                 new SimpleBlockConfiguration(new WeightedStateProvider(
                                         SimpleWeightedRandomList.<BlockState>builder()
                                                 .add(Blocks.SHORT_GRASS.defaultBlockState(), 6)
-                                                .add(Blocks.FERN.defaultBlockState(), 4)
+                                                .add(Blocks.FERN.defaultBlockState(), 2)
+                                                .add(NTBlocks.BRACKEN.get().defaultBlockState(), 5)
                                                 .add(Blocks.LARGE_FERN.defaultBlockState(), 1)
                                                 .add(Blocks.TALL_GRASS.defaultBlockState(), 2)
                                                 .add(Blocks.SWEET_BERRY_BUSH.defaultBlockState().setValue(SweetBerryBushBlock.AGE, 3), 1))),
@@ -100,11 +101,29 @@ final class NTConfiguredPlants {
                                         BlockPredicate.ONLY_IN_AIR_PREDICATE,
                                         BlockPredicate.hasSturdyFace(new Vec3i(0, -1, 0), Direction.UP)))));
 
+        // Dry steppe ground cover: short and tall grass with the odd dead bush (no ferns: this is not a wet forest)
         register(context, SAFFRON_VEGETATION, Feature.RANDOM_PATCH,
-                patch(96, 7, 3, mix()
-                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 85)
-                        .add(Blocks.FERN.defaultBlockState(), 10)
-                        .add(Blocks.ORANGE_TULIP.defaultBlockState(), 5)));
+                patch(64, 7, 3, mix()
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 70)
+                        .add(Blocks.TALL_GRASS.defaultBlockState(), 14)
+                        .add(Blocks.DEAD_BUSH.defaultBlockState(), 6)));
+
+        // The saffron fields themselves: dense sheets of violet crocus in the flat, open ground
+        register(context, SAFFRON_CROCUS_FIELD, Feature.RANDOM_PATCH,
+                patch(72, 5, 1, mix()
+                        .add(NTBlocks.SAFFRON_CROCUS.get().defaultBlockState(), 9)
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 2)));
+
+        // Steppe wildflowers: wild tulips, poppies and cornflowers with the hardy herbs
+        register(context, SAFFRON_FLOWERS_PATCH, Feature.FLOWER,
+                patch(40, 6, 2, mix()
+                        .add(Blocks.RED_TULIP.defaultBlockState(), 3)
+                        .add(Blocks.ORANGE_TULIP.defaultBlockState(), 2)
+                        .add(Blocks.POPPY.defaultBlockState(), 3)
+                        .add(Blocks.CORNFLOWER.defaultBlockState(), 1)
+                        .add(NTBlocks.LAVENDER.get().defaultBlockState(), 2)
+                        .add(NTBlocks.SILVER_SAGE.get().defaultBlockState(), 2)
+                        .add(NTBlocks.THISTLE.get().defaultBlockState(), 1)));
 
         register(context, AMBER_SANDS_VEGETATION, Feature.RANDOM_PATCH,
                 patch(32, 7, 3, mix()
@@ -144,12 +163,23 @@ final class NTConfiguredPlants {
                         .add(Blocks.ALLIUM.defaultBlockState(), 1)
                         .add(Blocks.OXEYE_DAISY.defaultBlockState(), 1)));
 
+        // Pomegranate shrubs: ripe or nearly ripe, in small clumps
+        register(context, POMEGRANATE_PATCH, Feature.RANDOM_PATCH,
+                patch(6, 3, 1, new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                        .add(NTBlocks.POMEGRANATE_SHRUB.get().defaultBlockState()
+                                .setValue(net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock.AGE, 3), 3)
+                        .add(NTBlocks.POMEGRANATE_SHRUB.get().defaultBlockState()
+                                .setValue(net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock.AGE, 2), 2))));
+
+        // Chanterelles: small golden clusters on the shaded forest floor
+        register(context, CHANTERELLE_PATCH, Feature.RANDOM_PATCH,
+                patch(10, 4, 1, BlockStateProvider.simple(NTBlocks.CHANTERELLE.get())));
+
         register(context, AUTUMNAL_FLOWERS_CONFIG, Feature.FLOWER,
                 patch(64, 6, 2, mix()
-                        .add(Blocks.ORANGE_TULIP.defaultBlockState(), 2)
-                        .add(Blocks.WHITE_TULIP.defaultBlockState(), 1)
-                        .add(Blocks.CORNFLOWER.defaultBlockState(), 1)
-                        .add(Blocks.ALLIUM.defaultBlockState(), 1)));
+                        .add(NTBlocks.GOLDENROD.get().defaultBlockState(), 4)
+                        .add(NTBlocks.AUTUMN_CROCUS.get().defaultBlockState(), 3)
+                        .add(Blocks.ORANGE_TULIP.defaultBlockState(), 1)));
 
         register(context, ROYAL_FLOWER_PATCH_KEY, Feature.FLOWER,
                 patch(48, 6, 2, mix()
@@ -210,7 +240,9 @@ final class NTConfiguredPlants {
                         PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
                                 new SimpleBlockConfiguration(new WeightedStateProvider(
                                         SimpleWeightedRandomList.<BlockState>builder()
-                                                .add(Blocks.PUMPKIN.defaultBlockState(), 10)
+                                                .add(Blocks.PUMPKIN.defaultBlockState(), 6)
+                                                .add(NTBlocks.WHITE_PUMPKIN.get().defaultBlockState(), 2)
+                                                .add(NTBlocks.STRIPED_SQUASH.get().defaultBlockState(), 3)
                                                 .add(Blocks.CARVED_PUMPKIN.defaultBlockState().setValue(CarvedPumpkinBlock.FACING, Direction.NORTH), 1)
                                                 .build())),
                                 BlockPredicate.allOf(
@@ -219,12 +251,13 @@ final class NTConfiguredPlants {
 
         // Fallen leaf carpets. Where they appear is set in NTPlacedPlants (only under their own trees).
         register(context, AUTUMNAL_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
-                patch(24, 4, 2, leafCarpet(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(),
-                        NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get())));
+                carpetPatch(24, 4, leafCarpet(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(),
+                        NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get(),
+                        NTBlocks.MAPLE_LEAF_CARPET.get())));
 
         // Golden birch stands: only yellow carpets under the yellow leaves
         register(context, GOLDEN_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
-                patch(24, 4, 2, leafCarpet(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get())));
+                carpetPatch(24, 4, leafCarpet(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get())));
 
         // Brambles: low sweet berry thickets among the leaf litter
         register(context, AUTUMNAL_BRAMBLES, Feature.RANDOM_PATCH,
@@ -232,10 +265,10 @@ final class NTConfiguredPlants {
                         .setValue(net.minecraft.world.level.block.SweetBerryBushBlock.AGE, 3))));
 
         register(context, MYRTLE_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
-                patch(32, 4, 2, leafCarpet(NTBlocks.MYRTLE_LEAF_CARPET.get())));
+                carpetPatch(32, 4, leafCarpet(NTBlocks.MYRTLE_LEAF_CARPET.get())));
 
         register(context, PAULOWNIA_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
-                patch(24, 4, 2, leafCarpet(NTBlocks.PAULOWNIA_LEAF_CARPET.get())));
+                carpetPatch(24, 4, leafCarpet(NTBlocks.PAULOWNIA_LEAF_CARPET.get())));
     }
 
     // ----------------------------------------------------------------------------------------
@@ -245,6 +278,19 @@ final class NTConfiguredPlants {
     private static RandomPatchConfiguration patch(int tries, int xzSpread, int ySpread, BlockStateProvider blocks) {
         return new RandomPatchConfiguration(tries, xzSpread, ySpread,
                 PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(blocks)));
+    }
+
+    /**
+     * Leaf carpets: only on top of a solid block (never on another carpet, a flower or a leaf), and only at ground level,
+     * so they lie flat instead of stacking up in the air.
+     */
+    private static RandomPatchConfiguration carpetPatch(int tries, int xzSpread, SimpleWeightedRandomList.Builder<BlockState> mix) {
+        return new RandomPatchConfiguration(tries, xzSpread, 1,
+                PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
+                        new SimpleBlockConfiguration(new WeightedStateProvider(mix)),
+                        BlockPredicate.allOf(
+                                BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                                BlockPredicate.hasSturdyFace(new Vec3i(0, -1, 0), net.minecraft.core.Direction.UP))));
     }
 
     /** Same as above for a weighted mix of blocks. */

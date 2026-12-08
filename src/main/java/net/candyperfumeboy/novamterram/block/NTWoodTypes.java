@@ -21,8 +21,17 @@ public class NTWoodTypes {
     public static final BlockSetType HICKORY_SET = BlockSetType.register(new BlockSetType("hickory"));
     public static final WoodType HICKORY = WoodType.register(new WoodType("novamterram:hickory", HICKORY_SET));
 
+    public static final BlockSetType ALMOND_SET = BlockSetType.register(new BlockSetType("almond"));
+    public static final WoodType ALMOND = WoodType.register(new WoodType("novamterram:almond", ALMOND_SET));
+
+    public static final BlockSetType PISTACHIO_SET = BlockSetType.register(new BlockSetType("pistachio"));
+    public static final WoodType PISTACHIO = WoodType.register(new WoodType("novamterram:pistachio", PISTACHIO_SET));
+
     public static final BlockSetType RED_CEDAR_SET = BlockSetType.register(new BlockSetType("red_cedar"));
     public static final WoodType RED_CEDAR = WoodType.register(new WoodType("novamterram:red_cedar", RED_CEDAR_SET));
+
+    public static final BlockSetType MAPLE_SET = BlockSetType.register(new BlockSetType("maple"));
+    public static final WoodType MAPLE = WoodType.register(new WoodType("novamterram:maple", MAPLE_SET));
 
     public static final BlockSetType ASPEN_SET = BlockSetType.register(new BlockSetType("aspen"));
     public static final WoodType ASPEN = WoodType.register(new WoodType("novamterram:aspen", ASPEN_SET));

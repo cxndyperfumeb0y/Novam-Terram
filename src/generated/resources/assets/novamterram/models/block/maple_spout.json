@@ -1,0 +1,106 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#0"
+        },
+        "east": {
+          "texture": "#0"
+        },
+        "north": {
+          "texture": "#0"
+        },
+        "south": {
+          "texture": "#0"
+        },
+        "up": {
+          "texture": "#0"
+        },
+        "west": {
+          "texture": "#0"
+        }
+      },
+      "from": [
+        6,
+        4,
+        13
+      ],
+      "to": [
+        10,
+        11,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#0"
+        },
+        "east": {
+          "texture": "#0"
+        },
+        "north": {
+          "texture": "#0"
+        },
+        "south": {
+          "texture": "#0"
+        },
+        "up": {
+          "texture": "#0"
+        },
+        "west": {
+          "texture": "#0"
+        }
+      },
+      "from": [
+        7,
+        7,
+        9
+      ],
+      "to": [
+        9,
+        9,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#0"
+        },
+        "east": {
+          "texture": "#0"
+        },
+        "north": {
+          "texture": "#0"
+        },
+        "south": {
+          "texture": "#0"
+        },
+        "up": {
+          "texture": "#0"
+        },
+        "west": {
+          "texture": "#0"
+        }
+      },
+      "from": [
+        7,
+        5,
+        9
+      ],
+      "to": [
+        9,
+        7,
+        11
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "novamterram:block/maple_spout",
+    "1": "novamterram:block/maple_sap_drop",
+    "particle": "novamterram:block/maple_spout"
+  }
+}

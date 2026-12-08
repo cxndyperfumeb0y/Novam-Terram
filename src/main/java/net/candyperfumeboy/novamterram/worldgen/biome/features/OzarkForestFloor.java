@@ -55,12 +55,14 @@ public final class OzarkForestFloor {
         float roll = random.nextFloat();
         if (autumn) {
             // fallen leaves and toadstools instead of moss
-            if (roll < 0.45F) {
+            if (roll < 0.30F) {
                 put(level, top, (random.nextBoolean() ? NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET : NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET)
                         .get().defaultBlockState());
-            } else if (roll < 0.60F) {
+            } else if (roll < 0.58F) {
+                put(level, top, Blocks.MOSS_CARPET.defaultBlockState());        // old logs go mossy
+            } else if (roll < 0.70F) {
                 put(level, top, Blocks.BROWN_MUSHROOM.defaultBlockState());
-            } else if (roll < 0.66F) {
+            } else if (roll < 0.75F) {
                 put(level, top, Blocks.RED_MUSHROOM.defaultBlockState());
             }
             return;

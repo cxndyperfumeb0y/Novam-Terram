@@ -112,6 +112,9 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, AutumnalFeatures.Tarn> AUTUMNAL_TARN =
             FEATURES.register("autumnal_tarn", () -> new AutumnalFeatures.Tarn(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, SaffronFeatures.Oasis> SAFFRON_OASIS =
+            FEATURES.register("saffron_oasis", () -> new SaffronFeatures.Oasis(NoneFeatureConfiguration.CODEC));
+
     public static final DeferredHolder<Feature<?>, CanopyVines> CANOPY_VINES =
             FEATURES.register("canopy_vines", () -> new CanopyVines(NoneFeatureConfiguration.CODEC));
 

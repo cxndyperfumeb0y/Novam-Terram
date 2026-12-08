@@ -102,6 +102,7 @@ public class NTBlocks {
     public static final DeferredBlock<Block> YELLOW_AUTUMNAL_PINE_SAPLING = sapling("yellow_autumnal_pine_sapling", NTTreeGrowers.YELLOW_AUTUMNAL_PINE, Blocks.SPRUCE_SAPLING);
     public static final DeferredBlock<Block> ORANGE_AUTUMNAL_LEAF_CARPET = leafCarpet("orange_autumnal_leaf_carpet", MapColor.COLOR_ORANGE);
     public static final DeferredBlock<Block> YELLOW_AUTUMNAL_LEAF_CARPET = leafCarpet("yellow_autumnal_leaf_carpet", MapColor.COLOR_YELLOW);
+    public static final DeferredBlock<Block> MAPLE_LEAF_CARPET = leafCarpet("maple_leaf_carpet", MapColor.COLOR_RED);
 
     // Paulownia
     public static final DeferredBlock<Block> PAULOWNIA_LEAVES = leaves("paulownia_leaves", Blocks.OAK_LEAVES, NTParticles.PAULOWNIA_LEAF);
@@ -127,6 +128,24 @@ public class NTBlocks {
     public static final DeferredBlock<Block> ASTER = flower("aster", MobEffects.REGENERATION, Blocks.DANDELION);
     public static final DeferredBlock<Block> ASTER_PETALS = registerBlock("aster_petals", () -> new PinkPetalsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS)));
     public static final DeferredBlock<Block> TRILLIUM = flower("trillium", MobEffects.REGENERATION, Blocks.DANDELION);
+    /** Saffron crocus: right-click to pick its threads; they grow back. */
+    public static final DeferredBlock<Block> SAFFRON_CROCUS = registerBlock("saffron_crocus",
+            () -> new net.candyperfumeboy.novamterram.block.custom.SaffronCrocusBlock(MobEffects.REGENERATION, 5,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noCollission().instabreak()));
+    /** A fruiting shrub for the Saffron Grove: right-click ripe ones for pomegranates. */
+    public static final DeferredBlock<Block> POMEGRANATE_SHRUB = registerBlock("pomegranate_shrub",
+            () -> new net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
+    public static final DeferredBlock<Block> GOLDENROD = flower("goldenrod", MobEffects.SATURATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> AUTUMN_CROCUS = flower("autumn_crocus", MobEffects.REGENERATION, Blocks.DANDELION);
+    /** A russet fern for the Autumnal Taiga floor (a plain no-collision plant; it is not a stew flower). */
+    public static final DeferredBlock<Block> BRACKEN = flower("bracken", MobEffects.SATURATION, Blocks.FERN);
+    /** A wild edible mushroom. It has its own item (below) so the item can be food. */
+    public static final DeferredBlock<Block> CHANTERELLE = BLOCKS.register("chanterelle",
+            () -> new FlowerBlock(MobEffects.SATURATION, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noCollission().instabreak()));
+    public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> CHANTERELLE_ITEM = NTItems.ITEMS.register("chanterelle",
+            () -> new BlockItem(CHANTERELLE.get(), new Item.Properties().food(
+                    new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).build())));
     public static final DeferredBlock<Block> THISTLE = flower("thistle", MobEffects.REGENERATION, Blocks.DANDELION);
     public static final DeferredBlock<Block> BROMELIAD = flower("bromeliad", MobEffects.REGENERATION, Blocks.DANDELION);
     // No block item: the olive item is what you get from it
@@ -194,13 +213,36 @@ public class NTBlocks {
     public static final NTWoodSet ASPEN = new NTWoodSet("aspen", NTWoodTypes.ASPEN_SET, NTWoodTypes.ASPEN,
             NTTreeGrowers.ASPEN, Blocks.BIRCH_LOG, Blocks.BIRCH_PLANKS, null);
 
+    // Maple extras
+    public static final DeferredBlock<Block> MAPLE_SPOUT = registerBlock("maple_spout",
+            () -> new net.candyperfumeboy.novamterram.block.custom.SpoutBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.COPPER).noOcclusion().randomTicks()));
+    public static final DeferredBlock<Block> MAPLE_SYRUP_BLOCK = registerBlock("maple_syrup_block",
+            () -> new HalfTransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.HONEY_BLOCK)));
+
+    // Gourds for the Autumnal Taiga floor
+    public static final DeferredBlock<Block> WHITE_PUMPKIN = registerBlock("white_pumpkin",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.PUMPKIN).mapColor(MapColor.QUARTZ)));
+    public static final DeferredBlock<Block> STRIPED_SQUASH = registerBlock("striped_squash",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.PUMPKIN).mapColor(MapColor.COLOR_LIGHT_GREEN)));
+
+    /** Maple: red leaves (the red autumn tree), a warm light wood. The Autumnal Taiga's one wood. */
+    public static final NTWoodSet MAPLE = new NTWoodSet("maple", NTWoodTypes.MAPLE_SET, NTWoodTypes.MAPLE,
+            NTTreeGrowers.MAPLE, Blocks.OAK_LOG, Blocks.OAK_PLANKS, NTParticles.RED_LEAF);
+
+    /** Saffron Grove woods: almond (pale pink blossom) and pistachio (olive green, broad and low). */
+    public static final NTWoodSet ALMOND = new NTWoodSet("almond", NTWoodTypes.ALMOND_SET, NTWoodTypes.ALMOND,
+            NTTreeGrowers.ALMOND, Blocks.CHERRY_LOG, Blocks.CHERRY_PLANKS, null);
+    public static final NTWoodSet PISTACHIO = new NTWoodSet("pistachio", NTWoodTypes.PISTACHIO_SET, NTWoodTypes.PISTACHIO,
+            NTTreeGrowers.PISTACHIO, Blocks.ACACIA_LOG, Blocks.ACACIA_PLANKS, null);
+
     public static final NTWoodSet HICKORY = new NTWoodSet("hickory", NTWoodTypes.HICKORY_SET, NTWoodTypes.HICKORY,
             NTTreeGrowers.HICKORY, Blocks.OAK_LOG, Blocks.OAK_PLANKS, null);
     public static final NTWoodSet RED_CEDAR = new NTWoodSet("red_cedar", NTWoodTypes.RED_CEDAR_SET, NTWoodTypes.RED_CEDAR,
             NTTreeGrowers.RED_CEDAR, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS, null);
 
     /** Loop over this to do something for every wood (models, tags, recipes, creative tab...). */
-    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR);
+    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO);
 
     /** A flower-pot version of every sapling, so they can be potted like the vanilla ones. (No items: the pot is the block.) */
     public static final List<DeferredBlock<FlowerPotBlock>> POTTED_SAPLINGS = pottedSaplings();

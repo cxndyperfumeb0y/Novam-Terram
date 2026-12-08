@@ -1,5 +1,14 @@
 {
   "values": {
+    "novamterram:almond": {
+      "chance": 0.3
+    },
+    "novamterram:almond_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:almond_sapling": {
+      "chance": 0.3
+    },
     "novamterram:aspen_leaves": {
       "chance": 0.3
     },
@@ -11,6 +20,9 @@
     },
     "novamterram:aster_petals": {
       "chance": 0.3
+    },
+    "novamterram:autumn_crocus": {
+      "chance": 0.65
     },
     "novamterram:balsa_leaves": {
       "chance": 0.3
@@ -33,14 +45,23 @@
     "novamterram:bluebell_cluster": {
       "chance": 0.3
     },
+    "novamterram:bracken": {
+      "chance": 0.5
+    },
     "novamterram:bromeliad": {
       "chance": 0.65
     },
     "novamterram:cardinal_flower": {
       "chance": 0.65
     },
+    "novamterram:chanterelle": {
+      "chance": 0.65
+    },
     "novamterram:golden_aspen_leaves": {
       "chance": 0.3
+    },
+    "novamterram:goldenrod": {
+      "chance": 0.65
     },
     "novamterram:heather": {
       "chance": 0.65
@@ -49,6 +70,9 @@
       "chance": 0.3
     },
     "novamterram:hickory_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:hickory_nut": {
       "chance": 0.3
     },
     "novamterram:hickory_sapling": {
@@ -67,6 +91,15 @@
       "chance": 0.3
     },
     "novamterram:mahogany_sapling": {
+      "chance": 0.3
+    },
+    "novamterram:maple_leaf_carpet": {
+      "chance": 0.3
+    },
+    "novamterram:maple_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:maple_sapling": {
       "chance": 0.3
     },
     "novamterram:myrtle_leaf_carpet": {
@@ -96,6 +129,21 @@
     "novamterram:paulownia_sapling": {
       "chance": 0.3
     },
+    "novamterram:pistachio": {
+      "chance": 0.3
+    },
+    "novamterram:pistachio_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:pistachio_sapling": {
+      "chance": 0.3
+    },
+    "novamterram:pomegranate": {
+      "chance": 0.5
+    },
+    "novamterram:pomegranate_shrub": {
+      "chance": 0.5
+    },
     "novamterram:purple_bluebell": {
       "chance": 0.65
     },
@@ -123,7 +171,13 @@
     "novamterram:red_myrtle_sapling": {
       "chance": 0.3
     },
+    "novamterram:saffron_crocus": {
+      "chance": 0.65
+    },
     "novamterram:silver_sage": {
+      "chance": 0.65
+    },
+    "novamterram:striped_squash": {
       "chance": 0.65
     },
     "novamterram:teak_leaves": {
@@ -143,6 +197,9 @@
     },
     "novamterram:white_myrtle_sapling": {
       "chance": 0.3
+    },
+    "novamterram:white_pumpkin": {
+      "chance": 0.65
     },
     "novamterram:wild_columbine": {
       "chance": 0.65

@@ -10,25 +10,19 @@
             "entries": [
               {
                 "data": {
+                  "Name": "novamterram:goldenrod"
+                },
+                "weight": 4
+              },
+              {
+                "data": {
+                  "Name": "novamterram:autumn_crocus"
+                },
+                "weight": 3
+              },
+              {
+                "data": {
                   "Name": "minecraft:orange_tulip"
-                },
-                "weight": 2
-              },
-              {
-                "data": {
-                  "Name": "minecraft:white_tulip"
-                },
-                "weight": 1
-              },
-              {
-                "data": {
-                  "Name": "minecraft:cornflower"
-                },
-                "weight": 1
-              },
-              {
-                "data": {
-                  "Name": "minecraft:allium"
                 },
                 "weight": 1
               }

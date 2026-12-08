@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "berries=false": {
+      "model": "novamterram:block/saffron_crocus"
+    },
+    "berries=true": {
+      "model": "novamterram:block/saffron_crocus_picked"
+    }
+  }
+}

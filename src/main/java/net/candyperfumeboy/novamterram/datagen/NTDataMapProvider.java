@@ -84,6 +84,19 @@ public class NTDataMapProvider extends DataMapProvider {
 
         composters.add(NTBlocks.TRILLIUM.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.THISTLE.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.GOLDENROD.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.SAFFRON_CROCUS.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.POMEGRANATE_SHRUB.getId(), new Compostable(0.5F), false);
+        composters.add(NTItems.POMEGRANATE.getId(), new Compostable(0.5F), false);
+        composters.add(NTItems.ALMOND.getId(), new Compostable(0.3F), false);
+        composters.add(NTItems.PISTACHIO.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.CHANTERELLE.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.WHITE_PUMPKIN.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.STRIPED_SQUASH.getId(), new Compostable(0.65F), false);
+        composters.add(NTItems.HICKORY_NUT.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.AUTUMN_CROCUS.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.BRACKEN.getId(), new Compostable(0.5F), false);
+        composters.add(NTBlocks.MAPLE_LEAF_CARPET.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.BROMELIAD.getId(), new Compostable(0.65F), false);
 
         composters.add(NTBlocks.SILVER_SAGE.getId(), new Compostable(0.65F), false);

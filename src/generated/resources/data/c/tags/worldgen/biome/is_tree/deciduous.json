@@ -11,6 +11,18 @@
     {
       "id": "novamterram:myrtle_fields",
       "required": false
+    },
+    {
+      "id": "novamterram:ozark_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:bluebell_woods",
+      "required": false
+    },
+    {
+      "id": "novamterram:gallery_forest",
+      "required": false
     }
   ]
 }

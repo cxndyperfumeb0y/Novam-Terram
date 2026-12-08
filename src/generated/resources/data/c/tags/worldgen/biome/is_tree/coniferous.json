@@ -11,6 +11,10 @@
     {
       "id": "novamterram:cypress_fen",
       "required": false
+    },
+    {
+      "id": "novamterram:ozark_forest",
+      "required": false
     }
   ]
 }

@@ -101,6 +101,8 @@ public class NTItemTagProvider extends ItemTagsProvider {
             this.tag(ItemTags.LOGS_THAT_BURN).add(
                     set.log.asItem(), set.wood.asItem(), set.strippedLog.asItem(), set.strippedWood.asItem());
 
+            this.tag(ItemTags.LOGS).add(
+                    set.log.asItem(), set.wood.asItem(), set.strippedLog.asItem(), set.strippedWood.asItem());
             this.tag(ItemTags.PLANKS).add(set.planks.asItem());
             this.tag(ItemTags.SIGNS).add(set.signItem.get());
             this.tag(ItemTags.HANGING_SIGNS).add(set.hangingSignItem.get());
@@ -114,6 +116,7 @@ public class NTItemTagProvider extends ItemTagsProvider {
         this.tag(ItemTags.DECORATED_POT_INGREDIENTS).add(
                 NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get().asItem(),
                 NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get().asItem(),
+                NTBlocks.MAPLE_LEAF_CARPET.get().asItem(),
                 NTBlocks.PAULOWNIA_LEAF_CARPET.get().asItem(),
                 NTBlocks.MYRTLE_LEAF_CARPET.get().asItem()
         );
@@ -124,7 +127,8 @@ public class NTItemTagProvider extends ItemTagsProvider {
         this.tag(Tags.Items.DYES_PURPLE).add(
                 NTBlocks.LAVENDER.get().asItem(),
                 NTBlocks.LAVENDER_PETALS.get().asItem(),
-                NTBlocks.THISTLE.get().asItem()
+                NTBlocks.THISTLE.get().asItem(),
+                NTBlocks.AUTUMN_CROCUS.get().asItem()
         );
 
         this.tag(Tags.Items.DYES_LIGHT_BLUE).add(
@@ -149,8 +153,9 @@ public class NTItemTagProvider extends ItemTagsProvider {
                 NTBlocks.PAULOWNIA_LEAF_CARPET.get().asItem()
         );
 
-        this.tag(Tags.Items.DYES_ORANGE).add(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get().asItem());
-        this.tag(Tags.Items.DYES_YELLOW).add(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get().asItem());
+        this.tag(Tags.Items.DYES_ORANGE).add(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get().asItem(), NTBlocks.SAFFRON_CROCUS.get().asItem());
+        this.tag(Tags.Items.DYES_YELLOW).add(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get().asItem(), NTBlocks.GOLDENROD.get().asItem());
+        this.tag(Tags.Items.DYES_RED).add(NTBlocks.MAPLE_LEAF_CARPET.get().asItem());
 
         this.tag(Tags.Items.DYES_LIGHT_GRAY).add(NTBlocks.TRILLIUM.get().asItem());
         this.tag(Tags.Items.DYES_RED).add(NTBlocks.BROMELIAD.get().asItem());

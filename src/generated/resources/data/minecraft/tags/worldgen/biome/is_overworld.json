@@ -79,6 +79,10 @@
     {
       "id": "novamterram:caldera_grotto",
       "required": false
+    },
+    {
+      "id": "novamterram:cloud_forest",
+      "required": false
     }
   ]
 }

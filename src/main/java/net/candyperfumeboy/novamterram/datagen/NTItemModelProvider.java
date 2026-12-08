@@ -29,6 +29,18 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.RAW_IOLITE.get()); basicItem(NTItems.IOLITE.get());
         basicItem(NTItems.BEAR_CLAW.get());
         basicItem(NTItems.OLIVE.get());
+        basicItem(NTItems.MAPLE_SYRUP.get());
+        basicItem(NTItems.MAPLE_SAP.get());
+        basicItem(NTItems.SAFFRON_THREADS.get());
+        basicItem(NTItems.SAFFRON_STEW.get());
+        basicItem(NTItems.POMEGRANATE.get());
+        basicItem(NTItems.ALMOND.get());
+        basicItem(NTItems.PISTACHIO.get());
+        withExistingParent("pomegranate_shrub", mcLoc("item/generated")).texture("layer0", modLoc("item/pomegranate_shrub"));
+        basicItem(NTItems.HICKORY_NUT.get());
+        basicItem(NTItems.SAUTEED_CHANTERELLE.get());
+        basicBlockItem(NTBlocks.CHANTERELLE);
+        withExistingParent("maple_spout", mcLoc("item/generated")).texture("layer0", modLoc("item/maple_spout"));
 
         // --- SANDSTONE SETS ---
         // Olivine
@@ -62,11 +74,12 @@ public class NTItemModelProvider extends ItemModelProvider {
         // --- FLORA ---
         saplingItem(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING); saplingItem(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING);
         saplingItem(NTBlocks.PAULOWNIA_SAPLING); saplingItem(NTBlocks.PURPLE_MYRTLE_SAPLING); saplingItem(NTBlocks.WHITE_MYRTLE_SAPLING); saplingItem(NTBlocks.RED_MYRTLE_SAPLING);
-        simpleBlockItemModel(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET); simpleBlockItemModel(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET);
+        simpleBlockItemModel(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET); simpleBlockItemModel(NTBlocks.MAPLE_LEAF_CARPET); simpleBlockItemModel(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET);
         simpleBlockItemModel(NTBlocks.PAULOWNIA_LEAF_CARPET); simpleBlockItemModel(NTBlocks.MYRTLE_LEAF_CARPET);
         simpleBlockItemModel(NTBlocks.OLIVE_LEAVES);
         podzolItem(NTBlocks.BLUE_PODZOL);
         basicBlockItem(NTBlocks.HEATHER); basicBlockItem(NTBlocks.LAVENDER); basicBlockItem(NTBlocks.ASTER); basicBlockItem(NTBlocks.BLUEBELL); basicBlockItem(NTBlocks.PURPLE_BLUEBELL);
+        basicBlockItem(NTBlocks.GOLDENROD); basicBlockItem(NTBlocks.SAFFRON_CROCUS); basicBlockItem(NTBlocks.AUTUMN_CROCUS); basicBlockItem(NTBlocks.BRACKEN);
         basicBlockItem(NTBlocks.THISTLE); basicBlockItem(NTBlocks.TRILLIUM); basicBlockItem(NTBlocks.BROMELIAD);
         basicBlockItem(NTBlocks.HEATHER_PETALS); basicBlockItem(NTBlocks.LAVENDER_PETALS); basicBlockItem(NTBlocks.ASTER_PETALS);
         basicBlockItem(NTBlocks.BLUEBELL_CLUSTER); basicBlockItem(NTBlocks.PURPLE_BLUEBELL_CLUSTER);

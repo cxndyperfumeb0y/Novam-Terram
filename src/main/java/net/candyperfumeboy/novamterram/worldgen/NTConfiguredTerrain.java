@@ -317,6 +317,7 @@ final class NTConfiguredTerrain {
         register(context, OZARK_STUMP, NTFeatures.OZARK_STUMP.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, AUTUMNAL_FALLEN_LOG, NTFeatures.AUTUMNAL_FALLEN_LOG.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, AUTUMNAL_STUMP, NTFeatures.AUTUMNAL_STUMP.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, SAFFRON_OASIS, NTFeatures.SAFFRON_OASIS.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, AUTUMNAL_TARN, NTFeatures.AUTUMNAL_TARN.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, FOREST_ARCH, NTFeatures.FOREST_ARCH.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, FOREST_APIARY, NTFeatures.FOREST_APIARY.get(), NoneFeatureConfiguration.INSTANCE);

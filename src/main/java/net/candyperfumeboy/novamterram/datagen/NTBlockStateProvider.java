@@ -10,6 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
+import java.util.List;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -143,6 +144,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
         leavesBlock(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get());
         saplingBlock(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get());
         leafCarpetBlock(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.ORANGE_AUTUMNAL_LEAVES.get());
+        leafCarpetBlock(NTBlocks.MAPLE_LEAF_CARPET.get(), NTBlocks.MAPLE.leaves.get());
 
         leavesBlock(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
         leavesBlock(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
@@ -172,6 +174,19 @@ public class NTBlockStateProvider extends BlockStateProvider {
         crossBlock(NTBlocks.ASTER.get());
         crossBlock(NTBlocks.TRILLIUM.get());
         crossBlock(NTBlocks.THISTLE.get());
+        crossBlock(NTBlocks.GOLDENROD.get());
+        saffronCrocus(NTBlocks.SAFFRON_CROCUS.get());
+        pomegranateShrub(NTBlocks.POMEGRANATE_SHRUB.get());
+        crossBlock(NTBlocks.CHANTERELLE.get());
+        spoutBlock(NTBlocks.MAPLE_SPOUT.get());
+        simpleBlockWithItem(NTBlocks.MAPLE_SYRUP_BLOCK.get(), models().cubeAll("maple_syrup_block",
+                modLoc("block/maple_syrup_block")).renderType("translucent"));
+        for (var gourd : List.of(NTBlocks.WHITE_PUMPKIN, NTBlocks.STRIPED_SQUASH)) {
+            String gn = gourd.getId().getPath();
+            simpleBlockWithItem(gourd.get(), models().cubeColumn(gn, modLoc("block/" + gn + "_side"), modLoc("block/" + gn + "_top")));
+        }
+        crossBlock(NTBlocks.AUTUMN_CROCUS.get());
+        crossBlock(NTBlocks.BRACKEN.get());
         crossBlock(NTBlocks.BROMELIAD.get());
         crossBlock(NTBlocks.BLUEBELL.get());
         crossBlock(NTBlocks.PURPLE_CONEFLOWER.get());
@@ -366,6 +381,53 @@ public class NTBlockStateProvider extends BlockStateProvider {
             int rotation = (int) state.getValue(PinkPetalsBlock.FACING).toYRot();
             return ConfiguredModel.builder().modelFile(models[amount - 1]).rotationY((rotation + 180) % 360).build();
         });
+    }
+
+    private void saffronCrocus(Block block) {
+        ModelFile bloom = models().cross("saffron_crocus", modLoc("block/saffron_crocus")).renderType("cutout");
+        ModelFile picked = models().cross("saffron_crocus_picked", modLoc("block/saffron_crocus_picked")).renderType("cutout");
+        getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(net.candyperfumeboy.novamterram.block.custom.SaffronCrocusBlock.PICKED) ? picked : bloom).build());
+    }
+
+    private void pomegranateShrub(Block block) {
+        getVariantBuilder(block).forAllStates(state -> {
+            int age = state.getValue(net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock.AGE);
+            return ConfiguredModel.builder().modelFile(models().cross("pomegranate_shrub_stage" + age,
+                    modLoc("block/pomegranate_shrub_stage" + age)).renderType("cutout")).build();
+        });
+    }
+
+    /** The sap spout: built facing north (nozzle towards -z) and turned to its facing; shows a drop when full. */
+    private void spoutBlock(Block block) {
+        ModelFile empty = spoutModel("maple_spout", false);
+        ModelFile full = spoutModel("maple_spout_full", true);
+        getVariantBuilder(block).forAllStates(state -> {
+            int rotation = switch (state.getValue(net.candyperfumeboy.novamterram.block.custom.SpoutBlock.FACING)) {
+                case EAST -> 90;
+                case SOUTH -> 180;
+                case WEST -> 270;
+                default -> 0;
+            };
+            return ConfiguredModel.builder()
+                    .modelFile(state.getValue(net.candyperfumeboy.novamterram.block.custom.SpoutBlock.SAP) == 3 ? full : empty)
+                    .rotationY(rotation).build();
+        });
+    }
+
+    private ModelFile spoutModel(String name, boolean withDrop) {
+        BlockModelBuilder m = models().getBuilder(name)
+                .texture("particle", modLoc("block/maple_spout"))
+                .texture("0", modLoc("block/maple_spout"))
+                .texture("1", modLoc("block/maple_sap_drop"))
+                .renderType("cutout");
+        m.element().from(6, 4, 13).to(10, 11, 16).allFaces((d, f) -> f.texture("#0")).end();   // the plate on the log
+        m.element().from(7, 7, 9).to(9, 9, 13).allFaces((d, f) -> f.texture("#0")).end();      // the pipe
+        m.element().from(7, 5, 9).to(9, 7, 11).allFaces((d, f) -> f.texture("#0")).end();      // the tip, pointing down
+        if (withDrop) {
+            m.element().from(7.5F, 2, 9.5F).to(8.5F, 5, 10.5F).allFaces((d, f) -> f.texture("#1")).end();
+        }
+        return m;
     }
 
     private void crossBlock(Block block) {

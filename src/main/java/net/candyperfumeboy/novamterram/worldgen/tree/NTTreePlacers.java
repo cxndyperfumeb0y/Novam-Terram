@@ -19,6 +19,10 @@ public class NTTreePlacers {
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<CypressTrunkPlacer>> CYPRESS_TRUNK_PLACER =
             TRUNK_PLACERS.register("cypress_trunk_placer", () -> new TrunkPlacerType<>(CypressTrunkPlacer.CODEC));
 
+    // Maples
+    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<MapleTrunkPlacer>> MAPLE_TRUNK_PLACER =
+            TRUNK_PLACERS.register("maple_trunk_placer", () -> new TrunkPlacerType<>(MapleTrunkPlacer.CODEC));
+
     // The mega autumn trees
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<AutumnMegaTrunkPlacer>> AUTUMN_MEGA_TRUNK_PLACER =
             TRUNK_PLACERS.register("autumn_mega_trunk_placer", () -> new TrunkPlacerType<>(AutumnMegaTrunkPlacer.CODEC));

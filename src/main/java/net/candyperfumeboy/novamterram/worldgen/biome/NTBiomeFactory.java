@@ -145,25 +145,22 @@ public class NTBiomeFactory {
         // Still tarns in the hollows between the ridges
         add(gen, Decoration.LAKES, NTPlacedFeatures.AUTUMNAL_TARN_PLACED);
 
-        // Forest floor: rotting timber, leaf drifts, toadstools, brambles
+        // Kept light on purpose: a few trees, a tidy floor, no particles
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.AUTUMNAL_FALLEN_LOG_PLACED,
                 NTPlacedFeatures.AUTUMNAL_STUMP_PLACED,
-                NTPlacedFeatures.AUTUMNAL_LARGE_FERN,
                 NTPlacedFeatures.AUTUMNAL_DEAD_BUSH,
                 NTPlacedFeatures.AUTUMNAL_VEGETATION_PLACED,
-                // trees: maples are the canopy, a few giant elders, pines only as a minority
-                NTPlacedFeatures.ELDER_MAPLE_PLACED,
+                // trees: maples are the canopy, pines a minority, and one rare red giant
+                NTPlacedFeatures.RED_MEGA_PLACED,
                 NTPlacedFeatures.MAPLE_PLACED,
-                NTPlacedFeatures.AUTUMNAL_PINE_PLACED,
                 NTPlacedFeatures.SMALL_PINE_PLACED,
                 // ground cover
                 NTPlacedFeatures.AUTUMNAL_LEAF_PILE_PLACED,
-                NTPlacedFeatures.AUTUMNAL_LEAF_DRIFT_PLACED,
                 NTPlacedFeatures.MUSHROOM_PATCH_PLACED,
                 NTPlacedFeatures.AUTUMNAL_BRAMBLES_PLACED,
+                NTPlacedFeatures.CHANTERELLE_PLACED,
                 NTPlacedFeatures.AUTUMNAL_FLOWERS_PLACED,
-                NTPlacedFeatures.PUMPKIN_CLUSTER_PLACED,
                 NTPlacedFeatures.AUTUMNAL_BOULDER_PLACED,
                 NTPlacedFeatures.AUTUMNAL_PUMPKIN_PLACED);
 
@@ -172,10 +169,9 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 5, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 4, 2, 3);
 
-        // Amber haze, a pale smoky sky, golden-olive grass and burnt-orange foliage; leaves drift through the air
+        // Amber haze, a pale smoky sky, golden-olive grass and burnt-orange foliage;
         return biome(climate(true, 0.3f, 0.4f),
                 colors(0x5E8E8A, 0x24312C, 0xE3CBA2, 0xC9B795, 0xB59A3A, 0xC97A22)
-                        .ambientParticle(new AmbientParticleSettings(NTParticles.ORANGE_LEAF.get(), 0.006f))
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_OLD_GROWTH_TAIGA)), spawns, gen);
     }
 
@@ -212,16 +208,32 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
-        add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.GOLDEN_ASPEN_PLACED_KEY);
-        add(gen, Decoration.LAKES, MiscOverworldPlacements.SPRING_WATER);
-        add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.SAFFRON_VEGETATION_PLACED);
+        // Warm, dry, golden steppe: rolling terraced hills, crocus fields, hardy wildflowers and loose groves
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.SAFFRON_BOULDER_PLACED);
+        add(gen, Decoration.LAKES, MiscOverworldPlacements.SPRING_WATER, NTPlacedFeatures.SAFFRON_OASIS_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.GOLDEN_ASPEN_PLACED_KEY,
+                NTPlacedFeatures.SAFFRON_ALMOND_PLACED,
+                NTPlacedFeatures.SAFFRON_PISTACHIO_PLACED,
+                NTPlacedFeatures.SAFFRON_POMEGRANATE_PLACED,
+                NTPlacedFeatures.SAFFRON_CYPRESS_PLACED,
+                NTPlacedFeatures.SAFFRON_OLIVE_PLACED,
+                NTPlacedFeatures.SAFFRON_VEGETATION_PLACED,
+                NTPlacedFeatures.SAFFRON_CROCUS_FIELD_PLACED,
+                NTPlacedFeatures.SAFFRON_FLOWERS_PLACED);
 
-        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 25, 3, 6);
-        spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 40, 2, 4);
-        spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 10, 1, 3);
+        // Steppe animals: wild herds and a few predators (not bears and parrots: this is open dry country)
+        spawn(spawns, MobCategory.CREATURE, EntityType.SHEEP, 12, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 8, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.DONKEY, 6, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.GOAT, 5, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 8, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.DESERT_FOX.get(), 6, 1, 3);
 
-        return biome(climate(true, 0.9f, 0.8f),
-                colors(0x61A2B1, 0x1B262E, 0xEEDC82, 0x77ADFF, 0xBDB926, 0x9AD331)
+        // A golden dusty haze, a pale warm sky, dry gold-olive grass and foliage
+        return biome(climate(true, 0.85f, 0.25f),
+                colors(0x4FA3B5, 0x1D3B44, 0xF0DCA8, 0x8DB6E6, 0xC4B456, 0xA6A83E)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_FOREST)),
                 spawns, gen);
     }
@@ -651,11 +663,10 @@ public class NTBiomeFactory {
 
         // Mossy boulders; then creeks, the oak and hickory woods with pine on the ridges, and the forest floor.
         // (Only this biome's own placed features here, so there is no feature-order clash with other biomes.)
-        // Ground first: sinkholes dug, limestone bluffs and springs built, then the trees and plants go on top.
+        // Ground first: sinkholes dug and springs built, then the trees and plants go on top.
         add(gen, Decoration.LOCAL_MODIFICATIONS,
                 MiscOverworldPlacements.FOREST_ROCK,
                 NTPlacedFeatures.OZARK_SINKHOLE_PLACED,
-                NTPlacedFeatures.OZARK_OUTCROP_PLACED,
                 NTPlacedFeatures.OZARK_SPRING_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.OZARK_STREAM_PLACED,

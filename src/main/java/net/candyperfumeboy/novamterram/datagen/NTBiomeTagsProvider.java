@@ -84,7 +84,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.SAFFRON_GROVE.location())
                 .addOptional(NTBiomes.AMBER_SANDS.location())
                 .addOptional(NTBiomes.FUNGAL_REACH.location())
-                .addOptional(NTBiomes.CALDERA_GROTTO.location());
+                .addOptional(NTBiomes.CALDERA_GROTTO.location())
+                .addOptional(NTBiomes.CLOUD_FOREST.location());
 
         // Required when adding to BiomeTags.IS_OVERWORLD — prevents strongholds
         // from under-generating in worlds heavy with NT biomes.
@@ -193,7 +194,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.IS_HILL)
                 .addOptional(NTBiomes.ROYAL_FOREST.location())    // rolling forest terrain
                 .addOptional(NTBiomes.HEATH.location())           // open rolling upland
-                .addOptional(NTBiomes.MAQUIS.location());         // scrubby Mediterranean hills
+                .addOptional(NTBiomes.MAQUIS.location())          // scrubby Mediterranean hills
+                .addOptional(NTBiomes.OZARK_FOREST.location());   // the Ozark highlands
 
         // --- Mountain-class ---
         this.tag(BiomeTags.IS_MOUNTAIN)
@@ -282,9 +284,9 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.CALDERA_GROTTO.location()); // geothermal moisture
 
         // Dry (low downfall, arid or mediterranean)
-        // SAFFRON_GROVE removed — its downfall(0.8f) makes it very wet despite
-        // the warm name. MAQUIS and AMBER_SANDS are genuinely dry.
+        // The Saffron Grove is a dry steppe now (downfall 0.25), so it counts as dry again.
         this.tag(Tags.Biomes.IS_DRY_OVERWORLD)
+                .addOptional(NTBiomes.SAFFRON_GROVE.location())
                 .addOptional(NTBiomes.MAQUIS.location())
                 .addOptional(NTBiomes.AMBER_SANDS.location());
 
@@ -316,13 +318,17 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(Tags.Biomes.IS_CONIFEROUS_TREE)
                 .addOptional(NTBiomes.BLUE_GROVE.location())
                 .addOptional(NTBiomes.AUTUMNAL_TAIGA.location())
-                .addOptional(NTBiomes.CYPRESS_FEN.location());
+                .addOptional(NTBiomes.CYPRESS_FEN.location())
+                .addOptional(NTBiomes.OZARK_FOREST.location());   // shortleaf pine and red cedar
 
         // Deciduous (oak/birch/broad-leaf dominant)
         this.tag(Tags.Biomes.IS_DECIDUOUS_TREE)
                 .addOptional(NTBiomes.ROYAL_FOREST.location())
                 .addOptional(NTBiomes.AUTUMNAL_TAIGA.location()) // mixed
-                .addOptional(NTBiomes.MYRTLE_FIELDS.location());
+                .addOptional(NTBiomes.MYRTLE_FIELDS.location())
+                .addOptional(NTBiomes.OZARK_FOREST.location())   // oak and hickory
+                .addOptional(NTBiomes.BLUEBELL_WOODS.location())
+                .addOptional(NTBiomes.GALLERY_FOREST.location());
 
         // Jungle trees (large, tropical)
         this.tag(Tags.Biomes.IS_JUNGLE_TREE)

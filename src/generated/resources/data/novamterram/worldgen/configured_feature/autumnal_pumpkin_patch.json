@@ -12,7 +12,19 @@
                 "data": {
                   "Name": "minecraft:pumpkin"
                 },
-                "weight": 10
+                "weight": 6
+              },
+              {
+                "data": {
+                  "Name": "novamterram:white_pumpkin"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "novamterram:striped_squash"
+                },
+                "weight": 3
               },
               {
                 "data": {

@@ -145,6 +145,16 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get());
                         output.accept(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get());
                         output.accept(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get());
+                        output.accept(NTBlocks.MAPLE_LEAF_CARPET.get());
+                        output.accept(NTItems.MAPLE_SYRUP.get());
+                        output.accept(NTItems.MAPLE_SAP.get());
+                        output.accept(NTBlocks.MAPLE_SPOUT.get());
+                        output.accept(NTBlocks.MAPLE_SYRUP_BLOCK.get());
+                        output.accept(NTBlocks.CHANTERELLE_ITEM.get());
+                        output.accept(NTItems.SAUTEED_CHANTERELLE.get());
+                        output.accept(NTItems.HICKORY_NUT.get());
+                        output.accept(NTBlocks.WHITE_PUMPKIN.get());
+                        output.accept(NTBlocks.STRIPED_SQUASH.get());
 
                         output.accept(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
                         output.accept(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
@@ -175,6 +185,16 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.ASTER_PETALS.get());
                         output.accept(NTBlocks.TRILLIUM.get());
                         output.accept(NTBlocks.THISTLE.get());
+                        output.accept(NTBlocks.GOLDENROD.get());
+                        output.accept(NTBlocks.SAFFRON_CROCUS.get());
+                        output.accept(NTItems.SAFFRON_THREADS.get());
+                        output.accept(NTItems.SAFFRON_STEW.get());
+                        output.accept(NTBlocks.POMEGRANATE_SHRUB.get());
+                        output.accept(NTItems.POMEGRANATE.get());
+                        output.accept(NTItems.ALMOND.get());
+                        output.accept(NTItems.PISTACHIO.get());
+                        output.accept(NTBlocks.AUTUMN_CROCUS.get());
+                        output.accept(NTBlocks.BRACKEN.get());
                         output.accept(NTBlocks.BROMELIAD.get());
                         output.accept(NTBlocks.SILVER_SAGE.get());
                         output.accept(NTBlocks.IRIS.get());

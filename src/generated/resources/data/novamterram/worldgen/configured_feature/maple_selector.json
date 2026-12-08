@@ -11,7 +11,19 @@
         "placement": []
       },
       {
+        "feature": "novamterram:orange_maple_tree",
+        "placement": []
+      },
+      {
         "feature": "novamterram:yellow_maple_tree",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:yellow_maple_tree",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:red_maple_tree",
         "placement": []
       }
     ]

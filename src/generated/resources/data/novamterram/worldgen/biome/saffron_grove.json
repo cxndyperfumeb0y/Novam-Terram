@@ -6,30 +6,32 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 0.8,
+  "downfall": 0.25,
   "effects": {
-    "fog_color": 15654018,
-    "foliage_color": 10146609,
-    "grass_color": 12433702,
+    "fog_color": 15785128,
+    "foliage_color": 10922046,
+    "grass_color": 12891222,
     "music": {
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
       "sound": "minecraft:music.overworld.forest"
     },
-    "sky_color": 7843327,
-    "water_color": 6398641,
-    "water_fog_color": 1779246
+    "sky_color": 9287398,
+    "water_color": 5219253,
+    "water_fog_color": 1915716
   },
   "features": [
     [],
     [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface",
-      "minecraft:spring_water"
+      "minecraft:spring_water",
+      "novamterram:saffron_oasis_placed"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "novamterram:saffron_boulder_placed"
     ],
     [
       "minecraft:monster_room",
@@ -73,7 +75,14 @@
     [
       "minecraft:glow_lichen",
       "novamterram:golden_aspen_placed",
-      "novamterram:saffron_vegetation_placed"
+      "novamterram:saffron_almond_placed",
+      "novamterram:saffron_pistachio_placed",
+      "novamterram:saffron_pomegranate_placed",
+      "novamterram:saffron_cypress_placed",
+      "novamterram:saffron_olive_placed",
+      "novamterram:saffron_vegetation_placed",
+      "novamterram:saffron_crocus_field_placed",
+      "novamterram:saffron_flowers_placed"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -117,22 +126,46 @@
         "weight": 8
       },
       {
-        "type": "novamterram:brown_bear",
-        "maxCount": 6,
-        "minCount": 3,
-        "weight": 25
-      },
-      {
-        "type": "minecraft:parrot",
+        "type": "minecraft:sheep",
         "maxCount": 4,
         "minCount": 2,
-        "weight": 40
+        "weight": 12
       },
       {
-        "type": "minecraft:ocelot",
+        "type": "minecraft:horse",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 8
+      },
+      {
+        "type": "minecraft:donkey",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 6
+      },
+      {
+        "type": "minecraft:goat",
         "maxCount": 3,
         "minCount": 1,
-        "weight": 10
+        "weight": 5
+      },
+      {
+        "type": "minecraft:rabbit",
+        "maxCount": 3,
+        "minCount": 2,
+        "weight": 8
+      },
+      {
+        "type": "novamterram:faun",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 8
+      },
+      {
+        "type": "novamterram:desert_fox",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 6
       }
     ],
     "misc": [],
@@ -197,5 +230,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.9
+  "temperature": 0.85
 }

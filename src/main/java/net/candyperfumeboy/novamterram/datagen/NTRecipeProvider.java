@@ -11,6 +11,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -46,6 +47,50 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         flowerToDye(recipeOutput, NTBlocks.ASTER_PETALS, Items.WHITE_DYE, "aster_petals");
         flowerToDye(recipeOutput, NTBlocks.TRILLIUM, Items.LIGHT_GRAY_DYE, "trillium");
         flowerToDye(recipeOutput, NTBlocks.THISTLE, Items.PURPLE_DYE, "thistle");
+        // Sap tapping: the spout is copper and sticks; sap is cooked down into syrup
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, NTBlocks.MAPLE_SPOUT.get(), 2)
+                .pattern("CC")
+                .pattern("SS")
+                .define('C', Items.COPPER_INGOT)
+                .define('S', Items.STICK)
+                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
+                .save(recipeOutput);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(NTItems.MAPLE_SAP.get()), RecipeCategory.FOOD, NTItems.MAPLE_SYRUP.get(), 0.1F, 300)
+                .unlockedBy("has_maple_sap", has(NTItems.MAPLE_SAP.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":maple_syrup_from_smelting");
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(NTItems.MAPLE_SAP.get()), RecipeCategory.FOOD, NTItems.MAPLE_SYRUP.get(), 0.1F, 600)
+                .unlockedBy("has_maple_sap", has(NTItems.MAPLE_SAP.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":maple_syrup_from_campfire");
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(NTBlocks.CHANTERELLE_ITEM.get()), RecipeCategory.FOOD, NTItems.SAUTEED_CHANTERELLE.get(), 0.2F, 200)
+                .unlockedBy("has_chanterelle", has(NTBlocks.CHANTERELLE_ITEM.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":sauteed_chanterelle_from_smelting");
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(NTBlocks.CHANTERELLE_ITEM.get()), RecipeCategory.FOOD, NTItems.SAUTEED_CHANTERELLE.get(), 0.2F, 100)
+                .unlockedBy("has_chanterelle", has(NTBlocks.CHANTERELLE_ITEM.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":sauteed_chanterelle_from_smoking");
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(NTBlocks.CHANTERELLE_ITEM.get()), RecipeCategory.FOOD, NTItems.SAUTEED_CHANTERELLE.get(), 0.2F, 600)
+                .unlockedBy("has_chanterelle", has(NTBlocks.CHANTERELLE_ITEM.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":sauteed_chanterelle_from_campfire");
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, NTBlocks.MAPLE_SYRUP_BLOCK.get())
+                .pattern("SS")
+                .pattern("SS")
+                .define('S', NTItems.MAPLE_SYRUP.get())
+                .unlockedBy("has_maple_syrup", has(NTItems.MAPLE_SYRUP.get()))
+                .save(recipeOutput);
+        flowerToDye(recipeOutput, NTBlocks.GOLDENROD, Items.YELLOW_DYE, "goldenrod");
+        flowerToDye(recipeOutput, NTBlocks.SAFFRON_CROCUS, Items.ORANGE_DYE, "saffron_crocus");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.ORANGE_DYE, 2)
+                .requires(NTItems.SAFFRON_THREADS.get())
+                .unlockedBy("has_saffron_threads", has(NTItems.SAFFRON_THREADS.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":orange_dye_from_saffron_threads");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.SAFFRON_STEW.get())
+                .requires(Items.BOWL)
+                .requires(NTItems.SAFFRON_THREADS.get(), 2)
+                .requires(Items.BAKED_POTATO)
+                .requires(Items.COOKED_MUTTON)
+                .unlockedBy("has_saffron_threads", has(NTItems.SAFFRON_THREADS.get()))
+                .save(recipeOutput);
+        flowerToDye(recipeOutput, NTBlocks.AUTUMN_CROCUS, Items.PURPLE_DYE, "autumn_crocus");
+        flowerToDye(recipeOutput, NTBlocks.MAPLE_LEAF_CARPET, Items.RED_DYE, "maple_carpet");
         flowerToDye(recipeOutput, NTBlocks.BROMELIAD, Items.RED_DYE, "bromeliad");
         flowerToDye(recipeOutput, NTBlocks.SILVER_SAGE, Items.LIGHT_GRAY_DYE, "silver_sage");
         flowerToDye(recipeOutput, NTBlocks.BLEEDING_HEART, Items.PINK_DYE, "bleeding_heart");
@@ -68,6 +113,7 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         flowerToDye(recipeOutput, NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET, Items.YELLOW_DYE, "yellow_autumnal_carpet");
 
         leafCarpetRecipe(recipeOutput, NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET, NTBlocks.ORANGE_AUTUMNAL_LEAVES);
+        leafCarpetRecipe(recipeOutput, NTBlocks.MAPLE_LEAF_CARPET, NTBlocks.MAPLE.leaves);
         leafCarpetRecipe(recipeOutput, NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET, NTBlocks.YELLOW_AUTUMNAL_LEAVES);
         leafCarpetRecipe(recipeOutput, NTBlocks.PAULOWNIA_LEAF_CARPET, NTBlocks.PAULOWNIA_LEAVES);
         leafCarpetRecipe(recipeOutput, NTBlocks.MYRTLE_LEAF_CARPET, NTBlocks.WHITE_MYRTLE_LEAVES);
@@ -375,7 +421,7 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .save(recipeOutput, NovamTerram.MOD_ID + ":" + getItemName(dye) + "_from_" + name);
     }
 
-    private void leafCarpetRecipe(RecipeOutput recipeOutput, DeferredHolder<Block, Block> carpet, DeferredHolder<Block, Block> leaves) {
+    private void leafCarpetRecipe(RecipeOutput recipeOutput, DeferredHolder<Block, Block> carpet, DeferredHolder<Block, ? extends Block> leaves) {
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, carpet.get(), 3)
                 .pattern("LL")
                 .define('L', leaves.get())

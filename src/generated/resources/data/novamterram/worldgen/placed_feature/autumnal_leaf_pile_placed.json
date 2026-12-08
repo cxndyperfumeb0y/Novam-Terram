@@ -23,7 +23,8 @@
         "type": "minecraft:matching_blocks",
         "blocks": [
           "novamterram:orange_autumnal_leaves",
-          "novamterram:yellow_autumnal_leaves"
+          "novamterram:yellow_autumnal_leaves",
+          "novamterram:maple_leaves"
         ]
       }
     },

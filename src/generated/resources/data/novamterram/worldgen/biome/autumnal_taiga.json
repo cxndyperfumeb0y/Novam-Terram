@@ -17,12 +17,6 @@
       "replace_current_music": true,
       "sound": "minecraft:music.overworld.old_growth_taiga"
     },
-    "particle": {
-      "options": {
-        "type": "novamterram:orange_leaf"
-      },
-      "probability": 0.006
-    },
     "sky_color": 13219733,
     "water_color": 6196874,
     "water_fog_color": 2371884
@@ -80,19 +74,16 @@
       "minecraft:glow_lichen",
       "novamterram:autumnal_fallen_log_placed",
       "novamterram:autumnal_stump_placed",
-      "novamterram:autumnal_large_fern",
       "novamterram:autumnal_dead_bush",
       "novamterram:autumnal_vegetation_placed",
-      "novamterram:elder_maple_placed",
+      "novamterram:red_mega_placed",
       "novamterram:maple_placed",
-      "novamterram:autumnal_pine_placed",
       "novamterram:small_autumnal_pine_placed",
       "novamterram:autumnal_leaf_pile_placed",
-      "novamterram:autumnal_leaf_drift_placed",
       "novamterram:mushroom_patch_placed",
       "novamterram:autumnal_brambles_placed",
+      "novamterram:chanterelle_placed",
       "novamterram:autumnal_flowers_placed",
-      "novamterram:pumpkin_cluster_placed",
       "novamterram:autumnal_boulder_placed",
       "novamterram:autumnal_pumpkin_placed"
     ],

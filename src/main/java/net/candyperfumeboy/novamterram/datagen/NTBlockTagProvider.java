@@ -141,16 +141,17 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(Tags.Blocks.STORAGE_BLOCKS).add(NTBlocks.OPAL_BLOCK.get(), NTBlocks.IOLITE_BLOCK.get(), NTBlocks.KYANITE_BLOCK.get(), NTBlocks.JADEITE_BLOCK.get(), NTBlocks.RHODOCHROSITE_BLOCK.get(), NTBlocks.LIGNITE_BLOCK.get());
 
         // --- FLORA ---
-        tag(BlockTags.SMALL_FLOWERS).add(NTBlocks.HEATHER.get(), NTBlocks.PURPLE_BLUEBELL.get(), NTBlocks.BLUEBELL.get(), NTBlocks.LAVENDER.get(), NTBlocks.ASTER.get(), NTBlocks.THISTLE.get(), NTBlocks.BROMELIAD.get(), NTBlocks.TRILLIUM.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.PURPLE_CONEFLOWER.get(), NTBlocks.WILD_COLUMBINE.get(), NTBlocks.CARDINAL_FLOWER.get());
+        tag(BlockTags.SMALL_FLOWERS).add(NTBlocks.HEATHER.get(), NTBlocks.PURPLE_BLUEBELL.get(), NTBlocks.BLUEBELL.get(), NTBlocks.LAVENDER.get(), NTBlocks.ASTER.get(), NTBlocks.THISTLE.get(), NTBlocks.GOLDENROD.get(), NTBlocks.AUTUMN_CROCUS.get(), NTBlocks.SAFFRON_CROCUS.get(), NTBlocks.BROMELIAD.get(), NTBlocks.TRILLIUM.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.PURPLE_CONEFLOWER.get(), NTBlocks.WILD_COLUMBINE.get(), NTBlocks.CARDINAL_FLOWER.get());
         tag(BlockTags.TALL_FLOWERS).add(NTBlocks.IRIS.get());
         // Same tags vanilla gives pink petals: bees like them, trees can grow through them
         for (var tag : List.of(BlockTags.FLOWERS, BlockTags.SWORD_EFFICIENT, BlockTags.INSIDE_STEP_SOUND_BLOCKS,
                 BlockTags.REPLACEABLE_BY_TREES, BlockTags.MINEABLE_WITH_HOE)) {
             tag(tag).add(NTBlocks.BLUEBELL_CLUSTER.get(), NTBlocks.PURPLE_BLUEBELL_CLUSTER.get());
         }
+        tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.MAPLE_SPOUT.get(), NTBlocks.WHITE_PUMPKIN.get(), NTBlocks.STRIPED_SQUASH.get());
         tag(BlockTags.SAPLINGS).add(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get(), NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get(), NTBlocks.PAULOWNIA_SAPLING.get(), NTBlocks.WHITE_MYRTLE_SAPLING.get(), NTBlocks.RED_MYRTLE_SAPLING.get(), NTBlocks.PURPLE_MYRTLE_SAPLING.get());
         tag(BlockTags.LEAVES).add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), NTBlocks.GOLDEN_ASPEN_LEAVES.get(), NTBlocks.PAULOWNIA_LEAVES.get(), NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.RED_MYRTLE_LEAVES.get(), NTBlocks.PURPLE_MYRTLE_LEAVES.get(), NTBlocks.OLIVE_LEAVES.get());
-        tag(BlockTags.REPLACEABLE).add(NTBlocks.HEATHER_PETALS.get(), NTBlocks.LAVENDER_PETALS.get(), NTBlocks.ASTER_PETALS.get(), NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.PAULOWNIA_LEAF_CARPET.get(), NTBlocks.MYRTLE_LEAF_CARPET.get(), NTBlocks.OLIVE_HANGING.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.IRIS.get());
+        tag(BlockTags.REPLACEABLE).add(NTBlocks.HEATHER_PETALS.get(), NTBlocks.LAVENDER_PETALS.get(), NTBlocks.ASTER_PETALS.get(), NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.MAPLE_LEAF_CARPET.get(), NTBlocks.BRACKEN.get(), NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.PAULOWNIA_LEAF_CARPET.get(), NTBlocks.MYRTLE_LEAF_CARPET.get(), NTBlocks.OLIVE_HANGING.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.IRIS.get());
 
         for (var pot : NTBlocks.POTTED_SAPLINGS) {
             tag(BlockTags.FLOWER_POTS).add(pot.get());
@@ -160,6 +161,15 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         for (NTWoodSet set : NTBlocks.WOOD_SETS) {
             tag(BlockTags.MINEABLE_WITH_AXE).add(set.log.get(), set.wood.get(), set.strippedLog.get(), set.strippedWood.get(), set.planks.get(), set.stairs.get(), set.slab.get(), set.fence.get(), set.fenceGate.get(), set.door.get(), set.trapdoor.get(), set.pressurePlate.get(), set.button.get(), set.sign.get(), set.wallSign.get(), set.hangingSign.get(), set.wallHangingSign.get());
             tag(BlockTags.LOGS_THAT_BURN).add(set.log.get(), set.wood.get(), set.strippedLog.get(), set.strippedWood.get());
+            // IMPORTANT: "logs" is what leaves look for when they work out whether they are attached to a tree.
+            // Without it, every leaf of these woods decays on its own.
+            tag(BlockTags.LOGS).add(set.log.get(), set.wood.get(), set.strippedLog.get(), set.strippedWood.get());
+            tag(BlockTags.OVERWORLD_NATURAL_LOGS).add(set.log.get());
+            // vanilla puts the wooden stairs and slabs inside the general stairs and slabs tags too
+            tag(BlockTags.STAIRS).add(set.stairs.get());
+            tag(BlockTags.SLABS).add(set.slab.get());
+            tag(BlockTags.ALL_SIGNS).add(set.sign.get(), set.wallSign.get());
+            tag(BlockTags.ALL_HANGING_SIGNS).add(set.hangingSign.get(), set.wallHangingSign.get());
             tag(BlockTags.PLANKS).add(set.planks.get());
             tag(BlockTags.SAPLINGS).add(set.sapling.get());
             tag(BlockTags.LEAVES).add(set.leaves.get());

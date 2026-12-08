@@ -11,6 +11,10 @@
     {
       "id": "novamterram:maquis",
       "required": false
+    },
+    {
+      "id": "novamterram:ozark_forest",
+      "required": false
     }
   ]
 }

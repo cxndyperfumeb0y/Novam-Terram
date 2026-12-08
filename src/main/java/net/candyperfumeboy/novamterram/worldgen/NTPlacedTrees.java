@@ -125,6 +125,17 @@ final class NTPlacedTrees {
                         SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
                         spaced(), clearOfCanopy(), BiomeFilter.biome()));
 
+        // Saffron Grove groves: slim cypress columns and old olives, in loose stands rather than scattered singly
+        register(context, SAFFRON_CYPRESS_PLACED, configured.getOrThrow(NTConfiguredFeatures.CYPRESS_TREE_CONFIGURED),
+                spacedDryGround(NoiseThresholdCountPlacement.of(0.0D, 0, 1)));
+        register(context, SAFFRON_OLIVE_PLACED, configured.getOrThrow(NTConfiguredFeatures.OLIVE_TREE_KEY),
+                spacedDryGround(NoiseThresholdCountPlacement.of(-0.2D, 0, 1)));
+
+        register(context, SAFFRON_ALMOND_PLACED, configured.getOrThrow(NTConfiguredFeatures.ALMOND_TREE_KEY),
+                spacedDryGround(NoiseThresholdCountPlacement.of(0.1D, 0, 2)));
+        register(context, SAFFRON_PISTACHIO_PLACED, configured.getOrThrow(NTConfiguredFeatures.PISTACHIO_TREE_KEY),
+                spacedDryGround(NoiseThresholdCountPlacement.of(-0.1D, 0, 1)));
+
         register(context, MIRROR_MIRE_TREES, configured.getOrThrow(NTConfiguredFeatures.MIRROR_MIRE_TREE_SELECTOR),
                 List.of(RarityFilter.onAverageOnceEvery(8), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
@@ -149,9 +160,10 @@ final class NTPlacedTrees {
 
         // Maples are the main canopy now; the old pines are thinned out to a minority
         register(context, MAPLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MAPLE_SELECTOR),
-                spacedDryGround(PlacementUtils.countExtra(4, 0.25f, 2)));
-        register(context, ELDER_MAPLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.ELDER_MAPLE_TREE),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(14)));
+                spacedDryGround(PlacementUtils.countExtra(3, 0.2f, 1)));
+        // The giant red tree: roughly one every 40 chunks
+        register(context, RED_MEGA_PLACED, configured.getOrThrow(NTConfiguredFeatures.RED_MEGA_TREE),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(40)));
 
         register(context, SMALL_PINE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SMALL_PINE_SELECTOR),
                 List.of(

@@ -149,6 +149,7 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get());
         dropSelf(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
         dropSelf(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get());
+        dropSelf(NTBlocks.MAPLE_LEAF_CARPET.get());
         dropSelf(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get());
         add(NTBlocks.PAULOWNIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.PAULOWNIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(NTBlocks.PAULOWNIA_SAPLING.get());
@@ -176,6 +177,16 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.LAVENDER.get());
         dropSelf(NTBlocks.ASTER.get());
         dropSelf(NTBlocks.THISTLE.get());
+        dropSelf(NTBlocks.GOLDENROD.get());
+        dropSelf(NTBlocks.SAFFRON_CROCUS.get());
+        dropSelf(NTBlocks.POMEGRANATE_SHRUB.get());
+        dropSelf(NTBlocks.CHANTERELLE.get());
+        dropSelf(NTBlocks.MAPLE_SPOUT.get());
+        dropSelf(NTBlocks.MAPLE_SYRUP_BLOCK.get());
+        dropSelf(NTBlocks.WHITE_PUMPKIN.get());
+        dropSelf(NTBlocks.STRIPED_SQUASH.get());
+        dropSelf(NTBlocks.AUTUMN_CROCUS.get());
+        dropSelf(NTBlocks.BRACKEN.get());
         dropSelf(NTBlocks.TRILLIUM.get());
         dropSelf(NTBlocks.BROMELIAD.get());
         dropSelf(NTBlocks.BLUEBELL.get());

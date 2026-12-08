@@ -207,7 +207,11 @@ public class NTSurfaceRules {
                                         forBiome(NTBiomes.CALDERA_GROTTO, BASALT),
                                         forBiome(NTBiomes.ROYAL_FOREST, MOSSY_COBBLE),
                                         forBiome(NTBiomes.OZARK_FOREST, LIMESTONE),
-                                        forBiome(NTBiomes.AUTUMNAL_TAIGA, ANDESITE),
+                                        forBiome(NTBiomes.SAFFRON_GROVE, sequence(
+                                                when(noise(Noises.SURFACE, 0.1), ORANGE_TERRACOTTA),
+                                                when(noise(Noises.PATCH, 0.0), TERRACOTTA),
+                                                BROWN_TERRACOTTA)),
+                                        forBiome(NTBiomes.AUTUMNAL_TAIGA, sequence(when(noise(Noises.GRAVEL, 0.25), STONE), ANDESITE)),
                                         // Every other Novam Terram biome. (This used to be a bare STONE, which also
                                         // turned steep ground in vanilla biomes to stone.)
                                         when(anyNovamTerramBiome(), STONE)))));
@@ -246,6 +250,9 @@ public class NTSurfaceRules {
     // ---- Autumnal Taiga: podzol and coarse dirt break up the grass ----------------------------
     private static RuleSource autumnalTaiga() {
         return landSurface(sequence(
+                when(noise(Noises.NETHERRACK, 0.55), sequence(          // bare stony patches on the ridges
+                        when(noise(Noises.GRAVEL, 0.2), GRAVEL),
+                        ANDESITE)),
                 when(noise(Noises.PATCH, 0.62), ROOTED_DIRT),         // gnarled root-knotted ground
                 when(noise(Noises.SURFACE, 0.05), PODZOL),            // thick leaf-litter podzol
                 when(noise(Noises.PATCH, 0.25), COARSE_DIRT),
@@ -342,8 +349,9 @@ public class NTSurfaceRules {
     // ---- Saffron Grove: patches of saffron moss and podzol ------------------------------------
     private static RuleSource saffronGrove() {
         return landSurface(sequence(
-                when(noise(Noises.PATCH,   0.4), SAFFRON_MOSS),
-                when(noise(Noises.SURFACE, 0.3), PODZOL),
+                when(noise(Noises.PATCH,   0.35), SAFFRON_MOSS),     // golden-orange moss meadows
+                when(noise(Noises.SURFACE, 0.25), COARSE_DIRT),      // dry, trodden earth
+                when(noise(Noises.GRAVEL,  0.55), GRAVEL),           // dry stream beds
                 GRASS), DIRT);
     }
 

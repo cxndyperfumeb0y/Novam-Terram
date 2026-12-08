@@ -23,6 +23,9 @@ public class NTParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> YELLOW_LEAF =
             PARTICLE_TYPES.register("yellow_leaf", () -> new SimpleParticleType(false));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> RED_LEAF =
+            PARTICLE_TYPES.register("red_leaf", () -> new SimpleParticleType(false));
+
     // Paulownia
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> PAULOWNIA_LEAF =
             PARTICLE_TYPES.register("paulownia_leaf", () -> new SimpleParticleType(false));

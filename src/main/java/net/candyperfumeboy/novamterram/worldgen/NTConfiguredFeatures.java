@@ -163,7 +163,15 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_MAPLE_TREE    = registerKey("orange_maple_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> YELLOW_MAPLE_TREE    = registerKey("yellow_maple_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAPLE_SELECTOR       = registerKey("maple_selector");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ELDER_MAPLE_TREE     = registerKey("elder_maple_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ALMOND_TREE_KEY           = registerKey("almond_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PISTACHIO_TREE_KEY        = registerKey("pistachio_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> POMEGRANATE_PATCH         = registerKey("pomegranate_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SAFFRON_OASIS             = registerKey("saffron_oasis");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SAFFRON_FLOWERS_PATCH      = registerKey("saffron_flowers_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SAFFRON_CROCUS_FIELD      = registerKey("saffron_crocus_field");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CHANTERELLE_PATCH    = registerKey("chanterelle_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RED_MAPLE_TREE       = registerKey("red_maple_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RED_MEGA_TREE        = registerKey("red_mega_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMNAL_BRAMBLES    = registerKey("autumnal_brambles");
     public static final ResourceKey<ConfiguredFeature<?, ?>> POST_OAK_TREE_KEY  = registerKey("post_oak_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GREAT_OAK_TREE_KEY = registerKey("great_oak_tree");

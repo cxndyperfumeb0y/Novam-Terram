@@ -40,6 +40,13 @@ public final class NTTreeGrowers {
     public static final TreeGrower YELLOW_AUTUMNAL_PINE = withMega("yellow_autumnal_pine",
             NTConfiguredFeatures.YELLOW_AUTUMNAL_PINE, NTConfiguredFeatures.SMALL_YELLOW_PINE);
 
+    public static final TreeGrower ALMOND = single("almond", NTConfiguredFeatures.ALMOND_TREE_KEY);
+    public static final TreeGrower PISTACHIO = single("pistachio", NTConfiguredFeatures.PISTACHIO_TREE_KEY);
+
+    /** Maple: a red maple from one sapling, the rare giant red mega tree from four. */
+    public static final TreeGrower MAPLE = withMega("maple",
+            NTConfiguredFeatures.RED_MEGA_TREE, NTConfiguredFeatures.RED_MAPLE_TREE);
+
     private static TreeGrower single(String name, ResourceKey<ConfiguredFeature<?, ?>> tree) {
         return new TreeGrower(NovamTerram.MOD_ID + ":" + name, Optional.empty(), Optional.of(tree), Optional.empty());
     }

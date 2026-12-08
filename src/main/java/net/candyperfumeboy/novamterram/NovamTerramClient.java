@@ -110,7 +110,7 @@ public class NovamTerramClient {
     public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
         // Every falling leaf drifts the same way as vanilla cherry petals, only the picture differs
         for (DeferredHolder<ParticleType<?>, SimpleParticleType> particle : List.of(
-                NTParticles.BLUE_SPRUCE_LEAF, NTParticles.ORANGE_LEAF, NTParticles.YELLOW_LEAF,
+                NTParticles.BLUE_SPRUCE_LEAF, NTParticles.ORANGE_LEAF, NTParticles.YELLOW_LEAF, NTParticles.RED_LEAF,
                 NTParticles.PAULOWNIA_LEAF, NTParticles.MYRTLE_LEAF, NTParticles.RED_MYRTLE_LEAF,
                 NTParticles.PURPLE_MYRTLE_LEAF)) {
             event.registerSpriteSet(particle.get(), sprites ->

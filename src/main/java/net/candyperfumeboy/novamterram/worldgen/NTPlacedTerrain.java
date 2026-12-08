@@ -127,6 +127,9 @@ final class NTPlacedTerrain {
         register(context, AUTUMNAL_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_BOULDER_CONFIG),
                 onSurface(RarityFilter.onAverageOnceEvery(12)));
 
+        register(context, SAFFRON_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.TUFF_BOULDER),
+                onSurface(RarityFilter.onAverageOnceEvery(10)));
+
         register(context, PUMPKIN_CLUSTER_PLACED, configured.getOrThrow(NTConfiguredFeatures.PUMPKIN_CLUSTER_CONFIG),
                 onSurface(RarityFilter.onAverageOnceEvery(8)));
 
@@ -239,6 +242,8 @@ final class NTPlacedTerrain {
                 onGround(RarityFilter.onAverageOnceEvery(2)));
         register(context, AUTUMNAL_STUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_STUMP),
                 onGround(RarityFilter.onAverageOnceEvery(3)));
+        register(context, SAFFRON_OASIS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAFFRON_OASIS),
+                onGround(RarityFilter.onAverageOnceEvery(16)));
         register(context, AUTUMNAL_TARN_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_TARN),
                 onGround(RarityFilter.onAverageOnceEvery(9)));
         register(context, OZARK_SPRING_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_SPRING),

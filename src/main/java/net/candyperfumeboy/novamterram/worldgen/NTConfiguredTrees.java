@@ -7,8 +7,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
-import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.util.valueproviders.*;
+import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -157,21 +157,23 @@ final class NTConfiguredTrees {
                 new StraightTrunkPlacer(5, 2, 1),
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
                 new SpruceFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), ConstantInt.of(3)),
-                new TwoLayersFeatureSize(1, 0, 1)).ignoreVines().build());
+                new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new AlterGroundDecorator(blueGround())))
+                .ignoreVines().build());
 
         register(context, MEGA_BLUE_SPRUCE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
                 new GiantTrunkPlacer(20, 8, 15),
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
                 new MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(13, 17)),
-                new TwoLayersFeatureSize(1, 1, 2)).ignoreVines().build());
+                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new AlterGroundDecorator(blueGround())))
+                .ignoreVines().build());
 
         register(context, BLUESPRUCE_SELECTOR_KEY, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
                 List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(NTPlacedFeatures.MEGA_BLUE_SPRUCE_PLACED_KEY), 0.2F)),
                 placedFeatures.getOrThrow(NTPlacedFeatures.BLUESPRUCE_TAIGA_PLACED_KEY)));
 
-        register(context, ORANGE_AUTUMNAL_PINE, Feature.TREE, autumnPine(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), 26, 8));
-        register(context, YELLOW_AUTUMNAL_PINE, Feature.TREE, autumnPine(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), 23, 7));
+        register(context, ORANGE_AUTUMNAL_PINE, Feature.TREE, autumnMega(Blocks.SPRUCE_LOG, NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), 26, 8));
+        register(context, YELLOW_AUTUMNAL_PINE, Feature.TREE, autumnMega(Blocks.SPRUCE_LOG, NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), 23, 7));
         register(context, SMALL_ORANGE_PINE, Feature.TREE, smallPine(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get()));
         register(context, SMALL_YELLOW_PINE, Feature.TREE, smallPine(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
 
@@ -182,26 +184,20 @@ final class NTConfiguredTrees {
                 PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.SPRUCE)))));
 
         // ---- Autumnal Taiga maples: broad, forking, round-crowned trees in orange or yellow ----
-        register(context, ORANGE_MAPLE_TREE, Feature.TREE, maple(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), 0.12F));
-        register(context, YELLOW_MAPLE_TREE, Feature.TREE, maple(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), 0.12F));
+        register(context, ORANGE_MAPLE_TREE, Feature.TREE, maple(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get()));
+        register(context, YELLOW_MAPLE_TREE, Feature.TREE, maple(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
+        register(context, RED_MAPLE_TREE, Feature.TREE, maple(NTBlocks.MAPLE.leaves.get()));
+        // Every maple is ONE colour all over; the wild mix just picks which colour each tree gets
         register(context, MAPLE_SELECTOR, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
                 PlacementUtils.inlinePlaced(configured.getOrThrow(ORANGE_MAPLE_TREE)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(ORANGE_MAPLE_TREE)),
-                PlacementUtils.inlinePlaced(configured.getOrThrow(YELLOW_MAPLE_TREE)))));
+                PlacementUtils.inlinePlaced(configured.getOrThrow(ORANGE_MAPLE_TREE)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(YELLOW_MAPLE_TREE)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(YELLOW_MAPLE_TREE)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(RED_MAPLE_TREE)))));
 
-        // The elder maple: a huge, gnarled giant with a dark trunk and a vast orange crown (persistent leaves)
-        register(context, ELDER_MAPLE_TREE, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
-                new AncientOakTrunkPlacer(9, 4, 3),
-                new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
-                        .add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get().defaultBlockState().setValue(LeavesBlock.PERSISTENT, true), 5)
-                        .add(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get().defaultBlockState().setValue(LeavesBlock.PERSISTENT, true), 2)),
-                new AncientOakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(6)),
-                new TwoLayersFeatureSize(1, 0, 1))
-                .decorators(List.of(
-                        new AlterGroundDecorator(BlockStateProvider.simple(Blocks.PODZOL.defaultBlockState())),
-                        new BeehiveDecorator(0.04F)))
-                .ignoreVines().build());
+        // The giant red tree: very rare in the wild, and what a 2x2 of maple saplings grows
+        register(context, RED_MEGA_TREE, Feature.TREE, autumnMega(NTBlocks.MAPLE.log.get(), NTBlocks.MAPLE.leaves.get(), 26, 8));
 
         register(context, SMALL_PINE_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(SMALL_ORANGE_PINE)), 0.4F),
@@ -247,28 +243,54 @@ final class NTConfiguredTrees {
                 new HickoryTrunkPlacer(9, 3, 1),
                 BlockStateProvider.simple(NTBlocks.HICKORY.leaves.get()),
                 new HickoryFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(4)),
-                new TwoLayersFeatureSize(1, 0, 2)).ignoreVines().build());
+                new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new AlterGroundDecorator(woodlandGround())))
+                .ignoreVines().build());
         register(context, RED_CEDAR_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.RED_CEDAR.log.get()),
                 new RedCedarTrunkPlacer(8, 2, 0),
                 BlockStateProvider.simple(NTBlocks.RED_CEDAR.leaves.get()),
                 new RedCedarFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), UniformInt.of(6, 7)),
-                new TwoLayersFeatureSize(2, 0, 2)).ignoreVines().build());
+                new TwoLayersFeatureSize(2, 0, 2)).decorators(List.of(new AlterGroundDecorator(woodlandGround())))
+                .ignoreVines().build());
 
         // Post oak: the short, crooked, flat-topped oak of the Ozark ridges
+        // Saffron Grove: almond (airy, forking, blossom-clouded) and pistachio (crooked trunk, broad low canopy)
+        register(context, ALMOND_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.ALMOND.log.get()),
+                new ForkingTrunkPlacer(4, 2, 1),
+                BlockStateProvider.simple(NTBlocks.ALMOND.leaves.get()),
+                new RandomSpreadFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(2), 70),
+                new TwoLayersFeatureSize(1, 0, 2))
+                .decorators(List.of(new BeehiveDecorator(0.04F)))
+                .ignoreVines().build());
+        register(context, PISTACHIO_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.PISTACHIO.log.get()),
+                new BendingTrunkPlacer(4, 1, 1, 3, ConstantInt.of(1)),
+                BlockStateProvider.simple(NTBlocks.PISTACHIO.leaves.get()),
+                new BlobFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), 2),
+                new TwoLayersFeatureSize(1, 0, 2))
+                .decorators(List.of(new BeehiveDecorator(0.03F), new AlterGroundDecorator(new WeightedStateProvider(
+                        SimpleWeightedRandomList.<BlockState>builder()
+                                .add(Blocks.COARSE_DIRT.defaultBlockState(), 3)
+                                .add(Blocks.GRASS_BLOCK.defaultBlockState(), 5)
+                                .add(NTBlocks.SAFFRON_MOSS.get().defaultBlockState(), 2)))))
+                .ignoreVines().build());
+
         register(context, POST_OAK_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.OAK_LOG),
                 new ForkingTrunkPlacer(3, 2, 1),
                 BlockStateProvider.simple(Blocks.OAK_LEAVES),
                 new AcaciaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0)),
-                new TwoLayersFeatureSize(1, 0, 2)).ignoreVines().build());
+                new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new AlterGroundDecorator(woodlandGround())))
+                .ignoreVines().build());
         // Great oak: a rare, old, thick-trunked oak with a huge round crown
         register(context, GREAT_OAK_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.OAK_LOG),
                 new DarkOakTrunkPlacer(7, 2, 1),
                 BlockStateProvider.simple(Blocks.OAK_LEAVES),
                 new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
-                new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty())).ignoreVines().build());
+                new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty())).decorators(List.of(new AlterGroundDecorator(woodlandGround())))
+                .ignoreVines().build());
         // Dead snag: a bare, forked, grey trunk with no leaves at all
         register(context, DEAD_SNAG_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.SPRUCE_LOG),
@@ -407,15 +429,15 @@ final class NTConfiguredTrees {
     }
 
     /** The mega autumn tree (see AutumnMegaTrunkPlacer): a huge spiral-limbed tree with a tiered leaf crown. */
-    private static TreeConfiguration autumnPine(Block leaves, int height, int extraHeight) {
+    private static TreeConfiguration autumnMega(Block log, Block leaves, int height, int extraHeight) {
         return new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.SPRUCE_LOG),
+                BlockStateProvider.simple(log),
                 new AutumnMegaTrunkPlacer(height, extraHeight, 4),
                 BlockStateProvider.simple(leaves),
                 new AutumnMegaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), ConstantInt.of(3)),
                 new TwoLayersFeatureSize(1, 0, 2))
                 .decorators(List.of(
-                        new AlterGroundDecorator(BlockStateProvider.simple(Blocks.PODZOL.defaultBlockState())),
+                        new AlterGroundDecorator(rootedGround()),
                         new BeehiveDecorator(0.05F)))
                 .ignoreVines()
                 .build();
@@ -432,18 +454,40 @@ final class NTConfiguredTrees {
                 .build();
     }
 
-    /** A maple: forking trunk, wide round crown. The main colour with a little of the other mixed in. */
-    private static TreeConfiguration maple(Block main, Block other, float otherShare) {
-        int otherWeight = Math.max(1, Math.round(otherShare * 20));
+    /** A maple (see MapleTrunkPlacer): a short trunk forking into limbs, with round clumps of ONE leaf colour. */
+    private static TreeConfiguration maple(Block leaves) {
         return new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.OAK_LOG),
-                new ForkingTrunkPlacer(5, 2, 2),
-                new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
-                        .add(main.defaultBlockState(), 20 - otherWeight)
-                        .add(other.defaultBlockState(), otherWeight)),
-                new RandomSpreadFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(2), 80),
+                BlockStateProvider.simple(NTBlocks.MAPLE.log.get()),
+                new MapleTrunkPlacer(5, 1, 1),
+                BlockStateProvider.simple(leaves),
+                new AutumnMegaFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(3)),
                 new TwoLayersFeatureSize(1, 0, 2))
-                .decorators(List.of(new AlterGroundDecorator(BlockStateProvider.simple(Blocks.PODZOL.defaultBlockState()))))
+                .decorators(List.of(new AlterGroundDecorator(rootedGround())))
                 .ignoreVines().build();
+    }
+
+    /** The ground around an autumn tree's trunk: podzol, coarse dirt and the odd patch of rooted dirt. */
+    private static BlockStateProvider rootedGround() {
+        return new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                .add(Blocks.PODZOL.defaultBlockState(), 5)
+                .add(Blocks.COARSE_DIRT.defaultBlockState(), 3)
+                .add(Blocks.ROOTED_DIRT.defaultBlockState(), 2));
+    }
+
+    /** Woodland floor around the Ozark trees: leaf-litter podzol, coarse dirt, a little rooted dirt, and plain grass. */
+    private static BlockStateProvider woodlandGround() {
+        return new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                .add(Blocks.PODZOL.defaultBlockState(), 4)
+                .add(Blocks.COARSE_DIRT.defaultBlockState(), 3)
+                .add(Blocks.ROOTED_DIRT.defaultBlockState(), 1)
+                .add(Blocks.GRASS_BLOCK.defaultBlockState(), 4));
+    }
+
+    /** Blue Grove floor around the blue spruces: blue podzol with coarse and rooted dirt. */
+    private static BlockStateProvider blueGround() {
+        return new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                .add(NTBlocks.BLUE_PODZOL.get().defaultBlockState(), 6)
+                .add(Blocks.COARSE_DIRT.defaultBlockState(), 2)
+                .add(Blocks.ROOTED_DIRT.defaultBlockState(), 1));
     }
 }

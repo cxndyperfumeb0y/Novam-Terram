@@ -173,7 +173,7 @@ final class NTPlacedPlants {
                 onSurface(RarityFilter.onAverageOnceEvery(2)));
 
         register(context, MYRTLE_GRASS_PLACED, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_GRASS_CONFIG),
-                onSurface(NoiseThresholdCountPlacement.of(-0.8D, 15, 4)));
+                onSurface(NoiseThresholdCountPlacement.of(-0.8D, 10, 3)));
 
         register(context, MYRTLE_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_FLOWERS_CONFIG),
                 onSurface(RarityFilter.onAverageOnceEvery(2)));
@@ -277,7 +277,15 @@ final class NTPlacedPlants {
                 onSurface(NoiseThresholdCountPlacement.of(-0.8D, 4, 8)));
 
         register(context, SAFFRON_VEGETATION_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAFFRON_VEGETATION),
-                onSurface(NoiseThresholdCountPlacement.of(-0.8D, 20, 10)));
+                onSurface(NoiseThresholdCountPlacement.of(-0.8D, 8, 5)));
+
+        // Crocus fields appear in broad areas (where the noise is high), a couple of dense patches per chunk there
+        register(context, SAFFRON_CROCUS_FIELD_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAFFRON_CROCUS_FIELD),
+                onSurface(NoiseThresholdCountPlacement.of(0.15D, 0, 2)));
+        register(context, SAFFRON_POMEGRANATE_PLACED, configured.getOrThrow(NTConfiguredFeatures.POMEGRANATE_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(5)));
+        register(context, SAFFRON_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAFFRON_FLOWERS_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(3)));
 
         register(context, AMBER_SANDS_VEGETATION_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_SANDS_VEGETATION),
                 onSurface(CountPlacement.of(4)));
@@ -290,12 +298,12 @@ final class NTPlacedPlants {
 
         // Leaf carpets. The number is how many random spots are tried per chunk;
         // only spots that are underneath the right leaves get a patch. Raise it for more carpet.
-        register(context, AUTUMNAL_LEAF_DRIFT_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_LEAF_PILE_KEY),
-                underLeaves(24, NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
+        register(context, CHANTERELLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHANTERELLE_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(6)));
         register(context, AUTUMNAL_BRAMBLES_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_BRAMBLES),
-                onSurface(RarityFilter.onAverageOnceEvery(7)));
+                onSurface(RarityFilter.onAverageOnceEvery(14)));
         register(context, AUTUMNAL_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_LEAF_PILE_KEY),
-                underLeaves(8, NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
+                underLeaves(8, NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), NTBlocks.MAPLE.leaves.get()));
 
         register(context, GOLDEN_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_LEAF_PILE_KEY),
                 underLeaves(10, NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));

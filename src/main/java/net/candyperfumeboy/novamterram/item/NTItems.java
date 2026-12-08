@@ -2,11 +2,14 @@ package net.candyperfumeboy.novamterram.item;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
+import net.candyperfumeboy.novamterram.item.custom.ContainerFoodItem;
+import net.candyperfumeboy.novamterram.item.custom.MapleSyrupItem;
 import net.candyperfumeboy.novamterram.item.custom.OliveItem;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -45,6 +48,34 @@ public class NTItems {
                             .saturationModifier(0.1f)   // Very low saturation
                             .fast()                     // Eat it quickly like dried kelp
                             .build())));
+
+    /** Maple syrup: a sweet drink from the Autumnal Taiga's maples. Crafted (see NTRecipeProvider). */
+    public static final DeferredItem<Item> MAPLE_SYRUP = ITEMS.register("maple_syrup",
+            () -> new MapleSyrupItem(new Item.Properties()
+                    .stacksTo(16)
+                    .craftRemainder(Items.GLASS_BOTTLE)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f).build())));
+
+    /** A bottle of raw maple sap, collected with a spout. Cook it (furnace or campfire) to make syrup. */
+    public static final DeferredItem<Item> MAPLE_SAP = ITEMS.register("maple_sap",
+            () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> HICKORY_NUT = ITEMS.register("hickory_nut",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).fast().build())));
+    public static final DeferredItem<Item> SAUTEED_CHANTERELLE = ITEMS.register("sauteed_chanterelle",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build())));
+
+    // --- SAFFRON GROVE ---
+    public static final DeferredItem<Item> SAFFRON_THREADS = ITEMS.register("saffron_threads",
+            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> SAFFRON_STEW = ITEMS.register("saffron_stew",
+            () -> new ContainerFoodItem(new Item.Properties().stacksTo(1)
+                    .food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.9f).build()), Items.BOWL));
+    public static final DeferredItem<Item> POMEGRANATE = ITEMS.register("pomegranate",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build())));
+    public static final DeferredItem<Item> ALMOND = ITEMS.register("almond",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
+    public static final DeferredItem<Item> PISTACHIO = ITEMS.register("pistachio",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
 
     // --- SPAWN EGGS (name, mob, base colour, spot colour) ---
     public static final DeferredItem<DeferredSpawnEggItem> SILVER_FOX_SPAWN_EGG =

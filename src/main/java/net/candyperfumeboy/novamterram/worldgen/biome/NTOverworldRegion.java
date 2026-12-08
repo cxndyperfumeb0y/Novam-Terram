@@ -45,8 +45,12 @@ public class NTOverworldRegion extends Region {
                 .humidity(-0.06F, 0.06F)
                 .continentalness(0.1F, 1.0F)
                 .weirdness(0.75F, 1.0F);
+        // The Saffron Grove is the milder, less parched half of the savanna country: warm and dry (but not the driest),
+        // well inland, so it covers broad rolling steppe instead of a few odd patches. The driest savanna stays vanilla.
+        // (saffron_hills_boost.json lifts the same climate band into gentle terraced hills.)
         slots.give(NTBiomes.SAFFRON_GROVE, Config.ENABLE_SAFFRON_GROVE::get, Biomes.SAVANNA)
-                .weirdness(0.4F, 1.0F);
+                .humidity(-0.35F, -0.1F)
+                .continentalness(0.1F, 1.0F);
         slots.give(NTBiomes.COASTAL_CHAPARRAL, Config.ENABLE_COASTAL_CHAPARRAL::get, Biomes.DESERT)
                 .continentalness(-0.19F, 0.03F);
 
