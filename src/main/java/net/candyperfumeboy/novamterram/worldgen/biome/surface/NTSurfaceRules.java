@@ -44,7 +44,6 @@ public class NTSurfaceRules {
     private static final RuleSource SAND         = block(Blocks.SAND);
     private static final RuleSource STONE        = block(Blocks.STONE);
     private static final RuleSource ANDESITE     = block(Blocks.ANDESITE);
-    private static final RuleSource CALCITE      = block(Blocks.CALCITE);
     private static final RuleSource TUFF         = block(Blocks.TUFF);
     private static final RuleSource BASALT       = block(Blocks.BASALT);
     private static final RuleSource MOSSY_COBBLE = block(Blocks.MOSSY_COBBLESTONE);
@@ -67,6 +66,11 @@ public class NTSurfaceRules {
 
     /** Stripes of amber sandstone, red sandstone and terracotta for the Amber Sands cliffs. */
     private static final RuleSource AMBER_BANDS = amberBands();
+
+    /** Marble from our own rock set, looked up when the rules are built (the registry is not ready at class load). */
+    private static RuleSource marble() {
+        return block(NTBlocks.MARBLE.rock.get());
+    }
 
     private static RuleSource block(Block block) {
         return SurfaceRules.state(block.defaultBlockState());
@@ -131,12 +135,12 @@ public class NTSurfaceRules {
     }
 
     /** Aegean version of the above: stony seabed. */
-    private static RuleSource wrapUnderwaterCalcite(RuleSource aboveWater) {
+    private static RuleSource wrapUnderwaterMarble(RuleSource aboveWater) {
         return sequence(
                 when(SurfaceRules.waterBlockCheck(0, 0), aboveWater),
                 when(noise(Noises.PATCH,   0.3), GRAVEL),
                 when(noise(Noises.SURFACE, 0.0), SAND),
-                CALCITE);
+                marble());
     }
 
     // ========================================================================================
@@ -204,12 +208,15 @@ public class NTSurfaceRules {
                 when(SurfaceRules.waterBlockCheck(0, 0),
                         when(SurfaceRules.stoneDepthCheck(0, true, CaveSurface.FLOOR),
                                 sequence(
-                                        forBiome(NTBiomes.AEGEAN, CALCITE),
-                                        forBiome(NTBiomes.MAQUIS, CALCITE),
+                                        forBiome(NTBiomes.AEGEAN, marble()),
+                                        forBiome(NTBiomes.MAQUIS, marble()),
                                         forBiome(NTBiomes.ANDEAN_HILLS, ANDESITE),
                                         forBiome(NTBiomes.AMBER_SANDS, AMBER_BANDS),
                                         forBiome(NTBiomes.CALDERA_GROTTO, BASALT),
-                                        forBiome(NTBiomes.ROYAL_FOREST, MOSSY_COBBLE),
+                                        forBiome(NTBiomes.ROYAL_FOREST, sequence(
+                                                when(noise(Noises.PATCH, 0.25), MOSS_BLOCK),
+                                                when(noise(Noises.SURFACE, 0.1), ANDESITE),
+                                                STONE)),
                                         forBiome(NTBiomes.OZARK_FOREST, LIMESTONE),
                                         forBiome(NTBiomes.SAFFRON_GROVE, sequence(
                                                 when(noise(Noises.SURFACE, 0.1), ORANGE_TERRACOTTA),
@@ -337,14 +344,18 @@ public class NTSurfaceRules {
     // ---- Royal Forest: bare soil and exposed roots on the forest floor ------------------------
     private static RuleSource royalForest() {
         return landSurface(sequence(
-                when(noise(Noises.SURFACE, 0.5), DIRT),
+                when(noise(Noises.SURFACE, 0.5), block(Blocks.PODZOL)),
                 when(noise(Noises.PATCH,   0.3), ROOTED_DIRT),
+                when(noise(Noises.POWDER_SNOW, 0.1, 0.3), block(Blocks.MOSS_BLOCK)),
                 GRASS), DIRT);
     }
 
     // ---- Myrtle Fields: open meadow, a little coarse dirt -------------------------------------
     private static RuleSource myrtleFields() {
+        // Footpaths wind through the meadow: a thin band of packed dirt edged with coarse dirt
         return landSurface(sequence(
+                when(noise(Noises.POWDER_SNOW, -0.03, 0.03), block(Blocks.DIRT_PATH)),
+                when(noise(Noises.POWDER_SNOW, -0.07, 0.07), COARSE_DIRT),
                 when(noise(Noises.SURFACE, 0.7), COARSE_DIRT),
                 GRASS), DIRT);
     }
@@ -362,9 +373,9 @@ public class NTSurfaceRules {
                 GRASS), DIRT);
     }
 
-    // ---- Aegean: white sand beaches, bare rock on the heights, calcite everywhere -------------
+    // ---- Aegean: white sand beaches, bare rock on the heights, marble everywhere -------------
     private static RuleSource aegean() {
-        return surface(wrapUnderwaterCalcite(sequence(
+        return surface(wrapUnderwaterMarble(sequence(
                 // Beach: low ground only
                 when(SurfaceRules.not(atOrAbove(66)), sequence(
                         when(noise(Noises.PATCH, 0.6), GRAVEL),
@@ -372,11 +383,11 @@ public class NTSurfaceRules {
                 // Rocky heights
                 when(atOrAbove(84), sequence(
                         when(noise(Noises.SURFACE,  0.3), STONE),
-                        when(noise(Noises.SURFACE, -0.3), CALCITE),
+                        when(noise(Noises.SURFACE, -0.3), marble()),
                         GRASS)),
-                // Slopes: grass with calcite outcrops
-                when(noise(Noises.SURFACE, 0.5), CALCITE),
-                GRASS)), CALCITE);
+                // Slopes: grass with marble outcrops
+                when(noise(Noises.SURFACE, 0.5), marble()),
+                GRASS)), marble());
     }
 
     // ---- Maquis: scrubby hillside with rock outcrops on the driest ground ---------------------

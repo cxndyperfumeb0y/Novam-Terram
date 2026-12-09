@@ -1,0 +1,25 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "novamterram:royal_forest",
+  "features": [
+    "novamterram:royal_canopy_trees",
+    "novamterram:royal_glades",
+    "novamterram:royal_brown_mushrooms",
+    "novamterram:royal_red_mushrooms",
+    "novamterram:royal_petal_ground",
+    "novamterram:royal_vines",
+    "novamterram:royal_groves",
+    "novamterram:royal_wisteria",
+    "novamterram:royal_grand_trees",
+    "novamterram:royal_logs_x",
+    "novamterram:royal_logs_z",
+    "novamterram:royal_moss",
+    "novamterram:royal_blueberries",
+    "novamterram:royal_azaleas",
+    "novamterram:royal_gardens",
+    "novamterram:royal_huge_red_mushrooms",
+    "novamterram:royal_huge_brown_mushrooms",
+    "novamterram:royal_hanging_roots"
+  ],
+  "step": "vegetal_decoration"
+}

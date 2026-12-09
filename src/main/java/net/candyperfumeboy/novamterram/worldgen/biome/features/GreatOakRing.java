@@ -82,7 +82,7 @@ public class GreatOakRing extends Feature<NoneFeatureConfiguration> {
                     if (random.nextFloat() < 0.3F) {
                         level.setBlock(pos.below(), Blocks.MOSS_BLOCK.defaultBlockState(), 2);
                     }
-                    level.setBlock(pos, Blocks.MOSS_CARPET.defaultBlockState(), 2);
+                    FeatureUtil.setGrounded(level, pos, Blocks.MOSS_CARPET.defaultBlockState(), 2);
                 } else if (roll < 0.8F) {
                     level.setBlock(pos, Blocks.LILY_OF_THE_VALLEY.defaultBlockState(), 2);
                 } else {

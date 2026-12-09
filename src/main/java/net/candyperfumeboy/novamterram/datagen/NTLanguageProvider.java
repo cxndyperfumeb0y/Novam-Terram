@@ -64,6 +64,9 @@ public class NTLanguageProvider extends LanguageProvider {
             addBlock(feeder, title + "Bird Feeder");
         });
         addItem(NTItems.HEATHER_HONEY, "Heather Honey");
+        addItem(NTItems.MYRTLE_BERRY, "Myrtle Berry");
+        addItem(NTItems.MYRTLE_TEA, "Myrtle Tea");
+        addItem(NTItems.MYRTLE_HONEY, "Myrtle Honey");
         addItem(NTItems.LAVENDER_TEA, "Lavender Tea");
         addItem(NTItems.HEATHER_TEA, "Heather Tea");
         addItem(NTItems.GOLDENROD_TEA, "Goldenrod Tea");

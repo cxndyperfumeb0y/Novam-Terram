@@ -6,20 +6,20 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 0.6,
+  "downfall": 0.85,
   "effects": {
-    "fog_color": 14150143,
-    "foliage_color": 8175959,
-    "grass_color": 6663766,
+    "fog_color": 14476526,
+    "foliage_color": 6207594,
+    "grass_color": 7062127,
     "music": {
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
       "sound": "minecraft:music.overworld.meadow"
     },
-    "sky_color": 7907327,
-    "water_color": 5208995,
-    "water_fog_color": 664379
+    "sky_color": 8827888,
+    "water_color": 4886728,
+    "water_fog_color": 1194842
   },
   "features": [
     [],
@@ -76,7 +76,9 @@
       "novamterram:myrtle_grass_placed",
       "novamterram:myrtle_flowers_placed",
       "novamterram:myrtle_trees_placed",
-      "novamterram:myrtle_leaf_pile_placed"
+      "novamterram:myrtle_leaf_pile_placed",
+      "novamterram:red_myrtle_leaf_pile_placed",
+      "novamterram:purple_myrtle_leaf_pile_placed"
     ],
     [
       "minecraft:freeze_top_layer"

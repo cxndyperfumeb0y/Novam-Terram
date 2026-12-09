@@ -22,8 +22,27 @@ final class FeatureUtil {
     /** Natural ground: soil, sand, gravel and plain rock. Not trees, buildings or plants. */
     static boolean isTerrain(BlockState state) {
         return state.is(BlockTags.DIRT) || state.is(BlockTags.SAND) || state.is(BlockTags.BASE_STONE_OVERWORLD)
-                || state.is(BlockTags.TERRACOTTA) || state.is(Blocks.GRAVEL) || state.is(Blocks.CALCITE)
+                || state.is(BlockTags.TERRACOTTA) || state.is(Blocks.GRAVEL) || state.is(Blocks.CALCITE) || state.is(net.candyperfumeboy.novamterram.block.NTBlocks.MARBLE.rock.get())
                 || state.is(Blocks.SANDSTONE) || state.is(Blocks.RED_SANDSTONE);
+    }
+
+    /** True for carpets (moss and the leaf carpets), which must lie on a solid top face to look right. */
+    static boolean isCarpet(BlockState state) {
+        return state.is(Blocks.MOSS_CARPET) || state.getBlock() instanceof net.minecraft.world.level.block.CarpetBlock;
+    }
+
+    /** A free spot with a solid, full top face underneath: not floating, and not on top of another carpet or a plant. */
+    static boolean grounded(WorldGenLevel level, BlockPos pos) {
+        if (!canReplace(level.getBlockState(pos))) return false;
+        BlockPos below = pos.below();
+        return level.getBlockState(below).isFaceSturdy(level, below, Direction.UP);
+    }
+
+    /** Like setBlock, but a carpet is only placed where it is properly grounded. */
+    static boolean setGrounded(WorldGenLevel level, BlockPos pos, BlockState state, int flags) {
+        if (isCarpet(state) && !grounded(level, pos)) return false;
+        level.setBlock(pos, state, flags);
+        return true;
     }
 
     /** Overwrites only what is safe to overwrite (air, water, plants). */

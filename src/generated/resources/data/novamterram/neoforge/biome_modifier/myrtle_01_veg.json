@@ -1,0 +1,19 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "novamterram:myrtle_fields",
+  "features": [
+    "novamterram:myrtle_groves",
+    "novamterram:myrtle_shrubs",
+    "novamterram:red_myrtle_shrubs",
+    "novamterram:purple_myrtle_shrubs",
+    "novamterram:myrtle_boulders",
+    "novamterram:myrtle_dry_patches",
+    "novamterram:myrtle_pond_lilies",
+    "novamterram:myrtle_hedge_placed",
+    "novamterram:myrtle_sweet_berries",
+    "novamterram:myrtle_blueberries",
+    "novamterram:myrtle_drifts",
+    "novamterram:myrtle_bee_trees"
+  ],
+  "step": "vegetal_decoration"
+}

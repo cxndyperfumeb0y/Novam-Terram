@@ -53,6 +53,12 @@ public class NTDataMapProvider extends DataMapProvider {
 
         // --- Paulownia ---
         composters.add(NTBlocks.PAULOWNIA_SAPLING.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.WHITE_PAULOWNIA_SAPLING.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.WHITE_PAULOWNIA_LEAVES.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.VIOLET_PAULOWNIA_SAPLING.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.VIOLET_PAULOWNIA_LEAVES.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.WISTERIA_SAPLING.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.WISTERIA_LEAVES.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.PAULOWNIA_LEAVES.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.PAULOWNIA_LEAF_CARPET.getId(), new Compostable(0.3F), false);
 
@@ -68,6 +74,8 @@ public class NTDataMapProvider extends DataMapProvider {
         composters.add(NTBlocks.PURPLE_MYRTLE_SAPLING.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.PURPLE_MYRTLE_LEAVES.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.MYRTLE_LEAF_CARPET.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.RED_MYRTLE_LEAF_CARPET.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.PURPLE_MYRTLE_LEAF_CARPET.getId(), new Compostable(0.3F), false);
 
         // --- Flowers (0.65F) & Petals (0.3F) ---
         composters.add(NTBlocks.HEATHER.getId(), new Compostable(0.65F), false);
@@ -90,6 +98,7 @@ public class NTDataMapProvider extends DataMapProvider {
         composters.add(NTBlocks.POMEGRANATE_SHRUB.getId(), new Compostable(0.5F), false);
         composters.add(NTBlocks.BLUEBERRY_BUSH.getId(), new Compostable(0.5F), false);
         composters.add(NTItems.BLUEBERRY.getId(), new Compostable(0.3F), false);
+        composters.add(NTItems.MYRTLE_BERRY.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.BLUE_MOSS_BLOCK.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.HANGING_BLUE_LICHEN.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.BLUE_LICHEN.getId(), new Compostable(0.3F), false);

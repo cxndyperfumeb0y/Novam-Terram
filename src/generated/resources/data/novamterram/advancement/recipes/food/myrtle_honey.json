@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_myrtle_berry": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:myrtle_berry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:myrtle_honey"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_myrtle_berry"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:myrtle_honey"
+    ]
+  }
+}

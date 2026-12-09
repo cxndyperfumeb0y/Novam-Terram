@@ -152,19 +152,27 @@ public class NTBlockStateProvider extends BlockStateProvider {
         leafCarpetBlock(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
 
         leavesBlock(NTBlocks.PAULOWNIA_LEAVES.get());
+        leavesBlock(NTBlocks.WHITE_PAULOWNIA_LEAVES.get());
+        saplingBlock(NTBlocks.WHITE_PAULOWNIA_SAPLING.get());
+        leavesBlock(NTBlocks.VIOLET_PAULOWNIA_LEAVES.get());
+        saplingBlock(NTBlocks.VIOLET_PAULOWNIA_SAPLING.get());
+        leavesBlock(NTBlocks.WISTERIA_LEAVES.get());
+        saplingBlock(NTBlocks.WISTERIA_SAPLING.get());
         saplingBlock(NTBlocks.PAULOWNIA_SAPLING.get());
         leafCarpetBlock(NTBlocks.PAULOWNIA_LEAF_CARPET.get(), NTBlocks.PAULOWNIA_LEAVES.get());
 
-        leavesBlock(NTBlocks.WHITE_MYRTLE_LEAVES.get());
+        myrtleLeavesBlock(NTBlocks.WHITE_MYRTLE_LEAVES.get());
         saplingBlock(NTBlocks.WHITE_MYRTLE_SAPLING.get());
-        leavesBlock(NTBlocks.RED_MYRTLE_LEAVES.get());
+        myrtleLeavesBlock(NTBlocks.RED_MYRTLE_LEAVES.get());
         saplingBlock(NTBlocks.RED_MYRTLE_SAPLING.get());
-        leavesBlock(NTBlocks.PURPLE_MYRTLE_LEAVES.get());
+        myrtleLeavesBlock(NTBlocks.PURPLE_MYRTLE_LEAVES.get());
         saplingBlock(NTBlocks.PURPLE_MYRTLE_SAPLING.get());
         for (DeferredBlock<FlowerPotBlock> pot : NTBlocks.POTTED_SAPLINGS) {
             pottedSapling(pot.get());
         }
-        leafCarpetBlock(NTBlocks.MYRTLE_LEAF_CARPET.get(), NTBlocks.WHITE_MYRTLE_LEAVES.get());
+        tintedLeafCarpetBlock(NTBlocks.MYRTLE_LEAF_CARPET.get(), NTBlocks.WHITE_MYRTLE_LEAVES.get());
+        tintedLeafCarpetBlock(NTBlocks.RED_MYRTLE_LEAF_CARPET.get(), NTBlocks.RED_MYRTLE_LEAVES.get());
+        tintedLeafCarpetBlock(NTBlocks.PURPLE_MYRTLE_LEAF_CARPET.get(), NTBlocks.PURPLE_MYRTLE_LEAVES.get());
 
         // --- SPECIALS & FLOWERS ---
         podzolVariant(NTBlocks.BLUE_PODZOL.get(), "blue_podzol");
@@ -279,6 +287,38 @@ public class NTBlockStateProvider extends BlockStateProvider {
     }
 
     // --- EXISTING HELPERS ---
+    /**
+     * Myrtle leaves are two layers: a grey leaf layer that takes the biome's foliage tint, and the blossoms on top,
+     * which are never tinted (so white blossoms stay white).
+     */
+    private void myrtleLeavesBlock(Block block) {
+        String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
+        simpleBlockWithItem(block, myrtleLayers(name, 16, blockTexture(block),
+                modLoc("block/" + name + "_blossom")).renderType("cutout_mipped"));
+    }
+
+    private BlockModelBuilder myrtleLayers(String name, int height, ResourceLocation leaf, ResourceLocation blossom) {
+        BlockModelBuilder model = models().getBuilder(name)
+                .parent(new ModelFile.UncheckedModelFile(mcLoc("block/block")))
+                .texture("particle", leaf)
+                .texture("leaf", leaf)
+                .texture("blossom", blossom);
+        model.element().from(0, 0, 0).to(16, height, 16).allFaces((d, f) -> f.texture("#leaf").tintindex(0)).end();
+        model.element().from(0, 0, 0).to(16, height, 16).allFaces((d, f) -> f.texture("#blossom")).end();
+        return model;
+    }
+
+    /** A leaf carpet with the same two layers as the leaves. */
+    private void tintedLeafCarpetBlock(Block carpetBlock, Block leafSource) {
+        String name = BuiltInRegistries.BLOCK.getKey(carpetBlock).getPath();
+        ResourceLocation leaf = blockTexture(leafSource);
+        BlockModelBuilder model = myrtleLayers(name, 1, leaf,
+                modLoc("block/" + BuiltInRegistries.BLOCK.getKey(leafSource).getPath() + "_blossom"));
+        model.renderType("cutout");
+        simpleBlock(carpetBlock, model);
+        simpleBlockItem(carpetBlock, model);
+    }
+
     private void leafCarpetBlock(Block carpetBlock, Block leafSource) {
         String name = BuiltInRegistries.BLOCK.getKey(carpetBlock).getPath();
         ResourceLocation leafTex = blockTexture(leafSource);

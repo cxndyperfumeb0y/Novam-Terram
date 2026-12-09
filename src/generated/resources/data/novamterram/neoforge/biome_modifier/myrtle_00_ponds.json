@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "novamterram:myrtle_fields",
+  "features": "novamterram:myrtle_pond_placed",
+  "step": "lakes"
+}

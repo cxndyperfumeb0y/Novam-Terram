@@ -1,0 +1,155 @@
+{
+  "feature": "novamterram:royal_fallen_log_z",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 6
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              2,
+              -1,
+              0
+            ]
+          },
+          {
+            "type": "minecraft:replaceable",
+            "offset": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              -2,
+              -1,
+              0
+            ]
+          },
+          {
+            "type": "minecraft:replaceable",
+            "offset": [
+              -2,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              0,
+              -1,
+              2
+            ]
+          },
+          {
+            "type": "minecraft:replaceable",
+            "offset": [
+              0,
+              0,
+              2
+            ]
+          },
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              0,
+              -1,
+              -2
+            ]
+          },
+          {
+            "type": "minecraft:replaceable",
+            "offset": [
+              0,
+              0,
+              -2
+            ]
+          },
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              2,
+              -1,
+              2
+            ]
+          },
+          {
+            "type": "minecraft:replaceable",
+            "offset": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              -2,
+              -1,
+              -2
+            ]
+          },
+          {
+            "type": "minecraft:replaceable",
+            "offset": [
+              -2,
+              0,
+              -2
+            ]
+          },
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              2,
+              -1,
+              -2
+            ]
+          },
+          {
+            "type": "minecraft:replaceable",
+            "offset": [
+              2,
+              0,
+              -2
+            ]
+          },
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              -2,
+              -1,
+              2
+            ]
+          },
+          {
+            "type": "minecraft:replaceable",
+            "offset": [
+              -2,
+              0,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

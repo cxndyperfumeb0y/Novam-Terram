@@ -141,6 +141,9 @@
     "novamterram:maple_sapling": {
       "chance": 0.3
     },
+    "novamterram:myrtle_berry": {
+      "chance": 0.3
+    },
     "novamterram:myrtle_leaf_carpet": {
       "chance": 0.3
     },
@@ -192,6 +195,9 @@
     "novamterram:purple_coneflower": {
       "chance": 0.65
     },
+    "novamterram:purple_myrtle_leaf_carpet": {
+      "chance": 0.3
+    },
     "novamterram:purple_myrtle_leaves": {
       "chance": 0.3
     },
@@ -202,6 +208,9 @@
       "chance": 0.3
     },
     "novamterram:red_cedar_sapling": {
+      "chance": 0.3
+    },
+    "novamterram:red_myrtle_leaf_carpet": {
       "chance": 0.3
     },
     "novamterram:red_myrtle_leaves": {
@@ -234,10 +243,22 @@
     "novamterram:trillium": {
       "chance": 0.65
     },
+    "novamterram:violet_paulownia_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:violet_paulownia_sapling": {
+      "chance": 0.3
+    },
     "novamterram:white_myrtle_leaves": {
       "chance": 0.3
     },
     "novamterram:white_myrtle_sapling": {
+      "chance": 0.3
+    },
+    "novamterram:white_paulownia_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:white_paulownia_sapling": {
       "chance": 0.3
     },
     "novamterram:white_pumpkin": {
@@ -245,6 +266,12 @@
     },
     "novamterram:wild_columbine": {
       "chance": 0.65
+    },
+    "novamterram:wisteria_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:wisteria_sapling": {
+      "chance": 0.3
     },
     "novamterram:yellow_autumnal_leaf_carpet": {
       "chance": 0.3

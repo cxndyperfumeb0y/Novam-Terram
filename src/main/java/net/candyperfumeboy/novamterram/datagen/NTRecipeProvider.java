@@ -60,7 +60,13 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .unlockedBy("has_heather", has(NTBlocks.HEATHER.get()))
                 .save(recipeOutput);
 
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.MYRTLE_HONEY.get())
+                .requires(Items.HONEY_BOTTLE).requires(NTItems.MYRTLE_BERRY.get(), 3)
+                .unlockedBy("has_myrtle_berry", has(NTItems.MYRTLE_BERRY.get()))
+                .save(recipeOutput);
+
         // HERBAL TEAS
+        teaRecipe(recipeOutput, NTItems.MYRTLE_TEA.get(), NTItems.MYRTLE_BERRY.get(), 2, "myrtle");
         teaRecipe(recipeOutput, NTItems.LAVENDER_TEA.get(), NTBlocks.LAVENDER.get(), 2, "lavender");
         teaRecipe(recipeOutput, NTItems.HEATHER_TEA.get(), NTBlocks.HEATHER.get(), 2, "heather");
         teaRecipe(recipeOutput, NTItems.GOLDENROD_TEA.get(), NTBlocks.GOLDENROD.get(), 2, "goldenrod");
@@ -181,6 +187,8 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         leafCarpetRecipe(recipeOutput, NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET, NTBlocks.YELLOW_AUTUMNAL_LEAVES);
         leafCarpetRecipe(recipeOutput, NTBlocks.PAULOWNIA_LEAF_CARPET, NTBlocks.PAULOWNIA_LEAVES);
         leafCarpetRecipe(recipeOutput, NTBlocks.MYRTLE_LEAF_CARPET, NTBlocks.WHITE_MYRTLE_LEAVES);
+        leafCarpetRecipe(recipeOutput, NTBlocks.RED_MYRTLE_LEAF_CARPET, NTBlocks.RED_MYRTLE_LEAVES);
+        leafCarpetRecipe(recipeOutput, NTBlocks.PURPLE_MYRTLE_LEAF_CARPET, NTBlocks.PURPLE_MYRTLE_LEAVES);
 
         // ==========================================
         // MINERALS & ORES

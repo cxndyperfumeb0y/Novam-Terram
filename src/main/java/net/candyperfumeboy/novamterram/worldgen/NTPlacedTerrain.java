@@ -282,9 +282,9 @@ final class NTPlacedTerrain {
 
         // Rainforest: streams across the forest floor, and vines hung from whatever trees are overhead
         register(context, RAINFOREST_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
-                onGround(RarityFilter.onAverageOnceEvery(3)));
+                onGround(RarityFilter.onAverageOnceEvery(5)));
         register(context, RAINFOREST_VINES_PLACED, configured.getOrThrow(NTConfiguredFeatures.CANOPY_VINES),
-                List.of(CountPlacement.of(12), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome()));
+                List.of(CountPlacement.of(6), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome()));
         register(context, FOREST_ARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ARCH),
                 onGround(RarityFilter.onAverageOnceEvery(16)));
         register(context, FOREST_ARCH_RARE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ARCH),

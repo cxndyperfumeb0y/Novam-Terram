@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-08T16:00:01.396669	Item Models: novamterram
+// 1.21.1	2026-12-08T18:21:31.7944264	Item Models: novamterram
 73ec7d1f749ac7ae99398ab9102acf710bcbc2ab assets/novamterram/models/item/agave.json
 baf2c72a70bd249c6f95515b347b5d3b76c7426e assets/novamterram/models/item/almond.json
 bb1eafd1811853da412db8c9e9323b6c454e7b42 assets/novamterram/models/item/almond_boat.json
@@ -125,7 +125,10 @@ a1d9d091615fdca971899586fcf6ac22e71c68c3 assets/novamterram/models/item/mossy_co
 f3dcb9f79e8faed33fe81fe92fdf6688e91f402d assets/novamterram/models/item/mossy_cobbled_serpentinite_wall.json
 2195ef53afe2961ab497dfbae559e4dbad8c9ea5 assets/novamterram/models/item/mossy_cobbled_slate_wall.json
 3eea5be08035c3b9bffed6ded4f6827c7bab5937 assets/novamterram/models/item/mossy_cobbled_travertine_wall.json
+8dcd7efe4543aea43a907b0bbd84766c2cb2bf02 assets/novamterram/models/item/myrtle_berry.json
+4d0e0cacdfcd9656b494196f384e514c725967a0 assets/novamterram/models/item/myrtle_honey.json
 2990e44a47430e8a41fba16bf61e5b251bfeb04c assets/novamterram/models/item/myrtle_leaf_carpet.json
+9565d84238078efb10cc9adc6d5f4e6ed8cd002c assets/novamterram/models/item/myrtle_tea.json
 e148c5f643385d87b4b82bf22c955f8b39cb7ec5 assets/novamterram/models/item/olive.json
 f06e4193ae0a61d71b55d3ca7f630b9923118626 assets/novamterram/models/item/olive_leaves.json
 895d874c29fef8c9cff7c01fa0b6dfb808db5206 assets/novamterram/models/item/olivine_sandstone_wall.json
@@ -148,6 +151,7 @@ de0cf61e4968a9834a4f32ca9b820b047748f5a9 assets/novamterram/models/item/pomegran
 36e923e86aef4adfa4c2905571a88e7763dbc0c3 assets/novamterram/models/item/purple_bluebell.json
 cecee053fbd0bf34bcdb5ecff6690ce27c38574e assets/novamterram/models/item/purple_bluebell_cluster.json
 dc799ff55ea3efc3bdca8709dd749e7e67882805 assets/novamterram/models/item/purple_coneflower.json
+48c2b3013bb427d7917d7fdf2c2219a568493405 assets/novamterram/models/item/purple_myrtle_leaf_carpet.json
 dd2b82de70dd3b38a66b1eaf5cc9ccd5b812c6a6 assets/novamterram/models/item/purple_myrtle_sapling.json
 ebe4e332413fea8a0c39a222866e6b06abb0fc5d assets/novamterram/models/item/raw_iolite.json
 cd3666ebf4a5e5a450121d7b03b489e8f6fe4352 assets/novamterram/models/item/raw_jadeite.json
@@ -162,6 +166,7 @@ c45137e3bb24ad0403d1cf738eb64b5e75e5ba7d assets/novamterram/models/item/red_ceda
 572d984f0b8fbde3b1d070369ebd05a34f1487dd assets/novamterram/models/item/red_cedar_hanging_sign.json
 26e6ac1071f82e8dfbe6df02763dc81b2779baec assets/novamterram/models/item/red_cedar_sapling.json
 7a2d2b22c6a82b911767de54bb1b9d36d650e9b5 assets/novamterram/models/item/red_cedar_sign.json
+6e038f3b4b8e353670290abc71373e41abf9966b assets/novamterram/models/item/red_myrtle_leaf_carpet.json
 bd1e9a7fbc94963205c3f4b8f31eac31bb844d29 assets/novamterram/models/item/red_myrtle_sapling.json
 65a85dce6585805af5d910e9cc2e5250dce1c24e assets/novamterram/models/item/rhodochrosite.json
 447d31f16601cca3a97b562b3a595af3e0df2cd3 assets/novamterram/models/item/rhyolite_brick_wall.json
@@ -193,8 +198,11 @@ f82fd9c2c445aa8d83ff9e1208f3d439f891a892 assets/novamterram/models/item/thistle.
 0839e70ba432ad8606804e76e523fdc5c569fbc0 assets/novamterram/models/item/travertine_brick_wall.json
 4c13283dc4ac8dee57a1e1e10f4215ac55622f88 assets/novamterram/models/item/travertine_wall.json
 827a7a84e9c5294f1f271593ca6be0917d40402b assets/novamterram/models/item/trillium.json
+809f905e05a424c518fc387899dc7879eb94c747 assets/novamterram/models/item/violet_paulownia_sapling.json
 d4b4fa6a0fcb33375d87fd8555b3ab1a4794791b assets/novamterram/models/item/white_myrtle_sapling.json
+495c69484d58edd509ce568b591f21d61f6f8baa assets/novamterram/models/item/white_paulownia_sapling.json
 d0fe0212e21704676f796d2b50e782a376fc77b0 assets/novamterram/models/item/white_sandstone_wall.json
 178a716b90f1cae2a695901fd3218284fb0ffe05 assets/novamterram/models/item/wild_columbine.json
+0580b77637ec0b001296e2f6f63046d5ddd0d196 assets/novamterram/models/item/wisteria_sapling.json
 ee867d4fafd734a0eefece64fb5986e4cc48a4d6 assets/novamterram/models/item/yellow_autumnal_leaf_carpet.json
 1066de5f52122259545750327179507abebb7672 assets/novamterram/models/item/yellow_autumnal_pine_sapling.json

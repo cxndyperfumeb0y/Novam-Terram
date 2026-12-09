@@ -8,13 +8,19 @@ import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.data.worldgen.features.VegetationFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.*;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.core.Vec3i;
 import java.util.List;
 
 import static net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures.*;
@@ -125,7 +131,7 @@ final class NTPlacedPlants {
                 onSurface(CountPlacement.of(8)));
 
         register(context, RAINFOREST_MELON, configured.getOrThrow(VegetationFeatures.PATCH_MELON),
-                onSurface(CountPlacement.of(2)));
+                onSurface(RarityFilter.onAverageOnceEvery(2)));
 
         // Ozark Forest floor: grass and ferns, redbud blossom drifts, wild berries
         register(context, OZARK_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
@@ -144,11 +150,11 @@ final class NTPlacedPlants {
                 onSurface(RarityFilter.onAverageOnceEvery(10)));
 
         register(context, RAINFOREST_WATERLILY, configured.getOrThrow(VegetationFeatures.PATCH_WATERLILY),
-                onSurface(CountPlacement.of(4)));
+                onSurface(CountPlacement.of(2)));
 
         // Sugar cane only grows next to water, so this puts reeds along the river banks
         register(context, RAINFOREST_SUGAR_CANE, configured.getOrThrow(VegetationFeatures.PATCH_SUGAR_CANE),
-                onSurface(CountPlacement.of(3)));
+                onSurface(CountPlacement.of(2)));
 
         register(context, CYPRESS_WATERLILY, configured.getOrThrow(VegetationFeatures.PATCH_WATERLILY),
                 onSurface(CountPlacement.of(10)));
@@ -300,7 +306,7 @@ final class NTPlacedPlants {
                 onSurface(NoiseThresholdCountPlacement.of(-0.8D, 5, 10)));
 
         register(context, RAINFOREST_GRASS_PLACED, configured.getOrThrow(NTConfiguredFeatures.RAINFOREST_GRASS),
-                onSurface(NoiseThresholdCountPlacement.of(-0.8D, 5, 8)));
+                onSurface(NoiseThresholdCountPlacement.of(-0.8D, 3, 5)));
 
         register(context, ANDEAN_GRASS_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_GRASS),
                 onSurface(NoiseThresholdCountPlacement.of(-0.8D, 2, 4)));
@@ -344,12 +350,186 @@ final class NTPlacedPlants {
         register(context, GOLDEN_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_LEAF_PILE_KEY),
                 underLeaves(10, NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
 
+        // Each carpet only appears under leaves of its own colour
         register(context, MYRTLE_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_LEAF_PILE_KEY),
-                underLeaves(48, NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.RED_MYRTLE_LEAVES.get(),
-                        NTBlocks.PURPLE_MYRTLE_LEAVES.get()));
+                underLeaves(48, NTBlocks.WHITE_MYRTLE_LEAVES.get()));
+        register(context, RED_MYRTLE_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.RED_MYRTLE_LEAF_PILE_KEY),
+                underLeaves(48, NTBlocks.RED_MYRTLE_LEAVES.get()));
+        register(context, PURPLE_MYRTLE_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.PURPLE_MYRTLE_LEAF_PILE_KEY),
+                underLeaves(48, NTBlocks.PURPLE_MYRTLE_LEAVES.get()));
 
         register(context, PAULOWNIA_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.PAULOWNIA_LEAF_PILE_KEY),
                 underLeaves(6, NTBlocks.PAULOWNIA_LEAVES.get()));
+
+        // ---- Rivers, Myrtle Fields and Royal Forest (vanilla plants, placed by Novam Terram's own rules) ----
+        placeRiversAndMeadows(context, configured);
+    }
+
+    private static Holder<ConfiguredFeature<?, ?>> vanilla(HolderGetter<ConfiguredFeature<?, ?>> configured, String name) {
+        return configured.getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.withDefaultNamespace(name)));
+    }
+
+    /** Water at this offset from the spot being checked. */
+    private static BlockPredicate waterAt(int x, int y, int z) {
+        return BlockPredicate.matchesFluids(new Vec3i(x, y, z), List.of(Fluids.WATER));
+    }
+
+    /** Dry ground that has water within two blocks of it (a riverbank). */
+    private static PlacementModifier riverbank() {
+        return BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
+                BlockPredicate.not(waterAt(0, -1, 0)),
+                BlockPredicate.anyOf(waterAt(1, -1, 0), waterAt(-1, -1, 0), waterAt(0, -1, 1), waterAt(0, -1, -1),
+                        waterAt(2, -1, 0), waterAt(-2, -1, 0), waterAt(0, -1, 2), waterAt(0, -1, -2))));
+    }
+
+
+    /** Flat, solid ground in a ring {@code r} blocks out (so a pond placed here has dry, level banks all round). */
+    private static PlacementModifier flatGround(int r) {
+        int[][] spots = {{r, 0}, {-r, 0}, {0, r}, {0, -r}, {r, r}, {-r, -r}, {r, -r}, {-r, r}};
+        java.util.List<BlockPredicate> checks = new java.util.ArrayList<>();
+        for (int[] s : spots) {
+            checks.add(BlockPredicate.solid(new Vec3i(s[0], -1, s[1])));
+            checks.add(BlockPredicate.replaceable(new Vec3i(s[0], 0, s[1])));
+        }
+        return BlockPredicateFilter.forPredicate(BlockPredicate.allOf(checks));
+    }
+
+    private static PlacementModifier heightmap(Heightmap.Types type) {
+        return HeightmapPlacement.onHeightmap(type);
+    }
+
+    private static PlacementModifier wouldSurvive(Block sapling) {
+        return BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(sapling.defaultBlockState(), BlockPos.ZERO));
+    }
+
+    private static void placeRiversAndMeadows(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configured) {
+        PlacementModifier square = InSquarePlacement.spread();
+        PlacementModifier biome = BiomeFilter.biome();
+        PlacementModifier surface = heightmap(Heightmap.Types.WORLD_SURFACE_WG);
+
+        // -- Rivers --
+        register(context, RIVER_KELP_POOLS, vanilla(configured, "kelp"),
+                List.of(CountPlacement.of(10), square, heightmap(Heightmap.Types.OCEAN_FLOOR_WG),
+                        BlockPredicateFilter.forPredicate(waterAt(0, 3, 0)), biome));
+        register(context, RIVER_LILY_PADS, vanilla(configured, "patch_waterlily"),
+                List.of(RarityFilter.onAverageOnceEvery(2), square, surface, biome));
+        List<PlacementModifier> bankCane = List.of(CountPlacement.of(10), square, surface, riverbank(),
+                RarityFilter.onAverageOnceEvery(3), biome);
+        register(context, RIVER_BANK_CANE, vanilla(configured, "patch_sugar_cane"), bankCane);
+        register(context, RIVER_BANK_REEDS, vanilla(configured, "patch_sugar_cane"), bankCane);
+        register(context, RIVER_BANK_FERNS, vanilla(configured, "patch_large_fern"),
+                List.of(CountPlacement.of(10), square, surface, riverbank(), RarityFilter.onAverageOnceEvery(3), biome));
+
+        // -- Myrtle Fields --
+        // Ponds only where the ground is flat all around, so the water never runs downhill
+        register(context, MYRTLE_POND_PLACED, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_POND_CONFIG),
+                List.of(RarityFilter.onAverageOnceEvery(3), square, surface, flatGround(5),
+                        RandomOffsetPlacement.vertical(ConstantInt.of(-1)), biome));
+        // Groves of myrtle trees, shrubs, mossy stones and dry-grass patches
+        register(context, MYRTLE_GROVES, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_TREES_SELECTOR),
+                List.of(RarityFilter.onAverageOnceEvery(7), square, CountPlacement.of(UniformInt.of(5, 9)),
+                        RandomOffsetPlacement.horizontal(UniformInt.of(-5, 5)),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), SurfaceWaterDepthFilter.forMaxDepth(0),
+                        wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, MYRTLE_SHRUBS, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_SHRUB_CONFIG),
+                List.of(RarityFilter.onAverageOnceEvery(5), square, CountPlacement.of(UniformInt.of(1, 2)),
+                        RandomOffsetPlacement.horizontal(UniformInt.of(-3, 3)),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), SurfaceWaterDepthFilter.forMaxDepth(0),
+                        wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, RED_MYRTLE_SHRUBS, configured.getOrThrow(NTConfiguredFeatures.RED_MYRTLE_SHRUB_CONFIG),
+                List.of(RarityFilter.onAverageOnceEvery(7), square, CountPlacement.of(UniformInt.of(1, 2)),
+                        RandomOffsetPlacement.horizontal(UniformInt.of(-3, 3)),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), SurfaceWaterDepthFilter.forMaxDepth(0),
+                        wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, PURPLE_MYRTLE_SHRUBS, configured.getOrThrow(NTConfiguredFeatures.PURPLE_MYRTLE_SHRUB_CONFIG),
+                List.of(RarityFilter.onAverageOnceEvery(7), square, CountPlacement.of(UniformInt.of(1, 2)),
+                        RandomOffsetPlacement.horizontal(UniformInt.of(-3, 3)),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), SurfaceWaterDepthFilter.forMaxDepth(0),
+                        wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, MYRTLE_BOULDERS, vanilla(configured, "forest_rock"),
+                List.of(RarityFilter.onAverageOnceEvery(14), square, surface, biome));
+        register(context, MYRTLE_DRY_PATCHES, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_DRY_GRASS),
+                List.of(RarityFilter.onAverageOnceEvery(4), square, surface, biome));
+        register(context, MYRTLE_POND_LILIES, vanilla(configured, "patch_waterlily"),
+                List.of(RarityFilter.onAverageOnceEvery(3), square, surface, biome));
+        // Hedges: a few bushes bunched together
+        register(context, MYRTLE_HEDGE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_HEDGE_CONFIG),
+                List.of(RarityFilter.onAverageOnceEvery(3), square, CountPlacement.of(UniformInt.of(3, 5)),
+                        RandomOffsetPlacement.horizontal(UniformInt.of(-3, 3)),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), SurfaceWaterDepthFilter.forMaxDepth(0),
+                        wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, MYRTLE_SWEET_BERRIES, vanilla(configured, "patch_berry_bush"),
+                List.of(RarityFilter.onAverageOnceEvery(8), square, surface, biome));
+        register(context, MYRTLE_BLUEBERRIES, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
+                List.of(RarityFilter.onAverageOnceEvery(10), square, surface, biome));
+        register(context, MYRTLE_DRIFTS, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_DRIFT_FLOWERS),
+                List.of(CountPlacement.of(2), square, surface, biome));
+        register(context, MYRTLE_BEE_TREES, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_BEE_OAK),
+                List.of(RarityFilter.onAverageOnceEvery(14), square, heightmap(Heightmap.Types.OCEAN_FLOOR),
+                        SurfaceWaterDepthFilter.forMaxDepth(0), wouldSurvive(Blocks.OAK_SAPLING), biome));
+
+        // -- Royal Forest --
+        register(context, ROYAL_BOULDERS, vanilla(configured, "forest_rock"),
+                List.of(RarityFilter.onAverageOnceEvery(5), square, surface, biome));
+        register(context, ROYAL_GLADES, configured.getOrThrow(NTConfiguredFeatures.ROYAL_GLADE_FLOWERS),
+                List.of(RarityFilter.onAverageOnceEvery(3), square, surface, biome));
+        register(context, ROYAL_BROWN_MUSHROOMS, vanilla(configured, "patch_brown_mushroom"),
+                List.of(RarityFilter.onAverageOnceEvery(7), square, heightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), biome));
+        register(context, ROYAL_RED_MUSHROOMS, vanilla(configured, "patch_red_mushroom"),
+                List.of(RarityFilter.onAverageOnceEvery(9), square, heightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), biome));
+        register(context, ROYAL_CANOPY_TREES, configured.getOrThrow(NTConfiguredFeatures.ROYAL_TREES_SELECTOR),
+                List.of(CountPlacement.of(2), square, SurfaceWaterDepthFilter.forMaxDepth(0),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, ROYAL_VINES, vanilla(configured, "vines"),
+                List.of(CountPlacement.of(60), square,
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(64), VerticalAnchor.absolute(110)), biome));
+        register(context, ROYAL_PETAL_GROUND, configured.getOrThrow(NTConfiguredFeatures.PAULOWNIA_LEAF_PILE_KEY),
+                List.of(CountPlacement.of(3), square, heightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), biome));
+        register(context, ROYAL_GROVES, configured.getOrThrow(NTConfiguredFeatures.ROYAL_TREES_SELECTOR),
+                List.of(RarityFilter.onAverageOnceEvery(8), square, CountPlacement.of(UniformInt.of(4, 7)),
+                        RandomOffsetPlacement.horizontal(UniformInt.of(-5, 5)),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), SurfaceWaterDepthFilter.forMaxDepth(0),
+                        wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, ROYAL_WISTERIA, configured.getOrThrow(NTConfiguredFeatures.WISTERIA_TREE_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(5), square, SurfaceWaterDepthFilter.forMaxDepth(0),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, ROYAL_GRAND_TREES, configured.getOrThrow(NTConfiguredFeatures.PAULOWNIA_GRAND_TREE_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(9), square, SurfaceWaterDepthFilter.forMaxDepth(0),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, ROYAL_LOGS_X, configured.getOrThrow(NTConfiguredFeatures.ROYAL_LOG_X_CONFIG),
+                List.of(RarityFilter.onAverageOnceEvery(6), square, heightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                        flatGround(2), biome));
+        register(context, ROYAL_LOGS_Z, configured.getOrThrow(NTConfiguredFeatures.ROYAL_LOG_Z_CONFIG),
+                List.of(RarityFilter.onAverageOnceEvery(6), square, heightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                        flatGround(2), biome));
+        register(context, ROYAL_MOSS, configured.getOrThrow(NTConfiguredFeatures.ROYAL_MOSS_CONFIG),
+                List.of(CountPlacement.of(2), square, heightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), biome));
+        register(context, ROYAL_BLUEBERRIES, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
+                List.of(RarityFilter.onAverageOnceEvery(7), square, surface, biome));
+        register(context, ROYAL_AZALEAS, vanilla(configured, "azalea_tree"),
+                List.of(RarityFilter.onAverageOnceEvery(10), square, SurfaceWaterDepthFilter.forMaxDepth(0),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, ROYAL_GARDENS, configured.getOrThrow(NTConfiguredFeatures.ROYAL_GARDEN_FLOWERS),
+                List.of(RarityFilter.onAverageOnceEvery(4), square, surface, biome));
+        register(context, ROYAL_HUGE_RED, vanilla(configured, "huge_red_mushroom"),
+                List.of(RarityFilter.onAverageOnceEvery(22), square, heightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                        wouldSurvive(Blocks.RED_MUSHROOM), biome));
+        register(context, ROYAL_HUGE_BROWN, vanilla(configured, "huge_brown_mushroom"),
+                List.of(RarityFilter.onAverageOnceEvery(26), square, heightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                        wouldSurvive(Blocks.BROWN_MUSHROOM), biome));
+        register(context, ROYAL_ROOTS, configured.getOrThrow(NTConfiguredFeatures.ROYAL_ROOTS_CONFIG),
+                List.of(CountPlacement.of(40), square,
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(60), VerticalAnchor.absolute(130)),
+                        EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
+                        RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(Blocks.HANGING_ROOTS.defaultBlockState(), BlockPos.ZERO)),
+                        biome));
+        register(context, ROYAL_POND_PLACED, configured.getOrThrow(NTConfiguredFeatures.ROYAL_POND_CONFIG),
+                List.of(RarityFilter.onAverageOnceEvery(4), square, surface, flatGround(4),
+                        RandomOffsetPlacement.vertical(ConstantInt.of(-1)), biome));
+        register(context, ROYAL_SPRINGS, vanilla(configured, "spring_water"),
+                List.of(CountPlacement.of(20), square,
+                        HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.absolute(192)), biome));
     }
 
     /** Picks spots on the ground that have one of these leaf blocks somewhere overhead. */

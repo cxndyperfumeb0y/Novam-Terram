@@ -151,6 +151,28 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_FROST_MEADOW          = registerKey("blue_frost_meadow");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_LUPINE_PATCH          = registerKey("blue_lupine_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUEBERRY_PATCH            = registerKey("blueberry_patch");
+
+    // --- MYRTLE FIELDS, ROYAL FOREST ---
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MYRTLE_POND_CONFIG          = registerKey("myrtle_pond");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MYRTLE_HEDGE_CONFIG         = registerKey("myrtle_hedge");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MYRTLE_DRIFT_FLOWERS        = registerKey("myrtle_drift_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MYRTLE_SHRUB_CONFIG         = registerKey("myrtle_shrub");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RED_MYRTLE_SHRUB_CONFIG     = registerKey("red_myrtle_shrub");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PURPLE_MYRTLE_SHRUB_CONFIG  = registerKey("purple_myrtle_shrub");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MYRTLE_DRY_GRASS            = registerKey("myrtle_dry_grass");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WHITE_PAULOWNIA_TREE_KEY    = registerKey("white_paulownia_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VIOLET_PAULOWNIA_TREE_KEY   = registerKey("violet_paulownia_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WISTERIA_TREE_KEY           = registerKey("wisteria_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_TREES_SELECTOR        = registerKey("royal_trees_selector");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PAULOWNIA_GRAND_TREE_KEY    = registerKey("paulownia_grand_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_LOG_X_CONFIG          = registerKey("royal_fallen_log_x");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_LOG_Z_CONFIG          = registerKey("royal_fallen_log_z");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_MOSS_CONFIG           = registerKey("royal_moss_carpet");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MYRTLE_BEE_OAK              = registerKey("myrtle_bee_oak");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_GARDEN_FLOWERS        = registerKey("royal_garden_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_ROOTS_CONFIG          = registerKey("royal_hanging_roots");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_POND_CONFIG           = registerKey("royal_pond");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_GLADE_FLOWERS         = registerKey("royal_glade_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_LICHEN_PATCH          = registerKey("blue_lichen_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_SNOW_BOUGH            = registerKey("blue_snow_bough");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_SNAG_KEY              = registerKey("blue_snag");
@@ -162,6 +184,8 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> FROSTED_REEDS_CONFIGURED  = registerKey("frosted_reeds");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMNAL_LEAF_PILE_KEY    = registerKey("autumnal_leaf_pile");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MYRTLE_LEAF_PILE_KEY = registerKey("myrtle_leaf_pile");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RED_MYRTLE_LEAF_PILE_KEY = registerKey("red_myrtle_leaf_pile");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PURPLE_MYRTLE_LEAF_PILE_KEY = registerKey("purple_myrtle_leaf_pile");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PAULOWNIA_LEAF_PILE_KEY = registerKey("paulownia_leaf_pile");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMNAL_BOULDER_CONFIG   = registerKey("autumnal_boulder");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GOLDEN_BIRCH_KEY = registerKey("golden_birch");

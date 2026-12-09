@@ -6,22 +6,16 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 0.8,
+  "downfall": 0.95,
   "effects": {
-    "fog_color": 15391231,
-    "foliage_color": 5413731,
-    "grass_color": 7123836,
+    "fog_color": 14537714,
+    "foliage_color": 3509112,
+    "grass_color": 5220490,
     "music": {
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
       "sound": "minecraft:music.overworld.cherry_grove"
-    },
-    "particle": {
-      "options": {
-        "type": "minecraft:cherry_leaves"
-      },
-      "probability": 0.005
     },
     "sky_color": 11515391,
     "water_color": 4445678,
@@ -210,5 +204,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.7
+  "temperature": 0.65
 }

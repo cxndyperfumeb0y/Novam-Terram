@@ -21,11 +21,7 @@
       "max_steps": 20,
       "target_condition": {
         "type": "minecraft:matching_blocks",
-        "blocks": [
-          "novamterram:white_myrtle_leaves",
-          "novamterram:red_myrtle_leaves",
-          "novamterram:purple_myrtle_leaves"
-        ]
+        "blocks": "novamterram:white_myrtle_leaves"
       }
     },
     {

@@ -107,6 +107,12 @@ public class NTBlocks {
     // Paulownia
     public static final DeferredBlock<Block> PAULOWNIA_LEAVES = leaves("paulownia_leaves", Blocks.OAK_LEAVES, NTParticles.PAULOWNIA_LEAF);
     public static final DeferredBlock<Block> PAULOWNIA_SAPLING = sapling("paulownia_sapling", NTTreeGrowers.PAULOWNIA, Blocks.OAK_SAPLING);
+    public static final DeferredBlock<Block> WHITE_PAULOWNIA_LEAVES = leaves("white_paulownia_leaves", Blocks.OAK_LEAVES, NTParticles.MYRTLE_LEAF);
+    public static final DeferredBlock<Block> WHITE_PAULOWNIA_SAPLING = sapling("white_paulownia_sapling", NTTreeGrowers.WHITE_PAULOWNIA, Blocks.OAK_SAPLING);
+    public static final DeferredBlock<Block> VIOLET_PAULOWNIA_LEAVES = leaves("violet_paulownia_leaves", Blocks.OAK_LEAVES, NTParticles.PAULOWNIA_LEAF);
+    public static final DeferredBlock<Block> VIOLET_PAULOWNIA_SAPLING = sapling("violet_paulownia_sapling", NTTreeGrowers.VIOLET_PAULOWNIA, Blocks.OAK_SAPLING);
+    public static final DeferredBlock<Block> WISTERIA_LEAVES = leaves("wisteria_leaves", Blocks.OAK_LEAVES, NTParticles.PURPLE_MYRTLE_LEAF);
+    public static final DeferredBlock<Block> WISTERIA_SAPLING = sapling("wisteria_sapling", NTTreeGrowers.WISTERIA, Blocks.OAK_SAPLING);
     public static final DeferredBlock<Block> PAULOWNIA_LEAF_CARPET = leafCarpet("paulownia_leaf_carpet", MapColor.COLOR_PURPLE);
 
     // Myrtle
@@ -116,7 +122,10 @@ public class NTBlocks {
     public static final DeferredBlock<Block> RED_MYRTLE_SAPLING = sapling("red_myrtle_sapling", NTTreeGrowers.RED_MYRTLE, Blocks.OAK_SAPLING);
     public static final DeferredBlock<Block> PURPLE_MYRTLE_LEAVES = leaves("purple_myrtle_leaves", Blocks.CHERRY_LEAVES, NTParticles.PURPLE_MYRTLE_LEAF);
     public static final DeferredBlock<Block> PURPLE_MYRTLE_SAPLING = sapling("purple_myrtle_sapling", NTTreeGrowers.PURPLE_MYRTLE, Blocks.OAK_SAPLING);
+    /** The white myrtle's carpet (the id stays "myrtle_leaf_carpet" so old worlds keep it). */
     public static final DeferredBlock<Block> MYRTLE_LEAF_CARPET = leafCarpet("myrtle_leaf_carpet", MapColor.PLANT);
+    public static final DeferredBlock<Block> RED_MYRTLE_LEAF_CARPET = leafCarpet("red_myrtle_leaf_carpet", MapColor.COLOR_RED);
+    public static final DeferredBlock<Block> PURPLE_MYRTLE_LEAF_CARPET = leafCarpet("purple_myrtle_leaf_carpet", MapColor.COLOR_PURPLE);
 
     // ==========================================
     // FLOWERS & PETALS
@@ -327,7 +336,8 @@ public class NTBlocks {
         }
 
         for (DeferredBlock<Block> leaves : List.of(ORANGE_AUTUMNAL_LEAVES, YELLOW_AUTUMNAL_LEAVES, GOLDEN_ASPEN_LEAVES, PAULOWNIA_LEAVES,
-                WHITE_MYRTLE_LEAVES, RED_MYRTLE_LEAVES, PURPLE_MYRTLE_LEAVES, OLIVE_LEAVES)) {
+                WHITE_MYRTLE_LEAVES, RED_MYRTLE_LEAVES, PURPLE_MYRTLE_LEAVES, OLIVE_LEAVES,
+                WHITE_PAULOWNIA_LEAVES, VIOLET_PAULOWNIA_LEAVES, WISTERIA_LEAVES)) {
             fire.setFlammable(leaves.get(), 30, 60);
         }
     }

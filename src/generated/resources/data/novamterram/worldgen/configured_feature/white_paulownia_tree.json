@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:paulownia_tree",
+  "config": {
+    "base_height": 8,
+    "bee_chance": 0.08,
+    "leaves": {
+      "Name": "novamterram:white_paulownia_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "minecraft:oak_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 3.2
+  }
+}

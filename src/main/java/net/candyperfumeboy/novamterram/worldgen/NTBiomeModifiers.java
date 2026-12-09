@@ -1,6 +1,7 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomeTags;
+import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -84,6 +85,22 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> BEARS_FOREST = registerKey("brown_bears_forest");
     public static final ResourceKey<BiomeModifier> BEARS_HIGHLAND = registerKey("brown_bears_highland");
 
+
+    // --- RIVERS, MYRTLE FIELDS, ROYAL FOREST ---
+    public static final ResourceKey<BiomeModifier> RIVER_POOLS_KELP = registerKey("river_00_pools_kelp");
+    public static final ResourceKey<BiomeModifier> RIVER_LILY_PADS = registerKey("river_01_lily_pads");
+    public static final ResourceKey<BiomeModifier> RIVER_BANK_CANE = registerKey("river_02_bank_cane");
+    public static final ResourceKey<BiomeModifier> RIVER_BANK_REEDS = registerKey("river_03_bank_reeds");
+    public static final ResourceKey<BiomeModifier> RIVER_BANK_FERNS = registerKey("river_04_bank_ferns");
+    public static final ResourceKey<BiomeModifier> RIVER_FISH = registerKey("river_05_fish");
+    public static final ResourceKey<BiomeModifier> MYRTLE_PONDS = registerKey("myrtle_00_ponds");
+    public static final ResourceKey<BiomeModifier> MYRTLE_VEGETATION = registerKey("myrtle_01_veg");
+    public static final ResourceKey<BiomeModifier> MYRTLE_LIVESTOCK = registerKey("myrtle_02_livestock");
+    public static final ResourceKey<BiomeModifier> ROYAL_PONDS = registerKey("royal_00_ponds");
+    public static final ResourceKey<BiomeModifier> ROYAL_SPRINGS_MOD = registerKey("royal_01_springs");
+    public static final ResourceKey<BiomeModifier> ROYAL_ROCKS = registerKey("royal_02_rocks");
+    public static final ResourceKey<BiomeModifier> ROYAL_VEGETATION = registerKey("royal_03_veg");
+
     //BIRCH FOREST
     public static final ResourceKey<BiomeModifier> BIRCH_VISION_CLEANUP = registerKey("birch_forest_cleanup");
     public static final ResourceKey<BiomeModifier> APPLY_BIRCH_VISION = registerKey("apply_birch_vision");
@@ -131,6 +148,7 @@ public class NTBiomeModifiers {
         registerFlowerForestExclusives(context, biomes, placedFeatures);
         registerBirchRevampModifiers(context, biomes, placedFeatures);
         registerGeologyModifiers(context, biomes, placedFeatures);
+        registerRiverAndMeadowModifiers(context, biomes, placedFeatures);
 
     }
 
@@ -507,6 +525,69 @@ public class NTBiomeModifiers {
                         features.getOrThrow(NTPlacedFeatures.MOSSY_BOULDER_PLACED)
                 ),
                 GenerationStep.Decoration.LOCAL_MODIFICATIONS));
+    }
+
+    @SafeVarargs
+    private static HolderSet<PlacedFeature> placed(HolderGetter<PlacedFeature> features, ResourceKey<PlacedFeature>... keys) {
+        return HolderSet.direct(java.util.Arrays.stream(keys).map(features::getOrThrow).toList());
+    }
+
+    private static ResourceKey<Biome> nt(String name) {
+        return ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, name));
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void registerRiverAndMeadowModifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
+        HolderSet<Biome> river = biomeSet(biomes, Biomes.RIVER);
+        GenerationStep.Decoration veg = GenerationStep.Decoration.VEGETAL_DECORATION;
+
+        // Rivers: kelp in the deep pools, lily pads, sugar cane on the banks, more fish
+        context.register(RIVER_POOLS_KELP, new BiomeModifiers.AddFeaturesBiomeModifier(river, placed(features, NTPlacedFeatures.RIVER_KELP_POOLS), veg));
+        context.register(RIVER_LILY_PADS, new BiomeModifiers.AddFeaturesBiomeModifier(river, placed(features, NTPlacedFeatures.RIVER_LILY_PADS), veg));
+        context.register(RIVER_BANK_CANE, new BiomeModifiers.AddFeaturesBiomeModifier(river, placed(features, NTPlacedFeatures.RIVER_BANK_CANE), veg));
+        // Banks in Novam Terram's own biomes: reeds in the warm and wet ones, ferns in the cool and shady ones
+        context.register(RIVER_BANK_REEDS, new BiomeModifiers.AddFeaturesBiomeModifier(
+                biomeSet(biomes, nt("heath"), nt("myrtle_fields"), nt("bluebell_woods"), nt("saffron_grove"), nt("gallery_forest"),
+                        nt("mirror_mire"), nt("coastal_chaparral"), nt("maquis"), nt("aegean")),
+                placed(features, NTPlacedFeatures.RIVER_BANK_REEDS), veg));
+        context.register(RIVER_BANK_FERNS, new BiomeModifiers.AddFeaturesBiomeModifier(
+                biomeSet(biomes, nt("blue_grove"), nt("autumnal_taiga"), nt("ozark_forest"), nt("royal_forest"),
+                        nt("cloud_forest"), nt("rainforest")),
+                placed(features, NTPlacedFeatures.RIVER_BANK_FERNS), veg));
+        context.register(RIVER_FISH, new BiomeModifiers.AddSpawnsBiomeModifier(river, java.util.List.of(
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.COD, 10, 3, 6),
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.PUFFERFISH, 2, 1, 3),
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.SQUID, 4, 1, 2))));
+
+        // Myrtle Fields
+        HolderSet<Biome> myrtle = biomeSet(biomes, NTBiomes.MYRTLE_FIELDS);
+        context.register(MYRTLE_PONDS, new BiomeModifiers.AddFeaturesBiomeModifier(myrtle,
+                placed(features, NTPlacedFeatures.MYRTLE_POND_PLACED), GenerationStep.Decoration.LAKES));
+        context.register(MYRTLE_VEGETATION, new BiomeModifiers.AddFeaturesBiomeModifier(myrtle,
+                placed(features, NTPlacedFeatures.MYRTLE_GROVES, NTPlacedFeatures.MYRTLE_SHRUBS, NTPlacedFeatures.RED_MYRTLE_SHRUBS, NTPlacedFeatures.PURPLE_MYRTLE_SHRUBS,
+                        NTPlacedFeatures.MYRTLE_BOULDERS, NTPlacedFeatures.MYRTLE_DRY_PATCHES, NTPlacedFeatures.MYRTLE_POND_LILIES, NTPlacedFeatures.MYRTLE_HEDGE_PLACED,
+                        NTPlacedFeatures.MYRTLE_SWEET_BERRIES, NTPlacedFeatures.MYRTLE_BLUEBERRIES,
+                        NTPlacedFeatures.MYRTLE_DRIFTS, NTPlacedFeatures.MYRTLE_BEE_TREES), veg));
+        context.register(MYRTLE_LIVESTOCK, new BiomeModifiers.AddSpawnsBiomeModifier(myrtle, java.util.List.of(
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.HORSE, 6, 2, 5),
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.DONKEY, 2, 1, 3))));
+
+        // Royal Forest
+        HolderSet<Biome> royal = biomeSet(biomes, NTBiomes.ROYAL_FOREST);
+        context.register(ROYAL_PONDS, new BiomeModifiers.AddFeaturesBiomeModifier(royal,
+                placed(features, NTPlacedFeatures.ROYAL_POND_PLACED), GenerationStep.Decoration.LAKES));
+        context.register(ROYAL_SPRINGS_MOD, new BiomeModifiers.AddFeaturesBiomeModifier(royal,
+                placed(features, NTPlacedFeatures.ROYAL_SPRINGS), GenerationStep.Decoration.FLUID_SPRINGS));
+        context.register(ROYAL_ROCKS, new BiomeModifiers.AddFeaturesBiomeModifier(royal,
+                placed(features, NTPlacedFeatures.ROYAL_BOULDERS), GenerationStep.Decoration.LOCAL_MODIFICATIONS));
+        context.register(ROYAL_VEGETATION, new BiomeModifiers.AddFeaturesBiomeModifier(royal,
+                placed(features, NTPlacedFeatures.ROYAL_CANOPY_TREES, NTPlacedFeatures.ROYAL_GLADES,
+                        NTPlacedFeatures.ROYAL_BROWN_MUSHROOMS, NTPlacedFeatures.ROYAL_RED_MUSHROOMS,
+                        NTPlacedFeatures.ROYAL_PETAL_GROUND, NTPlacedFeatures.ROYAL_VINES,
+                        NTPlacedFeatures.ROYAL_GROVES, NTPlacedFeatures.ROYAL_WISTERIA, NTPlacedFeatures.ROYAL_GRAND_TREES, NTPlacedFeatures.ROYAL_LOGS_X,
+                        NTPlacedFeatures.ROYAL_LOGS_Z, NTPlacedFeatures.ROYAL_MOSS,
+                        NTPlacedFeatures.ROYAL_BLUEBERRIES, NTPlacedFeatures.ROYAL_AZALEAS, NTPlacedFeatures.ROYAL_GARDENS,
+                        NTPlacedFeatures.ROYAL_HUGE_RED, NTPlacedFeatures.ROYAL_HUGE_BROWN, NTPlacedFeatures.ROYAL_ROOTS), veg));
     }
 
     private static ResourceKey<BiomeModifier> registerKey(String name) {

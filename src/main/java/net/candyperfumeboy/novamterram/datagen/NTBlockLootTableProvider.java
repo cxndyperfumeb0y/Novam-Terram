@@ -153,25 +153,33 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get());
         add(NTBlocks.PAULOWNIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.PAULOWNIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(NTBlocks.PAULOWNIA_SAPLING.get());
+        add(NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.WHITE_PAULOWNIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        dropSelf(NTBlocks.WHITE_PAULOWNIA_SAPLING.get());
+        add(NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.VIOLET_PAULOWNIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        dropSelf(NTBlocks.VIOLET_PAULOWNIA_SAPLING.get());
+        add(NTBlocks.WISTERIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.WISTERIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        dropSelf(NTBlocks.WISTERIA_SAPLING.get());
         dropSelf(NTBlocks.PAULOWNIA_LEAF_CARPET.get());
         add(NTBlocks.WHITE_MYRTLE_LEAVES.get(), block ->
-                createLeavesDrops(block, NTBlocks.WHITE_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+                withBerries(block, createLeavesDrops(block, NTBlocks.WHITE_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES)));
         dropSelf(NTBlocks.WHITE_MYRTLE_SAPLING.get());
 
 // --- RED MYRTLE ---
         add(NTBlocks.RED_MYRTLE_LEAVES.get(), block ->
-                createLeavesDrops(block, NTBlocks.RED_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+                withBerries(block, createLeavesDrops(block, NTBlocks.RED_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES)));
         dropSelf(NTBlocks.RED_MYRTLE_SAPLING.get());
 
 // --- PURPLE MYRTLE ---
         add(NTBlocks.PURPLE_MYRTLE_LEAVES.get(), block ->
-                createLeavesDrops(block, NTBlocks.PURPLE_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+                withBerries(block, createLeavesDrops(block, NTBlocks.PURPLE_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES)));
         dropSelf(NTBlocks.PURPLE_MYRTLE_SAPLING.get());
         // potted saplings drop an empty pot and the sapling
         for (DeferredBlock<net.minecraft.world.level.block.FlowerPotBlock> pot : NTBlocks.POTTED_SAPLINGS) {
             add(pot.get(), block -> createPotFlowerItemTable(((net.minecraft.world.level.block.FlowerPotBlock) block).getPotted()));
         }
         dropSelf(NTBlocks.MYRTLE_LEAF_CARPET.get());
+        dropSelf(NTBlocks.RED_MYRTLE_LEAF_CARPET.get());
+        dropSelf(NTBlocks.PURPLE_MYRTLE_LEAF_CARPET.get());
 
         dropSelf(NTBlocks.HEATHER.get());
         dropSelf(NTBlocks.LAVENDER.get());
@@ -246,5 +254,15 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
     @Override
     protected Iterable<Block> getKnownBlocks() {
         return NTBlocks.BLOCKS.getEntries().stream().map(Holder::value)::iterator;
+    }
+
+    /** Myrtle leaves sometimes drop myrtle berries (not when sheared or silk-touched). */
+    private LootTable.Builder withBerries(Block leaves, LootTable.Builder drops) {
+        return drops.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .when(net.minecraft.world.level.storage.loot.predicates.MatchTool.toolMatches(
+                        net.minecraft.advancements.critereon.ItemPredicate.Builder.item().of(net.minecraft.world.item.Items.SHEARS)).invert())
+                .when(this.hasSilkTouch().invert())
+                .add(this.applyExplosionCondition(leaves, LootItem.lootTableItem(NTItems.MYRTLE_BERRY.get()))
+                        .when(net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance(0.04F))));
     }
 }

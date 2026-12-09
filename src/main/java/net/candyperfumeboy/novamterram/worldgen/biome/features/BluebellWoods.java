@@ -254,7 +254,7 @@ public final class BluebellWoods {
             }
             float roll = random.nextFloat();
             if (roll < 0.6F) {
-                level.setBlock(pos, Blocks.MOSS_CARPET.defaultBlockState(), 2);
+                FeatureUtil.setGrounded(level, pos, Blocks.MOSS_CARPET.defaultBlockState(), 2);
             } else if (roll < 0.72F) {
                 level.setBlock(pos, Blocks.FERN.defaultBlockState(), 2);
             }
@@ -321,7 +321,7 @@ public final class BluebellWoods {
             }
             if (mossy && random.nextFloat() < 0.4F) {
                 level.setBlock(pos.below(), Blocks.MOSS_BLOCK.defaultBlockState(), 2);
-                level.setBlock(pos, Blocks.MOSS_CARPET.defaultBlockState(), 2);
+                FeatureUtil.setGrounded(level, pos, Blocks.MOSS_CARPET.defaultBlockState(), 2);
                 return true;
             }
             return false;
@@ -454,7 +454,7 @@ public final class BluebellWoods {
                     level.setBlock(floor, (random.nextInt(3) == 0 ? Blocks.CRACKED_STONE_BRICKS : Blocks.MOSSY_STONE_BRICKS).defaultBlockState(), 2);
                     clearAbove(level, floor.above());
                     if ((dx != 0 || dz != 0) && random.nextBoolean()) {
-                        level.setBlock(floor.above(), Blocks.MOSS_CARPET.defaultBlockState(), 2);
+                        FeatureUtil.setGrounded(level, floor.above(), Blocks.MOSS_CARPET.defaultBlockState(), 2);
                     }
                 }
             }

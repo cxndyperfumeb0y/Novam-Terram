@@ -37,6 +37,9 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.SAFFRON_THREADS.get());
         basicItem(NTItems.SAFFRON_STEW.get());
         basicItem(NTItems.HEATHER_HONEY.get());
+        basicItem(NTItems.MYRTLE_BERRY.get());
+        basicItem(NTItems.MYRTLE_TEA.get());
+        basicItem(NTItems.MYRTLE_HONEY.get());
         basicItem(NTItems.LAVENDER_TEA.get());
         basicItem(NTItems.HEATHER_TEA.get());
         basicItem(NTItems.GOLDENROD_TEA.get());
@@ -91,9 +94,11 @@ public class NTItemModelProvider extends ItemModelProvider {
 
         // --- FLORA ---
         saplingItem(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING); saplingItem(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING);
+        saplingItem(NTBlocks.WHITE_PAULOWNIA_SAPLING); saplingItem(NTBlocks.VIOLET_PAULOWNIA_SAPLING); saplingItem(NTBlocks.WISTERIA_SAPLING);
         saplingItem(NTBlocks.PAULOWNIA_SAPLING); saplingItem(NTBlocks.PURPLE_MYRTLE_SAPLING); saplingItem(NTBlocks.WHITE_MYRTLE_SAPLING); saplingItem(NTBlocks.RED_MYRTLE_SAPLING);
         simpleBlockItemModel(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET); simpleBlockItemModel(NTBlocks.MAPLE_LEAF_CARPET); simpleBlockItemModel(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET);
         simpleBlockItemModel(NTBlocks.PAULOWNIA_LEAF_CARPET); simpleBlockItemModel(NTBlocks.MYRTLE_LEAF_CARPET);
+        simpleBlockItemModel(NTBlocks.RED_MYRTLE_LEAF_CARPET); simpleBlockItemModel(NTBlocks.PURPLE_MYRTLE_LEAF_CARPET);
         simpleBlockItemModel(NTBlocks.OLIVE_LEAVES);
         podzolItem(NTBlocks.BLUE_PODZOL);
         basicBlockItem(NTBlocks.HEATHER); basicBlockItem(NTBlocks.LAVENDER); basicBlockItem(NTBlocks.ASTER); basicBlockItem(NTBlocks.BLUEBELL); basicBlockItem(NTBlocks.PURPLE_BLUEBELL);

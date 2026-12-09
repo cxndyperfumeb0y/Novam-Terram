@@ -118,7 +118,9 @@ public class NTItemTagProvider extends ItemTagsProvider {
                 NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get().asItem(),
                 NTBlocks.MAPLE_LEAF_CARPET.get().asItem(),
                 NTBlocks.PAULOWNIA_LEAF_CARPET.get().asItem(),
-                NTBlocks.MYRTLE_LEAF_CARPET.get().asItem()
+                NTBlocks.MYRTLE_LEAF_CARPET.get().asItem(),
+                NTBlocks.RED_MYRTLE_LEAF_CARPET.get().asItem(),
+                NTBlocks.PURPLE_MYRTLE_LEAF_CARPET.get().asItem()
         );
 
         // ==========================================

@@ -20,6 +20,8 @@ public class NTTrades {
         if (event.getType() == VillagerProfession.FARMER) {
             var trades = event.getTrades();
             // farmers buy herbs and sell teas as they level up
+            trades.get(1).add(new VillagerTrades.EmeraldForItems(NTItems.MYRTLE_BERRY.get(), 14, 16, 2));
+            trades.get(2).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.MYRTLE_TEA.get()), 2, 1, 8, 5, 0.05F));
             trades.get(2).add(new VillagerTrades.EmeraldForItems(NTBlocks.LAVENDER.get(), 12, 12, 5));
             trades.get(2).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.HEATHER_TEA.get()), 2, 1, 8, 5, 0.05F));
             trades.get(3).add(new VillagerTrades.EmeraldForItems(NTBlocks.GOLDENROD.get(), 12, 12, 10));

@@ -73,7 +73,7 @@ final class NTConfiguredTerrain {
 
         register(context, GEOTHERMAL_VENT_CONFIGURED, NTFeatures.GEOTHERMAL_VENT.get(), NoneFeatureConfiguration.INSTANCE);
 
-        register(context, CALCITE_BOULDER,          Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.CALCITE.defaultBlockState()));
+        register(context, CALCITE_BOULDER,          Feature.FOREST_ROCK, new BlockStateConfiguration(NTBlocks.MARBLE.rock.get().defaultBlockState()));
 
         register(context, TUFF_BOULDER,             Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.TUFF.defaultBlockState()));
 
@@ -232,14 +232,18 @@ final class NTConfiguredTerrain {
 
         // Cloud Forest floor: thick ferns and tall ferns, a little grass, and the odd orchid
         register(context, CLOUD_UNDERGROWTH_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3,
-                PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(
-                        SimpleWeightedRandomList.<BlockState>builder()
-                                .add(Blocks.FERN.defaultBlockState(), 46)
-                                .add(Blocks.LARGE_FERN.defaultBlockState(), 22)
-                                .add(Blocks.SHORT_GRASS.defaultBlockState(), 14)
-                                .add(Blocks.MOSS_CARPET.defaultBlockState(), 10)
-                                .add(Blocks.BLUE_ORCHID.defaultBlockState(), 5)
-                                .add(Blocks.RED_MUSHROOM.defaultBlockState(), 3))))));
+                PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(
+                                SimpleWeightedRandomList.<BlockState>builder()
+                                        .add(Blocks.FERN.defaultBlockState(), 46)
+                                        .add(Blocks.LARGE_FERN.defaultBlockState(), 22)
+                                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 14)
+                                        .add(Blocks.MOSS_CARPET.defaultBlockState(), 10)
+                                        .add(Blocks.BLUE_ORCHID.defaultBlockState(), 5)
+                                        .add(Blocks.RED_MUSHROOM.defaultBlockState(), 3))),
+                        net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.allOf(
+                                net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                                net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.hasSturdyFace(
+                                        new net.minecraft.core.Vec3i(0, -1, 0), net.minecraft.core.Direction.UP)))));
 
         // Gallery Forest floor: lush tall grass and ferns on the damp river banks, with a few wildflowers
         register(context, GALLERY_UNDERGROWTH_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3,

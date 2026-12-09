@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "item": "novamterram:myrtle_berry"
+    },
+    {
+      "item": "novamterram:myrtle_berry"
+    },
+    {
+      "item": "novamterram:myrtle_berry"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:myrtle_honey"
+  }
+}

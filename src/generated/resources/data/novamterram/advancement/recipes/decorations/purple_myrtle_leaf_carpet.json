@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_purple_myrtle_leaves": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:purple_myrtle_leaves"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:purple_myrtle_leaf_carpet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_purple_myrtle_leaves"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:purple_myrtle_leaf_carpet"
+    ]
+  }
+}

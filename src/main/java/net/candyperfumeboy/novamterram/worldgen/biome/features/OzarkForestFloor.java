@@ -45,8 +45,7 @@ public final class OzarkForestFloor {
 
     private static boolean put(WorldGenLevel level, BlockPos pos, BlockState state) {
         if (!level.ensureCanWrite(pos)) return false;
-        level.setBlock(pos, state, 2);
-        return true;
+        return FeatureUtil.setGrounded(level, pos, state, 2);
     }
 
     /** Moss, a mushroom or nothing on top of a log. */

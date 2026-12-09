@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "novamterram:myrtle_fields",
+  "spawners": [
+    {
+      "type": "minecraft:horse",
+      "maxCount": 5,
+      "minCount": 2,
+      "weight": 6
+    },
+    {
+      "type": "minecraft:donkey",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 2
+    }
+  ]
+}

@@ -39,6 +39,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -46,6 +47,42 @@ import java.util.List;
 
 @EventBusSubscriber(modid = NovamTerram.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public class NovamTerramClient {
+
+    // ---- Myrtle leaves and carpets follow the biome's foliage colour (only the grey leaf layer is tinted; the blossoms keep their own colour) ----
+
+    private static int whiten(int rgb, float amount) {
+        int r = (rgb >> 16) & 255, g = (rgb >> 8) & 255, b = rgb & 255;
+        r += (int) ((255 - r) * amount);
+        g += (int) ((255 - g) * amount);
+        b += (int) ((255 - b) * amount);
+        return (r << 16) | (g << 8) | b;
+    }
+
+    private static int myrtleTint(net.minecraft.world.level.BlockAndTintGetter level, net.minecraft.core.BlockPos pos, float whiten) {
+        int foliage = (level != null && pos != null)
+                ? net.minecraft.client.renderer.BiomeColors.getAverageFoliageColor(level, pos)
+                : net.minecraft.world.level.FoliageColor.getDefaultColor();
+        return whiten(foliage, whiten);
+    }
+
+    @SubscribeEvent
+    public static void onBlockColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tint) -> myrtleTint(level, pos, 0.0F),
+                NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.MYRTLE_LEAF_CARPET.get());
+        event.register((state, level, pos, tint) -> myrtleTint(level, pos, 0.0F),
+                NTBlocks.RED_MYRTLE_LEAVES.get(), NTBlocks.RED_MYRTLE_LEAF_CARPET.get());
+        event.register((state, level, pos, tint) -> myrtleTint(level, pos, 0.0F),
+                NTBlocks.PURPLE_MYRTLE_LEAVES.get(), NTBlocks.PURPLE_MYRTLE_LEAF_CARPET.get());
+    }
+
+    @SubscribeEvent
+    public static void onItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tint) -> whiten(net.minecraft.world.level.FoliageColor.getDefaultColor(), 0.0F),
+                NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.MYRTLE_LEAF_CARPET.get());
+        event.register((stack, tint) -> whiten(net.minecraft.world.level.FoliageColor.getDefaultColor(), 0.0F),
+                NTBlocks.RED_MYRTLE_LEAVES.get(), NTBlocks.RED_MYRTLE_LEAF_CARPET.get(),
+                NTBlocks.PURPLE_MYRTLE_LEAVES.get(), NTBlocks.PURPLE_MYRTLE_LEAF_CARPET.get());
+    }
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {

@@ -273,15 +273,17 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.MYRTLE_GRASS_PLACED,
                 NTPlacedFeatures.MYRTLE_FLOWERS_PLACED,
                 NTPlacedFeatures.MYRTLE_TREES_PLACED,
-                NTPlacedFeatures.MYRTLE_LEAF_PILE_PLACED);
+                NTPlacedFeatures.MYRTLE_LEAF_PILE_PLACED,
+                NTPlacedFeatures.RED_MYRTLE_LEAF_PILE_PLACED,
+                NTPlacedFeatures.PURPLE_MYRTLE_LEAF_PILE_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 12, 1, 5);
         spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 8, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 15, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.BEE, 5, 1, 2);
 
-        return biome(climate(true, 0.6f, 0.6f),
-                colors(0x4F7BA3, 0x0A233B, 0xD7E9FF, 0x78A7FF, 0x65ae56, 0x7cc157)
+        return biome(climate(true, 0.6f, 0.85f),
+                colors(0x4A90C8, 0x123B5A, 0xDCE4EE, 0x86B3F0, 0x6BC26F, 0x5EB86A)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_MEADOW)),
                 spawns, gen);
     }
@@ -307,9 +309,8 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 15, 1, 4);
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 15, 1, 6);
 
-        return biome(climate(true, 0.7f, 0.8f),
-                colors(0x43D5EE, 0x1F2A38, 0xEAD9FF, 0xAFB5FF, 0x6CB37C, 0x529B63)
-                        .ambientParticle(new AmbientParticleSettings(ParticleTypes.CHERRY_LEAVES, 0.005f))
+        return biome(climate(true, 0.65f, 0.95f),
+                colors(0x43D5EE, 0x1F2A38, 0xDDD3F2, 0xAFB5FF, 0x4FA88A, 0x358B78)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_CHERRY_GROVE)),
                 spawns, gen);
     }
@@ -495,7 +496,8 @@ public class NTBiomeFactory {
     private static Biome createRainforest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
-        MobSpawnSettings.Builder spawns = baseSpawns();
+        // No hostile mobs here: the thick canopy keeps the floor dark all day, so they would spawn in daylight
+        MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
 
         // Giants first, then the canopy, the undergrowth, reeds along the banks and vines hanging over it all
         // (vines last, the same as the Cloud and Gallery forests, or Minecraft refuses to load: "feature order cycle")

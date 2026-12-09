@@ -25,6 +25,10 @@ public final class NTTreeGrowers {
     public static final TreeGrower OLIVE = single("olive", NTConfiguredFeatures.OLIVE_TREE_KEY);
     public static final TreeGrower PAULOWNIA = single("paulownia", NTConfiguredFeatures.PAULOWNIA_TREE_KEY);
 
+    public static final TreeGrower WHITE_PAULOWNIA = single("white_paulownia", NTConfiguredFeatures.WHITE_PAULOWNIA_TREE_KEY);
+    public static final TreeGrower VIOLET_PAULOWNIA = single("violet_paulownia", NTConfiguredFeatures.VIOLET_PAULOWNIA_TREE_KEY);
+    public static final TreeGrower WISTERIA = single("wisteria", NTConfiguredFeatures.WISTERIA_TREE_KEY);
+
     // ---- Flowering myrtles ----
     public static final TreeGrower WHITE_MYRTLE = single("white_myrtle", NTConfiguredFeatures.WHITE_MYRTLE_TREE_KEY);
     public static final TreeGrower RED_MYRTLE = single("red_myrtle", NTConfiguredFeatures.RED_MYRTLE_TREE_KEY);

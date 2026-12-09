@@ -34,8 +34,7 @@ public final class OzarkFeatures {
 
     private static boolean put(WorldGenLevel level, BlockPos pos, BlockState state) {
         if (!level.ensureCanWrite(pos)) return false;
-        level.setBlock(pos, state, 2);
-        return true;
+        return FeatureUtil.setGrounded(level, pos, state, 2);
     }
 
     /**
@@ -83,6 +82,18 @@ public final class OzarkFeatures {
             boolean pool = random.nextFloat() < 0.5F;
             int poolRadius = Math.max(1, radius / 2 - 1);
             boolean any = false;
+
+            // Leave trees alone: no sinkhole where a trunk stands in or beside the hole (it would be left floating)
+            for (int dx = -radius - 2; dx <= radius + 2; dx++) {
+                for (int dz = -radius - 2; dz <= radius + 2; dz++) {
+                    int gy = FeatureUtil.groundY(level, centre.getX() + dx, centre.getZ() + dz);
+                    for (int y = gy; y <= gy + 14; y++) {
+                        if (level.getBlockState(new BlockPos(centre.getX() + dx, y, centre.getZ() + dz)).is(BlockTags.LOGS)) {
+                            return false;
+                        }
+                    }
+                }
+            }
 
             for (int dx = -radius - 1; dx <= radius + 1; dx++) {
                 for (int dz = -radius - 1; dz <= radius + 1; dz++) {

@@ -119,7 +119,7 @@ public final class ForestDetails {
                     if (level.isEmptyBlock(top)) {
                         float roll = random.nextFloat();
                         if (roll < 0.35F) {
-                            level.setBlock(top, Blocks.MOSS_CARPET.defaultBlockState(), 2);
+                            FeatureUtil.setGrounded(level, top, Blocks.MOSS_CARPET.defaultBlockState(), 2);
                         } else if (roll < 0.45F) {
                             level.setBlock(top, (random.nextBoolean() ? Blocks.BROWN_MUSHROOM : Blocks.RED_MUSHROOM).defaultBlockState(), 2);
                         }
@@ -173,7 +173,7 @@ public final class ForestDetails {
                         BlockPos top = base.above(height);
                         float roll = random.nextFloat();
                         if (roll < 0.4F && level.isEmptyBlock(top)) {
-                            level.setBlock(top, Blocks.MOSS_CARPET.defaultBlockState(), 2);
+                            FeatureUtil.setGrounded(level, top, Blocks.MOSS_CARPET.defaultBlockState(), 2);
                         } else if (roll < 0.55F && level.isEmptyBlock(top)) {
                             level.setBlock(top, (random.nextBoolean() ? Blocks.BROWN_MUSHROOM : Blocks.RED_MUSHROOM).defaultBlockState(), 2);
                         }
@@ -344,7 +344,7 @@ public final class ForestDetails {
             BlockPos centre = new BlockPos(origin.getX(), baseY, origin.getZ());
             clearAndSet(level, centre, logFor(level, centre).defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
             if (level.isEmptyBlock(centre.above())) {
-                level.setBlock(centre.above(), random.nextBoolean() ? Blocks.MOSS_CARPET.defaultBlockState() : Blocks.BROWN_MUSHROOM.defaultBlockState(), 2);
+                FeatureUtil.setGrounded(level, centre.above(), random.nextBoolean() ? Blocks.MOSS_CARPET.defaultBlockState() : Blocks.BROWN_MUSHROOM.defaultBlockState(), 2);
             }
             return true;
         }

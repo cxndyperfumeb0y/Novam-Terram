@@ -94,24 +94,24 @@ final class NTConfiguredTrees {
         // Vanilla Forest and Flower Forest: mostly oak and birch like vanilla, with a few more big oaks.
         // (Each chance is tested in order, so these work out to: oak 32%, fancy oak 26%, birch 18%, tall oak 24%.)
         register(context, FOREST_TREE_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.OAK_BEES_0002)), 0.32F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.FANCY_OAK_BEES_0002)), 0.3824F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.BIRCH_BEES_0002)), 0.4286F)),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeOak(0.002F)), 0.32F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeFancyOak(0.002F)), 0.3824F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeBirch(0.002F)), 0.4286F)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(TALL_OAK_KEY))));
 
         // Flower Forest: lighter and brighter, with more birch and oak and the beehive-heavy vanilla trees.
         // (Works out to: oak 35%, birch 30%, fancy oak 14%, tall oak 21%.)
         register(context, FLOWER_FOREST_TREE_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.OAK_BEES_002)), 0.35F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.BIRCH_BEES_002)), 0.4615F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.FANCY_OAK_BEES_002)), 0.4F)),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeOak(0.02F)), 0.35F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeBirch(0.02F)), 0.4615F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeFancyOak(0.02F)), 0.4F)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(TALL_OAK_KEY))));
 
         // Bluebell Woods: mostly tall slim birches, some oaks (several can hold bee nests), no paulownias
         register(context, BLUEBELL_TREES, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.OAK_BEES_002)), 0.18F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.FANCY_OAK_BEES_002)), 0.12F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(TreeFeatures.BIRCH_BEES_002)), 0.2F)),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeOak(0.02F)), 0.18F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeFancyOak(0.02F)), 0.12F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeBirch(0.02F)), 0.2F)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(HIGHLAND_BIRCH_KEY))));
         register(context, BLUEBELL_SHRUB, Feature.TREE, shrub(Blocks.OAK_LOG, Blocks.OAK_LEAVES));
 
@@ -270,6 +270,20 @@ final class NTConfiguredTrees {
         // Hand-built (see worldgen/tree): umbrella paulownia, vase-shaped myrtles
         register(context, PAULOWNIA_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.PAULOWNIA_LEAVES.get(), 8, 3.2F, 0.08F));
+        register(context, PAULOWNIA_GRAND_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
+                hand(Blocks.OAK_LOG, NTBlocks.PAULOWNIA_LEAVES.get(), 13, 4.6F, 0.05F));
+        register(context, MYRTLE_BEE_OAK, Feature.TREE, safeOak(0.05F));
+        register(context, WHITE_PAULOWNIA_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
+                hand(Blocks.OAK_LOG, NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), 8, 3.2F, 0.08F));
+        register(context, VIOLET_PAULOWNIA_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
+                hand(Blocks.OAK_LOG, NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), 8, 3.2F, 0.08F));
+        register(context, WISTERIA_TREE_KEY, NTFeatures.WISTERIA_TREE.get(),
+                hand(Blocks.OAK_LOG, NTBlocks.WISTERIA_LEAVES.get(), 5, 3.6F, 0.1F));
+        register(context, ROYAL_TREES_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(WHITE_PAULOWNIA_TREE_KEY)), 0.22F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(VIOLET_PAULOWNIA_TREE_KEY)), 0.28F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(WISTERIA_TREE_KEY)), 0.15F)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(PAULOWNIA_TREE_KEY))));
         register(context, WHITE_MYRTLE_TREE_KEY, NTFeatures.MYRTLE_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.WHITE_MYRTLE_LEAVES.get(), 5, 2.3F, 0.1F));
         register(context, RED_MYRTLE_TREE_KEY, NTFeatures.MYRTLE_TREE.get(),
@@ -423,6 +437,29 @@ final class NTConfiguredTrees {
                 .decorators(decorators)
                 .ignoreVines()
                 .build();
+    }
+
+    // The vanilla bee-nest trees can crash world generation (their decorator throws if a tree has leaves but no logs),
+    // so these copies of the vanilla oak, fancy oak and birch use our safe decorator instead.
+    private static TreeConfiguration safeOak(float bees) {
+        return new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.OAK_LOG), new StraightTrunkPlacer(4, 2, 0),
+                BlockStateProvider.simple(Blocks.OAK_LEAVES), new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new SafeBeehiveDecorator(bees))).ignoreVines().build();
+    }
+
+    private static TreeConfiguration safeFancyOak(float bees) {
+        return new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.OAK_LOG), new FancyTrunkPlacer(3, 11, 0),
+                BlockStateProvider.simple(Blocks.OAK_LEAVES), new FancyFoliagePlacer(ConstantInt.of(2), ConstantInt.of(4), 4),
+                new TwoLayersFeatureSize(0, 0, 0, OptionalInt.of(4))).decorators(List.of(new SafeBeehiveDecorator(bees))).ignoreVines().build();
+    }
+
+    private static TreeConfiguration safeBirch(float bees) {
+        return new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.BIRCH_LOG), new StraightTrunkPlacer(5, 2, 0),
+                BlockStateProvider.simple(Blocks.BIRCH_LEAVES), new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new SafeBeehiveDecorator(bees))).ignoreVines().build();
     }
 
     /** One log high with a low, bushy top. */

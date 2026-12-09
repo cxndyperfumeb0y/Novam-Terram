@@ -41,6 +41,9 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, PaulowniaTree> PAULOWNIA_TREE =
             FEATURES.register("paulownia_tree", () -> new PaulowniaTree(HandTreeConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, WisteriaTree> WISTERIA_TREE =
+            FEATURES.register("wisteria_tree", () -> new WisteriaTree(HandTreeConfiguration.CODEC));
+
     public static final DeferredHolder<Feature<?>, MyrtleTree> MYRTLE_TREE =
             FEATURES.register("myrtle_tree", () -> new MyrtleTree(HandTreeConfiguration.CODEC));
 

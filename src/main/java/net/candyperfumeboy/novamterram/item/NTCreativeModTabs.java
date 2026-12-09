@@ -179,6 +179,12 @@ public class NTCreativeModTabs {
 
                         output.accept(NTBlocks.PAULOWNIA_LEAVES.get());
                         output.accept(NTBlocks.PAULOWNIA_SAPLING.get());
+                        output.accept(NTBlocks.WHITE_PAULOWNIA_LEAVES.get());
+                        output.accept(NTBlocks.WHITE_PAULOWNIA_SAPLING.get());
+                        output.accept(NTBlocks.VIOLET_PAULOWNIA_LEAVES.get());
+                        output.accept(NTBlocks.VIOLET_PAULOWNIA_SAPLING.get());
+                        output.accept(NTBlocks.WISTERIA_LEAVES.get());
+                        output.accept(NTBlocks.WISTERIA_SAPLING.get());
                         output.accept(NTBlocks.PAULOWNIA_LEAF_CARPET.get());
 
                         output.accept(NTBlocks.WHITE_MYRTLE_LEAVES.get());
@@ -188,6 +194,8 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.PURPLE_MYRTLE_LEAVES.get());
                         output.accept(NTBlocks.PURPLE_MYRTLE_SAPLING.get());
                         output.accept(NTBlocks.MYRTLE_LEAF_CARPET.get());
+                        output.accept(NTBlocks.RED_MYRTLE_LEAF_CARPET.get());
+                        output.accept(NTBlocks.PURPLE_MYRTLE_LEAF_CARPET.get());
 
                         output.accept(NTBlocks.OLIVE_LEAVES.get());
                         output.accept(NTItems.OLIVE.get());

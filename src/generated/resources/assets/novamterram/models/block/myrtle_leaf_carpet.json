@@ -1,8 +1,81 @@
 {
-  "parent": "minecraft:block/carpet",
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#leaf",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#leaf",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#leaf",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#leaf",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#leaf",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#leaf",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#blossom"
+        },
+        "east": {
+          "texture": "#blossom"
+        },
+        "north": {
+          "texture": "#blossom"
+        },
+        "south": {
+          "texture": "#blossom"
+        },
+        "up": {
+          "texture": "#blossom"
+        },
+        "west": {
+          "texture": "#blossom"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ]
+    }
+  ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "novamterram:block/white_myrtle_leaves",
-    "wool": "novamterram:block/white_myrtle_leaves"
+    "blossom": "novamterram:block/white_myrtle_leaves_blossom",
+    "leaf": "novamterram:block/white_myrtle_leaves",
+    "particle": "novamterram:block/white_myrtle_leaves"
   }
 }

@@ -282,7 +282,7 @@ final class NTPlacedTrees {
                 spacedDryGround(PlacementUtils.countExtra(1, 0.25f, 1)));
 
         register(context, BALSA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
-                spacedDryGround(PlacementUtils.countExtra(5, 0.1f, 1)));
+                spacedDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
 
         register(context, RAINFOREST_GIANT_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_GIANT_TREE_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
@@ -316,7 +316,7 @@ final class NTPlacedTrees {
                 spacedDryGround(PlacementUtils.countExtra(5, 0.1f, 1)));
 
         register(context, MAHOGANY_SHRUB_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MAHOGANY_SHRUB_KEY),
-                onDryGround(PlacementUtils.countExtra(6, 0.1f, 2)));   // shrubs: fewer than before, they were very dense
+                onDryGround(PlacementUtils.countExtra(4, 0.1f, 2)));   // shrubs: fewer than before, they were very dense
 
 
         register(context, GROTTO_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GROTTO_TREE_KEY),

@@ -125,6 +125,16 @@ public class NTItems {
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).alwaysEdible()
                             .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F).build()), true));
 
+    // --- MYRTLE ---
+    public static final DeferredItem<Item> MYRTLE_BERRY = ITEMS.register("myrtle_berry",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
+    public static final DeferredItem<Item> MYRTLE_TEA = tea("myrtle_tea", MobEffects.HEALTH_BOOST, 2400, false);
+    /** Myrtle honey: honey steeped with myrtle berries, a sweet drink that gives a short shield of absorption. */
+    public static final DeferredItem<Item> MYRTLE_HONEY = ITEMS.register("myrtle_honey",
+            () -> new HerbalTeaItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 600, 0), 1.0F).build()), false));
+
     private static DeferredItem<Item> tea(String name, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,
                                           int ticks, boolean cleansing) {
         return ITEMS.register(name, () -> new HerbalTeaItem(new Item.Properties().stacksTo(16)

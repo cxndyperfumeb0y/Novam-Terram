@@ -21,6 +21,9 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.*;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.*;
+import net.minecraft.world.level.levelgen.feature.stateproviders.NoiseProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedBlockStateProvider;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import java.util.List;
 
 import static net.candyperfumeboy.novamterram.worldgen.NTConfiguredFeatures.*;
@@ -59,7 +62,7 @@ final class NTConfiguredPlants {
                         .add(Blocks.FERN.defaultBlockState(), 20)));
 
         register(context, RAINFOREST_GRASS, Feature.RANDOM_PATCH,
-                patch(96, 7, 2, mix()
+                patch(40, 6, 2, mix()
                         .add(Blocks.SHORT_GRASS.defaultBlockState(), 70)
                         .add(Blocks.FERN.defaultBlockState(), 30)));
 
@@ -150,7 +153,7 @@ final class NTConfiguredPlants {
 
         // Cypress Fen: moss carpeting the mud banks
         register(context, FEN_MOSS, Feature.RANDOM_PATCH,
-                patch(48, 6, 2, BlockStateProvider.simple(Blocks.MOSS_CARPET)));
+                groundedPatch(48, 6, 2, BlockStateProvider.simple(Blocks.MOSS_CARPET)));
 
         register(context, FEN_MUSHROOM_PATCH, Feature.RANDOM_PATCH,
                 patch(16, 4, 2, mix()
@@ -292,6 +295,7 @@ final class NTConfiguredPlants {
         register(context, LAVENDER_PATCH, Feature.RANDOM_PATCH,
                 patch(64, 6, 2, BlockStateProvider.simple(NTBlocks.LAVENDER.get())));
 
+
         register(context, LAVENDER_PETALS_PATCH, Feature.FLOWER,
                 patch(64, 6, 2, petals(NTBlocks.LAVENDER_PETALS.get())));
 
@@ -327,16 +331,102 @@ final class NTConfiguredPlants {
                 patch(20, 4, 2, BlockStateProvider.simple(Blocks.SWEET_BERRY_BUSH.defaultBlockState()
                         .setValue(net.minecraft.world.level.block.SweetBerryBushBlock.AGE, 3))));
 
+        // One carpet per tree colour, kept in a tight patch so it stays under its own trees
         register(context, MYRTLE_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
-                carpetPatch(32, 4, leafCarpet(NTBlocks.MYRTLE_LEAF_CARPET.get())));
+                carpetPatch(24, 2, leafCarpet(NTBlocks.MYRTLE_LEAF_CARPET.get())));
+        register(context, RED_MYRTLE_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
+                carpetPatch(24, 2, leafCarpet(NTBlocks.RED_MYRTLE_LEAF_CARPET.get())));
+        register(context, PURPLE_MYRTLE_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
+                carpetPatch(24, 2, leafCarpet(NTBlocks.PURPLE_MYRTLE_LEAF_CARPET.get())));
 
         register(context, PAULOWNIA_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
                 carpetPatch(24, 4, leafCarpet(NTBlocks.PAULOWNIA_LEAF_CARPET.get())));
+
+        // ---- Myrtle Fields: ponds, hedges and wildflower drifts ----
+        register(context, MYRTLE_POND_CONFIG, Feature.DISK, new DiskConfiguration(
+                new RuleBasedBlockStateProvider(BlockStateProvider.simple(Blocks.WATER.defaultBlockState()), List.of()),
+                BlockPredicate.matchesBlocks(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.PODZOL, Blocks.ROOTED_DIRT),
+                UniformInt.of(2, 4), 1));
+
+        // A low, leafy hedge: one oak log wrapped in a bush of oak leaves (they take the meadow's grass colour)
+        register(context, MYRTLE_HEDGE_CONFIG, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.OAK_LOG),
+                new StraightTrunkPlacer(1, 0, 0),
+                BlockStateProvider.simple(Blocks.OAK_LEAVES.defaultBlockState()),
+                new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 2),
+                new net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize(0, 0, 0))
+                .ignoreVines()
+                .build());
+
+        // Wildflowers in big drifts: a slow noise decides which flower grows where, so each colour forms a patch
+        register(context, MYRTLE_DRIFT_FLOWERS, Feature.FLOWER,
+                patch(96, 7, 3, new NoiseProvider(7311L, new NormalNoise.NoiseParameters(-5, 1.0), 1.0F, List.of(
+                        Blocks.DANDELION.defaultBlockState(), Blocks.POPPY.defaultBlockState(),
+                        Blocks.AZURE_BLUET.defaultBlockState(), Blocks.CORNFLOWER.defaultBlockState(),
+                        Blocks.OXEYE_DAISY.defaultBlockState(), Blocks.ALLIUM.defaultBlockState(),
+                        Blocks.RED_TULIP.defaultBlockState(), Blocks.PINK_TULIP.defaultBlockState(),
+                        NTBlocks.LAVENDER.get().defaultBlockState(), NTBlocks.ASTER.get().defaultBlockState(),
+                        NTBlocks.BLUEBELL.get().defaultBlockState(), NTBlocks.GOLDENROD.get().defaultBlockState()))));
+
+        // Small shrubs, one colour each (white, red or purple myrtle leaves, never mixed)
+        register(context, MYRTLE_SHRUB_CONFIG, Feature.TREE, myrtleShrub(NTBlocks.WHITE_MYRTLE_LEAVES.get()));
+        register(context, RED_MYRTLE_SHRUB_CONFIG, Feature.TREE, myrtleShrub(NTBlocks.RED_MYRTLE_LEAVES.get()));
+        register(context, PURPLE_MYRTLE_SHRUB_CONFIG, Feature.TREE, myrtleShrub(NTBlocks.PURPLE_MYRTLE_LEAVES.get()));
+
+        // Patches of dry, straw-coloured grass among the green
+        register(context, MYRTLE_DRY_GRASS, Feature.RANDOM_PATCH,
+                patch(40, 6, 2, new WeightedStateProvider(mix()
+                        .add(NTBlocks.DRY_GRASS.get().defaultBlockState(), 3)
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 1))));
+
+        // ---- Royal Forest: ponds and flower glades ----
+        register(context, ROYAL_POND_CONFIG, Feature.DISK, new DiskConfiguration(
+                new RuleBasedBlockStateProvider(BlockStateProvider.simple(Blocks.WATER.defaultBlockState()), List.of()),
+                BlockPredicate.matchesBlocks(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.PODZOL, Blocks.ROOTED_DIRT),
+                UniformInt.of(2, 3), 1));
+
+        // Fallen logs lying along the forest floor (2 to 4 long, one per axis) and patches of moss
+        register(context, ROYAL_LOG_X_CONFIG, Feature.BLOCK_COLUMN, new BlockColumnConfiguration(
+                List.of(BlockColumnConfiguration.layer(UniformInt.of(2, 4), BlockStateProvider.simple(
+                        Blocks.OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X)))),
+                Direction.EAST, BlockPredicate.ONLY_IN_AIR_PREDICATE, false));
+        register(context, ROYAL_LOG_Z_CONFIG, Feature.BLOCK_COLUMN, new BlockColumnConfiguration(
+                List.of(BlockColumnConfiguration.layer(UniformInt.of(2, 4), BlockStateProvider.simple(
+                        Blocks.OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z)))),
+                Direction.SOUTH, BlockPredicate.ONLY_IN_AIR_PREDICATE, false));
+        register(context, ROYAL_MOSS_CONFIG, Feature.RANDOM_PATCH,
+                groundedPatch(40, 5, 2, BlockStateProvider.simple(Blocks.MOSS_CARPET)));
+
+        // Tall garden flowers (they place as two-block plants) and hanging roots
+        register(context, ROYAL_GARDEN_FLOWERS, Feature.FLOWER,
+                patch(32, 6, 2, new NoiseProvider(4417L, new NormalNoise.NoiseParameters(-3, 1.0), 1.0F, List.of(
+                        Blocks.LILAC.defaultBlockState(), Blocks.PEONY.defaultBlockState(),
+                        Blocks.ROSE_BUSH.defaultBlockState(), Blocks.LILAC.defaultBlockState()))));
+        register(context, ROYAL_ROOTS_CONFIG, Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.HANGING_ROOTS)));
+
+        register(context, ROYAL_GLADE_FLOWERS, Feature.FLOWER,
+                patch(96, 7, 3, new NoiseProvider(9923L, new NormalNoise.NoiseParameters(-5, 1.0), 1.0F, List.of(
+                        NTBlocks.BLEEDING_HEART.get().defaultBlockState(), NTBlocks.SILVER_SAGE.get().defaultBlockState(),
+                        NTBlocks.LAVENDER.get().defaultBlockState(), Blocks.ALLIUM.defaultBlockState(),
+                        Blocks.CORNFLOWER.defaultBlockState(), NTBlocks.ASTER.get().defaultBlockState()))));
     }
 
     // ----------------------------------------------------------------------------------------
     // Helpers: patch(tries, sideways spread, up/down spread, what to place)
     // ----------------------------------------------------------------------------------------
+
+
+    private static TreeConfiguration myrtleShrub(Block leaves) {
+        return new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.OAK_LOG),
+                new StraightTrunkPlacer(1, 0, 0),
+                BlockStateProvider.simple(leaves.defaultBlockState()),
+                new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 2),
+                new net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize(0, 0, 0))
+                .ignoreVines()
+                .build();
+    }
 
     private static RandomPatchConfiguration patch(int tries, int xzSpread, int ySpread, BlockStateProvider blocks) {
         return new RandomPatchConfiguration(tries, xzSpread, ySpread,
@@ -351,6 +441,15 @@ final class NTConfiguredPlants {
         return new RandomPatchConfiguration(tries, xzSpread, 1,
                 PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
                         new SimpleBlockConfiguration(new WeightedStateProvider(mix)),
+                        BlockPredicate.allOf(
+                                BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                                BlockPredicate.hasSturdyFace(new Vec3i(0, -1, 0), net.minecraft.core.Direction.UP))));
+    }
+
+    /** A patch of a single carpet-like block that only lands on solid ground, never on another carpet or in the air. */
+    private static RandomPatchConfiguration groundedPatch(int tries, int xzSpread, int ySpread, BlockStateProvider blocks) {
+        return new RandomPatchConfiguration(tries, xzSpread, ySpread,
+                PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(blocks),
                         BlockPredicate.allOf(
                                 BlockPredicate.ONLY_IN_AIR_PREDICATE,
                                 BlockPredicate.hasSturdyFace(new Vec3i(0, -1, 0), net.minecraft.core.Direction.UP))));
