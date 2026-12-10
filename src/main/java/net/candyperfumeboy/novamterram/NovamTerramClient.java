@@ -48,6 +48,12 @@ import java.util.List;
 @EventBusSubscriber(modid = NovamTerram.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public class NovamTerramClient {
 
+    /** Adds the "Config" button to this mod in the Mods screen, so the on/off switches can be changed in game. */
+    public static void registerConfigScreen(net.neoforged.fml.ModContainer container) {
+        container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
+                net.neoforged.neoforge.client.gui.ConfigurationScreen::new);
+    }
+
     // ---- Myrtle leaves and carpets follow the biome's foliage colour (only the grey leaf layer is tinted; the blossoms keep their own colour) ----
 
     private static int whiten(int rgb, float amount) {

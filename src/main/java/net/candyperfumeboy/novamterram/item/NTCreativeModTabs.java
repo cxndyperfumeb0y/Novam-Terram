@@ -22,7 +22,7 @@ public class NTCreativeModTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> NOVAM_TERRAM_TAB =
             CREATIVE_MODE_TABS.register("novam_terram_tab", () -> CreativeModeTab.builder()
                     .title(Component.translatable("creativetab.novam_terram_tab"))
-                    .icon(() -> new ItemStack(NTItems.OPAL.get()))
+                    .icon(() -> new ItemStack(NTItems.OLIVE.get()))
 
                     .displayItems((parameters, tabOutput) -> {
 

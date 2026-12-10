@@ -22,6 +22,17 @@ public class NTOverworldRegion extends Region {
 
     @Override
     public void addBiomes(Registry<Biome> registry, Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
+        // Biome switches are read here, every time a world's biome layout is built. After editing
+        // novamterram-common.toml, restart the game and make a NEW world (existing chunks keep what they have).
+        net.candyperfumeboy.novamterram.NovamTerram.LOGGER.info(
+                "Novam Terram biome switches: aegean={} maquis={} caldera={} cloud={} blueGrove={} mire={} chaparral={} andean={} saffron={} "
+                        + "ozark={} appalachian={} adirondack={} bluebell={} royal={} taiga={} heath={} myrtle={} rainforest={} amber={} cypress={} fungal={} gallery={}",
+                Config.ENABLE_AEGEAN.get(), Config.ENABLE_MAQUIS.get(), Config.ENABLE_CALDERA_GROTTO.get(), Config.ENABLE_CLOUD_FOREST.get(),
+                Config.ENABLE_BLUE_GROVE.get(), Config.ENABLE_MIRROR_MIRE.get(), Config.ENABLE_COASTAL_CHAPARRAL.get(), Config.ENABLE_ANDEAN_HILLS.get(),
+                Config.ENABLE_SAFFRON_GROVE.get(), Config.ENABLE_OZARK_FOREST.get(), Config.ENABLE_APPALACHIAN_HIGHLANDS.get(),
+                Config.ENABLE_ADIRONDACK_HIGHLANDS.get(), Config.ENABLE_BLUEBELL_WOODS.get(), Config.ENABLE_ROYAL_FOREST.get(),
+                Config.ENABLE_AUTUMNAL_TAIGA.get(), Config.ENABLE_HEATH.get(), Config.ENABLE_MYRTLE_FIELDS.get(), Config.ENABLE_RAINFOREST.get(),
+                Config.ENABLE_AMBER_SANDS.get(), Config.ENABLE_CYPRESS_FEN.get(), Config.ENABLE_FUNGAL_REACH.get(), Config.ENABLE_GALLERY_FOREST.get());
         NTSlotRules slots = new NTSlotRules();
 
         // ---- Uncommon and shape-specific first (earlier rules win) ----

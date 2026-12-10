@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-10T13:44:30.9450525	Registries
+// 1.21.1	2026-12-10T13:51:33.9361367	Registries
 b8a66f456de6e7f373adaa01e5a7a393365167bf data/novamterram/neoforge/biome_modifier/00_forest_vision_cleanup.json
 37bdb3af8dc312190f559b18e96822ad532b8b62 data/novamterram/neoforge/biome_modifier/01_apply_forest_vision.json
 8135541b7ab43dffe01f58c52fa3803b38ce289b data/novamterram/neoforge/biome_modifier/add_ancient_oak_flower_forest.json
@@ -83,8 +83,6 @@ f12b4e9c53e70bed3474a85cf3c751a38f030fb9 data/novamterram/neoforge/biome_modifie
 dd78261841f807a54ddea980064c47e84d91cd3d data/novamterram/neoforge/biome_modifier/songbirds_taiga.json
 9b77172a88f9df41a52f59affc54888e90a1e13f data/novamterram/neoforge/biome_modifier/songbirds_wetland.json
 b0834d7930a8d8aba56c38c15f96f23e747bbb84 data/novamterram/neoforge/biome_modifier/songbirds_woodland.json
-a1d45d1d219bc7e2581d88f10df9e07c44befc32 data/novamterram/neoforge/biome_modifier/zy_golden_birch.json
-79d7f9c59e768b35f351b07c98448ee7e95efb32 data/novamterram/neoforge/biome_modifier/zy_golden_old_birch.json
 f8f68fc8a7341c7887859b8787db366d15551678 data/novamterram/neoforge/biome_modifier/zz_golden_leaf_litter.json
 d7445d74e6e4ebe2dccf6c7a769720a1de9ffd8e data/novamterram/worldgen/biome/adirondack_highlands.json
 ed7b51a08f2cde154a2e9fe22e27a2146df85f76 data/novamterram/worldgen/biome/aegean.json

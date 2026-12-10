@@ -53,6 +53,9 @@ public class NovamTerram {
 
         // Config
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
+            NovamTerramClient.registerConfigScreen(modContainer);
+        }
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

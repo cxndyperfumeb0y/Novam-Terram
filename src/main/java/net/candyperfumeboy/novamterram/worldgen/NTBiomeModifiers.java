@@ -118,8 +118,6 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_RARE_APIARIES = registerKey("add_rare_apiaries");
     // These three have "zy" and "zz" names on purpose: modifiers run in name order, and the golden trees must be
     // planted after the normal trees, and the leaf litter after the golden trees (it only appears under yellow leaves).
-    public static final ResourceKey<BiomeModifier> GOLDEN_BIRCH_TREES = registerKey("zy_golden_birch");
-    public static final ResourceKey<BiomeModifier> GOLDEN_OLD_BIRCH_TREES = registerKey("zy_golden_old_birch");
     public static final ResourceKey<BiomeModifier> GOLDEN_LEAF_LITTER = registerKey("zz_golden_leaf_litter");
     public static final ResourceKey<BiomeModifier> ADD_BIRCH_VARIETY = registerKey("add_birch_variety");
     public static final ResourceKey<BiomeModifier> ADD_OLD_BIRCH_UNDERGROWTH = registerKey("add_old_birch_undergrowth");
@@ -399,17 +397,7 @@ public class NTBiomeModifiers {
                 GenerationStep.Decoration.VEGETAL_DECORATION
         ));
 
-        // Golden birch stands, then the fallen yellow leaves under them
-        context.register(GOLDEN_BIRCH_TREES, new BiomeModifiers.AddFeaturesBiomeModifier(
-                HolderSet.direct(biomes.getOrThrow(Biomes.BIRCH_FOREST)),
-                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.GOLDEN_BIRCH_PLACED)),
-                GenerationStep.Decoration.VEGETAL_DECORATION
-        ));
-        context.register(GOLDEN_OLD_BIRCH_TREES, new BiomeModifiers.AddFeaturesBiomeModifier(
-                HolderSet.direct(biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
-                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.GOLDEN_BIRCH_OLD_PLACED)),
-                GenerationStep.Decoration.VEGETAL_DECORATION
-        ));
+        // (No yellow autumnal birch stands any more: the golden aspens already supply the yellow, so only the fallen leaves remain.)
         context.register(GOLDEN_LEAF_LITTER, new BiomeModifiers.AddFeaturesBiomeModifier(
                 HolderSet.direct(biomes.getOrThrow(Biomes.BIRCH_FOREST), biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
                 HolderSet.direct(features.getOrThrow(NTPlacedFeatures.GOLDEN_LEAF_PILE_PLACED)),
