@@ -13,6 +13,12 @@
     "novamterram:cobbled_gneiss",
     "novamterram:mossy_cobbled_gneiss",
     "novamterram:cobbled_travertine",
-    "novamterram:mossy_cobbled_travertine"
+    "novamterram:mossy_cobbled_travertine",
+    "novamterram:cobbled_chalk",
+    "novamterram:mossy_cobbled_chalk",
+    "novamterram:cobbled_shale",
+    "novamterram:mossy_cobbled_shale",
+    "novamterram:cobbled_soapstone",
+    "novamterram:mossy_cobbled_soapstone"
   ]
 }

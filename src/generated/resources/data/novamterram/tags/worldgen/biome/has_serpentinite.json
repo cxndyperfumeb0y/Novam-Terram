@@ -1,18 +1,11 @@
 {
   "values": [
-    "#minecraft:is_badlands",
-    "#minecraft:is_savanna",
-    "#c:is_desert",
     {
-      "id": "novamterram:amber_sands",
+      "id": "novamterram:cloud_forest",
       "required": false
     },
     {
-      "id": "novamterram:caldera_grotto",
-      "required": false
-    },
-    {
-      "id": "novamterram:saffron_grove",
+      "id": "novamterram:royal_forest",
       "required": false
     }
   ]

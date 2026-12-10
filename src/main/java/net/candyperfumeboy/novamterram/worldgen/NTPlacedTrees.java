@@ -1,5 +1,7 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
+import net.candyperfumeboy.novamterram.worldgen.biome.surface.HeightFilter;
+
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -300,6 +302,30 @@ final class NTPlacedTrees {
                 spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
         register(context, OZARK_PINE_PLACED, configured.getOrThrow(TreeFeatures.PINE),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
+
+        // Appalachian Highlands: a mixed hardwood canopy, maples first, with birch, spruce on the cooler slopes
+        register(context, APPALACHIAN_MAPLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MAPLE_SELECTOR),
+                withHeight(spacedDryGround(PlacementUtils.countExtra(2, 0.2f, 1)), HeightFilter.below(APPALACHIAN_TREELINE)));
+        register(context, APPALACHIAN_OAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.POST_OAK_TREE_KEY),
+                withHeight(spacedDryGround(PlacementUtils.countExtra(1, 0.2f, 1)), HeightFilter.below(APPALACHIAN_TREELINE)));
+        register(context, APPALACHIAN_HICKORY_PLACED, configured.getOrThrow(NTConfiguredFeatures.HICKORY_TREE_KEY),
+                withHeight(spacedDryGround(PlacementUtils.countExtra(0, 0.5f, 1)), HeightFilter.below(APPALACHIAN_TREELINE)));
+        register(context, APPALACHIAN_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
+                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(3)), HeightFilter.below(APPALACHIAN_TREELINE)));
+        register(context, APPALACHIAN_SPRUCE_PLACED, configured.getOrThrow(TreeFeatures.SPRUCE),
+                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(4)), HeightFilter.below(APPALACHIAN_TREELINE)));
+
+        // Adirondack Highlands: boreal spruce and pine with birch, and stands of aspen
+        register(context, ADIRONDACK_SPRUCE_PLACED, configured.getOrThrow(TreeFeatures.SPRUCE),
+                spacedDryGround(PlacementUtils.countExtra(3, 0.2f, 1)));
+        register(context, ADIRONDACK_PINE_PLACED, configured.getOrThrow(TreeFeatures.PINE),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
+        register(context, ADIRONDACK_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
+        register(context, ADIRONDACK_ASPEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_ASPEN_KEY),
+                List.of(NoiseBasedCountPlacement.of(3, 80.0D, -0.3D), InSquarePlacement.spread(),
+                        SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
+                        spaced(), clearOfCanopy(), BiomeFilter.biome()));
 
         // Ozark understory: dogwood and redbud in the gaps between the oaks
 

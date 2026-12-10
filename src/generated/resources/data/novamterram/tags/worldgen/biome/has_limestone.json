@@ -1,28 +1,7 @@
 {
   "values": [
-    "#minecraft:is_river",
-    "#minecraft:is_beach",
-    "#minecraft:is_ocean",
-    "#minecraft:is_jungle",
-    "#c:is_swamp",
     {
-      "id": "novamterram:aegean",
-      "required": false
-    },
-    {
-      "id": "novamterram:maquis",
-      "required": false
-    },
-    {
-      "id": "novamterram:coastal_chaparral",
-      "required": false
-    },
-    {
-      "id": "novamterram:gallery_forest",
-      "required": false
-    },
-    {
-      "id": "novamterram:rainforest",
+      "id": "novamterram:ozark_forest",
       "required": false
     },
     {

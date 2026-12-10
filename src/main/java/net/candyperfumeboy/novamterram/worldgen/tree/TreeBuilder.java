@@ -181,6 +181,7 @@ public final class TreeBuilder {
             }
             level.setBlock(e.getKey(), s, 2);
         }
+        TrunkBase.bark(level, logs, (p, st) -> level.setBlock(p, st, 2));
     }
 
     // ---- Hanging decoration (call after finish) ----

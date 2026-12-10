@@ -150,6 +150,7 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_MUSHROOM_PATCH        = registerKey("blue_mushroom_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_FROST_MEADOW          = registerKey("blue_frost_meadow");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_LUPINE_PATCH          = registerKey("blue_lupine_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> APPALACHIAN_BALD_SHRUBS     = registerKey("appalachian_bald_shrubs");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUEBERRY_PATCH            = registerKey("blueberry_patch");
 
     // --- MYRTLE FIELDS, ROYAL FOREST ---
@@ -164,6 +165,9 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> VIOLET_PAULOWNIA_TREE_KEY   = registerKey("violet_paulownia_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WISTERIA_TREE_KEY           = registerKey("wisteria_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_TREES_SELECTOR        = registerKey("royal_trees_selector");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PLAINS_TREES_SELECTOR       = registerKey("plains_trees_selector");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PLAINS_GREAT_OAK            = registerKey("plains_great_oak");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PLAINS_WILDFLOWERS          = registerKey("plains_wildflowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PAULOWNIA_GRAND_TREE_KEY    = registerKey("paulownia_grand_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_LOG_X_CONFIG          = registerKey("royal_fallen_log_x");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_LOG_Z_CONFIG          = registerKey("royal_fallen_log_z");

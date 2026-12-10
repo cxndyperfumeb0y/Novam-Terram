@@ -9,6 +9,10 @@
       "required": false
     },
     {
+      "id": "novamterram:appalachian_highlands",
+      "required": false
+    },
+    {
       "id": "novamterram:cloud_forest",
       "required": false
     },

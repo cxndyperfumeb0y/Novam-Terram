@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "tip=false": {
       "model": "novamterram:block/hanging_blue_lichen"
+    },
+    "tip=true": {
+      "model": "novamterram:block/hanging_blue_lichen_tip"
     }
   }
 }

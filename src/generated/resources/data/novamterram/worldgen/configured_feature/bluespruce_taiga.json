@@ -5,27 +5,10 @@
       {
         "type": "minecraft:alter_ground",
         "provider": {
-          "type": "minecraft:weighted_state_provider",
-          "entries": [
-            {
-              "data": {
-                "Name": "novamterram:blue_podzol"
-              },
-              "weight": 6
-            },
-            {
-              "data": {
-                "Name": "minecraft:coarse_dirt"
-              },
-              "weight": 2
-            },
-            {
-              "data": {
-                "Name": "minecraft:rooted_dirt"
-              },
-              "weight": 1
-            }
-          ]
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "novamterram:blue_podzol"
+          }
         }
       }
     ],

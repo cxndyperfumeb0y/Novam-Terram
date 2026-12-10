@@ -3,6 +3,9 @@
   "config": {
     "decorators": [
       {
+        "type": "novamterram:trunk_base"
+      },
+      {
         "type": "minecraft:leave_vine",
         "probability": 0.1
       }

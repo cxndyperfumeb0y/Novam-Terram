@@ -42,9 +42,9 @@ public abstract class AbstractNTFox extends Fox implements INTFox {
     private static final EntityDataAccessor<Boolean> DATA_SITTING =
             SynchedEntityData.defineId(AbstractNTFox.class, EntityDataSerializers.BOOLEAN);
 
-    
-    
-    
+
+
+
 
     private static final Predicate<Entity> TRUSTED_TARGET_SELECTOR = entity ->
             entity instanceof LivingEntity living
@@ -222,21 +222,27 @@ public abstract class AbstractNTFox extends Fox implements INTFox {
 
     @Override
     public void nt$addTrustedUUID(UUID uuid) {
-        if (uuid != null && !this.nt$trusts(uuid)) this.addTrustedUUID(uuid);
+        if (uuid == null || this.nt$trusts(uuid)) return;
+        // Same as vanilla's package-private Fox.addTrustedUUID: fill slot 0 first, then slot 1.
+        if (this.getEntityData().get(DATA_TRUSTED_ID_0).isPresent()) {
+            this.getEntityData().set(DATA_TRUSTED_ID_1, java.util.Optional.of(uuid));
+        } else {
+            this.getEntityData().set(DATA_TRUSTED_ID_0, java.util.Optional.of(uuid));
+        }
     }
 
     @Override
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("NTSitting", this.nt$isOrderedToSit());
-        
+
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         this.nt$setOrderedToSit(compound.getBoolean("NTSitting"));
-        
+
     }
 
     @Override

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "novamterram:block/polished_chalk",
+    "side": "novamterram:block/polished_chalk",
+    "top": "novamterram:block/polished_chalk"
+  }
+}

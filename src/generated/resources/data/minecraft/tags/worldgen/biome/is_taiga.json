@@ -5,6 +5,10 @@
       "required": false
     },
     {
+      "id": "novamterram:adirondack_highlands",
+      "required": false
+    },
+    {
       "id": "novamterram:autumnal_taiga",
       "required": false
     }

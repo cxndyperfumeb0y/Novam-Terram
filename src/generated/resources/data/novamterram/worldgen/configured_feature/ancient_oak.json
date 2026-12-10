@@ -3,6 +3,9 @@
   "config": {
     "decorators": [
       {
+        "type": "novamterram:trunk_base"
+      },
+      {
         "type": "novamterram:safe_beehive",
         "probability": 0.05
       },

@@ -23,6 +23,10 @@ public class NTTreePlacers {
     public static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<SafeBeehiveDecorator>> SAFE_BEEHIVE =
             DECORATORS.register("safe_beehive", () -> new TreeDecoratorType<>(SafeBeehiveDecorator.CODEC));
 
+    // Bark on every side for the foot of big trunks
+    public static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<TrunkBaseDecorator>> TRUNK_BASE =
+            DECORATORS.register("trunk_base", () -> new TreeDecoratorType<>(TrunkBaseDecorator.CODEC));
+
     // --- TRUNKS ---
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<CypressTrunkPlacer>> CYPRESS_TRUNK_PLACER =
             TRUNK_PLACERS.register("cypress_trunk_placer", () -> new TrunkPlacerType<>(CypressTrunkPlacer.CODEC));

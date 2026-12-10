@@ -3,7 +3,6 @@ package net.candyperfumeboy.novamterram.worldgen;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderSet;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.candyperfumeboy.novamterram.block.NTRockSet;
@@ -169,7 +168,9 @@ final class NTConfiguredTerrain {
                         UniformInt.of(2, 5), UniformInt.of(1, 2)));
         // Lichen strands, 1 to 4 long, hanging down
         register(context, HANGING_BLUE_LICHEN_COLUMN, Feature.BLOCK_COLUMN, new BlockColumnConfiguration(
-                List.of(BlockColumnConfiguration.layer(UniformInt.of(1, 4), BlockStateProvider.simple(NTBlocks.HANGING_BLUE_LICHEN.get()))),
+                List.of(BlockColumnConfiguration.layer(UniformInt.of(0, 3), BlockStateProvider.simple(NTBlocks.HANGING_BLUE_LICHEN.get().defaultBlockState()
+                                .setValue(net.candyperfumeboy.novamterram.block.custom.HangingBlueLichenBlock.TIP, false))),
+                        BlockColumnConfiguration.layer(ConstantInt.of(1), BlockStateProvider.simple(NTBlocks.HANGING_BLUE_LICHEN.get().defaultBlockState()))),
                 Direction.DOWN, BlockPredicate.ONLY_IN_AIR_PREDICATE, false));
 
         // --- Rock formations: one Spire/Arch feature, a different SpireConfiguration for each look ---

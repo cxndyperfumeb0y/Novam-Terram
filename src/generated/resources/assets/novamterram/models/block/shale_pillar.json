@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "novamterram:block/shale_pillar_top",
+    "side": "novamterram:block/shale_pillar"
+  }
+}

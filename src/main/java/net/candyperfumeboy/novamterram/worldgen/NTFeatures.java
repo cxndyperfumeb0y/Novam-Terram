@@ -2,6 +2,7 @@ package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.*;
+import net.candyperfumeboy.novamterram.worldgen.biome.surface.HeightFilter;
 import net.candyperfumeboy.novamterram.worldgen.tree.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -133,6 +134,9 @@ public class NTFeatures {
 
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<BluebellWoods.DensityFilter>> BLUEBELL_DENSITY =
             PLACEMENT_TYPES.register("bluebell_density", () -> () -> BluebellWoods.DensityFilter.CODEC);
+
+    public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<HeightFilter>> HEIGHT_FILTER =
+            PLACEMENT_TYPES.register("height_filter", () -> () -> HeightFilter.CODEC);
 
     public static void register(IEventBus eventBus) {
         FEATURES.register(eventBus);

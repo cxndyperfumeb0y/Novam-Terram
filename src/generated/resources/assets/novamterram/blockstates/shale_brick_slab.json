@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/shale_brick_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/shale_bricks"
+    },
+    "type=top": {
+      "model": "novamterram:block/shale_brick_slab_top"
+    }
+  }
+}

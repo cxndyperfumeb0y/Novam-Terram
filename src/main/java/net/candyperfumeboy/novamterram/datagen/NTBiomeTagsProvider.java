@@ -67,10 +67,12 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.COASTAL_CHAPARRAL.location())
 
                 .addOptional(NTBiomes.OZARK_FOREST.location())
+                .addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location())
                 .addOptional(NTBiomes.CLOUD_FOREST.location())
 
                 .addOptional(NTBiomes.GALLERY_FOREST.location())
                 .addOptional(NTBiomes.BLUE_GROVE.location())
+                .addOptional(NTBiomes.ADIRONDACK_HIGHLANDS.location())
                 .addOptional(NTBiomes.AEGEAN.location())
                 .addOptional(NTBiomes.MAQUIS.location())
                 .addOptional(NTBiomes.HEATH.location())
@@ -139,7 +141,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.CLOUD_FOREST.location());
 
         this.tag(BiomeTags.IS_FOREST)
-                .addOptional(NTBiomes.BLUE_GROVE.location());
+                .addOptional(NTBiomes.BLUE_GROVE.location())
+                .addOptional(NTBiomes.ADIRONDACK_HIGHLANDS.location());
 
         this.tag(Tags.Biomes.IS_SPOOKY)
                 .addOptional(NTBiomes.CYPRESS_FEN.location());
@@ -148,65 +151,37 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // ============================================================
         // 1b. GEOLOGY: where each type of rock forms (see NTBiomeTags)
         // ============================================================
+        // Each rock has a few home biomes and nowhere else (see NTSurfaceRules.deepRock, which fills the ground
+        // there with the rock; these tags decide where the underground blobs and the gem ores in it generate).
         this.tag(NTBiomeTags.HAS_MARBLE)
-                .addTag(BiomeTags.IS_MOUNTAIN)
-                .addTag(BiomeTags.IS_HILL)
-                .addOptional(NTBiomes.ANDEAN_HILLS.location())
-                .addOptional(NTBiomes.CLOUD_FOREST.location());
+                .addOptional(NTBiomes.AEGEAN.location())
+                .addOptional(NTBiomes.MAQUIS.location());
 
         this.tag(NTBiomeTags.HAS_LIMESTONE)
-                .addTag(BiomeTags.IS_RIVER)
-                .addTag(BiomeTags.IS_BEACH)
-                .addTag(BiomeTags.IS_OCEAN)
-                .addTag(BiomeTags.IS_JUNGLE)
-                .addTag(Tags.Biomes.IS_SWAMP)
-                .addOptional(NTBiomes.AEGEAN.location())
-                .addOptional(NTBiomes.MAQUIS.location())
-                .addOptional(NTBiomes.COASTAL_CHAPARRAL.location())
-                .addOptional(NTBiomes.GALLERY_FOREST.location())
-                .addOptional(NTBiomes.RAINFOREST.location())
+                .addOptional(NTBiomes.OZARK_FOREST.location())
                 .addOptional(NTBiomes.CYPRESS_FEN.location());
 
         this.tag(NTBiomeTags.HAS_SLATE)
-                .addTag(BiomeTags.IS_TAIGA)
-                .addTag(Tags.Biomes.IS_COLD_OVERWORLD)
                 .addOptional(NTBiomes.BLUE_GROVE.location())
                 .addOptional(NTBiomes.AUTUMNAL_TAIGA.location())
-                .addOptional(NTBiomes.MIRROR_MIRE.location())
                 .addOptional(NTBiomes.FUNGAL_REACH.location());
 
         this.tag(NTBiomeTags.HAS_SERPENTINITE)
-                .addTag(BiomeTags.IS_BADLANDS)
-                .addTag(BiomeTags.IS_SAVANNA)
-                .addTag(Tags.Biomes.IS_DESERT)
-                .addOptional(NTBiomes.AMBER_SANDS.location())
-                .addOptional(NTBiomes.CALDERA_GROTTO.location())
-                .addOptional(NTBiomes.SAFFRON_GROVE.location());
+                .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.ROYAL_FOREST.location());
 
         this.tag(NTBiomeTags.HAS_RHYOLITE)
-                .addTag(BiomeTags.IS_BADLANDS)
-                .addOptional(Biomes.STONY_PEAKS.location())
-                .addOptional(Biomes.WINDSWEPT_SAVANNA.location())
-                .addOptional(NTBiomes.CALDERA_GROTTO.location())
                 .addOptional(NTBiomes.SAFFRON_GROVE.location())
-                .addOptional(NTBiomes.HEATH.location());
+                .addOptional(NTBiomes.CALDERA_GROTTO.location());
 
         this.tag(NTBiomeTags.HAS_GNEISS)
-                .addTag(BiomeTags.IS_FOREST)
-                .addOptional(Biomes.WINDSWEPT_HILLS.location())
-                .addOptional(Biomes.WINDSWEPT_FOREST.location())
-                .addOptional(Biomes.WINDSWEPT_GRAVELLY_HILLS.location())
-                .addOptional(NTBiomes.ROYAL_FOREST.location())
-                .addOptional(NTBiomes.OZARK_FOREST.location())
-                .addOptional(NTBiomes.BLUEBELL_WOODS.location());
+                .addOptional(NTBiomes.HEATH.location())
+                .addOptional(NTBiomes.ANDEAN_HILLS.location());
 
         this.tag(NTBiomeTags.HAS_TRAVERTINE)
-                .addTag(Tags.Biomes.IS_DESERT)
-                .addTag(BiomeTags.IS_SAVANNA)
                 .addOptional(NTBiomes.AMBER_SANDS.location())
-                .addOptional(NTBiomes.MYRTLE_FIELDS.location())
-                .addOptional(NTBiomes.MAQUIS.location())
-                .addOptional(NTBiomes.HEATH.location());
+                .addOptional(NTBiomes.GALLERY_FOREST.location())
+                .addOptional(NTBiomes.MYRTLE_FIELDS.location());
 
 
         // ============================================================
@@ -219,7 +194,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // --- Taiga-class (coniferous, cold forest) ---
         this.tag(BiomeTags.IS_TAIGA)
 
-                .addOptional(NTBiomes.BLUE_GROVE.location())      // cold spruce-like grove
+                .addOptional(NTBiomes.BLUE_GROVE.location())
+                .addOptional(NTBiomes.ADIRONDACK_HIGHLANDS.location())      // cold spruce-like grove
                 .addOptional(NTBiomes.AUTUMNAL_TAIGA.location()); // classic cool forest
 
         // --- Jungle-class ---
@@ -232,6 +208,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location())
 
                 .addOptional(NTBiomes.OZARK_FOREST.location())
+                .addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location())
                 .addOptional(NTBiomes.GALLERY_FOREST.location())
                 .addOptional(NTBiomes.ROYAL_FOREST.location())    // dense temperate woodland
                 .addOptional(NTBiomes.AUTUMNAL_TAIGA.location())  // forested, mixed
@@ -248,11 +225,13 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.ROYAL_FOREST.location())    // rolling forest terrain
                 .addOptional(NTBiomes.HEATH.location())           // open rolling upland
                 .addOptional(NTBiomes.MAQUIS.location())          // scrubby Mediterranean hills
-                .addOptional(NTBiomes.OZARK_FOREST.location());   // the Ozark highlands
+                .addOptional(NTBiomes.OZARK_FOREST.location())
+                .addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location());   // the Ozark highlands
 
         // --- Mountain-class ---
         this.tag(BiomeTags.IS_MOUNTAIN)
-                .addOptional(NTBiomes.ANDEAN_HILLS.location());   // high-altitude alpine biome
+                .addOptional(NTBiomes.ANDEAN_HILLS.location())
+                .addOptional(NTBiomes.ADIRONDACK_HIGHLANDS.location());   // high-altitude alpine biome
 
         // --- Badlands-class ---
         // AMBER_SANDS only — layered sedimentary sands fit the badlands archetype.
@@ -308,6 +287,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location())
 
                 .addOptional(NTBiomes.OZARK_FOREST.location())
+                .addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location())
                 .addOptional(NTBiomes.CLOUD_FOREST.location())
                 .addOptional(NTBiomes.AEGEAN.location())
                 .addOptional(NTBiomes.HEATH.location())
@@ -320,6 +300,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(Tags.Biomes.IS_COLD_OVERWORLD)
 
                 .addOptional(NTBiomes.BLUE_GROVE.location())
+                .addOptional(NTBiomes.ADIRONDACK_HIGHLANDS.location())
                 .addOptional(NTBiomes.ANDEAN_HILLS.location())
                 .addOptional(NTBiomes.MIRROR_MIRE.location())
                 .addOptional(NTBiomes.AUTUMNAL_TAIGA.location())
@@ -369,6 +350,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // Coniferous (spruce/pine-dominant)
         this.tag(Tags.Biomes.IS_CONIFEROUS_TREE)
                 .addOptional(NTBiomes.BLUE_GROVE.location())
+                .addOptional(NTBiomes.ADIRONDACK_HIGHLANDS.location())
                 .addOptional(NTBiomes.AUTUMNAL_TAIGA.location())
                 .addOptional(NTBiomes.CYPRESS_FEN.location())
                 .addOptional(NTBiomes.OZARK_FOREST.location());   // shortleaf pine and red cedar
@@ -378,7 +360,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.ROYAL_FOREST.location())
                 .addOptional(NTBiomes.AUTUMNAL_TAIGA.location()) // mixed
                 .addOptional(NTBiomes.MYRTLE_FIELDS.location())
-                .addOptional(NTBiomes.OZARK_FOREST.location())   // oak and hickory
+                .addOptional(NTBiomes.OZARK_FOREST.location())
+                .addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location())   // oak and hickory
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location())
                 .addOptional(NTBiomes.GALLERY_FOREST.location());
 
@@ -506,8 +489,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         // Taiga village (log cabins)
         this.tag(BiomeTags.HAS_VILLAGE_TAIGA)
-                .addOptional(NTBiomes.AUTUMNAL_TAIGA.location())
-                .addOptional(NTBiomes.BLUE_GROVE.location());     // cold forest = taiga aesthetic
+                .addOptional(NTBiomes.AUTUMNAL_TAIGA.location());
+                // cold forest = taiga aesthetic
 
         // Desert village (sandstone)
         this.tag(BiomeTags.HAS_VILLAGE_DESERT)

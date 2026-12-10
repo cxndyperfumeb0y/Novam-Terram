@@ -45,12 +45,7 @@ public class NTOverworldRegion extends Region {
                 .humidity(-0.06F, 0.06F)
                 .continentalness(0.1F, 1.0F)
                 .weirdness(0.75F, 1.0F);
-        // The Saffron Grove is the milder, less parched half of the savanna country: warm and dry (but not the driest),
-        // well inland, so it covers broad rolling steppe instead of a few odd patches. The driest savanna stays vanilla.
-        // (saffron_hills_boost.json lifts the same climate band into gentle terraced hills.)
-        slots.give(NTBiomes.SAFFRON_GROVE, Config.ENABLE_SAFFRON_GROVE::get, Biomes.SAVANNA)
-                .humidity(-0.35F, -0.1F)
-                .continentalness(0.1F, 1.0F);
+        // (The Saffron Grove has no slot here either: it is the high valley inside the Andean Hills, placed by NTSpecialPlacement.)
         // (Coastal Chaparral has no slot here: it is placed by NTSpecialPlacement, along warm coasts only.)
 
         // ---- Common: roughly half of a similar vanilla biome ----
@@ -58,15 +53,7 @@ public class NTOverworldRegion extends Region {
         slots.give(NTBiomes.BLUEBELL_WOODS, Config.ENABLE_BLUEBELL_WOODS::get, Biomes.FLOWER_FOREST)
                 .continentalness(0.25F, 1.0F);
 
-        // Ozark is a conifer forest, so it takes the cool and mild forest slots (not the warm ones)
-        // (all of the cool and mild forest except the Royal Forest corner above, so the Ozarks are big)
-        // The Ozarks are a rare inland highland: only the cool-mild band (-0.15..0.2), well inland, and only part of the
-        // weirdness range, so they show up as occasional plateau regions rather than a huge share of the forest.
-        slots.give(NTBiomes.OZARK_FOREST, Config.ENABLE_OZARK_FOREST::get, Biomes.FOREST)
-                .temperature(-0.15F, 0.2F)
-                .continentalness(0.2F, 1.0F)
-                .erosion(-0.375F, 0.05F)         // the sloping foothills beside mountain country, not flat forest
-                .weirdness(-0.5F, 0.45F);
+        // (The Ozark Forest has no slot here: it is the big forested highland, placed by NTSpecialPlacement on high ground.)
 
         // Humidity from 0.37 up: the Blue Grove sits at 0.11 to 0.23, so the band in between stays ordinary
         // vanilla taiga and the two never touch.
@@ -103,8 +90,9 @@ public class NTOverworldRegion extends Region {
                 .weirdness(0.4F, 1.0F);
         // Andean Hills: all of the warm peaks, plateaus and shattered highlands (the extra height for
         // these comes from andean_boost.json)
-        slots.give(NTBiomes.ANDEAN_HILLS, Config.ENABLE_ANDEAN_HILLS::get,
-                Biomes.STONY_PEAKS, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA);
+        // Only the peaks are handed over here. Plateaus and windswept savanna sit at ground level, so they stay
+        // vanilla; the rest of the Andean country is picked by NTSpecialPlacement, and only on high ground.
+        slots.give(NTBiomes.ANDEAN_HILLS, Config.ENABLE_ANDEAN_HILLS::get, Biomes.STONY_PEAKS);
 
         // ---- Wetlands ----
         ;
@@ -122,7 +110,7 @@ public class NTOverworldRegion extends Region {
                 pair -> slots.apply(mapper, pair.getFirst(), pair.getSecond()),
                 builder -> {});
 
-        // Aegean, Maquis, Caldera Grotto, Cloud Forest, Blue Grove, Mirror Mire and Coastal Chaparral are placed by NTSpecialPlacement. These entries only
+        // Aegean, Maquis, Caldera Grotto, Cloud Forest, Blue Grove, Mirror Mire, Coastal Chaparral, Andean Hills, Saffron Grove and Ozark Forest, Appalachian Highlands and Adirondack Highlands are placed by NTSpecialPlacement. These entries only
         // register them with the biome source: the offset of 1.0 means they never win here.
         Climate.Parameter any = Climate.Parameter.span(-1.0F, 1.0F);
         Climate.ParameterPoint never = Climate.parameters(any, any, any, any,
@@ -135,5 +123,9 @@ public class NTOverworldRegion extends Region {
         if (Config.ENABLE_MIRROR_MIRE.get()) mapper.accept(Pair.of(never, NTBiomes.MIRROR_MIRE));
         if (Config.ENABLE_COASTAL_CHAPARRAL.get()) mapper.accept(Pair.of(never, NTBiomes.COASTAL_CHAPARRAL));
         if (Config.ENABLE_ANDEAN_HILLS.get()) mapper.accept(Pair.of(never, NTBiomes.ANDEAN_HILLS));
+        if (Config.ENABLE_OZARK_FOREST.get()) mapper.accept(Pair.of(never, NTBiomes.OZARK_FOREST));
+        if (Config.ENABLE_ADIRONDACK_HIGHLANDS.get()) mapper.accept(Pair.of(never, NTBiomes.ADIRONDACK_HIGHLANDS));
+        if (Config.ENABLE_APPALACHIAN_HIGHLANDS.get()) mapper.accept(Pair.of(never, NTBiomes.APPALACHIAN_HIGHLANDS));
+        if (Config.ENABLE_SAFFRON_GROVE.get()) mapper.accept(Pair.of(never, NTBiomes.SAFFRON_GROVE));
     }
 }

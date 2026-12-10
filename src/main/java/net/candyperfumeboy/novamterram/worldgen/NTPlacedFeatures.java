@@ -174,6 +174,14 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> ROYAL_HUGE_RED = registerKey("royal_huge_red_mushrooms");
     public static final ResourceKey<PlacedFeature> ROYAL_HUGE_BROWN = registerKey("royal_huge_brown_mushrooms");
     public static final ResourceKey<PlacedFeature> ROYAL_ROOTS = registerKey("royal_hanging_roots");
+    public static final ResourceKey<PlacedFeature> PLAINS_COPSES = registerKey("plains_copses");
+    public static final ResourceKey<PlacedFeature> PLAINS_LONE_TREES = registerKey("plains_lone_trees");
+    public static final ResourceKey<PlacedFeature> PLAINS_GREAT_OAKS = registerKey("plains_great_oaks");
+    public static final ResourceKey<PlacedFeature> PLAINS_WILDFLOWERS_PLACED = registerKey("plains_wildflowers_placed");
+    public static final ResourceKey<PlacedFeature> PLAINS_TALL_GRASS = registerKey("plains_tall_grass");
+    public static final ResourceKey<PlacedFeature> PLAINS_BERRIES = registerKey("plains_berries");
+    public static final ResourceKey<PlacedFeature> PLAINS_POND_PLACED = registerKey("plains_pond");
+    public static final ResourceKey<PlacedFeature> PLAINS_BOULDERS = registerKey("plains_boulders");
     public static final ResourceKey<PlacedFeature> ROYAL_SPRINGS = registerKey("royal_springs");
     public static final ResourceKey<PlacedFeature> RIVER_KELP_POOLS = registerKey("river_kelp_pools");
     public static final ResourceKey<PlacedFeature> RIVER_LILY_PADS = registerKey("river_lily_pads");
@@ -242,6 +250,33 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> OZARK_SPRING_PLACED   = registerKey("ozark_spring_placed");
     public static final ResourceKey<PlacedFeature> OZARK_FALLEN_LOG_PLACED = registerKey("ozark_fallen_log_placed");
     public static final ResourceKey<PlacedFeature> OZARK_STUMP_PLACED     = registerKey("ozark_stump_placed");
+    // Adirondack Highlands
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_SPRUCE_PLACED   = registerKey("adirondack_spruce_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_PINE_PLACED     = registerKey("adirondack_pine_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_BIRCH_PLACED    = registerKey("adirondack_birch_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_ASPEN_PLACED    = registerKey("adirondack_aspen_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_TARN_PLACED     = registerKey("adirondack_tarn_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_STREAM_PLACED   = registerKey("adirondack_stream_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_LOG_PLACED      = registerKey("adirondack_fallen_log_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_GRASS_PLACED    = registerKey("adirondack_grass_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_FERN_PLACED     = registerKey("adirondack_fern_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_BERRY_PLACED    = registerKey("adirondack_berry_placed");
+    // Appalachian Highlands
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_BALD_SHRUBS_PLACED = registerKey("appalachian_bald_shrubs_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_BALD_GRASS_PLACED  = registerKey("appalachian_bald_grass_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_BALD_FLOWERS_PLACED = registerKey("appalachian_bald_flowers_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_MAPLE_PLACED    = registerKey("appalachian_maple_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_OAK_PLACED      = registerKey("appalachian_oak_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_HICKORY_PLACED  = registerKey("appalachian_hickory_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_BIRCH_PLACED    = registerKey("appalachian_birch_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_SPRUCE_PLACED   = registerKey("appalachian_spruce_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_STREAM_PLACED   = registerKey("appalachian_stream_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_SPRING_PLACED   = registerKey("appalachian_spring_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_LOG_PLACED      = registerKey("appalachian_fallen_log_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_GRASS_PLACED    = registerKey("appalachian_grass_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_FERN_PLACED     = registerKey("appalachian_fern_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_FLOWER_PLACED   = registerKey("appalachian_flower_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_BERRY_PLACED    = registerKey("appalachian_berry_placed");
     // Autumnal Taiga revamp
     public static final ResourceKey<PlacedFeature> AUTUMNAL_FALLEN_LOG_PLACED = registerKey("autumnal_fallen_log_placed");
     public static final ResourceKey<PlacedFeature> AUTUMNAL_STUMP_PLACED      = registerKey("autumnal_stump_placed");
@@ -388,6 +423,16 @@ public class NTPlacedFeatures {
     /** On the top solid block. */
     static List<PlacementModifier> onGround(PlacementModifier howOften) {
         return List.of(howOften, InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome());
+    }
+
+    /** The Appalachian tree line: trees stop here, and the heath balds (open grass, flowers and azalea shrubs) take over. */
+    public static final int APPALACHIAN_TREELINE = 116;
+
+    /** The same rules with a height limit added just before the biome filter. */
+    static List<PlacementModifier> withHeight(List<PlacementModifier> rules, PlacementModifier height) {
+        java.util.ArrayList<PlacementModifier> all = new java.util.ArrayList<>(rules);
+        all.add(all.size() - 1, height);
+        return all;
     }
 
     /** On the top solid block, never under water. */

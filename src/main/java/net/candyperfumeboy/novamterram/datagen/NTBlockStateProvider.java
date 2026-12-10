@@ -187,7 +187,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(NTBlocks.BLUE_MOSS_BLOCK.get(), models().cubeAll("blue_moss_block", modLoc("block/blue_moss_block")));
         leafCarpetBlock(NTBlocks.BLUE_LICHEN.get(), NTBlocks.BLUE_LICHEN.get());
         crossBlock(NTBlocks.GLACIER_LILY.get());
-        crossBlock(NTBlocks.HANGING_BLUE_LICHEN.get());
+        hangingLichenBlock(NTBlocks.HANGING_BLUE_LICHEN.get());
         crossBlock(NTBlocks.FROSTBELL.get());
         crossBlock(NTBlocks.FROST_FERN.get());
         tallCrossBlock(NTBlocks.FROST_LUPINE.get());
@@ -545,6 +545,18 @@ public class NTBlockStateProvider extends BlockStateProvider {
         m.element().from(4, 12, 11).to(5, 13, 12).allFaces((d, f) -> f.texture("#0")).end();
         m.element().from(11, 12, 11).to(12, 13, 12).allFaces((d, f) -> f.texture("#0")).end();
         return m;
+    }
+
+    /** Hanging lichen: a body model whose strands run the full height, and a tip model for the last block of a strand. */
+    private void hangingLichenBlock(Block block) {
+        String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
+        ModelFile body = models().cross(name, modLoc("block/" + name)).renderType("cutout");
+        ModelFile tip = models().cross(name + "_tip", modLoc("block/" + name + "_tip")).renderType("cutout");
+        getVariantBuilder(block)
+                .partialState().with(net.candyperfumeboy.novamterram.block.custom.HangingBlueLichenBlock.TIP, false)
+                .modelForState().modelFile(body).addModel()
+                .partialState().with(net.candyperfumeboy.novamterram.block.custom.HangingBlueLichenBlock.TIP, true)
+                .modelForState().modelFile(tip).addModel();
     }
 
     private void crossBlock(Block block) {

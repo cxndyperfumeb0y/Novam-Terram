@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
+import net.candyperfumeboy.novamterram.worldgen.biome.surface.HeightFilter;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -132,6 +133,32 @@ final class NTPlacedPlants {
 
         register(context, RAINFOREST_MELON, configured.getOrThrow(VegetationFeatures.PATCH_MELON),
                 onSurface(RarityFilter.onAverageOnceEvery(2)));
+
+        // Adirondack Highlands floor: grass, ferns and wild blueberries
+        register(context, ADIRONDACK_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
+                onSurface(CountPlacement.of(1)));
+        register(context, ADIRONDACK_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
+                onSurface(RarityFilter.onAverageOnceEvery(3)));
+        register(context, ADIRONDACK_BERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(8)));
+
+        // Appalachian Highlands floor: thick ferns, grass, woodland flowers and berries
+        register(context, APPALACHIAN_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
+                onSurface(CountPlacement.of(2)));
+        register(context, APPALACHIAN_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
+                onSurface(RarityFilter.onAverageOnceEvery(2)));
+        register(context, APPALACHIAN_FLOWER_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FLOWER_PATCH),
+                onGround(RarityFilter.onAverageOnceEvery(5)));
+        register(context, APPALACHIAN_BERRY_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_BERRY_BUSH),
+                onSurface(RarityFilter.onAverageOnceEvery(24)));
+
+        // Heath balds above the tree line: open grass, wildflowers and azalea shrubs
+        register(context, APPALACHIAN_BALD_SHRUBS_PLACED, configured.getOrThrow(NTConfiguredFeatures.APPALACHIAN_BALD_SHRUBS),
+                withHeight(onGround(RarityFilter.onAverageOnceEvery(2)), HeightFilter.atOrAbove(APPALACHIAN_TREELINE)));
+        register(context, APPALACHIAN_BALD_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
+                withHeight(onSurface(CountPlacement.of(3)), HeightFilter.atOrAbove(APPALACHIAN_TREELINE)));
+        register(context, APPALACHIAN_BALD_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FLOWER_PATCH),
+                withHeight(onGround(RarityFilter.onAverageOnceEvery(2)), HeightFilter.atOrAbove(APPALACHIAN_TREELINE)));
 
         // Ozark Forest floor: grass and ferns, redbud blossom drifts, wild berries
         register(context, OZARK_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
@@ -527,6 +554,29 @@ final class NTPlacedPlants {
         register(context, ROYAL_POND_PLACED, configured.getOrThrow(NTConfiguredFeatures.ROYAL_POND_CONFIG),
                 List.of(RarityFilter.onAverageOnceEvery(4), square, surface, flatGround(4),
                         RandomOffsetPlacement.vertical(ConstantInt.of(-1)), biome));
+        // -- Plains (vanilla-plus: the usual plains, with copses, lone oaks, flower drifts, ponds and berries) --
+        register(context, PLAINS_COPSES, configured.getOrThrow(NTConfiguredFeatures.PLAINS_TREES_SELECTOR),
+                List.of(RarityFilter.onAverageOnceEvery(12), square, CountPlacement.of(UniformInt.of(3, 5)),
+                        RandomOffsetPlacement.horizontal(UniformInt.of(-3, 3)),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), SurfaceWaterDepthFilter.forMaxDepth(0),
+                        wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, PLAINS_LONE_TREES, configured.getOrThrow(NTConfiguredFeatures.PLAINS_TREES_SELECTOR),
+                List.of(RarityFilter.onAverageOnceEvery(5), square, SurfaceWaterDepthFilter.forMaxDepth(0),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, PLAINS_GREAT_OAKS, configured.getOrThrow(NTConfiguredFeatures.PLAINS_GREAT_OAK),
+                List.of(RarityFilter.onAverageOnceEvery(40), square, SurfaceWaterDepthFilter.forMaxDepth(0),
+                        heightmap(Heightmap.Types.OCEAN_FLOOR), wouldSurvive(Blocks.OAK_SAPLING), biome));
+        register(context, PLAINS_WILDFLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.PLAINS_WILDFLOWERS),
+                List.of(NoiseBasedCountPlacement.of(4, 120.0D, -0.1D), square, surface, biome));
+        register(context, PLAINS_TALL_GRASS, vanilla(configured, "patch_tall_grass"),
+                List.of(RarityFilter.onAverageOnceEvery(4), square, surface, biome));
+        register(context, PLAINS_BERRIES, vanilla(configured, "patch_berry_bush"),
+                List.of(RarityFilter.onAverageOnceEvery(24), square, surface, biome));
+        register(context, PLAINS_POND_PLACED, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_POND_CONFIG),
+                List.of(RarityFilter.onAverageOnceEvery(10), square, surface, flatGround(5),
+                        RandomOffsetPlacement.vertical(ConstantInt.of(-1)), biome));
+        register(context, PLAINS_BOULDERS, vanilla(configured, "forest_rock"),
+                List.of(RarityFilter.onAverageOnceEvery(18), square, surface, biome));
         register(context, ROYAL_SPRINGS, vanilla(configured, "spring_water"),
                 List.of(CountPlacement.of(20), square,
                         HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.absolute(192)), biome));

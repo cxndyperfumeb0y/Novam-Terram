@@ -50,6 +50,8 @@ public class NTBiomeFactory {
         context.register(NTBiomes.COASTAL_CHAPARRAL,     createCoastalChaparral(features, carvers));
 
         context.register(NTBiomes.OZARK_FOREST,          createOzarkForest(features, carvers));
+        context.register(NTBiomes.APPALACHIAN_HIGHLANDS, createAppalachianHighlands(features, carvers));
+        context.register(NTBiomes.ADIRONDACK_HIGHLANDS,  createAdirondackHighlands(features, carvers));
         context.register(NTBiomes.CLOUD_FOREST,          createCloudForest(features, carvers));
 
         context.register(NTBiomes.GALLERY_FOREST,        createGalleryForest(features, carvers));
@@ -232,9 +234,9 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 8, 1, 3);
         spawn(spawns, MobCategory.CREATURE, NTEntities.DESERT_FOX.get(), 6, 1, 3);
 
-        // A golden dusty haze, a pale warm sky, dry gold-olive grass and foliage
-        return biome(climate(true, 0.85f, 0.25f),
-                colors(0x4FA3B5, 0x1D3B44, 0xF0DCA8, 0x8DB6E6, 0xD2A94B, 0xA6A83E)
+        // A high mountain valley: soft golden haze, clear sky, sunlit olive-green grass and foliage
+        return biome(climate(true, 0.7f, 0.4f),
+                colors(0x4FA3B5, 0x1D3B44, 0xEFE6CC, 0x8FB6E6, 0x8EB04C, 0x78963C)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_FOREST)),
                 spawns, gen);
     }
@@ -378,7 +380,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 12, 2, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 10, 4, 4);
 
-        return biome(climate(true, 0.2f, 0.4f),
+        return biome(climate(true, -0.2f, 0.4f),   // snowy: snow falls and ponds freeze
                 colors(0x34568B, 0x101820, 0xC9DDEA, 0x8AB9D1, 0x718E82, 0x536D6B)   // a paler, mistier fog
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_GROVE)),
                 spawns, gen);
@@ -690,8 +692,81 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
 
         return biome(climate(true, 0.6f, 0.55f),
-                colors(0x2f9fc4, 0x0f3d52, 0xcfdbe3, 0x7fb0e8, 0x9bb54a, 0x86a63c)
+                colors(0x2f9fc4, 0x0f3d52, 0xcfdbe3, 0x7fb0e8, 0x6F9C4C, 0x5A8A42)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST)),
+                spawns, gen);
+    }
+
+    private static Biome createAppalachianHighlands(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        // Old, rounded, misty hardwood mountains: springs and mountain streams, maple-led mixed forest with birch and
+        // spruce, a thick fern floor. (Only this biome's own placed features, so no feature-order clash with other biomes.)
+        add(gen, Decoration.LOCAL_MODIFICATIONS,
+                MiscOverworldPlacements.FOREST_ROCK,
+                NTPlacedFeatures.APPALACHIAN_SPRING_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.APPALACHIAN_STREAM_PLACED,
+                NTPlacedFeatures.APPALACHIAN_MAPLE_PLACED,
+                NTPlacedFeatures.APPALACHIAN_HICKORY_PLACED,
+                NTPlacedFeatures.APPALACHIAN_OAK_PLACED,
+                NTPlacedFeatures.APPALACHIAN_BIRCH_PLACED,
+                NTPlacedFeatures.APPALACHIAN_SPRUCE_PLACED,
+                NTPlacedFeatures.APPALACHIAN_LOG_PLACED,
+                NTPlacedFeatures.APPALACHIAN_FLOWER_PLACED,
+                NTPlacedFeatures.APPALACHIAN_GRASS_PLACED,
+                NTPlacedFeatures.APPALACHIAN_FERN_PLACED,
+                NTPlacedFeatures.APPALACHIAN_BERRY_PLACED,
+                // heath balds: only above the tree line, where the trees stop
+                NTPlacedFeatures.APPALACHIAN_BALD_SHRUBS_PLACED,
+                NTPlacedFeatures.APPALACHIAN_BALD_GRASS_PLACED,
+                NTPlacedFeatures.APPALACHIAN_BALD_FLOWERS_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 14, 1, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 8, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 12, 1, 3);   // white-tailed deer country
+        spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 4, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
+
+        // A humid, cool-mild climate: deep green summer foliage under a pale blue-grey haze
+        return biome(climate(true, 0.55f, 0.8f),
+                colors(0x3C8FB0, 0x12384A, 0xC3D0D6, 0x86AEDC, 0x5F9A48, 0x4E8A3A)
+                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST)),
+                spawns, gen);
+    }
+
+    private static Biome createAdirondackHighlands(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        // Glaciated boreal mountains: cold tarns between the domes, spruce and pine with birch and aspen, a berry floor.
+        // (Only this biome's own placed features, so no feature-order clash with other biomes.)
+        add(gen, Decoration.LAKES, NTPlacedFeatures.ADIRONDACK_TARN_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, MiscOverworldPlacements.FOREST_ROCK);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.ADIRONDACK_STREAM_PLACED,
+                NTPlacedFeatures.ADIRONDACK_SPRUCE_PLACED,
+                NTPlacedFeatures.ADIRONDACK_PINE_PLACED,
+                NTPlacedFeatures.ADIRONDACK_BIRCH_PLACED,
+                NTPlacedFeatures.ADIRONDACK_ASPEN_PLACED,
+                NTPlacedFeatures.ADIRONDACK_LOG_PLACED,
+                NTPlacedFeatures.ADIRONDACK_GRASS_PLACED,
+                NTPlacedFeatures.ADIRONDACK_FERN_PLACED,
+                NTPlacedFeatures.ADIRONDACK_BERRY_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 8, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 8, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 8, 3, 5);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
+        spawn(spawns, MobCategory.MONSTER, EntityType.STRAY, 10, 2, 3);
+
+        // Cold: rain in the valleys, snow on the domes (the cold band is where the temperature is about 0.2)
+        return biome(climate(true, 0.2f, 0.7f),
+                colors(0x3E7CA6, 0x0F3047, 0xC4D6E2, 0x8FB4DA, 0x6C9A5C, 0x55854A)
+                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_GROVE)),
                 spawns, gen);
     }
 

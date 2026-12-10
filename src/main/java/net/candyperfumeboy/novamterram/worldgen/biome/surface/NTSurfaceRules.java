@@ -1,6 +1,7 @@
 package net.candyperfumeboy.novamterram.worldgen.biome.surface;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.resources.ResourceKey;
@@ -70,6 +71,11 @@ public class NTSurfaceRules {
     /** Marble from our own rock set, looked up when the rules are built (the registry is not ready at class load). */
     private static RuleSource marble() {
         return block(NTBlocks.MARBLE.rock.get());
+    }
+
+    /** Any of our rock sets, looked up when the rules are built. */
+    private static RuleSource rock(net.candyperfumeboy.novamterram.block.NTRockSet set) {
+        return block(set.rock.get());
     }
 
     private static RuleSource block(Block block) {
@@ -149,7 +155,71 @@ public class NTSurfaceRules {
 
     public static RuleSource makeRules() {
         // Only paint the real surface, so none of this shows up in caves or the deep layers
-        return when(SurfaceRules.abovePreliminarySurface(), biomeRules());
+        return sequence(
+                when(SurfaceRules.abovePreliminarySurface(), biomeRules()),
+                // ...except the rock biomes, whose stone is their own rock all the way down to the deepslate
+                deepRock());
+    }
+
+    /**
+     * Each of our rocks has home biomes where it is the ground itself. Below the surface layers, stone becomes
+     * that rock down to where the deepslate starts (it fades out between y=8 and y=0, the band vanilla uses).
+     * "whole" biomes are rock everywhere; "patchy" biomes have it in broad blotches, about half of the ground.
+     */
+    private static RuleSource deepRock() {
+        ConditionSource aboveDeepslate = SurfaceRules.not(SurfaceRules.verticalGradient("novamterram_deep_rock",
+                VerticalAnchor.absolute(0), VerticalAnchor.absolute(8)));
+        ConditionSource blotch = noise(Noises.SURFACE, 0.0);
+        return sequence(
+                // marble: the white Mediterranean coast
+                forBiome(NTBiomes.AEGEAN,         when(aboveDeepslate, rock(NTBlocks.MARBLE))),
+                forBiome(NTBiomes.MAQUIS,         when(aboveDeepslate, rock(NTBlocks.MARBLE))),
+                // limestone: karst country
+                forBiome(NTBiomes.OZARK_FOREST,   when(aboveDeepslate, rock(NTBlocks.LIMESTONE))),
+                forBiome(NTBiomes.CYPRESS_FEN,    when(aboveDeepslate, when(blotch, rock(NTBlocks.LIMESTONE)))),
+                // slate: cold, dark, shaded ground
+                forBiome(NTBiomes.BLUE_GROVE,     when(aboveDeepslate, rock(NTBlocks.SLATE))),
+                forBiome(NTBiomes.AUTUMNAL_TAIGA, when(aboveDeepslate, when(blotch, rock(NTBlocks.SLATE)))),
+                forBiome(NTBiomes.FUNGAL_REACH,   when(aboveDeepslate, when(blotch, rock(NTBlocks.SLATE)))),
+                // serpentinite: green highland rock
+                forBiome(NTBiomes.CLOUD_FOREST,   when(aboveDeepslate, rock(NTBlocks.SERPENTINITE))),
+                forBiome(NTBiomes.ROYAL_FOREST,   when(aboveDeepslate, when(blotch, rock(NTBlocks.SERPENTINITE)))),
+                // rhyolite: pink volcanic and sun-baked rock
+                forBiome(NTBiomes.SAFFRON_GROVE,  when(aboveDeepslate, rock(NTBlocks.RHYOLITE))),
+                forBiome(NTBiomes.CALDERA_GROTTO, when(aboveDeepslate, when(blotch, rock(NTBlocks.RHYOLITE)))),
+                // gneiss: banded grey moor and mountain rock
+                forBiome(NTBiomes.HEATH,          when(aboveDeepslate, rock(NTBlocks.GNEISS))),
+                forBiome(NTBiomes.ANDEAN_HILLS,   when(aboveDeepslate, when(blotch, rock(NTBlocks.GNEISS)))),
+                forBiome(NTBiomes.APPALACHIAN_HIGHLANDS, when(aboveDeepslate, when(blotch, rock(NTBlocks.GNEISS)))),
+                forBiome(NTBiomes.ADIRONDACK_HIGHLANDS, when(aboveDeepslate, when(blotch, rock(NTBlocks.GNEISS)))),
+                // travertine: pale spring and river-terrace stone
+                forBiome(NTBiomes.AMBER_SANDS,    when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
+                forBiome(NTBiomes.GALLERY_FOREST, when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
+                forBiome(NTBiomes.MYRTLE_FIELDS,  when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
+
+                // Vanilla biomes get the three rocks of the everyday landscape, in broad patches. These start
+                // below the surface layers, so the grass, dirt and sand on top stay as they are.
+                forBiome(Biomes.PLAINS,           vanillaRock(NTBlocks.CHALK)),
+                forBiome(Biomes.SUNFLOWER_PLAINS, vanillaRock(NTBlocks.CHALK)),
+                forBiome(Biomes.MEADOW,           vanillaRock(NTBlocks.CHALK)),
+                forBiome(Biomes.BEACH,            vanillaRock(NTBlocks.CHALK)),
+                forBiome(Biomes.STONY_SHORE,      vanillaRock(NTBlocks.CHALK)),
+                forBiome(Biomes.SWAMP,            vanillaRock(NTBlocks.SHALE)),
+                forBiome(Biomes.MANGROVE_SWAMP,   vanillaRock(NTBlocks.SHALE)),
+                forBiome(Biomes.DARK_FOREST,      vanillaRock(NTBlocks.SHALE)),
+                forBiome(Biomes.SNOWY_PLAINS,     vanillaRock(NTBlocks.SOAPSTONE)),
+                forBiome(Biomes.SNOWY_TAIGA,      vanillaRock(NTBlocks.SOAPSTONE)),
+                forBiome(Biomes.TAIGA,            vanillaRock(NTBlocks.SOAPSTONE)),
+                forBiome(Biomes.GROVE,            vanillaRock(NTBlocks.SOAPSTONE)),
+                forBiome(Biomes.ICE_SPIKES,       vanillaRock(NTBlocks.SOAPSTONE)));
+    }
+
+    /** About half the ground below the surface layers (never the layers themselves), down to the deepslate. */
+    private static RuleSource vanillaRock(net.candyperfumeboy.novamterram.block.NTRockSet set) {
+        return when(SurfaceRules.not(SurfaceRules.abovePreliminarySurface()),
+                when(SurfaceRules.not(SurfaceRules.verticalGradient("novamterram_deep_rock_vanilla",
+                                VerticalAnchor.absolute(0), VerticalAnchor.absolute(8))),
+                        when(noise(Noises.SURFACE, 0.0), rock(set))));
     }
 
     private static RuleSource biomeRules() {
@@ -177,6 +247,8 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.CLOUD_FOREST,  cloudForest()),
                 forBiome(NTBiomes.GALLERY_FOREST, galleryForest()),
                 forBiome(NTBiomes.OZARK_FOREST,  ozarkForest()),
+                forBiome(NTBiomes.APPALACHIAN_HIGHLANDS, appalachianHighlands()),
+                forBiome(NTBiomes.ADIRONDACK_HIGHLANDS, adirondackHighlands()),
 
                 forBiome(Biomes.RIVER,           riverBed()),
 
@@ -210,19 +282,28 @@ public class NTSurfaceRules {
                                 sequence(
                                         forBiome(NTBiomes.AEGEAN, marble()),
                                         forBiome(NTBiomes.MAQUIS, marble()),
-                                        forBiome(NTBiomes.ANDEAN_HILLS, ANDESITE),
+                                        forBiome(NTBiomes.ANDEAN_HILLS, sequence(when(noise(Noises.SURFACE, 0.0), rock(NTBlocks.GNEISS)), ANDESITE)),
+                                        forBiome(NTBiomes.BLUE_GROVE, rock(NTBlocks.SLATE)),
+                                        forBiome(NTBiomes.CLOUD_FOREST, rock(NTBlocks.SERPENTINITE)),
+                                        forBiome(NTBiomes.HEATH, rock(NTBlocks.GNEISS)),
+                                        forBiome(NTBiomes.FUNGAL_REACH, rock(NTBlocks.SLATE)),
+                                        forBiome(NTBiomes.CYPRESS_FEN, rock(NTBlocks.LIMESTONE)),
+                                        forBiome(NTBiomes.GALLERY_FOREST, rock(NTBlocks.TRAVERTINE)),
+                                        forBiome(NTBiomes.MYRTLE_FIELDS, rock(NTBlocks.TRAVERTINE)),
                                         forBiome(NTBiomes.AMBER_SANDS, AMBER_BANDS),
                                         forBiome(NTBiomes.CALDERA_GROTTO, BASALT),
                                         forBiome(NTBiomes.ROYAL_FOREST, sequence(
                                                 when(noise(Noises.PATCH, 0.25), MOSS_BLOCK),
                                                 when(noise(Noises.SURFACE, 0.1), ANDESITE),
-                                                STONE)),
+                                                rock(NTBlocks.SERPENTINITE))),
                                         forBiome(NTBiomes.OZARK_FOREST, LIMESTONE),
+                                        forBiome(NTBiomes.ADIRONDACK_HIGHLANDS, sequence(when(noise(Noises.SURFACE, 0.3), block(Blocks.GRANITE)), rock(NTBlocks.GNEISS))),
+                                        forBiome(NTBiomes.APPALACHIAN_HIGHLANDS, sequence(when(noise(Noises.SURFACE, 0.3), ANDESITE), rock(NTBlocks.GNEISS))),
                                         forBiome(NTBiomes.SAFFRON_GROVE, sequence(
-                                                when(noise(Noises.SURFACE, 0.1), ORANGE_TERRACOTTA),
-                                                when(noise(Noises.PATCH, 0.0), TERRACOTTA),
-                                                BROWN_TERRACOTTA)),
-                                        forBiome(NTBiomes.AUTUMNAL_TAIGA, sequence(when(noise(Noises.GRAVEL, 0.25), STONE), ANDESITE)),
+                                                when(noise(Noises.SURFACE, 0.45), ORANGE_TERRACOTTA),   // just a little warm banding
+                                                when(noise(Noises.PATCH, 0.1), ANDESITE),
+                                                rock(NTBlocks.RHYOLITE))),
+                                        forBiome(NTBiomes.AUTUMNAL_TAIGA, sequence(when(noise(Noises.GRAVEL, 0.25), rock(NTBlocks.SLATE)), ANDESITE)),
                                         // Every other Novam Terram biome. (This used to be a bare STONE, which also
                                         // turned steep ground in vanilla biomes to stone.)
                                         when(anyNovamTerramBiome(), STONE)))));
@@ -263,6 +344,30 @@ public class NTSurfaceRules {
                 GRASS), DIRT);
     }
 
+    // ---- Adirondack Highlands: bare granite and gneiss domes, snow on the summits, mossy boreal floor below ----
+    private static RuleSource adirondackHighlands() {
+        return landSurface(sequence(
+                when(atOrAbove(160), sequence(when(noise(Noises.POWDER_SNOW, 0.3), SNOW_BLOCK), rock(NTBlocks.GNEISS))),
+                when(atOrAbove(125), when(noise(Noises.SURFACE, 0.25), sequence(      // bald, glaciated summits
+                        when(noise(Noises.GRAVEL, 0.3), GRAVEL),
+                        rock(NTBlocks.GNEISS)))),
+                when(noise(Noises.PATCH, 0.6), MOSS_BLOCK),
+                when(noise(Noises.PATCH, 0.3, 0.6), PODZOL),
+                GRASS), DIRT);
+    }
+
+    // ---- Appalachian Highlands: leaf-litter podzol and mossy hollows; bare gravel on the high balds ----
+    private static RuleSource appalachianHighlands() {
+        return landSurface(sequence(
+                when(atOrAbove(140), when(noise(Noises.SURFACE, 0.3), sequence(     // grassy balds and stony crests
+                        when(noise(Noises.GRAVEL, 0.3), GRAVEL),
+                        COARSE_DIRT))),
+                when(atOrAbove(NTPlacedFeatures.APPALACHIAN_TREELINE), GRASS),         // the grassy heath balds above the tree line
+                when(noise(Noises.PATCH, 0.62), MOSS_BLOCK),                          // mossy hollows
+                when(noise(Noises.PATCH, 0.3, 0.6), PODZOL),                          // leaf litter under the hardwoods
+                GRASS), DIRT);
+    }
+
     // ---- Blue Grove: blue podzol and coarse dirt, with a snow cap on the high ground ----------
     private static RuleSource blueGrove() {
         return landSurface(sequence(
@@ -270,11 +375,8 @@ public class NTSurfaceRules {
                         when(atOrAbove(160), SNOW_BLOCK),
                         when(noise(Noises.POWDER_SNOW, 0.35), SNOW_BLOCK),
                         BLUE_PODZOL)),
-                when(noise(Noises.SURFACE, 0.0), BLUE_PODZOL),
-                when(noise(Noises.PATCH,   0.45), BLUE_MOSS),        // mossy hollows
-                when(noise(Noises.PATCH,   0.3), COARSE_DIRT),
-                when(noise(Noises.NETHERRACK, 0.5), sequence(when(noise(Noises.POWDER_SNOW, 0.2), SNOW_BLOCK), BLUE_PODZOL)),   // frosted flats
-                GRASS), DIRT);
+                when(noise(Noises.PATCH, 0.55), BLUE_MOSS),          // a few broad mossy hollows
+                BLUE_PODZOL), DIRT);                                   // everything else is calm blue podzol
     }
 
     // ---- Andean Hills: andesite peaks, patches of rooted dirt on the slopes -------------------
@@ -418,9 +520,9 @@ public class NTSurfaceRules {
     // ---- Saffron Grove: patches of saffron moss and podzol ------------------------------------
     private static RuleSource saffronGrove() {
         return landSurface(sequence(
-                when(noise(Noises.PATCH,   0.35), SAFFRON_MOSS),     // golden-orange moss meadows
-                when(noise(Noises.SURFACE, 0.25), COARSE_DIRT),      // dry, trodden earth
-                when(noise(Noises.GRAVEL,  0.55), GRAVEL),           // dry stream beds
+                when(noise(Noises.PATCH,   0.5),  SAFFRON_MOSS),     // a few golden moss meadows in the green grass
+                when(noise(Noises.SURFACE, 0.4),  COARSE_DIRT),      // small patches of trodden earth
+                when(noise(Noises.GRAVEL,  0.6),  GRAVEL),           // mountain stream beds
                 GRASS), DIRT);
     }
 

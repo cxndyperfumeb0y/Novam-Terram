@@ -258,6 +258,9 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         rockRecipes(recipeOutput, NTBlocks.RHYOLITE, NTItems.OPAL.get());
         rockRecipes(recipeOutput, NTBlocks.GNEISS, NTItems.KYANITE.get());
         rockRecipes(recipeOutput, NTBlocks.TRAVERTINE, NTItems.RHODOCHROSITE.get());
+        rockRecipes(recipeOutput, NTBlocks.CHALK, NTItems.RHODOCHROSITE.get());
+        rockRecipes(recipeOutput, NTBlocks.SHALE, NTItems.OPAL.get());
+        rockRecipes(recipeOutput, NTBlocks.SOAPSTONE, NTItems.JADEITE.get());
 
         // ==========================================
         // THE WOOD LOOP

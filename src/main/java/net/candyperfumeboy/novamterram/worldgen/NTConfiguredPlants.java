@@ -227,6 +227,17 @@ final class NTConfiguredPlants {
                         .add(NTBlocks.SAGEBRUSH.get().defaultBlockState(), 5)
                         .add(NTBlocks.DRY_GRASS.get().defaultBlockState(), 5)
                         .add(NTBlocks.AGAVE.get().defaultBlockState(), 1))));
+        // Plains wildflowers: the bright, common flowers of open grassland, in loose drifts
+        register(context, PLAINS_WILDFLOWERS, Feature.FLOWER,
+                patch(48, 7, 2, mix()
+                        .add(Blocks.DANDELION.defaultBlockState(), 4)
+                        .add(Blocks.POPPY.defaultBlockState(), 3)
+                        .add(Blocks.CORNFLOWER.defaultBlockState(), 3)
+                        .add(Blocks.OXEYE_DAISY.defaultBlockState(), 4)
+                        .add(Blocks.AZURE_BLUET.defaultBlockState(), 2)
+                        .add(Blocks.RED_TULIP.defaultBlockState(), 1)
+                        .add(Blocks.WHITE_TULIP.defaultBlockState(), 1)
+                        .add(Blocks.PINK_TULIP.defaultBlockState(), 1)));
         // Heath wildflowers: the pale and blue flowers of open moorland, beside the heather
         register(context, HEATH_WILDFLOWERS, Feature.FLOWER,
                 patch(40, 7, 2, mix()
@@ -246,6 +257,11 @@ final class NTConfiguredPlants {
                         .add(NTBlocks.FROST_FERN.get().defaultBlockState(), 3)));
         register(context, BLUE_LUPINE_PATCH, Feature.RANDOM_PATCH,
                 patch(40, 5, 2, BlockStateProvider.simple(NTBlocks.FROST_LUPINE.get().defaultBlockState())));
+        // Heath balds: scattered azalea shrubs (the mountain laurel and rhododendron of the Appalachian balds)
+        register(context, APPALACHIAN_BALD_SHRUBS, Feature.RANDOM_PATCH,
+                patch(18, 5, 2, mix()
+                        .add(Blocks.FLOWERING_AZALEA.defaultBlockState(), 2)
+                        .add(Blocks.AZALEA.defaultBlockState(), 3)));
         register(context, BLUEBERRY_PATCH, Feature.RANDOM_PATCH,
                 patch(8, 3, 1, new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
                         .add(NTBlocks.BLUEBERRY_BUSH.get().defaultBlockState()

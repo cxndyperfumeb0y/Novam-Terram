@@ -88,8 +88,13 @@
           "coordinate": "novamterram:andean_noise",
           "points": [
             {
+              "location": -1.0,
+              "value": 0.06,
+              "derivative": 0.0
+            },
+            {
               "location": -0.5,
-              "value": 0.0,
+              "value": 0.06,
               "derivative": 0.0
             },
             {

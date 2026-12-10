@@ -38,6 +38,8 @@ public class NTBiomes {
         public static final ResourceKey<Biome> FUNGAL_REACH = registerKey("fungal_reach");
         public static final ResourceKey<Biome> CALDERA_GROTTO = registerKey("caldera_grotto");
         public static final ResourceKey<Biome> BLUEBELL_WOODS = registerKey("bluebell_woods");
+        public static final ResourceKey<Biome> APPALACHIAN_HIGHLANDS = registerKey("appalachian_highlands");
+        public static final ResourceKey<Biome> ADIRONDACK_HIGHLANDS = registerKey("adirondack_highlands");
         public static final ResourceKey<Biome> COASTAL_CHAPARRAL = registerKey("coastal_chaparral");
         public static final ResourceKey<Biome> OZARK_FOREST = registerKey("ozark_forest");
         public static final ResourceKey<Biome> CLOUD_FOREST = registerKey("cloud_forest");

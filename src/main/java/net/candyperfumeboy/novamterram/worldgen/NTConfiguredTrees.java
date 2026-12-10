@@ -22,6 +22,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.*;
 import net.candyperfumeboy.novamterram.worldgen.tree.SafeBeehiveDecorator;
+import net.candyperfumeboy.novamterram.worldgen.tree.TrunkBaseDecorator;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.*;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import java.util.List;
@@ -125,7 +126,7 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true)),
                 new RandomSpreadFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), ConstantInt.of(2), 80),
                 new TwoLayersFeatureSize(1, 1, 2))
-                .decorators(List.of(new LeaveVineDecorator(0.4F), new TrunkVineDecorator()))
+                .decorators(List.of(new TrunkBaseDecorator(), new LeaveVineDecorator(0.4F), new TrunkVineDecorator()))
                 .build());
 
         // Bayou cypress: taller and broader, draped in heavy hanging vines (standing in for Spanish moss)
@@ -135,7 +136,7 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true)),
                 new RandomSpreadFoliagePlacer(ConstantInt.of(5), ConstantInt.of(0), ConstantInt.of(2), 90),
                 new TwoLayersFeatureSize(1, 1, 2))
-                .decorators(List.of(new LeaveVineDecorator(0.85F), new TrunkVineDecorator()))
+                .decorators(List.of(new TrunkBaseDecorator(), new LeaveVineDecorator(0.85F), new TrunkVineDecorator()))
                 .build());
 
         // A bare, dead cypress (no leaves) for atmosphere
@@ -144,7 +145,7 @@ final class NTConfiguredTrees {
                 new CypressTrunkPlacer(8, 4, 2),
                 BlockStateProvider.simple(Blocks.AIR),
                 new BlobFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), 0),
-                new TwoLayersFeatureSize(1, 0, 1)).build());
+                new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new TrunkBaseDecorator())).build());
 
         register(context, MIRROR_MIRE_TREE_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(CYPRESS_TREE_CONFIGURED)), 0.8F),
@@ -173,7 +174,7 @@ final class NTConfiguredTrees {
                 new AutumnMegaTrunkPlacer(27, 8, 4),
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
                 new AutumnMegaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), ConstantInt.of(3)),
-                new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new AlterGroundDecorator(blueGround())))
+                new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
                 .ignoreVines().build());
         // Stout: a short, broad, heavy old spruce
         register(context, MEGA_BLUE_STOUT_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
@@ -181,7 +182,7 @@ final class NTConfiguredTrees {
                 new GiantTrunkPlacer(13, 5, 5),
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
                 new MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(7, 10)),
-                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new AlterGroundDecorator(blueGround())))
+                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
                 .ignoreVines().build());
         // Stumps: a few broken, mossy trunk bases
         register(context, BLUE_STUMP_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
@@ -189,7 +190,7 @@ final class NTConfiguredTrees {
                 new GiantTrunkPlacer(1, 1, 1),
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
                 new BlobFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), 0),
-                new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new AlterGroundDecorator(blueGround())))
+                new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
                 .ignoreVines().build());
 
         register(context, MEGA_BLUE_SPRUCE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
@@ -197,7 +198,7 @@ final class NTConfiguredTrees {
                 new GiantTrunkPlacer(20, 8, 15),
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
                 new MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(13, 17)),
-                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new AlterGroundDecorator(blueGround())))
+                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
                 .ignoreVines().build());
 
         // Spires: tall, narrow blue spruces that break up the skyline
@@ -259,7 +260,7 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true)),
                 new AncientOakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(6)),
                 new TwoLayersFeatureSize(1, 0, 1))
-                .decorators(List.of(
+                .decorators(List.of(new TrunkBaseDecorator(),
                         new SafeBeehiveDecorator(0.05F),
                         new AttachedToLeavesDecorator(0.04F, 2, 1,   // a few spore blossoms, not hundreds (each gives off particles)
 
@@ -273,6 +274,18 @@ final class NTConfiguredTrees {
         register(context, PAULOWNIA_GRAND_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.PAULOWNIA_LEAVES.get(), 13, 4.6F, 0.05F));
         register(context, MYRTLE_BEE_OAK, Feature.TREE, safeOak(0.05F));
+        // Plains: a few bee-safe oaks and birches in small copses, plus a rare, wide-crowned great oak standing alone
+        register(context, PLAINS_TREES_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeOak(0.01F)), 0.5F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeFancyOak(0.01F)), 0.3F)),
+                PlacementUtils.inlinePlaced(Feature.TREE, safeBirch(0.01F))));
+        register(context, PLAINS_GREAT_OAK, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.OAK_LOG),
+                new DarkOakTrunkPlacer(7, 2, 1),
+                BlockStateProvider.simple(Blocks.OAK_LEAVES),
+                new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
+                new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))
+                .decorators(List.of(new TrunkBaseDecorator(), new SafeBeehiveDecorator(0.06F))).ignoreVines().build());
         register(context, WHITE_PAULOWNIA_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), 8, 3.2F, 0.08F));
         register(context, VIOLET_PAULOWNIA_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
@@ -301,7 +314,7 @@ final class NTConfiguredTrees {
                 new HickoryTrunkPlacer(9, 3, 1),
                 BlockStateProvider.simple(NTBlocks.HICKORY.leaves.get()),
                 new HickoryFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(4)),
-                new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new AlterGroundDecorator(woodlandGround())))
+                new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(woodlandGround())))
                 .ignoreVines().build());
         register(context, RED_CEDAR_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.RED_CEDAR.log.get()),
@@ -347,7 +360,7 @@ final class NTConfiguredTrees {
                 new DarkOakTrunkPlacer(7, 2, 1),
                 BlockStateProvider.simple(Blocks.OAK_LEAVES),
                 new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
-                new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty())).decorators(List.of(new AlterGroundDecorator(woodlandGround())))
+                new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty())).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(woodlandGround())))
                 .ignoreVines().build());
         // Dead snag: a bare, forked, grey trunk with no leaves at all
         register(context, DEAD_SNAG_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
@@ -404,7 +417,7 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(Blocks.ACACIA_LEAVES),
                 new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
                 new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))
-                .decorators(List.of(new LeaveVineDecorator(0.1F))).ignoreVines().build());
+                .decorators(List.of(new TrunkBaseDecorator(), new LeaveVineDecorator(0.1F))).ignoreVines().build());
         register(context, GALLERY_SHRUB_KEY, Feature.TREE, shrub(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES));
 
         register(context, MAHOGANY_SHRUB_KEY, Feature.TREE, shrub(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get()));
@@ -491,7 +504,7 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(leaves),
                 new AutumnMegaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), ConstantInt.of(3)),
                 new TwoLayersFeatureSize(1, 0, 2))
-                .decorators(List.of(
+                .decorators(List.of(new TrunkBaseDecorator(),
                         new AlterGroundDecorator(rootedGround()),
                         new SafeBeehiveDecorator(0.05F)))
                 .ignoreVines()
@@ -517,7 +530,7 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(leaves),
                 new AutumnMegaFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(3)),
                 new TwoLayersFeatureSize(1, 0, 2))
-                .decorators(List.of(new AlterGroundDecorator(rootedGround())))
+                .decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(rootedGround())))
                 .ignoreVines().build();
     }
 
@@ -540,9 +553,7 @@ final class NTConfiguredTrees {
 
     /** Blue Grove floor around the blue spruces: blue podzol with coarse and rooted dirt. */
     private static BlockStateProvider blueGround() {
-        return new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
-                .add(NTBlocks.BLUE_PODZOL.get().defaultBlockState(), 6)
-                .add(Blocks.COARSE_DIRT.defaultBlockState(), 2)
-                .add(Blocks.ROOTED_DIRT.defaultBlockState(), 1));
+        // blue podzol only, the same as the surface, so trees no longer speckle the floor with other blocks
+        return BlockStateProvider.simple(NTBlocks.BLUE_PODZOL.get());
     }
 }

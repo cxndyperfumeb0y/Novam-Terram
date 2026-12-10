@@ -1,13 +1,11 @@
 {
   "values": [
-    "#minecraft:is_mountain",
-    "#minecraft:is_hill",
     {
-      "id": "novamterram:andean_hills",
+      "id": "novamterram:aegean",
       "required": false
     },
     {
-      "id": "novamterram:cloud_forest",
+      "id": "novamterram:maquis",
       "required": false
     }
   ]

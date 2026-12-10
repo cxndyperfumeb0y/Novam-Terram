@@ -37,6 +37,7 @@ public class NTBiomeModifiers {
     // --- GEOLOGY ---
     // The names matter: modifiers are applied in alphabetical order, and keeping every biome's feature list in the same
     // order (rocks first, then the gems inside them, then gems in plain stone) avoids "feature order cycle" errors.
+    public static final ResourceKey<BiomeModifier> ROCK_PURE_REGIONS = registerKey("rock_09_pure_regions");
     public static final ResourceKey<BiomeModifier> ROCK_MARBLE = registerKey("rock_00_marble");
     public static final ResourceKey<BiomeModifier> ROCK_LIMESTONE = registerKey("rock_01_limestone");
     public static final ResourceKey<BiomeModifier> ROCK_SLATE = registerKey("rock_02_slate");
@@ -100,6 +101,9 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ROYAL_SPRINGS_MOD = registerKey("royal_01_springs");
     public static final ResourceKey<BiomeModifier> ROYAL_ROCKS = registerKey("royal_02_rocks");
     public static final ResourceKey<BiomeModifier> ROYAL_VEGETATION = registerKey("royal_03_veg");
+    public static final ResourceKey<BiomeModifier> PLAINS_VEGETATION = registerKey("plains_01_veg");
+    public static final ResourceKey<BiomeModifier> PLAINS_PONDS = registerKey("plains_02_ponds");
+    public static final ResourceKey<BiomeModifier> PLAINS_ROCKS = registerKey("plains_03_rocks");
 
     //BIRCH FOREST
     public static final ResourceKey<BiomeModifier> BIRCH_VISION_CLEANUP = registerKey("birch_forest_cleanup");
@@ -464,6 +468,22 @@ public class NTBiomeModifiers {
         HolderSet<Biome> gneiss = biomes.getOrThrow(NTBiomeTags.HAS_GNEISS);
         HolderSet<Biome> travertine = biomes.getOrThrow(NTBiomeTags.HAS_TRAVERTINE);
 
+        // Where a rock is the whole ground (see NTSurfaceRules.deepRock), vanilla's filler blobs of granite, diorite
+        // and andesite would be carved out of it (they replace anything in STONE_ORE_REPLACEABLES, which our rocks
+        // have to be in so that real ores can generate). Real ores (coal, iron, copper, gold, redstone, lapis, diamond,
+        // emerald) and modded ores are left alone: they still generate in the rock.
+        context.register(ROCK_PURE_REGIONS, new BiomeModifiers.RemoveFeaturesBiomeModifier(
+                biomeSet(biomes, NTBiomes.AEGEAN, NTBiomes.MAQUIS, NTBiomes.OZARK_FOREST, NTBiomes.BLUE_GROVE,
+                        NTBiomes.CLOUD_FOREST, NTBiomes.SAFFRON_GROVE, NTBiomes.HEATH),
+                HolderSet.direct(
+                        features.getOrThrow(net.minecraft.data.worldgen.placement.OrePlacements.ORE_GRANITE_UPPER),
+                        features.getOrThrow(net.minecraft.data.worldgen.placement.OrePlacements.ORE_GRANITE_LOWER),
+                        features.getOrThrow(net.minecraft.data.worldgen.placement.OrePlacements.ORE_DIORITE_UPPER),
+                        features.getOrThrow(net.minecraft.data.worldgen.placement.OrePlacements.ORE_DIORITE_LOWER),
+                        features.getOrThrow(net.minecraft.data.worldgen.placement.OrePlacements.ORE_ANDESITE_UPPER),
+                        features.getOrThrow(net.minecraft.data.worldgen.placement.OrePlacements.ORE_ANDESITE_LOWER)),
+                Set.of(GenerationStep.Decoration.UNDERGROUND_ORES)));
+
         // Rock bodies
         undergroundOre(context, features, ROCK_MARBLE, marble, NTPlacedFeatures.MARBLE_ROCK_PLACED);
         undergroundOre(context, features, ROCK_LIMESTONE, limestone, NTPlacedFeatures.LIMESTONE_ROCK_PLACED);
@@ -571,6 +591,17 @@ public class NTBiomeModifiers {
         context.register(MYRTLE_LIVESTOCK, new BiomeModifiers.AddSpawnsBiomeModifier(myrtle, java.util.List.of(
                 new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.HORSE, 6, 2, 5),
                 new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.DONKEY, 2, 1, 3))));
+
+        // Plains and Sunflower Plains (vanilla-plus)
+        HolderSet<Biome> plains = biomeSet(biomes, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+        context.register(PLAINS_VEGETATION, new BiomeModifiers.AddFeaturesBiomeModifier(plains,
+                placed(features, NTPlacedFeatures.PLAINS_COPSES, NTPlacedFeatures.PLAINS_LONE_TREES,
+                        NTPlacedFeatures.PLAINS_GREAT_OAKS, NTPlacedFeatures.PLAINS_WILDFLOWERS_PLACED,
+                        NTPlacedFeatures.PLAINS_TALL_GRASS, NTPlacedFeatures.PLAINS_BERRIES), veg));
+        context.register(PLAINS_PONDS, new BiomeModifiers.AddFeaturesBiomeModifier(plains,
+                placed(features, NTPlacedFeatures.PLAINS_POND_PLACED), GenerationStep.Decoration.LAKES));
+        context.register(PLAINS_ROCKS, new BiomeModifiers.AddFeaturesBiomeModifier(plains,
+                placed(features, NTPlacedFeatures.PLAINS_BOULDERS), GenerationStep.Decoration.LOCAL_MODIFICATIONS));
 
         // Royal Forest
         HolderSet<Biome> royal = biomeSet(biomes, NTBiomes.ROYAL_FOREST);

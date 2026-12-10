@@ -3,6 +3,10 @@
     {
       "id": "novamterram:andean_hills",
       "required": false
+    },
+    {
+      "id": "novamterram:adirondack_highlands",
+      "required": false
     }
   ]
 }

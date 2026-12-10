@@ -17,6 +17,10 @@
       "required": false
     },
     {
+      "id": "novamterram:appalachian_highlands",
+      "required": false
+    },
+    {
       "id": "novamterram:bluebell_woods",
       "required": false
     },

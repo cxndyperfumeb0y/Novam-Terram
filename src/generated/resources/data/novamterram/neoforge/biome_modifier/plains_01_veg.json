@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains"
+  ],
+  "features": [
+    "novamterram:plains_copses",
+    "novamterram:plains_lone_trees",
+    "novamterram:plains_great_oaks",
+    "novamterram:plains_wildflowers_placed",
+    "novamterram:plains_tall_grass",
+    "novamterram:plains_berries"
+  ],
+  "step": "vegetal_decoration"
+}

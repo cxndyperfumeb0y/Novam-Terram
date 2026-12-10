@@ -63,7 +63,12 @@ public class NTBlocks {
     public static final NTRockSet RHYOLITE = new NTRockSet("rhyolite", MapColor.TERRACOTTA_PINK, 2.2F);
     public static final NTRockSet GNEISS = new NTRockSet("gneiss", MapColor.COLOR_GRAY, 2.0F);
     public static final NTRockSet TRAVERTINE = new NTRockSet("travertine", MapColor.TERRACOTTA_YELLOW, 1.3F);
-    public static final List<NTRockSet> ROCK_SETS = List.of(MARBLE, LIMESTONE, SLATE, SERPENTINITE, RHYOLITE, GNEISS, TRAVERTINE);
+    // Rocks of the vanilla biomes (see NTSurfaceRules.deepRock): chalk under plains and shores, shale under swamps, soapstone under cold forests
+    public static final NTRockSet CHALK = new NTRockSet("chalk", MapColor.TERRACOTTA_WHITE, 0.8F);
+    public static final NTRockSet SHALE = new NTRockSet("shale", MapColor.TERRACOTTA_GRAY, 1.4F);
+    public static final NTRockSet SOAPSTONE = new NTRockSet("soapstone", MapColor.TERRACOTTA_LIGHT_GRAY, 1.0F);
+    public static final List<NTRockSet> ROCK_SETS = List.of(MARBLE, LIMESTONE, SLATE, SERPENTINITE, RHYOLITE, GNEISS, TRAVERTINE,
+            CHALK, SHALE, SOAPSTONE);
 
     // GEM ORES THAT FORM INSIDE A SPECIFIC ROCK (named after the rock first, like "deepslate_iron_ore")
     public static final DeferredBlock<Block> LIMESTONE_OPAL_ORE = ore("limestone_opal_ore", SoundType.STONE);

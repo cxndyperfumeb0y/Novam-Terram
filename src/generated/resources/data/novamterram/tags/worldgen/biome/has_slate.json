@@ -1,17 +1,11 @@
 {
   "values": [
-    "#minecraft:is_taiga",
-    "#c:is_cold/overworld",
     {
       "id": "novamterram:blue_grove",
       "required": false
     },
     {
       "id": "novamterram:autumnal_taiga",
-      "required": false
-    },
-    {
-      "id": "novamterram:mirror_mire",
       "required": false
     },
     {

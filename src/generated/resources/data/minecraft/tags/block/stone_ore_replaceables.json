@@ -6,6 +6,9 @@
     "novamterram:serpentinite",
     "novamterram:rhyolite",
     "novamterram:gneiss",
-    "novamterram:travertine"
+    "novamterram:travertine",
+    "novamterram:chalk",
+    "novamterram:shale",
+    "novamterram:soapstone"
   ]
 }

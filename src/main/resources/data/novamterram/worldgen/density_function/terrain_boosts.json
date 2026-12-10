@@ -35,22 +35,30 @@
                   "type": "minecraft:add",
                   "argument1": {
                     "type": "minecraft:add",
-                    "argument1": "novamterram:andean_boost",
-                    "argument2": "novamterram:ozark_plateau_boost"
+                    "argument1": {
+                      "type": "minecraft:add",
+                      "argument1": {
+                        "type": "minecraft:add",
+                        "argument1": "novamterram:andean_boost",
+                        "argument2": "novamterram:ozark_plateau_boost"
+                      },
+                      "argument2": "novamterram:autumn_ridge_boost"
+                    },
+                    "argument2": "novamterram:saffron_hills_boost"
                   },
-                  "argument2": "novamterram:autumn_ridge_boost"
+                  "argument2": "novamterram:blue_grove_boost"
                 },
-                "argument2": "novamterram:saffron_hills_boost"
+                "argument2": "novamterram:coastal_chaparral_boost"
               },
-              "argument2": "novamterram:blue_grove_boost"
+              "argument2": "novamterram:heath_boost"
             },
-            "argument2": "novamterram:coastal_chaparral_boost"
+            "argument2": "novamterram:myrtle_boost"
           },
-          "argument2": "novamterram:heath_boost"
+          "argument2": "novamterram:royal_boost"
         },
-        "argument2": "novamterram:myrtle_boost"
+        "argument2": "novamterram:appalachian_boost"
       },
-      "argument2": "novamterram:royal_boost"
+      "argument2": "novamterram:adirondack_boost"
     }
   },
   "argument2": {

@@ -33,6 +33,14 @@ public class Config {
             .comment("Should the flower-carpeted Bluebell Woods generate?")
             .define("biomes.enable_bluebell_woods", true);
 
+    public static final ModConfigSpec.BooleanValue ENABLE_ADIRONDACK_HIGHLANDS = BUILDER
+            .comment("Should the Adirondack Highlands (cold, glaciated boreal mountains with lakes) generate?")
+            .define("biomes.enable_adirondack_highlands", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_APPALACHIAN_HIGHLANDS = BUILDER
+            .comment("Should the Appalachian Highlands (old, rounded, misty hardwood mountains) generate?")
+            .define("biomes.enable_appalachian_highlands", true);
+
     public static final ModConfigSpec.BooleanValue ENABLE_OZARK_FOREST = BUILDER
             .comment("Should the rocky Ozark Hardwood Forest generate?")
             .define("biomes.enable_ozark_forest", true);

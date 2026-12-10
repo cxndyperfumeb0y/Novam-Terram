@@ -280,6 +280,22 @@ final class NTPlacedTerrain {
         register(context, OZARK_SPRING_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_SPRING),
                 onGround(RarityFilter.onAverageOnceEvery(10)));
 
+        // Adirondack Highlands: glacial tarns, cold streams and fallen timber
+        register(context, ADIRONDACK_TARN_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_TARN),
+                onGround(RarityFilter.onAverageOnceEvery(6)));
+        register(context, ADIRONDACK_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
+                onGround(RarityFilter.onAverageOnceEvery(6)));
+        register(context, ADIRONDACK_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_FALLEN_LOG),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
+
+        // Appalachian Highlands: mountain streams, springs and fallen timber
+        register(context, APPALACHIAN_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
+                onGround(RarityFilter.onAverageOnceEvery(5)));
+        register(context, APPALACHIAN_SPRING_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_SPRING),
+                onGround(RarityFilter.onAverageOnceEvery(12)));
+        register(context, APPALACHIAN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FALLEN_LOG),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
+
         // Rainforest: streams across the forest floor, and vines hung from whatever trees are overhead
         register(context, RAINFOREST_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
                 onGround(RarityFilter.onAverageOnceEvery(5)));

@@ -37,20 +37,65 @@ public final class NTSpecialPlacement {
     // ---- Andean Hills: warm, inland, uneven ground becomes big rolling highlands (terrain: andean_boost.json) ----
     private static final float ANDEAN_T_MIN = 0.22F, ANDEAN_T_MAX = 0.55F;
     private static final float ANDEAN_C_MIN = 0.20F;
+    // Savanna is the dry end of this temperature band (humidity below -0.10), so Andean Hills and the Saffron Grove
+    // only appear where it is at least a little humid. -0.05 leaves a gap so they do not touch savanna country.
+    // Raise it to push them further from savannas (rarer); lower it to let them creep closer.
+    private static final float ANDEAN_H_MIN = -0.05F;
     private static final float ANDEAN_E_MAX = -0.20F;
+    // How high the ground has to be before it counts as Andean Hills (flat ground in this climate stays vanilla).
+    // "lift" is the terrain offset above the flat sea floor; height is roughly y = 35 + 128 * lift, so 0.50 is about y=100.
+    // Raise it for fewer, higher Andean hills; lower it if too little of the mountain country turns Andean.
+    private static final float ANDEAN_MIN_LIFT = 0.50F;
+    // The Saffron Grove is the high valley inside the Andean Hills: the same climate, where the weirdness is near 0
+    // (the valley floors between the peaks, which sit at about +-0.67). Widen SAFFRON_MAX_WEIRDNESS for broader groves.
+    private static final float SAFFRON_MAX_WEIRDNESS = 0.22F;
+    private static final float SAFFRON_MIN_LIFT = 0.42F;   // still high ground (about y=90), but valleys sit lower than peaks
+
+    // ---- Ozark Forest: a big forested highland of rounded ridges and deep hollows (terrain: ozark_plateau_boost.json) ----
+    // Cool-mild band only (Andean Hills start at 0.22, the cold highlands are below -0.15), well inland and on sloping ground.
+    private static final float OZARK_T_MIN = -0.15F, OZARK_T_MAX = 0.17F;
+    private static final float OZARK_C_MIN = 0.20F;
+    private static final float OZARK_E_MIN = -0.45F, OZARK_E_MAX = 0.12F;
+    private static final float OZARK_MAX_WEIRDNESS = 0.70F;   // the very top of the range stays Royal Forest country
+    // Ground at least this high is Ozark (y = 35 + 128 * lift, so 0.34 is about y=78); the hollows between the ridges still
+    // clear it. Raise it for fewer, higher Ozarks; lower it to let the foothills become Ozark too.
+    private static final float OZARK_MIN_LIFT = 0.34F;
+    // The Ozarks are the drier highland (humidity below 0.08); the Appalachians the wetter one (0.15 and up). The gap between
+    // them stays ordinary vanilla, so the two ranges never touch (their terrain masks use the same humidity limits).
+    private static final float OZARK_H_MAX = 0.08F;
+
+    // ---- Adirondack Highlands: cold, glaciated mountains with lakes (terrain: adirondack_boost.json) ----
+    // Between the Blue Grove's snowy band (below -0.50) and the Appalachians (from -0.25), so the three never touch.
+    private static final float ADIRONDACK_T_MIN = -0.48F, ADIRONDACK_T_MAX = -0.31F;
+    private static final float ADIRONDACK_C_MIN = 0.20F;
+    private static final float ADIRONDACK_E_MIN = -0.80F, ADIRONDACK_E_MAX = -0.05F;
+    // Ground at least this high is Adirondack (y = 35 + 128 * lift, so 0.45 is about y=93).
+    private static final float ADIRONDACK_MIN_LIFT = 0.45F;
+
+    // ---- Appalachian Highlands: old, rounded, humid hardwood mountains (terrain: appalachian_boost.json) ----
+    private static final float APPALACHIAN_T_MIN = -0.25F, APPALACHIAN_T_MAX = 0.15F;
+    private static final float APPALACHIAN_H_MIN = 0.15F;
+    private static final float APPALACHIAN_C_MIN = 0.20F;
+    private static final float APPALACHIAN_E_MIN = -0.60F, APPALACHIAN_E_MAX = 0.08F;
+    // Ground at least this high is Appalachian (y = 35 + 128 * lift, so 0.40 is about y=86). Lower it for wider foothills.
+    private static final float APPALACHIAN_MIN_LIFT = 0.40F;
 
     // ---- Coastal Chaparral: warm, dry-ish coast and near-coast (terrain: coastal_chaparral_boost.json) ----
     private static final float CHAP_T_MIN = 0.4F, CHAP_T_MAX = 1.0F;   // warm and hot coasts only
     private static final float CHAP_H_MAX = 0.02F;
     private static final float CHAP_C_MIN = -0.12F, CHAP_C_MAX = -0.04F;   // a narrow strip right beside the ocean
 
-    // ---- Blue Grove (a narrow cold, slightly humid pocket) ----
-    private static final float GROVE_T_MIN = -0.45F, GROVE_T_MAX = -0.12F;
-    private static final float GROVE_H_MIN =  0.02F, GROVE_H_MAX =  0.30F;   // stays well clear of the Autumnal Taiga (humidity 0.37 and up)
+    // ---- Blue Grove (rare: only the coldest, snowy climate, slightly humid) ----
+    // It used to sit in the common cool band (-0.45 to -0.12); the frozen band is much rarer and snowy.
+    // To make it commoner, raise GROVE_T_MAX towards -0.30; to make it rarer, lower it.
+    private static final float GROVE_T_MIN = -0.85F, GROVE_T_MAX = -0.50F;
+    // The Blue Grove is forest, not mountain country: ground higher than this (about y=105) is left to the vanilla peaks.
+    private static final float GROVE_MAX_LIFT = 0.55F;
+    private static final float GROVE_H_MIN =  0.05F, GROVE_H_MAX =  0.28F;   // stays well clear of the Autumnal Taiga (humidity 0.37 and up)
     private static final float GROVE_C_MIN = -0.15F;
 
     // ---- Mirror Mire: strictly inside the Blue Grove box, leaving a ring of grove around it ----
-    private static final float MIRE_T_MIN = -0.37F, MIRE_T_MAX = -0.23F;
+    private static final float MIRE_T_MIN = -0.77F, MIRE_T_MAX = -0.58F;
     private static final float MIRE_H_MIN =  0.14F, MIRE_H_MAX =  0.20F;
     private static final float MIRE_C_MIN =  0.03F;
     private static final float MIRE_E_MIN =  0.05F;   // flat ground only
@@ -106,9 +151,31 @@ public final class NTSpecialPlacement {
             return maquis ? NTBiomes.MAQUIS : NTBiomes.AEGEAN;
         }
 
-        if (Config.ENABLE_ANDEAN_HILLS.get() && c >= ANDEAN_C_MIN && e <= ANDEAN_E_MAX
-                && t >= ANDEAN_T_MIN && t <= ANDEAN_T_MAX) {
-            return NTBiomes.ANDEAN_HILLS;
+        if (c >= ANDEAN_C_MIN && e <= ANDEAN_E_MAX && t >= ANDEAN_T_MIN && t <= ANDEAN_T_MAX && h >= ANDEAN_H_MIN) {
+            boolean valley = Math.abs(w) <= SAFFRON_MAX_WEIRDNESS;
+            if (valley && Config.ENABLE_SAFFRON_GROVE.get()) {
+                if (lift >= SAFFRON_MIN_LIFT) return NTBiomes.SAFFRON_GROVE;
+            } else if (Config.ENABLE_ANDEAN_HILLS.get() && lift >= ANDEAN_MIN_LIFT) {
+                return NTBiomes.ANDEAN_HILLS;
+            }
+            // lower ground in this climate is left to the vanilla biomes
+        }
+
+        if (Config.ENABLE_ADIRONDACK_HIGHLANDS.get() && lift >= ADIRONDACK_MIN_LIFT
+                && c >= ADIRONDACK_C_MIN && e >= ADIRONDACK_E_MIN && e <= ADIRONDACK_E_MAX
+                && t >= ADIRONDACK_T_MIN && t <= ADIRONDACK_T_MAX) {
+            return NTBiomes.ADIRONDACK_HIGHLANDS;
+        }
+
+        if (Config.ENABLE_APPALACHIAN_HIGHLANDS.get() && lift >= APPALACHIAN_MIN_LIFT && w < OZARK_MAX_WEIRDNESS
+                && h >= APPALACHIAN_H_MIN && c >= APPALACHIAN_C_MIN && e >= APPALACHIAN_E_MIN && e <= APPALACHIAN_E_MAX
+                && t >= APPALACHIAN_T_MIN && t <= APPALACHIAN_T_MAX) {
+            return NTBiomes.APPALACHIAN_HIGHLANDS;
+        }
+
+        if (Config.ENABLE_OZARK_FOREST.get() && h <= OZARK_H_MAX && lift >= OZARK_MIN_LIFT && w < OZARK_MAX_WEIRDNESS
+                && c >= OZARK_C_MIN && e >= OZARK_E_MIN && e <= OZARK_E_MAX && t >= OZARK_T_MIN && t <= OZARK_T_MAX) {
+            return NTBiomes.OZARK_FOREST;
         }
 
         if (Config.ENABLE_COASTAL_CHAPARRAL.get() && c >= CHAP_C_MIN && c <= CHAP_C_MAX
@@ -117,7 +184,7 @@ public final class NTSpecialPlacement {
         }
 
         if (!Config.ENABLE_BLUE_GROVE.get()) return null; // no grove means no mire either
-        if (c < GROVE_C_MIN || t < GROVE_T_MIN || t > GROVE_T_MAX || h < GROVE_H_MIN || h > GROVE_H_MAX) return null;
+        if (lift > GROVE_MAX_LIFT || c < GROVE_C_MIN || t < GROVE_T_MIN || t > GROVE_T_MAX || h < GROVE_H_MIN || h > GROVE_H_MAX) return null;
 
         boolean mire = Config.ENABLE_MIRROR_MIRE.get()
                 && t >= MIRE_T_MIN && t <= MIRE_T_MAX && h >= MIRE_H_MIN && h <= MIRE_H_MAX

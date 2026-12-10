@@ -5,11 +5,19 @@
       "required": false
     },
     {
+      "id": "novamterram:adirondack_highlands",
+      "required": false
+    },
+    {
       "id": "novamterram:bluebell_woods",
       "required": false
     },
     {
       "id": "novamterram:ozark_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:appalachian_highlands",
       "required": false
     },
     {

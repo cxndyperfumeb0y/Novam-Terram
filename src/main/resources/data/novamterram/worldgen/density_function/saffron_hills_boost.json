@@ -109,22 +109,22 @@
               },
               "points": [
                 {
-                  "location": -0.4,
+                  "location": -0.36,
                   "value": 0.0,
                   "derivative": 0.0
                 },
                 {
-                  "location": -0.35,
+                  "location": -0.31,
                   "value": 1.0,
                   "derivative": 0.0
                 },
                 {
-                  "location": -0.1,
+                  "location": -0.16,
                   "value": 1.0,
                   "derivative": 0.0
                 },
                 {
-                  "location": -0.05,
+                  "location": -0.11,
                   "value": 0.0,
                   "derivative": 0.0
                 }
@@ -138,12 +138,12 @@
             "coordinate": "minecraft:overworld/continents",
             "points": [
               {
-                "location": 0.05,
+                "location": 0.13,
                 "value": 0.0,
                 "derivative": 0.0
               },
               {
-                "location": 0.1,
+                "location": 0.18,
                 "value": 1.0,
                 "derivative": 0.0
               }
