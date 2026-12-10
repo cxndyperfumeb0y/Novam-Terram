@@ -2,20 +2,12 @@
   "feature": "minecraft:spruce",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:weighted_list",
-        "distribution": [
-          {
-            "data": 3,
-            "weight": 4
-          },
-          {
-            "data": 4,
-            "weight": 1
-          }
-        ]
-      }
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 3
     },
     {
       "type": "minecraft:in_square"
@@ -155,6 +147,11 @@
           ]
         }
       }
+    },
+    {
+      "type": "novamterram:height_filter",
+      "at_or_above": false,
+      "y": 134
     },
     {
       "type": "minecraft:biome"

@@ -2,6 +2,10 @@
   "feature": "novamterram:serpentinite_jadeite_ore",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "ores"
+    },
+    {
       "type": "minecraft:count",
       "count": 10
     },

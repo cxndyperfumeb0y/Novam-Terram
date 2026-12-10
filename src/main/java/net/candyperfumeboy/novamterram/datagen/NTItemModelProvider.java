@@ -53,7 +53,8 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.BLUEBERRY.get());
         basicItem(NTItems.SPRUCE_CONE.get());
         basicBlockItem(NTBlocks.HANGING_BLUE_LICHEN);
-        basicBlockItem(NTBlocks.GLACIER_LILY); basicBlockItem(NTBlocks.FROSTBELL); basicBlockItem(NTBlocks.FROST_FERN);
+        basicBlockItem(NTBlocks.GLACIER_LILY); basicBlockItem(NTBlocks.FROSTBELL); basicBlockItem(NTBlocks.FROST_FERN); basicBlockItem(NTBlocks.GLOWCAP);
+        basicBlockItem(NTBlocks.BUNCHBERRY); basicBlockItem(NTBlocks.LINGONBERRY); basicBlockItem(NTBlocks.FLAME_AZALEA);
         withExistingParent("blueberry_bush", mcLoc("item/generated")).texture("layer0", modLoc("item/blueberry_bush"));
         basicItem(NTItems.ALMOND.get());
         basicItem(NTItems.PISTACHIO.get());
@@ -65,11 +66,11 @@ public class NTItemModelProvider extends ItemModelProvider {
 
         // --- SANDSTONE SETS ---
         // Olivine
-        wallItem(NTBlocks.OLIVINE_SANDSTONE_WALL, NTBlocks.OLIVINE_SANDSTONE);
+        this.withExistingParent("olivine_sandstone_wall", mcLoc("block/wall_inventory")).texture("wall", modLoc("block/olivine_sandstone_top"));
         // Amber
-        wallItem(NTBlocks.AMBER_SANDSTONE_WALL, NTBlocks.AMBER_SANDSTONE);
+        this.withExistingParent("amber_sandstone_wall", mcLoc("block/wall_inventory")).texture("wall", modLoc("block/amber_sandstone_top"));
         // White
-        wallItem(NTBlocks.WHITE_SANDSTONE_WALL, NTBlocks.WHITE_SANDSTONE);
+        this.withExistingParent("white_sandstone_wall", mcLoc("block/wall_inventory")).texture("wall", modLoc("block/white_sandstone_top"));
 
 
         // --- ROCKS (walls need their own inventory model) ---
@@ -78,6 +79,11 @@ public class NTItemModelProvider extends ItemModelProvider {
             wallItem(rock.cobbleWall, rock.cobble);
             wallItem(rock.mossyWall, rock.mossyCobble);
             wallItem(rock.brickWall, rock.bricks);
+            wallItem(rock.polishedWall, rock.polished);
+            wallItem(rock.tileWall, rock.tiles);
+            wallItem(rock.mossyBrickWall, rock.mossyBricks);
+            buttonItem(rock.button, rock.rock);
+            buttonItem(rock.polishedButton, rock.polished);
         }
 
         // --- WOOD LOOP ---

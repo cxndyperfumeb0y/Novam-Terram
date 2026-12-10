@@ -2,6 +2,10 @@
   "feature": "novamterram:andean_grass",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:noise_threshold_count",
       "above_noise": 4,
       "below_noise": 2,

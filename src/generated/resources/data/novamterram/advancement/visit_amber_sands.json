@@ -1,0 +1,39 @@
+{
+  "parent": "novamterram:root",
+  "criteria": {
+    "amber_sands": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:amber_sands"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.novamterram.visit_amber_sands.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancements.novamterram.visit_amber_sands.title"
+    }
+  },
+  "requirements": [
+    [
+      "amber_sands"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -63,7 +63,7 @@ final class NTConfiguredTerrain {
                         UniformInt.of(3, 6), 2));
 
         // Heath / Royal Forest: Small delta-style mud ponds
-        register(context, HEATH_POND_CONFIG, Feature.DELTA_FEATURE,
+        register(context, HEATH_POND_CONFIG, NTFeatures.SEALED_POOL.get(),
                 new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.MUD.defaultBlockState(),
                         UniformInt.of(3, 7), UniformInt.of(0, 2)));
 
@@ -71,6 +71,11 @@ final class NTConfiguredTerrain {
         register(context, PERIDOT_SPRING_CONFIGURED, NTFeatures.PERIDOT_SPRING.get(), NoneFeatureConfiguration.INSTANCE);
 
         register(context, GEOTHERMAL_VENT_CONFIGURED, NTFeatures.GEOTHERMAL_VENT.get(), NoneFeatureConfiguration.INSTANCE);
+
+        // Boulders made of each of our rocks, so each biome's loose stones match the rock under it
+        for (NTRockSet rock : NTBlocks.ROCK_SETS) {
+            register(context, ROCK_BOULDERS.get(rock.name), Feature.FOREST_ROCK, new BlockStateConfiguration(rock.rock.get().defaultBlockState()));
+        }
 
         register(context, CALCITE_BOULDER,          Feature.FOREST_ROCK, new BlockStateConfiguration(NTBlocks.MARBLE.rock.get().defaultBlockState()));
 
@@ -139,7 +144,7 @@ final class NTConfiguredTerrain {
                 .height(4, 9).radius(0.32F).taper(0.35F).lean(1).foundation(3).satellites(3)
                 .build());
         // Cypress Fen: wide, shallow black-water pools ringed with mud
-        register(context, FEN_POOL, Feature.DELTA_FEATURE,
+        register(context, FEN_POOL, NTFeatures.SEALED_POOL.get(),
                 new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.MUD.defaultBlockState(),
                         UniformInt.of(4, 9), UniformInt.of(1, 3)));
         // Cypress Fen: muddy mangrove root knees poking up out of the water
@@ -152,7 +157,7 @@ final class NTConfiguredTerrain {
                         true));
         // Bog pools: dark peaty pools ringed with mud
         // (delta feature, not Feature.LAKE: the lake feature reads biomes far past the chunk edge and can crash worldgen)
-        register(context, HEATH_BOG_POOL, Feature.DELTA_FEATURE,
+        register(context, HEATH_BOG_POOL, NTFeatures.SEALED_POOL.get(),
                 new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.MUD.defaultBlockState(),
                         UniformInt.of(2, 5), UniformInt.of(1, 2)));
         // Boulder fields: a loose scatter of stone and mossy boulders in one spot
@@ -163,7 +168,7 @@ final class NTConfiguredTerrain {
                         PlacementUtils.inlinePlaced(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.MOSSY_COBBLESTONE.defaultBlockState())),
                         PlacementUtils.inlinePlaced(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.ANDESITE.defaultBlockState())))))));
         // Pools: small clear spring-fed ponds with mossy banks
-        register(context, BLUE_POOL, Feature.DELTA_FEATURE,
+        register(context, BLUE_POOL, NTFeatures.SEALED_POOL.get(),
                 new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), NTBlocks.BLUE_MOSS_BLOCK.get().defaultBlockState(),
                         UniformInt.of(2, 5), UniformInt.of(1, 2)));
         // Lichen strands, 1 to 4 long, hanging down
@@ -222,6 +227,13 @@ final class NTConfiguredTerrain {
                         BlockColumnConfiguration.simple(BiasedToBottomInt.of(1, 3), BlockStateProvider.simple(Blocks.CACTUS)),
                         BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
                                 BlockPredicate.wouldSurvive(Blocks.CACTUS.defaultBlockState(), BlockPos.ZERO)))));
+
+        // Petrified cacti: stone-grey cacti that stand on the sand just like the green ones
+        register(context, PETRIFIED_CACTUS_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(8, 7, 3,
+                PlacementUtils.filtered(Feature.BLOCK_COLUMN,
+                        BlockColumnConfiguration.simple(BiasedToBottomInt.of(1, 3), BlockStateProvider.simple(NTBlocks.PETRIFIED_CACTUS.get())),
+                        BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                                BlockPredicate.wouldSurvive(NTBlocks.PETRIFIED_CACTUS.get().defaultBlockState(), BlockPos.ZERO)))));
 
         // Dry scrub on the patches of coarse dirt (ferns and grass cannot grow on sand)
         register(context, AMBER_SCRUB_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(48, 7, 3,
@@ -364,6 +376,9 @@ final class NTConfiguredTerrain {
         register(context, AUTUMNAL_STUMP, NTFeatures.AUTUMNAL_STUMP.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, SAFFRON_OASIS, NTFeatures.SAFFRON_OASIS.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, AUTUMNAL_TARN, NTFeatures.AUTUMNAL_TARN.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, BOREAL_TARN, NTFeatures.BOREAL_TARN.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, GLACIAL_ERRATIC, NTFeatures.GLACIAL_ERRATIC.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, MOSSY_ERRATIC, NTFeatures.MOSSY_ERRATIC.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, FOREST_ARCH, NTFeatures.FOREST_ARCH.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, FOREST_APIARY, NTFeatures.FOREST_APIARY.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, BLUEBELL_POND, NTFeatures.BLUEBELL_POND.get(), NoneFeatureConfiguration.INSTANCE);

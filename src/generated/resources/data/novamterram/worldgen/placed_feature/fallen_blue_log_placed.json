@@ -2,6 +2,10 @@
   "feature": "novamterram:fallen_blue_log",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 6
     },

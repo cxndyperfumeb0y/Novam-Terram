@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.datagen;
 
+import net.candyperfumeboy.novamterram.Config;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
@@ -13,6 +14,8 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -83,6 +86,19 @@ public class NTLanguageProvider extends LanguageProvider {
         // Creative tab
         add("creativetab.novam_terram_tab", "Novam Terram");
 
+        addConfigText();
+
+        // Advancements
+        NTAdvancements.TEXT.forEach((id, text) -> {
+            add("advancements." + NovamTerram.MOD_ID + "." + id + ".title", text[0]);
+            add("advancements." + NovamTerram.MOD_ID + "." + id + ".description", text[1]);
+        });
+
+        // Armor trim materials (gems)
+        for (String gem : new String[]{"opal", "iolite", "kyanite", "rhodochrosite", "jadeite", "lignite"}) {
+            add("trim_material." + NovamTerram.MOD_ID + "." + gem, toTitle(gem) + " Material");
+        }
+
         // Ocelot
         add("entity.novamterram.ocelot.tame_success", "This ocelot trusts you completely.");
         add("entity.novamterram.ocelot.trust_gained", "This ocelot seems wary of your presence...");
@@ -128,6 +144,34 @@ public class NTLanguageProvider extends LanguageProvider {
         add("subtitles.entity.novamterram.faun.alert", "Faun sounds alarm");
         add("subtitles.entity.novamterram.songbird.ambient", "Songbird chirps");
         add("subtitles.entity.novamterram.hyena.ambient", "Hyena giggles");
+    }
+
+    /** The in-game config screen: readable names and hover text for every setting and section. */
+    private void addConfigText() {
+        String prefix = Config.KEY_PREFIX;
+        add(prefix + "title", "Novam Terram Settings");
+        add(prefix + "section.novamterram.common.toml", "Novam Terram Settings");
+        add(prefix + "section.novamterram.common.toml.title", "Novam Terram Settings");
+
+        Map<String, String> sections = new LinkedHashMap<>();
+        sections.put("biomes", "Biomes");
+        sections.put("region", "Biome Frequency");
+        sections.put("features", "Features");
+        sections.put("terrain", "Terrain and Rocks");
+        sections.forEach((section, title) -> {
+            add(prefix + section, title);
+            add(prefix + section + ".title", title);
+        });
+
+        Config.NAMES.forEach((path, comment) -> {
+            String last = path.substring(path.lastIndexOf('.') + 1);
+            String name = last.startsWith("enable_") ? last.substring("enable_".length()) : last;
+            if (last.equals("overworld_weight")) {
+                name = "biome_frequency";
+            }
+            add(prefix + last, toTitle(name));
+            add(prefix + last + ".tooltip", comment);
+        });
     }
 
     @Override

@@ -2,6 +2,10 @@
   "feature": "novamterram:mossy_cobblestone_boulder",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 6
     },

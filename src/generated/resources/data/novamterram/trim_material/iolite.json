@@ -1,0 +1,9 @@
+{
+  "asset_name": "nt_iolite",
+  "description": {
+    "color": "#7C74E6",
+    "translate": "trim_material.novamterram.iolite"
+  },
+  "ingredient": "novamterram:iolite",
+  "item_model_index": 0.82
+}

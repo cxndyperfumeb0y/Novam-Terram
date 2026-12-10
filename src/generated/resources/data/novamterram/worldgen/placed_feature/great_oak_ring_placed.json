@@ -2,6 +2,10 @@
   "feature": "novamterram:great_oak_ring",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 24
     },

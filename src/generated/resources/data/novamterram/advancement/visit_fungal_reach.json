@@ -1,0 +1,39 @@
+{
+  "parent": "novamterram:root",
+  "criteria": {
+    "fungal_reach": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:fungal_reach"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.novamterram.visit_fungal_reach.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancements.novamterram.visit_fungal_reach.title"
+    }
+  },
+  "requirements": [
+    [
+      "fungal_reach"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

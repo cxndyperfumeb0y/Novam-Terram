@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cut_olivine_sandstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:cut_olivine_sandstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:cut_olivine_sandstone_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cut_olivine_sandstone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:cut_olivine_sandstone_slab"
+    ]
+  }
+}

@@ -2,6 +2,10 @@
   "feature": "novamterram:mahogany_shrub",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:count",
       "count": {
         "type": "minecraft:weighted_list",

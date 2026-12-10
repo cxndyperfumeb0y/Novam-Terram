@@ -2,6 +2,10 @@
   "feature": "novamterram:bluespruce_taiga",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:noise_based_count",
       "noise_factor": 100.0,
       "noise_offset": 0.2,

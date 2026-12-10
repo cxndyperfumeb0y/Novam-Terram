@@ -2,6 +2,7 @@ package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.worldgen.tree.*;
+import net.candyperfumeboy.novamterram.worldgen.tree.GlowGardenDecorator;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -174,7 +175,7 @@ final class NTConfiguredTrees {
                 new AutumnMegaTrunkPlacer(27, 8, 4),
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
                 new AutumnMegaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), ConstantInt.of(3)),
-                new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
+                new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround()), new GlowGardenDecorator()))
                 .ignoreVines().build());
         // Stout: a short, broad, heavy old spruce
         register(context, MEGA_BLUE_STOUT_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
@@ -182,7 +183,7 @@ final class NTConfiguredTrees {
                 new GiantTrunkPlacer(13, 5, 5),
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
                 new MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(7, 10)),
-                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
+                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround()), new GlowGardenDecorator()))
                 .ignoreVines().build());
         // Stumps: a few broken, mossy trunk bases
         register(context, BLUE_STUMP_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
@@ -198,7 +199,7 @@ final class NTConfiguredTrees {
                 new GiantTrunkPlacer(20, 8, 15),
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
                 new MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(13, 17)),
-                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
+                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround()), new GlowGardenDecorator()))
                 .ignoreVines().build());
 
         // Spires: tall, narrow blue spruces that break up the skyline
@@ -290,6 +291,14 @@ final class NTConfiguredTrees {
                 hand(Blocks.OAK_LOG, NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), 8, 3.2F, 0.08F));
         register(context, VIOLET_PAULOWNIA_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), 8, 3.2F, 0.08F));
+        register(context, FROST_SPRUCE_KEY, NTFeatures.FROST_SPRUCE_TREE.get(),
+                hand(Blocks.SPRUCE_LOG, NTBlocks.FROSTED_SPRUCE_LEAVES.get(), 17, 3.6F, 0F));
+        register(context, FRASER_FIR_KEY, NTFeatures.FRASER_FIR_TREE.get(),
+                hand(Blocks.SPRUCE_LOG, NTBlocks.FRASER_FIR_LEAVES.get(), 11, 2.6F, 0F));
+        register(context, KRUMMHOLZ_BIRCH_KEY, NTFeatures.KRUMMHOLZ_BIRCH.get(),
+                hand(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, 4, 2.2F, 0F));
+        register(context, RHODODENDRON_KEY, NTFeatures.RHODODENDRON_THICKET.get(),
+                hand(Blocks.OAK_LOG, NTBlocks.RHODODENDRON_LEAVES.get(), 1, 2.0F, 0F));
         register(context, WISTERIA_TREE_KEY, NTFeatures.WISTERIA_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.WISTERIA_LEAVES.get(), 5, 3.6F, 0.1F));
         register(context, ROYAL_TREES_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(

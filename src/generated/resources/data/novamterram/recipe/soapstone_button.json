@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "novamterram:soapstone"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:soapstone_button"
+  }
+}

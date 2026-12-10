@@ -1,0 +1,89 @@
+{
+  "parent": "novamterram:first_gem",
+  "criteria": {
+    "iolite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:iolite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jadeite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:jadeite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kyanite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:kyanite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "opal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:opal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "rhodochrosite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:rhodochrosite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.novamterram.all_gems.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "novamterram:jadeite"
+    },
+    "title": {
+      "translate": "advancements.novamterram.all_gems.title"
+    }
+  },
+  "requirements": [
+    [
+      "opal"
+    ],
+    [
+      "iolite"
+    ],
+    [
+      "kyanite"
+    ],
+    [
+      "rhodochrosite"
+    ],
+    [
+      "jadeite"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

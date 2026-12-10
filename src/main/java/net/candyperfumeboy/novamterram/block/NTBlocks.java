@@ -103,6 +103,15 @@ public class NTBlocks {
     public static final DeferredBlock<Block> YELLOW_AUTUMNAL_LEAVES = leaves("yellow_autumnal_leaves", Blocks.SPRUCE_LEAVES, NTParticles.YELLOW_LEAF);
     /** The yellow leaves of Saffron Grove's golden aspens. */
     public static final DeferredBlock<Block> GOLDEN_ASPEN_LEAVES = leaves("golden_aspen_leaves", Blocks.OAK_LEAVES, NTParticles.YELLOW_LEAF);
+    /** Frost-dusted spruce boughs of the Adirondack boreal forest. */
+    public static final DeferredBlock<Block> FROSTED_SPRUCE_LEAVES = leaves("frosted_spruce_leaves", Blocks.SPRUCE_LEAVES, null);
+    /** The near-black needles of the Appalachian Fraser fir. */
+    public static final DeferredBlock<Block> FRASER_FIR_LEAVES = leaves("fraser_fir_leaves", Blocks.SPRUCE_LEAVES, null);
+    /** Glossy rhododendron foliage with pink blossom. */
+    public static final DeferredBlock<Block> RHODODENDRON_LEAVES = leaves("rhododendron_leaves", Blocks.OAK_LEAVES, null);
+    public static final DeferredBlock<Block> BUNCHBERRY = flower("bunchberry", MobEffects.SATURATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> LINGONBERRY = flower("lingonberry", MobEffects.SATURATION, Blocks.FERN);
+    public static final DeferredBlock<Block> FLAME_AZALEA = flower("flame_azalea", MobEffects.FIRE_RESISTANCE, Blocks.DANDELION);
     public static final DeferredBlock<Block> ORANGE_AUTUMNAL_PINE_SAPLING = sapling("orange_autumnal_pine_sapling", NTTreeGrowers.ORANGE_AUTUMNAL_PINE, Blocks.SPRUCE_SAPLING);
     public static final DeferredBlock<Block> YELLOW_AUTUMNAL_PINE_SAPLING = sapling("yellow_autumnal_pine_sapling", NTTreeGrowers.YELLOW_AUTUMNAL_PINE, Blocks.SPRUCE_SAPLING);
     public static final DeferredBlock<Block> ORANGE_AUTUMNAL_LEAF_CARPET = leafCarpet("orange_autumnal_leaf_carpet", MapColor.COLOR_ORANGE);
@@ -190,6 +199,10 @@ public class NTBlocks {
     public static final DeferredBlock<Block> GLACIER_LILY = flower("glacier_lily", MobEffects.REGENERATION, Blocks.DANDELION);
     public static final DeferredBlock<Block> FROSTBELL = flower("frostbell", MobEffects.WATER_BREATHING, Blocks.CORNFLOWER);
     public static final DeferredBlock<Block> FROST_FERN = flower("frost_fern", MobEffects.SATURATION, Blocks.FERN);
+    /** Glowing mushrooms that grow only at the foot of the Blue Grove's giant trees; bright enough to keep mobs from spawning. */
+    public static final DeferredBlock<Block> GLOWCAP = registerBlock("glowcap",
+            () -> new FlowerBlock(MobEffects.NIGHT_VISION, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM)
+                    .lightLevel(state -> 12).noCollission().instabreak()));
     public static final DeferredBlock<Block> FROST_LUPINE = registerBlock("frost_lupine",
             () -> new TallFlowerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PEONY).noCollission().instabreak()));
     public static final DeferredBlock<Block> BLUEBERRY_BUSH = registerBlock("blueberry_bush",
@@ -211,6 +224,10 @@ public class NTBlocks {
     public static final DeferredBlock<StairBlock> OLIVINE_SANDSTONE_STAIRS = registerBlock("olivine_sandstone_stairs", () -> new StairBlock(OLIVINE_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_STAIRS)));
     public static final DeferredBlock<SlabBlock> OLIVINE_SANDSTONE_SLAB = registerBlock("olivine_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_SLAB)));
     public static final DeferredBlock<WallBlock> OLIVINE_SANDSTONE_WALL = registerBlock("olivine_sandstone_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_WALL)));
+    public static final DeferredBlock<Block> SMOOTH_OLIVINE_SANDSTONE = stoneBlock("smooth_olivine_sandstone", Blocks.SMOOTH_SANDSTONE);
+    public static final DeferredBlock<StairBlock> SMOOTH_OLIVINE_SANDSTONE_STAIRS = registerBlock("smooth_olivine_sandstone_stairs", () -> new StairBlock(SMOOTH_OLIVINE_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_SANDSTONE_STAIRS)));
+    public static final DeferredBlock<SlabBlock> SMOOTH_OLIVINE_SANDSTONE_SLAB = registerBlock("smooth_olivine_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_SANDSTONE_SLAB)));
+    public static final DeferredBlock<SlabBlock> CUT_OLIVINE_SANDSTONE_SLAB = registerBlock("cut_olivine_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CUT_SANDSTONE_SLAB)));
     public static final DeferredBlock<Block> BLUE_PODZOL = registerBlock("blue_podzol", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.PODZOL).sound(SoundType.ROOTED_DIRT)));
     public static final DeferredBlock<Block> WHITE_SAND = sand("white_sand", 0xFFFFFF);
 
@@ -220,6 +237,10 @@ public class NTBlocks {
     public static final DeferredBlock<StairBlock> WHITE_SANDSTONE_STAIRS = registerBlock("white_sandstone_stairs", () -> new StairBlock(WHITE_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_STAIRS)));
     public static final DeferredBlock<SlabBlock> WHITE_SANDSTONE_SLAB = registerBlock("white_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_SLAB)));
     public static final DeferredBlock<WallBlock> WHITE_SANDSTONE_WALL = registerBlock("white_sandstone_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_WALL)));
+    public static final DeferredBlock<Block> SMOOTH_WHITE_SANDSTONE = stoneBlock("smooth_white_sandstone", Blocks.SMOOTH_SANDSTONE);
+    public static final DeferredBlock<StairBlock> SMOOTH_WHITE_SANDSTONE_STAIRS = registerBlock("smooth_white_sandstone_stairs", () -> new StairBlock(SMOOTH_WHITE_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_SANDSTONE_STAIRS)));
+    public static final DeferredBlock<SlabBlock> SMOOTH_WHITE_SANDSTONE_SLAB = registerBlock("smooth_white_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_SANDSTONE_SLAB)));
+    public static final DeferredBlock<SlabBlock> CUT_WHITE_SANDSTONE_SLAB = registerBlock("cut_white_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CUT_SANDSTONE_SLAB)));
     public static final DeferredBlock<Block> SAFFRON_MOSS = registerBlock("saffron_moss", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK)));
 
     // Amber set
@@ -231,8 +252,12 @@ public class NTBlocks {
     public static final DeferredBlock<StairBlock> AMBER_SANDSTONE_STAIRS = registerBlock("amber_sandstone_stairs", () -> new StairBlock(AMBER_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_STAIRS)));
     public static final DeferredBlock<SlabBlock> AMBER_SANDSTONE_SLAB = registerBlock("amber_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_SLAB)));
     public static final DeferredBlock<WallBlock> AMBER_SANDSTONE_WALL = registerBlock("amber_sandstone_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_WALL)));
+    public static final DeferredBlock<Block> SMOOTH_AMBER_SANDSTONE = stoneBlock("smooth_amber_sandstone", Blocks.SMOOTH_SANDSTONE);
+    public static final DeferredBlock<StairBlock> SMOOTH_AMBER_SANDSTONE_STAIRS = registerBlock("smooth_amber_sandstone_stairs", () -> new StairBlock(SMOOTH_AMBER_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_SANDSTONE_STAIRS)));
+    public static final DeferredBlock<SlabBlock> SMOOTH_AMBER_SANDSTONE_SLAB = registerBlock("smooth_amber_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_SANDSTONE_SLAB)));
+    public static final DeferredBlock<SlabBlock> CUT_AMBER_SANDSTONE_SLAB = registerBlock("cut_amber_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CUT_SANDSTONE_SLAB)));
 
-    public static final DeferredBlock<Block> PETRIFIED_CACTUS = registerBlock("petrified_cactus", () -> new CactusBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CACTUS).sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> PETRIFIED_CACTUS = registerBlock("petrified_cactus", () -> new net.candyperfumeboy.novamterram.block.custom.PetrifiedCactusBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CACTUS).sound(SoundType.STONE)));
 
     // ==========================================
     // WOOD SETS (all blocks and items for each wood are in NTWoodSet)
@@ -341,6 +366,7 @@ public class NTBlocks {
         }
 
         for (DeferredBlock<Block> leaves : List.of(ORANGE_AUTUMNAL_LEAVES, YELLOW_AUTUMNAL_LEAVES, GOLDEN_ASPEN_LEAVES, PAULOWNIA_LEAVES,
+                FROSTED_SPRUCE_LEAVES, FRASER_FIR_LEAVES, RHODODENDRON_LEAVES,
                 WHITE_MYRTLE_LEAVES, RED_MYRTLE_LEAVES, PURPLE_MYRTLE_LEAVES, OLIVE_LEAVES,
                 WHITE_PAULOWNIA_LEAVES, VIOLET_PAULOWNIA_LEAVES, WISTERIA_LEAVES)) {
             fire.setFlammable(leaves.get(), 30, 60);

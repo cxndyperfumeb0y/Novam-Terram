@@ -2,6 +2,10 @@
   "feature": "novamterram:almond_tree",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:noise_threshold_count",
       "above_noise": 2,
       "below_noise": 0,

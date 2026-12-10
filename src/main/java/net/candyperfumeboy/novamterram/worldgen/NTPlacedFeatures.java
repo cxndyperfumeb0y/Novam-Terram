@@ -262,6 +262,18 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> ADIRONDACK_FERN_PLACED     = registerKey("adirondack_fern_placed");
     public static final ResourceKey<PlacedFeature> ADIRONDACK_BERRY_PLACED    = registerKey("adirondack_berry_placed");
     // Appalachian Highlands
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_ERRATIC_PLACED = registerKey("adirondack_erratic_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_BALD_ROCKS_PLACED = registerKey("appalachian_bald_rocks_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_BALD_OAK_PLACED = registerKey("appalachian_bald_oak_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_BALD_BERRY_PLACED = registerKey("appalachian_bald_berry_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_LAUREL_PLACED = registerKey("appalachian_laurel_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_FIR_PLACED = registerKey("appalachian_fir_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_RHODODENDRON_PLACED = registerKey("appalachian_rhododendron_placed");
+    public static final ResourceKey<PlacedFeature> APPALACHIAN_COVE_FLOWERS_PLACED = registerKey("appalachian_cove_flowers_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_FROST_SPRUCE_PLACED = registerKey("adirondack_frost_spruce_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_KRUMMHOLZ_PLACED = registerKey("adirondack_krummholz_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_BUNCHBERRY_PLACED = registerKey("adirondack_bunchberry_placed");
+    public static final ResourceKey<PlacedFeature> ADIRONDACK_LINGONBERRY_PLACED = registerKey("adirondack_lingonberry_placed");
     public static final ResourceKey<PlacedFeature> APPALACHIAN_BALD_SHRUBS_PLACED = registerKey("appalachian_bald_shrubs_placed");
     public static final ResourceKey<PlacedFeature> APPALACHIAN_BALD_GRASS_PLACED  = registerKey("appalachian_bald_grass_placed");
     public static final ResourceKey<PlacedFeature> APPALACHIAN_BALD_FLOWERS_PLACED = registerKey("appalachian_bald_flowers_placed");
@@ -339,6 +351,7 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> GIANT_BONES_PLACED      = registerKey("giant_bones_placed");
     public static final ResourceKey<PlacedFeature> AMBER_DUNES_PLACED      = registerKey("amber_dunes_placed");
     public static final ResourceKey<PlacedFeature> AMBER_CACTUS_PLACED     = registerKey("amber_cactus_placed");
+    public static final ResourceKey<PlacedFeature> PETRIFIED_CACTUS_PLACED = registerKey("petrified_cactus_placed");
     public static final ResourceKey<PlacedFeature> AMBER_SCRUB_PLACED      = registerKey("amber_scrub_placed");
     // --- CLOUD FOREST ---
     public static final ResourceKey<PlacedFeature> CLOUD_GIANT_PLACED      = registerKey("cloud_giant_placed");
@@ -392,10 +405,39 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> BLUEBELL_POND_PLACED = registerKey("bluebell_pond_placed");
     public static final ResourceKey<PlacedFeature> BLUEBELL_RUIN_PLACED = registerKey("bluebell_ruin_placed");
 
+    /** Where each rock's boulders are placed, keyed by rock name. */
+    public static final java.util.Map<String, ResourceKey<PlacedFeature>> ROCK_BOULDERS = new java.util.LinkedHashMap<>();
+    static {
+        for (String rock : "marble limestone slate serpentinite rhyolite gneiss travertine chalk shale soapstone".split(" ")) {
+            ROCK_BOULDERS.put(rock, registerKey(rock + "_boulder_placed"));
+        }
+    }
+
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
+        gateSource = "trees";
         NTPlacedTrees.bootstrap(context);
+        gateSource = "plants";
         NTPlacedPlants.bootstrap(context);
+        gateSource = "terrain";
         NTPlacedTerrain.bootstrap(context);
+        gateSource = null;
+    }
+
+    /** Which file is being registered right now; used to pick each feature's config group. */
+    private static String gateSource = null;
+
+    private static String groupFor(ResourceKey<PlacedFeature> key) {
+        if ("trees".equals(gateSource) || "plants".equals(gateSource)) {
+            return gateSource;
+        }
+        String name = key.location().getPath();
+        if (name.contains("_ore")) {
+            return "ores";
+        }
+        if (name.matches(".*(pool|pond|tarn|spring|sinkhole|oasis|stream|lake|bog|waterfall).*")) {
+            return "water";
+        }
+        return "landforms";
     }
 
     private static ResourceKey<PlacedFeature> registerKey(String name) {
@@ -408,7 +450,13 @@ public class NTPlacedFeatures {
             ResourceKey<PlacedFeature> key,
             Holder<ConfiguredFeature<?, ?>> configuration,
             List<PlacementModifier> modifiers) {
-        context.register(key, new PlacedFeature(configuration, modifiers));
+        List<PlacementModifier> gated = modifiers;
+        if (gateSource != null) {
+            gated = new java.util.ArrayList<>(modifiers.size() + 1);
+            gated.add(ConfigGate.of(groupFor(key)));
+            gated.addAll(modifiers);
+        }
+        context.register(key, new PlacedFeature(configuration, gated));
     }
 
     // ----------------------------------------------------------------------------------------
@@ -426,7 +474,13 @@ public class NTPlacedFeatures {
     }
 
     /** The Appalachian tree line: trees stop here, and the heath balds (open grass, flowers and azalea shrubs) take over. */
-    public static final int APPALACHIAN_TREELINE = 116;
+    public static final int APPALACHIAN_TREELINE = 124;
+
+    /** Below this height the Appalachian hardwoods thrive; above it the spruce-fir belt takes over until the tree line. */
+    public static final int APPALACHIAN_FIR_LINE = 100;
+
+    /** The Adirondack tree line: above it the domes are bare granite. */
+    public static final int ADIRONDACK_TREELINE = 134;
 
     /** The same rules with a height limit added just before the biome filter. */
     static List<PlacementModifier> withHeight(List<PlacementModifier> rules, PlacementModifier height) {

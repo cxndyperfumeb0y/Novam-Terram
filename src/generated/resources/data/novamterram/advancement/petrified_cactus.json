@@ -1,0 +1,33 @@
+{
+  "parent": "novamterram:root",
+  "criteria": {
+    "petrified_cactus": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:petrified_cactus"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.novamterram.petrified_cactus.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "novamterram:petrified_cactus"
+    },
+    "title": {
+      "translate": "advancements.novamterram.petrified_cactus.title"
+    }
+  },
+  "requirements": [
+    [
+      "petrified_cactus"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

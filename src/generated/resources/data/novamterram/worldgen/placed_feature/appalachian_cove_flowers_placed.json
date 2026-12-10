@@ -1,0 +1,28 @@
+{
+  "feature": "novamterram:cove_wildflower_patch",
+  "placement": [
+    {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "novamterram:height_filter",
+      "at_or_above": false,
+      "y": 110
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

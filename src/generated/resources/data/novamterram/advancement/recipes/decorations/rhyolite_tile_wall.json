@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_rhyolite_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:rhyolite_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:rhyolite_tile_wall"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_rhyolite_tiles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:rhyolite_tile_wall"
+    ]
+  }
+}

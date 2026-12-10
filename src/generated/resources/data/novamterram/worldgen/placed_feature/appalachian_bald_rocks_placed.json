@@ -1,0 +1,28 @@
+{
+  "feature": "novamterram:mossy_erratic",
+  "placement": [
+    {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 4
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "novamterram:height_filter",
+      "at_or_above": true,
+      "y": 124
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

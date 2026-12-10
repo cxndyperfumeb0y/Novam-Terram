@@ -30,7 +30,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "minecraft:forest_rock"
+      "novamterram:gneiss_boulder_placed",
+      "novamterram:adirondack_erratic_placed"
     ],
     [
       "minecraft:monster_room",
@@ -74,13 +75,17 @@
     [
       "minecraft:glow_lichen",
       "novamterram:adirondack_stream_placed",
+      "novamterram:adirondack_frost_spruce_placed",
       "novamterram:adirondack_spruce_placed",
+      "novamterram:adirondack_krummholz_placed",
       "novamterram:adirondack_pine_placed",
       "novamterram:adirondack_birch_placed",
       "novamterram:adirondack_aspen_placed",
       "novamterram:adirondack_fallen_log_placed",
       "novamterram:adirondack_grass_placed",
       "novamterram:adirondack_fern_placed",
+      "novamterram:adirondack_bunchberry_placed",
+      "novamterram:adirondack_lingonberry_placed",
       "novamterram:adirondack_berry_placed"
     ],
     [

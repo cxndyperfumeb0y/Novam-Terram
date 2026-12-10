@@ -1,0 +1,9 @@
+{
+  "asset_name": "nt_kyanite",
+  "description": {
+    "color": "#5079CE",
+    "translate": "trim_material.novamterram.kyanite"
+  },
+  "ingredient": "novamterram:kyanite",
+  "item_model_index": 0.83
+}

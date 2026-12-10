@@ -28,6 +28,10 @@ public class NTItemTagProvider extends ItemTagsProvider {
         // ==========================================
         // COPY FROM BLOCK TAGS
         // ==========================================
+        // Gems that can be used as armor trim material in a smithing table
+        this.tag(ItemTags.TRIM_MATERIALS).add(NTItems.OPAL.get(), NTItems.IOLITE.get(), NTItems.KYANITE.get(),
+                NTItems.RHODOCHROSITE.get(), NTItems.JADEITE.get(), NTItems.LIGNITE_COAL.get());
+
         copy(BlockTags.STAIRS, ItemTags.STAIRS);
         copy(BlockTags.SLABS, ItemTags.SLABS);
         copy(BlockTags.FENCES, ItemTags.FENCES);

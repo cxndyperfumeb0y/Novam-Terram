@@ -2,6 +2,10 @@
   "feature": "novamterram:amber_arch",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 34
     },

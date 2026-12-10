@@ -1,6 +1,10 @@
 {
-  "feature": "novamterram:autumnal_fallen_log",
+  "feature": "novamterram:ozark_fallen_log",
   "placement": [
+    {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
     {
       "type": "minecraft:rarity_filter",
       "chance": 3

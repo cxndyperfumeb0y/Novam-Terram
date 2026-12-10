@@ -2,6 +2,10 @@
   "feature": "novamterram:heath_bog_pool",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "water"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 9
     },

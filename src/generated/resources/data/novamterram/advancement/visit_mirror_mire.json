@@ -1,0 +1,39 @@
+{
+  "parent": "novamterram:root",
+  "criteria": {
+    "mirror_mire": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:mirror_mire"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.novamterram.visit_mirror_mire.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancements.novamterram.visit_mirror_mire.title"
+    }
+  },
+  "requirements": [
+    [
+      "mirror_mire"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

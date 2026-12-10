@@ -421,6 +421,7 @@ public final class ForestDetails {
                 level.setBlock(p.below(), Blocks.CLAY.defaultBlockState(), 2);
                 clearAndSet(level, p.above(), Blocks.AIR.defaultBlockState());
             }
+            FeatureUtil.sealWater(level, order, Blocks.DIRT.defaultBlockState());
             // A few reeds on the bank
             for (BlockPos p : order) {
                 for (Direction d : Direction.Plane.HORIZONTAL) {

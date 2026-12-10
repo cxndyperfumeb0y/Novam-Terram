@@ -45,11 +45,11 @@ public final class NTSpecialPlacement {
     // How high the ground has to be before it counts as Andean Hills (flat ground in this climate stays vanilla).
     // "lift" is the terrain offset above the flat sea floor; height is roughly y = 35 + 128 * lift, so 0.50 is about y=100.
     // Raise it for fewer, higher Andean hills; lower it if too little of the mountain country turns Andean.
-    private static final float ANDEAN_MIN_LIFT = 0.50F;
+    private static final float ANDEAN_MIN_LIFT = 0.56F;
     // The Saffron Grove is the high valley inside the Andean Hills: the same climate, where the weirdness is near 0
     // (the valley floors between the peaks, which sit at about +-0.67). Widen SAFFRON_MAX_WEIRDNESS for broader groves.
     private static final float SAFFRON_MAX_WEIRDNESS = 0.22F;
-    private static final float SAFFRON_MIN_LIFT = 0.42F;   // still high ground (about y=90), but valleys sit lower than peaks
+    private static final float SAFFRON_MIN_LIFT = 0.56F;   // the same height as the Andean Hills, so the grove is a valley INSIDE the highlands, never their flanks
 
     // ---- Ozark Forest: a big forested highland of rounded ridges and deep hollows (terrain: ozark_plateau_boost.json) ----
     // Cool-mild band only (Andean Hills start at 0.22, the cold highlands are below -0.15), well inland and on sloping ground.

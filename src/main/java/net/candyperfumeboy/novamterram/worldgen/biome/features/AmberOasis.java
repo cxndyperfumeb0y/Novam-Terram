@@ -71,14 +71,17 @@ public class AmberOasis extends Feature<NoneFeatureConfiguration> {
             }
         }
 
+        java.util.List<BlockPos> wet = new java.util.ArrayList<>();
         for (int dx = -radius - 2; dx <= radius + 2; dx++) {
             for (int dz = -radius - 2; dz <= radius + 2; dz++) {
                 double dist = Math.sqrt(dx * dx + dz * dz) + (random.nextDouble() - 0.5) * 0.5;
                 BlockPos ground = new BlockPos(cx + dx, cy - 1, cz + dz);
                 if (dist <= radius) {
                     level.setBlock(ground, Blocks.WATER.defaultBlockState(), 2);
+                    wet.add(ground);
                     level.setBlock(ground.below(), dist < radius - 1.5 ? Blocks.WATER.defaultBlockState() : Blocks.SAND.defaultBlockState(), 2);
                     if (dist < radius - 1.5) {
+                        wet.add(ground.below());
                         level.setBlock(ground.below(2), Blocks.CLAY.defaultBlockState(), 2);
                     }
                     if (random.nextFloat() < 0.1F) {
@@ -98,6 +101,8 @@ public class AmberOasis extends Feature<NoneFeatureConfiguration> {
                 }
             }
         }
+
+        FeatureUtil.sealWater(level, wet, Blocks.SAND.defaultBlockState());
 
         // 3. Palms on the rim
         for (int i = 1 + random.nextInt(3); i > 0; i--) {

@@ -20,8 +20,16 @@ public final class AutumnalFeatures {
      * and drifts of fallen leaves. Only placed on fairly level, natural ground.
      */
     public static class Tarn extends Feature<NoneFeatureConfiguration> {
+        /** Boreal tarns (Adirondacks): bigger, gravel and stone banks, shore ice and no fallen leaves. */
+        private final boolean boreal;
+
         public Tarn(Codec<NoneFeatureConfiguration> codec) {
+            this(codec, false);
+        }
+
+        public Tarn(Codec<NoneFeatureConfiguration> codec, boolean boreal) {
             super(codec);
+            this.boreal = boreal;
         }
 
         @Override
@@ -30,8 +38,8 @@ public final class AutumnalFeatures {
             RandomSource random = context.random();
             BlockPos origin = context.origin();
 
-            double radiusX = 3.0 + random.nextDouble() * 2.5;
-            double radiusZ = 3.0 + random.nextDouble() * 2.5;
+            double radiusX = (boreal ? 4.5 : 3.0) + random.nextDouble() * (boreal ? 4.5 : 2.5);
+            double radiusZ = (boreal ? 4.5 : 3.0) + random.nextDouble() * (boreal ? 4.5 : 2.5);
             int reach = (int) Math.ceil(Math.max(radiusX, radiusZ)) + 2;
 
             // The water level is the ground level at the centre. The ground must be level and dry all round.
@@ -50,7 +58,11 @@ public final class AutumnalFeatures {
             BlockState air = Blocks.AIR.defaultBlockState();
             BlockState mud = Blocks.MUD.defaultBlockState();
             BlockState coarse = Blocks.COARSE_DIRT.defaultBlockState();
+            BlockState gravel = Blocks.GRAVEL.defaultBlockState();
+            BlockState stone = Blocks.STONE.defaultBlockState();
+            BlockState ice = Blocks.ICE.defaultBlockState();
             int placed = 0;
+            java.util.List<BlockPos> wet = new java.util.ArrayList<>();
 
             for (int dx = -reach; dx <= reach; dx++) {
                 for (int dz = -reach; dz <= reach; dz++) {
@@ -74,16 +86,30 @@ public final class AutumnalFeatures {
                             }
                         }
                         for (int y = surface; y > floor.getY(); y--) {
-                            level.setBlock(new BlockPos(x, y, z), water, 2);
+                            // boreal tarns freeze over at the edges and stay open water in the middle
+                            level.setBlock(new BlockPos(x, y, z), boreal && y == surface && dist > 0.72 ? ice : water, 2);
+                            wet.add(new BlockPos(x, y, z));
                         }
-                        level.setBlock(floor, dist < 0.55 ? mud : coarse, 2);
+                        if (boreal) {
+                            level.setBlock(floor, dist < 0.55 ? gravel : (random.nextInt(3) == 0 ? stone : gravel), 2);
+                        } else {
+                            level.setBlock(floor, dist < 0.55 ? mud : coarse, 2);
+                        }
                         placed++;
-                    } else if (dist <= 1.45) {
+                    } else if (dist <= (boreal ? 1.6 : 1.45)) {
                         // bank: coarse dirt, then fallen leaves on top of most of it
                         BlockPos ground = new BlockPos(x, gy, z);
                         if (!FeatureUtil.isTerrain(level.getBlockState(ground))) continue;
                         if (Math.abs(gy - surface) > 1) continue;
                         if (!level.getFluidState(ground.above()).isEmpty()) continue;
+                        if (boreal) {
+                            // a bare rim of cobble, gravel and stone, with a dusting of snow
+                            float pick = random.nextFloat();
+                            level.setBlock(ground, pick < 0.45F ? gravel : (pick < 0.75F ? stone : Blocks.MOSSY_COBBLESTONE.defaultBlockState()), 2);
+                            BlockPos top = ground.above();
+                            if (level.isEmptyBlock(top) && random.nextFloat() < 0.35F) level.setBlock(top, Blocks.SNOW.defaultBlockState(), 2);
+                            continue;
+                        }
                         if (random.nextFloat() < 0.6F) level.setBlock(ground, coarse, 2);
                         BlockPos above = ground.above();
                         if (level.isEmptyBlock(above) && random.nextFloat() < 0.65F) {
@@ -94,6 +120,8 @@ public final class AutumnalFeatures {
                     }
                 }
             }
+            // Wall in the water so it can never run off a lower bank
+            FeatureUtil.sealWater(level, wet, boreal ? stone : coarse);
             return placed > 8;
         }
     }

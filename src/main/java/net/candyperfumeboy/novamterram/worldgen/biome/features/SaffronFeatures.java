@@ -52,6 +52,7 @@ public final class SaffronFeatures {
             BlockState moss = NTBlocks.SAFFRON_MOSS.get().defaultBlockState();
             BlockState gravel = Blocks.GRAVEL.defaultBlockState();
             int placed = 0;
+            java.util.List<BlockPos> wet = new java.util.ArrayList<>();
 
             for (int dx = -reach; dx <= reach; dx++) {
                 for (int dz = -reach; dz <= reach; dz++) {
@@ -72,6 +73,7 @@ public final class SaffronFeatures {
                         }
                         for (int y = surface; y > floor.getY(); y--) {
                             level.setBlock(new BlockPos(x, y, z), water, 2);
+                            wet.add(new BlockPos(x, y, z));
                         }
                         level.setBlock(floor, dist < 0.6 ? clay : sand, 2);
                         placed++;
@@ -87,6 +89,7 @@ public final class SaffronFeatures {
                 }
             }
             if (placed <= 8) return false;
+            FeatureUtil.sealWater(level, wet, sand);   // no water can run off a lower bank
 
             // reeds along the edge: only where the cane can stand beside water
             for (int dx = -reach; dx <= reach; dx++) {

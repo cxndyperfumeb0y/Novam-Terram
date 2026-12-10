@@ -2,6 +2,10 @@
   "feature": "minecraft:pine",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 4
     },
@@ -143,6 +147,11 @@
           ]
         }
       }
+    },
+    {
+      "type": "novamterram:height_filter",
+      "at_or_above": false,
+      "y": 134
     },
     {
       "type": "minecraft:biome"

@@ -1,0 +1,9 @@
+{
+  "asset_name": "nt_opal",
+  "description": {
+    "color": "#9FB4F0",
+    "translate": "trim_material.novamterram.opal"
+  },
+  "ingredient": "novamterram:opal",
+  "item_model_index": 0.81
+}

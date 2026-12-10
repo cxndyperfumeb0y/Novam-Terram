@@ -29,6 +29,7 @@
     ],
     [
       "minecraft:amethyst_geode",
+      "novamterram:limestone_boulder_placed",
       "minecraft:forest_rock",
       "novamterram:ozark_sinkhole_placed",
       "novamterram:ozark_spring_placed"

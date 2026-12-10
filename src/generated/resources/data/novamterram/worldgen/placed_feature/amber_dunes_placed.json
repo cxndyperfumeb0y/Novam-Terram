@@ -2,6 +2,10 @@
   "feature": "novamterram:amber_dunes",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
+    {
       "type": "minecraft:biome"
     }
   ]

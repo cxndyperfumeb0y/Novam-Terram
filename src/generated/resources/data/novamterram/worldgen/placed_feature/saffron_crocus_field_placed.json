@@ -2,6 +2,10 @@
   "feature": "novamterram:saffron_crocus_field",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:noise_threshold_count",
       "above_noise": 2,
       "below_noise": 0,

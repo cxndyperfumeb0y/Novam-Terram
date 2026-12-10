@@ -2,6 +2,10 @@
   "feature": "novamterram:blue_stump",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 5
     },

@@ -2,6 +2,10 @@
   "feature": "novamterram:red_cedar_tree",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 4
     },

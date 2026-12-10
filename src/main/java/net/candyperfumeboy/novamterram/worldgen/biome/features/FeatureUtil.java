@@ -54,17 +54,64 @@ final class FeatureUtil {
         return false;
     }
 
-    /** The empty block just above the real ground, looking through any tree standing there. */
+    /**
+     * The empty block just above the real ground, looking through any tree standing there.
+     * Heightmaps of neighbouring chunks can be stale while features run, so this also climbs out of solid
+     * ground when the map reads too low, and walks down through air when it reads too high.
+     */
     static int groundY(WorldGenLevel level, int x, int z) {
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
-        while (p.getY() > level.getMinBuildHeight()) {
+        int minY = level.getMinBuildHeight() + 1;
+        int maxY = level.getMaxBuildHeight() - 2;
+        int h = Math.max(minY, Math.min(maxY, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z)));
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, h, z);
+        for (int i = 0; i < 24 && p.getY() < maxY; i++) {
+            BlockState here = level.getBlockState(p);
+            if (canReplace(here) || here.is(BlockTags.LOGS) || here.is(BlockTags.LEAVES)) break;
+            p.move(Direction.UP);
+        }
+        for (int i = 0; i < 80 && p.getY() > minY; i++) {
             BlockState below = level.getBlockState(p.below());
-            if (!below.is(BlockTags.LOGS) && !below.is(BlockTags.LEAVES)) {
+            boolean open = canReplace(below) && below.getFluidState().isEmpty();
+            if (open || below.is(BlockTags.LOGS) || below.is(BlockTags.LEAVES)) {
+                p.move(Direction.DOWN);
+            } else {
                 break;
             }
-            p.move(Direction.DOWN);
         }
         return p.getY();
+    }
+
+    /**
+     * Makes sure water placed by a feature can never run off: every open side of every water block gets a wall
+     * of {@code rim} up to the water level (and down to the ground), and any hole under the water is plugged.
+     * Call it after the water is placed, with every water position the feature made.
+     */
+    static void sealWater(WorldGenLevel level, java.util.Collection<BlockPos> water, BlockState rim) {
+        java.util.Set<BlockPos> wet = new java.util.HashSet<>(water);
+        for (BlockPos w : wet) {
+            BlockPos under = w.below();
+            if (!wet.contains(under) && canReplace(level.getBlockState(under)) && level.getBlockState(under).getFluidState().isEmpty()) {
+                level.setBlock(under, rim, 2);
+            }
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                BlockPos n = w.relative(d);
+                if (wet.contains(n)) continue;
+                BlockState s = level.getBlockState(n);
+                if (!canReplace(s) || !s.getFluidState().isEmpty()) continue;   // already solid (or other water): nothing to do
+                BlockPos above = n.above();
+                BlockState up = level.getBlockState(above);
+                if (!up.isAir() && canReplace(up) && up.getFluidState().isEmpty()) {
+                    level.setBlock(above, Blocks.AIR.defaultBlockState(), 2);   // no plant left hanging on the wall
+                }
+                level.setBlock(n, rim, 2);
+                for (int k = 1; k <= 10; k++) {
+                    BlockPos b = n.below(k);
+                    BlockState bs = level.getBlockState(b);
+                    if (!canReplace(bs)) break;
+                    level.setBlock(b, rim, 2);
+                }
+            }
+        }
     }
 
     /**

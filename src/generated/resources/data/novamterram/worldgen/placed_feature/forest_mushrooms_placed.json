@@ -2,6 +2,10 @@
   "feature": "minecraft:patch_brown_mushroom",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:noise_based_count",
       "noise_factor": 160.0,
       "noise_offset": -0.25,

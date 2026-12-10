@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/wall_inventory",
   "textures": {
-    "wall": "novamterram:block/white_sandstone"
+    "wall": "novamterram:block/white_sandstone_top"
   }
 }

@@ -2,6 +2,10 @@
   "feature": "novamterram:golden_birch",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:noise_based_count",
       "noise_factor": 110.0,
       "noise_offset": -0.3,

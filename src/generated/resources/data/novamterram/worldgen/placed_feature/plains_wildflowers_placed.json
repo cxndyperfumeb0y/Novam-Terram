@@ -2,6 +2,10 @@
   "feature": "novamterram:plains_wildflowers",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:noise_based_count",
       "noise_factor": 120.0,
       "noise_offset": -0.1,

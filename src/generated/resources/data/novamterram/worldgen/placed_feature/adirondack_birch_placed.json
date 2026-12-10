@@ -2,6 +2,10 @@
   "feature": "minecraft:birch",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 3
     },
@@ -143,6 +147,11 @@
           ]
         }
       }
+    },
+    {
+      "type": "novamterram:height_filter",
+      "at_or_above": false,
+      "y": 119
     },
     {
       "type": "minecraft:biome"

@@ -29,7 +29,12 @@ public class DataGenerators {
         // --- SERVER DATA ---
         if (event.includeServer()) {
             // 1. Worldgen Registry (Datapack) - Run this early so biomes exist for tags
-            generator.addProvider(true, new NTDatapackProvider(packOutput, lookupProvider));
+            NTDatapackProvider datapack = new NTDatapackProvider(packOutput, lookupProvider);
+            generator.addProvider(true, datapack);
+
+            // Advancements need the real biome entries, so they read from the datapack provider's output
+            generator.addProvider(true, new net.neoforged.neoforge.common.data.AdvancementProvider(packOutput,
+                    datapack.getRegistryProvider(), existingFileHelper, List.of(new NTAdvancements())));
 
             // 2. Loot Tables
             generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),

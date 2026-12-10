@@ -12,13 +12,37 @@
                 "data": {
                   "Name": "minecraft:flowering_azalea"
                 },
-                "weight": 2
+                "weight": 4
               },
               {
                 "data": {
                   "Name": "minecraft:azalea"
                 },
-                "weight": 3
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "novamterram:flame_azalea"
+                },
+                "weight": 4
+              },
+              {
+                "data": {
+                  "Name": "minecraft:rose_bush",
+                  "Properties": {
+                    "half": "lower"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "minecraft:lilac",
+                  "Properties": {
+                    "half": "lower"
+                  }
+                },
+                "weight": 1
               }
             ]
           }
@@ -34,8 +58,8 @@
         }
       ]
     },
-    "tries": 18,
-    "xz_spread": 5,
+    "tries": 30,
+    "xz_spread": 6,
     "y_spread": 2
   }
 }

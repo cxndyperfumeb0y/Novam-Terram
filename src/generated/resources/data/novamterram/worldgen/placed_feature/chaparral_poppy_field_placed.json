@@ -2,6 +2,10 @@
   "feature": "novamterram:chaparral_poppy_field",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 7
     },

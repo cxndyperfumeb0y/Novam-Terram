@@ -379,6 +379,7 @@ public final class BluebellWoods {
             }
 
             // 2. Dig
+            java.util.List<BlockPos> wet = new java.util.ArrayList<>();
             for (int dx = -rx; dx <= rx; dx++) {
                 for (int dz = -rz; dz <= rz; dz++) {
                     double reach = sq(dx / (double) rx) + sq(dz / (double) rz) + (random.nextDouble() - 0.5) * 0.3;
@@ -390,8 +391,10 @@ public final class BluebellWoods {
                     boolean deep = reach < 0.35;
                     BlockPos top = new BlockPos(x, cy - 1, z);
                     level.setBlock(top, Blocks.WATER.defaultBlockState(), 2);
+                    wet.add(top);
                     if (deep) {
                         level.setBlock(top.below(), Blocks.WATER.defaultBlockState(), 2);
+                        wet.add(top.below());
                         level.setBlock(top.below(2), Blocks.CLAY.defaultBlockState(), 2);
                     } else {
                         level.setBlock(top.below(), Blocks.CLAY.defaultBlockState(), 2);
@@ -401,6 +404,7 @@ public final class BluebellWoods {
                     }
                 }
             }
+            FeatureUtil.sealWater(level, wet, Blocks.DIRT.defaultBlockState());
             return true;
         }
 

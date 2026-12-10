@@ -2,6 +2,10 @@
   "feature": "minecraft:mangrove",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 2
     },

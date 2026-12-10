@@ -2,6 +2,10 @@
   "feature": "novamterram:royal_trees_selector",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:count",
       "count": 2
     },

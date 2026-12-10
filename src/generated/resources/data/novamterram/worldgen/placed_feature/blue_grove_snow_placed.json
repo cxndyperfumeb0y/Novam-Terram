@@ -2,6 +2,10 @@
   "feature": "novamterram:blue_grove_snow_patch",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 4
     },

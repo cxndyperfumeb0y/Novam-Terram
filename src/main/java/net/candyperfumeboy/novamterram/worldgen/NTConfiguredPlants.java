@@ -259,9 +259,25 @@ final class NTConfiguredPlants {
                 patch(40, 5, 2, BlockStateProvider.simple(NTBlocks.FROST_LUPINE.get().defaultBlockState())));
         // Heath balds: scattered azalea shrubs (the mountain laurel and rhododendron of the Appalachian balds)
         register(context, APPALACHIAN_BALD_SHRUBS, Feature.RANDOM_PATCH,
-                patch(18, 5, 2, mix()
-                        .add(Blocks.FLOWERING_AZALEA.defaultBlockState(), 2)
-                        .add(Blocks.AZALEA.defaultBlockState(), 3)));
+                patch(30, 6, 2, mix()
+                        .add(Blocks.FLOWERING_AZALEA.defaultBlockState(), 4)
+                        .add(Blocks.AZALEA.defaultBlockState(), 2)
+                        .add(NTBlocks.FLAME_AZALEA.get().defaultBlockState(), 4)
+                        .add(Blocks.ROSE_BUSH.defaultBlockState(), 1)
+                        .add(Blocks.LILAC.defaultBlockState(), 1)));
+        // Adirondack floor: bunchberry carpets and lingonberry mats under the spruce
+        register(context, BUNCHBERRY_PATCH, Feature.FLOWER,
+                patch(40, 5, 2, BlockStateProvider.simple(NTBlocks.BUNCHBERRY.get().defaultBlockState())));
+        register(context, LINGONBERRY_PATCH, Feature.RANDOM_PATCH,
+                patch(26, 4, 2, BlockStateProvider.simple(NTBlocks.LINGONBERRY.get().defaultBlockState())));
+        // Appalachian coves: trillium, bleeding heart and columbine under flame azalea, with bracken
+        register(context, COVE_WILDFLOWER_PATCH, Feature.FLOWER,
+                patch(36, 6, 2, mix()
+                        .add(NTBlocks.TRILLIUM.get().defaultBlockState(), 4)
+                        .add(NTBlocks.BLEEDING_HEART.get().defaultBlockState(), 2)
+                        .add(NTBlocks.WILD_COLUMBINE.get().defaultBlockState(), 2)
+                        .add(NTBlocks.FLAME_AZALEA.get().defaultBlockState(), 3)
+                        .add(NTBlocks.BRACKEN.get().defaultBlockState(), 3)));
         register(context, BLUEBERRY_PATCH, Feature.RANDOM_PATCH,
                 patch(8, 3, 1, new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
                         .add(NTBlocks.BLUEBERRY_BUSH.get().defaultBlockState()

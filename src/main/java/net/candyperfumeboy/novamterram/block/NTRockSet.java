@@ -1,6 +1,9 @@
 package net.candyperfumeboy.novamterram.block;
 
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
@@ -55,6 +58,21 @@ public class NTRockSet {
 
     public final DeferredBlock<Block> chiseled;
 
+    // Everything vanilla stone has that the set was missing: buttons, pressure plates, cracked and mossy bricks,
+    // and the walls that deepslate has on its polished and tile blocks.
+    public final DeferredBlock<ButtonBlock> button;
+    public final DeferredBlock<PressurePlateBlock> pressurePlate;
+    public final DeferredBlock<ButtonBlock> polishedButton;
+    public final DeferredBlock<PressurePlateBlock> polishedPressurePlate;
+    public final DeferredBlock<WallBlock> polishedWall;
+    public final DeferredBlock<WallBlock> tileWall;
+    public final DeferredBlock<Block> crackedBricks;
+    public final DeferredBlock<Block> crackedTiles;
+    public final DeferredBlock<Block> mossyBricks;
+    public final DeferredBlock<StairBlock> mossyBrickStairs;
+    public final DeferredBlock<SlabBlock> mossyBrickSlab;
+    public final DeferredBlock<WallBlock> mossyBrickWall;
+
     NTRockSet(String name, MapColor color, float hardness) {
         this.name = name;
 
@@ -89,6 +107,19 @@ public class NTRockSet {
         this.brickWall = NTBlocks.registerBlock(name + "_brick_wall", () -> new WallBlock(props(Blocks.STONE_BRICK_WALL, color, hardness)));
 
         this.chiseled = NTBlocks.registerBlock("chiseled_" + name, () -> new Block(props(Blocks.CHISELED_STONE_BRICKS, color, hardness)));
+
+        this.button = NTBlocks.registerBlock(name + "_button", () -> new ButtonBlock(BlockSetType.STONE, 20, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BUTTON).mapColor(color)));
+        this.pressurePlate = NTBlocks.registerBlock(name + "_pressure_plate", () -> new PressurePlateBlock(BlockSetType.STONE, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_PRESSURE_PLATE).mapColor(color)));
+        this.polishedButton = NTBlocks.registerBlock("polished_" + name + "_button", () -> new ButtonBlock(BlockSetType.STONE, 20, BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_BLACKSTONE_BUTTON).mapColor(color).sound(SoundType.STONE)));
+        this.polishedPressurePlate = NTBlocks.registerBlock("polished_" + name + "_pressure_plate", () -> new PressurePlateBlock(BlockSetType.STONE, BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_BLACKSTONE_PRESSURE_PLATE).mapColor(color).sound(SoundType.STONE)));
+        this.polishedWall = NTBlocks.registerBlock("polished_" + name + "_wall", () -> new WallBlock(props(Blocks.POLISHED_DEEPSLATE_WALL, color, hardness)));
+        this.tileWall = NTBlocks.registerBlock(name + "_tile_wall", () -> new WallBlock(props(Blocks.DEEPSLATE_TILE_WALL, color, hardness)));
+        this.crackedBricks = NTBlocks.registerBlock("cracked_" + name + "_bricks", () -> new Block(props(Blocks.CRACKED_STONE_BRICKS, color, hardness)));
+        this.crackedTiles = NTBlocks.registerBlock("cracked_" + name + "_tiles", () -> new Block(props(Blocks.CRACKED_DEEPSLATE_TILES, color, hardness)));
+        this.mossyBricks = NTBlocks.registerBlock("mossy_" + name + "_bricks", () -> new Block(props(Blocks.MOSSY_STONE_BRICKS, color, hardness)));
+        this.mossyBrickStairs = NTBlocks.registerBlock("mossy_" + name + "_brick_stairs", () -> new StairBlock(this.mossyBricks.get().defaultBlockState(), props(Blocks.MOSSY_STONE_BRICK_STAIRS, color, hardness)));
+        this.mossyBrickSlab = NTBlocks.registerBlock("mossy_" + name + "_brick_slab", () -> new SlabBlock(props(Blocks.MOSSY_STONE_BRICK_SLAB, color, hardness)));
+        this.mossyBrickWall = NTBlocks.registerBlock("mossy_" + name + "_brick_wall", () -> new WallBlock(props(Blocks.MOSSY_STONE_BRICK_WALL, color, hardness)));
     }
 
     private static BlockBehaviour.Properties props(Block copyFrom, MapColor color, float hardness) {

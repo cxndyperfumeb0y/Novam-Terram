@@ -2,6 +2,10 @@
   "feature": "novamterram:plains_great_oak",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 40
     },

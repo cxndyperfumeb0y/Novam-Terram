@@ -1,0 +1,23 @@
+{
+  "feature": "novamterram:bunchberry_patch",
+  "placement": [
+    {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

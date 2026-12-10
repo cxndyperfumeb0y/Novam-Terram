@@ -2,6 +2,10 @@
   "feature": "novamterram:heath_grass",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:noise_threshold_count",
       "above_noise": 10,
       "below_noise": 5,

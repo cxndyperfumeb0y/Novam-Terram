@@ -13,6 +13,9 @@
             "Name": "novamterram:blue_podzol"
           }
         }
+      },
+      {
+        "type": "novamterram:glow_garden"
       }
     ],
     "dirt_provider": {

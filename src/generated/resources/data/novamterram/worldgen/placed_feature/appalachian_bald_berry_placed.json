@@ -1,0 +1,28 @@
+{
+  "feature": "novamterram:blueberry_patch",
+  "placement": [
+    {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "novamterram:height_filter",
+      "at_or_above": true,
+      "y": 124
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

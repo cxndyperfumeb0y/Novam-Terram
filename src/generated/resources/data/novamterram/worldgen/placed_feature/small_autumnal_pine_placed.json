@@ -2,6 +2,10 @@
   "feature": "novamterram:small_autumnal_pine_selector",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:count",
       "count": 2
     },

@@ -2,6 +2,10 @@
   "feature": "novamterram:myrtle_dry_grass",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 4
     },

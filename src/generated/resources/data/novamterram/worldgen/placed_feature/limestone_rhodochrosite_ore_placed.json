@@ -2,6 +2,10 @@
   "feature": "novamterram:limestone_rhodochrosite_ore",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "ores"
+    },
+    {
       "type": "minecraft:count",
       "count": 7
     },

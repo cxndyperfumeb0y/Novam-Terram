@@ -1,0 +1,39 @@
+{
+  "parent": "novamterram:root",
+  "criteria": {
+    "caldera_grotto": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:caldera_grotto"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.novamterram.visit_caldera_grotto.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancements.novamterram.visit_caldera_grotto.title"
+    }
+  },
+  "requirements": [
+    [
+      "caldera_grotto"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

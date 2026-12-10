@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
+import net.candyperfumeboy.novamterram.worldgen.biome.surface.HeightFilter;
 import net.minecraft.core.Direction;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.core.*;
@@ -152,6 +153,11 @@ final class NTPlacedTerrain {
                 onSurface(RarityFilter.onAverageOnceEvery(5)));
 
 
+        for (String rock : NTPlacedFeatures.ROCK_BOULDERS.keySet()) {
+            register(context, NTPlacedFeatures.ROCK_BOULDERS.get(rock), configured.getOrThrow(NTConfiguredFeatures.ROCK_BOULDERS.get(rock)),
+                    onGround(RarityFilter.onAverageOnceEvery(16)));
+        }
+
         register(context, CALCITE_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.CALCITE_BOULDER),
                 onGround(CountPlacement.of(2)));
 
@@ -214,6 +220,8 @@ final class NTPlacedTerrain {
 
         register(context, AMBER_CACTUS_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_CACTUS_KEY),
                 onSurface(CountPlacement.of(2)));
+        register(context, PETRIFIED_CACTUS_PLACED, configured.getOrThrow(NTConfiguredFeatures.PETRIFIED_CACTUS_KEY),
+                onSurface(CountPlacement.of(1)));
         register(context, AMBER_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_SCRUB_KEY),
                 onSurface(CountPlacement.of(4)));
 
@@ -281,12 +289,19 @@ final class NTPlacedTerrain {
                 onGround(RarityFilter.onAverageOnceEvery(10)));
 
         // Adirondack Highlands: glacial tarns, cold streams and fallen timber
-        register(context, ADIRONDACK_TARN_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_TARN),
-                onGround(RarityFilter.onAverageOnceEvery(6)));
+        register(context, ADIRONDACK_TARN_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOREAL_TARN),
+                onGround(RarityFilter.onAverageOnceEvery(5)));
+        // Glacial erratics: huge snow-capped boulders dropped by the ice
+        register(context, ADIRONDACK_ERRATIC_PLACED, configured.getOrThrow(NTConfiguredFeatures.GLACIAL_ERRATIC),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
         register(context, ADIRONDACK_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
                 onGround(RarityFilter.onAverageOnceEvery(6)));
-        register(context, ADIRONDACK_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_FALLEN_LOG),
+        register(context, ADIRONDACK_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FALLEN_LOG),
                 onGround(RarityFilter.onAverageOnceEvery(3)));
+
+        // Mossy boulders scattered over the Appalachian balds
+        register(context, APPALACHIAN_BALD_ROCKS_PLACED, configured.getOrThrow(NTConfiguredFeatures.MOSSY_ERRATIC),
+                withHeight(onGround(RarityFilter.onAverageOnceEvery(4)), HeightFilter.atOrAbove(APPALACHIAN_TREELINE)));
 
         // Appalachian Highlands: mountain streams, springs and fallen timber
         register(context, APPALACHIAN_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),

@@ -2,6 +2,10 @@
   "feature": "novamterram:blue_grove_grass",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:noise_threshold_count",
       "above_noise": 5,
       "below_noise": 2,

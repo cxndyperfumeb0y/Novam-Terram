@@ -164,6 +164,13 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> WHITE_PAULOWNIA_TREE_KEY    = registerKey("white_paulownia_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VIOLET_PAULOWNIA_TREE_KEY   = registerKey("violet_paulownia_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WISTERIA_TREE_KEY           = registerKey("wisteria_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FROST_SPRUCE_KEY            = registerKey("frost_spruce");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FRASER_FIR_KEY              = registerKey("fraser_fir");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> KRUMMHOLZ_BIRCH_KEY         = registerKey("krummholz_birch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RHODODENDRON_KEY            = registerKey("rhododendron_thicket");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BUNCHBERRY_PATCH            = registerKey("bunchberry_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LINGONBERRY_PATCH           = registerKey("lingonberry_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> COVE_WILDFLOWER_PATCH       = registerKey("cove_wildflower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_TREES_SELECTOR        = registerKey("royal_trees_selector");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PLAINS_TREES_SELECTOR       = registerKey("plains_trees_selector");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PLAINS_GREAT_OAK            = registerKey("plains_great_oak");
@@ -206,6 +213,9 @@ public class NTConfiguredFeatures {
     // Autumnal Taiga revamp
     public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMNAL_FALLEN_LOG = registerKey("autumnal_fallen_log");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMNAL_STUMP      = registerKey("autumnal_stump");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BOREAL_TARN             = registerKey("boreal_tarn");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GLACIAL_ERRATIC         = registerKey("glacial_erratic");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MOSSY_ERRATIC           = registerKey("mossy_erratic");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMNAL_TARN       = registerKey("autumnal_tarn");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_MAPLE_TREE    = registerKey("orange_maple_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> YELLOW_MAPLE_TREE    = registerKey("yellow_maple_tree");
@@ -247,6 +257,7 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_BONES_KEY           = registerKey("giant_bones");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_DUNES_KEY           = registerKey("amber_dunes");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_CACTUS_KEY          = registerKey("amber_cactus");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PETRIFIED_CACTUS_KEY      = registerKey("petrified_cactus");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_SCRUB_KEY           = registerKey("amber_scrub");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUD_GIANT_TREE_KEY      = registerKey("cloud_giant_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUD_UNDERGROWTH_KEY     = registerKey("cloud_undergrowth");
@@ -275,6 +286,14 @@ public class NTConfiguredFeatures {
         NTConfiguredTrees.bootstrap(context);
         NTConfiguredPlants.bootstrap(context);
         NTConfiguredTerrain.bootstrap(context);
+    }
+
+    /** One boulder of each of our rocks, keyed by rock name ("gneiss" -> gneiss_boulder). */
+    public static final java.util.Map<String, ResourceKey<ConfiguredFeature<?, ?>>> ROCK_BOULDERS = new java.util.LinkedHashMap<>();
+    static {
+        for (String rock : "marble limestone slate serpentinite rhyolite gneiss travertine chalk shale soapstone".split(" ")) {
+            ROCK_BOULDERS.put(rock, registerKey(rock + "_boulder"));
+        }
     }
 
     public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {

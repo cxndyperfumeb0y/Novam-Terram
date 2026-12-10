@@ -1,0 +1,151 @@
+{
+  "parent": "novamterram:root",
+  "criteria": {
+    "chalk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:chalk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gneiss": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:gneiss"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "limestone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:limestone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "marble": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:marble"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "rhyolite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:rhyolite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "serpentinite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:serpentinite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shale": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:shale"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "slate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:slate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "soapstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:soapstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "travertine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:travertine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.novamterram.geologist.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "novamterram:polished_marble"
+    },
+    "title": {
+      "translate": "advancements.novamterram.geologist.title"
+    }
+  },
+  "requirements": [
+    [
+      "marble"
+    ],
+    [
+      "limestone"
+    ],
+    [
+      "slate"
+    ],
+    [
+      "serpentinite"
+    ],
+    [
+      "rhyolite"
+    ],
+    [
+      "gneiss"
+    ],
+    [
+      "travertine"
+    ],
+    [
+      "chalk"
+    ],
+    [
+      "shale"
+    ],
+    [
+      "soapstone"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,9 @@
+{
+  "asset_name": "nt_rhodochrosite",
+  "description": {
+    "color": "#D9707A",
+    "translate": "trim_material.novamterram.rhodochrosite"
+  },
+  "ingredient": "novamterram:rhodochrosite",
+  "item_model_index": 0.84
+}

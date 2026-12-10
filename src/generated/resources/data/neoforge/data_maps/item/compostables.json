@@ -66,6 +66,9 @@
     "novamterram:bromeliad": {
       "chance": 0.65
     },
+    "novamterram:bunchberry": {
+      "chance": 0.65
+    },
     "novamterram:california_poppy": {
       "chance": 0.65
     },
@@ -78,6 +81,12 @@
     "novamterram:dry_grass": {
       "chance": 0.3
     },
+    "novamterram:flame_azalea": {
+      "chance": 0.65
+    },
+    "novamterram:fraser_fir_leaves": {
+      "chance": 0.3
+    },
     "novamterram:frost_fern": {
       "chance": 0.5
     },
@@ -86,6 +95,9 @@
     },
     "novamterram:frostbell": {
       "chance": 0.65
+    },
+    "novamterram:frosted_spruce_leaves": {
+      "chance": 0.3
     },
     "novamterram:glacier_lily": {
       "chance": 0.65
@@ -125,6 +137,9 @@
     },
     "novamterram:lavender_petals": {
       "chance": 0.3
+    },
+    "novamterram:lingonberry": {
+      "chance": 0.65
     },
     "novamterram:mahogany_leaves": {
       "chance": 0.3
@@ -217,6 +232,9 @@
       "chance": 0.3
     },
     "novamterram:red_myrtle_sapling": {
+      "chance": 0.3
+    },
+    "novamterram:rhododendron_leaves": {
       "chance": 0.3
     },
     "novamterram:saffron_crocus": {

@@ -29,7 +29,8 @@
       "novamterram:autumnal_tarn_placed"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "novamterram:slate_boulder_placed"
     ],
     [
       "minecraft:monster_room",

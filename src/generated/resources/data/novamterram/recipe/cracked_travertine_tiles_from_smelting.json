@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "novamterram:travertine_tiles"
+  },
+  "result": {
+    "count": 1,
+    "id": "novamterram:cracked_travertine_tiles"
+  }
+}

@@ -142,6 +142,7 @@ public class NTBiomeFactory {
 
     private static Biome createAutumnalTaiga(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("slate"));
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Still tarns in the hollows between the ridges
@@ -196,10 +197,10 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.AMBER_OASIS_PLACED,
                 NTPlacedFeatures.AMBER_SANDS_VEGETATION_PLACED,
                 NTPlacedFeatures.AMBER_CACTUS_PLACED,
+                NTPlacedFeatures.PETRIFIED_CACTUS_PLACED,
                 NTPlacedFeatures.AMBER_SCRUB_PLACED,
                 NTPlacedFeatures.GIANT_BONES_PLACED);
         // TODO: Uncomment when features are implemented:
-        // gen.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, features.getOrThrow(NTPlacedFeatures.PETRIFIED_CACTUS_PLACED));
         // gen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, features.getOrThrow(NTPlacedFeatures.AMBER_ORE_PLACED));
 
         return biome(climate(false, 2.0f, 0.0f),
@@ -210,6 +211,7 @@ public class NTBiomeFactory {
 
     private static Biome createSaffronGrove(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("rhyolite"));
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Warm, dry, golden steppe: rolling terraced hills, crocus fields, hardy wildflowers and loose groves
@@ -267,6 +269,7 @@ public class NTBiomeFactory {
 
     private static Biome createMyrtleFields(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("travertine"));
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
@@ -292,6 +295,7 @@ public class NTBiomeFactory {
 
     private static Biome createRoyalForest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("serpentinite"));
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
@@ -319,6 +323,7 @@ public class NTBiomeFactory {
 
     private static Biome createCalderaGrotto(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("rhyolite"));
 
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.PERIDOT_SPRING_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
@@ -345,6 +350,7 @@ public class NTBiomeFactory {
 
     private static Biome createBlueGrove(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("slate"));
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
@@ -388,6 +394,7 @@ public class NTBiomeFactory {
 
     private static Biome createHeath(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("gneiss"));
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
@@ -472,6 +479,7 @@ public class NTBiomeFactory {
 
     private static Biome createAndeanHills(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("gneiss"));
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
@@ -497,6 +505,7 @@ public class NTBiomeFactory {
 
     private static Biome createRainforest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("shale"));
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         // No hostile mobs here: the thick canopy keeps the floor dark all day, so they would spawn in daylight
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
@@ -568,6 +577,7 @@ public class NTBiomeFactory {
 
     private static Biome createMirrorMire(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("soapstone"));
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
@@ -598,6 +608,7 @@ public class NTBiomeFactory {
 
     private static Biome createBluebellWoods(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("chalk"));
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
@@ -628,6 +639,7 @@ public class NTBiomeFactory {
 
     private static Biome createCoastalChaparral(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("rhyolite"));
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Sun-baked coastal scrub: dense oak chaparral, sage and wildflowers on rolling hills above the sea,
@@ -656,6 +668,7 @@ public class NTBiomeFactory {
 
     private static Biome createOzarkForest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("limestone"));
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Mossy boulders; then creeks, the oak and hickory woods with pine on the ridges, and the forest floor.
@@ -699,29 +712,37 @@ public class NTBiomeFactory {
 
     private static Biome createAppalachianHighlands(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("gneiss"));
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Old, rounded, misty hardwood mountains: springs and mountain streams, maple-led mixed forest with birch and
         // spruce, a thick fern floor. (Only this biome's own placed features, so no feature-order clash with other biomes.)
         add(gen, Decoration.LOCAL_MODIFICATIONS,
                 MiscOverworldPlacements.FOREST_ROCK,
+                NTPlacedFeatures.APPALACHIAN_BALD_ROCKS_PLACED,
                 NTPlacedFeatures.APPALACHIAN_SPRING_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.APPALACHIAN_STREAM_PLACED,
+                NTPlacedFeatures.APPALACHIAN_FIR_PLACED,
                 NTPlacedFeatures.APPALACHIAN_MAPLE_PLACED,
                 NTPlacedFeatures.APPALACHIAN_HICKORY_PLACED,
                 NTPlacedFeatures.APPALACHIAN_OAK_PLACED,
                 NTPlacedFeatures.APPALACHIAN_BIRCH_PLACED,
                 NTPlacedFeatures.APPALACHIAN_SPRUCE_PLACED,
+                NTPlacedFeatures.APPALACHIAN_LAUREL_PLACED,
+                NTPlacedFeatures.APPALACHIAN_RHODODENDRON_PLACED,
+                NTPlacedFeatures.APPALACHIAN_BALD_OAK_PLACED,
                 NTPlacedFeatures.APPALACHIAN_LOG_PLACED,
                 NTPlacedFeatures.APPALACHIAN_FLOWER_PLACED,
+                NTPlacedFeatures.APPALACHIAN_COVE_FLOWERS_PLACED,
                 NTPlacedFeatures.APPALACHIAN_GRASS_PLACED,
                 NTPlacedFeatures.APPALACHIAN_FERN_PLACED,
                 NTPlacedFeatures.APPALACHIAN_BERRY_PLACED,
                 // heath balds: only above the tree line, where the trees stop
                 NTPlacedFeatures.APPALACHIAN_BALD_SHRUBS_PLACED,
                 NTPlacedFeatures.APPALACHIAN_BALD_GRASS_PLACED,
-                NTPlacedFeatures.APPALACHIAN_BALD_FLOWERS_PLACED);
+                NTPlacedFeatures.APPALACHIAN_BALD_FLOWERS_PLACED,
+                NTPlacedFeatures.APPALACHIAN_BALD_BERRY_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 14, 1, 4);
         spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 8, 1, 2);
@@ -739,21 +760,26 @@ public class NTBiomeFactory {
 
     private static Biome createAdirondackHighlands(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("gneiss"));
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Glaciated boreal mountains: cold tarns between the domes, spruce and pine with birch and aspen, a berry floor.
         // (Only this biome's own placed features, so no feature-order clash with other biomes.)
         add(gen, Decoration.LAKES, NTPlacedFeatures.ADIRONDACK_TARN_PLACED);
-        add(gen, Decoration.LOCAL_MODIFICATIONS, MiscOverworldPlacements.FOREST_ROCK);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ADIRONDACK_ERRATIC_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.ADIRONDACK_STREAM_PLACED,
+                NTPlacedFeatures.ADIRONDACK_FROST_SPRUCE_PLACED,
                 NTPlacedFeatures.ADIRONDACK_SPRUCE_PLACED,
+                NTPlacedFeatures.ADIRONDACK_KRUMMHOLZ_PLACED,
                 NTPlacedFeatures.ADIRONDACK_PINE_PLACED,
                 NTPlacedFeatures.ADIRONDACK_BIRCH_PLACED,
                 NTPlacedFeatures.ADIRONDACK_ASPEN_PLACED,
                 NTPlacedFeatures.ADIRONDACK_LOG_PLACED,
                 NTPlacedFeatures.ADIRONDACK_GRASS_PLACED,
                 NTPlacedFeatures.ADIRONDACK_FERN_PLACED,
+                NTPlacedFeatures.ADIRONDACK_BUNCHBERRY_PLACED,
+                NTPlacedFeatures.ADIRONDACK_LINGONBERRY_PLACED,
                 NTPlacedFeatures.ADIRONDACK_BERRY_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 8, 1, 2);
@@ -772,6 +798,7 @@ public class NTBiomeFactory {
 
     private static Biome createCloudForest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("serpentinite"));
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Mossy boulders, then the giants and the slimmer trees under them, then the ferny floor and vines

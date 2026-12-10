@@ -236,8 +236,11 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         // ==========================================
 
         registerSandstoneRecipes(recipeOutput, NTBlocks.OLIVINE_SAND, NTBlocks.OLIVINE_SANDSTONE, NTBlocks.OLIVINE_SANDSTONE_STAIRS, NTBlocks.OLIVINE_SANDSTONE_SLAB, null, null, null, null, NTBlocks.OLIVINE_SANDSTONE_WALL, null, null, NTBlocks.CUT_OLIVINE_SANDSTONE, NTBlocks.CHISELED_OLIVINE_SANDSTONE);
+        registerSmoothSandstoneRecipes(recipeOutput, "olivine", NTBlocks.OLIVINE_SANDSTONE, NTBlocks.CUT_OLIVINE_SANDSTONE, NTBlocks.SMOOTH_OLIVINE_SANDSTONE, NTBlocks.SMOOTH_OLIVINE_SANDSTONE_STAIRS, NTBlocks.SMOOTH_OLIVINE_SANDSTONE_SLAB, NTBlocks.CUT_OLIVINE_SANDSTONE_SLAB);
         registerSandstoneRecipes(recipeOutput, NTBlocks.AMBER_SAND, NTBlocks.AMBER_SANDSTONE, NTBlocks.AMBER_SANDSTONE_STAIRS, NTBlocks.AMBER_SANDSTONE_SLAB, null, null, null, null, NTBlocks.AMBER_SANDSTONE_WALL, null, null, NTBlocks.CUT_AMBER_SANDSTONE, NTBlocks.CHISELED_AMBER_SANDSTONE);
+        registerSmoothSandstoneRecipes(recipeOutput, "amber", NTBlocks.AMBER_SANDSTONE, NTBlocks.CUT_AMBER_SANDSTONE, NTBlocks.SMOOTH_AMBER_SANDSTONE, NTBlocks.SMOOTH_AMBER_SANDSTONE_STAIRS, NTBlocks.SMOOTH_AMBER_SANDSTONE_SLAB, NTBlocks.CUT_AMBER_SANDSTONE_SLAB);
         registerSandstoneRecipes(recipeOutput, NTBlocks.WHITE_SAND, NTBlocks.WHITE_SANDSTONE, NTBlocks.WHITE_SANDSTONE_STAIRS, NTBlocks.WHITE_SANDSTONE_SLAB, null, null, null, null, NTBlocks.WHITE_SANDSTONE_WALL, null, null, NTBlocks.CUT_WHITE_SANDSTONE, NTBlocks.CHISELED_WHITE_SANDSTONE);
+        registerSmoothSandstoneRecipes(recipeOutput, "white", NTBlocks.WHITE_SANDSTONE, NTBlocks.CUT_WHITE_SANDSTONE, NTBlocks.SMOOTH_WHITE_SANDSTONE, NTBlocks.SMOOTH_WHITE_SANDSTONE_STAIRS, NTBlocks.SMOOTH_WHITE_SANDSTONE_SLAB, NTBlocks.CUT_WHITE_SANDSTONE_SLAB);
 
         // ==========================================
         // GEM DYES
@@ -400,6 +403,34 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         slab(out, RecipeCategory.BUILDING_BLOCKS, rock.brickSlab.get(), bricks);
         wall(out, RecipeCategory.DECORATIONS, rock.brickWall.get(), bricks);
 
+        // Parity with vanilla stone: buttons, pressure plates, cracked and mossy bricks, and the deepslate-style walls
+        buttonBuilder(rock.button.get(), Ingredient.of(raw)).unlockedBy("has_rock", has(raw)).save(out);
+        pressurePlate(out, rock.pressurePlate.get(), raw);
+        buttonBuilder(rock.polishedButton.get(), Ingredient.of(polished)).unlockedBy("has_polished", has(polished)).save(out);
+        pressurePlate(out, rock.polishedPressurePlate.get(), polished);
+        wall(out, RecipeCategory.DECORATIONS, rock.polishedWall.get(), polished);
+        wall(out, RecipeCategory.DECORATIONS, rock.tileWall.get(), rock.tiles.get());
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(bricks), RecipeCategory.BUILDING_BLOCKS, rock.crackedBricks.get(), 0.1f, 200)
+                .unlockedBy("has_bricks", has(bricks)).save(out, NovamTerram.MOD_ID + ":cracked_" + rock.name + "_bricks_from_smelting");
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(rock.tiles.get()), RecipeCategory.BUILDING_BLOCKS, rock.crackedTiles.get(), 0.1f, 200)
+                .unlockedBy("has_tiles", has(rock.tiles.get())).save(out, NovamTerram.MOD_ID + ":cracked_" + rock.name + "_tiles_from_smelting");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, rock.mossyBricks.get())
+                .requires(bricks).requires(Items.MOSS_BLOCK)
+                .unlockedBy("has_moss_block", has(Items.MOSS_BLOCK)).save(out, NovamTerram.MOD_ID + ":mossy_" + rock.name + "_bricks_from_moss");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, rock.mossyBricks.get())
+                .requires(bricks).requires(Items.VINE)
+                .unlockedBy("has_vine", has(Items.VINE)).save(out, NovamTerram.MOD_ID + ":mossy_" + rock.name + "_bricks_from_vine");
+        Block mossyBricks = rock.mossyBricks.get();
+        stairBuilder(rock.mossyBrickStairs.get(), Ingredient.of(mossyBricks)).unlockedBy("has_mossy_bricks", has(mossyBricks)).save(out);
+        slab(out, RecipeCategory.BUILDING_BLOCKS, rock.mossyBrickSlab.get(), mossyBricks);
+        wall(out, RecipeCategory.DECORATIONS, rock.mossyBrickWall.get(), mossyBricks);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.mossyBrickStairs.get(), mossyBricks);
+        stonecut(out, RecipeCategory.BUILDING_BLOCKS, rock.mossyBrickSlab.get(), mossyBricks, 2);
+        stonecut(out, RecipeCategory.DECORATIONS, rock.mossyBrickWall.get(), mossyBricks);
+        stonecut(out, RecipeCategory.DECORATIONS, rock.polishedWall.get(), raw);
+        stonecut(out, RecipeCategory.DECORATIONS, rock.polishedWall.get(), polished);
+        stonecut(out, RecipeCategory.DECORATIONS, rock.tileWall.get(), rock.tiles.get());
+
         stonecut(out, RecipeCategory.BUILDING_BLOCKS, polished, raw);
         stonecut(out, RecipeCategory.BUILDING_BLOCKS, bricks, raw);
         stonecut(out, RecipeCategory.BUILDING_BLOCKS, bricks, polished);
@@ -436,6 +467,21 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         SingleItemRecipeBuilder.stonecutting(Ingredient.of(base), category, result, count)
                 .unlockedBy(getHasName(base), has(base))
                 .save(out, ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, getConversionRecipeName(result, base) + "_stonecutting"));
+    }
+
+    private void registerSmoothSandstoneRecipes(RecipeOutput out, String type,
+                                                DeferredHolder<Block, ? extends Block> stone,
+                                                DeferredHolder<Block, ? extends Block> cut,
+                                                DeferredHolder<Block, ? extends Block> smooth,
+                                                DeferredHolder<Block, ? extends Block> smoothStairs,
+                                                DeferredHolder<Block, ? extends Block> smoothSlab,
+                                                DeferredHolder<Block, ? extends Block> cutSlab) {
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(stone.get()), RecipeCategory.BUILDING_BLOCKS, smooth.get(), 0.1F, 200)
+                .unlockedBy("has_stone", has(stone.get()))
+                .save(out, ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "smooth_" + type + "_sandstone_from_smelting"));
+        stairBuilder(smoothStairs.get(), Ingredient.of(smooth.get())).unlockedBy("has_smooth", has(smooth.get())).save(out);
+        slab(out, RecipeCategory.BUILDING_BLOCKS, smoothSlab.get(), smooth.get());
+        slab(out, RecipeCategory.BUILDING_BLOCKS, cutSlab.get(), cut.get());
     }
 
     private void registerSandstoneRecipes(RecipeOutput out,

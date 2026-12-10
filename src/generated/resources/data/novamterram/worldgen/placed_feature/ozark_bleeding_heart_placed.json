@@ -2,6 +2,10 @@
   "feature": "novamterram:bleeding_heart_patch",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 10
     },

@@ -2,6 +2,10 @@
   "feature": "novamterram:autumnal_tarn",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "water"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 9
     },

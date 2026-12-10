@@ -7,132 +7,161 @@
       "argument1": {
         "type": "minecraft:mul",
         "argument1": {
-          "type": "minecraft:spline",
-          "spline": {
-            "coordinate": {
-              "type": "minecraft:noise",
-              "noise": "novamterram:ozark_hills",
-              "xz_scale": 1.0,
-              "y_scale": 0.0
-            },
-            "points": [
-              {
-                "location": -1.0,
-                "value": 0.1,
-                "derivative": 0.0
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": {
+                "type": "minecraft:noise",
+                "noise": "novamterram:ozark_hills",
+                "xz_scale": 1.0,
+                "y_scale": 0.0
               },
-              {
-                "location": -0.35,
-                "value": 0.12,
-                "derivative": 0.0
+              "points": [
+                {
+                  "location": -1.0,
+                  "value": 0.1,
+                  "derivative": 0.0
+                },
+                {
+                  "location": -0.35,
+                  "value": 0.12,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.0,
+                  "value": 0.22,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.25,
+                  "value": 0.36,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.45,
+                  "value": 0.42,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 1.0,
+                  "value": 0.42,
+                  "derivative": 0.0
+                }
+              ]
+            }
+          },
+          "argument2": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": {
+                "type": "minecraft:shifted_noise",
+                "noise": "minecraft:temperature",
+                "xz_scale": 0.25,
+                "y_scale": 0.0,
+                "shift_x": "minecraft:shift_x",
+                "shift_y": 0.0,
+                "shift_z": "minecraft:shift_z"
               },
-              {
-                "location": 0.0,
-                "value": 0.22,
-                "derivative": 0.0
-              },
-              {
-                "location": 0.25,
-                "value": 0.36,
-                "derivative": 0.0
-              },
-              {
-                "location": 0.45,
-                "value": 0.42,
-                "derivative": 0.0
-              },
-              {
-                "location": 1.0,
-                "value": 0.42,
-                "derivative": 0.0
-              }
-            ]
+              "points": [
+                {
+                  "location": -0.2,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": -0.12,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.12,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.17,
+                  "value": 0.0,
+                  "derivative": 0.0
+                }
+              ]
+            }
           }
         },
         "argument2": {
-          "type": "minecraft:spline",
-          "spline": {
-            "coordinate": {
-              "type": "minecraft:shifted_noise",
-              "noise": "minecraft:temperature",
-              "xz_scale": 0.25,
-              "y_scale": 0.0,
-              "shift_x": "minecraft:shift_x",
-              "shift_y": 0.0,
-              "shift_z": "minecraft:shift_z"
-            },
-            "points": [
-              {
-                "location": -0.2,
-                "value": 0.0,
-                "derivative": 0.0
-              },
-              {
-                "location": -0.12,
-                "value": 1.0,
-                "derivative": 0.0
-              },
-              {
-                "location": 0.12,
-                "value": 1.0,
-                "derivative": 0.0
-              },
-              {
-                "location": 0.17,
-                "value": 0.0,
-                "derivative": 0.0
-              }
-            ]
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": "minecraft:overworld/continents",
+              "points": [
+                {
+                  "location": 0.1,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.2,
+                  "value": 1.0,
+                  "derivative": 0.0
+                }
+              ]
+            }
+          },
+          "argument2": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": "minecraft:overworld/erosion",
+              "points": [
+                {
+                  "location": -0.45,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": -0.38,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.02,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.12,
+                  "value": 0.0,
+                  "derivative": 0.0
+                }
+              ]
+            }
           }
         }
       },
       "argument2": {
-        "type": "minecraft:mul",
-        "argument1": {
-          "type": "minecraft:spline",
-          "spline": {
-            "coordinate": "minecraft:overworld/continents",
-            "points": [
-              {
-                "location": 0.1,
-                "value": 0.0,
-                "derivative": 0.0
-              },
-              {
-                "location": 0.2,
-                "value": 1.0,
-                "derivative": 0.0
-              }
-            ]
-          }
-        },
-        "argument2": {
-          "type": "minecraft:spline",
-          "spline": {
-            "coordinate": "minecraft:overworld/erosion",
-            "points": [
-              {
-                "location": -0.45,
-                "value": 0.0,
-                "derivative": 0.0
-              },
-              {
-                "location": -0.38,
-                "value": 1.0,
-                "derivative": 0.0
-              },
-              {
-                "location": 0.02,
-                "value": 1.0,
-                "derivative": 0.0
-              },
-              {
-                "location": 0.12,
-                "value": 0.0,
-                "derivative": 0.0
-              }
-            ]
-          }
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": {
+            "type": "minecraft:shifted_noise",
+            "noise": "minecraft:vegetation",
+            "xz_scale": 0.25,
+            "y_scale": 0.0,
+            "shift_x": "minecraft:shift_x",
+            "shift_y": 0.0,
+            "shift_z": "minecraft:shift_z"
+          },
+          "points": [
+            {
+              "location": 0.03,
+              "value": 1.0,
+              "derivative": 0.0
+            },
+            {
+              "location": 0.08,
+              "value": 0.0,
+              "derivative": 0.0
+            }
+          ]
         }
       }
     }

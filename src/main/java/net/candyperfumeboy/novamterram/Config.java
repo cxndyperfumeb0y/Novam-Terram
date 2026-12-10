@@ -5,107 +5,114 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
+    /** Every setting's path and its description. The language file is built from this, so the in-game config screen has real names. */
+    public static final java.util.Map<String, String> NAMES = new java.util.LinkedHashMap<>();
+    public static final String KEY_PREFIX = "novamterram.configuration.";
+
+    private static ModConfigSpec.BooleanValue toggle(String path, String comment, boolean defaultValue) {
+        NAMES.put(path, comment);
+        String last = path.substring(path.lastIndexOf('.') + 1);
+        return BUILDER.comment(comment).translation(KEY_PREFIX + last).define(path, defaultValue);
+    }
+
     // --- BIOME SETTINGS ---
 
     // Mediterranean & Coastal
-    public static final ModConfigSpec.BooleanValue ENABLE_AEGEAN = BUILDER
-            .comment("Should the Aegean Coast biome generate?")
-            .define("biomes.enable_aegean_coast", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_AEGEAN = toggle("biomes.enable_aegean_coast", "Should the Aegean Coast biome generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_MAQUIS = BUILDER
-            .comment("Should the Maquis Shrubland biome generate?")
-            .define("biomes.enable_maquis", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_MAQUIS = toggle("biomes.enable_maquis", "Should the Maquis Shrubland biome generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_COASTAL_CHAPARRAL = BUILDER
-            .comment("Should the arid Coastal Chaparral generate?")
-            .define("biomes.enable_coastal_chaparral", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_COASTAL_CHAPARRAL = toggle("biomes.enable_coastal_chaparral", "Should the arid Coastal Chaparral generate?", true);
 
     // Forests & Woods
-    public static final ModConfigSpec.BooleanValue ENABLE_BLUE_GROVE = BUILDER
-            .comment("Should the Blue Grove biome generate?")
-            .define("biomes.enable_blue_grove", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_BLUE_GROVE = toggle("biomes.enable_blue_grove", "Should the Blue Grove biome generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_ROYAL_FOREST = BUILDER
-            .comment("Should the rare, flowering Royal Forest (Paulownia trees) generate?")
-            .define("biomes.enable_royal_forest", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_ROYAL_FOREST = toggle("biomes.enable_royal_forest", "Should the rare, flowering Royal Forest (Paulownia trees) generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_BLUEBELL_WOODS = BUILDER
-            .comment("Should the flower-carpeted Bluebell Woods generate?")
-            .define("biomes.enable_bluebell_woods", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_BLUEBELL_WOODS = toggle("biomes.enable_bluebell_woods", "Should the flower-carpeted Bluebell Woods generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_ADIRONDACK_HIGHLANDS = BUILDER
-            .comment("Should the Adirondack Highlands (cold, glaciated boreal mountains with lakes) generate?")
-            .define("biomes.enable_adirondack_highlands", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_ADIRONDACK_HIGHLANDS = toggle("biomes.enable_adirondack_highlands", "Should the Adirondack Highlands (cold, glaciated boreal mountains with lakes) generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_APPALACHIAN_HIGHLANDS = BUILDER
-            .comment("Should the Appalachian Highlands (old, rounded, misty hardwood mountains) generate?")
-            .define("biomes.enable_appalachian_highlands", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_APPALACHIAN_HIGHLANDS = toggle("biomes.enable_appalachian_highlands", "Should the Appalachian Highlands (old, rounded, misty hardwood mountains) generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_OZARK_FOREST = BUILDER
-            .comment("Should the rocky Ozark Hardwood Forest generate?")
-            .define("biomes.enable_ozark_forest", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_OZARK_FOREST = toggle("biomes.enable_ozark_forest", "Should the rocky Ozark Hardwood Forest generate?", true);
 
     // Highlands & Mountains
-    public static final ModConfigSpec.BooleanValue ENABLE_ANDEAN_HILLS = BUILDER
-            .comment("Should the Andean Hills biome generate?")
-            .define("biomes.enable_andean_hills", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_ANDEAN_HILLS = toggle("biomes.enable_andean_hills", "Should the Andean Hills biome generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_CLOUD_FOREST = BUILDER
-            .comment("Should the misty Cloud Forest (Andean variant) generate?")
-            .define("biomes.enable_cloud_forest", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_CLOUD_FOREST = toggle("biomes.enable_cloud_forest", "Should the misty Cloud Forest (Andean variant) generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_HEATH = BUILDER
-            .comment("Should the Heath biome generate?")
-            .define("biomes.enable_heath", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_HEATH = toggle("biomes.enable_heath", "Should the Heath biome generate?", true);
 
     // Taigas & Cold Biomes
-    public static final ModConfigSpec.BooleanValue ENABLE_AUTUMNAL_TAIGA = BUILDER
-            .comment("Should the Autumnal Taiga (Orange/Yellow Pines) generate?")
-            .define("biomes.enable_autumnal_taiga", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_AUTUMNAL_TAIGA = toggle("biomes.enable_autumnal_taiga", "Should the Autumnal Taiga (Orange/Yellow Pines) generate?", true);
 
     // Wetlands & Rivers
-    public static final ModConfigSpec.BooleanValue ENABLE_MIRROR_MIRE = BUILDER
-            .comment("Should the Mirror Mire generate as a rare heart within Blue Groves?")
-            .define("biomes.enable_mirror_mire", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_MIRROR_MIRE = toggle("biomes.enable_mirror_mire", "Should the Mirror Mire generate as a rare heart within Blue Groves?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_CYPRESS_FEN = BUILDER
-            .comment("Should the Cypress Fen biome generate?")
-            .define("biomes.enable_cypress_fen", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_CYPRESS_FEN = toggle("biomes.enable_cypress_fen", "Should the Cypress Fen biome generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_GALLERY_FOREST = BUILDER
-            .comment("Should the narrow Gallery Forest generate along rivers?")
-            .define("biomes.enable_gallery_forest", false);
+    public static final ModConfigSpec.BooleanValue ENABLE_GALLERY_FOREST = toggle("biomes.enable_gallery_forest", "Should the narrow Gallery Forest generate along rivers?", false);
 
     // Exotic & Tropical
-    public static final ModConfigSpec.BooleanValue ENABLE_RAINFOREST = BUILDER
-            .comment("Should the Rainforest biome generate?")
-            .define("biomes.enable_rainforest", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_RAINFOREST = toggle("biomes.enable_rainforest", "Should the Rainforest biome generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_SAFFRON_GROVE = BUILDER
-            .comment("Should the humid, orange-hazed Saffron Grove generate?")
-            .define("biomes.enable_saffron_grove", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_SAFFRON_GROVE = toggle("biomes.enable_saffron_grove", "Should the humid, orange-hazed Saffron Grove generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_MYRTLE_FIELDS = BUILDER
-            .comment("Should the flowering Myrtle Fields generate?")
-            .define("biomes.enable_myrtle_fields", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_MYRTLE_FIELDS = toggle("biomes.enable_myrtle_fields", "Should the flowering Myrtle Fields generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_FUNGAL_REACH = BUILDER
-            .comment("Should the vertical, misty Fungal Reach generate?")
-            .define("biomes.enable_fungal_reach", false);
+    public static final ModConfigSpec.BooleanValue ENABLE_FUNGAL_REACH = toggle("biomes.enable_fungal_reach", "Should the vertical, misty Fungal Reach generate?", false);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_AMBER_SANDS = BUILDER
-            .comment("Should the rare, crystalline Amber Sands generate?")
-            .define("biomes.enable_amber_sands", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_AMBER_SANDS = toggle("biomes.enable_amber_sands", "Should the rare, crystalline Amber Sands generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_CALDERA_GROTTO = BUILDER
-            .comment("Should the Caldera Grotto generate?")
-            .define("biomes.enable_caldera_grotto", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_CALDERA_GROTTO = toggle("biomes.enable_caldera_grotto", "Should the Caldera Grotto generate?", true);
 
     // --- REGION SETTINGS ---
 
     public static final ModConfigSpec.IntValue OVERWORLD_REGION_WEIGHT = BUILDER
-            .comment("The weight of the Novam Terram Overworld regions.")
+            .comment("How often Novam Terram biomes appear compared with vanilla biomes. Higher means more of ours. 0 turns them all off.")
+            .translation(KEY_PREFIX + "overworld_weight")
             .defineInRange("region.overworld_weight", 10, 0, 100);
+    static { NAMES.put("region.overworld_weight", "How often Novam Terram biomes appear compared with vanilla biomes. Higher means more of ours. 0 turns them all off."); }
+
+    // --- FEATURE SETTINGS ---
+    // These switch whole groups of decorations on or off. They are checked while chunks generate, so they only
+    // change chunks that have not been created yet (use a new world or fresh chunks to see the difference).
+
+    public static final ModConfigSpec.BooleanValue ENABLE_CUSTOM_TREES = toggle("features.enable_custom_trees",
+            "Should our hand-built trees generate (frosted spruce, Fraser fir, rhododendron, paulownia, cypress and the rest)? Turning this off leaves the biomes treeless apart from vanilla trees.", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_CUSTOM_PLANTS = toggle("features.enable_custom_plants",
+            "Should our flowers, shrubs, ferns, berries and ground cover generate?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_LANDFORMS = toggle("features.enable_landforms",
+            "Should our rock features generate: boulders, arches, hoodoos, spires, cairns, dens, bones, petrified cacti and cliffs?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_WATER_FEATURES = toggle("features.enable_water_features",
+            "Should our ponds, tarns, springs, sinkholes, oases and streams generate?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_ORES = toggle("features.enable_ores",
+            "Should our ores and gems generate underground?", true);
+
+    // --- TERRAIN SETTINGS ---
+
+    public static final ModConfigSpec.BooleanValue ENABLE_BIOME_ROCKS = toggle("terrain.enable_biome_rocks",
+            "Should biomes replace their stone with their own rock (marble, limestone, slate, gneiss and so on)? This is read when the game starts, so restart after changing it.", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_VANILLA_BIOME_ROCKS = toggle("terrain.enable_vanilla_biome_rocks",
+            "Should some vanilla biomes (plains, taiga, jungle, peaks and others) also get our rocks below the surface? This is read when the game starts, so restart after changing it.", true);
+
+    /** True if the named group of features is switched on. Used by the ConfigGate placement rule. */
+    public static boolean featureEnabled(String group) {
+        return switch (group) {
+            case "trees" -> ENABLE_CUSTOM_TREES.get();
+            case "plants" -> ENABLE_CUSTOM_PLANTS.get();
+            case "landforms" -> ENABLE_LANDFORMS.get();
+            case "water" -> ENABLE_WATER_FEATURES.get();
+            case "ores" -> ENABLE_ORES.get();
+            default -> true;
+        };
+    }
 
     static final ModConfigSpec SPEC = BUILDER.build();
 }

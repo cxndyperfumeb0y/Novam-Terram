@@ -1,0 +1,9 @@
+{
+  "asset_name": "nt_jadeite",
+  "description": {
+    "color": "#6DCE6B",
+    "translate": "trim_material.novamterram.jadeite"
+  },
+  "ingredient": "novamterram:jadeite",
+  "item_model_index": 0.85
+}

@@ -2,6 +2,10 @@
   "feature": "novamterram:silver_fox_den",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 45
     },

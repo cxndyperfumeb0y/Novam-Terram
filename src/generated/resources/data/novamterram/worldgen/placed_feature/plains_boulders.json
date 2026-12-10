@@ -2,6 +2,10 @@
   "feature": "minecraft:forest_rock",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 18
     },

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "novamterram:chalk_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "novamterram:cracked_chalk_bricks"
+  }
+}

@@ -29,7 +29,9 @@
     ],
     [
       "minecraft:amethyst_geode",
+      "novamterram:gneiss_boulder_placed",
       "minecraft:forest_rock",
+      "novamterram:appalachian_bald_rocks_placed",
       "novamterram:appalachian_spring_placed"
     ],
     [
@@ -74,19 +76,25 @@
     [
       "minecraft:glow_lichen",
       "novamterram:appalachian_stream_placed",
+      "novamterram:appalachian_fir_placed",
       "novamterram:appalachian_maple_placed",
       "novamterram:appalachian_hickory_placed",
       "novamterram:appalachian_oak_placed",
       "novamterram:appalachian_birch_placed",
       "novamterram:appalachian_spruce_placed",
+      "novamterram:appalachian_laurel_placed",
+      "novamterram:appalachian_rhododendron_placed",
+      "novamterram:appalachian_bald_oak_placed",
       "novamterram:appalachian_fallen_log_placed",
       "novamterram:appalachian_flower_placed",
+      "novamterram:appalachian_cove_flowers_placed",
       "novamterram:appalachian_grass_placed",
       "novamterram:appalachian_fern_placed",
       "novamterram:appalachian_berry_placed",
       "novamterram:appalachian_bald_shrubs_placed",
       "novamterram:appalachian_bald_grass_placed",
-      "novamterram:appalachian_bald_flowers_placed"
+      "novamterram:appalachian_bald_flowers_placed",
+      "novamterram:appalachian_bald_berry_placed"
     ],
     [
       "minecraft:freeze_top_layer"

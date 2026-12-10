@@ -2,6 +2,10 @@
   "feature": "novamterram:obsidian_column",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 12
     },

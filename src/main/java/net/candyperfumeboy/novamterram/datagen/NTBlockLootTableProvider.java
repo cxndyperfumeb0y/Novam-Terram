@@ -57,6 +57,10 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.OLIVINE_SANDSTONE_STAIRS.get());
         add(NTBlocks.OLIVINE_SANDSTONE_SLAB.get(), block -> createSlabItemTable(NTBlocks.OLIVINE_SANDSTONE_SLAB.get()));
         dropSelf(NTBlocks.OLIVINE_SANDSTONE_WALL.get());
+        dropSelf(NTBlocks.SMOOTH_OLIVINE_SANDSTONE.get());
+        dropSelf(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_STAIRS.get());
+        add(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_SLAB.get(), block -> createSlabItemTable(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_SLAB.get()));
+        add(NTBlocks.CUT_OLIVINE_SANDSTONE_SLAB.get(), block -> createSlabItemTable(NTBlocks.CUT_OLIVINE_SANDSTONE_SLAB.get()));
 
         // Amber Set
         dropSelf(NTBlocks.AMBER_SAND.get());
@@ -66,6 +70,10 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.AMBER_SANDSTONE_STAIRS.get());
         add(NTBlocks.AMBER_SANDSTONE_SLAB.get(), block -> createSlabItemTable(NTBlocks.AMBER_SANDSTONE_SLAB.get()));
         dropSelf(NTBlocks.AMBER_SANDSTONE_WALL.get());
+        dropSelf(NTBlocks.SMOOTH_AMBER_SANDSTONE.get());
+        dropSelf(NTBlocks.SMOOTH_AMBER_SANDSTONE_STAIRS.get());
+        add(NTBlocks.SMOOTH_AMBER_SANDSTONE_SLAB.get(), block -> createSlabItemTable(NTBlocks.SMOOTH_AMBER_SANDSTONE_SLAB.get()));
+        add(NTBlocks.CUT_AMBER_SANDSTONE_SLAB.get(), block -> createSlabItemTable(NTBlocks.CUT_AMBER_SANDSTONE_SLAB.get()));
 
         // White Sandstone Set
         dropSelf(NTBlocks.WHITE_SAND.get());
@@ -75,6 +83,10 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.WHITE_SANDSTONE_STAIRS.get());
         add(NTBlocks.WHITE_SANDSTONE_SLAB.get(), block -> createSlabItemTable(NTBlocks.WHITE_SANDSTONE_SLAB.get()));
         dropSelf(NTBlocks.WHITE_SANDSTONE_WALL.get());
+        dropSelf(NTBlocks.SMOOTH_WHITE_SANDSTONE.get());
+        dropSelf(NTBlocks.SMOOTH_WHITE_SANDSTONE_STAIRS.get());
+        add(NTBlocks.SMOOTH_WHITE_SANDSTONE_SLAB.get(), block -> createSlabItemTable(NTBlocks.SMOOTH_WHITE_SANDSTONE_SLAB.get()));
+        add(NTBlocks.CUT_WHITE_SANDSTONE_SLAB.get(), block -> createSlabItemTable(NTBlocks.CUT_WHITE_SANDSTONE_SLAB.get()));
 
         // New Blocks
         dropSelf(NTBlocks.SAFFRON_MOSS.get());
@@ -106,11 +118,14 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
                     rock.polished, rock.polishedStairs,
                     rock.bricks, rock.brickStairs, rock.brickWall,
                     rock.stairs, rock.wall, rock.chiseled, rock.pillar,
-                    rock.tiles, rock.tileStairs)) {
+                    rock.tiles, rock.tileStairs, rock.tileWall, rock.polishedWall,
+                    rock.crackedBricks, rock.crackedTiles,
+                    rock.mossyBricks, rock.mossyBrickStairs, rock.mossyBrickWall,
+                    rock.button, rock.pressurePlate, rock.polishedButton, rock.polishedPressurePlate)) {
                 dropSelf(block.get());
             }
             for (DeferredBlock<SlabBlock> slab : List.of(rock.slab, rock.cobbleSlab, rock.mossySlab,
-                    rock.polishedSlab, rock.brickSlab, rock.tileSlab)) {
+                    rock.polishedSlab, rock.brickSlab, rock.tileSlab, rock.mossyBrickSlab)) {
                 add(slab.get(), this::createSlabItemTable);
             }
         }
@@ -146,6 +161,12 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.GOLDEN_ASPEN_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.ASPEN.sapling.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        add(NTBlocks.FROSTED_SPRUCE_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.SPRUCE_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        add(NTBlocks.FRASER_FIR_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.SPRUCE_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        add(NTBlocks.RHODODENDRON_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.FLOWERING_AZALEA, NORMAL_LEAVES_SAPLING_CHANCES));
+        dropSelf(NTBlocks.BUNCHBERRY.get());
+        dropSelf(NTBlocks.LINGONBERRY.get());
+        dropSelf(NTBlocks.FLAME_AZALEA.get());
         dropSelf(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get());
         dropSelf(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
         dropSelf(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get());
@@ -194,6 +215,7 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.GLACIER_LILY.get());
         dropSelf(NTBlocks.FROSTBELL.get());
         dropSelf(NTBlocks.FROST_FERN.get());
+        dropSelf(NTBlocks.GLOWCAP.get());
         dropSelf(NTBlocks.BLUEBERRY_BUSH.get());
         add(NTBlocks.FROST_LUPINE.get(), block -> createDoublePlantWithSeedDrops(block, block));
         dropSelf(NTBlocks.CHANTERELLE.get());

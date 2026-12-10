@@ -1,0 +1,23 @@
+{
+  "feature": "novamterram:rhyolite_boulder",
+  "placement": [
+    {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 16
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

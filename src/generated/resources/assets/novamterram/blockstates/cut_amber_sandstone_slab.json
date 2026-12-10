@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/cut_amber_sandstone_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/cut_amber_sandstone"
+    },
+    "type=top": {
+      "model": "novamterram:block/cut_amber_sandstone_slab_top"
+    }
+  }
+}

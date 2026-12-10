@@ -2,6 +2,10 @@
   "feature": "novamterram:mirror_ice_patch",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
+    {
       "type": "minecraft:count",
       "count": 2
     },

@@ -2,8 +2,12 @@
   "feature": "novamterram:appalachian_bald_shrubs",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:rarity_filter",
-      "chance": 2
+      "chance": 1
     },
     {
       "type": "minecraft:in_square"
@@ -15,7 +19,7 @@
     {
       "type": "novamterram:height_filter",
       "at_or_above": true,
-      "y": 116
+      "y": 124
     },
     {
       "type": "minecraft:biome"

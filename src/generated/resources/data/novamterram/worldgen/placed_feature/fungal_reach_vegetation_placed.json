@@ -2,6 +2,10 @@
   "feature": "novamterram:fungal_reach_vegetation",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:noise_threshold_count",
       "above_noise": 5,
       "below_noise": 12,

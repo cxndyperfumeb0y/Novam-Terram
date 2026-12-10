@@ -44,20 +44,12 @@ public class NTBlockStateProvider extends BlockStateProvider {
         blockWithItem(NTBlocks.LIGNITE_END_ORE);
 
         // --- SANDSTONE SET (OLIVINE) ---
+        sandstoneFamily("white", NTBlocks.WHITE_SANDSTONE, NTBlocks.CUT_WHITE_SANDSTONE, NTBlocks.CHISELED_WHITE_SANDSTONE, NTBlocks.WHITE_SANDSTONE_STAIRS, NTBlocks.WHITE_SANDSTONE_SLAB, NTBlocks.WHITE_SANDSTONE_WALL);
+        smoothSandstone("white", NTBlocks.SMOOTH_WHITE_SANDSTONE, NTBlocks.SMOOTH_WHITE_SANDSTONE_STAIRS, NTBlocks.SMOOTH_WHITE_SANDSTONE_SLAB, NTBlocks.CUT_WHITE_SANDSTONE_SLAB);
+        sandstoneFamily("olivine", NTBlocks.OLIVINE_SANDSTONE, NTBlocks.CUT_OLIVINE_SANDSTONE, NTBlocks.CHISELED_OLIVINE_SANDSTONE, NTBlocks.OLIVINE_SANDSTONE_STAIRS, NTBlocks.OLIVINE_SANDSTONE_SLAB, NTBlocks.OLIVINE_SANDSTONE_WALL);
+        smoothSandstone("olivine", NTBlocks.SMOOTH_OLIVINE_SANDSTONE, NTBlocks.SMOOTH_OLIVINE_SANDSTONE_STAIRS, NTBlocks.SMOOTH_OLIVINE_SANDSTONE_SLAB, NTBlocks.CUT_OLIVINE_SANDSTONE_SLAB);
         blockWithItem(NTBlocks.OLIVINE_SAND);
-        blockWithItem(NTBlocks.OLIVINE_SANDSTONE);
-        blockWithItem(NTBlocks.CHISELED_OLIVINE_SANDSTONE);
-        blockWithItem(NTBlocks.CUT_OLIVINE_SANDSTONE);
-        stairsBlock(NTBlocks.OLIVINE_SANDSTONE_STAIRS.get(), blockTexture(NTBlocks.OLIVINE_SANDSTONE.get()));
-        slabBlock(NTBlocks.OLIVINE_SANDSTONE_SLAB.get(), blockTexture(NTBlocks.OLIVINE_SANDSTONE.get()), blockTexture(NTBlocks.OLIVINE_SANDSTONE.get()));
-        wallBlock(NTBlocks.OLIVINE_SANDSTONE_WALL.get(), blockTexture(NTBlocks.OLIVINE_SANDSTONE.get()));
         blockWithItem(NTBlocks.WHITE_SAND);
-        blockWithItem(NTBlocks.WHITE_SANDSTONE);
-        blockWithItem(NTBlocks.CHISELED_WHITE_SANDSTONE);
-        blockWithItem(NTBlocks.CUT_WHITE_SANDSTONE);
-        stairsBlock(NTBlocks.WHITE_SANDSTONE_STAIRS.get(), blockTexture(NTBlocks.WHITE_SANDSTONE.get()));
-        slabBlock(NTBlocks.WHITE_SANDSTONE_SLAB.get(), blockTexture(NTBlocks.WHITE_SANDSTONE.get()), blockTexture(NTBlocks.WHITE_SANDSTONE.get()));
-        wallBlock(NTBlocks.WHITE_SANDSTONE_WALL.get(), blockTexture(NTBlocks.WHITE_SANDSTONE.get()));
 
         blockItem(NTBlocks.WHITE_SANDSTONE_STAIRS);
         blockItem(NTBlocks.WHITE_SANDSTONE_SLAB);
@@ -65,13 +57,9 @@ public class NTBlockStateProvider extends BlockStateProvider {
         blockItem(NTBlocks.OLIVINE_SANDSTONE_SLAB);
 
         // --- SANDSTONE SET (AMBER) ---
+        sandstoneFamily("amber", NTBlocks.AMBER_SANDSTONE, NTBlocks.CUT_AMBER_SANDSTONE, NTBlocks.CHISELED_AMBER_SANDSTONE, NTBlocks.AMBER_SANDSTONE_STAIRS, NTBlocks.AMBER_SANDSTONE_SLAB, NTBlocks.AMBER_SANDSTONE_WALL);
+        smoothSandstone("amber", NTBlocks.SMOOTH_AMBER_SANDSTONE, NTBlocks.SMOOTH_AMBER_SANDSTONE_STAIRS, NTBlocks.SMOOTH_AMBER_SANDSTONE_SLAB, NTBlocks.CUT_AMBER_SANDSTONE_SLAB);
         blockWithItem(NTBlocks.AMBER_SAND);
-        blockWithItem(NTBlocks.AMBER_SANDSTONE);
-        blockWithItem(NTBlocks.CHISELED_AMBER_SANDSTONE);
-        blockWithItem(NTBlocks.CUT_AMBER_SANDSTONE);
-        stairsBlock(NTBlocks.AMBER_SANDSTONE_STAIRS.get(), blockTexture(NTBlocks.AMBER_SANDSTONE.get()));
-        slabBlock(NTBlocks.AMBER_SANDSTONE_SLAB.get(), blockTexture(NTBlocks.AMBER_SANDSTONE.get()), blockTexture(NTBlocks.AMBER_SANDSTONE.get()));
-        wallBlock(NTBlocks.AMBER_SANDSTONE_WALL.get(), blockTexture(NTBlocks.AMBER_SANDSTONE.get()));
 
         blockItem(NTBlocks.AMBER_SANDSTONE_STAIRS);
         blockItem(NTBlocks.AMBER_SANDSTONE_SLAB);
@@ -85,10 +73,20 @@ public class NTBlockStateProvider extends BlockStateProvider {
             stoneFamily(rock.rock, rock.stairs, rock.slab, rock.wall);
             stoneFamily(rock.cobble, rock.cobbleStairs, rock.cobbleSlab, rock.cobbleWall);
             stoneFamily(rock.mossyCobble, rock.mossyStairs, rock.mossySlab, rock.mossyWall);
-            stoneFamily(rock.polished, rock.polishedStairs, rock.polishedSlab, null);
+            stoneFamily(rock.polished, rock.polishedStairs, rock.polishedSlab, rock.polishedWall);
             stoneFamily(rock.bricks, rock.brickStairs, rock.brickSlab, rock.brickWall);
-            stoneFamily(rock.tiles, rock.tileStairs, rock.tileSlab, null);
+            stoneFamily(rock.tiles, rock.tileStairs, rock.tileSlab, rock.tileWall);
+            stoneFamily(rock.mossyBricks, rock.mossyBrickStairs, rock.mossyBrickSlab, rock.mossyBrickWall);
             blockWithItem(rock.chiseled);
+            blockWithItem(rock.crackedBricks);
+            blockWithItem(rock.crackedTiles);
+
+            buttonBlock(rock.button.get(), blockTexture(rock.rock.get()));
+            pressurePlateBlock(rock.pressurePlate.get(), blockTexture(rock.rock.get()));
+            buttonBlock(rock.polishedButton.get(), blockTexture(rock.polished.get()));
+            pressurePlateBlock(rock.polishedPressurePlate.get(), blockTexture(rock.polished.get()));
+            blockItem(rock.pressurePlate);
+            blockItem(rock.polishedPressurePlate);
 
             // Pillar: {name}_pillar.png is the side and {name}_pillar_top.png the ends
             logBlock(rock.pillar.get());
@@ -148,6 +146,12 @@ public class NTBlockStateProvider extends BlockStateProvider {
 
         leavesBlock(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
         leavesBlock(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
+        leavesBlock(NTBlocks.FROSTED_SPRUCE_LEAVES.get());
+        leavesBlock(NTBlocks.FRASER_FIR_LEAVES.get());
+        leavesBlock(NTBlocks.RHODODENDRON_LEAVES.get());
+        crossBlock(NTBlocks.BUNCHBERRY.get());
+        crossBlock(NTBlocks.LINGONBERRY.get());
+        crossBlock(NTBlocks.FLAME_AZALEA.get());
         saplingBlock(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
         leafCarpetBlock(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
 
@@ -190,6 +194,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
         hangingLichenBlock(NTBlocks.HANGING_BLUE_LICHEN.get());
         crossBlock(NTBlocks.FROSTBELL.get());
         crossBlock(NTBlocks.FROST_FERN.get());
+        crossBlock(NTBlocks.GLOWCAP.get());
         tallCrossBlock(NTBlocks.FROST_LUPINE.get());
         blueberryBush(NTBlocks.BLUEBERRY_BUSH.get());
         pomegranateShrub(NTBlocks.POMEGRANATE_SHRUB.get());
@@ -231,27 +236,44 @@ public class NTBlockStateProvider extends BlockStateProvider {
     }
 
     // --- NEW HELPERS ---
+    /** Smooth sandstone (the plain top texture on every side), its stairs and slab, and the cut sandstone slab. */
+    private void smoothSandstone(String type, DeferredBlock<Block> smooth, DeferredBlock<StairBlock> stairs,
+                                 DeferredBlock<SlabBlock> slab, DeferredBlock<SlabBlock> cutSlab) {
+        ResourceLocation top = modLoc("block/" + type + "_sandstone_top");
+        simpleBlockWithItem(smooth.get(), models().cubeAll("smooth_" + type + "_sandstone", top));
+        stairsBlock(stairs.get(), top);
+        slabBlock(slab.get(), modLoc("block/smooth_" + type + "_sandstone"), top);
+        slabBlock(cutSlab.get(), modLoc("block/cut_" + type + "_sandstone"), modLoc("block/cut_" + type + "_sandstone"), top, top);
+        blockItem(stairs);
+        blockItem(slab);
+        blockItem(cutSlab);
+    }
+
+    /** Sandstone works like vanilla: its own side, top and bottom faces, and cut and chiseled blocks that use the top face at both ends. */
+    private void sandstoneFamily(String type, DeferredBlock<Block> rock, DeferredBlock<Block> cut, DeferredBlock<Block> chiseled,
+                                 DeferredBlock<StairBlock> stairs, DeferredBlock<SlabBlock> slab, DeferredBlock<WallBlock> wall) {
+        ResourceLocation side = modLoc("block/" + type + "_sandstone");
+        ResourceLocation top = modLoc("block/" + type + "_sandstone_top");
+        ResourceLocation bottom = modLoc("block/" + type + "_sandstone_bottom");
+        simpleBlockWithItem(rock.get(), models().cubeBottomTop(type + "_sandstone", side, bottom, top));
+        simpleBlockWithItem(cut.get(), models().cubeBottomTop("cut_" + type + "_sandstone", modLoc("block/cut_" + type + "_sandstone"), top, top));
+        simpleBlockWithItem(chiseled.get(), models().cubeBottomTop("chiseled_" + type + "_sandstone", modLoc("block/chiseled_" + type + "_sandstone"), top, top));
+        stairsBlock(stairs.get(), side, bottom, top);
+        slabBlock(slab.get(), modLoc("block/" + type + "_sandstone"), side, bottom, top);
+        wallBlock(wall.get(), top);
+    }
+
     private void petrifiedCactusBlock(Block block) {
         String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
-
-        // 1. Define the block model with 3 distinct textures
-        ModelFile model = models().cubeBottomTop(name,
-                modLoc("block/" + name + "_side"),
-                modLoc("block/" + name + "_bottom"),
-                modLoc("block/" + name + "_top")
-        ).renderType("cutout");
-
-        // 2. Define a separate item model that also uses the cube shape
-        // This ensures your item in the inventory looks like a 3D block
-        ModelFile itemModel = models().cubeBottomTop(name + "_item",
-                modLoc("block/" + name + "_side"),
-                modLoc("block/" + name + "_bottom"),
-                modLoc("block/" + name + "_top")
-        );
-
-        // 3. Register the block and the custom item model
+        // The vanilla cactus model (inset sides with spiked faces), with our own textures
+        ModelFile model = models().withExistingParent(name, mcLoc("block/cactus"))
+                .texture("particle", modLoc("block/" + name + "_side"))
+                .texture("side", modLoc("block/" + name + "_side"))
+                .texture("top", modLoc("block/" + name + "_top"))
+                .texture("bottom", modLoc("block/" + name + "_bottom"))
+                .renderType("cutout");
         simpleBlock(block, model);
-        itemModels().getBuilder(name).parent(itemModel);
+        itemModels().withExistingParent(name, modLoc("block/" + name));
     }
 
     private void tallCrossBlock(Block block) {

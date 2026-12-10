@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "novamterram:shale"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:shale_button"
+  }
+}

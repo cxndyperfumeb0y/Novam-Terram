@@ -155,6 +155,9 @@ public class NTSurfaceRules {
 
     public static RuleSource makeRules() {
         // Only paint the real surface, so none of this shows up in caves or the deep layers
+        if (!net.candyperfumeboy.novamterram.Config.ENABLE_BIOME_ROCKS.get()) {
+            return when(SurfaceRules.abovePreliminarySurface(), biomeRules());
+        }
         return sequence(
                 when(SurfaceRules.abovePreliminarySurface(), biomeRules()),
                 // ...except the rock biomes, whose stone is their own rock all the way down to the deepslate
@@ -196,6 +199,14 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.AMBER_SANDS,    when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 forBiome(NTBiomes.GALLERY_FOREST, when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 forBiome(NTBiomes.MYRTLE_FIELDS,  when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
+                // chalk: the pale downland under the bluebell woods
+                forBiome(NTBiomes.BLUEBELL_WOODS, when(aboveDeepslate, rock(NTBlocks.CHALK))),
+                // shale: dark, soft, water-laid rock under the steaming rainforest
+                forBiome(NTBiomes.RAINFOREST,     when(aboveDeepslate, rock(NTBlocks.SHALE))),
+                // soapstone: pale, soft stone under the frozen mire
+                forBiome(NTBiomes.MIRROR_MIRE,    when(aboveDeepslate, rock(NTBlocks.SOAPSTONE))),
+                // rhyolite: the old volcanic hills behind the California coast
+                forBiome(NTBiomes.COASTAL_CHAPARRAL, when(aboveDeepslate, rock(NTBlocks.RHYOLITE))),
 
                 // Vanilla biomes get the three rocks of the everyday landscape, in broad patches. These start
                 // below the surface layers, so the grass, dirt and sand on top stay as they are.
@@ -211,15 +222,47 @@ public class NTSurfaceRules {
                 forBiome(Biomes.SNOWY_TAIGA,      vanillaRock(NTBlocks.SOAPSTONE)),
                 forBiome(Biomes.TAIGA,            vanillaRock(NTBlocks.SOAPSTONE)),
                 forBiome(Biomes.GROVE,            vanillaRock(NTBlocks.SOAPSTONE)),
-                forBiome(Biomes.ICE_SPIKES,       vanillaRock(NTBlocks.SOAPSTONE)));
+                forBiome(Biomes.ICE_SPIKES,       vanillaRock(NTBlocks.SOAPSTONE)),
+
+                // Vanilla biomes with a strong rock identity get it everywhere below the surface layers (not in patches)
+                forBiome(Biomes.STONY_PEAKS,      vanillaRockWhole(NTBlocks.GNEISS)),
+                forBiome(Biomes.JAGGED_PEAKS,     vanillaRockWhole(NTBlocks.GNEISS)),
+                forBiome(Biomes.FROZEN_PEAKS,     vanillaRockWhole(NTBlocks.GNEISS)),
+                forBiome(Biomes.WINDSWEPT_HILLS,  vanillaRockWhole(NTBlocks.GNEISS)),
+                forBiome(Biomes.WINDSWEPT_FOREST, vanillaRockWhole(NTBlocks.GNEISS)),
+                forBiome(Biomes.WINDSWEPT_GRAVELLY_HILLS, vanillaRockWhole(NTBlocks.GNEISS)),
+                forBiome(Biomes.JUNGLE,           vanillaRockWhole(NTBlocks.LIMESTONE)),
+                forBiome(Biomes.SPARSE_JUNGLE,    vanillaRockWhole(NTBlocks.LIMESTONE)),
+                forBiome(Biomes.BAMBOO_JUNGLE,    vanillaRockWhole(NTBlocks.LIMESTONE)),
+                forBiome(Biomes.SAVANNA,          vanillaRockWhole(NTBlocks.TRAVERTINE)),
+                forBiome(Biomes.SAVANNA_PLATEAU,  vanillaRockWhole(NTBlocks.TRAVERTINE)),
+                forBiome(Biomes.WINDSWEPT_SAVANNA, vanillaRockWhole(NTBlocks.TRAVERTINE)),
+                forBiome(Biomes.CHERRY_GROVE,     vanillaRockWhole(NTBlocks.MARBLE)));
     }
+
+    /** A condition that is never true: used to switch a rule off without removing it from the list. */
+    private static final ConditionSource NEVER = SurfaceRules.not(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(-100000), 0));
 
     /** About half the ground below the surface layers (never the layers themselves), down to the deepslate. */
     private static RuleSource vanillaRock(net.candyperfumeboy.novamterram.block.NTRockSet set) {
+        if (!net.candyperfumeboy.novamterram.Config.ENABLE_VANILLA_BIOME_ROCKS.get()) {
+            return when(NEVER, rock(set));
+        }
         return when(SurfaceRules.not(SurfaceRules.abovePreliminarySurface()),
                 when(SurfaceRules.not(SurfaceRules.verticalGradient("novamterram_deep_rock_vanilla",
                                 VerticalAnchor.absolute(0), VerticalAnchor.absolute(8))),
                         when(noise(Noises.SURFACE, 0.0), rock(set))));
+    }
+
+    /** All of the ground below the surface layers, down to the deepslate. */
+    private static RuleSource vanillaRockWhole(net.candyperfumeboy.novamterram.block.NTRockSet set) {
+        if (!net.candyperfumeboy.novamterram.Config.ENABLE_VANILLA_BIOME_ROCKS.get()) {
+            return when(NEVER, rock(set));
+        }
+        return when(SurfaceRules.not(SurfaceRules.abovePreliminarySurface()),
+                when(SurfaceRules.not(SurfaceRules.verticalGradient("novamterram_deep_rock_vanilla_whole",
+                                VerticalAnchor.absolute(0), VerticalAnchor.absolute(8))),
+                        rock(set)));
     }
 
     private static RuleSource biomeRules() {
@@ -304,6 +347,10 @@ public class NTSurfaceRules {
                                                 when(noise(Noises.PATCH, 0.1), ANDESITE),
                                                 rock(NTBlocks.RHYOLITE))),
                                         forBiome(NTBiomes.AUTUMNAL_TAIGA, sequence(when(noise(Noises.GRAVEL, 0.25), rock(NTBlocks.SLATE)), ANDESITE)),
+                                        forBiome(NTBiomes.BLUEBELL_WOODS, rock(NTBlocks.CHALK)),
+                                        forBiome(NTBiomes.RAINFOREST, rock(NTBlocks.SHALE)),
+                                        forBiome(NTBiomes.MIRROR_MIRE, rock(NTBlocks.SOAPSTONE)),
+                                        forBiome(NTBiomes.COASTAL_CHAPARRAL, rock(NTBlocks.RHYOLITE)),
                                         // Every other Novam Terram biome. (This used to be a bare STONE, which also
                                         // turned steep ground in vanilla biomes to stone.)
                                         when(anyNovamTerramBiome(), STONE)))));
@@ -348,10 +395,11 @@ public class NTSurfaceRules {
     private static RuleSource adirondackHighlands() {
         return landSurface(sequence(
                 when(atOrAbove(160), sequence(when(noise(Noises.POWDER_SNOW, 0.3), SNOW_BLOCK), rock(NTBlocks.GNEISS))),
-                when(atOrAbove(125), when(noise(Noises.SURFACE, 0.25), sequence(      // bald, glaciated summits
-                        when(noise(Noises.GRAVEL, 0.3), GRAVEL),
+                when(atOrAbove(108), when(noise(Noises.SURFACE, 0.2), sequence(      // bare, glacier-scoured granite and gravel
+                        when(noise(Noises.GRAVEL, 0.25), GRAVEL),
+                        when(noise(Noises.PATCH, 0.1), block(Blocks.GRANITE)),
                         rock(NTBlocks.GNEISS)))),
-                when(noise(Noises.PATCH, 0.6), MOSS_BLOCK),
+                when(noise(Noises.PATCH, 0.5), MOSS_BLOCK),
                 when(noise(Noises.PATCH, 0.3, 0.6), PODZOL),
                 GRASS), DIRT);
     }
@@ -362,7 +410,10 @@ public class NTSurfaceRules {
                 when(atOrAbove(140), when(noise(Noises.SURFACE, 0.3), sequence(     // grassy balds and stony crests
                         when(noise(Noises.GRAVEL, 0.3), GRAVEL),
                         COARSE_DIRT))),
-                when(atOrAbove(NTPlacedFeatures.APPALACHIAN_TREELINE), GRASS),         // the grassy heath balds above the tree line
+                when(atOrAbove(NTPlacedFeatures.APPALACHIAN_TREELINE), sequence(       // the heath balds above the tree line: lush, mossy meadow
+                        when(noise(Noises.PATCH, 0.3), MOSS_BLOCK),
+                        GRASS)),
+                when(atOrAbove(NTPlacedFeatures.APPALACHIAN_FIR_LINE), when(noise(Noises.PATCH, 0.0), PODZOL)),   // dark needle-litter under the spruce-fir belt
                 when(noise(Noises.PATCH, 0.62), MOSS_BLOCK),                          // mossy hollows
                 when(noise(Noises.PATCH, 0.3, 0.6), PODZOL),                          // leaf litter under the hardwoods
                 GRASS), DIRT);

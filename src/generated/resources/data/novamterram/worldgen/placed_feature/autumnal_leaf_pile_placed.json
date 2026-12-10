@@ -2,6 +2,10 @@
   "feature": "novamterram:autumnal_leaf_pile",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:count",
       "count": 8
     },

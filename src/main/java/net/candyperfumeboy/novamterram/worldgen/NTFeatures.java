@@ -1,8 +1,8 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
+import net.candyperfumeboy.novamterram.worldgen.biome.surface.HeightFilter;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.*;
-import net.candyperfumeboy.novamterram.worldgen.biome.surface.HeightFilter;
 import net.candyperfumeboy.novamterram.worldgen.tree.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -44,6 +44,15 @@ public class NTFeatures {
 
     public static final DeferredHolder<Feature<?>, WisteriaTree> WISTERIA_TREE =
             FEATURES.register("wisteria_tree", () -> new WisteriaTree(HandTreeConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, FrostSpruceTree> FROST_SPRUCE_TREE =
+            FEATURES.register("frost_spruce_tree", () -> new FrostSpruceTree(HandTreeConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, FraserFirTree> FRASER_FIR_TREE =
+            FEATURES.register("fraser_fir_tree", () -> new FraserFirTree(HandTreeConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, KrummholzBirch> KRUMMHOLZ_BIRCH =
+            FEATURES.register("krummholz_birch", () -> new KrummholzBirch(HandTreeConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, RhododendronThicket> RHODODENDRON_THICKET =
+            FEATURES.register("rhododendron_thicket", () -> new RhododendronThicket(HandTreeConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, MyrtleTree> MYRTLE_TREE =
             FEATURES.register("myrtle_tree", () -> new MyrtleTree(HandTreeConfiguration.CODEC));
@@ -97,6 +106,9 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, ForestDetails.Stream> FOREST_STREAM =
             FEATURES.register("forest_stream", () -> new ForestDetails.Stream(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, SealedPool> SEALED_POOL =
+            FEATURES.register("sealed_pool", () -> new SealedPool(net.minecraft.world.level.levelgen.feature.configurations.DeltaFeatureConfiguration.CODEC));
+
     public static final DeferredHolder<Feature<?>, OzarkFeatures.Sinkhole> OZARK_SINKHOLE =
             FEATURES.register("ozark_sinkhole", () -> new OzarkFeatures.Sinkhole(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, OzarkFeatures.Outcrop> OZARK_OUTCROP =
@@ -115,6 +127,13 @@ public class NTFeatures {
             FEATURES.register("autumnal_stump", () -> new OzarkForestFloor.Stump(NoneFeatureConfiguration.CODEC, true));
     public static final DeferredHolder<Feature<?>, AutumnalFeatures.Tarn> AUTUMNAL_TARN =
             FEATURES.register("autumnal_tarn", () -> new AutumnalFeatures.Tarn(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, AutumnalFeatures.Tarn> BOREAL_TARN =
+            FEATURES.register("boreal_tarn", () -> new AutumnalFeatures.Tarn(NoneFeatureConfiguration.CODEC, true));
+    public static final DeferredHolder<Feature<?>, HighlandFeatures.Erratic> GLACIAL_ERRATIC =
+            FEATURES.register("glacial_erratic", () -> new HighlandFeatures.Erratic(NoneFeatureConfiguration.CODEC, true));
+    public static final DeferredHolder<Feature<?>, HighlandFeatures.Erratic> MOSSY_ERRATIC =
+            FEATURES.register("mossy_erratic", () -> new HighlandFeatures.Erratic(NoneFeatureConfiguration.CODEC, false));
 
     public static final DeferredHolder<Feature<?>, SaffronFeatures.Oasis> SAFFRON_OASIS =
             FEATURES.register("saffron_oasis", () -> new SaffronFeatures.Oasis(NoneFeatureConfiguration.CODEC));
@@ -137,6 +156,9 @@ public class NTFeatures {
 
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<HeightFilter>> HEIGHT_FILTER =
             PLACEMENT_TYPES.register("height_filter", () -> () -> HeightFilter.CODEC);
+
+    public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<ConfigGate>> CONFIG_GATE =
+            PLACEMENT_TYPES.register("config_gate", () -> () -> ConfigGate.CODEC);
 
     public static void register(IEventBus eventBus) {
         FEATURES.register(eventBus);

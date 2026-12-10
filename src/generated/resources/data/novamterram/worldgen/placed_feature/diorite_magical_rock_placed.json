@@ -2,6 +2,10 @@
   "feature": "novamterram:diorite_magical_rock",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 12
     },

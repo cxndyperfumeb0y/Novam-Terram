@@ -14,7 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.material.Fluids;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The limestone country of the Ozarks: sinkholes, rock outcrops and clear springs.
@@ -82,6 +83,8 @@ public final class OzarkFeatures {
             boolean pool = random.nextFloat() < 0.5F;
             int poolRadius = Math.max(1, radius / 2 - 1);
             boolean any = false;
+            List<BlockPos> poolWater = new ArrayList<>();
+            List<BlockPos> dugTops = new ArrayList<>();
 
             // Leave trees alone: no sinkhole where a trunk stands in or beside the hole (it would be left floating)
             for (int dx = -radius - 2; dx <= radius + 2; dx++) {
@@ -118,6 +121,7 @@ public final class OzarkFeatures {
                         put(level, new BlockPos(top.getX(), y, top.getZ()), Blocks.AIR.defaultBlockState());
                     }
                     clearPlantsFrom(level, top.above());
+                    dugTops.add(top);
                     // the floor of this column, and the face that shows to the side
                     BlockPos floor = new BlockPos(top.getX(), bottomY, top.getZ());
                     boolean wet = pool && d <= poolRadius;
@@ -125,11 +129,27 @@ public final class OzarkFeatures {
                     if (wet) {
                         BlockPos water = floor.above();
                         put(level, water, Blocks.WATER.defaultBlockState());
-                        level.scheduleTick(water, Fluids.WATER, 0);
+                        poolWater.add(water);
                     } else if (random.nextFloat() < 0.25F) {
                         put(level, floor.above(), random.nextBoolean() ? Blocks.MOSS_CARPET.defaultBlockState() : Blocks.FERN.defaultBlockState());
                     }
                     any = true;
+                }
+            }
+            // Wall in the pool so the water cannot spill sideways across the floor of the hole
+            FeatureUtil.sealWater(level, poolWater, Blocks.STONE.defaultBlockState());
+            // Strip any canopy that was hanging over the hole, so no leaves or branches are left floating
+            for (BlockPos top : dugTops) {
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        for (int y = top.getY() + 1; y <= top.getY() + 24; y++) {
+                            BlockPos q = new BlockPos(top.getX() + dx, y, top.getZ() + dz);
+                            BlockState st = level.getBlockState(q);
+                            if (st.is(BlockTags.LEAVES) || st.is(BlockTags.LOGS) || st.is(Blocks.VINE)) {
+                                level.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
+                            }
+                        }
+                    }
                 }
             }
             return any;
@@ -184,48 +204,24 @@ public final class OzarkFeatures {
                     }
                 }
             }
-            // The waterfall: a small basin of two spring blocks on the top of the bluff, walled in with rock except on
-            // one side, where the water spills over the edge and runs down the face into a pool at the foot.
+            // A small spring basin on top of the bluff: two blocks of water walled in all round with rock,
+            // so it can never spill down the face or spread across the ground.
             if (falls && topRock != null) {
-                Direction spill = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+                Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(random);
                 BlockPos basin = topRock.above();
-                BlockPos back = basin.relative(spill.getOpposite());
-                BlockPos lip = basin.relative(spill);
-                boolean twoCells = !level.getBlockState(back.below()).isAir();
-                BlockPos[] water = twoCells ? new BlockPos[] {basin, back} : new BlockPos[] {basin};
-
-                // the rim round the basin (every open side but the spill side), and the two sides of the lip
-                for (BlockPos w : water) {
-                    for (Direction d : Direction.Plane.HORIZONTAL) {
-                        BlockPos n = w.relative(d);
-                        if (n.equals(lip) || n.equals(basin) || n.equals(back)) continue;
-                        clearPlantsFrom(level, n);
-                        put(level, n, limestone(random, false));
-                    }
-                }
-                for (Direction d : Direction.Plane.HORIZONTAL) {
-                    if (d.getAxis() == spill.getAxis()) continue;
-                    clearPlantsFrom(level, lip.relative(d));
-                    put(level, lip.relative(d), limestone(random, false));
-                }
-                clearPlantsFrom(level, lip);
+                BlockPos back = basin.relative(side.getOpposite());
+                boolean twoCells = !level.getBlockState(back.below()).isAir() && FeatureUtil.canReplace(level.getBlockState(back));
+                List<BlockPos> water = new ArrayList<>();
+                water.add(basin);
+                if (twoCells) water.add(back);
                 for (BlockPos w : water) {
                     clearPlantsFrom(level, w);
                     put(level, w, Blocks.WATER.defaultBlockState());
-                    level.scheduleTick(w, Fluids.WATER, 0);
                 }
-
-                // the pool where the water lands: two blocks sunk into the ground in front of the bluff
-                int out = (int) Math.ceil(base) + 2;
-                BlockPos land = ground(level, topRock.getX() + spill.getStepX() * out, topRock.getZ() + spill.getStepZ() * out);
-                if (land != null && level.getFluidState(land.above()).isEmpty()) {
-                    for (BlockPos pool : new BlockPos[] {land, land.relative(spill.getClockWise())}) {
-                        BlockPos g = ground(level, pool.getX(), pool.getZ());
-                        if (g == null || Math.abs(g.getY() - land.getY()) > 0) continue;
-                        clearPlantsFrom(level, g.above());
-                        put(level, g, Blocks.WATER.defaultBlockState());
-                        level.scheduleTick(g, Fluids.WATER, 0);
-                    }
+                // every open side gets a rock wall; anything under the water is plugged
+                FeatureUtil.sealWater(level, water, limestone(random, false));
+                for (BlockPos w : water) {
+                    clearPlantsFrom(level, w.above());
                 }
             }
             return any;
@@ -257,6 +253,7 @@ public final class OzarkFeatures {
                     if (g == null || Math.abs(g.getY() - y) > 0 || !level.getFluidState(g.above()).isEmpty()) return false;
                 }
             }
+            List<BlockPos> springWater = new ArrayList<>();
             for (int dx = -radius - 1; dx <= radius + 1; dx++) {
                 for (int dz = -radius - 1; dz <= radius + 1; dz++) {
                     double d = Math.sqrt(dx * dx + dz * dz) + (random.nextDouble() - 0.5) * 0.6;
@@ -264,7 +261,7 @@ public final class OzarkFeatures {
                     if (d <= radius) {
                         put(level, p.below(), Blocks.GRAVEL.defaultBlockState());
                         put(level, p, Blocks.WATER.defaultBlockState());
-                        level.scheduleTick(p, Fluids.WATER, 0);
+                        springWater.add(p);
                         if (random.nextFloat() < 0.35F && level.isEmptyBlock(p.above())) {
                             put(level, p.above(), Blocks.LILY_PAD.defaultBlockState());
                         }
@@ -273,6 +270,7 @@ public final class OzarkFeatures {
                     }
                 }
             }
+            FeatureUtil.sealWater(level, springWater, Blocks.STONE.defaultBlockState());
             return true;
         }
     }

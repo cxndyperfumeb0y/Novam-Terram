@@ -2,6 +2,10 @@
   "feature": "novamterram:fungal_canopy_tree",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:count",
       "count": 5
     },

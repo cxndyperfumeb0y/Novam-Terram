@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "novamterram:limestone"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:limestone_button"
+  }
+}

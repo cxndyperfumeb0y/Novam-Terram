@@ -1,8 +1,9 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/cactus",
   "render_type": "minecraft:cutout",
   "textures": {
     "bottom": "novamterram:block/petrified_cactus_bottom",
+    "particle": "novamterram:block/petrified_cactus_side",
     "side": "novamterram:block/petrified_cactus_side",
     "top": "novamterram:block/petrified_cactus_top"
   }

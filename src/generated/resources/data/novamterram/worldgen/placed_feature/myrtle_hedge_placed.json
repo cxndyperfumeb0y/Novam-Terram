@@ -2,6 +2,10 @@
   "feature": "novamterram:myrtle_hedge",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 3
     },

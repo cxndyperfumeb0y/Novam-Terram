@@ -29,6 +29,7 @@
     ],
     [
       "minecraft:amethyst_geode",
+      "novamterram:chalk_boulder_placed",
       "novamterram:bluebell_boulder_placed",
       "novamterram:bluebell_pond_placed",
       "novamterram:bluebell_ruin_placed"

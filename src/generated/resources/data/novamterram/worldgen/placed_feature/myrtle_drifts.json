@@ -2,6 +2,10 @@
   "feature": "novamterram:myrtle_drift_flowers",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "plants"
+    },
+    {
       "type": "minecraft:count",
       "count": 2
     },

@@ -92,6 +92,18 @@ public class NTCreativeModTabs {
                             output.accept(rock.brickSlab.get());
                             output.accept(rock.brickWall.get());
                             output.accept(rock.chiseled.get());
+                            output.accept(rock.polishedWall.get());
+                            output.accept(rock.tileWall.get());
+                            output.accept(rock.crackedBricks.get());
+                            output.accept(rock.crackedTiles.get());
+                            output.accept(rock.mossyBricks.get());
+                            output.accept(rock.mossyBrickStairs.get());
+                            output.accept(rock.mossyBrickSlab.get());
+                            output.accept(rock.mossyBrickWall.get());
+                            output.accept(rock.button.get());
+                            output.accept(rock.pressurePlate.get());
+                            output.accept(rock.polishedButton.get());
+                            output.accept(rock.polishedPressurePlate.get());
                         }
                         NTBlocks.HOST_ORES.forEach(ore -> output.accept(ore.get()));
                         NTBlocks.DEEPSLATE_GEM_ORES.forEach(ore -> output.accept(ore.get()));
@@ -108,6 +120,10 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.OLIVINE_SANDSTONE_STAIRS.get());
                         output.accept(NTBlocks.OLIVINE_SANDSTONE_SLAB.get());
                         output.accept(NTBlocks.OLIVINE_SANDSTONE_WALL.get());
+                        output.accept(NTBlocks.SMOOTH_OLIVINE_SANDSTONE.get());
+                        output.accept(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_STAIRS.get());
+                        output.accept(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_SLAB.get());
+                        output.accept(NTBlocks.CUT_OLIVINE_SANDSTONE_SLAB.get());
 
                         // Amber Set
                         output.accept(NTBlocks.AMBER_SAND.get());
@@ -117,6 +133,10 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.AMBER_SANDSTONE_STAIRS.get());
                         output.accept(NTBlocks.AMBER_SANDSTONE_SLAB.get());
                         output.accept(NTBlocks.AMBER_SANDSTONE_WALL.get());
+                        output.accept(NTBlocks.SMOOTH_AMBER_SANDSTONE.get());
+                        output.accept(NTBlocks.SMOOTH_AMBER_SANDSTONE_STAIRS.get());
+                        output.accept(NTBlocks.SMOOTH_AMBER_SANDSTONE_SLAB.get());
+                        output.accept(NTBlocks.CUT_AMBER_SANDSTONE_SLAB.get());
                         output.accept(NTBlocks.PETRIFIED_CACTUS.get());
 
                         // White Sand/Sandstone Set
@@ -127,6 +147,10 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.WHITE_SANDSTONE_STAIRS.get());
                         output.accept(NTBlocks.WHITE_SANDSTONE_SLAB.get());
                         output.accept(NTBlocks.WHITE_SANDSTONE_WALL.get());
+                        output.accept(NTBlocks.SMOOTH_WHITE_SANDSTONE.get());
+                        output.accept(NTBlocks.SMOOTH_WHITE_SANDSTONE_STAIRS.get());
+                        output.accept(NTBlocks.SMOOTH_WHITE_SANDSTONE_SLAB.get());
+                        output.accept(NTBlocks.CUT_WHITE_SANDSTONE_SLAB.get());
 
                         // --- WOOD SETS ---
                         for (NTWoodSet wood : NTBlocks.WOOD_SETS) {
@@ -174,6 +198,12 @@ public class NTCreativeModTabs {
 
                         output.accept(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
                         output.accept(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
+                        output.accept(NTBlocks.FROSTED_SPRUCE_LEAVES.get());
+                        output.accept(NTBlocks.FRASER_FIR_LEAVES.get());
+                        output.accept(NTBlocks.RHODODENDRON_LEAVES.get());
+                        output.accept(NTBlocks.BUNCHBERRY.get());
+                        output.accept(NTBlocks.LINGONBERRY.get());
+                        output.accept(NTBlocks.FLAME_AZALEA.get());
                         output.accept(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
                         output.accept(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get());
 
@@ -218,6 +248,7 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.GLACIER_LILY.get());
                         output.accept(NTBlocks.FROSTBELL.get());
                         output.accept(NTBlocks.FROST_FERN.get());
+                        output.accept(NTBlocks.GLOWCAP.get());
                         output.accept(NTBlocks.FROST_LUPINE.get());
                         output.accept(NTBlocks.BLUEBERRY_BUSH.get());
                         output.accept(NTItems.BLUEBERRY.get());

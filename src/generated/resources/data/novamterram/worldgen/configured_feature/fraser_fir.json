@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:fraser_fir_tree",
+  "config": {
+    "base_height": 11,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:fraser_fir_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "minecraft:spruce_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 2.6
+  }
+}

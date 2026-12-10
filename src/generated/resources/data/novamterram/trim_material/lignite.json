@@ -1,0 +1,9 @@
+{
+  "asset_name": "nt_lignite",
+  "description": {
+    "color": "#6A4A3A",
+    "translate": "trim_material.novamterram.lignite"
+  },
+  "ingredient": "novamterram:lignite_coal",
+  "item_model_index": 0.86
+}

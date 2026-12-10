@@ -2,6 +2,10 @@
   "feature": "novamterram:hickory_tree",
   "placement": [
     {
+      "type": "novamterram:config_gate",
+      "group": "trees"
+    },
+    {
       "type": "minecraft:count",
       "count": {
         "type": "minecraft:weighted_list",
@@ -159,7 +163,7 @@
     {
       "type": "novamterram:height_filter",
       "at_or_above": false,
-      "y": 116
+      "y": 100
     },
     {
       "type": "minecraft:biome"
