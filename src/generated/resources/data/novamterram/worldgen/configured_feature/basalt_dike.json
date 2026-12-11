@@ -1,0 +1,8 @@
+{
+  "type": "novamterram:dike",
+  "config": {
+    "state": {
+      "Name": "minecraft:smooth_basalt"
+    }
+  }
+}

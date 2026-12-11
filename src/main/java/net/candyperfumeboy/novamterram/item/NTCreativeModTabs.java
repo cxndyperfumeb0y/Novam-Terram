@@ -42,9 +42,8 @@ public class NTCreativeModTabs {
                         gem(output, "jadeite", NTItems.JADEITE.get(), NTItems.RAW_JADEITE.get(), NTBlocks.JADEITE_BLOCK.get());
                         gem(output, "rhodochrosite", NTItems.RHODOCHROSITE.get(), NTItems.RAW_RHODOCHROSITE.get(), NTBlocks.RHODOCHROSITE_BLOCK.get());
                         for (var gem : NTBlocks.GEMS) {
-                            gem(output, gem.name, gem.cut.get(), gem.raw.get(), gem.block.get());
+                            gem(output, gem.name, gem.cut.get(), gem.raw.get(), null);
                         }
-                        output.accept(NTBlocks.PEGMATITE.get());
 
                         output.accept(NTItems.LIGNITE_COAL.get());
                         output.accept(NTBlocks.LIGNITE_BLOCK.get());
@@ -271,8 +270,6 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.CARDINAL_FLOWER.get());
                         output.accept(NTBlocks.BLUEBELL.get());
                         output.accept(NTBlocks.PURPLE_BLUEBELL.get());
-                        output.accept(NTBlocks.BLUEBELL_CLUSTER.get());
-                        output.accept(NTBlocks.PURPLE_BLUEBELL_CLUSTER.get());
 
                         // --- MOB DROPS & SPAWN EGGS ---
                         output.accept(NTItems.BEAR_CLAW.get());
@@ -301,7 +298,9 @@ public class NTCreativeModTabs {
     private static void gem(CreativeModeTab.Output output, String name, Item cut, Item raw, Block block) {
         output.accept(cut);
         output.accept(raw);
-        output.accept(block);
+        if (block != null) {
+            output.accept(block);
+        }
         for (var entry : NTBlocks.BLOCKS.getEntries()) {
             String path = entry.getId().getPath();
             if (path.equals(name + "_ore") || path.endsWith("_" + name + "_ore")) {

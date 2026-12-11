@@ -2,7 +2,6 @@ package net.candyperfumeboy.novamterram.block;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.custom.AuraBlock;
-import net.candyperfumeboy.novamterram.block.custom.BluebellClusterBlock;
 import net.candyperfumeboy.novamterram.block.custom.OliveHangingBlock;
 import net.candyperfumeboy.novamterram.item.NTItems;
 import net.candyperfumeboy.novamterram.worldgen.tree.NTTreeGrowers;
@@ -70,24 +69,17 @@ public class NTBlocks {
     public static final List<NTRockSet> ROCK_SETS = List.of(MARBLE, LIMESTONE, SLATE, SERPENTINITE, RHYOLITE, GNEISS, TRAVERTINE,
             CHALK, SHALE, SOAPSTONE);
 
-    /** Pegmatite: coarse pink-white granite that forms in veins, and where the rarer crystals grow. */
-    public static final DeferredBlock<Block> PEGMATITE = registerBlock("pegmatite", () -> new Block(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.TERRACOTTA_PINK).strength(2.4f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
-
     // THE NEWER GEMS (see NTGem): the hosts say which rock each one forms in.
     public static final NTGem PERIDOT = new NTGem("peridot", 0xB5D84A, "serpentinite", "rhyolite");
     public static final NTGem GARNET = new NTGem("garnet", 0xC0283A, "gneiss", "slate");
-    public static final NTGem TOURMALINE = new NTGem("tourmaline", 0xD8508C, "pegmatite", "rhyolite");
-    public static final NTGem MOONSTONE = new NTGem("moonstone", 0xDDE3F5, "pegmatite", "marble");
+    public static final NTGem TOURMALINE = new NTGem("tourmaline", 0xD8508C, "rhyolite");
+    public static final NTGem MOONSTONE = new NTGem("moonstone", 0xDDE3F5, "marble");
     public static final NTGem TURQUOISE = new NTGem("turquoise", 0x48D6B8, "limestone", "travertine");
-    public static final NTGem FLUORITE = new NTGem("fluorite", 0x86D8AA, "pegmatite", "travertine");
+    public static final NTGem FLUORITE = new NTGem("fluorite", 0x86D8AA, "travertine");
     public static final List<NTGem> GEMS = List.of(PERIDOT, GARNET, TOURMALINE, MOONSTONE, TURQUOISE, FLUORITE);
 
-    /** The rock block a host name stands for ("gneiss", "pegmatite", ...). */
+    /** The rock block a host name stands for ("gneiss", "slate", ...). */
     public static Block hostBlock(String host) {
-        if (host.equals("pegmatite")) {
-            return PEGMATITE.get();
-        }
         for (NTRockSet rock : ROCK_SETS) {
             if (rock.name.equals(host)) {
                 return rock.rock.get();
@@ -236,8 +228,6 @@ public class NTBlocks {
                     BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
     public static final DeferredBlock<Block> BLUEBELL = flower("bluebell", MobEffects.NIGHT_VISION, Blocks.CORNFLOWER);
     public static final DeferredBlock<Block> PURPLE_BLUEBELL = flower("purple_bluebell", MobEffects.NIGHT_VISION, Blocks.CORNFLOWER);
-    public static final DeferredBlock<Block> BLUEBELL_CLUSTER = bluebellCluster("bluebell_cluster", MapColor.COLOR_BLUE);
-    public static final DeferredBlock<Block> PURPLE_BLUEBELL_CLUSTER = bluebellCluster("purple_bluebell_cluster", MapColor.COLOR_PURPLE);
 
 
     // ==========================================
@@ -433,9 +423,6 @@ public class NTBlocks {
         return registerBlock(name, () -> new CarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_CARPET).mapColor(color).noOcclusion()));
     }
 
-    private static DeferredBlock<Block> bluebellCluster(String name, MapColor color) {
-        return registerBlock(name, () -> new BluebellClusterBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS).mapColor(color)));
-    }
 
     private static DeferredBlock<Block> flower(String name, Holder<MobEffect> stewEffect, Block copyFrom) {
         return registerBlock(name, () -> new FlowerBlock(stewEffect, 5,

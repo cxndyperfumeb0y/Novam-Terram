@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "novamterram:basalt_dike_placed",
+  "step": "underground_ores"
+}

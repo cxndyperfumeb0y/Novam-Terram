@@ -147,6 +147,20 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, BluebellWoods.Ruin> BLUEBELL_RUIN =
             FEATURES.register("bluebell_ruin", () -> new BluebellWoods.Ruin(NoneFeatureConfiguration.CODEC));
 
+    // Limestone country underground and rock shapes (see CaveFeatures)
+    public static final DeferredHolder<Feature<?>, CaveFeatures.Formations> CAVE_FORMATIONS =
+            FEATURES.register("cave_formations", () -> new CaveFeatures.Formations(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, CaveFeatures.Flowstone> FLOWSTONE =
+            FEATURES.register("flowstone", () -> new CaveFeatures.Flowstone(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, CaveFeatures.Terraces> TRAVERTINE_TERRACES =
+            FEATURES.register("travertine_terraces", () -> new CaveFeatures.Terraces(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, CaveFeatures.NaturalBridge> NATURAL_BRIDGE =
+            FEATURES.register("natural_bridge", () -> new CaveFeatures.NaturalBridge(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, CaveFeatures.ContactMarble> CONTACT_MARBLE =
+            FEATURES.register("contact_marble", () -> new CaveFeatures.ContactMarble(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, CaveFeatures.Dike> DIKE =
+            FEATURES.register("dike", () -> new CaveFeatures.Dike(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
+
     // Placement rules we invented (vanilla ones live in the same registry)
     public static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_TYPES =
             DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, NovamTerram.MOD_ID);

@@ -229,20 +229,15 @@ public final class BluebellWoods {
         private void bluebells(WorldGenLevel level, RandomSource random, BlockPos pos, double depth, boolean purple, boolean glade) {
             float roll = random.nextFloat();
             boolean edge = depth < (glade ? 0.1 : 0.15);
-            float clusterChance = glade ? (edge ? 0.3F : 0.6F) : (edge ? 0.2F : 0.45F);
+            // Drifts are mostly bluebells (the old clusters are folded in here), thinner at the edges
+            float flowerChance = (glade ? (edge ? 0.3F : 0.6F) : (edge ? 0.2F : 0.45F)) + 0.12F;
 
-            if (roll < clusterChance) {
-                Block cluster = purple ? NTBlocks.PURPLE_BLUEBELL_CLUSTER.get() : NTBlocks.BLUEBELL_CLUSTER.get();
-                int amount = edge ? 1 : (glade ? 2 + random.nextInt(3) : 1 + random.nextInt(3));
-                level.setBlock(pos, cluster.defaultBlockState()
-                        .setValue(PinkPetalsBlock.AMOUNT, amount)
-                        .setValue(PinkPetalsBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(random)), 2);
-            } else if (roll < clusterChance + 0.12F) {
+            if (roll < flowerChance) {
                 Block flower = purple ? NTBlocks.PURPLE_BLUEBELL.get() : NTBlocks.BLUEBELL.get();
                 level.setBlock(pos, flower.defaultBlockState(), 2);
-            } else if (roll < clusterChance + 0.17F) {
+            } else if (roll < flowerChance + 0.05F) {
                 level.setBlock(pos, (glade ? Blocks.LILY_OF_THE_VALLEY : Blocks.SHORT_GRASS).defaultBlockState(), 2);
-            } else if (roll < clusterChance + 0.2F) {
+            } else if (roll < flowerChance + 0.08F) {
                 level.setBlock(pos, Blocks.SHORT_GRASS.defaultBlockState(), 2);
             }
         }

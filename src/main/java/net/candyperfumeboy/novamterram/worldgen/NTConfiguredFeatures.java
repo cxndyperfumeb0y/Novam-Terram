@@ -286,6 +286,7 @@ public class NTConfiguredFeatures {
         NTConfiguredPlants.bootstrap(context);
         NTConfiguredTerrain.bootstrap(context);
         NTGemWorldgen.configured(context);
+        NTCaveWorldgen.configured(context);
     }
 
     /** One boulder of each of our rocks, keyed by rock name ("gneiss" -> gneiss_boulder). */

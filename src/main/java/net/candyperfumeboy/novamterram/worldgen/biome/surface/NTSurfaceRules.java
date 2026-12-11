@@ -178,15 +178,23 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.AEGEAN,         when(aboveDeepslate, rock(NTBlocks.MARBLE))),
                 forBiome(NTBiomes.MAQUIS,         when(aboveDeepslate, rock(NTBlocks.MARBLE))),
                 // limestone: karst country
-                forBiome(NTBiomes.OZARK_FOREST,   when(aboveDeepslate, rock(NTBlocks.LIMESTONE))),
-                forBiome(NTBiomes.CYPRESS_FEN,    when(aboveDeepslate, when(blotch, rock(NTBlocks.LIMESTONE)))),
+                forBiome(NTBiomes.OZARK_FOREST,   when(aboveDeepslate, sequence(
+                        band("nt_ozark_shale_a", 56, 58, rock(NTBlocks.SHALE)),
+                        band("nt_ozark_sandstone", 63, 66, block(Blocks.SANDSTONE)),
+                        band("nt_ozark_shale_b", 73, 75, rock(NTBlocks.SHALE)),
+                        band("nt_ozark_travertine", 82, 85, rock(NTBlocks.TRAVERTINE)),
+                        graded(NTBlocks.LIMESTONE, NTBlocks.MARBLE, "nt_ozark_marble", 18, 26)))),
+                forBiome(NTBiomes.CYPRESS_FEN,    when(aboveDeepslate, when(blotch, sequence(
+                        band("nt_fen_shale", 52, 54, rock(NTBlocks.SHALE)),
+                        band("nt_fen_sandstone", 57, 59, block(Blocks.SANDSTONE)),
+                        graded(NTBlocks.LIMESTONE, NTBlocks.MARBLE, "nt_fen_marble", 18, 26))))),
                 // slate: cold, dark, shaded ground
-                forBiome(NTBiomes.BLUE_GROVE,     when(aboveDeepslate, rock(NTBlocks.SLATE))),
-                forBiome(NTBiomes.AUTUMNAL_TAIGA, when(aboveDeepslate, when(blotch, rock(NTBlocks.SLATE)))),
-                forBiome(NTBiomes.FUNGAL_REACH,   when(aboveDeepslate, when(blotch, rock(NTBlocks.SLATE)))),
+                forBiome(NTBiomes.BLUE_GROVE,     when(aboveDeepslate, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_grove_gneiss", 16, 24))),
+                forBiome(NTBiomes.AUTUMNAL_TAIGA, when(aboveDeepslate, when(blotch, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_taiga_gneiss", 16, 24)))),
+                forBiome(NTBiomes.FUNGAL_REACH,   when(aboveDeepslate, when(blotch, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_reach_gneiss", 16, 24)))),
                 // serpentinite: green highland rock
-                forBiome(NTBiomes.CLOUD_FOREST,   when(aboveDeepslate, rock(NTBlocks.SERPENTINITE))),
-                forBiome(NTBiomes.ROYAL_FOREST,   when(aboveDeepslate, when(blotch, rock(NTBlocks.SERPENTINITE)))),
+                forBiome(NTBiomes.CLOUD_FOREST,   when(aboveDeepslate, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_cloud_soapstone", 20, 28))),
+                forBiome(NTBiomes.ROYAL_FOREST,   when(aboveDeepslate, when(blotch, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_royal_soapstone", 20, 28)))),
                 // rhyolite: pink volcanic and sun-baked rock
                 forBiome(NTBiomes.SAFFRON_GROVE,  when(aboveDeepslate, rock(NTBlocks.RHYOLITE))),
                 forBiome(NTBiomes.CALDERA_GROTTO, when(aboveDeepslate, when(blotch, rock(NTBlocks.RHYOLITE)))),
@@ -200,9 +208,15 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.GALLERY_FOREST, when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 forBiome(NTBiomes.MYRTLE_FIELDS,  when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 // chalk: the pale downland under the bluebell woods
-                forBiome(NTBiomes.BLUEBELL_WOODS, when(aboveDeepslate, rock(NTBlocks.CHALK))),
+                forBiome(NTBiomes.BLUEBELL_WOODS, when(aboveDeepslate, sequence(
+                        band("nt_downs_limestone_a", 60, 62, rock(NTBlocks.LIMESTONE)),
+                        band("nt_downs_limestone_b", 68, 69, rock(NTBlocks.LIMESTONE)),
+                        graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_downs_limestone", 40, 48)))),
                 // shale: dark, soft, water-laid rock under the steaming rainforest
-                forBiome(NTBiomes.RAINFOREST,     when(aboveDeepslate, rock(NTBlocks.SHALE))),
+                forBiome(NTBiomes.RAINFOREST,     when(aboveDeepslate, sequence(
+                        band("nt_rain_sandstone", 62, 64, block(Blocks.SANDSTONE)),
+                        band("nt_rain_limestone", 70, 72, rock(NTBlocks.LIMESTONE)),
+                        graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_rain_slate", 24, 32)))),
                 // soapstone: pale, soft stone under the frozen mire
                 forBiome(NTBiomes.MIRROR_MIRE,    when(aboveDeepslate, rock(NTBlocks.SOAPSTONE))),
                 // rhyolite: the old volcanic hills behind the California coast
@@ -210,14 +224,14 @@ public class NTSurfaceRules {
 
                 // Vanilla biomes get the three rocks of the everyday landscape, in broad patches. These start
                 // below the surface layers, so the grass, dirt and sand on top stay as they are.
-                forBiome(Biomes.PLAINS,           vanillaRock(NTBlocks.CHALK)),
-                forBiome(Biomes.SUNFLOWER_PLAINS, vanillaRock(NTBlocks.CHALK)),
-                forBiome(Biomes.MEADOW,           vanillaRock(NTBlocks.CHALK)),
-                forBiome(Biomes.BEACH,            vanillaRock(NTBlocks.CHALK)),
-                forBiome(Biomes.STONY_SHORE,      vanillaRock(NTBlocks.CHALK)),
-                forBiome(Biomes.SWAMP,            vanillaRock(NTBlocks.SHALE)),
-                forBiome(Biomes.MANGROVE_SWAMP,   vanillaRock(NTBlocks.SHALE)),
-                forBiome(Biomes.DARK_FOREST,      vanillaRock(NTBlocks.SHALE)),
+                forBiome(Biomes.PLAINS,           vanillaRock(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_vanilla_chalk_limestone", 40, 48)),
+                forBiome(Biomes.SUNFLOWER_PLAINS, vanillaRock(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_vanilla_chalk_limestone", 40, 48)),
+                forBiome(Biomes.MEADOW,           vanillaRock(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_vanilla_chalk_limestone", 40, 48)),
+                forBiome(Biomes.BEACH,            vanillaRock(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_vanilla_chalk_limestone", 40, 48)),
+                forBiome(Biomes.STONY_SHORE,      vanillaRock(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_vanilla_chalk_limestone", 40, 48)),
+                forBiome(Biomes.SWAMP,            vanillaRock(NTBlocks.SHALE, NTBlocks.SLATE, "nt_vanilla_shale_slate", 28, 36)),
+                forBiome(Biomes.MANGROVE_SWAMP,   vanillaRock(NTBlocks.SHALE, NTBlocks.SLATE, "nt_vanilla_shale_slate", 28, 36)),
+                forBiome(Biomes.DARK_FOREST,      vanillaRock(NTBlocks.SHALE, NTBlocks.SLATE, "nt_vanilla_shale_slate", 28, 36)),
                 forBiome(Biomes.SNOWY_PLAINS,     vanillaRock(NTBlocks.SOAPSTONE)),
                 forBiome(Biomes.SNOWY_TAIGA,      vanillaRock(NTBlocks.SOAPSTONE)),
                 forBiome(Biomes.TAIGA,            vanillaRock(NTBlocks.SOAPSTONE)),
@@ -231,13 +245,34 @@ public class NTSurfaceRules {
                 forBiome(Biomes.WINDSWEPT_HILLS,  vanillaRockWhole(NTBlocks.GNEISS)),
                 forBiome(Biomes.WINDSWEPT_FOREST, vanillaRockWhole(NTBlocks.GNEISS)),
                 forBiome(Biomes.WINDSWEPT_GRAVELLY_HILLS, vanillaRockWhole(NTBlocks.GNEISS)),
-                forBiome(Biomes.JUNGLE,           vanillaRockWhole(NTBlocks.LIMESTONE)),
-                forBiome(Biomes.SPARSE_JUNGLE,    vanillaRockWhole(NTBlocks.LIMESTONE)),
-                forBiome(Biomes.BAMBOO_JUNGLE,    vanillaRockWhole(NTBlocks.LIMESTONE)),
+                forBiome(Biomes.JUNGLE,           vanillaRockWhole(NTBlocks.LIMESTONE, NTBlocks.MARBLE, "nt_vanilla_jungle_marble", 18, 26)),
+                forBiome(Biomes.SPARSE_JUNGLE,    vanillaRockWhole(NTBlocks.LIMESTONE, NTBlocks.MARBLE, "nt_vanilla_jungle_marble", 18, 26)),
+                forBiome(Biomes.BAMBOO_JUNGLE,    vanillaRockWhole(NTBlocks.LIMESTONE, NTBlocks.MARBLE, "nt_vanilla_jungle_marble", 18, 26)),
                 forBiome(Biomes.SAVANNA,          vanillaRockWhole(NTBlocks.TRAVERTINE)),
                 forBiome(Biomes.SAVANNA_PLATEAU,  vanillaRockWhole(NTBlocks.TRAVERTINE)),
                 forBiome(Biomes.WINDSWEPT_SAVANNA, vanillaRockWhole(NTBlocks.TRAVERTINE)),
                 forBiome(Biomes.CHERRY_GROVE,     vanillaRockWhole(NTBlocks.MARBLE)));
+    }
+
+    // ----------------------------------------------------------------------------------------
+    // Strata: how the rock changes with height and depth
+    // ----------------------------------------------------------------------------------------
+
+    /** True at and below {@code solidBelow}, false at and above {@code clearAbove}, and ragged in between. */
+    private static ConditionSource raggedBelow(String name, int solidBelow, int clearAbove) {
+        return SurfaceRules.verticalGradient(name, VerticalAnchor.absolute(solidBelow), VerticalAnchor.absolute(clearAbove));
+    }
+
+    /** Heat and pressure grow with depth, so the rock is the next one in the metamorphism chain below this height. */
+    private static RuleSource graded(net.candyperfumeboy.novamterram.block.NTRockSet shallow,
+                                     net.candyperfumeboy.novamterram.block.NTRockSet deep, String name, int solidBelow, int clearAbove) {
+        return sequence(when(raggedBelow(name, solidBelow, clearAbove), rock(deep)), rock(shallow));
+    }
+
+    /** A flat bed of another rock between two heights, ragged at both edges; layers show where the ground is cut open. */
+    private static RuleSource band(String name, int bottom, int top, RuleSource rule) {
+        return when(SurfaceRules.not(raggedBelow(name + "_lo", bottom - 1, bottom + 1)),
+                when(raggedBelow(name + "_hi", top - 1, top + 1), rule));
     }
 
     /** A condition that is never true: used to switch a rule off without removing it from the list. */
@@ -245,24 +280,38 @@ public class NTSurfaceRules {
 
     /** About half the ground below the surface layers (never the layers themselves), down to the deepslate. */
     private static RuleSource vanillaRock(net.candyperfumeboy.novamterram.block.NTRockSet set) {
+        return vanillaRock(set, null, null, 0, 0);
+    }
+
+    /** The same, but the rock turns into {@code deep} below the given height. */
+    private static RuleSource vanillaRock(net.candyperfumeboy.novamterram.block.NTRockSet set,
+                                          net.candyperfumeboy.novamterram.block.NTRockSet deep, String name, int solidBelow, int clearAbove) {
         if (!net.candyperfumeboy.novamterram.Config.ENABLE_VANILLA_BIOME_ROCKS.get()) {
             return when(NEVER, rock(set));
         }
+        RuleSource made = deep == null ? rock(set) : graded(set, deep, name, solidBelow, clearAbove);
         return when(SurfaceRules.not(SurfaceRules.abovePreliminarySurface()),
                 when(SurfaceRules.not(SurfaceRules.verticalGradient("novamterram_deep_rock_vanilla",
                                 VerticalAnchor.absolute(0), VerticalAnchor.absolute(8))),
-                        when(noise(Noises.SURFACE, 0.0), rock(set))));
+                        when(noise(Noises.SURFACE, 0.0), made)));
     }
 
     /** All of the ground below the surface layers, down to the deepslate. */
     private static RuleSource vanillaRockWhole(net.candyperfumeboy.novamterram.block.NTRockSet set) {
+        return vanillaRockWhole(set, null, null, 0, 0);
+    }
+
+    /** The same, but the rock turns into {@code deep} below the given height. */
+    private static RuleSource vanillaRockWhole(net.candyperfumeboy.novamterram.block.NTRockSet set,
+                                               net.candyperfumeboy.novamterram.block.NTRockSet deep, String name, int solidBelow, int clearAbove) {
         if (!net.candyperfumeboy.novamterram.Config.ENABLE_VANILLA_BIOME_ROCKS.get()) {
             return when(NEVER, rock(set));
         }
+        RuleSource made = deep == null ? rock(set) : graded(set, deep, name, solidBelow, clearAbove);
         return when(SurfaceRules.not(SurfaceRules.abovePreliminarySurface()),
                 when(SurfaceRules.not(SurfaceRules.verticalGradient("novamterram_deep_rock_vanilla_whole",
                                 VerticalAnchor.absolute(0), VerticalAnchor.absolute(8))),
-                        rock(set)));
+                        made));
     }
 
     private static RuleSource biomeRules() {

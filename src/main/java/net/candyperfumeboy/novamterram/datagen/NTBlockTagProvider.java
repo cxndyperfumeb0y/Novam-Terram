@@ -122,14 +122,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                 NTBlocks.LIMESTONE_RHODOCHROSITE_ORE.get(), NTBlocks.MARBLE_RHODOCHROSITE_ORE.get());
 
         // --- THE NEWER GEMS ---
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(NTBlocks.PEGMATITE.get());
-        tag(BlockTags.NEEDS_STONE_TOOL).add(NTBlocks.PEGMATITE.get());
-        tag(BlockTags.STONE_ORE_REPLACEABLES).add(NTBlocks.PEGMATITE.get());
-        tag(BlockTags.BASE_STONE_OVERWORLD).add(NTBlocks.PEGMATITE.get());
-        tag(Tags.Blocks.STONES).add(NTBlocks.PEGMATITE.get());
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
-            tag(BlockTags.MINEABLE_WITH_PICKAXE).add(gem.block.get());
-            tag(BlockTags.NEEDS_IRON_TOOL).add(gem.block.get());
             for (var ore : gem.ores.values()) {
                 tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ore.get());
                 tag(BlockTags.NEEDS_IRON_TOOL).add(ore.get());
@@ -180,11 +173,6 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.SMALL_FLOWERS).add(NTBlocks.HEATHER.get(), NTBlocks.PURPLE_BLUEBELL.get(), NTBlocks.BLUEBELL.get(), NTBlocks.LAVENDER.get(), NTBlocks.ASTER.get(), NTBlocks.THISTLE.get(), NTBlocks.GOLDENROD.get(), NTBlocks.AUTUMN_CROCUS.get(), NTBlocks.SAFFRON_CROCUS.get(), NTBlocks.BROMELIAD.get(), NTBlocks.TRILLIUM.get(), NTBlocks.BUNCHBERRY.get(), NTBlocks.LINGONBERRY.get(), NTBlocks.FLAME_AZALEA.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.PURPLE_CONEFLOWER.get(), NTBlocks.WILD_COLUMBINE.get(), NTBlocks.CARDINAL_FLOWER.get(), NTBlocks.GLACIER_LILY.get(), NTBlocks.FROSTBELL.get(), NTBlocks.CALIFORNIA_POPPY.get(), NTBlocks.GORSE.get(), NTBlocks.SAGEBRUSH.get(), NTBlocks.AGAVE.get(), NTBlocks.DRY_GRASS.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(NTBlocks.BLUE_MOSS_BLOCK.get());
         tag(BlockTags.TALL_FLOWERS).add(NTBlocks.IRIS.get(), NTBlocks.FROST_LUPINE.get());
-        // Same tags vanilla gives pink petals: bees like them, trees can grow through them
-        for (var tag : List.of(BlockTags.FLOWERS, BlockTags.SWORD_EFFICIENT, BlockTags.INSIDE_STEP_SOUND_BLOCKS,
-                BlockTags.REPLACEABLE_BY_TREES, BlockTags.MINEABLE_WITH_HOE)) {
-            tag(tag).add(NTBlocks.BLUEBELL_CLUSTER.get(), NTBlocks.PURPLE_BLUEBELL_CLUSTER.get());
-        }
         NTBlocks.BIRD_FEEDERS.values().forEach(feeder -> tag(BlockTags.MINEABLE_WITH_AXE).add(feeder.get()));
         tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.MAPLE_SPOUT.get(), NTBlocks.WHITE_PUMPKIN.get(), NTBlocks.STRIPED_SQUASH.get());
         tag(BlockTags.SAPLINGS).add(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get(), NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get(), NTBlocks.PAULOWNIA_SAPLING.get(), NTBlocks.WHITE_PAULOWNIA_SAPLING.get(), NTBlocks.VIOLET_PAULOWNIA_SAPLING.get(), NTBlocks.WISTERIA_SAPLING.get(), NTBlocks.WHITE_MYRTLE_SAPLING.get(), NTBlocks.RED_MYRTLE_SAPLING.get(), NTBlocks.PURPLE_MYRTLE_SAPLING.get());

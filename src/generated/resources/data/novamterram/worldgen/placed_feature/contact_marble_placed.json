@@ -1,0 +1,12 @@
+{
+  "feature": "novamterram:contact_marble",
+  "placement": [
+    {
+      "type": "novamterram:config_gate",
+      "group": "landforms"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

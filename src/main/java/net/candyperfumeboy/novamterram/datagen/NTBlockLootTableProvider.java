@@ -101,10 +101,8 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.LIGNITE_END_ORE.get(), block -> createOreDrop(block, NTItems.LIGNITE_COAL.get()));
 
         // Every ore that holds a gem drops that gem's raw form: in stone, in deepslate and inside a rock
-        // The newer gems: storage block and the ores in each host rock
-        dropSelf(NTBlocks.PEGMATITE.get());
+        // The newer gems: the ores in each host rock
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
-            dropSelf(gem.block.get());
             gem.ores.values().forEach(ore -> add(ore.get(), block -> createMultipleOreDrops(block, gem.raw.get(), 1, 3)));
         }
         gemOres(NTItems.RAW_OPAL, NTBlocks.OPAL_ORE, NTBlocks.DEEPSLATE_OPAL_ORE, NTBlocks.LIMESTONE_OPAL_ORE, NTBlocks.RHYOLITE_OPAL_ORE);
@@ -245,8 +243,6 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.HEATHER_PETALS.get(), this::createPetalsDrops);
         add(NTBlocks.LAVENDER_PETALS.get(), this::createPetalsDrops);
         add(NTBlocks.ASTER_PETALS.get(), this::createPetalsDrops);
-        add(NTBlocks.BLUEBELL_CLUSTER.get(), this::createPetalsDrops);
-        add(NTBlocks.PURPLE_BLUEBELL_CLUSTER.get(), this::createPetalsDrops);
 
         dropOther(NTBlocks.BLUE_PODZOL.get(), Blocks.DIRT);
         dropSelf(NTBlocks.SILVER_SAGE.get());

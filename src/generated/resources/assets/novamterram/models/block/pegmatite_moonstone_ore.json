@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "novamterram:block/pegmatite_moonstone_ore"
-  }
-}

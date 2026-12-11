@@ -90,8 +90,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
 
         flowerToDye(recipeOutput, NTBlocks.PURPLE_BLUEBELL, Items.LIGHT_BLUE_DYE, "purple_bluebell");
 
-        flowerToDye(recipeOutput, NTBlocks.BLUEBELL_CLUSTER, Items.LIGHT_BLUE_DYE, "bluebell_cluster");
-        flowerToDye(recipeOutput, NTBlocks.PURPLE_BLUEBELL_CLUSTER, Items.PURPLE_DYE, "purple_bluebell_cluster");
         flowerToDye(recipeOutput, NTBlocks.HEATHER_PETALS, Items.LIGHT_BLUE_DYE, "heather_petals");
         flowerToDye(recipeOutput, NTBlocks.LAVENDER, Items.PURPLE_DYE, "lavender");
         flowerToDye(recipeOutput, NTBlocks.LAVENDER_PETALS, Items.PURPLE_DYE, "lavender_petals");
@@ -230,9 +228,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         metamorphism(recipeOutput, NTBlocks.SLATE.rock.get(), NTBlocks.GNEISS.rock.get(), true);
         metamorphism(recipeOutput, NTBlocks.SERPENTINITE.rock.get(), NTBlocks.SOAPSTONE.rock.get(), true);
 
-        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
-            registerGemRecipes(recipeOutput, gem.cut.get(), gem.block.get(), gem.name);
-        }
         registerGemRecipes(recipeOutput, NTItems.OPAL.get(), NTBlocks.OPAL_BLOCK.get(), "opal");
         registerGemRecipes(recipeOutput, NTItems.KYANITE.get(), NTBlocks.KYANITE_BLOCK.get(), "kyanite");
         registerGemRecipes(recipeOutput, NTItems.JADEITE.get(), NTBlocks.JADEITE_BLOCK.get(), "jadeite");

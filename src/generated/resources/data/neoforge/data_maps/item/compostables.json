@@ -51,9 +51,6 @@
     "novamterram:bluebell": {
       "chance": 0.65
     },
-    "novamterram:bluebell_cluster": {
-      "chance": 0.3
-    },
     "novamterram:blueberry": {
       "chance": 0.3
     },
@@ -203,9 +200,6 @@
     },
     "novamterram:purple_bluebell": {
       "chance": 0.65
-    },
-    "novamterram:purple_bluebell_cluster": {
-      "chance": 0.3
     },
     "novamterram:purple_coneflower": {
       "chance": 0.65

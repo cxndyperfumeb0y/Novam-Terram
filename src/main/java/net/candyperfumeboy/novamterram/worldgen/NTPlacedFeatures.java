@@ -420,6 +420,7 @@ public class NTPlacedFeatures {
         gateSource = "terrain";
         NTPlacedTerrain.bootstrap(context);
         NTGemWorldgen.placed(context);
+        NTCaveWorldgen.placed(context);
         gateSource = null;
     }
 

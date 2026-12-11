@@ -151,6 +151,7 @@ public class NTBiomeModifiers {
         registerBirchRevampModifiers(context, biomes, placedFeatures);
         registerGeologyModifiers(context, biomes, placedFeatures);
         NTGemWorldgen.modifiers(context);
+        NTCaveWorldgen.modifiers(context);
         registerRiverAndMeadowModifiers(context, biomes, placedFeatures);
 
     }

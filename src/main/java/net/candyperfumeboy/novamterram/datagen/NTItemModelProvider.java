@@ -116,7 +116,6 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicBlockItem(NTBlocks.GORSE); basicBlockItem(NTBlocks.CALIFORNIA_POPPY); basicBlockItem(NTBlocks.SAGEBRUSH); basicBlockItem(NTBlocks.AGAVE); basicBlockItem(NTBlocks.DRY_GRASS);
         basicBlockItem(NTBlocks.THISTLE); basicBlockItem(NTBlocks.TRILLIUM); basicBlockItem(NTBlocks.BROMELIAD);
         basicBlockItem(NTBlocks.HEATHER_PETALS); basicBlockItem(NTBlocks.LAVENDER_PETALS); basicBlockItem(NTBlocks.ASTER_PETALS);
-        basicBlockItem(NTBlocks.BLUEBELL_CLUSTER); basicBlockItem(NTBlocks.PURPLE_BLUEBELL_CLUSTER);
         basicBlockItem(NTBlocks.SILVER_SAGE); basicBlockItem(NTBlocks.BLEEDING_HEART);
         irisItem(NTBlocks.IRIS);
         basicBlockItem(NTBlocks.PURPLE_CONEFLOWER);
