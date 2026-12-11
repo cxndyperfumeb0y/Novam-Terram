@@ -34,6 +34,12 @@ public class NTItemTagProvider extends ItemTagsProvider {
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
             this.tag(ItemTags.TRIM_MATERIALS).add(gem.cut.get());
         }
+        // Cut gems can pay for a beacon, like emeralds and diamonds
+        var beaconPayment = this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.withDefaultNamespace("beacon_payment_items")));
+        beaconPayment.add(NTItems.OPAL.get(), NTItems.IOLITE.get(), NTItems.KYANITE.get(), NTItems.RHODOCHROSITE.get(), NTItems.JADEITE.get());
+        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
+            beaconPayment.add(gem.cut.get());
+        }
 
         copy(BlockTags.STAIRS, ItemTags.STAIRS);
         copy(BlockTags.SLABS, ItemTags.SLABS);

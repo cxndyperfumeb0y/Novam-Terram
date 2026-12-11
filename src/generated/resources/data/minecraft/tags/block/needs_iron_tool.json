@@ -36,9 +36,6 @@
     "novamterram:travertine_turquoise_ore",
     "novamterram:fluorite_block",
     "novamterram:pegmatite_fluorite_ore",
-    "novamterram:travertine_fluorite_ore",
-    "novamterram:jet_block",
-    "novamterram:shale_jet_ore",
-    "novamterram:soapstone_jet_ore"
+    "novamterram:travertine_fluorite_ore"
   ]
 }

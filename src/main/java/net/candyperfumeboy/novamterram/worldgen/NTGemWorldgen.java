@@ -14,8 +14,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -26,6 +29,7 @@ import net.minecraft.world.level.levelgen.GeodeBlockSettings;
 import net.minecraft.world.level.levelgen.GeodeCrackSettings;
 import net.minecraft.world.level.levelgen.GeodeLayerSettings;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
@@ -38,19 +42,21 @@ import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
  * Everything underground for the newer gems (see NTGem): their ores in each host rock, the veins of pegmatite
- * that the rarer ores grow in, and the geodes. It loops over NTBlocks.GEMS, so a new gem needs no worldgen code.
+ * that the rarer ores grow in, and one geode type that holds every gem. It loops over NTBlocks.GEMS, so a new gem
+ * only needs its block added to allGemBlocks().
  * The three bootstrap methods are called from NTConfiguredFeatures, NTPlacedFeatures and NTBiomeModifiers.
  */
 public class NTGemWorldgen {
     private static final String PEGMATITE_VEIN = "pegmatite_ore_vein";
 
-    /** Height range of each gem's ores (min, max). Jet sits in the shallow sedimentary rock. */
+    /** Height range of each gem's ores (min, max). */
     private static final Map<String, int[]> HEIGHTS = new LinkedHashMap<>();
     static {
         HEIGHTS.put("peridot", new int[]{-30, 80});
@@ -59,7 +65,6 @@ public class NTGemWorldgen {
         HEIGHTS.put("moonstone", new int[]{-10, 100});
         HEIGHTS.put("turquoise", new int[]{-20, 70});
         HEIGHTS.put("fluorite", new int[]{-40, 50});
-        HEIGHTS.put("jet", new int[]{-10, 90});
     }
 
     // ---------------- keys ----------------
@@ -79,9 +84,7 @@ public class NTGemWorldgen {
         return gem.name + "_" + host + "_ore";
     }
 
-    private static String geodeName(NTGem gem) {
-        return gem.name + "_geode";
-    }
+    private static final String GEODE = "gem_geode";
 
     // ---------------- configured features ----------------
     public static void configured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -94,24 +97,33 @@ public class NTGemWorldgen {
             gem.ores.forEach((host, ore) -> context.register(cKey(oreName(gem, host)), new ConfiguredFeature<>(Feature.ORE,
                     new OreConfiguration(new BlockMatchTest(NTBlocks.hostBlock(host)), ore.get().defaultBlockState(),
                             host.equals("pegmatite") ? 6 : 7))));
-
-            if (gem.geode) {
-                String outerHost = gem.ores.keySet().iterator().next();
-                GeodeBlockSettings blocks = new GeodeBlockSettings(
-                        BlockStateProvider.simple(Blocks.AIR),
-                        BlockStateProvider.simple(gem.block.get()),
-                        BlockStateProvider.simple(gem.budding.get()),
-                        BlockStateProvider.simple(Blocks.CALCITE),
-                        BlockStateProvider.simple(NTBlocks.hostBlock(outerHost)),
-                        List.of(gem.smallBud.get().defaultBlockState(), gem.mediumBud.get().defaultBlockState(),
-                                gem.largeBud.get().defaultBlockState(), gem.cluster.get().defaultBlockState()),
-                        BlockTags.FEATURES_CANNOT_REPLACE, BlockTags.GEODE_INVALID_BLOCKS);
-                context.register(cKey(geodeName(gem)), new ConfiguredFeature<>(Feature.GEODE, new GeodeConfiguration(
-                        blocks, new GeodeLayerSettings(1.7, 2.2, 3.2, 4.2), new GeodeCrackSettings(0.95, 2.0, 2),
-                        0.35, 0.083, true, UniformInt.of(4, 6), UniformInt.of(3, 4), UniformInt.of(1, 2),
-                        -16, 16, 0.05, 1)));
-            }
         }
+
+        // One geode type for every gem: a pegmatite shell, a calcite lining and a mixed lining of gem blocks
+        SimpleWeightedRandomList.Builder<BlockState> gemBlocks = SimpleWeightedRandomList.builder();
+        for (Block block : allGemBlocks()) {
+            gemBlocks.add(block.defaultBlockState());
+        }
+        BlockStateProvider inner = new WeightedStateProvider(gemBlocks.build());
+        GeodeBlockSettings blocks = new GeodeBlockSettings(
+                BlockStateProvider.simple(Blocks.AIR), inner, inner,
+                BlockStateProvider.simple(Blocks.CALCITE),
+                BlockStateProvider.simple(NTBlocks.PEGMATITE.get()),
+                List.of(Blocks.AIR.defaultBlockState()),
+                BlockTags.FEATURES_CANNOT_REPLACE, BlockTags.GEODE_INVALID_BLOCKS);
+        // No buds grow inside (the 0.0 is the chance of placing them), so the inner list is never used
+        context.register(cKey(GEODE), new ConfiguredFeature<>(Feature.GEODE, new GeodeConfiguration(
+                blocks, new GeodeLayerSettings(1.7, 2.2, 3.2, 4.2), new GeodeCrackSettings(0.95, 2.0, 2),
+                0.0, 0.083, false, UniformInt.of(4, 6), UniformInt.of(3, 4), UniformInt.of(1, 2),
+                -16, 16, 0.05, 1)));
+    }
+
+    /** The five older gems' blocks, then the newer ones. */
+    private static List<Block> allGemBlocks() {
+        List<Block> list = new ArrayList<>(List.of(NTBlocks.OPAL_BLOCK.get(), NTBlocks.IOLITE_BLOCK.get(),
+                NTBlocks.KYANITE_BLOCK.get(), NTBlocks.RHODOCHROSITE_BLOCK.get(), NTBlocks.JADEITE_BLOCK.get()));
+        NTBlocks.GEMS.forEach(gem -> list.add(gem.block.get()));
+        return list;
     }
 
     // ---------------- placed features ----------------
@@ -128,14 +140,13 @@ public class NTGemWorldgen {
                 NTPlacedFeatures.register(context, pKey(oreName(gem, host)), configured.getOrThrow(cKey(oreName(gem, host))),
                         NTOrePlacement.commonOrePlacement(count, height(range[0], range[1])));
             }
-            if (gem.geode) {
-                // One geode per gem roughly every 60 chunks (vanilla amethyst is one every 24)
-                NTPlacedFeatures.register(context, pKey(geodeName(gem)), configured.getOrThrow(cKey(geodeName(gem))),
-                        List.<PlacementModifier>of(RarityFilter.onAverageOnceEvery(60), InSquarePlacement.spread(),
-                                HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(6), VerticalAnchor.absolute(30)),
-                                BiomeFilter.biome()));
-            }
         }
+
+        // One geode roughly every 20 chunks (vanilla amethyst is one every 24)
+        NTPlacedFeatures.register(context, pKey(GEODE), configured.getOrThrow(cKey(GEODE)),
+                List.<PlacementModifier>of(RarityFilter.onAverageOnceEvery(20), InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(6), VerticalAnchor.absolute(30)),
+                        BiomeFilter.biome()));
     }
 
     private static PlacementModifier height(int min, int max) {
@@ -156,11 +167,9 @@ public class NTGemWorldgen {
                 add(context, "rock_30_" + gem.name + "_" + host, hostBiomes(biomes, host),
                         features.getOrThrow(pKey(oreName(gem, host))), GenerationStep.Decoration.UNDERGROUND_ORES);
             }
-            if (gem.geode) {
-                add(context, "rock_50_geode_" + gem.name, overworld,
-                        features.getOrThrow(pKey(geodeName(gem))), GenerationStep.Decoration.UNDERGROUND_STRUCTURES);
-            }
         }
+
+        add(context, "rock_50_gem_geode", overworld, features.getOrThrow(pKey(GEODE)), GenerationStep.Decoration.UNDERGROUND_STRUCTURES);
     }
 
     /**

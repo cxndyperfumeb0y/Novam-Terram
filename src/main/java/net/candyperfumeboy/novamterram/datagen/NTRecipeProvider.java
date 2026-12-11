@@ -206,22 +206,17 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
 
         oreBlasting(recipeOutput, LIGNITE_SMELTABLES, RecipeCategory.MISC, NTItems.LIGNITE_COAL.get(), 0.15f, 100, "lignite");
 
-        // ==========================================
-        // LAPIDARY: rough gems are cut at the Lapidary Table (no smelting any more)
-        // ==========================================
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, NTBlocks.LAPIDARY_TABLE.get())
-                .pattern(" I ").pattern("SSS").pattern("P P")
-                .define('I', Items.IRON_INGOT).define('S', Blocks.SMOOTH_STONE).define('P', net.minecraft.tags.ItemTags.PLANKS)
-                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
-                .save(recipeOutput);
-        Ingredient sand = Ingredient.of(net.minecraft.tags.ItemTags.SAND);
-        net.candyperfumeboy.novamterram.lapidary.LapidaryRecipeBuilder.save(recipeOutput, NTItems.RAW_OPAL.get(), sand, NTItems.OPAL.get(), "opal");
-        net.candyperfumeboy.novamterram.lapidary.LapidaryRecipeBuilder.save(recipeOutput, NTItems.RAW_IOLITE.get(), sand, NTItems.IOLITE.get(), "iolite");
-        net.candyperfumeboy.novamterram.lapidary.LapidaryRecipeBuilder.save(recipeOutput, NTItems.RAW_KYANITE.get(), sand, NTItems.KYANITE.get(), "kyanite");
-        net.candyperfumeboy.novamterram.lapidary.LapidaryRecipeBuilder.save(recipeOutput, NTItems.RAW_RHODOCHROSITE.get(), sand, NTItems.RHODOCHROSITE.get(), "rhodochrosite");
-        net.candyperfumeboy.novamterram.lapidary.LapidaryRecipeBuilder.save(recipeOutput, NTItems.RAW_JADEITE.get(), sand, NTItems.JADEITE.get(), "jadeite");
+        // Raw gems and gem ores are fired in a blast furnace only (no furnace)
+        oreBlasting(recipeOutput, OPAL_SMELTABLES, RecipeCategory.MISC, NTItems.OPAL.get(), 0.7f, 100, "opal");
+        oreBlasting(recipeOutput, KYANITE_SMELTABLES, RecipeCategory.MISC, NTItems.KYANITE.get(), 0.7f, 100, "kyanite");
+        oreBlasting(recipeOutput, JADEITE_SMELTABLES, RecipeCategory.MISC, NTItems.JADEITE.get(), 0.7f, 100, "jadeite");
+        oreBlasting(recipeOutput, RHODOCHROSITE_SMELTABLES, RecipeCategory.MISC, NTItems.RHODOCHROSITE.get(), 0.7f, 100, "rhodochrosite");
+        oreBlasting(recipeOutput, IOLITE_SMELTABLES, RecipeCategory.MISC, NTItems.IOLITE.get(), 0.7f, 100, "iolite");
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
-            net.candyperfumeboy.novamterram.lapidary.LapidaryRecipeBuilder.save(recipeOutput, gem.raw.get(), sand, gem.cut.get(), gem.name);
+            List<ItemLike> fired = new java.util.ArrayList<>();
+            fired.add(gem.raw.get());
+            gem.ores.values().forEach(ore -> fired.add(ore.get()));
+            oreBlasting(recipeOutput, fired, RecipeCategory.MISC, gem.cut.get(), 0.7f, 100, gem.name);
         }
 
         // ==========================================

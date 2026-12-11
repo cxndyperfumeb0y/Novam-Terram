@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_slate_garnet_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:slate_garnet_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:garnet_from_blasting_slate_garnet_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_slate_garnet_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:garnet_from_blasting_slate_garnet_ore"
+    ]
+  }
+}

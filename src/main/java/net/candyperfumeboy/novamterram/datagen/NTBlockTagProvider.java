@@ -122,16 +122,13 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                 NTBlocks.LIMESTONE_RHODOCHROSITE_ORE.get(), NTBlocks.MARBLE_RHODOCHROSITE_ORE.get());
 
         // --- THE NEWER GEMS ---
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(NTBlocks.PEGMATITE.get(), NTBlocks.LAPIDARY_TABLE.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(NTBlocks.PEGMATITE.get());
         tag(BlockTags.NEEDS_STONE_TOOL).add(NTBlocks.PEGMATITE.get());
         tag(BlockTags.STONE_ORE_REPLACEABLES).add(NTBlocks.PEGMATITE.get());
         tag(BlockTags.BASE_STONE_OVERWORLD).add(NTBlocks.PEGMATITE.get());
         tag(Tags.Blocks.STONES).add(NTBlocks.PEGMATITE.get());
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
-            tag(BlockTags.MINEABLE_WITH_PICKAXE).add(gem.block.get(), gem.cluster.get());
-            if (gem.geode) {
-                tag(BlockTags.MINEABLE_WITH_PICKAXE).add(gem.smallBud.get(), gem.mediumBud.get(), gem.largeBud.get(), gem.budding.get());
-            }
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).add(gem.block.get());
             tag(BlockTags.NEEDS_IRON_TOOL).add(gem.block.get());
             for (var ore : gem.ores.values()) {
                 tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ore.get());

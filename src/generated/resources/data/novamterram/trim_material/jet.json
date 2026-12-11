@@ -1,9 +1,0 @@
-{
-  "asset_name": "nt_jet",
-  "description": {
-    "color": "#5A5866",
-    "translate": "trim_material.novamterram.jet"
-  },
-  "ingredient": "novamterram:jet",
-  "item_model_index": 0.023
-}

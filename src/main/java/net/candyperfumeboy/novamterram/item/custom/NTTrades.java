@@ -3,17 +3,48 @@ package net.candyperfumeboy.novamterram.item.custom;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.item.NTItems;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.BasicItemListing;
 import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
 
-/** Gives the mod's herbs, flowers and teas a place in villager and wandering trader trades. */
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Gives the mod's herbs, flowers and teas a place in villager and wandering trader trades, and makes gems a currency.
+ * Each gem trade picks one gem at random when the trader makes its offers, so it adds only one entry per level and
+ * does not crowd out the vanilla trades:
+ *   Stone mason, journeyman: buys two cut gems for three emeralds. Expert: sells a cut gem for eight emeralds.
+ *   Wandering trader: sells two rough gems for five emeralds, and rarely a cut gem for ten.
+ */
 @EventBusSubscriber(modid = NovamTerram.MOD_ID)
 public class NTTrades {
+
+    private static List<Item> cutGems() {
+        List<Item> list = new ArrayList<>(List.of(NTItems.OPAL.get(), NTItems.IOLITE.get(), NTItems.KYANITE.get(),
+                NTItems.RHODOCHROSITE.get(), NTItems.JADEITE.get()));
+        NTBlocks.GEMS.forEach(gem -> list.add(gem.cut.get()));
+        return list;
+    }
+
+    private static List<Item> roughGems() {
+        List<Item> list = new ArrayList<>(List.of(NTItems.RAW_OPAL.get(), NTItems.RAW_IOLITE.get(), NTItems.RAW_KYANITE.get(),
+                NTItems.RAW_RHODOCHROSITE.get(), NTItems.RAW_JADEITE.get()));
+        NTBlocks.GEMS.forEach(gem -> list.add(gem.raw.get()));
+        return list;
+    }
+
+    private static Item pick(List<Item> items, RandomSource random) {
+        return items.get(random.nextInt(items.size()));
+    }
 
     @SubscribeEvent
     public static void onVillagerTrades(VillagerTradesEvent event) {
@@ -33,6 +64,12 @@ public class NTTrades {
             trades.get(2).add(new VillagerTrades.EmeraldForItems(NTBlocks.SILVER_SAGE.get(), 10, 12, 5));
             trades.get(3).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.SAGE_TEA.get()), 3, 1, 8, 10, 0.05F));
             trades.get(4).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.LAVENDER_TEA.get()), 2, 1, 8, 15, 0.05F));
+        } else if (event.getType() == VillagerProfession.MASON) {
+            var trades = event.getTrades();
+            trades.get(3).add((entity, random) -> new BasicItemListing(
+                    new ItemStack(pick(cutGems(), random), 2), new ItemStack(Items.EMERALD, 3), 12, 15, 0.05F).getOffer(entity, random));
+            trades.get(4).add((entity, random) -> new BasicItemListing(
+                    8, new ItemStack(pick(cutGems(), random)), 6, 20, 0.05F).getOffer(entity, random));
         } else if (event.getType() == VillagerProfession.SHEPHERD) {
             event.getTrades().get(2).add(new VillagerTrades.EmeraldForItems(NTBlocks.HEATHER.get(), 12, 12, 5));
         }
@@ -46,6 +83,10 @@ public class NTTrades {
         event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.TRILLIUM.get(), 2), 1, 2, 12, 1, 0.05F));
         event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.GLACIER_LILY.get(), 2), 1, 2, 12, 1, 0.05F));
         event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.COLUMBINE_TEA.get()), 3, 1, 6, 1, 0.05F));
+        event.getGenericTrades().add((entity, random) -> new BasicItemListing(
+                5, new ItemStack(pick(roughGems(), random), 2), 6, 1, 0.05F).getOffer(entity, random));
+        event.getRareTrades().add((entity, random) -> new BasicItemListing(
+                10, new ItemStack(pick(cutGems(), random)), 3, 1, 0.05F).getOffer(entity, random));
         event.getRareTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.CONEFLOWER_TEA.get()), 5, 1, 4, 1, 0.05F));
         event.getRareTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.FROSTBELL_TEA.get()), 5, 1, 4, 1, 0.05F));
     }

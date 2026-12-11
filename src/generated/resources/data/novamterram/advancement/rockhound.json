@@ -1,0 +1,167 @@
+{
+  "parent": "novamterram:first_gem",
+  "criteria": {
+    "raw_fluorite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:raw_fluorite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "raw_garnet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:raw_garnet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "raw_iolite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:raw_iolite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "raw_jadeite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:raw_jadeite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "raw_kyanite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:raw_kyanite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "raw_moonstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:raw_moonstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "raw_opal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:raw_opal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "raw_peridot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:raw_peridot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "raw_rhodochrosite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:raw_rhodochrosite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "raw_tourmaline": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:raw_tourmaline"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "raw_turquoise": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:raw_turquoise"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.novamterram.rockhound.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "novamterram:raw_kyanite"
+    },
+    "title": {
+      "translate": "advancements.novamterram.rockhound.title"
+    }
+  },
+  "requirements": [
+    [
+      "raw_opal"
+    ],
+    [
+      "raw_iolite"
+    ],
+    [
+      "raw_kyanite"
+    ],
+    [
+      "raw_rhodochrosite"
+    ],
+    [
+      "raw_jadeite"
+    ],
+    [
+      "raw_peridot"
+    ],
+    [
+      "raw_garnet"
+    ],
+    [
+      "raw_tourmaline"
+    ],
+    [
+      "raw_moonstone"
+    ],
+    [
+      "raw_turquoise"
+    ],
+    [
+      "raw_fluorite"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

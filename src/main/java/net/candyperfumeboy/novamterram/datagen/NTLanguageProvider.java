@@ -94,8 +94,6 @@ public class NTLanguageProvider extends LanguageProvider {
             add("advancements." + NovamTerram.MOD_ID + "." + id + ".description", text[1]);
         });
 
-        add("container." + NovamTerram.MOD_ID + ".lapidary", "Lapidary Table");
-
         // Armor trim materials (gems)
         for (String gem : new String[]{"opal", "iolite", "kyanite", "rhodochrosite", "jadeite", "lignite"}) {
             add("trim_material." + NovamTerram.MOD_ID + "." + gem, toTitle(gem) + " Material");

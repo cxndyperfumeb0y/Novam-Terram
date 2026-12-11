@@ -41,16 +41,6 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "jet": {
-      "conditions": {
-        "items": [
-          {
-            "items": "novamterram:jet"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "kyanite": {
       "conditions": {
         "items": [
@@ -168,9 +158,6 @@
     ],
     [
       "fluorite"
-    ],
-    [
-      "jet"
     ]
   ],
   "rewards": {

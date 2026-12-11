@@ -8,6 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import java.util.HashSet;
@@ -34,30 +35,16 @@ public class NTCreativeModTabs {
                         };
 
                         // --- MINERALS & ORES ---
-                        output.accept(NTItems.OPAL.get());
-                        output.accept(NTItems.RAW_OPAL.get());
-                        output.accept(NTBlocks.OPAL_BLOCK.get());
-                        output.accept(NTBlocks.OPAL_ORE.get());
-
-                        output.accept(NTItems.IOLITE.get());
-                        output.accept(NTItems.RAW_IOLITE.get());
-                        output.accept(NTBlocks.IOLITE_BLOCK.get());
-                        output.accept(NTBlocks.IOLITE_ORE.get());
-
-                        output.accept(NTItems.KYANITE.get());
-                        output.accept(NTItems.RAW_KYANITE.get());
-                        output.accept(NTBlocks.KYANITE_BLOCK.get());
-                        output.accept(NTBlocks.KYANITE_ORE.get());
-
-                        output.accept(NTItems.JADEITE.get());
-                        output.accept(NTItems.RAW_JADEITE.get());
-                        output.accept(NTBlocks.JADEITE_BLOCK.get());
-                        output.accept(NTBlocks.JADEITE_ORE.get());
-
-                        output.accept(NTItems.RHODOCHROSITE.get());
-                        output.accept(NTItems.RAW_RHODOCHROSITE.get());
-                        output.accept(NTBlocks.RHODOCHROSITE_BLOCK.get());
-                        output.accept(NTBlocks.RHODOCHROSITE_ORE.get());
+                        // Every gem lists the same way: gem, rough gem, storage block, then its ores in every rock
+                        gem(output, "opal", NTItems.OPAL.get(), NTItems.RAW_OPAL.get(), NTBlocks.OPAL_BLOCK.get());
+                        gem(output, "iolite", NTItems.IOLITE.get(), NTItems.RAW_IOLITE.get(), NTBlocks.IOLITE_BLOCK.get());
+                        gem(output, "kyanite", NTItems.KYANITE.get(), NTItems.RAW_KYANITE.get(), NTBlocks.KYANITE_BLOCK.get());
+                        gem(output, "jadeite", NTItems.JADEITE.get(), NTItems.RAW_JADEITE.get(), NTBlocks.JADEITE_BLOCK.get());
+                        gem(output, "rhodochrosite", NTItems.RHODOCHROSITE.get(), NTItems.RAW_RHODOCHROSITE.get(), NTBlocks.RHODOCHROSITE_BLOCK.get());
+                        for (var gem : NTBlocks.GEMS) {
+                            gem(output, gem.name, gem.cut.get(), gem.raw.get(), gem.block.get());
+                        }
+                        output.accept(NTBlocks.PEGMATITE.get());
 
                         output.accept(NTItems.LIGNITE_COAL.get());
                         output.accept(NTBlocks.LIGNITE_BLOCK.get());
@@ -66,7 +53,7 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.LIGNITE_NETHER_ORE.get());
                         output.accept(NTBlocks.LIGNITE_END_ORE.get());
 
-                        // --- ROCKS & GEM ORES IN ROCK ---
+                        // --- ROCKS ---
                         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
                             output.accept(rock.rock.get());
                             output.accept(rock.cobble.get());
@@ -105,8 +92,6 @@ public class NTCreativeModTabs {
                             output.accept(rock.polishedButton.get());
                             output.accept(rock.polishedPressurePlate.get());
                         }
-                        NTBlocks.HOST_ORES.forEach(ore -> output.accept(ore.get()));
-                        NTBlocks.DEEPSLATE_GEM_ORES.forEach(ore -> output.accept(ore.get()));
 
                         // --- SANDS, SOILS & STONE ---
                         output.accept(NTBlocks.BLUE_PODZOL.get());
@@ -310,5 +295,18 @@ public class NTCreativeModTabs {
 
     public static void register(IEventBus eventBus) {
         CREATIVE_MODE_TABS.register(eventBus);
+    }
+
+    /** One gem's entries: the gem, the rough gem, the storage block, then every ore of that gem (stone, deepslate and host rocks). */
+    private static void gem(CreativeModeTab.Output output, String name, Item cut, Item raw, Block block) {
+        output.accept(cut);
+        output.accept(raw);
+        output.accept(block);
+        for (var entry : NTBlocks.BLOCKS.getEntries()) {
+            String path = entry.getId().getPath();
+            if (path.equals(name + "_ore") || path.endsWith("_" + name + "_ore")) {
+                output.accept(entry.get());
+            }
+        }
     }
 }

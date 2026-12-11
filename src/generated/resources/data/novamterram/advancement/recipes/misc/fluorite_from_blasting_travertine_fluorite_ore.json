@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:fluorite_from_blasting_travertine_fluorite_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_travertine_fluorite_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:travertine_fluorite_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_travertine_fluorite_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:fluorite_from_blasting_travertine_fluorite_ore"
+    ]
+  }
+}

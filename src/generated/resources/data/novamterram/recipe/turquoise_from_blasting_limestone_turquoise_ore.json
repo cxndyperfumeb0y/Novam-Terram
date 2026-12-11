@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "turquoise",
+  "ingredient": {
+    "item": "novamterram:limestone_turquoise_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "novamterram:turquoise"
+  }
+}

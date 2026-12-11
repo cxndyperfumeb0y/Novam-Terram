@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "fluorite",
+  "ingredient": {
+    "item": "novamterram:pegmatite_fluorite_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "novamterram:fluorite"
+  }
+}

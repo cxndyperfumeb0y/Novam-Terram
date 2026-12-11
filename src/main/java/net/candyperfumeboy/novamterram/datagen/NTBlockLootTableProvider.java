@@ -101,20 +101,11 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.LIGNITE_END_ORE.get(), block -> createOreDrop(block, NTItems.LIGNITE_COAL.get()));
 
         // Every ore that holds a gem drops that gem's raw form: in stone, in deepslate and inside a rock
-        // The newer gems: block, ores in each host rock, and the crystal cluster
+        // The newer gems: storage block and the ores in each host rock
         dropSelf(NTBlocks.PEGMATITE.get());
-        dropSelf(NTBlocks.LAPIDARY_TABLE.get());
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
             dropSelf(gem.block.get());
             gem.ores.values().forEach(ore -> add(ore.get(), block -> createMultipleOreDrops(block, gem.raw.get(), 1, 3)));
-            add(gem.cluster.get(), block -> createMultipleOreDrops(block, gem.raw.get(), 1, 3));
-            if (gem.geode) {
-                // Buds drop only with Silk Touch; the budding block never drops (like budding amethyst)
-                for (DeferredBlock<Block> bud : List.of(gem.smallBud, gem.mediumBud, gem.largeBud)) {
-                    add(bud.get(), block -> this.createSilkTouchOnlyTable(block));
-                }
-                add(gem.budding.get(), noDrop());
-            }
         }
         gemOres(NTItems.RAW_OPAL, NTBlocks.OPAL_ORE, NTBlocks.DEEPSLATE_OPAL_ORE, NTBlocks.LIMESTONE_OPAL_ORE, NTBlocks.RHYOLITE_OPAL_ORE);
         gemOres(NTItems.RAW_IOLITE, NTBlocks.IOLITE_ORE, NTBlocks.DEEPSLATE_IOLITE_ORE, NTBlocks.SLATE_IOLITE_ORE, NTBlocks.GNEISS_IOLITE_ORE);

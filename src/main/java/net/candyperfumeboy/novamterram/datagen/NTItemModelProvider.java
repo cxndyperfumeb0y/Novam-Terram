@@ -30,12 +30,6 @@ public class NTItemModelProvider extends ItemModelProvider {
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
             basicItem(gem.raw.get());
             basicItem(gem.cut.get());
-            basicBlockItem(gem.cluster);
-            if (gem.geode) {
-                basicBlockItem(gem.smallBud);
-                basicBlockItem(gem.mediumBud);
-                basicBlockItem(gem.largeBud);
-            }
         }
         basicItem(NTItems.BEAR_CLAW.get());
         basicItem(NTItems.OLIVE.get());

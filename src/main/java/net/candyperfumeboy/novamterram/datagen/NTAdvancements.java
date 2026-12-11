@@ -47,7 +47,8 @@ public class NTAdvancements implements AdvancementProvider.AdvancementGenerator 
         put("root", "Novam Terram", "A new land lies beyond the old one.");
         put("explorer", "A Whole New World", "Visit every Novam Terram biome that is on by default.");
         put("first_gem", "Something Shiny", "Pick up a gem from the new stone.");
-        put("all_gems", "Gemcutter", "Collect every cut gem, from opal to peridot to jet.");
+        put("all_gems", "Gemcutter", "Collect every cut gem, from opal to peridot to fluorite.");
+        put("rockhound", "Rockhound", "Collect the rough form of every gem before it is cut.");
         put("petrified_cactus", "Stone Thorns", "Collect a petrified cactus from the Amber Sands.");
         put("geologist", "Geologist", "Collect every kind of rock: marble, limestone, slate, serpentinite, rhyolite, gneiss, travertine, chalk, shale and soapstone.");
         for (ResourceKey<Biome> key : NTBiomes.ALL) {
@@ -112,7 +113,23 @@ public class NTAdvancements implements AdvancementProvider.AdvancementGenerator 
             String name = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(gem.asItem()).getPath();
             allGems.addCriterion(name, InventoryChangeTrigger.TriggerInstance.hasItems(gem));
         }
-        allGems.save(saver, id("all_gems"));
+        AdvancementHolder cutAll = allGems.save(saver, id("all_gems"));
+
+        // Rockhound: the rough gems, straight out of the ground (a different task from cutting them)
+        List<ItemLike> rough = new java.util.ArrayList<>(List.of(NTItems.RAW_OPAL.get(), NTItems.RAW_IOLITE.get(), NTItems.RAW_KYANITE.get(),
+                NTItems.RAW_RHODOCHROSITE.get(), NTItems.RAW_JADEITE.get()));
+        for (var gem : NTBlocks.GEMS) {
+            rough.add(gem.raw.get());
+        }
+        Advancement.Builder rockhound = Advancement.Builder.advancement().parent(first)
+                .display(new ItemStack(NTItems.RAW_KYANITE.get()), title("rockhound"),
+                        description("rockhound"), null, AdvancementType.CHALLENGE, true, true, false)
+                .rewards(net.minecraft.advancements.AdvancementRewards.Builder.experience(100));
+        for (ItemLike gem : rough) {
+            String name = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(gem.asItem()).getPath();
+            rockhound.addCriterion(name, InventoryChangeTrigger.TriggerInstance.hasItems(gem));
+        }
+        rockhound.save(saver, id("rockhound"));
 
         // --- Petrified cactus ---
         Advancement.Builder.advancement().parent(root)
