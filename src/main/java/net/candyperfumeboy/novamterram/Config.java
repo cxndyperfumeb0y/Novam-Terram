@@ -52,7 +52,7 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_CYPRESS_FEN = toggle("biomes.enable_cypress_fen", "Should the Cypress Fen biome generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_GALLERY_FOREST = toggle("biomes.enable_gallery_forest", "Should the narrow Gallery Forest generate along rivers?", false);
+    public static final ModConfigSpec.BooleanValue ENABLE_GALLERY_FOREST = toggle("biomes.enable_gallery_forest", "Should the narrow Gallery Forest generate along rivers?", true);
 
     // Exotic & Tropical
     public static final ModConfigSpec.BooleanValue ENABLE_RAINFOREST = toggle("biomes.enable_rainforest", "Should the Rainforest biome generate?", true);
@@ -61,7 +61,7 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_MYRTLE_FIELDS = toggle("biomes.enable_myrtle_fields", "Should the flowering Myrtle Fields generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_FUNGAL_REACH = toggle("biomes.enable_fungal_reach", "Should the vertical, misty Fungal Reach generate?", false);
+    public static final ModConfigSpec.BooleanValue ENABLE_FUNGAL_REACH = toggle("biomes.enable_fungal_reach", "Should the vertical, misty Fungal Reach generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_AMBER_SANDS = toggle("biomes.enable_amber_sands", "Should the rare, crystalline Amber Sands generate?", true);
 

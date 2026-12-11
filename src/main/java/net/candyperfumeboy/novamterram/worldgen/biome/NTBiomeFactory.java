@@ -189,7 +189,6 @@ public class NTBiomeFactory {
 
         add(gen, Decoration.SURFACE_STRUCTURES, NTPlacedFeatures.AMBER_DUNES_PLACED);   // first, so everything else sits on the dunes
         add(gen, Decoration.UNDERGROUND_ORES, NTPlacedFeatures.AMBER_COPPER_PLACED, NTPlacedFeatures.AMBER_GOLD_PLACED);
-        add(gen, Decoration.UNDERGROUND_STRUCTURES, NTPlacedFeatures.AMBER_GEODE_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.CLIFF_SPIKE_PLACED,
                 NTPlacedFeatures.AMBER_HOODOO_PLACED,
@@ -200,8 +199,6 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.PETRIFIED_CACTUS_PLACED,
                 NTPlacedFeatures.AMBER_SCRUB_PLACED,
                 NTPlacedFeatures.GIANT_BONES_PLACED);
-        // TODO: Uncomment when features are implemented:
-        // gen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, features.getOrThrow(NTPlacedFeatures.AMBER_ORE_PLACED));
 
         return biome(climate(false, 2.0f, 0.0f),
                 colors(0x43D5EE, 0x3E2723, 0xE9C58E, 0x8FB4E8, 0xC6A15B, 0xBA8B02)

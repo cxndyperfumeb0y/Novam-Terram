@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 300,
+  "experience": 0.2,
+  "ingredient": {
+    "item": "novamterram:limestone"
+  },
+  "result": {
+    "count": 1,
+    "id": "novamterram:marble"
+  }
+}

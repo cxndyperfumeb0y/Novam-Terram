@@ -1,0 +1,9 @@
+{
+  "asset_name": "nt_tourmaline",
+  "description": {
+    "color": "#D8508C",
+    "translate": "trim_material.novamterram.tourmaline"
+  },
+  "ingredient": "novamterram:tourmaline",
+  "item_model_index": 0.019
+}

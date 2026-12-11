@@ -44,7 +44,7 @@ public class FrostSpruceTree extends Feature<HandTreeConfiguration> {
         }
 
         // Tiers every second block: wide at the foot, tapering to a spire. Odd tiers are thinner so the boughs read as layers.
-        int firstTier = 3;
+        int firstTier = 7;   // the lowest branches: the bare trunk below keeps the forest floor open
         for (int y = firstTier; y < height; y++) {
             double t = (double) (y - firstTier) / Math.max(1, height - firstTier);
             double r = radius * (1.0 - t) + 0.6;

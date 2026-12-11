@@ -27,6 +27,16 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.JADEITE.get()); basicItem(NTItems.RAW_JADEITE.get());
         basicItem(NTItems.RHODOCHROSITE.get()); basicItem(NTItems.RAW_RHODOCHROSITE.get());
         basicItem(NTItems.RAW_IOLITE.get()); basicItem(NTItems.IOLITE.get());
+        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
+            basicItem(gem.raw.get());
+            basicItem(gem.cut.get());
+            basicBlockItem(gem.cluster);
+            if (gem.geode) {
+                basicBlockItem(gem.smallBud);
+                basicBlockItem(gem.mediumBud);
+                basicBlockItem(gem.largeBud);
+            }
+        }
         basicItem(NTItems.BEAR_CLAW.get());
         basicItem(NTItems.OLIVE.get());
         basicItem(NTItems.MAPLE_SYRUP.get());

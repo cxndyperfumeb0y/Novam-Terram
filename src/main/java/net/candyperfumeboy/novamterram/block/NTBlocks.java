@@ -70,6 +70,37 @@ public class NTBlocks {
     public static final List<NTRockSet> ROCK_SETS = List.of(MARBLE, LIMESTONE, SLATE, SERPENTINITE, RHYOLITE, GNEISS, TRAVERTINE,
             CHALK, SHALE, SOAPSTONE);
 
+    /** Cuts rough gems into gemstones (see lapidary/). */
+    public static final DeferredBlock<Block> LAPIDARY_TABLE = registerBlock("lapidary_table", () -> new net.candyperfumeboy.novamterram.block.custom.LapidaryTableBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    /** Pegmatite: coarse pink-white granite that forms in veins, and where the rarer crystals grow. */
+    public static final DeferredBlock<Block> PEGMATITE = registerBlock("pegmatite", () -> new Block(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.TERRACOTTA_PINK).strength(2.4f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    // THE NEWER GEMS (see NTGem): the hosts say which rock each one forms in. Only some also form geodes.
+    public static final NTGem PERIDOT = new NTGem("peridot", 0xB5D84A, true, "serpentinite", "rhyolite");
+    public static final NTGem GARNET = new NTGem("garnet", 0xC0283A, true, "gneiss", "slate");
+    public static final NTGem TOURMALINE = new NTGem("tourmaline", 0xD8508C, true, "pegmatite", "rhyolite");
+    public static final NTGem MOONSTONE = new NTGem("moonstone", 0xDDE3F5, true, "pegmatite", "marble");
+    public static final NTGem TURQUOISE = new NTGem("turquoise", 0x48D6B8, true, "limestone", "travertine");
+    public static final NTGem FLUORITE = new NTGem("fluorite", 0x86D8AA, true, "pegmatite", "travertine");
+    public static final NTGem JET = new NTGem("jet", 0x5A5866, false, "shale", "soapstone");
+    public static final List<NTGem> GEMS = List.of(PERIDOT, GARNET, TOURMALINE, MOONSTONE, TURQUOISE, FLUORITE, JET);
+
+    /** The rock block a host name stands for ("gneiss", "pegmatite", ...). */
+    public static Block hostBlock(String host) {
+        if (host.equals("pegmatite")) {
+            return PEGMATITE.get();
+        }
+        for (NTRockSet rock : ROCK_SETS) {
+            if (rock.name.equals(host)) {
+                return rock.rock.get();
+            }
+        }
+        throw new IllegalArgumentException("Unknown host rock " + host);
+    }
+
     // GEM ORES THAT FORM INSIDE A SPECIFIC ROCK (named after the rock first, like "deepslate_iron_ore")
     public static final DeferredBlock<Block> LIMESTONE_OPAL_ORE = ore("limestone_opal_ore", SoundType.STONE);
     public static final DeferredBlock<Block> SLATE_IOLITE_ORE = ore("slate_iolite_ore", SoundType.STONE);

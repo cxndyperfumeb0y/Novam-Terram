@@ -70,7 +70,7 @@ final class NTPlacedPlants {
 
         // Light grass and tall grass in the open spots between stands of trees
         register(context, FOREST_CLEARING_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
-                onSurface(NoiseBasedCountPlacement.of(-8, 160.0D, 0.15D)));
+                onSurface(NoiseBasedCountPlacement.of(-6, 160.0D, 0.15D)));
 
         // Ferns under the thickest trees
         register(context, FOREST_FERNS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),

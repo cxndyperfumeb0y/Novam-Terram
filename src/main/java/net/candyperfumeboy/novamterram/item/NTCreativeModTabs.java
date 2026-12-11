@@ -192,6 +192,18 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.MAPLE_SYRUP_BLOCK.get());
                         output.accept(NTBlocks.CHANTERELLE_ITEM.get());
                         output.accept(NTItems.SAUTEED_CHANTERELLE.get());
+                        output.accept(NTItems.MYRTLE_BERRY.get());
+                        output.accept(NTItems.MYRTLE_HONEY.get());
+                        output.accept(NTItems.HEATHER_HONEY.get());
+                        output.accept(NTItems.LAVENDER_TEA.get());
+                        output.accept(NTItems.HEATHER_TEA.get());
+                        output.accept(NTItems.GOLDENROD_TEA.get());
+                        output.accept(NTItems.CONEFLOWER_TEA.get());
+                        output.accept(NTItems.COLUMBINE_TEA.get());
+                        output.accept(NTItems.FROSTBELL_TEA.get());
+                        output.accept(NTItems.SAFFRON_TEA.get());
+                        output.accept(NTItems.SAGE_TEA.get());
+                        output.accept(NTItems.MYRTLE_TEA.get());
                         output.accept(NTItems.HICKORY_NUT.get());
                         output.accept(NTBlocks.WHITE_PUMPKIN.get());
                         output.accept(NTBlocks.STRIPED_SQUASH.get());

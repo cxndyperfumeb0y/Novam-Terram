@@ -42,7 +42,7 @@ public class FraserFirTree extends Feature<HandTreeConfiguration> {
         for (int y = 0; y < height; y++) {
             tree.log(origin.above(y), config.logBlock(), Direction.Axis.Y);
         }
-        int firstTier = 1 + random.nextInt(2);
+        int firstTier = 5 + random.nextInt(2);   // the bare trunk below keeps the forest floor open
         for (int y = firstTier; y < height; y++) {
             double t = (double) (y - firstTier) / Math.max(1, height - firstTier);
             double r = radius * Math.pow(1.0 - t, 0.9) + 0.5;

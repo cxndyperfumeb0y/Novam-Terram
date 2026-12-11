@@ -201,21 +201,43 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         List<ItemLike> LIGNITE_SMELTABLES = List.of(NTBlocks.LIGNITE_ORE, NTBlocks.DEEPSLATE_LIGNITE_ORE, NTBlocks.LIGNITE_NETHER_ORE, NTBlocks.LIGNITE_END_ORE);
         List<ItemLike> GLASS_SMELTABLES = List.of(NTBlocks.OLIVINE_SAND, NTBlocks.AMBER_SAND, NTBlocks.WHITE_SAND);
 
-        oreSmelting(recipeOutput, OPAL_SMELTABLES, RecipeCategory.MISC, NTItems.OPAL.get(), 0.7f, 200, "opal");
-        oreSmelting(recipeOutput, KYANITE_SMELTABLES, RecipeCategory.MISC, NTItems.KYANITE.get(), 0.7f, 200, "kyanite");
-        oreSmelting(recipeOutput, JADEITE_SMELTABLES, RecipeCategory.MISC, NTItems.JADEITE.get(), 0.7f, 200, "jadeite");
-        oreSmelting(recipeOutput, RHODOCHROSITE_SMELTABLES, RecipeCategory.MISC, NTItems.RHODOCHROSITE.get(), 0.7f, 200, "rhodochrosite");
-        oreSmelting(recipeOutput, IOLITE_SMELTABLES, RecipeCategory.MISC, NTItems.IOLITE.get(), 0.7f, 200, "iolite");
         oreSmelting(recipeOutput, LIGNITE_SMELTABLES, RecipeCategory.MISC, NTItems.LIGNITE_COAL.get(), 0.15f, 200, "lignite");
         oreSmelting(recipeOutput, GLASS_SMELTABLES, RecipeCategory.MISC, Blocks.GLASS, 0.1f, 200, "glass");
 
-        oreBlasting(recipeOutput, OPAL_SMELTABLES, RecipeCategory.MISC, NTItems.OPAL.get(), 0.7f, 100, "opal");
-        oreBlasting(recipeOutput, KYANITE_SMELTABLES, RecipeCategory.MISC, NTItems.KYANITE.get(), 0.7f, 100, "kyanite");
-        oreBlasting(recipeOutput, JADEITE_SMELTABLES, RecipeCategory.MISC, NTItems.JADEITE.get(), 0.7f, 100, "jadeite");
-        oreBlasting(recipeOutput, RHODOCHROSITE_SMELTABLES, RecipeCategory.MISC, NTItems.RHODOCHROSITE.get(), 0.7f, 100, "rhodochrosite");
-        oreBlasting(recipeOutput, IOLITE_SMELTABLES, RecipeCategory.MISC, NTItems.IOLITE.get(), 0.7f, 100, "iolite");
         oreBlasting(recipeOutput, LIGNITE_SMELTABLES, RecipeCategory.MISC, NTItems.LIGNITE_COAL.get(), 0.15f, 100, "lignite");
 
+        // ==========================================
+        // LAPIDARY: rough gems are cut at the Lapidary Table (no smelting any more)
+        // ==========================================
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, NTBlocks.LAPIDARY_TABLE.get())
+                .pattern(" I ").pattern("SSS").pattern("P P")
+                .define('I', Items.IRON_INGOT).define('S', Blocks.SMOOTH_STONE).define('P', net.minecraft.tags.ItemTags.PLANKS)
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .save(recipeOutput);
+        Ingredient sand = Ingredient.of(net.minecraft.tags.ItemTags.SAND);
+        net.candyperfumeboy.novamterram.lapidary.LapidaryRecipeBuilder.save(recipeOutput, NTItems.RAW_OPAL.get(), sand, NTItems.OPAL.get(), "opal");
+        net.candyperfumeboy.novamterram.lapidary.LapidaryRecipeBuilder.save(recipeOutput, NTItems.RAW_IOLITE.get(), sand, NTItems.IOLITE.get(), "iolite");
+        net.candyperfumeboy.novamterram.lapidary.LapidaryRecipeBuilder.save(recipeOutput, NTItems.RAW_KYANITE.get(), sand, NTItems.KYANITE.get(), "kyanite");
+        net.candyperfumeboy.novamterram.lapidary.LapidaryRecipeBuilder.save(recipeOutput, NTItems.RAW_RHODOCHROSITE.get(), sand, NTItems.RHODOCHROSITE.get(), "rhodochrosite");
+        net.candyperfumeboy.novamterram.lapidary.LapidaryRecipeBuilder.save(recipeOutput, NTItems.RAW_JADEITE.get(), sand, NTItems.JADEITE.get(), "jadeite");
+        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
+            net.candyperfumeboy.novamterram.lapidary.LapidaryRecipeBuilder.save(recipeOutput, gem.raw.get(), sand, gem.cut.get(), gem.name);
+        }
+
+        // ==========================================
+        // METAMORPHISM: heat and pressure turn one rock into the next.
+        // A furnace makes the first change, a blast furnace the harder one.
+        // ==========================================
+        metamorphism(recipeOutput, NTBlocks.CHALK.rock.get(), NTBlocks.LIMESTONE.rock.get(), false);
+        metamorphism(recipeOutput, NTBlocks.TRAVERTINE.rock.get(), NTBlocks.LIMESTONE.rock.get(), false);
+        metamorphism(recipeOutput, NTBlocks.LIMESTONE.rock.get(), NTBlocks.MARBLE.rock.get(), true);
+        metamorphism(recipeOutput, NTBlocks.SHALE.rock.get(), NTBlocks.SLATE.rock.get(), false);
+        metamorphism(recipeOutput, NTBlocks.SLATE.rock.get(), NTBlocks.GNEISS.rock.get(), true);
+        metamorphism(recipeOutput, NTBlocks.SERPENTINITE.rock.get(), NTBlocks.SOAPSTONE.rock.get(), true);
+
+        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
+            registerGemRecipes(recipeOutput, gem.cut.get(), gem.block.get(), gem.name);
+        }
         registerGemRecipes(recipeOutput, NTItems.OPAL.get(), NTBlocks.OPAL_BLOCK.get(), "opal");
         registerGemRecipes(recipeOutput, NTItems.KYANITE.get(), NTBlocks.KYANITE_BLOCK.get(), "kyanite");
         registerGemRecipes(recipeOutput, NTItems.JADEITE.get(), NTBlocks.JADEITE_BLOCK.get(), "jadeite");
@@ -596,6 +618,18 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .pattern("##").pattern("##")
                 .define('#', pLog).group("bark")
                 .unlockedBy(getHasName(pLog), has(pLog)).save(recipeOutput);
+    }
+
+    /** One rock turns into another in a furnace (or in a blast furnace for the harder changes). */
+    private void metamorphism(RecipeOutput recipeOutput, Block from, Block to, boolean blast) {
+        String name = NovamTerram.MOD_ID + ":metamorphism/" + getItemName(from) + "_to_" + getItemName(to);
+        if (blast) {
+            SimpleCookingRecipeBuilder.blasting(Ingredient.of(from), RecipeCategory.BUILDING_BLOCKS, to, 0.2f, 300)
+                    .unlockedBy(getHasName(from), has(from)).save(recipeOutput, name + "_blasting");
+        } else {
+            SimpleCookingRecipeBuilder.smelting(Ingredient.of(from), RecipeCategory.BUILDING_BLOCKS, to, 0.1f, 200)
+                    .unlockedBy(getHasName(from), has(from)).save(recipeOutput, name + "_smelting");
+        }
     }
 
     protected static void oreSmelting(RecipeOutput recipeOutput, List<ItemLike> pIngredients, RecipeCategory pCategory, ItemLike pResult, float pExperience, int pCookingTIme, String pGroup) {

@@ -72,6 +72,12 @@ public class NovamTerramClient {
     }
 
     @SubscribeEvent
+    public static void onRegisterScreens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
+        event.register(net.candyperfumeboy.novamterram.lapidary.NTMenus.LAPIDARY.get(),
+                net.candyperfumeboy.novamterram.lapidary.LapidaryScreen::new);
+    }
+
+    @SubscribeEvent
     public static void onBlockColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tint) -> myrtleTint(level, pos, 0.0F),
                 NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.MYRTLE_LEAF_CARPET.get());

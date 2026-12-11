@@ -31,6 +31,9 @@ public class NTItemTagProvider extends ItemTagsProvider {
         // Gems that can be used as armor trim material in a smithing table
         this.tag(ItemTags.TRIM_MATERIALS).add(NTItems.OPAL.get(), NTItems.IOLITE.get(), NTItems.KYANITE.get(),
                 NTItems.RHODOCHROSITE.get(), NTItems.JADEITE.get(), NTItems.LIGNITE_COAL.get());
+        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
+            this.tag(ItemTags.TRIM_MATERIALS).add(gem.cut.get());
+        }
 
         copy(BlockTags.STAIRS, ItemTags.STAIRS);
         copy(BlockTags.SLABS, ItemTags.SLABS);

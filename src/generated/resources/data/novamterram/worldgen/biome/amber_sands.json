@@ -32,8 +32,7 @@
     ],
     [
       "minecraft:monster_room",
-      "minecraft:monster_room_deep",
-      "novamterram:amber_geode_placed"
+      "minecraft:monster_room_deep"
     ],
     [
       "novamterram:amber_dunes_placed"

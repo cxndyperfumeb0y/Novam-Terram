@@ -1,7 +1,7 @@
 {
   "type": "novamterram:fraser_fir_tree",
   "config": {
-    "base_height": 11,
+    "base_height": 14,
     "bee_chance": 0.0,
     "leaves": {
       "Name": "novamterram:fraser_fir_leaves",

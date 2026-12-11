@@ -121,6 +121,26 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.NEEDS_DIAMOND_TOOL).add(NTBlocks.SERPENTINITE_JADEITE_ORE.get(),
                 NTBlocks.LIMESTONE_RHODOCHROSITE_ORE.get(), NTBlocks.MARBLE_RHODOCHROSITE_ORE.get());
 
+        // --- THE NEWER GEMS ---
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(NTBlocks.PEGMATITE.get(), NTBlocks.LAPIDARY_TABLE.get());
+        tag(BlockTags.NEEDS_STONE_TOOL).add(NTBlocks.PEGMATITE.get());
+        tag(BlockTags.STONE_ORE_REPLACEABLES).add(NTBlocks.PEGMATITE.get());
+        tag(BlockTags.BASE_STONE_OVERWORLD).add(NTBlocks.PEGMATITE.get());
+        tag(Tags.Blocks.STONES).add(NTBlocks.PEGMATITE.get());
+        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).add(gem.block.get(), gem.cluster.get());
+            if (gem.geode) {
+                tag(BlockTags.MINEABLE_WITH_PICKAXE).add(gem.smallBud.get(), gem.mediumBud.get(), gem.largeBud.get(), gem.budding.get());
+            }
+            tag(BlockTags.NEEDS_IRON_TOOL).add(gem.block.get());
+            for (var ore : gem.ores.values()) {
+                tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ore.get());
+                tag(BlockTags.NEEDS_IRON_TOOL).add(ore.get());
+                tag(Tags.Blocks.ORES).add(ore.get());
+                tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(ore.get());
+            }
+        }
+
         // --- COMMON TAGS (so other mods, recipes and tools recognise our ores, storage blocks and stones) ---
         var stoneOres = new java.util.ArrayList<Block>(List.of(NTBlocks.OPAL_ORE.get(), NTBlocks.IOLITE_ORE.get(), NTBlocks.KYANITE_ORE.get(),
                 NTBlocks.JADEITE_ORE.get(), NTBlocks.RHODOCHROSITE_ORE.get(), NTBlocks.LIGNITE_ORE.get()));

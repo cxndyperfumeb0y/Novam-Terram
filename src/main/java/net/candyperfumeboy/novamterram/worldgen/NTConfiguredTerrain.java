@@ -205,22 +205,6 @@ final class NTConfiguredTerrain {
         register(context, AMBER_DUNES_KEY, NTFeatures.AMBER_DUNES.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, GIANT_BONES_KEY, NTFeatures.GIANT_BONES.get(), NoneFeatureConfiguration.INSTANCE);
 
-        // Amber geode: a hollow pocket lined with honey-coloured crystal, a calcite wall and a terracotta shell
-        register(context, AMBER_GEODE_KEY, Feature.GEODE, new GeodeConfiguration(
-                new GeodeBlockSettings(
-                        BlockStateProvider.simple(Blocks.AIR),
-                        BlockStateProvider.simple(Blocks.HONEYCOMB_BLOCK),
-                        BlockStateProvider.simple(Blocks.RAW_GOLD_BLOCK),
-                        BlockStateProvider.simple(Blocks.CALCITE),
-                        BlockStateProvider.simple(Blocks.ORANGE_TERRACOTTA),
-                        List.of(Blocks.HONEYCOMB_BLOCK.defaultBlockState()),
-                        BlockTags.FEATURES_CANNOT_REPLACE, BlockTags.GEODE_INVALID_BLOCKS),
-                new GeodeLayerSettings(1.5, 2.0, 2.8, 3.6),
-                new GeodeCrackSettings(0.9, 1.6, 2),
-                0.0, 0.12, true,
-                UniformInt.of(3, 4), UniformInt.of(3, 4), UniformInt.of(1, 2),
-                -3, 3, 0.05, 1));
-
         // Cacti, 1 to 3 tall, only where one could really stand
         register(context, AMBER_CACTUS_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(10, 7, 3,
                 PlacementUtils.filtered(Feature.BLOCK_COLUMN,

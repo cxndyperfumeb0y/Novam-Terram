@@ -1,7 +1,7 @@
 {
   "type": "novamterram:frost_spruce_tree",
   "config": {
-    "base_height": 17,
+    "base_height": 19,
     "bee_chance": 0.0,
     "leaves": {
       "Name": "novamterram:frosted_spruce_leaves",

@@ -1,0 +1,13 @@
+{
+  "type": "novamterram:lapidary",
+  "abrasive": {
+    "tag": "minecraft:sand"
+  },
+  "gem": {
+    "item": "novamterram:raw_iolite"
+  },
+  "result": {
+    "count": 1,
+    "id": "novamterram:iolite"
+  }
+}

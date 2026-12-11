@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "novamterram:block/jet_cluster",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "novamterram:block/jet_cluster",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "novamterram:block/jet_cluster",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "novamterram:block/jet_cluster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "novamterram:block/jet_cluster"
+    },
+    "facing=west": {
+      "model": "novamterram:block/jet_cluster",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

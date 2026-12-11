@@ -1,0 +1,9 @@
+{
+  "asset_name": "nt_peridot",
+  "description": {
+    "color": "#B5D84A",
+    "translate": "trim_material.novamterram.peridot"
+  },
+  "ingredient": "novamterram:peridot",
+  "item_model_index": 0.017
+}

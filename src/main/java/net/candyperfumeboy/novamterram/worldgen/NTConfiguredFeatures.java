@@ -253,7 +253,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CLIFF_SPIKE_KEY           = registerKey("cliff_spike");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_HOODOO_KEY          = registerKey("amber_hoodoo");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_ARCH_KEY            = registerKey("amber_arch");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_GEODE_KEY           = registerKey("amber_geode");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_BONES_KEY           = registerKey("giant_bones");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_DUNES_KEY           = registerKey("amber_dunes");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_CACTUS_KEY          = registerKey("amber_cactus");
@@ -286,6 +285,7 @@ public class NTConfiguredFeatures {
         NTConfiguredTrees.bootstrap(context);
         NTConfiguredPlants.bootstrap(context);
         NTConfiguredTerrain.bootstrap(context);
+        NTGemWorldgen.configured(context);
     }
 
     /** One boulder of each of our rocks, keyed by rock name ("gneiss" -> gneiss_boulder). */

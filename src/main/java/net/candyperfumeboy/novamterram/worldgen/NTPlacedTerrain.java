@@ -212,12 +212,6 @@ final class NTPlacedTerrain {
         register(context, GIANT_BONES_PLACED, configured.getOrThrow(NTConfiguredFeatures.GIANT_BONES_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(55)));
 
-        // Geodes are buried 3 to 6 blocks down, so the ones near the surface crack open onto the sand
-        register(context, AMBER_GEODE_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_GEODE_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(14), InSquarePlacement.spread(),
-                        PlacementUtils.HEIGHTMAP_WORLD_SURFACE, RandomOffsetPlacement.vertical(UniformInt.of(-6, -3)),
-                        BiomeFilter.biome()));
-
         register(context, AMBER_CACTUS_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_CACTUS_KEY),
                 onSurface(CountPlacement.of(2)));
         register(context, PETRIFIED_CACTUS_PLACED, configured.getOrThrow(NTConfiguredFeatures.PETRIFIED_CACTUS_KEY),

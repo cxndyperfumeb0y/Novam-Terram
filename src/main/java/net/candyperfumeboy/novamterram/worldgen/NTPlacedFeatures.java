@@ -347,7 +347,6 @@ public class NTPlacedFeatures {
     // --- AMBER SANDS ROCKS ---
     public static final ResourceKey<PlacedFeature> AMBER_HOODOO_PLACED     = registerKey("amber_hoodoo_placed");
     public static final ResourceKey<PlacedFeature> AMBER_ARCH_PLACED       = registerKey("amber_arch_placed");
-    public static final ResourceKey<PlacedFeature> AMBER_GEODE_PLACED      = registerKey("amber_geode_placed");
     public static final ResourceKey<PlacedFeature> GIANT_BONES_PLACED      = registerKey("giant_bones_placed");
     public static final ResourceKey<PlacedFeature> AMBER_DUNES_PLACED      = registerKey("amber_dunes_placed");
     public static final ResourceKey<PlacedFeature> AMBER_CACTUS_PLACED     = registerKey("amber_cactus_placed");
@@ -420,6 +419,7 @@ public class NTPlacedFeatures {
         NTPlacedPlants.bootstrap(context);
         gateSource = "terrain";
         NTPlacedTerrain.bootstrap(context);
+        NTGemWorldgen.placed(context);
         gateSource = null;
     }
 

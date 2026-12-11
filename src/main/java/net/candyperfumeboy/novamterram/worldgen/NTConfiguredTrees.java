@@ -292,9 +292,9 @@ final class NTConfiguredTrees {
         register(context, VIOLET_PAULOWNIA_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), 8, 3.2F, 0.08F));
         register(context, FROST_SPRUCE_KEY, NTFeatures.FROST_SPRUCE_TREE.get(),
-                hand(Blocks.SPRUCE_LOG, NTBlocks.FROSTED_SPRUCE_LEAVES.get(), 17, 3.6F, 0F));
+                hand(Blocks.SPRUCE_LOG, NTBlocks.FROSTED_SPRUCE_LEAVES.get(), 19, 3.6F, 0F));
         register(context, FRASER_FIR_KEY, NTFeatures.FRASER_FIR_TREE.get(),
-                hand(Blocks.SPRUCE_LOG, NTBlocks.FRASER_FIR_LEAVES.get(), 11, 2.6F, 0F));
+                hand(Blocks.SPRUCE_LOG, NTBlocks.FRASER_FIR_LEAVES.get(), 14, 2.6F, 0F));
         register(context, KRUMMHOLZ_BIRCH_KEY, NTFeatures.KRUMMHOLZ_BIRCH.get(),
                 hand(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, 4, 2.2F, 0F));
         register(context, RHODODENDRON_KEY, NTFeatures.RHODODENDRON_THICKET.get(),

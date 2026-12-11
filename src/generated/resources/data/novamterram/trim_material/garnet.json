@@ -1,0 +1,9 @@
+{
+  "asset_name": "nt_garnet",
+  "description": {
+    "color": "#C0283A",
+    "translate": "trim_material.novamterram.garnet"
+  },
+  "ingredient": "novamterram:garnet",
+  "item_model_index": 0.018
+}

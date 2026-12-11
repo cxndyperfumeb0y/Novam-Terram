@@ -95,6 +95,22 @@ public class NTBlockStateProvider extends BlockStateProvider {
         NTBlocks.HOST_ORES.forEach(this::blockWithItem);
         NTBlocks.DEEPSLATE_GEM_ORES.forEach(this::blockWithItem);
 
+        // --- THE NEWER GEMS (NTGem): storage block, ores in each host rock, and the crystal cluster ---
+        blockWithItem(NTBlocks.PEGMATITE);
+        simpleBlockWithItem(NTBlocks.LAPIDARY_TABLE.get(), models().cubeBottomTop("lapidary_table",
+                modLoc("block/lapidary_table_side"), mcLoc("block/smooth_stone"), modLoc("block/lapidary_table_top")));
+        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
+            blockWithItem(gem.block);
+            gem.ores.values().forEach(this::blockWithItem);
+            gemCluster(gem.cluster);
+            if (gem.geode) {
+                gemCluster(gem.smallBud);
+                gemCluster(gem.mediumBud);
+                gemCluster(gem.largeBud);
+                blockWithItem(gem.budding);
+            }
+        }
+
         // --- WOOD LOOP (Full Sets) ---
         for (NTWoodSet set : NTBlocks.WOOD_SETS) {
             Block log = set.log.get();
@@ -579,6 +595,23 @@ public class NTBlockStateProvider extends BlockStateProvider {
                 .modelForState().modelFile(body).addModel()
                 .partialState().with(net.candyperfumeboy.novamterram.block.custom.HangingBlueLichenBlock.TIP, true)
                 .modelForState().modelFile(tip).addModel();
+    }
+
+    /** A crystal cluster like the vanilla amethyst cluster: a cross model that points the way it faces. */
+    private void gemCluster(DeferredBlock<Block> cluster) {
+        String name = cluster.getId().getPath();
+        var model = models().cross(name, modLoc("block/" + name)).renderType("cutout");
+        getVariantBuilder(cluster.get()).forAllStatesExcept(state -> {
+            Direction facing = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING);
+            int x = facing == Direction.UP ? 0 : facing == Direction.DOWN ? 180 : 90;
+            int y = switch (facing) {
+                case EAST -> 90;
+                case SOUTH -> 180;
+                case WEST -> 270;
+                default -> 0;
+            };
+            return ConfiguredModel.builder().modelFile(model).rotationX(x).rotationY(y).build();
+        }, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED);
     }
 
     private void crossBlock(Block block) {

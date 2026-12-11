@@ -1,6 +1,26 @@
 {
   "parent": "novamterram:first_gem",
   "criteria": {
+    "fluorite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:fluorite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "garnet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:garnet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "iolite": {
       "conditions": {
         "items": [
@@ -21,11 +41,31 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "jet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:jet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "kyanite": {
       "conditions": {
         "items": [
           {
             "items": "novamterram:kyanite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "moonstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:moonstone"
           }
         ]
       },
@@ -41,11 +81,41 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "peridot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:peridot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "rhodochrosite": {
       "conditions": {
         "items": [
           {
             "items": "novamterram:rhodochrosite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "tourmaline": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:tourmaline"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "turquoise": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:turquoise"
           }
         ]
       },
@@ -80,6 +150,27 @@
     ],
     [
       "jadeite"
+    ],
+    [
+      "peridot"
+    ],
+    [
+      "garnet"
+    ],
+    [
+      "tourmaline"
+    ],
+    [
+      "moonstone"
+    ],
+    [
+      "turquoise"
+    ],
+    [
+      "fluorite"
+    ],
+    [
+      "jet"
     ]
   ],
   "rewards": {
