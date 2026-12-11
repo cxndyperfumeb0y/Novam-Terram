@@ -2,7 +2,7 @@
   "feature": "novamterram:blueberry_patch",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {
@@ -17,8 +17,8 @@
       "heightmap": "WORLD_SURFACE_WG"
     },
     {
-      "type": "novamterram:height_filter",
-      "at_or_above": true,
+      "type": "novamterram:placement_filter",
+      "mode": "at_or_above",
       "y": 124
     },
     {

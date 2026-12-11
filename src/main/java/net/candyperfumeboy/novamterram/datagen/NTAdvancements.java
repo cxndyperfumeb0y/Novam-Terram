@@ -62,7 +62,7 @@ public class NTAdvancements implements AdvancementProvider.AdvancementGenerator 
         HolderLookup.RegistryLookup<Biome> biomes = registries.lookupOrThrow(Registries.BIOME);
 
         AdvancementHolder root = Advancement.Builder.advancement()
-                .display(new ItemStack(NTItems.OPAL.get()), title("root"),
+                .display(new ItemStack(NTBlocks.OPAL.cut.get()), title("root"),
                         description("root"), BACKGROUND, AdvancementType.TASK, false, false, false)
                 .addCriterion("tick", PlayerTrigger.TriggerInstance.tick())
                 .save(saver, id("root"));
@@ -89,14 +89,12 @@ public class NTAdvancements implements AdvancementProvider.AdvancementGenerator 
                 .save(saver, id("explorer"));
 
         // --- Gems ---
-        List<ItemLike> gems = List.of(NTItems.OPAL.get(), NTItems.IOLITE.get(), NTItems.KYANITE.get(),
-                NTItems.RHODOCHROSITE.get(), NTItems.JADEITE.get());
-        gems = new java.util.ArrayList<>(gems);
+        List<ItemLike> gems = new java.util.ArrayList<>();
         for (var gem : NTBlocks.GEMS) {
             gems.add(gem.cut.get());
         }
         Advancement.Builder firstGem = Advancement.Builder.advancement().parent(root)
-                .display(new ItemStack(NTItems.IOLITE.get()), title("first_gem"),
+                .display(new ItemStack(NTBlocks.IOLITE.cut.get()), title("first_gem"),
                         description("first_gem"), null, AdvancementType.TASK, true, true, false)
                 .requirements(AdvancementRequirements.Strategy.OR);
         for (ItemLike gem : gems) {
@@ -106,7 +104,7 @@ public class NTAdvancements implements AdvancementProvider.AdvancementGenerator 
         AdvancementHolder first = firstGem.save(saver, id("first_gem"));
 
         Advancement.Builder allGems = Advancement.Builder.advancement().parent(first)
-                .display(new ItemStack(NTItems.JADEITE.get()), title("all_gems"),
+                .display(new ItemStack(NTBlocks.JADEITE.cut.get()), title("all_gems"),
                         description("all_gems"), null, AdvancementType.CHALLENGE, true, true, false)
                 .rewards(net.minecraft.advancements.AdvancementRewards.Builder.experience(100));
         for (ItemLike gem : gems) {
@@ -116,13 +114,12 @@ public class NTAdvancements implements AdvancementProvider.AdvancementGenerator 
         AdvancementHolder cutAll = allGems.save(saver, id("all_gems"));
 
         // Rockhound: the rough gems, straight out of the ground (a different task from cutting them)
-        List<ItemLike> rough = new java.util.ArrayList<>(List.of(NTItems.RAW_OPAL.get(), NTItems.RAW_IOLITE.get(), NTItems.RAW_KYANITE.get(),
-                NTItems.RAW_RHODOCHROSITE.get(), NTItems.RAW_JADEITE.get()));
+        List<ItemLike> rough = new java.util.ArrayList<>();
         for (var gem : NTBlocks.GEMS) {
             rough.add(gem.raw.get());
         }
         Advancement.Builder rockhound = Advancement.Builder.advancement().parent(first)
-                .display(new ItemStack(NTItems.RAW_KYANITE.get()), title("rockhound"),
+                .display(new ItemStack(NTBlocks.KYANITE.raw.get()), title("rockhound"),
                         description("rockhound"), null, AdvancementType.CHALLENGE, true, true, false)
                 .rewards(net.minecraft.advancements.AdvancementRewards.Builder.experience(100));
         for (ItemLike gem : rough) {

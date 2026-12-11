@@ -147,7 +147,7 @@ public class SilverFoxEntity extends AbstractNTFox {
         if (floor.is(Blocks.SNOW_BLOCK) || floor.is(Blocks.SNOW) || floor.is(NTBlocks.BLUE_PODZOL.get())) {
             hasDugThisPounce = true;
             if (this.random.nextFloat() < 0.1F) {
-                ItemStack loot = this.random.nextFloat() < 0.15F ? new ItemStack(NTItems.OPAL.get()) : new ItemStack(Items.IRON_NUGGET);
+                ItemStack loot = this.random.nextFloat() < 0.15F ? new ItemStack(NTBlocks.OPAL.cut.get()) : new ItemStack(Items.IRON_NUGGET);
                 ItemEntity item = new ItemEntity(this.level(), getX(), getY(), getZ(), loot);
                 item.setDeltaMovement(0, 0.2, 0);
                 this.level().addFreshEntity(item);

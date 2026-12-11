@@ -2,7 +2,7 @@
   "feature": "novamterram:limestone_rock",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "landforms"
     },
     {

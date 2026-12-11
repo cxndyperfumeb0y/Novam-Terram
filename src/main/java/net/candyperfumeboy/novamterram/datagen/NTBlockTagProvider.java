@@ -5,6 +5,7 @@ import java.util.List;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.block.NTGem;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
@@ -25,11 +26,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
     protected void addTags(HolderLookup.Provider provider) {
         // --- PICKAXE MINEABLE ---
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(NTBlocks.LIGNITE_BLOCK.get(), NTBlocks.OPAL_BLOCK.get(), NTBlocks.OPAL_ORE.get(),
-                        NTBlocks.RHODOCHROSITE_BLOCK.get(), NTBlocks.RHODOCHROSITE_ORE.get(),
-                        NTBlocks.KYANITE_BLOCK.get(), NTBlocks.KYANITE_ORE.get(),
-                        NTBlocks.IOLITE_BLOCK.get(), NTBlocks.IOLITE_ORE.get(),
-                        NTBlocks.JADEITE_BLOCK.get(), NTBlocks.JADEITE_ORE.get(),
+                .add(NTBlocks.LIGNITE_BLOCK.get(),
                         NTBlocks.DEEPSLATE_LIGNITE_ORE.get(), NTBlocks.LIGNITE_ORE.get(),
                         NTBlocks.LIGNITE_END_ORE.get(), NTBlocks.LIGNITE_NETHER_ORE.get(),
                         NTBlocks.CUT_OLIVINE_SANDSTONE.get(), NTBlocks.OLIVINE_SANDSTONE.get(),
@@ -65,24 +62,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
 
         // --- TOOL LEVELS ---
         tag(BlockTags.NEEDS_IRON_TOOL).add(NTBlocks.DEEPSLATE_LIGNITE_ORE.get(), NTBlocks.LIGNITE_END_ORE.get(),
-                NTBlocks.LIGNITE_NETHER_ORE.get(), NTBlocks.OPAL_ORE.get(), NTBlocks.OPAL_BLOCK.get(),
-                NTBlocks.IOLITE_ORE.get(), NTBlocks.IOLITE_BLOCK.get(), NTBlocks.KYANITE_ORE.get(), NTBlocks.KYANITE_BLOCK.get());
-        tag(BlockTags.NEEDS_DIAMOND_TOOL).add(NTBlocks.JADEITE_ORE.get(), NTBlocks.JADEITE_BLOCK.get(),
-                NTBlocks.RHODOCHROSITE_ORE.get(), NTBlocks.RHODOCHROSITE_BLOCK.get());
-
-        // --- GEM ORES IN RHYOLITE, GNEISS AND TRAVERTINE ---
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(NTBlocks.RHYOLITE_OPAL_ORE.get(), NTBlocks.TRAVERTINE_RHODOCHROSITE_ORE.get(),
-                NTBlocks.GNEISS_KYANITE_ORE.get(), NTBlocks.GNEISS_IOLITE_ORE.get());
-        tag(BlockTags.NEEDS_IRON_TOOL).add(NTBlocks.RHYOLITE_OPAL_ORE.get(), NTBlocks.GNEISS_KYANITE_ORE.get(), NTBlocks.GNEISS_IOLITE_ORE.get());
-        tag(BlockTags.NEEDS_DIAMOND_TOOL).add(NTBlocks.TRAVERTINE_RHODOCHROSITE_ORE.get());
-
-        // --- GEM ORES IN DEEPSLATE ---
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
-                NTBlocks.DEEPSLATE_OPAL_ORE.get(), NTBlocks.DEEPSLATE_IOLITE_ORE.get(), NTBlocks.DEEPSLATE_KYANITE_ORE.get(),
-                NTBlocks.DEEPSLATE_JADEITE_ORE.get(), NTBlocks.DEEPSLATE_RHODOCHROSITE_ORE.get());
-        tag(BlockTags.NEEDS_IRON_TOOL).add(NTBlocks.DEEPSLATE_OPAL_ORE.get(), NTBlocks.DEEPSLATE_IOLITE_ORE.get(),
-                NTBlocks.DEEPSLATE_KYANITE_ORE.get());
-        tag(BlockTags.NEEDS_DIAMOND_TOOL).add(NTBlocks.DEEPSLATE_JADEITE_ORE.get(), NTBlocks.DEEPSLATE_RHODOCHROSITE_ORE.get());
+                NTBlocks.LIGNITE_NETHER_ORE.get());
 
         // --- ROCKS AND GEM ORES IN ROCK ---
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
@@ -112,43 +92,23 @@ public class NTBlockTagProvider extends BlockTagsProvider {
             // Other mods that look for "stone" by the shared tag treat these rocks as stone too
             tag(Tags.Blocks.STONES).add(rock.rock.get());
         }
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
-                NTBlocks.LIMESTONE_OPAL_ORE.get(), NTBlocks.SLATE_IOLITE_ORE.get(), NTBlocks.SLATE_KYANITE_ORE.get(),
-                NTBlocks.MARBLE_KYANITE_ORE.get(), NTBlocks.SERPENTINITE_JADEITE_ORE.get(),
-                NTBlocks.LIMESTONE_RHODOCHROSITE_ORE.get(), NTBlocks.MARBLE_RHODOCHROSITE_ORE.get());
-        tag(BlockTags.NEEDS_IRON_TOOL).add(NTBlocks.LIMESTONE_OPAL_ORE.get(), NTBlocks.SLATE_IOLITE_ORE.get(),
-                NTBlocks.SLATE_KYANITE_ORE.get(), NTBlocks.MARBLE_KYANITE_ORE.get());
-        tag(BlockTags.NEEDS_DIAMOND_TOOL).add(NTBlocks.SERPENTINITE_JADEITE_ORE.get(),
-                NTBlocks.LIMESTONE_RHODOCHROSITE_ORE.get(), NTBlocks.MARBLE_RHODOCHROSITE_ORE.get());
-
-        // --- THE NEWER GEMS ---
-        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
-            for (var ore : gem.ores.values()) {
+        // --- GEM ORES: every ore of every gem (see NTGem) ---
+        for (NTGem gem : NTBlocks.GEMS) {
+            gem.ores.forEach((host, ore) -> {
                 tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ore.get());
-                tag(BlockTags.NEEDS_IRON_TOOL).add(ore.get());
+                tag(gem.diamondTier ? BlockTags.NEEDS_DIAMOND_TOOL : BlockTags.NEEDS_IRON_TOOL).add(ore.get());
                 tag(Tags.Blocks.ORES).add(ore.get());
-                tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(ore.get());
-            }
+                tag(host.equals("deepslate") ? Tags.Blocks.ORES_IN_GROUND_DEEPSLATE : Tags.Blocks.ORES_IN_GROUND_STONE).add(ore.get());
+            });
         }
 
         // --- COMMON TAGS (so other mods, recipes and tools recognise our ores, storage blocks and stones) ---
-        var stoneOres = new java.util.ArrayList<Block>(List.of(NTBlocks.OPAL_ORE.get(), NTBlocks.IOLITE_ORE.get(), NTBlocks.KYANITE_ORE.get(),
-                NTBlocks.JADEITE_ORE.get(), NTBlocks.RHODOCHROSITE_ORE.get(), NTBlocks.LIGNITE_ORE.get()));
-        NTBlocks.HOST_ORES.forEach(ore -> stoneOres.add(ore.get()));
-        var deepslateOres = new java.util.ArrayList<Block>(List.of(NTBlocks.DEEPSLATE_LIGNITE_ORE.get()));
-        NTBlocks.DEEPSLATE_GEM_ORES.forEach(ore -> deepslateOres.add(ore.get()));
-        for (Block ore : stoneOres) {
-            tag(Tags.Blocks.ORES).add(ore);
-            tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(ore);
-        }
-        for (Block ore : deepslateOres) {
-            tag(Tags.Blocks.ORES).add(ore);
-            tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(ore);
-        }
+        tag(Tags.Blocks.ORES).add(NTBlocks.LIGNITE_ORE.get(), NTBlocks.DEEPSLATE_LIGNITE_ORE.get());
+        tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(NTBlocks.LIGNITE_ORE.get());
+        tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(NTBlocks.DEEPSLATE_LIGNITE_ORE.get());
         tag(Tags.Blocks.ORES).add(NTBlocks.LIGNITE_NETHER_ORE.get(), NTBlocks.LIGNITE_END_ORE.get());
         tag(Tags.Blocks.ORES_IN_GROUND_NETHERRACK).add(NTBlocks.LIGNITE_NETHER_ORE.get());
-        tag(Tags.Blocks.STORAGE_BLOCKS).add(NTBlocks.LIGNITE_BLOCK.get(), NTBlocks.OPAL_BLOCK.get(), NTBlocks.IOLITE_BLOCK.get(),
-                NTBlocks.KYANITE_BLOCK.get(), NTBlocks.JADEITE_BLOCK.get(), NTBlocks.RHODOCHROSITE_BLOCK.get());
+        tag(Tags.Blocks.STORAGE_BLOCKS).add(NTBlocks.LIGNITE_BLOCK.get());
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
             tag(Tags.Blocks.STONES).add(rock.rock.get());
             tag(Tags.Blocks.COBBLESTONES).add(rock.cobble.get(), rock.mossyCobble.get());
@@ -163,11 +123,6 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.WALLS).add(NTBlocks.OLIVINE_SANDSTONE_WALL.get(), NTBlocks.AMBER_SANDSTONE_WALL.get(), NTBlocks.WHITE_SANDSTONE_WALL.get());
         tag(BlockTags.STAIRS).add(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_STAIRS.get(), NTBlocks.SMOOTH_AMBER_SANDSTONE_STAIRS.get(), NTBlocks.SMOOTH_WHITE_SANDSTONE_STAIRS.get(), NTBlocks.OLIVINE_SANDSTONE_STAIRS.get(), NTBlocks.AMBER_SANDSTONE_STAIRS.get(), NTBlocks.WHITE_SANDSTONE_STAIRS.get());
         tag(BlockTags.SLABS).add(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_SLAB.get(), NTBlocks.CUT_OLIVINE_SANDSTONE_SLAB.get(), NTBlocks.SMOOTH_AMBER_SANDSTONE_SLAB.get(), NTBlocks.CUT_AMBER_SANDSTONE_SLAB.get(), NTBlocks.SMOOTH_WHITE_SANDSTONE_SLAB.get(), NTBlocks.CUT_WHITE_SANDSTONE_SLAB.get(), NTBlocks.OLIVINE_SANDSTONE_SLAB.get(), NTBlocks.AMBER_SANDSTONE_SLAB.get(), NTBlocks.WHITE_SANDSTONE_SLAB.get());
-
-        // --- BEACON & ORES ---
-        tag(BlockTags.BEACON_BASE_BLOCKS).add(NTBlocks.OPAL_BLOCK.get(), NTBlocks.IOLITE_BLOCK.get(), NTBlocks.KYANITE_BLOCK.get(), NTBlocks.JADEITE_BLOCK.get(), NTBlocks.RHODOCHROSITE_BLOCK.get());
-        tag(Tags.Blocks.ORES).add(NTBlocks.OPAL_ORE.get(), NTBlocks.IOLITE_ORE.get(), NTBlocks.KYANITE_ORE.get(), NTBlocks.JADEITE_ORE.get(), NTBlocks.RHODOCHROSITE_ORE.get(), NTBlocks.LIGNITE_ORE.get(), NTBlocks.DEEPSLATE_LIGNITE_ORE.get(), NTBlocks.LIGNITE_NETHER_ORE.get(), NTBlocks.LIGNITE_END_ORE.get());
-        tag(Tags.Blocks.STORAGE_BLOCKS).add(NTBlocks.OPAL_BLOCK.get(), NTBlocks.IOLITE_BLOCK.get(), NTBlocks.KYANITE_BLOCK.get(), NTBlocks.JADEITE_BLOCK.get(), NTBlocks.RHODOCHROSITE_BLOCK.get(), NTBlocks.LIGNITE_BLOCK.get());
 
         // --- FLORA ---
         tag(BlockTags.SMALL_FLOWERS).add(NTBlocks.HEATHER.get(), NTBlocks.PURPLE_BLUEBELL.get(), NTBlocks.BLUEBELL.get(), NTBlocks.LAVENDER.get(), NTBlocks.ASTER.get(), NTBlocks.THISTLE.get(), NTBlocks.GOLDENROD.get(), NTBlocks.AUTUMN_CROCUS.get(), NTBlocks.SAFFRON_CROCUS.get(), NTBlocks.BROMELIAD.get(), NTBlocks.TRILLIUM.get(), NTBlocks.BUNCHBERRY.get(), NTBlocks.LINGONBERRY.get(), NTBlocks.FLAME_AZALEA.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.PURPLE_CONEFLOWER.get(), NTBlocks.WILD_COLUMBINE.get(), NTBlocks.CARDINAL_FLOWER.get(), NTBlocks.GLACIER_LILY.get(), NTBlocks.FROSTBELL.get(), NTBlocks.CALIFORNIA_POPPY.get(), NTBlocks.GORSE.get(), NTBlocks.SAGEBRUSH.get(), NTBlocks.AGAVE.get(), NTBlocks.DRY_GRASS.get());

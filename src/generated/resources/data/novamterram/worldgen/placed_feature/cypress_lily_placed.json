@@ -2,7 +2,7 @@
   "feature": "novamterram:cypress_lily_patch",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

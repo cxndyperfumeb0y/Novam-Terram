@@ -2,7 +2,7 @@
   "feature": "novamterram:fungal_reach_vegetation",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

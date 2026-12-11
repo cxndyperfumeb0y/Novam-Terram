@@ -52,11 +52,6 @@ public class NTLanguageProvider extends LanguageProvider {
     }
 
     private void addSpecialNames() {
-        addBlock(NTBlocks.OPAL_BLOCK, "Block of Opal");
-        addBlock(NTBlocks.RHODOCHROSITE_BLOCK, "Block of Rhodochrosite");
-        addBlock(NTBlocks.IOLITE_BLOCK, "Block of Iolite");
-        addBlock(NTBlocks.JADEITE_BLOCK, "Block of Jadeite");
-        addBlock(NTBlocks.KYANITE_BLOCK, "Block of Kyanite");
         addBlock(NTBlocks.LIGNITE_BLOCK, "Block of Lignite");
         addBlock(NTBlocks.LIGNITE_NETHER_ORE, "Nether Lignite Ore");
         addBlock(NTBlocks.LIGNITE_END_ORE, "End Lignite Ore");
@@ -95,7 +90,7 @@ public class NTLanguageProvider extends LanguageProvider {
         });
 
         // Armor trim materials (gems)
-        for (String gem : new String[]{"opal", "iolite", "kyanite", "rhodochrosite", "jadeite", "lignite"}) {
+        for (String gem : new String[]{"lignite"}) {
             add("trim_material." + NovamTerram.MOD_ID + "." + gem, toTitle(gem) + " Material");
         }
         for (var gem : NTBlocks.GEMS) {

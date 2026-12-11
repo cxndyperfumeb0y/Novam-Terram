@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#novamterram:has_limestone",
-  "features": "novamterram:limestone_opal_ore_placed",
-  "step": "underground_ores"
-}

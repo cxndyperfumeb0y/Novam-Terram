@@ -2,7 +2,7 @@
   "feature": "novamterram:basalt_dike",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "landforms"
     },
     {

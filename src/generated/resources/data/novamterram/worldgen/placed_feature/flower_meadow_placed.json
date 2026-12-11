@@ -2,7 +2,7 @@
   "feature": "minecraft:flower_flower_forest",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

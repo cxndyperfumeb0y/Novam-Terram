@@ -2,7 +2,7 @@
   "feature": "novamterram:diorite_magical_rock",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "landforms"
     },
     {

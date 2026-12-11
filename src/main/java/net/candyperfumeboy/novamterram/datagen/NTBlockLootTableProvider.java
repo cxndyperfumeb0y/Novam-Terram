@@ -42,11 +42,6 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         // ==========================================
         // MINERALS & SANDSTONE
         // ==========================================
-        dropSelf(NTBlocks.OPAL_BLOCK.get());
-        dropSelf(NTBlocks.RHODOCHROSITE_BLOCK.get());
-        dropSelf(NTBlocks.JADEITE_BLOCK.get());
-        dropSelf(NTBlocks.KYANITE_BLOCK.get());
-        dropSelf(NTBlocks.IOLITE_BLOCK.get());
         dropSelf(NTBlocks.LIGNITE_BLOCK.get());
 
         // Olivine Set
@@ -100,18 +95,10 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.LIGNITE_NETHER_ORE.get(), block -> createOreDrop(block, NTItems.LIGNITE_COAL.get()));
         add(NTBlocks.LIGNITE_END_ORE.get(), block -> createOreDrop(block, NTItems.LIGNITE_COAL.get()));
 
-        // Every ore that holds a gem drops that gem's raw form: in stone, in deepslate and inside a rock
-        // The newer gems: the ores in each host rock
+        // Every ore that holds a gem drops that gem's raw form (stone, deepslate and rock hosts alike)
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
             gem.ores.values().forEach(ore -> add(ore.get(), block -> createMultipleOreDrops(block, gem.raw.get(), 1, 3)));
         }
-        gemOres(NTItems.RAW_OPAL, NTBlocks.OPAL_ORE, NTBlocks.DEEPSLATE_OPAL_ORE, NTBlocks.LIMESTONE_OPAL_ORE, NTBlocks.RHYOLITE_OPAL_ORE);
-        gemOres(NTItems.RAW_IOLITE, NTBlocks.IOLITE_ORE, NTBlocks.DEEPSLATE_IOLITE_ORE, NTBlocks.SLATE_IOLITE_ORE, NTBlocks.GNEISS_IOLITE_ORE);
-        gemOres(NTItems.RAW_KYANITE, NTBlocks.KYANITE_ORE, NTBlocks.DEEPSLATE_KYANITE_ORE, NTBlocks.SLATE_KYANITE_ORE,
-                NTBlocks.MARBLE_KYANITE_ORE, NTBlocks.GNEISS_KYANITE_ORE);
-        gemOres(NTItems.RAW_JADEITE, NTBlocks.JADEITE_ORE, NTBlocks.DEEPSLATE_JADEITE_ORE, NTBlocks.SERPENTINITE_JADEITE_ORE);
-        gemOres(NTItems.RAW_RHODOCHROSITE, NTBlocks.RHODOCHROSITE_ORE, NTBlocks.DEEPSLATE_RHODOCHROSITE_ORE,
-                NTBlocks.LIMESTONE_RHODOCHROSITE_ORE, NTBlocks.MARBLE_RHODOCHROSITE_ORE, NTBlocks.TRAVERTINE_RHODOCHROSITE_ORE);
 
         // Rocks: mining the rock gives cobbled rock (silk touch gives the rock itself), like stone
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
@@ -252,14 +239,6 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.CARDINAL_FLOWER.get());
 
         add(NTBlocks.IRIS.get(), block -> createDoublePlantWithSeedDrops(block, block));
-    }
-
-    /** Gives each of these ores the same drops: 1 to 3 of the raw gem, more with Fortune, the ore itself with Silk Touch. */
-    @SafeVarargs
-    private void gemOres(DeferredItem<Item> rawGem, DeferredBlock<Block>... ores) {
-        for (DeferredBlock<Block> ore : ores) {
-            add(ore.get(), block -> createMultipleOreDrops(block, rawGem.get(), 1, 3));
-        }
     }
 
     protected LootTable.Builder createPetalsDrops(Block block) {

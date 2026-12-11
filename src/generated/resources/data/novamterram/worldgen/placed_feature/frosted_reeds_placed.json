@@ -2,7 +2,7 @@
   "feature": "novamterram:frosted_reeds",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

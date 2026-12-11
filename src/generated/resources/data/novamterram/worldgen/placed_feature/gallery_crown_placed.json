@@ -2,7 +2,7 @@
   "feature": "novamterram:gallery_crown",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "trees"
     },
     {

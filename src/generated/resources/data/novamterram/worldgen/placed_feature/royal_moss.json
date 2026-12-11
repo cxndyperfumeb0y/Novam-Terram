@@ -2,7 +2,7 @@
   "feature": "novamterram:royal_moss_carpet",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

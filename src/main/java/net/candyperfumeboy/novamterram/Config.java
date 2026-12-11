@@ -102,7 +102,7 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_VANILLA_BIOME_ROCKS = toggle("terrain.enable_vanilla_biome_rocks",
             "Should some vanilla biomes (plains, taiga, jungle, peaks and others) also get our rocks below the surface? This is read when the game starts, so restart after changing it.", true);
 
-    /** True if the named group of features is switched on. Used by the ConfigGate placement rule. */
+    /** True if the named group of features is switched on. Used by the NTPlacementFilter (config mode). */
     public static boolean featureEnabled(String group) {
         return switch (group) {
             case "trees" -> ENABLE_CUSTOM_TREES.get();

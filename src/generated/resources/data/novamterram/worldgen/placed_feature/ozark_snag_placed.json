@@ -2,7 +2,7 @@
   "feature": "novamterram:dead_snag_tree",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "trees"
     },
     {

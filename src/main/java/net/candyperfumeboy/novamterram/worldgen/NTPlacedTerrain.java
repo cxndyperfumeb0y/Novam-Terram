@@ -1,6 +1,5 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
-import net.candyperfumeboy.novamterram.worldgen.biome.surface.HeightFilter;
 import net.minecraft.core.Direction;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.core.*;
@@ -32,20 +31,16 @@ final class NTPlacedTerrain {
                 onGround(RarityFilter.onAverageOnceEvery(24)));
 
         register(context, LIGNITE_ORE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.OVERWORLD_LIGNITE_ORE_KEY),
-                NTOrePlacement.commonOrePlacement(12,
+                NTPlacedFeatures.commonOrePlacement(12,
                         HeightRangePlacement.triangle(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(80))));
 
         register(context, NETHER_LIGNITE_ORE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.NETHER_LIGNITE_ORE_KEY),
-                NTOrePlacement.commonOrePlacement(9,
+                NTPlacedFeatures.commonOrePlacement(9,
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(80))));
 
         register(context, END_LIGNITE_ORE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.END_LIGNITE_ORE_KEY),
-                NTOrePlacement.commonOrePlacement(12,
+                NTPlacedFeatures.commonOrePlacement(12,
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(80))));
-
-        register(context, OPAL_ORE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.OPAL_ORE_KEY),
-                NTOrePlacement.commonOrePlacement(12,
-                        HeightRangePlacement.triangle(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(120))));
 
         // ======================================================================
         //  GEOLOGY (the numbers are: how many bodies per chunk, and the height range they sit in)
@@ -55,27 +50,10 @@ final class NTPlacedTerrain {
         register(context, SLATE_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.SLATE_ROCK_KEY), geology(8, -40, 120));
         register(context, SERPENTINITE_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.SERPENTINITE_ROCK_KEY), geology(6, -30, 100));
 
-        register(context, LIMESTONE_OPAL_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.LIMESTONE_OPAL_ORE_KEY), geology(12, -20, 90));
-        register(context, SLATE_IOLITE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SLATE_IOLITE_ORE_KEY), geology(10, -40, 60));
-        register(context, SLATE_KYANITE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SLATE_KYANITE_ORE_KEY), geology(8, -10, 120));
-        register(context, MARBLE_KYANITE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MARBLE_KYANITE_ORE_KEY), geology(10, 20, 200));
-        register(context, SERPENTINITE_JADEITE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SERPENTINITE_JADEITE_ORE_KEY), geology(10, -30, 80));
-        register(context, LIMESTONE_RHODOCHROSITE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.LIMESTONE_RHODOCHROSITE_ORE_KEY), geology(7, -50, 30));
-        register(context, MARBLE_RHODOCHROSITE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MARBLE_RHODOCHROSITE_ORE_KEY), geology(7, -50, 60));
-
-        register(context, IOLITE_STONE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.IOLITE_STONE_ORE_KEY), geology(3, -64, 0));
-        register(context, KYANITE_STONE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.KYANITE_STONE_ORE_KEY), geology(3, 0, 100));
-        register(context, JADEITE_STONE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.JADEITE_STONE_ORE_KEY), geology(3, -50, 40));
-        register(context, RHODOCHROSITE_STONE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.RHODOCHROSITE_STONE_ORE_KEY), geology(2, -64, -8));
-
         // Rhyolite, gneiss and travertine
         register(context, RHYOLITE_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.RHYOLITE_ROCK_KEY), geology(7, -20, 110));
         register(context, GNEISS_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.GNEISS_ROCK_KEY), geology(8, -40, 160));
         register(context, TRAVERTINE_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.TRAVERTINE_ROCK_KEY), geology(6, -10, 80));
-        register(context, RHYOLITE_OPAL_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.RHYOLITE_OPAL_ORE_KEY), geology(10, -20, 110));
-        register(context, TRAVERTINE_RHODOCHROSITE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.TRAVERTINE_RHODOCHROSITE_ORE_KEY), geology(7, -30, 60));
-        register(context, GNEISS_KYANITE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GNEISS_KYANITE_ORE_KEY), geology(8, -20, 140));
-        register(context, GNEISS_IOLITE_ORE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GNEISS_IOLITE_ORE_KEY), geology(7, -40, 40));
 
         // Added SurfaceWaterDepthFilter so ice patches form near water edges, not in open water
         register(context, MIRROR_ICE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MIRROR_ICE_PATCH),
@@ -295,7 +273,7 @@ final class NTPlacedTerrain {
 
         // Mossy boulders scattered over the Appalachian balds
         register(context, APPALACHIAN_BALD_ROCKS_PLACED, configured.getOrThrow(NTConfiguredFeatures.MOSSY_ERRATIC),
-                withHeight(onGround(RarityFilter.onAverageOnceEvery(4)), HeightFilter.atOrAbove(APPALACHIAN_TREELINE)));
+                withHeight(onGround(RarityFilter.onAverageOnceEvery(4)), NTPlacementFilter.atOrAbove(APPALACHIAN_TREELINE)));
 
         // Appalachian Highlands: mountain streams, springs and fallen timber
         register(context, APPALACHIAN_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
@@ -332,7 +310,7 @@ final class NTPlacedTerrain {
 
     /** Placement for rock bodies and gem ores: this many attempts per chunk, anywhere between the two heights. */
     private static List<PlacementModifier> geology(int count, int minY, int maxY) {
-        return NTOrePlacement.commonOrePlacement(count,
+        return NTPlacedFeatures.commonOrePlacement(count,
                 HeightRangePlacement.uniform(VerticalAnchor.absolute(minY), VerticalAnchor.absolute(maxY)));
     }
 }

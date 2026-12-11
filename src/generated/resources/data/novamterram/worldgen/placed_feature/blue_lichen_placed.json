@@ -2,7 +2,7 @@
   "feature": "novamterram:blue_lichen_patch",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

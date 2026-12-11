@@ -2,7 +2,7 @@
   "feature": "novamterram:cove_wildflower_patch",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {
@@ -17,8 +17,8 @@
       "heightmap": "OCEAN_FLOOR_WG"
     },
     {
-      "type": "novamterram:height_filter",
-      "at_or_above": false,
+      "type": "novamterram:placement_filter",
+      "mode": "below",
       "y": 110
     },
     {

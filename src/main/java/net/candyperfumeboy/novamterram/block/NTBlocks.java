@@ -1,7 +1,7 @@
 package net.candyperfumeboy.novamterram.block;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
-import net.candyperfumeboy.novamterram.block.custom.AuraBlock;
+import net.candyperfumeboy.novamterram.block.NTGem.Ore;
 import net.candyperfumeboy.novamterram.block.custom.OliveHangingBlock;
 import net.candyperfumeboy.novamterram.item.NTItems;
 import net.candyperfumeboy.novamterram.worldgen.tree.NTTreeGrowers;
@@ -38,16 +38,6 @@ public class NTBlocks {
     // ==========================================
     // GEMS & ORES
     // ==========================================
-    public static final DeferredBlock<Block> OPAL_BLOCK = gemBlock("opal_block", AuraBlock.GemAura.OPAL);
-    public static final DeferredBlock<Block> OPAL_ORE = ore("opal_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> IOLITE_BLOCK = gemBlock("iolite_block", AuraBlock.GemAura.IOLITE);
-    public static final DeferredBlock<Block> IOLITE_ORE = ore("iolite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> KYANITE_BLOCK = gemBlock("kyanite_block", AuraBlock.GemAura.KYANITE);
-    public static final DeferredBlock<Block> KYANITE_ORE = ore("kyanite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> JADEITE_BLOCK = gemBlock("jadeite_block", AuraBlock.GemAura.JADEITE);
-    public static final DeferredBlock<Block> JADEITE_ORE = ore("jadeite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> RHODOCHROSITE_BLOCK = gemBlock("rhodochrosite_block", AuraBlock.GemAura.RHODOCHROSITE);
-    public static final DeferredBlock<Block> RHODOCHROSITE_ORE = ore("rhodochrosite_ore", SoundType.STONE);
     public static final DeferredBlock<Block> LIGNITE_BLOCK = registerBlock("lignite_block", () -> new Block(BlockBehaviour.Properties.of().strength(4f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
     public static final DeferredBlock<Block> LIGNITE_ORE = ore("lignite_ore", SoundType.STONE);
     public static final DeferredBlock<Block> LIGNITE_NETHER_ORE = ore("lignite_nether_ore", SoundType.NETHER_ORE);
@@ -69,14 +59,32 @@ public class NTBlocks {
     public static final List<NTRockSet> ROCK_SETS = List.of(MARBLE, LIMESTONE, SLATE, SERPENTINITE, RHYOLITE, GNEISS, TRAVERTINE,
             CHALK, SHALE, SOAPSTONE);
 
-    // THE NEWER GEMS (see NTGem): the hosts say which rock each one forms in.
-    public static final NTGem PERIDOT = new NTGem("peridot", 0xB5D84A, "serpentinite", "rhyolite");
-    public static final NTGem GARNET = new NTGem("garnet", 0xC0283A, "gneiss", "slate");
-    public static final NTGem TOURMALINE = new NTGem("tourmaline", 0xD8508C, "rhyolite");
-    public static final NTGem MOONSTONE = new NTGem("moonstone", 0xDDE3F5, "marble");
-    public static final NTGem TURQUOISE = new NTGem("turquoise", 0x48D6B8, "limestone", "travertine");
-    public static final NTGem FLUORITE = new NTGem("fluorite", 0x86D8AA, "travertine");
-    public static final List<NTGem> GEMS = List.of(PERIDOT, GARNET, TOURMALINE, MOONSTONE, TURQUOISE, FLUORITE);
+    // GEMS (see NTGem). Ore.rock(host, vein size, attempts per chunk, lowest y, highest y) forms inside one of our rocks;
+    // Ore.stone(...) forms in plain stone and deepslate, in the named biomes.
+    public static final NTGem OPAL = new NTGem("opal", 0x9FB4F0, false,
+            Ore.stone(12, 12, -64, 120, "opal"), Ore.rock("limestone", 8, 12, -20, 90), Ore.rock("rhyolite", 8, 10, -20, 110));
+    public static final NTGem IOLITE = new NTGem("iolite", 0x7C74E6, false,
+            Ore.stone(5, 3, -64, 0, "slate"), Ore.rock("slate", 7, 10, -40, 60), Ore.rock("gneiss", 7, 7, -40, 40));
+    public static final NTGem KYANITE = new NTGem("kyanite", 0x5079CE, false,
+            Ore.stone(5, 3, 0, 100, "marble"), Ore.rock("slate", 7, 8, -10, 120), Ore.rock("marble", 7, 10, 20, 200),
+            Ore.rock("gneiss", 7, 8, -20, 140));
+    public static final NTGem JADEITE = new NTGem("jadeite", 0x6DCE6B, true,
+            Ore.stone(5, 3, -50, 40, "serpentinite"), Ore.rock("serpentinite", 7, 10, -30, 80));
+    public static final NTGem RHODOCHROSITE = new NTGem("rhodochrosite", 0xD9707A, true,
+            Ore.stone(4, 2, -64, -8, "overworld"), Ore.rock("limestone", 6, 7, -50, 30), Ore.rock("marble", 6, 7, -50, 60),
+            Ore.rock("travertine", 6, 7, -30, 60));
+    public static final NTGem PERIDOT = new NTGem("peridot", 0xB5D84A, false,
+            Ore.rock("serpentinite", 7, 8, -30, 80), Ore.rock("rhyolite", 7, 8, -30, 80));
+    public static final NTGem GARNET = new NTGem("garnet", 0xC0283A, false,
+            Ore.rock("gneiss", 7, 8, -40, 60), Ore.rock("slate", 7, 8, -40, 60));
+    public static final NTGem TOURMALINE = new NTGem("tourmaline", 0xD8508C, false, Ore.rock("rhyolite", 7, 8, -20, 90));
+    public static final NTGem MOONSTONE = new NTGem("moonstone", 0xDDE3F5, false, Ore.rock("marble", 7, 8, -10, 100));
+    public static final NTGem TURQUOISE = new NTGem("turquoise", 0x48D6B8, false,
+            Ore.rock("limestone", 7, 8, -20, 70), Ore.rock("travertine", 7, 8, -20, 70));
+    public static final NTGem FLUORITE = new NTGem("fluorite", 0x86D8AA, false, Ore.rock("travertine", 7, 8, -40, 50));
+    /** In this order: it decides the trim item-model index of each gem. */
+    public static final List<NTGem> GEMS = List.of(OPAL, IOLITE, KYANITE, JADEITE, RHODOCHROSITE,
+            PERIDOT, GARNET, TOURMALINE, MOONSTONE, TURQUOISE, FLUORITE);
 
     /** The rock block a host name stands for ("gneiss", "slate", ...). */
     public static Block hostBlock(String host) {
@@ -87,31 +95,6 @@ public class NTBlocks {
         }
         throw new IllegalArgumentException("Unknown host rock " + host);
     }
-
-    // GEM ORES THAT FORM INSIDE A SPECIFIC ROCK (named after the rock first, like "deepslate_iron_ore")
-    public static final DeferredBlock<Block> LIMESTONE_OPAL_ORE = ore("limestone_opal_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> SLATE_IOLITE_ORE = ore("slate_iolite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> SLATE_KYANITE_ORE = ore("slate_kyanite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> MARBLE_KYANITE_ORE = ore("marble_kyanite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> SERPENTINITE_JADEITE_ORE = ore("serpentinite_jadeite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> LIMESTONE_RHODOCHROSITE_ORE = ore("limestone_rhodochrosite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> MARBLE_RHODOCHROSITE_ORE = ore("marble_rhodochrosite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> RHYOLITE_OPAL_ORE = ore("rhyolite_opal_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> TRAVERTINE_RHODOCHROSITE_ORE = ore("travertine_rhodochrosite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> GNEISS_KYANITE_ORE = ore("gneiss_kyanite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> GNEISS_IOLITE_ORE = ore("gneiss_iolite_ore", SoundType.STONE);
-    public static final List<DeferredBlock<Block>> HOST_ORES = List.of(RHYOLITE_OPAL_ORE, TRAVERTINE_RHODOCHROSITE_ORE,
-            GNEISS_KYANITE_ORE, GNEISS_IOLITE_ORE, LIMESTONE_OPAL_ORE, SLATE_IOLITE_ORE, SLATE_KYANITE_ORE,
-            MARBLE_KYANITE_ORE, SERPENTINITE_JADEITE_ORE, LIMESTONE_RHODOCHROSITE_ORE, MARBLE_RHODOCHROSITE_ORE);
-
-    // THE GEM ORES AS THEY APPEAR IN DEEPSLATE
-    public static final DeferredBlock<Block> DEEPSLATE_OPAL_ORE = ore("deepslate_opal_ore", SoundType.DEEPSLATE);
-    public static final DeferredBlock<Block> DEEPSLATE_IOLITE_ORE = ore("deepslate_iolite_ore", SoundType.DEEPSLATE);
-    public static final DeferredBlock<Block> DEEPSLATE_KYANITE_ORE = ore("deepslate_kyanite_ore", SoundType.DEEPSLATE);
-    public static final DeferredBlock<Block> DEEPSLATE_JADEITE_ORE = ore("deepslate_jadeite_ore", SoundType.DEEPSLATE);
-    public static final DeferredBlock<Block> DEEPSLATE_RHODOCHROSITE_ORE = ore("deepslate_rhodochrosite_ore", SoundType.DEEPSLATE);
-    public static final List<DeferredBlock<Block>> DEEPSLATE_GEM_ORES = List.of(DEEPSLATE_OPAL_ORE, DEEPSLATE_IOLITE_ORE,
-            DEEPSLATE_KYANITE_ORE, DEEPSLATE_JADEITE_ORE, DEEPSLATE_RHODOCHROSITE_ORE);
 
     // ==========================================
     // HIGHLANDS & TAIGA FLORA
@@ -397,11 +380,6 @@ public class NTBlocks {
         DeferredBlock<T> registered = BLOCKS.register(name, block);
         NTItems.ITEMS.register(name, () -> new BlockItem(registered.get(), new Item.Properties()));
         return registered;
-    }
-
-    private static DeferredBlock<Block> gemBlock(String name, AuraBlock.GemAura aura) {
-        return registerBlock(name, () -> new AuraBlock(BlockBehaviour.Properties.of()
-                .strength(4f).lightLevel(state -> 5).requiresCorrectToolForDrops().randomTicks().sound(SoundType.AMETHYST), aura));
     }
 
     private static DeferredBlock<Block> ore(String name, SoundType sound) {

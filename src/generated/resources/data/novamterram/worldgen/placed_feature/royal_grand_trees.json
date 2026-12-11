@@ -2,7 +2,7 @@
   "feature": "novamterram:paulownia_grand_tree",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

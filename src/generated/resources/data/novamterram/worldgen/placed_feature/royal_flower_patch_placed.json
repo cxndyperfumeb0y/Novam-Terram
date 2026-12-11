@@ -2,7 +2,7 @@
   "feature": "novamterram:royal_flower_patch",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

@@ -22,11 +22,6 @@ public class NTItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
         // --- MINERALS & ORES ---
         basicItem(NTItems.LIGNITE_COAL.get());
-        basicItem(NTItems.OPAL.get()); basicItem(NTItems.RAW_OPAL.get());
-        basicItem(NTItems.KYANITE.get()); basicItem(NTItems.RAW_KYANITE.get());
-        basicItem(NTItems.JADEITE.get()); basicItem(NTItems.RAW_JADEITE.get());
-        basicItem(NTItems.RHODOCHROSITE.get()); basicItem(NTItems.RAW_RHODOCHROSITE.get());
-        basicItem(NTItems.RAW_IOLITE.get()); basicItem(NTItems.IOLITE.get());
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
             basicItem(gem.raw.get());
             basicItem(gem.cut.get());

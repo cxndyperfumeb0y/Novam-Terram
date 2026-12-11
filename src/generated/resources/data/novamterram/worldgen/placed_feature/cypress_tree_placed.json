@@ -2,7 +2,7 @@
   "feature": "novamterram:bayou_cypress",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "trees"
     },
     {

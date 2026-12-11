@@ -2,7 +2,7 @@
   "feature": "novamterram:autumnal_tarn",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "water"
     },
     {

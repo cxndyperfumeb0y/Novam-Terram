@@ -2,7 +2,7 @@
   "feature": "novamterram:amber_gold",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "landforms"
     },
     {

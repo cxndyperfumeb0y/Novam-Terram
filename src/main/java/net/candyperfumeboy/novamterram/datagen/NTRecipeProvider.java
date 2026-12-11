@@ -191,11 +191,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         // ==========================================
         // MINERALS & ORES
         // ==========================================
-        List<ItemLike> OPAL_SMELTABLES = List.of(NTItems.RAW_OPAL, NTBlocks.RHYOLITE_OPAL_ORE, NTBlocks.OPAL_ORE, NTBlocks.DEEPSLATE_OPAL_ORE, NTBlocks.LIMESTONE_OPAL_ORE);
-        List<ItemLike> KYANITE_SMELTABLES = List.of(NTItems.RAW_KYANITE, NTBlocks.GNEISS_KYANITE_ORE, NTBlocks.KYANITE_ORE, NTBlocks.DEEPSLATE_KYANITE_ORE, NTBlocks.SLATE_KYANITE_ORE, NTBlocks.MARBLE_KYANITE_ORE);
-        List<ItemLike> JADEITE_SMELTABLES = List.of(NTItems.RAW_JADEITE, NTBlocks.JADEITE_ORE, NTBlocks.DEEPSLATE_JADEITE_ORE, NTBlocks.SERPENTINITE_JADEITE_ORE);
-        List<ItemLike> RHODOCHROSITE_SMELTABLES = List.of(NTItems.RAW_RHODOCHROSITE, NTBlocks.TRAVERTINE_RHODOCHROSITE_ORE, NTBlocks.RHODOCHROSITE_ORE, NTBlocks.DEEPSLATE_RHODOCHROSITE_ORE, NTBlocks.LIMESTONE_RHODOCHROSITE_ORE, NTBlocks.MARBLE_RHODOCHROSITE_ORE);
-        List<ItemLike> IOLITE_SMELTABLES = List.of(NTItems.RAW_IOLITE, NTBlocks.GNEISS_IOLITE_ORE, NTBlocks.IOLITE_ORE, NTBlocks.DEEPSLATE_IOLITE_ORE, NTBlocks.SLATE_IOLITE_ORE);
         List<ItemLike> LIGNITE_SMELTABLES = List.of(NTBlocks.LIGNITE_ORE, NTBlocks.DEEPSLATE_LIGNITE_ORE, NTBlocks.LIGNITE_NETHER_ORE, NTBlocks.LIGNITE_END_ORE);
         List<ItemLike> GLASS_SMELTABLES = List.of(NTBlocks.OLIVINE_SAND, NTBlocks.AMBER_SAND, NTBlocks.WHITE_SAND);
 
@@ -205,11 +200,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         oreBlasting(recipeOutput, LIGNITE_SMELTABLES, RecipeCategory.MISC, NTItems.LIGNITE_COAL.get(), 0.15f, 100, "lignite");
 
         // Raw gems and gem ores are fired in a blast furnace only (no furnace)
-        oreBlasting(recipeOutput, OPAL_SMELTABLES, RecipeCategory.MISC, NTItems.OPAL.get(), 0.7f, 100, "opal");
-        oreBlasting(recipeOutput, KYANITE_SMELTABLES, RecipeCategory.MISC, NTItems.KYANITE.get(), 0.7f, 100, "kyanite");
-        oreBlasting(recipeOutput, JADEITE_SMELTABLES, RecipeCategory.MISC, NTItems.JADEITE.get(), 0.7f, 100, "jadeite");
-        oreBlasting(recipeOutput, RHODOCHROSITE_SMELTABLES, RecipeCategory.MISC, NTItems.RHODOCHROSITE.get(), 0.7f, 100, "rhodochrosite");
-        oreBlasting(recipeOutput, IOLITE_SMELTABLES, RecipeCategory.MISC, NTItems.IOLITE.get(), 0.7f, 100, "iolite");
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
             List<ItemLike> fired = new java.util.ArrayList<>();
             fired.add(gem.raw.get());
@@ -227,12 +217,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         metamorphism(recipeOutput, NTBlocks.SHALE.rock.get(), NTBlocks.SLATE.rock.get(), false);
         metamorphism(recipeOutput, NTBlocks.SLATE.rock.get(), NTBlocks.GNEISS.rock.get(), true);
         metamorphism(recipeOutput, NTBlocks.SERPENTINITE.rock.get(), NTBlocks.SOAPSTONE.rock.get(), true);
-
-        registerGemRecipes(recipeOutput, NTItems.OPAL.get(), NTBlocks.OPAL_BLOCK.get(), "opal");
-        registerGemRecipes(recipeOutput, NTItems.KYANITE.get(), NTBlocks.KYANITE_BLOCK.get(), "kyanite");
-        registerGemRecipes(recipeOutput, NTItems.JADEITE.get(), NTBlocks.JADEITE_BLOCK.get(), "jadeite");
-        registerGemRecipes(recipeOutput, NTItems.RHODOCHROSITE.get(), NTBlocks.RHODOCHROSITE_BLOCK.get(), "rhodochrosite");
-        registerGemRecipes(recipeOutput, NTItems.IOLITE.get(), NTBlocks.IOLITE_BLOCK.get(), "iolite");
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, NTBlocks.LIGNITE_BLOCK.get())
                 .pattern("LLL").pattern("LLL").pattern("LLL")
@@ -257,25 +241,25 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         // ==========================================
         // GEM DYES
         // ==========================================
-        gemDye(recipeOutput, NTItems.OPAL.get(), Items.CYAN_DYE, "opal");
-        gemDye(recipeOutput, NTItems.IOLITE.get(), Items.PURPLE_DYE, "iolite");
-        gemDye(recipeOutput, NTItems.KYANITE.get(), Items.BLUE_DYE, "kyanite");
-        gemDye(recipeOutput, NTItems.JADEITE.get(), Items.GREEN_DYE, "jadeite");
-        gemDye(recipeOutput, NTItems.RHODOCHROSITE.get(), Items.PINK_DYE, "rhodochrosite");
+        gemDye(recipeOutput, NTBlocks.OPAL.cut.get(), Items.CYAN_DYE, "opal");
+        gemDye(recipeOutput, NTBlocks.IOLITE.cut.get(), Items.PURPLE_DYE, "iolite");
+        gemDye(recipeOutput, NTBlocks.KYANITE.cut.get(), Items.BLUE_DYE, "kyanite");
+        gemDye(recipeOutput, NTBlocks.JADEITE.cut.get(), Items.GREEN_DYE, "jadeite");
+        gemDye(recipeOutput, NTBlocks.RHODOCHROSITE.cut.get(), Items.PINK_DYE, "rhodochrosite");
 
         // ==========================================
         // ROCKS (each rock has a gem that is set into its chiseled block)
         // ==========================================
-        rockRecipes(recipeOutput, NTBlocks.MARBLE, NTItems.KYANITE.get());
-        rockRecipes(recipeOutput, NTBlocks.LIMESTONE, NTItems.OPAL.get());
-        rockRecipes(recipeOutput, NTBlocks.SLATE, NTItems.IOLITE.get());
-        rockRecipes(recipeOutput, NTBlocks.SERPENTINITE, NTItems.JADEITE.get());
-        rockRecipes(recipeOutput, NTBlocks.RHYOLITE, NTItems.OPAL.get());
-        rockRecipes(recipeOutput, NTBlocks.GNEISS, NTItems.KYANITE.get());
-        rockRecipes(recipeOutput, NTBlocks.TRAVERTINE, NTItems.RHODOCHROSITE.get());
-        rockRecipes(recipeOutput, NTBlocks.CHALK, NTItems.RHODOCHROSITE.get());
-        rockRecipes(recipeOutput, NTBlocks.SHALE, NTItems.OPAL.get());
-        rockRecipes(recipeOutput, NTBlocks.SOAPSTONE, NTItems.JADEITE.get());
+        rockRecipes(recipeOutput, NTBlocks.MARBLE, NTBlocks.KYANITE.cut.get());
+        rockRecipes(recipeOutput, NTBlocks.LIMESTONE, NTBlocks.OPAL.cut.get());
+        rockRecipes(recipeOutput, NTBlocks.SLATE, NTBlocks.IOLITE.cut.get());
+        rockRecipes(recipeOutput, NTBlocks.SERPENTINITE, NTBlocks.JADEITE.cut.get());
+        rockRecipes(recipeOutput, NTBlocks.RHYOLITE, NTBlocks.OPAL.cut.get());
+        rockRecipes(recipeOutput, NTBlocks.GNEISS, NTBlocks.KYANITE.cut.get());
+        rockRecipes(recipeOutput, NTBlocks.TRAVERTINE, NTBlocks.RHODOCHROSITE.cut.get());
+        rockRecipes(recipeOutput, NTBlocks.CHALK, NTBlocks.RHODOCHROSITE.cut.get());
+        rockRecipes(recipeOutput, NTBlocks.SHALE, NTBlocks.OPAL.cut.get());
+        rockRecipes(recipeOutput, NTBlocks.SOAPSTONE, NTBlocks.JADEITE.cut.get());
 
         // ==========================================
         // THE WOOD LOOP
@@ -582,19 +566,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .define('L', leaves.get())
                 .unlockedBy(getHasName(leaves.get()), has(leaves.get()))
                 .save(recipeOutput);
-    }
-
-    private void registerGemRecipes(RecipeOutput recipeOutput, Item gem, Block block, String name) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, block)
-                .pattern("###").pattern("###").pattern("###")
-                .define('#', gem)
-                .unlockedBy("has_" + name, has(gem))
-                .save(recipeOutput);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, gem, 9)
-                .requires(block)
-                .unlockedBy("has_" + name + "_block", has(block))
-                .save(recipeOutput, NovamTerram.MOD_ID + ":" + name + "_from_block");
     }
 
     protected static void planksFromLogs(RecipeOutput recipeOutput, ItemLike pPlanks, Block pLog, int pAmount) {

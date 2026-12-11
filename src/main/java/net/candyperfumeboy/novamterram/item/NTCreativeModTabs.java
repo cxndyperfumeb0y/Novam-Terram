@@ -35,14 +35,9 @@ public class NTCreativeModTabs {
                         };
 
                         // --- MINERALS & ORES ---
-                        // Every gem lists the same way: gem, rough gem, storage block, then its ores in every rock
-                        gem(output, "opal", NTItems.OPAL.get(), NTItems.RAW_OPAL.get(), NTBlocks.OPAL_BLOCK.get());
-                        gem(output, "iolite", NTItems.IOLITE.get(), NTItems.RAW_IOLITE.get(), NTBlocks.IOLITE_BLOCK.get());
-                        gem(output, "kyanite", NTItems.KYANITE.get(), NTItems.RAW_KYANITE.get(), NTBlocks.KYANITE_BLOCK.get());
-                        gem(output, "jadeite", NTItems.JADEITE.get(), NTItems.RAW_JADEITE.get(), NTBlocks.JADEITE_BLOCK.get());
-                        gem(output, "rhodochrosite", NTItems.RHODOCHROSITE.get(), NTItems.RAW_RHODOCHROSITE.get(), NTBlocks.RHODOCHROSITE_BLOCK.get());
+                        // Every gem lists the same way: gem, rough gem, then its ores in stone, deepslate and every rock
                         for (var gem : NTBlocks.GEMS) {
-                            gem(output, gem.name, gem.cut.get(), gem.raw.get(), null);
+                            gem(output, gem.name, gem.cut.get(), gem.raw.get());
                         }
 
                         output.accept(NTItems.LIGNITE_COAL.get());
@@ -294,13 +289,10 @@ public class NTCreativeModTabs {
         CREATIVE_MODE_TABS.register(eventBus);
     }
 
-    /** One gem's entries: the gem, the rough gem, the storage block, then every ore of that gem (stone, deepslate and host rocks). */
-    private static void gem(CreativeModeTab.Output output, String name, Item cut, Item raw, Block block) {
+    /** One gem's entries: the gem, the rough gem, then every ore of that gem (stone, deepslate and host rocks). */
+    private static void gem(CreativeModeTab.Output output, String name, Item cut, Item raw) {
         output.accept(cut);
         output.accept(raw);
-        if (block != null) {
-            output.accept(block);
-        }
         for (var entry : NTBlocks.BLOCKS.getEntries()) {
             String path = entry.getId().getPath();
             if (path.equals(name + "_ore") || path.endsWith("_" + name + "_ore")) {

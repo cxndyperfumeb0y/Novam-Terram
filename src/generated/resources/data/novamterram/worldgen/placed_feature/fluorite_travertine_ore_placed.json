@@ -2,7 +2,7 @@
   "feature": "novamterram:fluorite_travertine_ore",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "ores"
     },
     {

@@ -2,7 +2,7 @@
   "feature": "novamterram:bluebell_trees",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "trees"
     },
     {

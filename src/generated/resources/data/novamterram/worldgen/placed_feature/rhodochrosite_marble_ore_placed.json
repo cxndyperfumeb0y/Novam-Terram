@@ -1,0 +1,31 @@
+{
+  "feature": "novamterram:rhodochrosite_marble_ore",
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "ores"
+    },
+    {
+      "type": "minecraft:count",
+      "count": 7
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "absolute": 60
+        },
+        "min_inclusive": {
+          "absolute": -50
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

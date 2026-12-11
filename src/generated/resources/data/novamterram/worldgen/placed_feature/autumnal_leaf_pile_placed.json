@@ -2,7 +2,7 @@
   "feature": "novamterram:autumnal_leaf_pile",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

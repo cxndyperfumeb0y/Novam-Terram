@@ -2,7 +2,7 @@
   "feature": "novamterram:frost_spruce",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "trees"
     },
     {
@@ -161,8 +161,8 @@
       }
     },
     {
-      "type": "novamterram:height_filter",
-      "at_or_above": false,
+      "type": "novamterram:placement_filter",
+      "mode": "below",
       "y": 134
     },
     {

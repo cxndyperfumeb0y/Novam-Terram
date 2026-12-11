@@ -2,7 +2,7 @@
   "feature": "novamterram:calcite_boulder",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "landforms"
     },
     {

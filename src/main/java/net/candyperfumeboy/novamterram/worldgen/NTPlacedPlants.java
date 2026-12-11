@@ -1,6 +1,5 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
-import net.candyperfumeboy.novamterram.worldgen.biome.surface.HeightFilter;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -144,7 +143,7 @@ final class NTPlacedPlants {
         register(context, ADIRONDACK_LINGONBERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.LINGONBERRY_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(3)));
         register(context, APPALACHIAN_COVE_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.COVE_WILDFLOWER_PATCH),
-                withHeight(onGround(RarityFilter.onAverageOnceEvery(2)), HeightFilter.below(APPALACHIAN_FIR_LINE + 10)));
+                withHeight(onGround(RarityFilter.onAverageOnceEvery(2)), NTPlacementFilter.below(APPALACHIAN_FIR_LINE + 10)));
         register(context, ADIRONDACK_BERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
                 onSurface(RarityFilter.onAverageOnceEvery(8)));
 
@@ -160,13 +159,13 @@ final class NTPlacedPlants {
 
         // Heath balds above the tree line: a wildflower meadow studded with azalea and blueberry thickets
         register(context, APPALACHIAN_BALD_SHRUBS_PLACED, configured.getOrThrow(NTConfiguredFeatures.APPALACHIAN_BALD_SHRUBS),
-                withHeight(onGround(RarityFilter.onAverageOnceEvery(1)), HeightFilter.atOrAbove(APPALACHIAN_TREELINE)));
+                withHeight(onGround(RarityFilter.onAverageOnceEvery(1)), NTPlacementFilter.atOrAbove(APPALACHIAN_TREELINE)));
         register(context, APPALACHIAN_BALD_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
-                withHeight(onSurface(CountPlacement.of(5)), HeightFilter.atOrAbove(APPALACHIAN_TREELINE)));
+                withHeight(onSurface(CountPlacement.of(5)), NTPlacementFilter.atOrAbove(APPALACHIAN_TREELINE)));
         register(context, APPALACHIAN_BALD_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FLOWER_PATCH),
-                withHeight(onGround(CountPlacement.of(2)), HeightFilter.atOrAbove(APPALACHIAN_TREELINE)));
+                withHeight(onGround(CountPlacement.of(2)), NTPlacementFilter.atOrAbove(APPALACHIAN_TREELINE)));
         register(context, APPALACHIAN_BALD_BERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
-                withHeight(onSurface(RarityFilter.onAverageOnceEvery(2)), HeightFilter.atOrAbove(APPALACHIAN_TREELINE)));
+                withHeight(onSurface(RarityFilter.onAverageOnceEvery(2)), NTPlacementFilter.atOrAbove(APPALACHIAN_TREELINE)));
 
         // Ozark Forest floor: grass and ferns, redbud blossom drifts, wild berries
         register(context, OZARK_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),

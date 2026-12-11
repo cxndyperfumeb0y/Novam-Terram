@@ -2,7 +2,7 @@
   "feature": "minecraft:patch_large_fern",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

@@ -2,7 +2,7 @@
   "feature": "novamterram:royal_trees_selector",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

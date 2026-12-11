@@ -2,7 +2,7 @@
   "feature": "novamterram:mirror_mire_tree_selector",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "trees"
     },
     {

@@ -2,7 +2,7 @@
   "feature": "novamterram:royal_fallen_log_x",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

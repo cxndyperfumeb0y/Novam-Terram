@@ -2,7 +2,7 @@
   "feature": "novamterram:bluebell_floor",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "landforms"
     },
     {

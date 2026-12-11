@@ -2,7 +2,7 @@
   "feature": "novamterram:tourmaline_rhyolite_ore",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "ores"
     },
     {

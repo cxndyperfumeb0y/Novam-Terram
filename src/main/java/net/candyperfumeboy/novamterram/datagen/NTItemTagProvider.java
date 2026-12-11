@@ -29,16 +29,14 @@ public class NTItemTagProvider extends ItemTagsProvider {
         // COPY FROM BLOCK TAGS
         // ==========================================
         // Gems that can be used as armor trim material in a smithing table
-        this.tag(ItemTags.TRIM_MATERIALS).add(NTItems.OPAL.get(), NTItems.IOLITE.get(), NTItems.KYANITE.get(),
-                NTItems.RHODOCHROSITE.get(), NTItems.JADEITE.get(), NTItems.LIGNITE_COAL.get());
-        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
-            this.tag(ItemTags.TRIM_MATERIALS).add(gem.cut.get());
-        }
+        this.tag(ItemTags.TRIM_MATERIALS).add(NTItems.LIGNITE_COAL.get());
         // Cut gems can pay for a beacon, like emeralds and diamonds
         var beaconPayment = this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.withDefaultNamespace("beacon_payment_items")));
-        beaconPayment.add(NTItems.OPAL.get(), NTItems.IOLITE.get(), NTItems.KYANITE.get(), NTItems.RHODOCHROSITE.get(), NTItems.JADEITE.get());
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
+            this.tag(ItemTags.TRIM_MATERIALS).add(gem.cut.get());
             beaconPayment.add(gem.cut.get());
+            this.tag(Tags.Items.GEMS).add(gem.cut.get());
+            this.tag(Tags.Items.RAW_MATERIALS).add(gem.raw.get());
         }
 
         copy(BlockTags.STAIRS, ItemTags.STAIRS);
@@ -90,22 +88,6 @@ public class NTItemTagProvider extends ItemTagsProvider {
         // MINERALS & GEMS
         // ==========================================
         this.tag(ItemTags.COALS).add(NTItems.LIGNITE_COAL.get());
-
-        this.tag(Tags.Items.GEMS).add(
-                NTItems.OPAL.get(),
-                NTItems.KYANITE.get(),
-                NTItems.JADEITE.get(),
-                NTItems.RHODOCHROSITE.get(),
-                NTItems.IOLITE.get()
-        );
-
-        this.tag(Tags.Items.RAW_MATERIALS).add(
-                NTItems.RAW_OPAL.get(),
-                NTItems.RAW_KYANITE.get(),
-                NTItems.RAW_JADEITE.get(),
-                NTItems.RAW_RHODOCHROSITE.get(),
-                NTItems.RAW_IOLITE.get()
-        );
 
         // ==========================================
         // THE WOOD LOOP

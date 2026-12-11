@@ -2,7 +2,7 @@
   "feature": "minecraft:spring_water",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

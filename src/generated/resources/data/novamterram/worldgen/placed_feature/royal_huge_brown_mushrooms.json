@@ -2,7 +2,7 @@
   "feature": "minecraft:huge_brown_mushroom",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "plants"
     },
     {

@@ -28,16 +28,6 @@ public class NTBlockStateProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
         // --- MINERALS & ORES ---
         blockWithItem(NTBlocks.LIGNITE_BLOCK);
-        blockWithItem(NTBlocks.OPAL_BLOCK);
-        blockWithItem(NTBlocks.OPAL_ORE);
-        blockWithItem(NTBlocks.RHODOCHROSITE_BLOCK);
-        blockWithItem(NTBlocks.RHODOCHROSITE_ORE);
-        blockWithItem(NTBlocks.JADEITE_BLOCK);
-        blockWithItem(NTBlocks.JADEITE_ORE);
-        blockWithItem(NTBlocks.IOLITE_BLOCK);
-        blockWithItem(NTBlocks.IOLITE_ORE);
-        blockWithItem(NTBlocks.KYANITE_BLOCK);
-        blockWithItem(NTBlocks.KYANITE_ORE);
         blockWithItem(NTBlocks.LIGNITE_ORE);
         blockWithItem(NTBlocks.DEEPSLATE_LIGNITE_ORE);
         blockWithItem(NTBlocks.LIGNITE_NETHER_ORE);
@@ -92,10 +82,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
             logBlock(rock.pillar.get());
             blockItem(rock.pillar);
         }
-        NTBlocks.HOST_ORES.forEach(this::blockWithItem);
-        NTBlocks.DEEPSLATE_GEM_ORES.forEach(this::blockWithItem);
-
-        // --- THE NEWER GEMS (NTGem): ores in each host rock ---
+        // --- GEMS (NTGem): every ore in stone, deepslate and each host rock ---
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
             gem.ores.values().forEach(this::blockWithItem);
         }

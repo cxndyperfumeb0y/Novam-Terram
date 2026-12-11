@@ -3,8 +3,6 @@ package net.candyperfumeboy.novamterram.item;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.candyperfumeboy.novamterram.item.custom.ContainerFoodItem;
-import net.candyperfumeboy.novamterram.item.custom.HerbalTeaItem;
-import net.candyperfumeboy.novamterram.item.custom.MapleSyrupItem;
 import net.candyperfumeboy.novamterram.item.custom.OliveItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -28,16 +26,6 @@ public class NTItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(NovamTerram.MOD_ID);
 
     // --- MINERALS ---
-    public static final DeferredItem<Item> OPAL = ITEMS.registerSimpleItem("opal");
-    public static final DeferredItem<Item> RAW_OPAL = ITEMS.registerSimpleItem("raw_opal");
-    public static final DeferredItem<Item> IOLITE = ITEMS.registerSimpleItem("iolite");
-    public static final DeferredItem<Item> RAW_IOLITE = ITEMS.registerSimpleItem("raw_iolite");
-    public static final DeferredItem<Item> KYANITE = ITEMS.registerSimpleItem("kyanite");
-    public static final DeferredItem<Item> RAW_KYANITE = ITEMS.registerSimpleItem("raw_kyanite");
-    public static final DeferredItem<Item> RHODOCHROSITE = ITEMS.registerSimpleItem("rhodochrosite");
-    public static final DeferredItem<Item> RAW_RHODOCHROSITE = ITEMS.registerSimpleItem("raw_rhodochrosite");
-    public static final DeferredItem<Item> JADEITE = ITEMS.registerSimpleItem("jadeite");
-    public static final DeferredItem<Item> RAW_JADEITE = ITEMS.registerSimpleItem("raw_jadeite");
     public static final DeferredItem<Item> LIGNITE_COAL = ITEMS.registerSimpleItem("lignite_coal");
 
     // --- MOB DROPS ---
@@ -54,7 +42,7 @@ public class NTItems {
 
     /** Maple syrup: a sweet drink from the Autumnal Taiga's maples. Crafted (see NTRecipeProvider). */
     public static final DeferredItem<Item> MAPLE_SYRUP = ITEMS.register("maple_syrup",
-            () -> new MapleSyrupItem(new Item.Properties()
+            () -> ContainerFoodItem.syrup(new Item.Properties()
                     .stacksTo(16)
                     .craftRemainder(Items.GLASS_BOTTLE)
                     .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f)
@@ -65,23 +53,23 @@ public class NTItems {
             () -> new Item(new Item.Properties().stacksTo(16)));
     // ---- Saps (collected with a spout) and the syrups boiled from them. Each syrup gives a short effect. ----
     public static final DeferredItem<Item> BIRCH_SAP = ITEMS.register("birch_sap",
-            () -> new MapleSyrupItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+            () -> ContainerFoodItem.syrup(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
                     .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2f)
                             .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F).build())));
     public static final DeferredItem<Item> BIRCH_SYRUP = ITEMS.register("birch_syrup",
-            () -> new MapleSyrupItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+            () -> ContainerFoodItem.syrup(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
                     .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f)
                             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0), 1.0F).build())));
     public static final DeferredItem<Item> HICKORY_SAP = ITEMS.register("hickory_sap",
             () -> new Item(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<Item> HICKORY_SYRUP = ITEMS.register("hickory_syrup",
-            () -> new MapleSyrupItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+            () -> ContainerFoodItem.syrup(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f)
                             .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 400, 0), 1.0F).build())));
     public static final DeferredItem<Item> SPRUCE_SAP = ITEMS.register("spruce_sap",
             () -> new Item(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<Item> SPRUCE_TIP_SYRUP = ITEMS.register("spruce_tip_syrup",
-            () -> new MapleSyrupItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+            () -> ContainerFoodItem.syrup(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
                     .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f)
                             .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, 800, 0), 1.0F).build())));
 
@@ -121,7 +109,7 @@ public class NTItems {
 
     /** Heather honey: honey infused with heather. Drinking it clears harmful effects. */
     public static final DeferredItem<Item> HEATHER_HONEY = ITEMS.register("heather_honey",
-            () -> new HerbalTeaItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+            () -> ContainerFoodItem.tea(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).alwaysEdible()
                             .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F).build()), true));
 
@@ -131,13 +119,13 @@ public class NTItems {
     public static final DeferredItem<Item> MYRTLE_TEA = tea("myrtle_tea", MobEffects.HEALTH_BOOST, 2400, false);
     /** Myrtle honey: honey steeped with myrtle berries, a sweet drink that gives a short shield of absorption. */
     public static final DeferredItem<Item> MYRTLE_HONEY = ITEMS.register("myrtle_honey",
-            () -> new HerbalTeaItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+            () -> ContainerFoodItem.tea(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).alwaysEdible()
                             .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 600, 0), 1.0F).build()), false));
 
     private static DeferredItem<Item> tea(String name, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,
                                           int ticks, boolean cleansing) {
-        return ITEMS.register(name, () -> new HerbalTeaItem(new Item.Properties().stacksTo(16)
+        return ITEMS.register(name, () -> ContainerFoodItem.tea(new Item.Properties().stacksTo(16)
                 .craftRemainder(Items.GLASS_BOTTLE)
                 .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).alwaysEdible()
                         .effect(() -> new MobEffectInstance(effect, ticks, 0), 1.0F).build()), cleansing));

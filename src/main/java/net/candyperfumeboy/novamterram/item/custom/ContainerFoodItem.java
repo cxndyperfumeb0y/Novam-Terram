@@ -1,24 +1,59 @@
 package net.candyperfumeboy.novamterram.item.custom;
 
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.Level;
 
-/** A food that comes in a container (a bowl of stew): you get the container back when you finish it. */
+/**
+ * Every food that comes in a container and gives it back when you finish it: stew in a bowl, syrup or tea in a
+ * glass bottle. Use the constructor for bowl foods and the two factories for bottles:
+ *   syrup(...) drinks like a honey bottle, tea(...) drinks like a potion and can clear harmful effects.
+ */
 public class ContainerFoodItem extends Item {
     private final ItemLike container;
+    private final SoundEvent drinkSound;
+    private final boolean cleansing;
 
+    /** A food eaten from a container (a bowl of stew). */
     public ContainerFoodItem(Properties properties, ItemLike container) {
+        this(properties, container, null, false);
+    }
+
+    private ContainerFoodItem(Properties properties, ItemLike container, SoundEvent drinkSound, boolean cleansing) {
         super(properties);
         this.container = container;
+        this.drinkSound = drinkSound;
+        this.cleansing = cleansing;
+    }
+
+    /** A bottle of syrup or honey: drunk like a honey bottle. */
+    public static ContainerFoodItem syrup(Properties properties) {
+        return new ContainerFoodItem(properties, Items.GLASS_BOTTLE, SoundEvents.HONEY_DRINK, false);
+    }
+
+    /** A bottle of tea (or herbal honey): drunk like a potion. Some also clear harmful effects. */
+    public static ContainerFoodItem tea(Properties properties, boolean cleansing) {
+        return new ContainerFoodItem(properties, Items.GLASS_BOTTLE, SoundEvents.GENERIC_DRINK, cleansing);
     }
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         super.finishUsingItem(stack, level, entity);
+        if (cleansing && !level.isClientSide) {
+            entity.getActiveEffects().stream()
+                    .filter(effect -> effect.getEffect().value().getCategory() == MobEffectCategory.HARMFUL)
+                    .map(effect -> effect.getEffect())
+                    .toList()
+                    .forEach(entity::removeEffect);
+        }
         if (stack.isEmpty()) {
             return new ItemStack(container);
         }
@@ -29,5 +64,20 @@ public class ContainerFoodItem extends Item {
             }
         }
         return stack;
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return drinkSound != null ? UseAnim.DRINK : super.getUseAnimation(stack);
+    }
+
+    @Override
+    public SoundEvent getDrinkingSound() {
+        return drinkSound != null ? drinkSound : super.getDrinkingSound();
+    }
+
+    @Override
+    public SoundEvent getEatingSound() {
+        return drinkSound != null ? drinkSound : super.getEatingSound();
     }
 }

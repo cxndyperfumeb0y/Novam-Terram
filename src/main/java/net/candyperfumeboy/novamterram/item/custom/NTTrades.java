@@ -29,15 +29,13 @@ import java.util.List;
 public class NTTrades {
 
     private static List<Item> cutGems() {
-        List<Item> list = new ArrayList<>(List.of(NTItems.OPAL.get(), NTItems.IOLITE.get(), NTItems.KYANITE.get(),
-                NTItems.RHODOCHROSITE.get(), NTItems.JADEITE.get()));
+        List<Item> list = new ArrayList<>();
         NTBlocks.GEMS.forEach(gem -> list.add(gem.cut.get()));
         return list;
     }
 
     private static List<Item> roughGems() {
-        List<Item> list = new ArrayList<>(List.of(NTItems.RAW_OPAL.get(), NTItems.RAW_IOLITE.get(), NTItems.RAW_KYANITE.get(),
-                NTItems.RAW_RHODOCHROSITE.get(), NTItems.RAW_JADEITE.get()));
+        List<Item> list = new ArrayList<>();
         NTBlocks.GEMS.forEach(gem -> list.add(gem.raw.get()));
         return list;
     }

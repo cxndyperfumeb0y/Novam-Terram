@@ -1,6 +1,5 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
-import net.candyperfumeboy.novamterram.worldgen.biome.surface.HeightFilter;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -305,50 +304,50 @@ final class NTPlacedTrees {
         // Appalachian Highlands: three belts by height. Low coves and slopes hold the hardwoods (maple, oak, hickory, birch),
         // with thickets of flowering rhododendron-style azalea trees; above them a dark spruce-fir belt; then the open balds.
         register(context, APPALACHIAN_MAPLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MAPLE_SELECTOR),
-                withHeight(spacedDryGround(PlacementUtils.countExtra(2, 0.2f, 1)), HeightFilter.below(APPALACHIAN_FIR_LINE)));
+                withHeight(spacedDryGround(PlacementUtils.countExtra(2, 0.2f, 1)), NTPlacementFilter.below(APPALACHIAN_FIR_LINE)));
         register(context, APPALACHIAN_OAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.POST_OAK_TREE_KEY),
-                withHeight(spacedDryGround(PlacementUtils.countExtra(1, 0.2f, 1)), HeightFilter.below(APPALACHIAN_FIR_LINE)));
+                withHeight(spacedDryGround(PlacementUtils.countExtra(1, 0.2f, 1)), NTPlacementFilter.below(APPALACHIAN_FIR_LINE)));
         register(context, APPALACHIAN_HICKORY_PLACED, configured.getOrThrow(NTConfiguredFeatures.HICKORY_TREE_KEY),
-                withHeight(spacedDryGround(PlacementUtils.countExtra(0, 0.5f, 1)), HeightFilter.below(APPALACHIAN_FIR_LINE)));
+                withHeight(spacedDryGround(PlacementUtils.countExtra(0, 0.5f, 1)), NTPlacementFilter.below(APPALACHIAN_FIR_LINE)));
         register(context, APPALACHIAN_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
-                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(3)), HeightFilter.below(APPALACHIAN_FIR_LINE + 10)));
+                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(3)), NTPlacementFilter.below(APPALACHIAN_FIR_LINE + 10)));
         register(context, APPALACHIAN_SPRUCE_PLACED, configured.getOrThrow(TreeFeatures.SPRUCE),
-                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(4)), HeightFilter.below(APPALACHIAN_FIR_LINE)));
+                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(4)), NTPlacementFilter.below(APPALACHIAN_FIR_LINE)));
         // The spruce-fir belt: dense dark conifers on the upper slopes, up to the tree line
         register(context, APPALACHIAN_FIR_PLACED, configured.getOrThrow(NTConfiguredFeatures.FRASER_FIR_KEY),
                 withHeight(withHeight(spacedDryGround(PlacementUtils.countExtra(5, 0.25f, 1)),
-                        HeightFilter.atOrAbove(APPALACHIAN_FIR_LINE)), HeightFilter.below(APPALACHIAN_TREELINE)));
+                        NTPlacementFilter.atOrAbove(APPALACHIAN_FIR_LINE)), NTPlacementFilter.below(APPALACHIAN_TREELINE)));
         // Laurel and rhododendron thickets: pink-flowering azalea trees in noise-driven clumps on the lower slopes
         register(context, APPALACHIAN_LAUREL_PLACED, configured.getOrThrow(TreeFeatures.AZALEA_TREE),
                 List.of(NoiseBasedCountPlacement.of(3, 60.0D, -0.1D), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
-                        spaced(), HeightFilter.below(APPALACHIAN_FIR_LINE + 8), BiomeFilter.biome()));
+                        spaced(), NTPlacementFilter.below(APPALACHIAN_FIR_LINE + 8), BiomeFilter.biome()));
         // Rhododendron slicks: dense blossoming thickets in noise-driven clumps through the mid slopes
         register(context, APPALACHIAN_RHODODENDRON_PLACED, configured.getOrThrow(NTConfiguredFeatures.RHODODENDRON_KEY),
                 List.of(NoiseBasedCountPlacement.of(2, 50.0D, -0.2D), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
-                        spaced(), HeightFilter.below(APPALACHIAN_FIR_LINE + 14), BiomeFilter.biome()));
+                        spaced(), NTPlacementFilter.below(APPALACHIAN_FIR_LINE + 14), BiomeFilter.biome()));
         // A few lone, gnarled oaks standing in the open on the balds
         register(context, APPALACHIAN_BALD_OAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.POST_OAK_TREE_KEY),
-                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(3)), HeightFilter.atOrAbove(APPALACHIAN_TREELINE)));
+                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(3)), NTPlacementFilter.atOrAbove(APPALACHIAN_TREELINE)));
 
         // Adirondack Highlands: boreal spruce and pine with birch, and stands of aspen. Nothing grows on the granite domes.
         // The frosted red spruce is the main tree here; plain spruce is only the occasional neighbour
         register(context, ADIRONDACK_FROST_SPRUCE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY),
-                withHeight(spacedDryGround(PlacementUtils.countExtra(4, 0.2f, 1)), HeightFilter.below(ADIRONDACK_TREELINE)));
+                withHeight(spacedDryGround(PlacementUtils.countExtra(4, 0.2f, 1)), NTPlacementFilter.below(ADIRONDACK_TREELINE)));
         register(context, ADIRONDACK_KRUMMHOLZ_PLACED, configured.getOrThrow(NTConfiguredFeatures.KRUMMHOLZ_BIRCH_KEY),
                 withHeight(withHeight(spacedDryGround(PlacementUtils.countExtra(0, 0.5f, 1)),
-                        HeightFilter.atOrAbove(ADIRONDACK_TREELINE - 28)), HeightFilter.below(ADIRONDACK_TREELINE + 30)));
+                        NTPlacementFilter.atOrAbove(ADIRONDACK_TREELINE - 28)), NTPlacementFilter.below(ADIRONDACK_TREELINE + 30)));
         register(context, ADIRONDACK_SPRUCE_PLACED, configured.getOrThrow(TreeFeatures.SPRUCE),
-                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(3)), HeightFilter.below(ADIRONDACK_TREELINE)));
+                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(3)), NTPlacementFilter.below(ADIRONDACK_TREELINE)));
         register(context, ADIRONDACK_PINE_PLACED, configured.getOrThrow(TreeFeatures.PINE),
-                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(4)), HeightFilter.below(ADIRONDACK_TREELINE)));
+                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(4)), NTPlacementFilter.below(ADIRONDACK_TREELINE)));
         register(context, ADIRONDACK_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
-                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(3)), HeightFilter.below(ADIRONDACK_TREELINE - 15)));
+                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(3)), NTPlacementFilter.below(ADIRONDACK_TREELINE - 15)));
         register(context, ADIRONDACK_ASPEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_ASPEN_KEY),
                 List.of(NoiseBasedCountPlacement.of(3, 80.0D, -0.3D), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
-                        spaced(), clearOfCanopy(), HeightFilter.below(ADIRONDACK_TREELINE - 25), BiomeFilter.biome()));
+                        spaced(), clearOfCanopy(), NTPlacementFilter.below(ADIRONDACK_TREELINE - 25), BiomeFilter.biome()));
 
         // Ozark understory: dogwood and redbud in the gaps between the oaks
 

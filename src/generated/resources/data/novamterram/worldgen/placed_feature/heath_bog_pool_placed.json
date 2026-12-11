@@ -2,7 +2,7 @@
   "feature": "novamterram:heath_bog_pool",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "water"
     },
     {

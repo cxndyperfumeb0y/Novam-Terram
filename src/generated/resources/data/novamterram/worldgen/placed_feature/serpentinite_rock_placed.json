@@ -2,7 +2,7 @@
   "feature": "novamterram:serpentinite_rock",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "landforms"
     },
     {

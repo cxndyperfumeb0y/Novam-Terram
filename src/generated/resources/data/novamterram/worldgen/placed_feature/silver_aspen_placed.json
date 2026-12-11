@@ -2,7 +2,7 @@
   "feature": "novamterram:silver_aspen",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "trees"
     },
     {

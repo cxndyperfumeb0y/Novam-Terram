@@ -2,7 +2,7 @@
   "feature": "novamterram:moonstone_marble_ore",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "ores"
     },
     {

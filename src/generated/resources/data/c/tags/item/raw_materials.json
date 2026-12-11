@@ -1,9 +1,15 @@
 {
   "values": [
     "novamterram:raw_opal",
+    "novamterram:raw_iolite",
     "novamterram:raw_kyanite",
     "novamterram:raw_jadeite",
     "novamterram:raw_rhodochrosite",
-    "novamterram:raw_iolite"
+    "novamterram:raw_peridot",
+    "novamterram:raw_garnet",
+    "novamterram:raw_tourmaline",
+    "novamterram:raw_moonstone",
+    "novamterram:raw_turquoise",
+    "novamterram:raw_fluorite"
   ]
 }

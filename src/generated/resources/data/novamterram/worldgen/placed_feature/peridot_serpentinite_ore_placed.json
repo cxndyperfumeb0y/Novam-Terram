@@ -2,7 +2,7 @@
   "feature": "novamterram:peridot_serpentinite_ore",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "ores"
     },
     {

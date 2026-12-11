@@ -2,7 +2,7 @@
   "feature": "novamterram:petrified_cactus",
   "placement": [
     {
-      "type": "novamterram:config_gate",
+      "type": "novamterram:placement_filter",
       "group": "landforms"
     },
     {
