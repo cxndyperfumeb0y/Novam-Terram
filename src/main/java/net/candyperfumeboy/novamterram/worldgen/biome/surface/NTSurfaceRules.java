@@ -47,7 +47,6 @@ public class NTSurfaceRules {
     private static final RuleSource ANDESITE     = block(Blocks.ANDESITE);
     private static final RuleSource TUFF         = block(Blocks.TUFF);
     private static final RuleSource BASALT       = block(Blocks.BASALT);
-    private static final RuleSource MOSSY_COBBLE = block(Blocks.MOSSY_COBBLESTONE);
     private static final RuleSource SNOW_BLOCK   = block(Blocks.SNOW_BLOCK);
     private static final RuleSource PACKED_ICE   = block(Blocks.PACKED_ICE);
     private static final RuleSource MOSS_BLOCK   = block(Blocks.MOSS_BLOCK);

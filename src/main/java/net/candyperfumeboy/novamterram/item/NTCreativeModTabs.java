@@ -4,6 +4,7 @@ import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.block.NTGem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -37,7 +38,7 @@ public class NTCreativeModTabs {
                         // --- MINERALS & ORES ---
                         // Every gem lists the same way: gem, rough gem, then its ores in stone, deepslate and every rock
                         for (var gem : NTBlocks.GEMS) {
-                            gem(output, gem.name, gem.cut.get(), gem.raw.get());
+                            gem(output, gem);
                         }
 
                         output.accept(NTItems.LIGNITE_COAL.get());
@@ -290,14 +291,9 @@ public class NTCreativeModTabs {
     }
 
     /** One gem's entries: the gem, the rough gem, then every ore of that gem (stone, deepslate and host rocks). */
-    private static void gem(CreativeModeTab.Output output, String name, Item cut, Item raw) {
-        output.accept(cut);
-        output.accept(raw);
-        for (var entry : NTBlocks.BLOCKS.getEntries()) {
-            String path = entry.getId().getPath();
-            if (path.equals(name + "_ore") || path.endsWith("_" + name + "_ore")) {
-                output.accept(entry.get());
-            }
-        }
+    private static void gem(CreativeModeTab.Output output, NTGem gem) {
+        output.accept(gem.cut.get());
+        output.accept(gem.raw.get());
+        gem.ores.values().forEach(ore -> output.accept(ore.get()));
     }
 }

@@ -41,10 +41,6 @@ public final class BluebellWoods {
     private BluebellWoods() {}
 
     /** The empty block just above the real ground, looking through any tree standing there. */
-    static int groundY(WorldGenLevel level, int x, int z) {
-        return FeatureUtil.groundY(level, x, z);
-    }
-
     /**
      * The big-picture map of Bluebell Woods: where the sunny glades are, how thick the trees are,
      * where moss and flower pools gather. Everything is noise from the world seed, so the trees,
@@ -343,7 +339,7 @@ public final class BluebellWoods {
             RandomSource random = context.random();
             int cx = context.origin().getX();
             int cz = context.origin().getZ();
-            int cy = groundY(level, cx, cz);
+            int cy = FeatureUtil.groundY(level, cx, cz);
 
             var biome = level.getBiome(new BlockPos(cx, cy, cz));
             if (!(biome.is(NTBiomes.BLUEBELL_WOODS) || biome.is(BiomeTags.IS_FOREST))   // Bluebell Woods and the vanilla forests
@@ -357,13 +353,13 @@ public final class BluebellWoods {
             // 1. Look first: level ground all around, solid underneath, no water or trees in the way
             for (int dx = -rx - 2; dx <= rx + 2; dx++) {
                 for (int dz = -rz - 2; dz <= rz + 2; dz++) {
-                    double reach = sq(dx / (rx + 1.5)) + sq(dz / (rz + 1.5));
+                    double reach = FeatureUtil.sq(dx / (rx + 1.5)) + FeatureUtil.sq(dz / (rz + 1.5));
                     if (reach > 1) {
                         continue;
                     }
                     int x = cx + dx;
                     int z = cz + dz;
-                    int gy = groundY(level, x, z);
+                    int gy = FeatureUtil.groundY(level, x, z);
                     if (gy < cy || gy > cy + 1 || !level.getBlockState(new BlockPos(x, gy - 1, z)).is(BlockTags.DIRT)) {
                         return false;
                     }
@@ -377,10 +373,10 @@ public final class BluebellWoods {
             java.util.List<BlockPos> wet = new java.util.ArrayList<>();
             for (int dx = -rx; dx <= rx; dx++) {
                 for (int dz = -rz; dz <= rz; dz++) {
-                    double reach = sq(dx / (double) rx) + sq(dz / (double) rz) + (random.nextDouble() - 0.5) * 0.3;
+                    double reach = FeatureUtil.sq(dx / (double) rx) + FeatureUtil.sq(dz / (double) rz) + (random.nextDouble() - 0.5) * 0.3;
                     int x = cx + dx;
                     int z = cz + dz;
-                    if (reach > 1 || groundY(level, x, z) != cy) {
+                    if (reach > 1 || FeatureUtil.groundY(level, x, z) != cy) {
                         continue;
                     }
                     boolean deep = reach < 0.35;
@@ -403,9 +399,6 @@ public final class BluebellWoods {
             return true;
         }
 
-        private static double sq(double v) {
-            return v * v;
-        }
     }
 
     /**
@@ -426,7 +419,7 @@ public final class BluebellWoods {
             RandomSource random = context.random();
             int cx = context.origin().getX();
             int cz = context.origin().getZ();
-            int cy = groundY(level, cx, cz);
+            int cy = FeatureUtil.groundY(level, cx, cz);
 
             if (!level.getBiome(new BlockPos(cx, cy, cz)).is(NTBiomes.BLUEBELL_WOODS)) {
                 return false;
@@ -438,7 +431,7 @@ public final class BluebellWoods {
                     if (dx * dx + dz * dz > 30) {
                         continue;
                     }
-                    int gy = groundY(level, cx + dx, cz + dz);
+                    int gy = FeatureUtil.groundY(level, cx + dx, cz + dz);
                     if (gy < cy - 1 || gy > cy + 1
                             || !level.getBlockState(new BlockPos(cx + dx, gy - 1, cz + dz)).is(BlockTags.DIRT)) {
                         return false;
@@ -467,7 +460,7 @@ public final class BluebellWoods {
                 int height = random.nextFloat() < 0.25F ? 1 : 2 + random.nextInt(3);
                 int x = cx + spot[0];
                 int z = cz + spot[1];
-                int base = groundY(level, x, z);
+                int base = FeatureUtil.groundY(level, x, z);
                 for (int y = 0; y < height; y++) {
                     BlockPos pos = new BlockPos(x, base + y, z);
                     BlockState there = level.getBlockState(pos);

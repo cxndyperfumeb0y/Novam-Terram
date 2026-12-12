@@ -1,9 +1,9 @@
 package net.candyperfumeboy.novamterram.datagen;
 
-import net.candyperfumeboy.novamterram.block.NTRockSet;
-import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.block.NTRockSet;
+import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.item.NTItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;

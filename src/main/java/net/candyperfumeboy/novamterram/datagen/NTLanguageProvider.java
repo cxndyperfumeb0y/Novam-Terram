@@ -185,7 +185,8 @@ public class NTLanguageProvider extends LanguageProvider {
     }
 
     /** "stripped_teak_log" -> "Stripped Teak Log" */
-    private static String toTitle(String path) {
+    /** "red_cedar" becomes "Red Cedar". */
+    static String toTitle(String path) {
         return Arrays.stream(path.split("_"))
                 .map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1))
                 .collect(Collectors.joining(" "));

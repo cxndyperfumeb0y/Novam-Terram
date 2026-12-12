@@ -18,6 +18,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 import java.util.List;
+import net.candyperfumeboy.novamterram.entities.DailyGiftGoal;
 
 /** The songbird's daily gift, flocking, roosting, hunting silverfish and escaping predators. */
 public final class SongbirdGoals {
@@ -26,75 +27,35 @@ public final class SongbirdGoals {
     }
 
     /** A pet bird brings its owner a seed once a day. The limit is per player, so more birds don't mean more seeds. */
-    static class SeedGiftGoal extends Goal {
-        private static final String LAST_GIFT = "NTSongbirdSeedDay";
+    static class SeedGiftGoal extends DailyGiftGoal {
         private static final Item[] SEEDS = {
                 Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS
         };
 
         private final SongbirdEntity bird;
-        private ServerPlayer owner;
-        private int nextCheck;
-        private int timeLeft;
 
         SeedGiftGoal(SongbirdEntity bird) {
+            super(bird, "NTSongbirdSeedDay", 1.1D);
             this.bird = bird;
-            this.setFlags(EnumSet.of(Goal.Flag.MOVE));
-        }
-
-        private static long today(ServerPlayer player) {
-            return player.level().getGameTime() / 24000L;
-        }
-
-        private static boolean hasHadGift(ServerPlayer player) {
-            var saved = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-            return saved.contains(LAST_GIFT) && saved.getLong(LAST_GIFT) == today(player);
         }
 
         @Override
-        public boolean canUse() {
-            if (this.bird.tickCount < this.nextCheck) return false;
-            // A random wait, so the gift turns up at some point rather than straight away
-            this.nextCheck = this.bird.tickCount + 600 + this.bird.getRandom().nextInt(1200);
-
-            if (!this.bird.isTame() || this.bird.isOrderedToSit() || this.bird.isPassenger()) return false;
-            if (!(this.bird.getOwner() instanceof ServerPlayer player) || player.isSpectator()) return false;
-            if (this.bird.distanceToSqr(player) > 144.0D || hasHadGift(player)) return false;
-            this.owner = player;
-            return true;
+        protected ServerPlayer findReceiver() {
+            if (!this.bird.isTame() || this.bird.isOrderedToSit() || this.bird.isPassenger()) return null;
+            if (!(this.bird.getOwner() instanceof ServerPlayer player) || this.bird.distanceToSqr(player) > 144.0D) return null;
+            return player;
         }
 
         @Override
-        public boolean canContinueToUse() {
-            return this.timeLeft > 0 && this.owner.isAlive() && !this.bird.isOrderedToSit()
-                    && this.bird.distanceToSqr(this.owner) < 256.0D && !hasHadGift(this.owner);
+        protected boolean shouldGiveUp() {
+            return this.bird.isOrderedToSit();
         }
 
         @Override
-        public void start() {
-            this.timeLeft = this.adjustedTickDelay(200);
-        }
-
-        @Override
-        public void stop() {
-            this.owner = null;
-            this.bird.getNavigation().stop();
-        }
-
-        @Override
-        public void tick() {
-            this.timeLeft--;
-            this.bird.getNavigation().moveTo(this.owner, 1.1D);
-            if (this.bird.distanceToSqr(this.owner) > 6.25D) return;
-
-            var data = this.owner.getPersistentData();
-            var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
-            saved.putLong(LAST_GIFT, today(this.owner));
-            data.put(Player.PERSISTED_NBT_TAG, saved);
-
+        protected void giveGift(ServerPlayer player) {
             this.bird.spawnAtLocation(new ItemStack(SEEDS[this.bird.getRandom().nextInt(SEEDS.length)]));
             this.bird.sing();
-            this.owner.displayClientMessage(Component.translatable("message.novamterram.songbird.gift"), true);
+            player.displayClientMessage(Component.translatable("message.novamterram.songbird.gift"), true);
         }
     }
 

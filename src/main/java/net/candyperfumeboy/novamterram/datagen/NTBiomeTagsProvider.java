@@ -1,8 +1,7 @@
 package net.candyperfumeboy.novamterram.datagen;
 
-import net.minecraft.world.level.biome.Biomes;
-import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomeTags;
 import net.candyperfumeboy.novamterram.NovamTerram;
+import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomeTags;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;

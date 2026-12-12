@@ -59,6 +59,10 @@ final class FeatureUtil {
      * Heightmaps of neighbouring chunks can be stale while features run, so this also climbs out of solid
      * ground when the map reads too low, and walks down through air when it reads too high.
      */
+    static double sq(double value) {
+        return value * value;
+    }
+
     static int groundY(WorldGenLevel level, int x, int z) {
         int minY = level.getMinBuildHeight() + 1;
         int maxY = level.getMaxBuildHeight() - 2;

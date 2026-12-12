@@ -42,7 +42,7 @@ public class SealedPool extends Feature<DeltaFeatureConfiguration> {
 
         for (int dx = -reach; dx <= reach; dx++) {
             for (int dz = -reach; dz <= reach; dz++) {
-                double dist = Math.sqrt(sq(dx / (radiusX + 1.5)) + sq(dz / (radiusZ + 1.5)));
+                double dist = Math.sqrt(FeatureUtil.sq(dx / (radiusX + 1.5)) + FeatureUtil.sq(dz / (radiusZ + 1.5)));
                 if (dist > 1.0) continue;
                 int x = origin.getX() + dx;
                 int z = origin.getZ() + dz;
@@ -63,7 +63,7 @@ public class SealedPool extends Feature<DeltaFeatureConfiguration> {
         for (int dx = -reach; dx <= reach; dx++) {
             for (int dz = -reach; dz <= reach; dz++) {
                 double wobble = 1.0 + 0.15 * Math.sin((origin.getX() + dx) * 0.9 + (origin.getZ() + dz) * 0.7);
-                double dist = Math.sqrt(sq(dx / radiusX) + sq(dz / radiusZ)) * wobble;
+                double dist = Math.sqrt(FeatureUtil.sq(dx / radiusX) + FeatureUtil.sq(dz / radiusZ)) * wobble;
                 int x = origin.getX() + dx;
                 int z = origin.getZ() + dz;
                 int gy = FeatureUtil.groundY(level, x, z) - 1;
@@ -90,7 +90,4 @@ public class SealedPool extends Feature<DeltaFeatureConfiguration> {
         return wet.size() >= 6;
     }
 
-    private static double sq(double v) {
-        return v * v;
-    }
 }

@@ -23,6 +23,7 @@ import net.neoforged.neoforge.event.EventHooks;
 
 import java.util.EnumSet;
 import java.util.List;
+import net.candyperfumeboy.novamterram.entities.DailyGiftGoal;
 
 /** Everything a faun decides to do. */
 public final class FaunGoals {
@@ -118,68 +119,28 @@ public final class FaunGoals {
     }
 
     /** Brings a trusted player a present. One a day per player, however many fauns they have. */
-    static class GiftGoal extends Goal {
-        private static final String LAST_GIFT = "NTFaunGiftDay";
-
+    static class GiftGoal extends DailyGiftGoal {
         private final FaunEntity faun;
-        private ServerPlayer friend;
-        private int nextCheck;
-        private int timeLeft;
 
         GiftGoal(FaunEntity faun) {
+            super(faun, "NTFaunGiftDay", 1.0D);
             this.faun = faun;
-            this.setFlags(EnumSet.of(Goal.Flag.MOVE));
-        }
-
-        private static long today(ServerPlayer player) {
-            return player.level().getGameTime() / 24000L;
-        }
-
-        private static boolean hasHadGift(ServerPlayer player) {
-            var saved = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-            return saved.contains(LAST_GIFT) && saved.getLong(LAST_GIFT) == today(player);
         }
 
         @Override
-        public boolean canUse() {
-            if (this.faun.tickCount < this.nextCheck) return false;
-            this.nextCheck = this.faun.tickCount + 600 + this.faun.getRandom().nextInt(1200);
-            if (this.faun.isBaby() || this.faun.isResting()) return false;
-            if (!(this.faun.level().getNearestPlayer(this.faun, 12.0D) instanceof ServerPlayer player)) return false;
-            if (player.isSpectator() || !this.faun.trusts(player.getUUID()) || hasHadGift(player)) return false;
-            this.friend = player;
-            return true;
+        protected ServerPlayer findReceiver() {
+            if (this.faun.isBaby() || this.faun.isResting()) return null;
+            if (!(this.faun.level().getNearestPlayer(this.faun, 12.0D) instanceof ServerPlayer player)) return null;
+            return this.faun.trusts(player.getUUID()) ? player : null;
         }
 
         @Override
-        public boolean canContinueToUse() {
-            return this.timeLeft > 0 && this.friend.isAlive() && this.faun.distanceToSqr(this.friend) < 256.0D
-                    && !hasHadGift(this.friend);
+        protected void approach(ServerPlayer player) {
+            this.faun.getLookControl().setLookAt(player);
         }
 
         @Override
-        public void start() {
-            this.timeLeft = this.adjustedTickDelay(200);
-        }
-
-        @Override
-        public void stop() {
-            this.friend = null;
-            this.faun.getNavigation().stop();
-        }
-
-        @Override
-        public void tick() {
-            this.timeLeft--;
-            this.faun.getLookControl().setLookAt(this.friend);
-            this.faun.getNavigation().moveTo(this.friend, 1.0D);
-            if (this.faun.distanceToSqr(this.friend) > 6.25D) return;
-
-            var data = this.friend.getPersistentData();
-            var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
-            saved.putLong(LAST_GIFT, today(this.friend));
-            data.put(Player.PERSISTED_NBT_TAG, saved);
-
+        protected void giveGift(ServerPlayer player) {
             this.faun.spawnAtLocation(switch (this.faun.getRandom().nextInt(5)) {
                 case 0 -> new ItemStack(Items.SWEET_BERRIES, 4);
                 case 1 -> new ItemStack(Items.MOSS_BLOCK);
@@ -188,7 +149,7 @@ public final class FaunGoals {
                 default -> new ItemStack(Items.APPLE, 2);
             });
             this.faun.playSound(SoundEvents.ITEM_PICKUP, 1.0F, 0.8F);
-            this.friend.displayClientMessage(Component.translatable("message.novamterram.faun.gift"), true);
+            player.displayClientMessage(Component.translatable("message.novamterram.faun.gift"), true);
         }
     }
 

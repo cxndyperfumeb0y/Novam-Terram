@@ -25,22 +25,13 @@ import java.util.Map;
  * Vanilla armor models list their trims in override files, and a mod can only add to those by replacing
  * the vanilla files, which breaks other mods that do the same. Instead, each vanilla armor model is wrapped
  * here, and when the item has one of our trim materials, a second model (just the trim layer, in
- * models/item/trim_overlay/) is drawn on top of it. No vanilla file is replaced.
+ * models/item/trim_overlay/, made by NTItemModelProvider) is drawn on top of it. No vanilla file is replaced.
  * The trim textures themselves come from the paletted atlas in atlases/blocks.json.
  */
 @EventBusSubscriber(modid = NovamTerram.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public class TrimmedArmorModels {
     private static final String[] SLOTS = {"helmet", "chestplate", "leggings", "boots"};
     private static final String[] ARMOR = {"leather", "chainmail", "iron", "golden", "diamond", "netherite"};
-
-    /** Names of our trim materials: the asset name is "nt_" plus each of these. */
-    private static List<String> materials() {
-        List<String> names = new ArrayList<>(List.of("opal", "iolite", "kyanite", "rhodochrosite", "jadeite", "lignite"));
-        for (NTGem gem : NTBlocks.GEMS) {
-            names.add(gem.name);
-        }
-        return names;
-    }
 
     private static ModelResourceLocation overlayId(String slot, String material, boolean leather) {
         return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID,
@@ -50,7 +41,7 @@ public class TrimmedArmorModels {
     @SubscribeEvent
     public static void onRegisterAdditional(ModelEvent.RegisterAdditional event) {
         for (String slot : SLOTS) {
-            for (String material : materials()) {
+            for (String material : net.candyperfumeboy.novamterram.worldgen.NTTrimMaterials.names()) {
                 event.register(overlayId(slot, material, false));
                 event.register(overlayId(slot, material, true));
             }
@@ -62,7 +53,7 @@ public class TrimmedArmorModels {
         Map<ModelResourceLocation, BakedModel> models = event.getModels();
         Map<String, BakedModel> overlays = new HashMap<>();
         for (String slot : SLOTS) {
-            for (String material : materials()) {
+            for (String material : net.candyperfumeboy.novamterram.worldgen.NTTrimMaterials.names()) {
                 for (boolean leather : new boolean[]{false, true}) {
                     BakedModel overlay = models.get(overlayId(slot, material, leather));
                     if (overlay != null) {

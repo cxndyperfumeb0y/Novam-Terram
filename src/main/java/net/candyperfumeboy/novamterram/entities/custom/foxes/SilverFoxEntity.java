@@ -2,7 +2,6 @@ package net.candyperfumeboy.novamterram.entities.custom.foxes;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
-import net.candyperfumeboy.novamterram.item.NTItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;

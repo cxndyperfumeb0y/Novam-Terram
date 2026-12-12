@@ -49,7 +49,6 @@ public class NTBiomeModifiers {
     // --- FOREST & FLOWER FOREST REVAMP ---
     public static final ResourceKey<BiomeModifier> FOREST_VISION_CLEANUP = registerKey("00_forest_vision_cleanup");
     public static final ResourceKey<BiomeModifier> APPLY_FOREST_VISION = registerKey("01_apply_forest_vision");
-    public static final ResourceKey<BiomeModifier> ADD_FOREST_DIRT_PATCHES = registerKey("add_forest_dirt_patches");
     public static final ResourceKey<BiomeModifier> APPLY_FLOWER_FOREST_VISION = registerKey("apply_flower_forest_vision");
     public static final ResourceKey<BiomeModifier> ADD_FOREST_CLEARINGS = registerKey("add_forest_clearings");
     public static final ResourceKey<BiomeModifier> ADD_FOREST_UNDERGROWTH = registerKey("add_forest_undergrowth");

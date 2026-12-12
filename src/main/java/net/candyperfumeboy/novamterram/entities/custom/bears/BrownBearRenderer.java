@@ -3,7 +3,7 @@ package net.candyperfumeboy.novamterram.entities.custom.bears;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.candyperfumeboy.novamterram.NovamTerram;
-import net.candyperfumeboy.novamterram.entities.NTModelLayers; // Make sure this import is correct
+import net.candyperfumeboy.novamterram.entities.NTModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;

@@ -53,8 +53,8 @@ public class NaturalArch extends Feature<SpireConfiguration> {
         for (int u = -(int) Math.ceil(outerX); u <= (int) Math.ceil(outerX); u++) {
             boolean insideSpan = Math.abs(u) < innerX;
             for (int y = 0; y <= height; y++) {
-                boolean inOuter = sq(u / outerX) + sq((double) y / height) <= 1.0;
-                boolean inInner = insideSpan && sq(u / innerX) + sq(y / innerY) < 1.0;
+                boolean inOuter = FeatureUtil.sq(u / outerX) + FeatureUtil.sq((double) y / height) <= 1.0;
+                boolean inInner = insideSpan && FeatureUtil.sq(u / innerX) + FeatureUtil.sq(y / innerY) < 1.0;
                 if (!inOuter || inInner) {
                     continue;
                 }
@@ -75,9 +75,6 @@ public class NaturalArch extends Feature<SpireConfiguration> {
         return true;
     }
 
-    private static double sq(double value) {
-        return value * value;
-    }
 
     private void placeRock(WorldGenLevel level, RandomSource random, SpireConfiguration config, BlockPos pos) {
         BlockState existing = level.getBlockState(pos);

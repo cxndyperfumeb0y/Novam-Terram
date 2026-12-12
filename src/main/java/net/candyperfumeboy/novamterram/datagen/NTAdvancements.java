@@ -53,7 +53,7 @@ public class NTAdvancements implements AdvancementProvider.AdvancementGenerator 
         put("geologist", "Geologist", "Collect every kind of rock: marble, limestone, slate, serpentinite, rhyolite, gneiss, travertine, chalk, shale and soapstone.");
         for (ResourceKey<Biome> key : NTBiomes.ALL) {
             String name = key.location().getPath();
-            put("visit_" + name, toTitle(name), "Visit the " + toTitle(name) + ".");
+            put("visit_" + name, NTLanguageProvider.toTitle(name), "Visit the " + NTLanguageProvider.toTitle(name) + ".");
         }
     }
 
@@ -71,7 +71,7 @@ public class NTAdvancements implements AdvancementProvider.AdvancementGenerator 
         Advancement.Builder allBiomes = Advancement.Builder.advancement();
         for (ResourceKey<Biome> key : NTBiomes.ALL) {
             String name = key.location().getPath();
-            String niceName = toTitle(name);
+            String niceName = NTLanguageProvider.toTitle(name);
             String advId = "visit_" + name;
             Advancement.Builder.advancement().parent(root)
                     .display(new ItemStack(Items.COMPASS), title(advId),
@@ -161,12 +161,4 @@ public class NTAdvancements implements AdvancementProvider.AdvancementGenerator 
         return Component.translatable("advancements." + NovamTerram.MOD_ID + "." + id + ".description");
     }
 
-    private static String toTitle(String path) {
-        StringBuilder out = new StringBuilder();
-        for (String part : path.split("_")) {
-            if (out.length() > 0) out.append(' ');
-            out.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
-        }
-        return out.toString();
-    }
 }

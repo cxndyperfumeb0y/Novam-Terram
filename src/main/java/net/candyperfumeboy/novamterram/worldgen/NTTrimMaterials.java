@@ -27,6 +27,16 @@ import java.util.Map;
 public class NTTrimMaterials {
     public static final ResourceKey<TrimMaterial> LIGNITE = key("lignite");
 
+    /** Every trim material name (lignite, then each gem). The asset name is "nt_" plus the name. */
+    public static java.util.List<String> names() {
+        java.util.List<String> names = new java.util.ArrayList<>();
+        names.add("lignite");
+        for (net.candyperfumeboy.novamterram.block.NTGem gem : net.candyperfumeboy.novamterram.block.NTBlocks.GEMS) {
+            names.add(gem.name);
+        }
+        return names;
+    }
+
     private static ResourceKey<TrimMaterial> key(String name) {
         return ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, name));
     }

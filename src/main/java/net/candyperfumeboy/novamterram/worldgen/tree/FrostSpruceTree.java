@@ -2,12 +2,12 @@ package net.candyperfumeboy.novamterram.worldgen.tree;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.core.Direction;
 
 /**
  * The tall, narrow red spruce of the Adirondack boreal forest: a bare trunk under a ragged spire of

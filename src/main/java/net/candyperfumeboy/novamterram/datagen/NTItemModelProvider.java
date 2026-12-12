@@ -20,6 +20,7 @@ public class NTItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
+        trimOverlays();
         // --- MINERALS & ORES ---
         basicItem(NTItems.LIGNITE_COAL.get());
         for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
@@ -131,4 +132,27 @@ public class NTItemModelProvider extends ItemModelProvider {
     public void fenceItem(DeferredBlock<?> block, DeferredBlock<Block> baseBlock) { fenceItem(block.getId().getPath(), baseBlock.getId().getPath()); }
     public void wallItem(DeferredBlock<?> block, DeferredBlock<Block> baseBlock) { this.withExistingParent(block.getId().getPath(), mcLoc("block/wall_inventory")).texture("wall", modLoc("block/" + baseBlock.getId().getPath())); }
     private void podzolItem(DeferredBlock<?> block) { String name = block.getId().getPath(); withExistingParent(name, mcLoc("block/cube_all")).texture("all", modLoc("block/" + name + "_side")); }
+
+    /**
+     * The model drawn on top of each vanilla armor piece that wears one of our trims (see TrimmedArmorModels):
+     * item/trim_overlay/{slot}_{material}.json, and {slot}_{material}_leather.json for leather armor, which has
+     * two dyed layers (left blank here) under the trim layer. The trim textures are made by the paletted atlas
+     * at load time, so they are told to the file helper as generated.
+     */
+    private void trimOverlays() {
+        for (String slot : new String[]{"helmet", "chestplate", "leggings", "boots"}) {
+            for (String material : net.candyperfumeboy.novamterram.worldgen.NTTrimMaterials.names()) {
+                net.minecraft.resources.ResourceLocation trim = net.minecraft.resources.ResourceLocation.withDefaultNamespace(
+                        "trims/items/" + slot + "_trim_nt_" + material);
+                this.existingFileHelper.trackGenerated(net.minecraft.resources.ResourceLocation.withDefaultNamespace(
+                        "trims/items/" + slot + "_trim_nt_" + material), net.neoforged.neoforge.client.model.generators.ModelProvider.TEXTURE);
+                withExistingParent("item/trim_overlay/" + slot + "_" + material, mcLoc("item/generated"))
+                        .texture("layer0", trim);
+                withExistingParent("item/trim_overlay/" + slot + "_" + material + "_leather", mcLoc("item/generated"))
+                        .texture("layer0", modLoc("item/blank"))
+                        .texture("layer1", modLoc("item/blank"))
+                        .texture("layer2", trim);
+            }
+        }
+    }
 }

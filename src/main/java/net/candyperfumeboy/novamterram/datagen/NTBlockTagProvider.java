@@ -1,15 +1,13 @@
 package net.candyperfumeboy.novamterram.datagen;
 
-import net.candyperfumeboy.novamterram.block.NTRockSet;
-import java.util.List;
-import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.block.NTGem;
+import net.candyperfumeboy.novamterram.block.NTRockSet;
+import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;

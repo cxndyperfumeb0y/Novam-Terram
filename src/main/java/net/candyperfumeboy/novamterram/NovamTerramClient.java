@@ -10,8 +10,7 @@ import net.candyperfumeboy.novamterram.entities.custom.bears.NTBearModel;
 import net.candyperfumeboy.novamterram.entities.custom.bears.SpectacledBearRenderer;
 import net.candyperfumeboy.novamterram.entities.custom.faun.FaunModel;
 import net.candyperfumeboy.novamterram.entities.custom.faun.FaunRenderer;
-import net.candyperfumeboy.novamterram.entities.custom.foxes.DesertFoxRenderer;
-import net.candyperfumeboy.novamterram.entities.custom.foxes.SilverFoxRenderer;
+import net.candyperfumeboy.novamterram.entities.custom.foxes.NTFoxRenderer;
 import net.candyperfumeboy.novamterram.entities.custom.hyena.HyenaModel;
 import net.candyperfumeboy.novamterram.entities.custom.hyena.HyenaRenderer;
 import net.candyperfumeboy.novamterram.entities.custom.songbird.SongbirdModel;
@@ -102,8 +101,8 @@ public class NovamTerramClient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(NTEntities.SILVER_FOX.get(), SilverFoxRenderer::new);
-        event.registerEntityRenderer(NTEntities.DESERT_FOX.get(), DesertFoxRenderer::new);
+        event.registerEntityRenderer(NTEntities.SILVER_FOX.get(), context -> new NTFoxRenderer(context, "silver_fox"));
+        event.registerEntityRenderer(NTEntities.DESERT_FOX.get(), context -> new NTFoxRenderer(context, "warm_fox"));
         event.registerEntityRenderer(NTEntities.SPECTACLED_BEAR.get(), SpectacledBearRenderer::new);
         event.registerEntityRenderer(NTEntities.BROWN_BEAR.get(), BrownBearRenderer::new);
 
