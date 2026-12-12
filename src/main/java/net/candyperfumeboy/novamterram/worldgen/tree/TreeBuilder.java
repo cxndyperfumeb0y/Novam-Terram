@@ -36,7 +36,15 @@ public final class TreeBuilder {
     /** Air, leaves, grass and other things a tree may grow through. */
     boolean canHold(BlockPos p) {
         BlockState s = level.getBlockState(p);
-        return s.isAir() || s.is(BlockTags.REPLACEABLE_BY_TREES);
+        return s.isAir() || s.is(BlockTags.REPLACEABLE_BY_TREES) || (wet && s.is(Blocks.WATER));
+    }
+
+    private boolean wet;
+
+    /** For trees standing in shallow water: logs may replace the water they stand in. */
+    TreeBuilder wet() {
+        this.wet = true;
+        return this;
     }
 
     boolean log(BlockPos p, Block block, Direction.Axis axis) {

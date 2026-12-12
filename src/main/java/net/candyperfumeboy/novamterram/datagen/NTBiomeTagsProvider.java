@@ -489,7 +489,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // Taiga village (log cabins)
         this.tag(BiomeTags.HAS_VILLAGE_TAIGA)
                 .addOptional(NTBiomes.AUTUMNAL_TAIGA.location());
-                // cold forest = taiga aesthetic
+        // cold forest = taiga aesthetic
 
         // Desert village (sandstone)
         this.tag(BiomeTags.HAS_VILLAGE_DESERT)
@@ -535,5 +535,43 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // Buried treasure
         this.tag(BiomeTags.HAS_BURIED_TREASURE)
                 .addOptional(NTBiomes.AEGEAN.location()); // coastal = shipwreck treasure territory
+
+        addColdBiomeTags();
+    }
+
+    /**
+     * Thaw Meadows (open, mild, snow in patches), Silverbirch Taiga (snowy birch forest) and Larch Muskeg (cold bog).
+     * Kept in one place; a tag can be filled from more than one place, so these add to the lists above.
+     */
+    private void addColdBiomeTags() {
+        var thaw = NTBiomes.THAW_MEADOWS.location();
+        var birch = NTBiomes.SILVERBIRCH_TAIGA.location();
+        var muskeg = NTBiomes.LARCH_MUSKEG.location();
+
+        this.tag(BiomeTags.IS_OVERWORLD).addOptional(thaw).addOptional(birch).addOptional(muskeg);
+        this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(thaw).addOptional(birch).addOptional(muskeg);
+        this.tag(Tags.Biomes.IS_SNOWY).addOptional(birch).addOptional(muskeg);
+        this.tag(BiomeTags.IS_TAIGA).addOptional(birch);
+        this.tag(BiomeTags.IS_FOREST).addOptional(birch);
+        this.tag(Tags.Biomes.IS_CONIFEROUS_TREE).addOptional(muskeg);
+        this.tag(Tags.Biomes.IS_DECIDUOUS_TREE).addOptional(birch);
+        this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD).addOptional(birch);
+        this.tag(Tags.Biomes.IS_SPARSE_VEGETATION_OVERWORLD).addOptional(thaw);
+        this.tag(Tags.Biomes.IS_PLAINS).addOptional(thaw);
+        this.tag(Tags.Biomes.IS_FLORAL).addOptional(thaw);
+        this.tag(Tags.Biomes.IS_SWAMP).addOptional(muskeg);
+        this.tag(Tags.Biomes.IS_WET_OVERWORLD).addOptional(muskeg);
+
+        // Structures and variants
+        this.tag(BiomeTags.HAS_MINESHAFT).addOptional(thaw).addOptional(birch).addOptional(muskeg);
+        this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(thaw).addOptional(birch);
+        this.tag(BiomeTags.HAS_RUINED_PORTAL_SWAMP).addOptional(muskeg);
+        this.tag(BiomeTags.HAS_SWAMP_HUT).addOptional(muskeg);
+        this.tag(BiomeTags.HAS_IGLOO).addOptional(thaw).addOptional(birch);
+        this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).addOptional(muskeg);
+
+        // Geology: the rock bodies under each biome (see NTSurfaceRules.deepRock for the ground itself)
+        this.tag(NTBiomeTags.HAS_LIMESTONE).addOptional(thaw).addOptional(muskeg);
+        this.tag(NTBiomeTags.HAS_SLATE).addOptional(birch).addOptional(muskeg);
     }
 }

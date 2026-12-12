@@ -181,17 +181,35 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
         builder.define(DATA_COAT, 0);
     }
 
-    public int getCoat() { return this.entityData.get(DATA_COAT); }
-    public void setCoat(int coat) { this.entityData.set(DATA_COAT, Math.floorMod(coat, 4)); }
+    public int getCoat() {
+        return this.entityData.get(DATA_COAT);
+    }
 
-    /** Wild bears take the colour that suits their forest. 0 dark brown, 1 cinnamon, 2 blond, 3 silver-tipped grizzly. */
+    public void setCoat(int coat) {
+        this.entityData.set(DATA_COAT, Math.floorMod(coat, 4));
+    }
+
+    /**
+     * Wild bears take the colour that suits their forest. 0 dark brown, 1 cinnamon, 2 blond, 3 silver-tipped grizzly.
+     */
     private int coatForBiome(net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome) {
         int[] odds;   // chances (out of 100) of dark brown, cinnamon, blond, grizzly
-        if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLUE_GROVE)) odds = new int[]{35, 10, 0, 55};
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.AUTUMNAL_TAIGA)) odds = new int[]{25, 60, 0, 15};
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.ROYAL_FOREST)) odds = new int[]{50, 35, 0, 15};
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MYRTLE_FIELDS)) odds = new int[]{15, 40, 45, 0};
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.OZARK_FOREST)) odds = new int[]{75, 20, 0, 5};
+        if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLUE_GROVE))
+            odds = new int[]{35, 10, 0, 55};
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.AUTUMNAL_TAIGA))
+            odds = new int[]{25, 60, 0, 15};
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.ROYAL_FOREST))
+            odds = new int[]{50, 35, 0, 15};
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MYRTLE_FIELDS))
+            odds = new int[]{15, 40, 45, 0};
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.OZARK_FOREST))
+            odds = new int[]{75, 20, 0, 5};
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.SILVERBIRCH_TAIGA))
+            odds = new int[]{30, 10, 0, 60};   // the snowy taiga's bears: dark and silver-tipped
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.LARCH_MUSKEG))
+            odds = new int[]{45, 25, 0, 30};
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.THAW_MEADOWS))
+            odds = new int[]{20, 45, 25, 10};      // a few bears wander in off the taiga
         else if (biome.is(net.minecraft.world.level.biome.Biomes.SNOWY_TAIGA)) odds = new int[]{30, 10, 0, 60};
         else if (biome.is(net.minecraft.tags.BiomeTags.IS_TAIGA)) odds = new int[]{40, 20, 0, 40};
         else if (biome.is(net.minecraft.world.level.biome.Biomes.DARK_FOREST)) odds = new int[]{80, 10, 0, 10};
@@ -199,7 +217,8 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
                 || biome.is(net.minecraft.world.level.biome.Biomes.OLD_GROWTH_BIRCH_FOREST)
                 || biome.is(net.minecraft.world.level.biome.Biomes.FOREST)) odds = new int[]{45, 40, 15, 0};
         else if (biome.is(net.minecraft.world.level.biome.Biomes.WINDSWEPT_FOREST)) odds = new int[]{45, 10, 0, 45};
-        else if (biome.is(net.minecraft.world.level.biome.Biomes.MEADOW) || biome.is(net.minecraft.world.level.biome.Biomes.GROVE)) odds = new int[]{0, 30, 40, 30};
+        else if (biome.is(net.minecraft.world.level.biome.Biomes.MEADOW) || biome.is(net.minecraft.world.level.biome.Biomes.GROVE))
+            odds = new int[]{0, 30, 40, 30};
         else return this.randomCoat();
         int roll = this.random.nextInt(100);
         for (int coat = 0; coat < odds.length; coat++) {
@@ -689,7 +708,7 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
         @Override
         protected boolean isValidTarget(LevelReader l, BlockPos p) {
             BlockState s = l.getBlockState(p);
-            return s.is(Blocks.SWEET_BERRY_BUSH) && s.getValue(SweetBerryBushBlock.AGE) >= 2;
+            return s.getBlock() instanceof SweetBerryBushBlock && s.getValue(SweetBerryBushBlock.AGE) >= 2;
         }
 
         @Override
@@ -701,7 +720,7 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
         public void tick() {
             super.tick();
             BlockState s = bear.level().getBlockState(this.blockPos);
-            if (this.isReachedTarget() && s.is(Blocks.SWEET_BERRY_BUSH) && s.getValue(SweetBerryBushBlock.AGE) >= 2) {
+            if (this.isReachedTarget() && s.getBlock() instanceof SweetBerryBushBlock && s.getValue(SweetBerryBushBlock.AGE) >= 2) {
                 bear.level().setBlock(this.blockPos, s.setValue(SweetBerryBushBlock.AGE, 1), 2);
                 bear.heal(2.0F);
                 bear.playSound(SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, 1.0F, 1.0F);

@@ -156,8 +156,8 @@ public class NTBlocks {
                     BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noCollission().instabreak()));
     /** A fruiting shrub for the Saffron Grove: right-click ripe ones for pomegranates. */
     public static final DeferredBlock<Block> POMEGRANATE_SHRUB = registerBlock("pomegranate_shrub",
-            () -> new net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
+            () -> new net.candyperfumeboy.novamterram.block.custom.FruitBushBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH), () -> net.candyperfumeboy.novamterram.item.NTItems.POMEGRANATE.get()));
     public static final DeferredBlock<Block> GOLDENROD = flower("goldenrod", MobEffects.MOVEMENT_SPEED, Blocks.DANDELION);
     public static final DeferredBlock<Block> AUTUMN_CROCUS = flower("autumn_crocus", MobEffects.REGENERATION, Blocks.DANDELION);
     /** A russet fern for the Autumnal Taiga floor (a plain no-collision plant; it is not a stew flower). */
@@ -205,11 +205,32 @@ public class NTBlocks {
     public static final DeferredBlock<Block> FROST_LUPINE = registerBlock("frost_lupine",
             () -> new TallFlowerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PEONY).noCollission().instabreak()));
     public static final DeferredBlock<Block> BLUEBERRY_BUSH = registerBlock("blueberry_bush",
-            () -> new net.candyperfumeboy.novamterram.block.custom.BlueberryBushBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
+            () -> new net.candyperfumeboy.novamterram.block.custom.FruitBushBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH), () -> net.candyperfumeboy.novamterram.item.NTItems.BLUEBERRY.get()));
     public static final DeferredBlock<Block> BLUEBELL = flower("bluebell", MobEffects.NIGHT_VISION, Blocks.CORNFLOWER);
     public static final DeferredBlock<Block> PURPLE_BLUEBELL = flower("purple_bluebell", MobEffects.NIGHT_VISION, Blocks.CORNFLOWER);
 
+
+    // ---- Thaw Meadows flora: the first flowers of spring, coming up as the snow melts ----
+    public static final DeferredBlock<Block> SNOWDROP = flower("snowdrop", MobEffects.SATURATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> VIOLET_CROCUS = flower("violet_crocus", MobEffects.REGENERATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> GOLDEN_CROCUS = flower("golden_crocus", MobEffects.REGENERATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> PASQUEFLOWER = flower("pasqueflower", MobEffects.JUMP, Blocks.DANDELION);
+    public static final DeferredBlock<Block> SIBERIAN_SQUILL = flower("siberian_squill", MobEffects.REGENERATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> COLTSFOOT = flower("coltsfoot", MobEffects.SATURATION, Blocks.DANDELION);
+    /** The dark, catkin-hung leaves of the low willow shrubs of the Thaw Meadows. */
+    public static final DeferredBlock<Block> WILLOW_LEAVES = leaves("willow_leaves", Blocks.OAK_LEAVES, null);
+
+    // ---- Silverbirch Taiga: the sapling of its birches (the trunks and leaves are ordinary birch) and its red floor plants ----
+    public static final DeferredBlock<Block> RED_BANEBERRY = flower("red_baneberry", MobEffects.SATURATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> SILVERBIRCH_SAPLING = sapling("silverbirch_sapling", NTTreeGrowers.SILVERBIRCH, Blocks.BIRCH_SAPLING);
+
+    // ---- Larch Muskeg: peat, sphagnum, and the plants of the bog ----
+    public static final DeferredBlock<Block> PEAT = registerBlock("peat",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).mapColor(MapColor.TERRACOTTA_BROWN).sound(SoundType.MUD)));
+    public static final DeferredBlock<Block> LABRADOR_TEA = flower("labrador_tea", MobEffects.SATURATION, Blocks.DANDELION);
+    public static final DeferredBlock<Block> COTTON_GRASS = flower("cotton_grass", MobEffects.SATURATION, Blocks.FERN);
+    public static final DeferredBlock<Block> SUNDEW = flower("sundew", MobEffects.SATURATION, Blocks.DANDELION);
 
     // ==========================================
     // SANDS, SOILS & STONE
@@ -298,8 +319,12 @@ public class NTBlocks {
     public static final NTWoodSet RED_CEDAR = new NTWoodSet("red_cedar", NTWoodTypes.RED_CEDAR_SET, NTWoodTypes.RED_CEDAR,
             NTTreeGrowers.RED_CEDAR, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS, null);
 
+    /** Larch: the lacy gold conifer of the Muskeg, with a pale straw-gold wood. */
+    public static final NTWoodSet LARCH = new NTWoodSet("larch", NTWoodTypes.LARCH_SET, NTWoodTypes.LARCH,
+            NTTreeGrowers.LARCH, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS, null);
+
     /** Loop over this to do something for every wood (models, tags, recipes, creative tab...). */
-    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO);
+    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH);
 
     /** Vanilla woods that get a bird feeder (the mod's own woods are added from WOOD_SETS). */
     public static final List<String> VANILLA_FEEDER_WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia",
@@ -329,7 +354,7 @@ public class NTBlocks {
             saplings.add(set.sapling);
         }
         saplings.addAll(List.of(ORANGE_AUTUMNAL_PINE_SAPLING, YELLOW_AUTUMNAL_PINE_SAPLING, PAULOWNIA_SAPLING,
-                WHITE_MYRTLE_SAPLING, RED_MYRTLE_SAPLING, PURPLE_MYRTLE_SAPLING));
+                WHITE_MYRTLE_SAPLING, RED_MYRTLE_SAPLING, PURPLE_MYRTLE_SAPLING, SILVERBIRCH_SAPLING));
         List<DeferredBlock<FlowerPotBlock>> pots = new java.util.ArrayList<>();
         for (DeferredBlock<? extends Block> sapling : saplings) {
             pots.add(BLOCKS.register("potted_" + sapling.getId().getPath(),
@@ -365,7 +390,7 @@ public class NTBlocks {
         for (DeferredBlock<Block> leaves : List.of(ORANGE_AUTUMNAL_LEAVES, YELLOW_AUTUMNAL_LEAVES, GOLDEN_ASPEN_LEAVES, PAULOWNIA_LEAVES,
                 FROSTED_SPRUCE_LEAVES, FRASER_FIR_LEAVES, RHODODENDRON_LEAVES,
                 WHITE_MYRTLE_LEAVES, RED_MYRTLE_LEAVES, PURPLE_MYRTLE_LEAVES, OLIVE_LEAVES,
-                WHITE_PAULOWNIA_LEAVES, VIOLET_PAULOWNIA_LEAVES, WISTERIA_LEAVES)) {
+                WHITE_PAULOWNIA_LEAVES, VIOLET_PAULOWNIA_LEAVES, WISTERIA_LEAVES, WILLOW_LEAVES)) {
             fire.setFlammable(leaves.get(), 30, 60);
         }
     }

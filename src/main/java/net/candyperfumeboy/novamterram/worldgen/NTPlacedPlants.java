@@ -36,6 +36,40 @@ final class NTPlacedPlants {
     static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
 
+        // Thaw Meadows: short fresh grass, wide flower drifts and tight crocus drifts
+        register(context, THAW_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
+                onSurface(CountPlacement.of(4)));
+        register(context, THAW_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.THAW_FLOWERS_KEY),
+                onGround(CountPlacement.of(2)));
+        register(context, THAW_CROCUS_PLACED, configured.getOrThrow(NTConfiguredFeatures.THAW_CROCUS_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+
+        register(context, THAW_SQUILL_PLACED, configured.getOrThrow(NTConfiguredFeatures.THAW_SQUILL_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
+        register(context, SILVERBIRCH_RED_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_RED_KEY),
+                underCanopy(CountPlacement.of(2)));
+        register(context, MUSKEG_TEA_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOG_TEA_KEY),
+                onGround(CountPlacement.of(1)));
+        // Silverbirch Taiga floor: ferns, grass, white flowers, frost plants and bunchberry, all under the canopy
+        register(context, SILVERBIRCH_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
+                underCanopy(CountPlacement.of(2)));
+        register(context, SILVERBIRCH_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
+                underCanopy(CountPlacement.of(4)));
+        register(context, SILVERBIRCH_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_FLOWERS_KEY),
+                underCanopy(CountPlacement.of(1)));
+        register(context, SILVERBIRCH_SNOWBELLS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_SNOWBELLS_KEY),
+                underCanopy(RarityFilter.onAverageOnceEvery(2)));
+        register(context, SILVERBIRCH_BUNCHBERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BUNCHBERRY_PATCH),
+                underCanopy(RarityFilter.onAverageOnceEvery(2)));
+
+        // Larch Muskeg: bog plants, bog blueberries and coarse sedge grass
+        register(context, MUSKEG_PLANTS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOG_PLANTS_KEY),
+                onGround(CountPlacement.of(2)));
+        register(context, MUSKEG_BERRIES_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
+                onGround(RarityFilter.onAverageOnceEvery(4)));
+        register(context, MUSKEG_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
+                onSurface(CountPlacement.of(2)));
+
         register(context, TALL_HIGHLAND_BAMBOO_PLACED, configured.getOrThrow(NTConfiguredFeatures.TALL_HIGHLAND_BAMBOO),
                 List.of(
                         PlacementUtils.countExtra(1, 0.2f, 1),            // groves per chunk

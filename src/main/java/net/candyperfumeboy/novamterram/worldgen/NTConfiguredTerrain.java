@@ -36,6 +36,16 @@ import static net.candyperfumeboy.novamterram.worldgen.NTConfiguredFeatures.*;
 /** Ores, boulders, logs, water features, spires and dens. The keys are listed in NTConfiguredFeatures. */
 final class NTConfiguredTerrain {
     static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+        // Thaw Meadows, Silverbirch Taiga and Larch Muskeg ground features
+        register(context, FALLEN_SILVERBIRCH_KEY, NTFeatures.COLD_FALLEN_LOG.get(),
+                new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(Blocks.BIRCH_LOG.defaultBlockState()));
+        register(context, FALLEN_LARCH_KEY, NTFeatures.COLD_FALLEN_LOG.get(),
+                new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(NTBlocks.LARCH.log.get().defaultBlockState()));
+        register(context, BOG_HUMMOCK_KEY, NTFeatures.BOG_HUMMOCK.get(),
+                net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE);
+        register(context, THAW_SNOW_KEY, NTFeatures.THAW_SNOW.get(),
+                net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE);
+
         RuleTest stone = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
         RuleTest deepslate = new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
 
@@ -95,17 +105,8 @@ final class NTConfiguredTerrain {
                                         BlockPredicate.ONLY_IN_AIR_PREDICATE,
                                         BlockPredicate.wouldSurvive(Blocks.SUGAR_CANE.defaultBlockState(), BlockPos.ZERO))))));
 
-        // Mirror Mire: Half-submerged rotting log
-        register(context, SUNKEN_LOG_CONFIGURED, Feature.BLOCK_COLUMN,
-                new BlockColumnConfiguration(List.of(
-                        BlockColumnConfiguration.layer(UniformInt.of(3, 5),
-                                new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
-                                        .add(Blocks.STRIPPED_OAK_LOG.defaultBlockState()
-                                                .setValue(RotatedPillarBlock.AXIS, Direction.Axis.X), 1)
-                                        .build()))),
-                        Direction.EAST,
-                        BlockPredicate.matchesBlocks(List.of(Blocks.AIR, Blocks.WATER, Blocks.SNOW)),
-                        true));
+        // Cypress Fen / Mirror Mire: a rotting log resting on the bed, half under the water (see CypressFen.SunkenLog)
+        register(context, SUNKEN_LOG_CONFIGURED, NTFeatures.SUNKEN_LOG.get(), NoneFeatureConfiguration.INSTANCE);
 
         // Blue Grove: Fallen aspen log lying on the forest floor
         register(context, FALLEN_ASPEN_LOG_KEY, Feature.BLOCK_COLUMN,
@@ -145,6 +146,10 @@ final class NTConfiguredTerrain {
                         Direction.UP,
                         BlockPredicate.matchesBlocks(List.of(Blocks.AIR, Blocks.WATER)),
                         true));
+        // Larch Muskeg: dark bog pools ringed with peat
+        register(context, MUSKEG_POOL_KEY, NTFeatures.SEALED_POOL.get(),
+                new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), net.candyperfumeboy.novamterram.block.NTBlocks.PEAT.get().defaultBlockState(),
+                        UniformInt.of(3, 6), UniformInt.of(1, 2)));
         // Bog pools: dark peaty pools ringed with mud
         // (delta feature, not Feature.LAKE: the lake feature reads biomes far past the chunk edge and can crash worldgen)
         register(context, HEATH_BOG_POOL, NTFeatures.SEALED_POOL.get(),

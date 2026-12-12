@@ -91,6 +91,18 @@
     {
       "id": "novamterram:cloud_forest",
       "required": false
+    },
+    {
+      "id": "novamterram:thaw_meadows",
+      "required": false
+    },
+    {
+      "id": "novamterram:silverbirch_taiga",
+      "required": false
+    },
+    {
+      "id": "novamterram:larch_muskeg",
+      "required": false
     }
   ]
 }

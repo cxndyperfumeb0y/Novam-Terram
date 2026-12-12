@@ -27,6 +27,10 @@
     {
       "id": "novamterram:caldera_grotto",
       "required": false
+    },
+    {
+      "id": "novamterram:larch_muskeg",
+      "required": false
     }
   ]
 }

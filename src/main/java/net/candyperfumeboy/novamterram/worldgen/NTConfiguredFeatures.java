@@ -152,6 +152,29 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> FRASER_FIR_KEY              = registerKey("fraser_fir");
     public static final ResourceKey<ConfiguredFeature<?, ?>> KRUMMHOLZ_BIRCH_KEY         = registerKey("krummholz_birch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> RHODODENDRON_KEY            = registerKey("rhododendron_thicket");
+
+    // --- SILVERBIRCH TAIGA, LARCH MUSKEG AND THAW MEADOWS ---
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_WEEPING_KEY     = registerKey("silverbirch_weeping");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_STOOL_KEY       = registerKey("silverbirch_stool");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_GHOST_KEY       = registerKey("silverbirch_ghost");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_TREES_SELECTOR  = registerKey("silverbirch_trees");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LARCH_TREE_KEY              = registerKey("larch_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BOG_SNAG_KEY                = registerKey("bog_snag");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> THAW_SQUILL_KEY = registerKey("thaw_squill");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_RED_KEY = registerKey("silverbirch_red");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BOG_TEA_KEY = registerKey("bog_tea");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MUSKEG_POOL_KEY = registerKey("muskeg_pool");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_SHRUB_KEY = registerKey("silverbirch_shrub");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILLOW_SHRUB_KEY            = registerKey("willow_shrub");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_SILVERBIRCH_KEY      = registerKey("fallen_silverbirch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_LARCH_KEY            = registerKey("fallen_larch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BOG_HUMMOCK_KEY             = registerKey("bog_hummock");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> THAW_SNOW_KEY               = registerKey("thaw_snow");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> THAW_FLOWERS_KEY            = registerKey("thaw_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> THAW_CROCUS_KEY             = registerKey("thaw_crocus_drift");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BOG_PLANTS_KEY              = registerKey("bog_plants");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_FLOWERS_KEY     = registerKey("silverbirch_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_SNOWBELLS_KEY   = registerKey("silverbirch_snowbells");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BUNCHBERRY_PATCH            = registerKey("bunchberry_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> LINGONBERRY_PATCH           = registerKey("lingonberry_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> COVE_WILDFLOWER_PATCH       = registerKey("cove_wildflower_patch");
@@ -175,6 +198,8 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_ERRATIC               = registerKey("blue_erratic");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_GROVE_MEADOW          = registerKey("blue_grove_meadow");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_ASPEN_LOG_KEY      = registerKey("fallen_aspen_log");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FEN_CYPRESS_KEY = registerKey("fen_cypress");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FEN_GHOST_CYPRESS_KEY = registerKey("fen_ghost_cypress");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SUNKEN_LOG_CONFIGURED     = registerKey("sunken_log");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FROSTED_REEDS_CONFIGURED  = registerKey("frosted_reeds");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMNAL_LEAF_PILE_KEY    = registerKey("autumnal_leaf_pile");

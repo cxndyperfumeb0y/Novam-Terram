@@ -22,11 +22,11 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, NaturalArch> NATURAL_ARCH =
             FEATURES.register("natural_arch", () -> new NaturalArch(SpireConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, AmberOasis> AMBER_OASIS =
-            FEATURES.register("amber_oasis", () -> new AmberOasis(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, AmberSands.Oasis> AMBER_OASIS =
+            FEATURES.register("amber_oasis", () -> new AmberSands.Oasis(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, AmberDunes> AMBER_DUNES =
-            FEATURES.register("amber_dunes", () -> new AmberDunes(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, AmberSands.Dunes> AMBER_DUNES =
+            FEATURES.register("amber_dunes", () -> new AmberSands.Dunes(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, GiantBones> GIANT_BONES =
             FEATURES.register("giant_bones", () -> new GiantBones(NoneFeatureConfiguration.CODEC));
@@ -52,6 +52,30 @@ public class NTFeatures {
             FEATURES.register("krummholz_birch", () -> new KrummholzBirch(HandTreeConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, RhododendronThicket> RHODODENDRON_THICKET =
             FEATURES.register("rhododendron_thicket", () -> new RhododendronThicket(HandTreeConfiguration.CODEC));
+
+    // Silverbirch Taiga and Larch Muskeg trees: three birch outlines, a larch and a bog snag
+    public static final DeferredHolder<Feature<?>, SilverbirchTree> SILVERBIRCH_WEEPING =
+            FEATURES.register("silverbirch_weeping", () -> new SilverbirchTree(HandTreeConfiguration.CODEC, SilverbirchTree.Kind.WEEPING));
+    public static final DeferredHolder<Feature<?>, SilverbirchTree> SILVERBIRCH_STOOL =
+            FEATURES.register("silverbirch_stool", () -> new SilverbirchTree(HandTreeConfiguration.CODEC, SilverbirchTree.Kind.STOOL));
+    public static final DeferredHolder<Feature<?>, SilverbirchTree> SILVERBIRCH_GHOST =
+            FEATURES.register("silverbirch_ghost", () -> new SilverbirchTree(HandTreeConfiguration.CODEC, SilverbirchTree.Kind.GHOST));
+    public static final DeferredHolder<Feature<?>, BayouCypress> BAYOU_CYPRESS =
+            FEATURES.register("bayou_cypress", () -> new BayouCypress(HandTreeConfiguration.CODEC, BayouCypress.Kind.LIVE));
+    public static final DeferredHolder<Feature<?>, BayouCypress> BAYOU_GHOST_CYPRESS =
+            FEATURES.register("bayou_ghost_cypress", () -> new BayouCypress(HandTreeConfiguration.CODEC, BayouCypress.Kind.GHOST));
+    public static final DeferredHolder<Feature<?>, CypressFen.SunkenLog> SUNKEN_LOG =
+            FEATURES.register("sunken_log", () -> new CypressFen.SunkenLog(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, LarchTree> LARCH_TREE =
+            FEATURES.register("larch_tree", () -> new LarchTree(HandTreeConfiguration.CODEC, LarchTree.Kind.LARCH));
+    public static final DeferredHolder<Feature<?>, LarchTree> BOG_SNAG =
+            FEATURES.register("bog_snag", () -> new LarchTree(HandTreeConfiguration.CODEC, LarchTree.Kind.SNAG));
+    public static final DeferredHolder<Feature<?>, LarchMuskeg.Hummock> BOG_HUMMOCK =
+            FEATURES.register("bog_hummock", () -> new LarchMuskeg.Hummock(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, SilverbirchTaiga.FallenLog> COLD_FALLEN_LOG =
+            FEATURES.register("cold_fallen_log", () -> new SilverbirchTaiga.FallenLog(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, ThawMeadows.Snow> THAW_SNOW =
+            FEATURES.register("thaw_snow", () -> new ThawMeadows.Snow(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, MyrtleTree> MYRTLE_TREE =
             FEATURES.register("myrtle_tree", () -> new MyrtleTree(HandTreeConfiguration.CODEC));
@@ -108,34 +132,34 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, SealedPool> SEALED_POOL =
             FEATURES.register("sealed_pool", () -> new SealedPool(net.minecraft.world.level.levelgen.feature.configurations.DeltaFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, OzarkFeatures.Sinkhole> OZARK_SINKHOLE =
-            FEATURES.register("ozark_sinkhole", () -> new OzarkFeatures.Sinkhole(NoneFeatureConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, OzarkFeatures.Outcrop> OZARK_OUTCROP =
-            FEATURES.register("ozark_outcrop", () -> new OzarkFeatures.Outcrop(NoneFeatureConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, OzarkFeatures.Spring> OZARK_SPRING =
-            FEATURES.register("ozark_spring", () -> new OzarkFeatures.Spring(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForest.Sinkhole> OZARK_SINKHOLE =
+            FEATURES.register("ozark_sinkhole", () -> new OzarkForest.Sinkhole(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForest.Outcrop> OZARK_OUTCROP =
+            FEATURES.register("ozark_outcrop", () -> new OzarkForest.Outcrop(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForest.Spring> OZARK_SPRING =
+            FEATURES.register("ozark_spring", () -> new OzarkForest.Spring(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, OzarkForestFloor.FallenLog> OZARK_FALLEN_LOG =
-            FEATURES.register("ozark_fallen_log", () -> new OzarkForestFloor.FallenLog(NoneFeatureConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, OzarkForestFloor.Stump> OZARK_STUMP =
-            FEATURES.register("ozark_stump", () -> new OzarkForestFloor.Stump(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForest.FallenLog> OZARK_FALLEN_LOG =
+            FEATURES.register("ozark_fallen_log", () -> new OzarkForest.FallenLog(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForest.Stump> OZARK_STUMP =
+            FEATURES.register("ozark_stump", () -> new OzarkForest.Stump(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, OzarkForestFloor.FallenLog> AUTUMNAL_FALLEN_LOG =
-            FEATURES.register("autumnal_fallen_log", () -> new OzarkForestFloor.FallenLog(NoneFeatureConfiguration.CODEC, true));
-    public static final DeferredHolder<Feature<?>, OzarkForestFloor.Stump> AUTUMNAL_STUMP =
-            FEATURES.register("autumnal_stump", () -> new OzarkForestFloor.Stump(NoneFeatureConfiguration.CODEC, true));
-    public static final DeferredHolder<Feature<?>, AutumnalFeatures.Tarn> AUTUMNAL_TARN =
-            FEATURES.register("autumnal_tarn", () -> new AutumnalFeatures.Tarn(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForest.FallenLog> AUTUMNAL_FALLEN_LOG =
+            FEATURES.register("autumnal_fallen_log", () -> new OzarkForest.FallenLog(NoneFeatureConfiguration.CODEC, true));
+    public static final DeferredHolder<Feature<?>, OzarkForest.Stump> AUTUMNAL_STUMP =
+            FEATURES.register("autumnal_stump", () -> new OzarkForest.Stump(NoneFeatureConfiguration.CODEC, true));
+    public static final DeferredHolder<Feature<?>, AutumnalTaiga.Tarn> AUTUMNAL_TARN =
+            FEATURES.register("autumnal_tarn", () -> new AutumnalTaiga.Tarn(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, AutumnalFeatures.Tarn> BOREAL_TARN =
-            FEATURES.register("boreal_tarn", () -> new AutumnalFeatures.Tarn(NoneFeatureConfiguration.CODEC, true));
+    public static final DeferredHolder<Feature<?>, AutumnalTaiga.Tarn> BOREAL_TARN =
+            FEATURES.register("boreal_tarn", () -> new AutumnalTaiga.Tarn(NoneFeatureConfiguration.CODEC, true));
     public static final DeferredHolder<Feature<?>, HighlandFeatures.Erratic> GLACIAL_ERRATIC =
             FEATURES.register("glacial_erratic", () -> new HighlandFeatures.Erratic(NoneFeatureConfiguration.CODEC, true));
     public static final DeferredHolder<Feature<?>, HighlandFeatures.Erratic> MOSSY_ERRATIC =
             FEATURES.register("mossy_erratic", () -> new HighlandFeatures.Erratic(NoneFeatureConfiguration.CODEC, false));
 
-    public static final DeferredHolder<Feature<?>, SaffronFeatures.Oasis> SAFFRON_OASIS =
-            FEATURES.register("saffron_oasis", () -> new SaffronFeatures.Oasis(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, SaffronGrove.Oasis> SAFFRON_OASIS =
+            FEATURES.register("saffron_oasis", () -> new SaffronGrove.Oasis(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, CanopyVines> CANOPY_VINES =
             FEATURES.register("canopy_vines", () -> new CanopyVines(NoneFeatureConfiguration.CODEC));

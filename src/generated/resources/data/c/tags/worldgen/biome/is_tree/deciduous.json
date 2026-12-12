@@ -27,6 +27,10 @@
     {
       "id": "novamterram:gallery_forest",
       "required": false
+    },
+    {
+      "id": "novamterram:silverbirch_taiga",
+      "required": false
     }
   ]
 }

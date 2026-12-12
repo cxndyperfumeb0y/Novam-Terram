@@ -1,5 +1,5 @@
 {
-  "feature": "novamterram:bayou_cypress",
+  "feature": "novamterram:fen_cypress",
   "placement": [
     {
       "type": "novamterram:placement_filter",

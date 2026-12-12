@@ -35,6 +35,10 @@
     {
       "id": "novamterram:saffron_grove",
       "required": false
+    },
+    {
+      "id": "novamterram:silverbirch_taiga",
+      "required": false
     }
   ]
 }

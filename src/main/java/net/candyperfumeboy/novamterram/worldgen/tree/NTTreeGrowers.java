@@ -51,6 +51,10 @@ public final class NTTreeGrowers {
     public static final TreeGrower MAPLE = withMega("maple",
             NTConfiguredFeatures.RED_MEGA_TREE, NTConfiguredFeatures.RED_MAPLE_TREE);
 
+    /** Larch grows the lacy cone; silverbirch saplings grow the weeping form (the others are placed by the world, not planted). */
+    public static final TreeGrower LARCH = single("larch", NTConfiguredFeatures.LARCH_TREE_KEY);
+    public static final TreeGrower SILVERBIRCH = single("silverbirch", NTConfiguredFeatures.SILVERBIRCH_WEEPING_KEY);
+
     private static TreeGrower single(String name, ResourceKey<ConfiguredFeature<?, ?>> tree) {
         return new TreeGrower(NovamTerram.MOD_ID + ":" + name, Optional.empty(), Optional.of(tree), Optional.empty());
     }

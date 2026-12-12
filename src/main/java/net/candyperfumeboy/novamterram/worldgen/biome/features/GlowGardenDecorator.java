@@ -20,9 +20,9 @@ import java.util.List;
 public class GlowGardenDecorator extends TreeDecorator {
     public static final MapCodec<GlowGardenDecorator> CODEC = MapCodec.unit(GlowGardenDecorator::new);
 
-    /** How many spots are tried, and how far from the trunk they reach. Raise the tries for a brighter forest floor. */
-    private static final int TRIES = 34;
-    private static final int REACH = 9;
+    /** How many spots are tried, and how far from the trunk they reach. Only the rare elder mega tree carries this, so glowcaps stay a rare find. */
+    private static final int TRIES = 5;
+    private static final int REACH = 6;
 
     @Override
     protected TreeDecoratorType<?> type() {

@@ -16,6 +16,9 @@
     "novamterram:olive_leaves",
     "novamterram:olive_hanging",
     "novamterram:blue_moss_block",
+    "novamterram:sphagnum_moss",
+    "novamterram:silverbirch_leaves",
+    "novamterram:willow_leaves",
     "novamterram:blue_spruce_leaves",
     "novamterram:teak_leaves",
     "novamterram:balsa_leaves",
@@ -25,6 +28,7 @@
     "novamterram:red_cedar_leaves",
     "novamterram:maple_leaves",
     "novamterram:almond_leaves",
-    "novamterram:pistachio_leaves"
+    "novamterram:pistachio_leaves",
+    "novamterram:larch_leaves"
   ]
 }

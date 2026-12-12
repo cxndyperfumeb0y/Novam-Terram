@@ -75,6 +75,9 @@
     "novamterram:chanterelle": {
       "chance": 0.65
     },
+    "novamterram:cotton_grass": {
+      "chance": 0.65
+    },
     "novamterram:dry_grass": {
       "chance": 0.3
     },
@@ -102,6 +105,9 @@
     "novamterram:golden_aspen_leaves": {
       "chance": 0.3
     },
+    "novamterram:golden_crocus": {
+      "chance": 0.65
+    },
     "novamterram:goldenrod": {
       "chance": 0.65
     },
@@ -128,6 +134,12 @@
     },
     "novamterram:iris": {
       "chance": 0.65
+    },
+    "novamterram:larch_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:larch_sapling": {
+      "chance": 0.3
     },
     "novamterram:lavender": {
       "chance": 0.65
@@ -173,6 +185,9 @@
     },
     "novamterram:orange_autumnal_pine_sapling": {
       "chance": 0.3
+    },
+    "novamterram:pasqueflower": {
+      "chance": 0.65
     },
     "novamterram:paulownia_leaf_carpet": {
       "chance": 0.3
@@ -240,7 +255,22 @@
     "novamterram:silver_sage": {
       "chance": 0.65
     },
+    "novamterram:silverbirch_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:silverbirch_sapling": {
+      "chance": 0.3
+    },
+    "novamterram:snowdrop": {
+      "chance": 0.65
+    },
+    "novamterram:sphagnum_moss": {
+      "chance": 0.65
+    },
     "novamterram:striped_squash": {
+      "chance": 0.65
+    },
+    "novamterram:sundew": {
       "chance": 0.65
     },
     "novamterram:teak_leaves": {
@@ -253,6 +283,9 @@
       "chance": 0.65
     },
     "novamterram:trillium": {
+      "chance": 0.65
+    },
+    "novamterram:violet_crocus": {
       "chance": 0.65
     },
     "novamterram:violet_paulownia_leaves": {
@@ -278,6 +311,9 @@
     },
     "novamterram:wild_columbine": {
       "chance": 0.65
+    },
+    "novamterram:willow_leaves": {
+      "chance": 0.3
     },
     "novamterram:wisteria_leaves": {
       "chance": 0.3

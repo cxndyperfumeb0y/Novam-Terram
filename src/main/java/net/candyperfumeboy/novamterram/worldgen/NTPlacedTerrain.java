@@ -24,6 +24,24 @@ final class NTPlacedTerrain {
     static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
 
+        // Thaw Meadows: meltwater ponds with ice at the edge, and old snow still lying in the hollows
+        register(context, THAW_TARN_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOREAL_TARN),
+                onGround(RarityFilter.onAverageOnceEvery(4)));
+        register(context, THAW_SNOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.THAW_SNOW_KEY),
+                List.of(CountPlacement.of(4), InSquarePlacement.spread(), BiomeFilter.biome()));
+        // Silverbirch Taiga: fallen white birch logs
+        register(context, SILVERBIRCH_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FALLEN_SILVERBIRCH_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        // Larch Muskeg: frozen pools, peat and sphagnum hummocks, and fallen larch
+        register(context, MUSKEG_TARN_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOREAL_TARN),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
+        register(context, MUSKEG_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.MUSKEG_POOL_KEY),
+                onSurface(RarityFilter.onAverageOnceEvery(2)));
+        register(context, MUSKEG_HUMMOCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOG_HUMMOCK_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, MUSKEG_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FALLEN_LARCH_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
+
         // Vanilla Forest and Flower Forest: an occasional fallen birch log and a rare mossy boulder
         register(context, FOREST_FALLEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_FALLEN_LOG),
                 List.of(RarityFilter.onAverageOnceEvery(12), InSquarePlacement.spread(),
@@ -130,7 +148,8 @@ final class NTPlacedTerrain {
                         BiomeFilter.biome()));
 
         register(context, SUNKEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.SUNKEN_LOG_CONFIGURED),
-                onSurface(RarityFilter.onAverageOnceEvery(5)));
+                List.of(RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG), BiomeFilter.biome()));
 
 
         for (String rock : NTPlacedFeatures.ROCK_BOULDERS.keySet()) {

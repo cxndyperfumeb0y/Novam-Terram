@@ -389,6 +389,34 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> BLUEBELL_POND_PLACED = registerKey("bluebell_pond_placed");
     public static final ResourceKey<PlacedFeature> BLUEBELL_RUIN_PLACED = registerKey("bluebell_ruin_placed");
 
+    // --- Thaw Meadows, Silverbirch Taiga, Larch Muskeg ---
+    public static final ResourceKey<PlacedFeature> THAW_TARN_PLACED            = registerKey("thaw_tarn_placed");
+    public static final ResourceKey<PlacedFeature> THAW_SNOW_PLACED            = registerKey("thaw_snow_placed");
+    public static final ResourceKey<PlacedFeature> THAW_FLOWERS_PLACED         = registerKey("thaw_flowers_placed");
+    public static final ResourceKey<PlacedFeature> THAW_CROCUS_PLACED          = registerKey("thaw_crocus_placed");
+    public static final ResourceKey<PlacedFeature> THAW_GRASS_PLACED           = registerKey("thaw_grass_placed");
+    public static final ResourceKey<PlacedFeature> THAW_WILLOW_PLACED          = registerKey("thaw_willow_placed");
+    public static final ResourceKey<PlacedFeature> SILVERBIRCH_TREES_PLACED    = registerKey("silverbirch_trees_placed");
+    public static final ResourceKey<PlacedFeature> THAW_SQUILL_PLACED = registerKey("thaw_squill_placed");
+    public static final ResourceKey<PlacedFeature> SILVERBIRCH_RED_PLACED = registerKey("silverbirch_red_placed");
+    public static final ResourceKey<PlacedFeature> MUSKEG_TEA_PLACED = registerKey("muskeg_tea_placed");
+    public static final ResourceKey<PlacedFeature> MUSKEG_POOL_PLACED = registerKey("muskeg_pool_placed");
+    public static final ResourceKey<PlacedFeature> SILVERBIRCH_SHRUB_PLACED = registerKey("silverbirch_shrub_placed");
+    public static final ResourceKey<PlacedFeature> SILVERBIRCH_LOG_PLACED      = registerKey("silverbirch_log_placed");
+    public static final ResourceKey<PlacedFeature> SILVERBIRCH_FERN_PLACED     = registerKey("silverbirch_fern_placed");
+    public static final ResourceKey<PlacedFeature> SILVERBIRCH_GRASS_PLACED    = registerKey("silverbirch_grass_placed");
+    public static final ResourceKey<PlacedFeature> SILVERBIRCH_FLOWERS_PLACED  = registerKey("silverbirch_flowers_placed");
+    public static final ResourceKey<PlacedFeature> SILVERBIRCH_SNOWBELLS_PLACED = registerKey("silverbirch_snowbells_placed");
+    public static final ResourceKey<PlacedFeature> SILVERBIRCH_BUNCHBERRY_PLACED = registerKey("silverbirch_bunchberry_placed");
+    public static final ResourceKey<PlacedFeature> LARCH_PLACED                = registerKey("larch_placed");
+    public static final ResourceKey<PlacedFeature> BOG_SNAG_PLACED             = registerKey("bog_snag_placed");
+    public static final ResourceKey<PlacedFeature> MUSKEG_TARN_PLACED          = registerKey("muskeg_tarn_placed");
+    public static final ResourceKey<PlacedFeature> MUSKEG_HUMMOCK_PLACED       = registerKey("muskeg_hummock_placed");
+    public static final ResourceKey<PlacedFeature> MUSKEG_LOG_PLACED           = registerKey("muskeg_log_placed");
+    public static final ResourceKey<PlacedFeature> MUSKEG_PLANTS_PLACED        = registerKey("muskeg_plants_placed");
+    public static final ResourceKey<PlacedFeature> MUSKEG_BERRIES_PLACED       = registerKey("muskeg_berries_placed");
+    public static final ResourceKey<PlacedFeature> MUSKEG_GRASS_PLACED         = registerKey("muskeg_grass_placed");
+
     /** Where each rock's boulders are placed, keyed by rock name. */
     public static final java.util.Map<String, ResourceKey<PlacedFeature>> ROCK_BOULDERS = new java.util.LinkedHashMap<>();
     static {

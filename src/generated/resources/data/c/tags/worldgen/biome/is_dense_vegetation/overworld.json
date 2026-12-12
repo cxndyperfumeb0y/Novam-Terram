@@ -31,6 +31,10 @@
     {
       "id": "novamterram:caldera_grotto",
       "required": false
+    },
+    {
+      "id": "novamterram:silverbirch_taiga",
+      "required": false
     }
   ]
 }

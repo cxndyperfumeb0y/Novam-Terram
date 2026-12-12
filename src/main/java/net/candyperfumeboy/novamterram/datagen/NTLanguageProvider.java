@@ -52,6 +52,10 @@ public class NTLanguageProvider extends LanguageProvider {
     }
 
     private void addSpecialNames() {
+        biomeName(NTBiomes.RAINFOREST, "Emerald Rainforest");
+        biomeName(NTBiomes.BLUE_GROVE, "Blue Taiga Grove");
+        biomeName(NTBiomes.AEGEAN, "Aegean Coast");
+        biomeName(NTBiomes.HEATH, "Highland Heath");
         addBlock(NTBlocks.LIGNITE_BLOCK, "Block of Lignite");
         addBlock(NTBlocks.LIGNITE_NETHER_ORE, "Nether Lignite Ore");
         addBlock(NTBlocks.LIGNITE_END_ORE, "End Lignite Ore");
@@ -176,6 +180,10 @@ public class NTLanguageProvider extends LanguageProvider {
     public void add(String key, String value) {
         super.add(key, value);
         named.add(key);
+    }
+
+    private void biomeName(net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome> biome, String name) {
+        add(Util.makeDescriptionId("biome", biome.location()), name);
     }
 
     private void addAutomatic(String key, ResourceLocation id) {

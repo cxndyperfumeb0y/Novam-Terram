@@ -105,6 +105,21 @@ final class NTPlacedTrees {
     static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
 
+        // Silverbirch Taiga: a good stand of white birches in three outlines (a rare ghost birch is among them)
+        register(context, SILVERBIRCH_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_TREES_SELECTOR),
+                spacedDryGround(NoiseBasedCountPlacement.of(3, 110.0D, 0.1D)));   // loose stands with open glades
+        // Larch Muskeg: lacy larches well apart, with drowned snags between them and low willow-free open bog
+        register(context, LARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.LARCH_TREE_KEY),
+                spacedDryGround(NoiseBasedCountPlacement.of(3, 90.0D, 0.0D)));   // loose stands and open bog
+        register(context, BOG_SNAG_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOG_SNAG_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
+        // Silverbirch Taiga: low birch thickets and saplings between the trees
+        register(context, SILVERBIRCH_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_SHRUB_KEY),
+                onDryGround(RarityFilter.onAverageOnceEvery(2)));
+        // Thaw Meadows: low catkin willows scattered on the open ground
+        register(context, THAW_WILLOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.WILLOW_SHRUB_KEY),
+                onDryGround(RarityFilter.onAverageOnceEvery(2)));
+
         // Birch Forest: lighter stands and open glades. Old Growth Birch: thicker, taller stands.
         // Both use the same slow noise as the Forest, so tree density, ferns and clearings line up.
         register(context, BIRCH_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.BIRCH_FOREST_SELECTOR),
@@ -177,11 +192,11 @@ final class NTPlacedTrees {
                 List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(4), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, BiomeFilter.biome()));
 
-        register(context, FEN_GHOST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.GHOST_CYPRESS_CONFIGURED),
+        register(context, FEN_GHOST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_GHOST_CYPRESS_KEY),
                 List.of(RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
 
-        register(context, CYPRESS_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BAYOU_CYPRESS_CONFIGURED),
+        register(context, CYPRESS_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_CYPRESS_KEY),
                 List.of(PlacementUtils.countExtra(5, 0.2f, 2), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
 

@@ -1,5 +1,7 @@
 {
   "values": [
+    "novamterram:silverbirch_leaves",
+    "novamterram:willow_leaves",
     "novamterram:orange_autumnal_leaves",
     "novamterram:yellow_autumnal_leaves",
     "novamterram:golden_aspen_leaves",
@@ -23,6 +25,7 @@
     "novamterram:red_cedar_leaves",
     "novamterram:maple_leaves",
     "novamterram:almond_leaves",
-    "novamterram:pistachio_leaves"
+    "novamterram:pistachio_leaves",
+    "novamterram:larch_leaves"
   ]
 }

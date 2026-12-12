@@ -142,6 +142,20 @@ public class NTBlockStateProvider extends BlockStateProvider {
         leavesBlock(NTBlocks.FROSTED_SPRUCE_LEAVES.get());
         leavesBlock(NTBlocks.FRASER_FIR_LEAVES.get());
         leavesBlock(NTBlocks.RHODODENDRON_LEAVES.get());
+        // Silverbirch Taiga, Larch Muskeg and Thaw Meadows
+        leavesBlock(NTBlocks.WILLOW_LEAVES.get());
+        saplingBlock(NTBlocks.SILVERBIRCH_SAPLING.get());
+        simpleBlockWithItem(NTBlocks.PEAT.get(), models().cubeAll("peat", modLoc("block/peat")));
+        crossBlock(NTBlocks.COTTON_GRASS.get());
+        crossBlock(NTBlocks.SUNDEW.get());
+        crossBlock(NTBlocks.SNOWDROP.get());
+        crossBlock(NTBlocks.VIOLET_CROCUS.get());
+        crossBlock(NTBlocks.GOLDEN_CROCUS.get());
+        crossBlock(NTBlocks.PASQUEFLOWER.get());
+        crossBlock(NTBlocks.SIBERIAN_SQUILL.get());
+        crossBlock(NTBlocks.COLTSFOOT.get());
+        crossBlock(NTBlocks.RED_BANEBERRY.get());
+        crossBlock(NTBlocks.LABRADOR_TEA.get());
         crossBlock(NTBlocks.BUNCHBERRY.get());
         crossBlock(NTBlocks.LINGONBERRY.get());
         crossBlock(NTBlocks.FLAME_AZALEA.get());
@@ -425,7 +439,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
 
     private void blueberryBush(Block block) {
         getVariantBuilder(block).forAllStates(state -> {
-            int age = state.getValue(net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock.AGE);
+            int age = state.getValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE);
             return ConfiguredModel.builder().modelFile(models().cross("blueberry_bush_stage" + age,
                     modLoc("block/blueberry_bush_stage" + age)).renderType("cutout")).build();
         });
@@ -433,7 +447,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
 
     private void pomegranateShrub(Block block) {
         getVariantBuilder(block).forAllStates(state -> {
-            int age = state.getValue(net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock.AGE);
+            int age = state.getValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE);
             return ConfiguredModel.builder().modelFile(models().cross("pomegranate_shrub_stage" + age,
                     modLoc("block/pomegranate_shrub_stage" + age)).renderType("cutout")).build();
         });

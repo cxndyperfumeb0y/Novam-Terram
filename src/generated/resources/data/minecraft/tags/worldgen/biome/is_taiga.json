@@ -11,6 +11,10 @@
     {
       "id": "novamterram:autumnal_taiga",
       "required": false
+    },
+    {
+      "id": "novamterram:silverbirch_taiga",
+      "required": false
     }
   ]
 }

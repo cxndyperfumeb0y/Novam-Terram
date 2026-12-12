@@ -1,0 +1,39 @@
+{
+  "parent": "novamterram:root",
+  "criteria": {
+    "silverbirch_taiga": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:silverbirch_taiga"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.novamterram.visit_silverbirch_taiga.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancements.novamterram.visit_silverbirch_taiga.title"
+    }
+  },
+  "requirements": [
+    [
+      "silverbirch_taiga"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

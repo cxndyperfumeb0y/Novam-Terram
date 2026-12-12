@@ -47,6 +47,12 @@ public class Config {
     // Taigas & Cold Biomes
     public static final ModConfigSpec.BooleanValue ENABLE_AUTUMNAL_TAIGA = toggle("biomes.enable_autumnal_taiga", "Should the Autumnal Taiga (Orange/Yellow Pines) generate?", true);
 
+    public static final ModConfigSpec.BooleanValue ENABLE_THAW_MEADOWS = toggle("biomes.enable_thaw_meadows", "Should the Thaw Meadows (melting snow, first spring flowers) generate?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_SILVERBIRCH_TAIGA = toggle("biomes.enable_silverbirch_taiga", "Should the Silverbirch Taiga (weeping, stool and ghost birches) generate?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_LARCH_MUSKEG = toggle("biomes.enable_larch_muskeg", "Should the Larch Muskeg (a cold peat bog of gold larches) generate?", true);
+
     // Wetlands & Rivers
     public static final ModConfigSpec.BooleanValue ENABLE_MIRROR_MIRE = toggle("biomes.enable_mirror_mire", "Should the Mirror Mire generate as a rare heart within Blue Groves?", true);
 

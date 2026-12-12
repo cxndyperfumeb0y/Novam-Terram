@@ -154,6 +154,20 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.FROSTED_SPRUCE_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.SPRUCE_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.FRASER_FIR_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.SPRUCE_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.RHODODENDRON_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.FLOWERING_AZALEA, NORMAL_LEAVES_SAPLING_CHANCES));
+        add(NTBlocks.WILLOW_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.OAK_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        dropSelf(NTBlocks.SILVERBIRCH_SAPLING.get());
+        // Peat gives four peat items; only a silk touch tool gets the block itself
+        add(NTBlocks.PEAT.get(), block -> createSingleItemTableWithSilkTouch(block, NTItems.PEAT.get(), net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(4.0F)));
+        dropSelf(NTBlocks.COTTON_GRASS.get());
+        dropSelf(NTBlocks.SUNDEW.get());
+        dropSelf(NTBlocks.SNOWDROP.get());
+        dropSelf(NTBlocks.VIOLET_CROCUS.get());
+        dropSelf(NTBlocks.GOLDEN_CROCUS.get());
+        dropSelf(NTBlocks.PASQUEFLOWER.get());
+        dropSelf(NTBlocks.SIBERIAN_SQUILL.get());
+        dropSelf(NTBlocks.COLTSFOOT.get());
+        dropSelf(NTBlocks.RED_BANEBERRY.get());
+        dropSelf(NTBlocks.LABRADOR_TEA.get());
         dropSelf(NTBlocks.BUNCHBERRY.get());
         dropSelf(NTBlocks.LINGONBERRY.get());
         dropSelf(NTBlocks.FLAME_AZALEA.get());

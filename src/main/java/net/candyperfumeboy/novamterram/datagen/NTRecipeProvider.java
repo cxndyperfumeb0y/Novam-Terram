@@ -143,6 +143,12 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .define('S', NTItems.MAPLE_SYRUP.get())
                 .unlockedBy("has_maple_syrup", has(NTItems.MAPLE_SYRUP.get()))
                 .save(recipeOutput);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, NTBlocks.PEAT.get())
+                .pattern("PP")
+                .pattern("PP")
+                .define('P', NTItems.PEAT.get())
+                .unlockedBy("has_peat", has(NTItems.PEAT.get()))
+                .save(recipeOutput);
         flowerToDye(recipeOutput, NTBlocks.GOLDENROD, Items.YELLOW_DYE, "goldenrod");
         flowerToDye(recipeOutput, NTBlocks.SAFFRON_CROCUS, Items.ORANGE_DYE, "saffron_crocus");
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.ORANGE_DYE, 2)

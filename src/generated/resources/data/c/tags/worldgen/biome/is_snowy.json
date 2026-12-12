@@ -7,6 +7,14 @@
     {
       "id": "novamterram:andean_hills",
       "required": false
+    },
+    {
+      "id": "novamterram:silverbirch_taiga",
+      "required": false
+    },
+    {
+      "id": "novamterram:larch_muskeg",
+      "required": false
     }
   ]
 }

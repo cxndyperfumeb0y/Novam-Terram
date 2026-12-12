@@ -21,6 +21,7 @@
     "novamterram:maple_bird_feeder",
     "novamterram:almond_bird_feeder",
     "novamterram:pistachio_bird_feeder",
+    "novamterram:larch_bird_feeder",
     "novamterram:maple_spout",
     "novamterram:white_pumpkin",
     "novamterram:striped_squash",
@@ -193,6 +194,23 @@
     "novamterram:pistachio_sign",
     "novamterram:pistachio_wall_sign",
     "novamterram:pistachio_hanging_sign",
-    "novamterram:pistachio_wall_hanging_sign"
+    "novamterram:pistachio_wall_hanging_sign",
+    "novamterram:larch_log",
+    "novamterram:larch_wood",
+    "novamterram:stripped_larch_log",
+    "novamterram:stripped_larch_wood",
+    "novamterram:larch_planks",
+    "novamterram:larch_stairs",
+    "novamterram:larch_slab",
+    "novamterram:larch_fence",
+    "novamterram:larch_fence_gate",
+    "novamterram:larch_door",
+    "novamterram:larch_trapdoor",
+    "novamterram:larch_pressure_plate",
+    "novamterram:larch_button",
+    "novamterram:larch_sign",
+    "novamterram:larch_wall_sign",
+    "novamterram:larch_hanging_sign",
+    "novamterram:larch_wall_hanging_sign"
   ]
 }

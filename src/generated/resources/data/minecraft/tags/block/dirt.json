@@ -2,6 +2,8 @@
   "values": [
     "novamterram:blue_podzol",
     "novamterram:saffron_moss",
-    "novamterram:blue_moss_block"
+    "novamterram:blue_moss_block",
+    "novamterram:peat",
+    "novamterram:sphagnum_moss"
   ]
 }

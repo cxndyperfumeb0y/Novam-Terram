@@ -19,6 +19,10 @@
     {
       "id": "novamterram:ozark_forest",
       "required": false
+    },
+    {
+      "id": "novamterram:larch_muskeg",
+      "required": false
     }
   ]
 }

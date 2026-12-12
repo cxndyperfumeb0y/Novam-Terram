@@ -189,7 +189,7 @@ final class NTConfiguredTrees {
                 new GiantTrunkPlacer(13, 5, 5),
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
                 new MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(7, 10)),
-                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround()), new GlowGardenDecorator()))
+                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
                 .ignoreVines().build());
         // Stumps: a few broken, mossy trunk bases
         register(context, BLUE_STUMP_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
@@ -205,7 +205,7 @@ final class NTConfiguredTrees {
                 new GiantTrunkPlacer(20, 8, 15),
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
                 new MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(13, 17)),
-                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround()), new GlowGardenDecorator()))
+                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
                 .ignoreVines().build());
 
         // Spires: tall, narrow blue spruces that break up the skyline
@@ -312,6 +312,31 @@ final class NTConfiguredTrees {
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(VIOLET_PAULOWNIA_TREE_KEY)), 0.28F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(WISTERIA_TREE_KEY)), 0.15F)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(PAULOWNIA_TREE_KEY))));
+        // Silverbirch Taiga: white birch trunks under silver leaves, in three outlines (see SilverbirchTree)
+        register(context, SILVERBIRCH_WEEPING_KEY, NTFeatures.SILVERBIRCH_WEEPING.get(),
+                hand(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, 10, 3.4F, 0F));
+        register(context, SILVERBIRCH_STOOL_KEY, NTFeatures.SILVERBIRCH_STOOL.get(),
+                hand(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, 9, 2.6F, 0F));
+        register(context, SILVERBIRCH_GHOST_KEY, NTFeatures.SILVERBIRCH_GHOST.get(),
+                hand(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, 19, 2.8F, 0F));
+        register(context, SILVERBIRCH_TREES_SELECTOR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(SILVERBIRCH_STOOL_KEY)), 0.38F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configured.getOrThrow(SILVERBIRCH_GHOST_KEY)), 0.14F)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(SILVERBIRCH_WEEPING_KEY))));
+        // Cypress Fen: the bald cypress (see BayouCypress) and its dead grey cousin
+        register(context, FEN_CYPRESS_KEY, NTFeatures.BAYOU_CYPRESS.get(),
+                hand(Blocks.OAK_LOG, Blocks.OAK_LEAVES, 14, 5.0F, 0F));
+        register(context, FEN_GHOST_CYPRESS_KEY, NTFeatures.BAYOU_GHOST_CYPRESS.get(),
+                hand(Blocks.OAK_LOG, Blocks.OAK_LEAVES, 9, 2.0F, 0F));
+        // Larch Muskeg: lacy gold larches and drowned grey snags (see LarchTree); willow shrubs are low catkin thickets
+        register(context, LARCH_TREE_KEY, NTFeatures.LARCH_TREE.get(),
+                hand(NTBlocks.LARCH.log.get(), NTBlocks.LARCH.leaves.get(), 13, 3.4F, 0F));
+        register(context, BOG_SNAG_KEY, NTFeatures.BOG_SNAG.get(),
+                hand(NTBlocks.LARCH.log.get(), NTBlocks.LARCH.leaves.get(), 5, 1.6F, 0F));
+        register(context, SILVERBIRCH_SHRUB_KEY, NTFeatures.RHODODENDRON_THICKET.get(),
+                hand(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, 1, 1.8F, 0F));
+        register(context, WILLOW_SHRUB_KEY, NTFeatures.RHODODENDRON_THICKET.get(),
+                hand(Blocks.OAK_LOG, NTBlocks.WILLOW_LEAVES.get(), 1, 1.7F, 0F));
         register(context, WHITE_MYRTLE_TREE_KEY, NTFeatures.MYRTLE_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.WHITE_MYRTLE_LEAVES.get(), 5, 2.3F, 0.1F));
         register(context, RED_MYRTLE_TREE_KEY, NTFeatures.MYRTLE_TREE.get(),

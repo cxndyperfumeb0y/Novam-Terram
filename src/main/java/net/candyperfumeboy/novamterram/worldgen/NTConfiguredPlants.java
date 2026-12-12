@@ -171,9 +171,9 @@ final class NTConfiguredPlants {
         register(context, POMEGRANATE_PATCH, Feature.RANDOM_PATCH,
                 patch(6, 3, 1, new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
                         .add(NTBlocks.POMEGRANATE_SHRUB.get().defaultBlockState()
-                                .setValue(net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock.AGE, 3), 3)
+                                .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 3), 3)
                         .add(NTBlocks.POMEGRANATE_SHRUB.get().defaultBlockState()
-                                .setValue(net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock.AGE, 2), 2))));
+                                .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 2), 2))));
 
         // Chanterelles: small golden clusters on the shaded forest floor
         register(context, CHANTERELLE_PATCH, Feature.RANDOM_PATCH,
@@ -258,6 +258,56 @@ final class NTConfiguredPlants {
                         .add(NTBlocks.FROST_FERN.get().defaultBlockState(), 3)));
         register(context, BLUE_LUPINE_PATCH, Feature.RANDOM_PATCH,
                 patch(40, 5, 2, BlockStateProvider.simple(NTBlocks.FROST_LUPINE.get().defaultBlockState())));
+        // Thaw Meadows: snowdrops, crocuses and pasqueflowers coming up through the melt
+        register(context, THAW_FLOWERS_KEY, Feature.FLOWER,
+                patch(48, 7, 2, mix()
+                        .add(NTBlocks.SNOWDROP.get().defaultBlockState(), 5)
+                        .add(NTBlocks.VIOLET_CROCUS.get().defaultBlockState(), 5)
+                        .add(NTBlocks.GOLDEN_CROCUS.get().defaultBlockState(), 4)
+                        .add(NTBlocks.PASQUEFLOWER.get().defaultBlockState(), 3)
+                        .add(NTBlocks.COLTSFOOT.get().defaultBlockState(), 3)
+                        .add(NTBlocks.SIBERIAN_SQUILL.get().defaultBlockState(), 3)));
+        // ...blue squill carpets, the way they cover old meadows...
+        register(context, THAW_SQUILL_KEY, Feature.RANDOM_PATCH,
+                patch(90, 4, 1, mix()
+                        .add(NTBlocks.SIBERIAN_SQUILL.get().defaultBlockState(), 5)
+                        .add(NTBlocks.SNOWDROP.get().defaultBlockState(), 1)));
+        // ...and the crocus drifts: tight clusters of a few dozen, the way they come up in old turf
+        register(context, THAW_CROCUS_KEY, Feature.RANDOM_PATCH,
+                patch(64, 3, 1, mix()
+                        .add(NTBlocks.VIOLET_CROCUS.get().defaultBlockState(), 3)
+                        .add(NTBlocks.GOLDEN_CROCUS.get().defaultBlockState(), 1)));
+        // Larch Muskeg: cotton grass and sundews on the sphagnum
+        register(context, BOG_PLANTS_KEY, Feature.RANDOM_PATCH,
+                patch(34, 5, 2, mix()
+                        .add(NTBlocks.COTTON_GRASS.get().defaultBlockState(), 6)
+                        .add(NTBlocks.SUNDEW.get().defaultBlockState(), 3)
+                        .add(Blocks.FERN.defaultBlockState(), 1)));
+        // ...and Labrador tea, the low evergreen bog shrub with white flower heads
+        register(context, BOG_TEA_KEY, Feature.RANDOM_PATCH,
+                patch(40, 5, 2, mix()
+                        .add(NTBlocks.LABRADOR_TEA.get().defaultBlockState(), 6)
+                        .add(Blocks.FERN.defaultBlockState(), 1)));
+        // Silverbirch Taiga floor: white spring flowers, and the frost plants of the shaded snow
+        register(context, SILVERBIRCH_FLOWERS_KEY, Feature.FLOWER,
+                patch(30, 6, 2, mix()
+                        .add(Blocks.LILY_OF_THE_VALLEY.defaultBlockState(), 3)
+                        .add(Blocks.WHITE_TULIP.defaultBlockState(), 2)
+                        .add(Blocks.AZURE_BLUET.defaultBlockState(), 2)
+                        .add(NTBlocks.SNOWDROP.get().defaultBlockState(), 3)));
+        // The red of the forest floor, against the white trunks: cardinal flowers, poppies, red tulips, baneberry, lingonberry
+        register(context, SILVERBIRCH_RED_KEY, Feature.FLOWER,
+                patch(42, 6, 3, mix()
+                        .add(NTBlocks.CARDINAL_FLOWER.get().defaultBlockState(), 4)
+                        .add(Blocks.POPPY.defaultBlockState(), 3)
+                        .add(Blocks.RED_TULIP.defaultBlockState(), 2)
+                        .add(NTBlocks.RED_BANEBERRY.get().defaultBlockState(), 4)
+                        .add(NTBlocks.LINGONBERRY.get().defaultBlockState(), 3)));
+        register(context, SILVERBIRCH_SNOWBELLS_KEY, Feature.FLOWER,
+                patch(24, 5, 2, mix()
+                        .add(NTBlocks.FROSTBELL.get().defaultBlockState(), 3)
+                        .add(NTBlocks.GLACIER_LILY.get().defaultBlockState(), 3)
+                        .add(NTBlocks.FROST_FERN.get().defaultBlockState(), 3)));
         // Heath balds: scattered azalea shrubs (the mountain laurel and rhododendron of the Appalachian balds)
         register(context, APPALACHIAN_BALD_SHRUBS, Feature.RANDOM_PATCH,
                 patch(30, 6, 2, mix()
@@ -282,9 +332,9 @@ final class NTConfiguredPlants {
         register(context, BLUEBERRY_PATCH, Feature.RANDOM_PATCH,
                 patch(8, 3, 1, new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
                         .add(NTBlocks.BLUEBERRY_BUSH.get().defaultBlockState()
-                                .setValue(net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock.AGE, 3), 3)
+                                .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 3), 3)
                         .add(NTBlocks.BLUEBERRY_BUSH.get().defaultBlockState()
-                                .setValue(net.candyperfumeboy.novamterram.block.custom.PomegranateShrubBlock.AGE, 2), 2))));
+                                .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 2), 2))));
         register(context, BLUE_LICHEN_PATCH, Feature.RANDOM_PATCH,
                 carpetPatch(32, 5, leafCarpet(NTBlocks.BLUE_LICHEN.get())));
         // a single snow layer on top of the spruce boughs

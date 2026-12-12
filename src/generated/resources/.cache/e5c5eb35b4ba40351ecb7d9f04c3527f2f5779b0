@@ -1,6 +1,6 @@
-// 1.21.1	2026-12-11T17:54:28.7532314	Advancements
+// 1.21.1	2026-12-11T18:57:49.4410483	Advancements
 8e3731ed1e56c1ea77e1cfe11fc2a6ee59f25394 data/novamterram/advancement/all_gems.json
-8fc40a832144f57699e4c16c6624d5a9e3fb421f data/novamterram/advancement/explorer.json
+53276ca3eab6a20e449d8991f219c8ee210ca6e2 data/novamterram/advancement/explorer.json
 92c27ad03c16e097ec58945546d0732f2b3f6bfe data/novamterram/advancement/first_gem.json
 a119cb4aa5b20c6210e450f51c15227355bbd1eb data/novamterram/advancement/geologist.json
 1dfeca3cbdb3f2a2e840c59d0d067856548e1e76 data/novamterram/advancement/petrified_cactus.json
@@ -21,6 +21,7 @@ ec6e11f9460435c76e665eea9e10c77396c160b0 data/novamterram/advancement/visit_clou
 5f32674e44859c15cdd5ea7850e4acf183a1a05a data/novamterram/advancement/visit_fungal_reach.json
 a3191c9e7e87e06ec873b5eeead36f56698467c7 data/novamterram/advancement/visit_gallery_forest.json
 9c2818485ccf012215e2ff8499788e5061cd2d67 data/novamterram/advancement/visit_heath.json
+7e47e7d011b6b938ab92921ce09ed28eb931a905 data/novamterram/advancement/visit_larch_muskeg.json
 dbb98132af4ae5698e9d76638d465f886aca7500 data/novamterram/advancement/visit_maquis.json
 4e773d4045242668f549e3c0af6cddbe9d20ab0e data/novamterram/advancement/visit_mirror_mire.json
 a8946a15e347242d0ea9f743daa01d82b836e7ff data/novamterram/advancement/visit_myrtle_fields.json
@@ -28,3 +29,5 @@ c27beeb7c94650d528738f65c9538e37b71021bc data/novamterram/advancement/visit_ozar
 dd493f6f501cd8d052a1326df41480d6c7e9b292 data/novamterram/advancement/visit_rainforest.json
 fc1633ded30078d976986a965c742e8635bc1951 data/novamterram/advancement/visit_royal_forest.json
 c575ecfef8c0aa25bc84c12f45b05b80a8a908a0 data/novamterram/advancement/visit_saffron_grove.json
+651ff7c94103b471a789fb4e88c432a5e7805793 data/novamterram/advancement/visit_silverbirch_taiga.json
+c5ed4782e9e00f3e30075f26e5ed74a2e8e3e7d9 data/novamterram/advancement/visit_thaw_meadows.json

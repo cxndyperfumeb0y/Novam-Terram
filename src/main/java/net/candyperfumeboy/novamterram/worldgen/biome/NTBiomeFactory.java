@@ -53,6 +53,9 @@ public class NTBiomeFactory {
         context.register(NTBiomes.CLOUD_FOREST,          createCloudForest(features, carvers));
 
         context.register(NTBiomes.GALLERY_FOREST,        createGalleryForest(features, carvers));
+        context.register(NTBiomes.THAW_MEADOWS,          createThawMeadows(features, carvers));
+        context.register(NTBiomes.SILVERBIRCH_TAIGA,     createSilverbirchTaiga(features, carvers));
+        context.register(NTBiomes.LARCH_MUSKEG,          createLarchMuskeg(features, carvers));
     }
 
     // -------------------------------------------------------------------------
@@ -840,6 +843,93 @@ public class NTBiomeFactory {
         return biome(climate(true, 0.9f, 0.7f),
                 colors(0x3d8fb8, 0x0b2f3d, 0xc9e8cf, 0x7fb8f0, 0x6fb84a, 0x4fa83a)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_SPARSE_JUNGLE)),
+                spawns, gen);
+    }
+    private static Biome createThawMeadows(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        // Meltwater ponds and pale chalk boulders, then fresh grass, flower drifts and low catkin willows. The old snow
+        // goes on last (it skips any flower), so it lies in the hollows while the rest of the ground has melted out.
+        // (Each of these is this biome's own feature, so no feature-order clash with other biomes.)
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("chalk"));
+        add(gen, Decoration.LAKES, NTPlacedFeatures.THAW_TARN_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.THAW_GRASS_PLACED,
+                NTPlacedFeatures.THAW_WILLOW_PLACED,
+                NTPlacedFeatures.THAW_FLOWERS_PLACED,
+                NTPlacedFeatures.THAW_CROCUS_PLACED,
+                NTPlacedFeatures.THAW_SQUILL_PLACED);
+        add(gen, Decoration.TOP_LAYER_MODIFICATION, NTPlacedFeatures.THAW_SNOW_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 8, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 10, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 4, 1, 2);
+
+        // Mild enough that the snow is only left in patches (no freezing here), with a pale spring sky and fresh green grass
+        return biome(climate(true, 0.2f, 0.5f),
+                colors(0x4A93D6, 0x123F73, 0xDCE6F0, 0x9CC4F0, 0x6FB47A, 0x5FA66A)
+                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_MEADOW)),
+                spawns, gen);
+    }
+
+    private static Biome createSilverbirchTaiga(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        // White birches in three outlines, over a snowy floor of ferns, white flowers and frost plants
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("soapstone"));
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.SILVERBIRCH_TREES_PLACED,
+                NTPlacedFeatures.SILVERBIRCH_LOG_PLACED,
+                NTPlacedFeatures.SILVERBIRCH_SHRUB_PLACED,
+                NTPlacedFeatures.SILVERBIRCH_GRASS_PLACED,
+                NTPlacedFeatures.SILVERBIRCH_FERN_PLACED,
+                NTPlacedFeatures.SILVERBIRCH_FLOWERS_PLACED,
+                NTPlacedFeatures.SILVERBIRCH_RED_PLACED,
+                NTPlacedFeatures.SILVERBIRCH_SNOWBELLS_PLACED,
+                NTPlacedFeatures.SILVERBIRCH_BUNCHBERRY_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 10, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 8, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 6, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 6, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 6, 1, 2);   // the vanilla snowy taiga's bears
+
+        // Snowing, with cold clear air, a pale silver-blue sky and the muted sage of grass under snow
+        return biome(climate(true, 0.0f, 0.6f),
+                colors(0x4466D0, 0x0B2257, 0xC8D8F0, 0x8DB0E8, 0x7FB08C, 0x6BA27C)
+                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_GROVE)),
+                spawns, gen);
+    }
+
+    private static Biome createLarchMuskeg(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        // Frozen pools first, then the peat hummocks that stand out of the flat bog, then trees and plants on them
+        add(gen, Decoration.LAKES, NTPlacedFeatures.MUSKEG_TARN_PLACED, NTPlacedFeatures.MUSKEG_POOL_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.MUSKEG_HUMMOCK_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.LARCH_PLACED,
+                NTPlacedFeatures.BOG_SNAG_PLACED,
+                NTPlacedFeatures.MUSKEG_LOG_PLACED,
+                NTPlacedFeatures.MUSKEG_GRASS_PLACED,
+                NTPlacedFeatures.MUSKEG_PLANTS_PLACED,
+                NTPlacedFeatures.MUSKEG_TEA_PLACED,
+                NTPlacedFeatures.MUSKEG_BERRIES_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 10, 2, 5);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 6, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 4, 2, 3);
+
+        // Cold and wet: peat-brown water, a low grey fog and the olive of sedge and sphagnum
+        return biome(climate(true, 0.0f, 0.8f),
+                colors(0x4A6B6A, 0x1A2A2A, 0xB8C4C0, 0x8FA9BE, 0x8A9A5B, 0x7C8F55)
+                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_SWAMP)),
                 spawns, gen);
     }
 }

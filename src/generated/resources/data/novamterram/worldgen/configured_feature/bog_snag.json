@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:bog_snag",
+  "config": {
+    "base_height": 5,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:larch_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:larch_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 1.6
+  }
+}

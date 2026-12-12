@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/larch_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/larch_planks"
+    },
+    "type=top": {
+      "model": "novamterram:block/larch_slab_top"
+    }
+  }
+}

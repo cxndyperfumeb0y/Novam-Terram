@@ -124,7 +124,15 @@ public class NTBlockTagProvider extends BlockTagsProvider {
 
         // --- FLORA ---
         tag(BlockTags.SMALL_FLOWERS).add(NTBlocks.HEATHER.get(), NTBlocks.PURPLE_BLUEBELL.get(), NTBlocks.BLUEBELL.get(), NTBlocks.LAVENDER.get(), NTBlocks.ASTER.get(), NTBlocks.THISTLE.get(), NTBlocks.GOLDENROD.get(), NTBlocks.AUTUMN_CROCUS.get(), NTBlocks.SAFFRON_CROCUS.get(), NTBlocks.BROMELIAD.get(), NTBlocks.TRILLIUM.get(), NTBlocks.BUNCHBERRY.get(), NTBlocks.LINGONBERRY.get(), NTBlocks.FLAME_AZALEA.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.PURPLE_CONEFLOWER.get(), NTBlocks.WILD_COLUMBINE.get(), NTBlocks.CARDINAL_FLOWER.get(), NTBlocks.GLACIER_LILY.get(), NTBlocks.FROSTBELL.get(), NTBlocks.CALIFORNIA_POPPY.get(), NTBlocks.GORSE.get(), NTBlocks.SAGEBRUSH.get(), NTBlocks.AGAVE.get(), NTBlocks.DRY_GRASS.get());
-        tag(BlockTags.MINEABLE_WITH_HOE).add(NTBlocks.BLUE_MOSS_BLOCK.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(NTBlocks.BLUE_MOSS_BLOCK.get(), NTBlocks.WILLOW_LEAVES.get());
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(NTBlocks.PEAT.get());
+        // Peat and sphagnum count as soil, so saplings, flowers and trees can stand on them
+        tag(BlockTags.DIRT).add(NTBlocks.PEAT.get());
+        tag(BlockTags.SMALL_FLOWERS).add(NTBlocks.SNOWDROP.get(), NTBlocks.VIOLET_CROCUS.get(), NTBlocks.GOLDEN_CROCUS.get(),
+                NTBlocks.PASQUEFLOWER.get(), NTBlocks.SUNDEW.get(), NTBlocks.SIBERIAN_SQUILL.get(), NTBlocks.COLTSFOOT.get(),
+                NTBlocks.RED_BANEBERRY.get(), NTBlocks.LABRADOR_TEA.get());
+        tag(BlockTags.SAPLINGS).add(NTBlocks.SILVERBIRCH_SAPLING.get());
+        tag(BlockTags.LEAVES).add(NTBlocks.WILLOW_LEAVES.get());
         tag(BlockTags.TALL_FLOWERS).add(NTBlocks.IRIS.get(), NTBlocks.FROST_LUPINE.get());
         NTBlocks.BIRD_FEEDERS.values().forEach(feeder -> tag(BlockTags.MINEABLE_WITH_AXE).add(feeder.get()));
         tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.MAPLE_SPOUT.get(), NTBlocks.WHITE_PUMPKIN.get(), NTBlocks.STRIPED_SQUASH.get());

@@ -63,6 +63,7 @@ public class NTSurfaceRules {
     private static final RuleSource AMBER_SANDSTONE  = block(NTBlocks.AMBER_SANDSTONE.get());
     private static final RuleSource BLUE_PODZOL      = block(NTBlocks.BLUE_PODZOL.get());
     private static final RuleSource WHITE_SAND       = block(NTBlocks.WHITE_SAND.get());
+    private static final RuleSource PEAT             = block(NTBlocks.PEAT.get());
 
     /** Stripes of amber sandstone, red sandstone and terracotta for the Amber Sands cliffs. */
     private static final RuleSource AMBER_BANDS = amberBands();
@@ -191,6 +192,10 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.BLUE_GROVE,     when(aboveDeepslate, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_grove_gneiss", 16, 24))),
                 forBiome(NTBiomes.AUTUMNAL_TAIGA, when(aboveDeepslate, when(blotch, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_taiga_gneiss", 16, 24)))),
                 forBiome(NTBiomes.FUNGAL_REACH,   when(aboveDeepslate, when(blotch, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_reach_gneiss", 16, 24)))),
+                // soapstone over slate under the silver birches; shale over slate under the bog; chalk and limestone under the meltwater meadows
+                forBiome(NTBiomes.SILVERBIRCH_TAIGA, when(aboveDeepslate, when(blotch, graded(NTBlocks.SOAPSTONE, NTBlocks.SLATE, "nt_silverbirch_slate", 28, 36)))),
+                forBiome(NTBiomes.LARCH_MUSKEG,   when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_muskeg_slate", 24, 32))),
+                forBiome(NTBiomes.THAW_MEADOWS,   when(aboveDeepslate, when(blotch, graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_thaw_limestone", 40, 48)))),
                 // serpentinite: green highland rock
                 forBiome(NTBiomes.CLOUD_FOREST,   when(aboveDeepslate, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_cloud_soapstone", 20, 28))),
                 forBiome(NTBiomes.ROYAL_FOREST,   when(aboveDeepslate, when(blotch, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_royal_soapstone", 20, 28)))),
@@ -340,6 +345,9 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.OZARK_FOREST,  ozarkForest()),
                 forBiome(NTBiomes.APPALACHIAN_HIGHLANDS, appalachianHighlands()),
                 forBiome(NTBiomes.ADIRONDACK_HIGHLANDS, adirondackHighlands()),
+                forBiome(NTBiomes.THAW_MEADOWS, thawMeadows()),
+                forBiome(NTBiomes.SILVERBIRCH_TAIGA, silverbirchTaiga()),
+                forBiome(NTBiomes.LARCH_MUSKEG, larchMuskeg()),
 
                 forBiome(Biomes.RIVER,           riverBed()),
 
@@ -399,6 +407,9 @@ public class NTSurfaceRules {
                                         forBiome(NTBiomes.RAINFOREST, rock(NTBlocks.SHALE)),
                                         forBiome(NTBiomes.MIRROR_MIRE, rock(NTBlocks.SOAPSTONE)),
                                         forBiome(NTBiomes.COASTAL_CHAPARRAL, rock(NTBlocks.RHYOLITE)),
+                                        forBiome(NTBiomes.SILVERBIRCH_TAIGA, rock(NTBlocks.SOAPSTONE)),
+                                        forBiome(NTBiomes.LARCH_MUSKEG, rock(NTBlocks.SHALE)),
+                                        forBiome(NTBiomes.THAW_MEADOWS, rock(NTBlocks.CHALK)),
                                         // Every other Novam Terram biome. (This used to be a bare STONE, which also
                                         // turned steep ground in vanilla biomes to stone.)
                                         when(anyNovamTerramBiome(), STONE)))));
@@ -427,6 +438,36 @@ public class NTSurfaceRules {
                                 when(noise(Noises.SURFACE, -0.2), GRAVEL),
                                 DIRT),
                         DIRT));
+    }
+
+    // ---- Thaw Meadows: fresh turf, dark wet soil and moss where the snow has only just gone ----
+    private static RuleSource thawMeadows() {
+        return landSurface(sequence(
+                when(noise(Noises.SURFACE, 0.6), COARSE_DIRT),               // bare, trampled ground
+                when(noise(Noises.PATCH, 0.45, 0.7), MOSS_BLOCK),            // moss in the damp hollows
+                when(noise(Noises.GRAVEL, 0.55), GRAVEL),                    // washes of gravel left by the meltwater
+                GRASS), DIRT);
+    }
+
+    // ---- Silverbirch Taiga: birch-litter podzol and coarse dirt, with drifts of snow block ----
+    private static RuleSource silverbirchTaiga() {
+        return landSurface(sequence(
+                when(noise(Noises.POWDER_SNOW, 0.5), SNOW_BLOCK),
+                when(noise(Noises.PATCH, 0.5), PODZOL),
+                when(noise(Noises.SURFACE, 0.45), COARSE_DIRT),
+                GRASS), DIRT);
+    }
+
+    // ---- Larch Muskeg: clay and cold mud at the water; grass and dirt with patches of peat and sphagnum ----
+    private static RuleSource larchMuskeg() {
+        return landSurface(sequence(
+                onShore(sequence(
+                        when(noise(Noises.PATCH, 0.4), CLAY),
+                        MUD)),
+                when(noise(Noises.PATCH, 0.62), PEAT),          // peat only in small bare patches
+                when(noise(Noises.SURFACE, 0.6), MOSS_BLOCK),   // moss in rarer ones
+                when(noise(Noises.GRAVEL, 0.5), COARSE_DIRT),
+                GRASS), DIRT);
     }
 
     // ---- Ozark Forest: woodland floor with rocky cedar glades; the bluffs are limestone (see cliffs()) ----

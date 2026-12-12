@@ -19,6 +19,10 @@
     {
       "id": "novamterram:saffron_grove",
       "required": false
+    },
+    {
+      "id": "novamterram:thaw_meadows",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:larch_tree",
+  "config": {
+    "base_height": 13,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:larch_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:larch_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 3.4
+  }
+}

@@ -1,5 +1,6 @@
 {
   "values": [
+    "novamterram:silverbirch_sapling",
     "novamterram:orange_autumnal_pine_sapling",
     "novamterram:yellow_autumnal_pine_sapling",
     "novamterram:paulownia_sapling",
@@ -18,6 +19,7 @@
     "novamterram:red_cedar_sapling",
     "novamterram:maple_sapling",
     "novamterram:almond_sapling",
-    "novamterram:pistachio_sapling"
+    "novamterram:pistachio_sapling",
+    "novamterram:larch_sapling"
   ]
 }

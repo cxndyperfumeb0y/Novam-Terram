@@ -1,0 +1,11 @@
+{
+  "type": "novamterram:cold_fallen_log",
+  "config": {
+    "state": {
+      "Name": "minecraft:birch_log",
+      "Properties": {
+        "axis": "y"
+      }
+    }
+  }
+}

@@ -7,6 +7,10 @@
     {
       "id": "novamterram:heath",
       "required": false
+    },
+    {
+      "id": "novamterram:thaw_meadows",
+      "required": false
     }
   ]
 }

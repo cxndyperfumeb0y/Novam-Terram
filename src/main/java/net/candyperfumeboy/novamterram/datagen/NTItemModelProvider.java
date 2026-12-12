@@ -99,6 +99,11 @@ public class NTItemModelProvider extends ItemModelProvider {
         }
 
         // --- FLORA ---
+        saplingItem(NTBlocks.SILVERBIRCH_SAPLING);
+        basicBlockItem(NTBlocks.COTTON_GRASS); basicBlockItem(NTBlocks.SUNDEW); basicBlockItem(NTBlocks.SNOWDROP);
+        basicBlockItem(NTBlocks.VIOLET_CROCUS); basicBlockItem(NTBlocks.GOLDEN_CROCUS); basicBlockItem(NTBlocks.PASQUEFLOWER);
+        basicBlockItem(NTBlocks.SIBERIAN_SQUILL); basicBlockItem(NTBlocks.COLTSFOOT); basicBlockItem(NTBlocks.RED_BANEBERRY); basicBlockItem(NTBlocks.LABRADOR_TEA);
+        basicItem(NTItems.PEAT.get());
         saplingItem(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING); saplingItem(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING);
         saplingItem(NTBlocks.WHITE_PAULOWNIA_SAPLING); saplingItem(NTBlocks.VIOLET_PAULOWNIA_SAPLING); saplingItem(NTBlocks.WISTERIA_SAPLING);
         saplingItem(NTBlocks.PAULOWNIA_SAPLING); saplingItem(NTBlocks.PURPLE_MYRTLE_SAPLING); saplingItem(NTBlocks.WHITE_MYRTLE_SAPLING); saplingItem(NTBlocks.RED_MYRTLE_SAPLING);

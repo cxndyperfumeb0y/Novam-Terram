@@ -25,7 +25,10 @@ public class NTDataMapProvider extends DataMapProvider {
         // ==========================================
         this.builder(NeoForgeDataMaps.FURNACE_FUELS)
                 .add(NTItems.LIGNITE_COAL.getId(), new FurnaceFuel(1200), false)
-                .add(NTItems.SPRUCE_CONE.getId(), new FurnaceFuel(300), false);
+                .add(NTItems.SPRUCE_CONE.getId(), new FurnaceFuel(300), false)
+                // Peat burns slowly, about half as long as coal; the block is four peat
+                .add(NTItems.PEAT.getId(), new FurnaceFuel(800), false)
+                .add(NTBlocks.PEAT.getId(), new FurnaceFuel(3200), false);
 
         // ==========================================
         // COMPOSTABLES
@@ -52,6 +55,13 @@ public class NTDataMapProvider extends DataMapProvider {
         composters.add(NTBlocks.FRASER_FIR_LEAVES.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.RHODODENDRON_LEAVES.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.BUNCHBERRY.getId(), new Compostable(0.65F), false);
+        for (var plant : java.util.List.of(NTBlocks.COTTON_GRASS, NTBlocks.SUNDEW, NTBlocks.SNOWDROP, NTBlocks.VIOLET_CROCUS,
+                NTBlocks.GOLDEN_CROCUS, NTBlocks.PASQUEFLOWER, NTBlocks.SIBERIAN_SQUILL, NTBlocks.COLTSFOOT,
+                NTBlocks.RED_BANEBERRY, NTBlocks.LABRADOR_TEA)) {
+            composters.add(plant.getId(), new Compostable(0.65F), false);
+        }
+        composters.add(NTBlocks.WILLOW_LEAVES.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.SILVERBIRCH_SAPLING.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.LINGONBERRY.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.FLAME_AZALEA.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.getId(), new Compostable(0.3F), false);

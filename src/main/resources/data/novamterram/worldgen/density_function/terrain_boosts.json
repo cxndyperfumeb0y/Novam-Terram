@@ -72,6 +72,10 @@
       },
       "argument2": "novamterram:bayou_channel_boost"
     },
-    "argument2": "novamterram:river_carve_boost"
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": "novamterram:river_carve_boost",
+      "argument2": "novamterram:muskeg_boost"
+    }
   }
 }

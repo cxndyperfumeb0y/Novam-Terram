@@ -33,6 +33,9 @@ public class NTWoodTypes {
     public static final BlockSetType MAPLE_SET = BlockSetType.register(new BlockSetType("maple"));
     public static final WoodType MAPLE = WoodType.register(new WoodType("novamterram:maple", MAPLE_SET));
 
+    public static final BlockSetType LARCH_SET = BlockSetType.register(new BlockSetType("larch"));
+    public static final WoodType LARCH = WoodType.register(new WoodType("novamterram:larch", LARCH_SET));
+
     public static final BlockSetType ASPEN_SET = BlockSetType.register(new BlockSetType("aspen"));
     public static final WoodType ASPEN = WoodType.register(new WoodType("novamterram:aspen", ASPEN_SET));
 

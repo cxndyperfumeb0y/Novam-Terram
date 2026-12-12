@@ -3,6 +3,14 @@
     {
       "id": "novamterram:blue_grove",
       "required": false
+    },
+    {
+      "id": "novamterram:thaw_meadows",
+      "required": false
+    },
+    {
+      "id": "novamterram:silverbirch_taiga",
+      "required": false
     }
   ]
 }

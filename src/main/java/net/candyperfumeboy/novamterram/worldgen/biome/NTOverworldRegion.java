@@ -33,6 +33,8 @@ public class NTOverworldRegion extends Region {
                 Config.ENABLE_ADIRONDACK_HIGHLANDS.get(), Config.ENABLE_BLUEBELL_WOODS.get(), Config.ENABLE_ROYAL_FOREST.get(),
                 Config.ENABLE_AUTUMNAL_TAIGA.get(), Config.ENABLE_HEATH.get(), Config.ENABLE_MYRTLE_FIELDS.get(), Config.ENABLE_RAINFOREST.get(),
                 Config.ENABLE_AMBER_SANDS.get(), Config.ENABLE_CYPRESS_FEN.get(), Config.ENABLE_FUNGAL_REACH.get(), Config.ENABLE_GALLERY_FOREST.get());
+        net.candyperfumeboy.novamterram.NovamTerram.LOGGER.info("Novam Terram cold biome switches: thawMeadows={} silverbirch={} larchMuskeg={}",
+                Config.ENABLE_THAW_MEADOWS.get(), Config.ENABLE_SILVERBIRCH_TAIGA.get(), Config.ENABLE_LARCH_MUSKEG.get());
         NTSlotRules slots = new NTSlotRules();
 
         // ---- Uncommon and shape-specific first (earlier rules win) ----
@@ -104,6 +106,20 @@ public class NTOverworldRegion extends Region {
         // Only the peaks are handed over here. Plateaus and windswept savanna sit at ground level, so they stay
         // vanilla; the rest of the Andean country is picked by NTSpecialPlacement, and only on high ground.
         slots.give(NTBiomes.ANDEAN_HILLS, Config.ENABLE_ANDEAN_HILLS::get, Biomes.STONY_PEAKS);
+
+        // ---- Cold biomes ----
+        // The Larch Muskeg is the flat, wet lowland of the snowy taiga (high erosion = flat), so it sits inside snowy
+        // country and is bordered by snowy biomes. It comes first (earlier rules win), so the Silverbirch Taiga below
+        // gets the rest of the snowy taiga.
+        slots.give(NTBiomes.LARCH_MUSKEG, Config.ENABLE_LARCH_MUSKEG::get, Biomes.SNOWY_TAIGA)
+                .erosion(0.45F, 1.0F);
+        // About two thirds of the rest of the snowy taiga; the remainder stays vanilla so the two can meet
+        slots.give(NTBiomes.SILVERBIRCH_TAIGA, Config.ENABLE_SILVERBIRCH_TAIGA::get, Biomes.SNOWY_TAIGA)
+                .weirdness(-1.0F, 0.3F);
+        // Snowy plains inland, on the plain (negative weirdness) side only: ice spikes and the coast stay vanilla
+        slots.give(NTBiomes.THAW_MEADOWS, Config.ENABLE_THAW_MEADOWS::get, Biomes.SNOWY_PLAINS)
+                .continentalness(0.03F, 1.0F)
+                .weirdness(-1.0F, -0.1F);
 
         // ---- Wetlands ----
         ;

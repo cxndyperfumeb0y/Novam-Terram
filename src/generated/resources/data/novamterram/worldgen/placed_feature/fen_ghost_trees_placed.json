@@ -1,5 +1,5 @@
 {
-  "feature": "novamterram:ghost_cypress",
+  "feature": "novamterram:fen_ghost_cypress",
   "placement": [
     {
       "type": "novamterram:placement_filter",

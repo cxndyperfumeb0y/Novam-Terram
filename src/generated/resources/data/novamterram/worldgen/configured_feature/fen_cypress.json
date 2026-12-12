@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:bayou_cypress",
+  "config": {
+    "base_height": 14,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "minecraft:oak_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "minecraft:oak_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 5.0
+  }
+}

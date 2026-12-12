@@ -1,0 +1,23 @@
+{
+  "feature": "novamterram:fallen_silverbirch",
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "landforms"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:silverbirch_weeping",
+  "config": {
+    "base_height": 10,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:silverbirch_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "minecraft:birch_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 3.4
+  }
+}
