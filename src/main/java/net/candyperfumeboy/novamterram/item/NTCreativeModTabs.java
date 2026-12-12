@@ -4,6 +4,7 @@ import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.block.NTFlora;
 import net.candyperfumeboy.novamterram.block.NTGem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -157,9 +158,6 @@ public class NTCreativeModTabs {
 
                         // --- SPECIAL TREES ---
                         output.accept(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get());
-                        output.accept(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get());
-                        output.accept(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get());
-                        output.accept(NTBlocks.MAPLE_LEAF_CARPET.get());
                         output.accept(NTItems.MAPLE_SYRUP.get());
                         output.accept(NTItems.MAPLE_SAP.get());
                         output.accept(NTItems.BIRCH_SAP.get());
@@ -193,93 +191,33 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.FROSTED_SPRUCE_LEAVES.get());
                         output.accept(NTBlocks.FRASER_FIR_LEAVES.get());
                         output.accept(NTBlocks.RHODODENDRON_LEAVES.get());
-                        output.accept(NTBlocks.SILVERBIRCH_SAPLING.get());
                         output.accept(NTBlocks.WILLOW_LEAVES.get());
                         output.accept(NTBlocks.PEAT.get());
-                        output.accept(NTItems.PEAT.get());
-                        output.accept(NTBlocks.COTTON_GRASS.get());
-                        output.accept(NTBlocks.SUNDEW.get());
-                        output.accept(NTBlocks.SNOWDROP.get());
-                        output.accept(NTBlocks.VIOLET_CROCUS.get());
-                        output.accept(NTBlocks.GOLDEN_CROCUS.get());
-                        output.accept(NTBlocks.PASQUEFLOWER.get());
-                        output.accept(NTBlocks.SIBERIAN_SQUILL.get());
-                        output.accept(NTBlocks.COLTSFOOT.get());
-                        output.accept(NTBlocks.RED_BANEBERRY.get());
-                        output.accept(NTBlocks.LABRADOR_TEA.get());
-                        output.accept(NTBlocks.BUNCHBERRY.get());
-                        output.accept(NTBlocks.LINGONBERRY.get());
-                        output.accept(NTBlocks.FLAME_AZALEA.get());
-                        output.accept(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
-                        output.accept(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get());
+                        output.accept(NTItems.PEAT_TURF.get());
 
                         output.accept(NTBlocks.PAULOWNIA_LEAVES.get());
-                        output.accept(NTBlocks.PAULOWNIA_SAPLING.get());
                         output.accept(NTBlocks.WHITE_PAULOWNIA_LEAVES.get());
-                        output.accept(NTBlocks.WHITE_PAULOWNIA_SAPLING.get());
                         output.accept(NTBlocks.VIOLET_PAULOWNIA_LEAVES.get());
-                        output.accept(NTBlocks.VIOLET_PAULOWNIA_SAPLING.get());
                         output.accept(NTBlocks.WISTERIA_LEAVES.get());
-                        output.accept(NTBlocks.WISTERIA_SAPLING.get());
-                        output.accept(NTBlocks.PAULOWNIA_LEAF_CARPET.get());
 
                         output.accept(NTBlocks.WHITE_MYRTLE_LEAVES.get());
-                        output.accept(NTBlocks.WHITE_MYRTLE_SAPLING.get());
                         output.accept(NTBlocks.RED_MYRTLE_LEAVES.get());
-                        output.accept(NTBlocks.RED_MYRTLE_SAPLING.get());
                         output.accept(NTBlocks.PURPLE_MYRTLE_LEAVES.get());
-                        output.accept(NTBlocks.PURPLE_MYRTLE_SAPLING.get());
-                        output.accept(NTBlocks.MYRTLE_LEAF_CARPET.get());
-                        output.accept(NTBlocks.RED_MYRTLE_LEAF_CARPET.get());
-                        output.accept(NTBlocks.PURPLE_MYRTLE_LEAF_CARPET.get());
 
                         output.accept(NTBlocks.OLIVE_LEAVES.get());
                         output.accept(NTItems.OLIVE.get());
 
                         // --- FOLIAGE ---
-                        output.accept(NTBlocks.LAVENDER.get());
-                        output.accept(NTBlocks.LAVENDER_PETALS.get());
-                        output.accept(NTBlocks.HEATHER.get());
-                        output.accept(NTBlocks.HEATHER_PETALS.get());
-                        output.accept(NTBlocks.ASTER.get());
-                        output.accept(NTBlocks.ASTER_PETALS.get());
-                        output.accept(NTBlocks.TRILLIUM.get());
-                        output.accept(NTBlocks.THISTLE.get());
-                        output.accept(NTBlocks.GOLDENROD.get());
-                        output.accept(NTBlocks.SAFFRON_CROCUS.get());
                         output.accept(NTBlocks.BLUE_MOSS_BLOCK.get());
-                        output.accept(NTBlocks.BLUE_LICHEN.get());
                         output.accept(NTBlocks.HANGING_BLUE_LICHEN.get());
                         output.accept(NTItems.SPRUCE_CONE.get());
-                        output.accept(NTBlocks.GLACIER_LILY.get());
-                        output.accept(NTBlocks.FROSTBELL.get());
-                        output.accept(NTBlocks.FROST_FERN.get());
                         output.accept(NTBlocks.GLOWCAP.get());
-                        output.accept(NTBlocks.FROST_LUPINE.get());
-                        output.accept(NTBlocks.BLUEBERRY_BUSH.get());
                         output.accept(NTItems.BLUEBERRY.get());
                         output.accept(NTItems.SAFFRON_THREADS.get());
                         output.accept(NTItems.SAFFRON_STEW.get());
-                        output.accept(NTBlocks.POMEGRANATE_SHRUB.get());
                         output.accept(NTItems.POMEGRANATE.get());
                         output.accept(NTItems.ALMOND.get());
                         output.accept(NTItems.PISTACHIO.get());
-                        output.accept(NTBlocks.AUTUMN_CROCUS.get());
-                        output.accept(NTBlocks.BRACKEN.get());
-                        output.accept(NTBlocks.GORSE.get());
-                        output.accept(NTBlocks.CALIFORNIA_POPPY.get());
-                        output.accept(NTBlocks.SAGEBRUSH.get());
-                        output.accept(NTBlocks.AGAVE.get());
-                        output.accept(NTBlocks.DRY_GRASS.get());
-                        output.accept(NTBlocks.BROMELIAD.get());
-                        output.accept(NTBlocks.SILVER_SAGE.get());
-                        output.accept(NTBlocks.IRIS.get());
-                        output.accept(NTBlocks.BLEEDING_HEART.get());
-                        output.accept(NTBlocks.PURPLE_CONEFLOWER.get());
-                        output.accept(NTBlocks.WILD_COLUMBINE.get());
-                        output.accept(NTBlocks.CARDINAL_FLOWER.get());
-                        output.accept(NTBlocks.BLUEBELL.get());
-                        output.accept(NTBlocks.PURPLE_BLUEBELL.get());
 
                         // --- MOB DROPS & SPAWN EGGS ---
                         output.accept(NTItems.BEAR_CLAW.get());
@@ -291,6 +229,12 @@ public class NTCreativeModTabs {
                         output.accept(NTItems.SONGBIRD_SPAWN_EGG.get());
                         output.accept(NTItems.FAUN_SPAWN_EGG.get());
                         output.accept(NTItems.HYENA_SPAWN_EGG.get());
+
+                        // --- FLORA ---
+                        // Every plant of NTFlora, in the order it is registered in NTBlocks.
+                        for (NTFlora.Plant plant : NTFlora.all()) {
+                            output.accept(plant.block().get());
+                        }
 
                         // --- EVERYTHING ELSE ---
                         // Any item of the mod that is not listed above lands here automatically, so a new block or item

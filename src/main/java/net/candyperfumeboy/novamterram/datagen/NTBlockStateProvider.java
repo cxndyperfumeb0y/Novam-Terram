@@ -2,6 +2,7 @@ package net.candyperfumeboy.novamterram.datagen;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.block.NTFlora;
 import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.block.custom.OliveHangingBlock;
@@ -133,9 +134,6 @@ public class NTBlockStateProvider extends BlockStateProvider {
 
         // --- HIGHLANDS & STANDALONE FLORA ---
         leavesBlock(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get());
-        saplingBlock(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get());
-        leafCarpetBlock(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.ORANGE_AUTUMNAL_LEAVES.get());
-        leafCarpetBlock(NTBlocks.MAPLE_LEAF_CARPET.get(), NTBlocks.MAPLE.leaves.get());
 
         leavesBlock(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
         leavesBlock(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
@@ -144,67 +142,28 @@ public class NTBlockStateProvider extends BlockStateProvider {
         leavesBlock(NTBlocks.RHODODENDRON_LEAVES.get());
         // Silverbirch Taiga, Larch Muskeg and Thaw Meadows
         leavesBlock(NTBlocks.WILLOW_LEAVES.get());
-        saplingBlock(NTBlocks.SILVERBIRCH_SAPLING.get());
         simpleBlockWithItem(NTBlocks.PEAT.get(), models().cubeAll("peat", modLoc("block/peat")));
-        crossBlock(NTBlocks.COTTON_GRASS.get());
-        crossBlock(NTBlocks.SUNDEW.get());
-        crossBlock(NTBlocks.SNOWDROP.get());
-        crossBlock(NTBlocks.VIOLET_CROCUS.get());
-        crossBlock(NTBlocks.GOLDEN_CROCUS.get());
-        crossBlock(NTBlocks.PASQUEFLOWER.get());
-        crossBlock(NTBlocks.SIBERIAN_SQUILL.get());
-        crossBlock(NTBlocks.COLTSFOOT.get());
-        crossBlock(NTBlocks.RED_BANEBERRY.get());
-        crossBlock(NTBlocks.LABRADOR_TEA.get());
-        crossBlock(NTBlocks.BUNCHBERRY.get());
-        crossBlock(NTBlocks.LINGONBERRY.get());
-        crossBlock(NTBlocks.FLAME_AZALEA.get());
-        saplingBlock(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
-        leafCarpetBlock(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
 
         leavesBlock(NTBlocks.PAULOWNIA_LEAVES.get());
         leavesBlock(NTBlocks.WHITE_PAULOWNIA_LEAVES.get());
-        saplingBlock(NTBlocks.WHITE_PAULOWNIA_SAPLING.get());
         leavesBlock(NTBlocks.VIOLET_PAULOWNIA_LEAVES.get());
-        saplingBlock(NTBlocks.VIOLET_PAULOWNIA_SAPLING.get());
         leavesBlock(NTBlocks.WISTERIA_LEAVES.get());
-        saplingBlock(NTBlocks.WISTERIA_SAPLING.get());
-        saplingBlock(NTBlocks.PAULOWNIA_SAPLING.get());
-        leafCarpetBlock(NTBlocks.PAULOWNIA_LEAF_CARPET.get(), NTBlocks.PAULOWNIA_LEAVES.get());
 
         myrtleLeavesBlock(NTBlocks.WHITE_MYRTLE_LEAVES.get());
-        saplingBlock(NTBlocks.WHITE_MYRTLE_SAPLING.get());
         myrtleLeavesBlock(NTBlocks.RED_MYRTLE_LEAVES.get());
-        saplingBlock(NTBlocks.RED_MYRTLE_SAPLING.get());
         myrtleLeavesBlock(NTBlocks.PURPLE_MYRTLE_LEAVES.get());
-        saplingBlock(NTBlocks.PURPLE_MYRTLE_SAPLING.get());
         for (DeferredBlock<FlowerPotBlock> pot : NTBlocks.POTTED_SAPLINGS) {
             pottedSapling(pot.get());
         }
-        tintedLeafCarpetBlock(NTBlocks.MYRTLE_LEAF_CARPET.get(), NTBlocks.WHITE_MYRTLE_LEAVES.get());
-        tintedLeafCarpetBlock(NTBlocks.RED_MYRTLE_LEAF_CARPET.get(), NTBlocks.RED_MYRTLE_LEAVES.get());
-        tintedLeafCarpetBlock(NTBlocks.PURPLE_MYRTLE_LEAF_CARPET.get(), NTBlocks.PURPLE_MYRTLE_LEAVES.get());
 
         // --- SPECIALS & FLOWERS ---
         podzolVariant(NTBlocks.BLUE_PODZOL.get(), "blue_podzol");
 
-        crossBlock(NTBlocks.HEATHER.get());
-        crossBlock(NTBlocks.LAVENDER.get());
-        crossBlock(NTBlocks.ASTER.get());
-        crossBlock(NTBlocks.TRILLIUM.get());
-        crossBlock(NTBlocks.THISTLE.get());
-        crossBlock(NTBlocks.GOLDENROD.get());
+        floraStates();
         saffronCrocus(NTBlocks.SAFFRON_CROCUS.get());
         simpleBlockWithItem(NTBlocks.BLUE_MOSS_BLOCK.get(), models().cubeAll("blue_moss_block", modLoc("block/blue_moss_block")));
-        leafCarpetBlock(NTBlocks.BLUE_LICHEN.get(), NTBlocks.BLUE_LICHEN.get());
-        crossBlock(NTBlocks.GLACIER_LILY.get());
         hangingLichenBlock(NTBlocks.HANGING_BLUE_LICHEN.get());
-        crossBlock(NTBlocks.FROSTBELL.get());
-        crossBlock(NTBlocks.FROST_FERN.get());
         crossBlock(NTBlocks.GLOWCAP.get());
-        tallCrossBlock(NTBlocks.FROST_LUPINE.get());
-        blueberryBush(NTBlocks.BLUEBERRY_BUSH.get());
-        pomegranateShrub(NTBlocks.POMEGRANATE_SHRUB.get());
         crossBlock(NTBlocks.CHANTERELLE.get());
         spoutBlock(NTBlocks.MAPLE_SPOUT.get());
         NTBlocks.BIRD_FEEDERS.forEach((wood, feeder) -> birdFeederBlock(feeder.get(), wood));
@@ -214,30 +173,11 @@ public class NTBlockStateProvider extends BlockStateProvider {
             String gn = gourd.getId().getPath();
             simpleBlockWithItem(gourd.get(), models().cubeColumn(gn, modLoc("block/" + gn + "_side"), modLoc("block/" + gn + "_top")));
         }
-        crossBlock(NTBlocks.AUTUMN_CROCUS.get());
-        crossBlock(NTBlocks.BRACKEN.get());
-        crossBlock(NTBlocks.GORSE.get());
-        crossBlock(NTBlocks.CALIFORNIA_POPPY.get());
-        crossBlock(NTBlocks.SAGEBRUSH.get());
-        crossBlock(NTBlocks.AGAVE.get());
-        crossBlock(NTBlocks.DRY_GRASS.get());
-        crossBlock(NTBlocks.BROMELIAD.get());
-        crossBlock(NTBlocks.BLUEBELL.get());
-        crossBlock(NTBlocks.PURPLE_CONEFLOWER.get());
-        crossBlock(NTBlocks.WILD_COLUMBINE.get());
-        crossBlock(NTBlocks.CARDINAL_FLOWER.get());
 
-        crossBlock(NTBlocks.PURPLE_BLUEBELL.get());
 
-        petalBlock(NTBlocks.HEATHER_PETALS.get());
-        petalBlock(NTBlocks.LAVENDER_PETALS.get());
-        petalBlock(NTBlocks.ASTER_PETALS.get());
         // --- ROYAL FOREST FLORA ---
-        crossBlock(NTBlocks.SILVER_SAGE.get());
-        crossBlock(NTBlocks.BLEEDING_HEART.get());
 
         // Double Tall Iris
-        tallCrossBlock(NTBlocks.IRIS.get());
     }
 
     // --- NEW HELPERS ---
@@ -437,19 +377,29 @@ public class NTBlockStateProvider extends BlockStateProvider {
                 .modelFile(state.getValue(net.candyperfumeboy.novamterram.block.custom.SaffronCrocusBlock.PICKED) ? picked : bloom).build());
     }
 
-    private void blueberryBush(Block block) {
-        getVariantBuilder(block).forAllStates(state -> {
-            int age = state.getValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE);
-            return ConfiguredModel.builder().modelFile(models().cross("blueberry_bush_stage" + age,
-                    modLoc("block/blueberry_bush_stage" + age)).renderType("cutout")).build();
-        });
+    /** Every plant of NTFlora gets its block state here, by kind. Nothing to edit when a plant is added. */
+    private void floraStates() {
+        for (NTFlora.Plant plant : NTFlora.all()) {
+            Block block = plant.block().get();
+            switch (plant.kind()) {
+                case CROSS -> crossBlock(block);
+                case SAPLING -> saplingBlock(block);
+                case CROSS_CUSTOM -> { }   // hand-written state, see saffronCrocus
+                case TALL -> tallCrossBlock(block);
+                case PETALS -> petalBlock(block);
+                case LEAF_CARPET -> leafCarpetBlock(block, plant.leafSource() == null ? block : plant.leafSource().get());
+                case TINTED_CARPET -> tintedLeafCarpetBlock(block, plant.leafSource().get());
+                case BUSH -> fruitBushBlock(block, plant.name());
+            }
+        }
     }
 
-    private void pomegranateShrub(Block block) {
+    /** A berry bush: one cross model per growth stage (texture block/NAME_stageN). */
+    private void fruitBushBlock(Block block, String name) {
         getVariantBuilder(block).forAllStates(state -> {
             int age = state.getValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE);
-            return ConfiguredModel.builder().modelFile(models().cross("pomegranate_shrub_stage" + age,
-                    modLoc("block/pomegranate_shrub_stage" + age)).renderType("cutout")).build();
+            return ConfiguredModel.builder().modelFile(models().cross(name + "_stage" + age,
+                    modLoc("block/" + name + "_stage" + age)).renderType("cutout")).build();
         });
     }
 

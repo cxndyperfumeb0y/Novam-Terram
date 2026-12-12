@@ -4,7 +4,7 @@
     "base_height": 10,
     "bee_chance": 0.0,
     "leaves": {
-      "Name": "novamterram:silverbirch_leaves",
+      "Name": "minecraft:birch_leaves",
       "Properties": {
         "distance": "7",
         "persistent": "false",

@@ -1,6 +1,7 @@
 package net.candyperfumeboy.novamterram.datagen;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.block.NTFlora;
 import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.block.custom.OliveHangingBlock;
@@ -155,103 +156,49 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.FRASER_FIR_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.SPRUCE_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.RHODODENDRON_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.FLOWERING_AZALEA, NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.WILLOW_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.OAK_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
-        dropSelf(NTBlocks.SILVERBIRCH_SAPLING.get());
         // Peat gives four peat items; only a silk touch tool gets the block itself
-        add(NTBlocks.PEAT.get(), block -> createSingleItemTableWithSilkTouch(block, NTItems.PEAT.get(), net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(4.0F)));
-        dropSelf(NTBlocks.COTTON_GRASS.get());
-        dropSelf(NTBlocks.SUNDEW.get());
-        dropSelf(NTBlocks.SNOWDROP.get());
-        dropSelf(NTBlocks.VIOLET_CROCUS.get());
-        dropSelf(NTBlocks.GOLDEN_CROCUS.get());
-        dropSelf(NTBlocks.PASQUEFLOWER.get());
-        dropSelf(NTBlocks.SIBERIAN_SQUILL.get());
-        dropSelf(NTBlocks.COLTSFOOT.get());
-        dropSelf(NTBlocks.RED_BANEBERRY.get());
-        dropSelf(NTBlocks.LABRADOR_TEA.get());
-        dropSelf(NTBlocks.BUNCHBERRY.get());
-        dropSelf(NTBlocks.LINGONBERRY.get());
-        dropSelf(NTBlocks.FLAME_AZALEA.get());
-        dropSelf(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get());
-        dropSelf(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get());
-        dropSelf(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get());
-        dropSelf(NTBlocks.MAPLE_LEAF_CARPET.get());
-        dropSelf(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get());
+        add(NTBlocks.PEAT.get(), block -> createSingleItemTableWithSilkTouch(block, NTItems.PEAT_TURF.get(), net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(4.0F)));
         add(NTBlocks.PAULOWNIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.PAULOWNIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
-        dropSelf(NTBlocks.PAULOWNIA_SAPLING.get());
         add(NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.WHITE_PAULOWNIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
-        dropSelf(NTBlocks.WHITE_PAULOWNIA_SAPLING.get());
         add(NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.VIOLET_PAULOWNIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
-        dropSelf(NTBlocks.VIOLET_PAULOWNIA_SAPLING.get());
         add(NTBlocks.WISTERIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.WISTERIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
-        dropSelf(NTBlocks.WISTERIA_SAPLING.get());
-        dropSelf(NTBlocks.PAULOWNIA_LEAF_CARPET.get());
         add(NTBlocks.WHITE_MYRTLE_LEAVES.get(), block ->
                 withBerries(block, createLeavesDrops(block, NTBlocks.WHITE_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES)));
-        dropSelf(NTBlocks.WHITE_MYRTLE_SAPLING.get());
 
 // --- RED MYRTLE ---
         add(NTBlocks.RED_MYRTLE_LEAVES.get(), block ->
                 withBerries(block, createLeavesDrops(block, NTBlocks.RED_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES)));
-        dropSelf(NTBlocks.RED_MYRTLE_SAPLING.get());
 
 // --- PURPLE MYRTLE ---
         add(NTBlocks.PURPLE_MYRTLE_LEAVES.get(), block ->
                 withBerries(block, createLeavesDrops(block, NTBlocks.PURPLE_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES)));
-        dropSelf(NTBlocks.PURPLE_MYRTLE_SAPLING.get());
         // potted saplings drop an empty pot and the sapling
         for (DeferredBlock<net.minecraft.world.level.block.FlowerPotBlock> pot : NTBlocks.POTTED_SAPLINGS) {
             add(pot.get(), block -> createPotFlowerItemTable(((net.minecraft.world.level.block.FlowerPotBlock) block).getPotted()));
         }
-        dropSelf(NTBlocks.MYRTLE_LEAF_CARPET.get());
-        dropSelf(NTBlocks.RED_MYRTLE_LEAF_CARPET.get());
-        dropSelf(NTBlocks.PURPLE_MYRTLE_LEAF_CARPET.get());
 
-        dropSelf(NTBlocks.HEATHER.get());
-        dropSelf(NTBlocks.LAVENDER.get());
-        dropSelf(NTBlocks.ASTER.get());
-        dropSelf(NTBlocks.THISTLE.get());
-        dropSelf(NTBlocks.GOLDENROD.get());
-        dropSelf(NTBlocks.SAFFRON_CROCUS.get());
-        dropSelf(NTBlocks.POMEGRANATE_SHRUB.get());
+        // every plant of NTFlora: tall plants and petals have their own tables, the rest drop themselves
+        for (NTFlora.Plant plant : NTFlora.all()) {
+            Block plantBlock = plant.block().get();
+            switch (plant.kind()) {
+                case TALL -> add(plantBlock, block -> createDoublePlantWithSeedDrops(block, block));
+                case PETALS -> add(plantBlock, this::createPetalsDrops);
+                default -> dropSelf(plantBlock);
+            }
+        }
         dropSelf(NTBlocks.BLUE_MOSS_BLOCK.get());
-        dropSelf(NTBlocks.BLUE_LICHEN.get());
         dropSelf(NTBlocks.HANGING_BLUE_LICHEN.get());
-        dropSelf(NTBlocks.GLACIER_LILY.get());
-        dropSelf(NTBlocks.FROSTBELL.get());
-        dropSelf(NTBlocks.FROST_FERN.get());
         dropSelf(NTBlocks.GLOWCAP.get());
-        dropSelf(NTBlocks.BLUEBERRY_BUSH.get());
-        add(NTBlocks.FROST_LUPINE.get(), block -> createDoublePlantWithSeedDrops(block, block));
         dropSelf(NTBlocks.CHANTERELLE.get());
         dropSelf(NTBlocks.MAPLE_SPOUT.get());
         NTBlocks.BIRD_FEEDERS.values().forEach(feeder -> dropSelf(feeder.get()));
         dropSelf(NTBlocks.MAPLE_SYRUP_BLOCK.get());
         dropSelf(NTBlocks.WHITE_PUMPKIN.get());
         dropSelf(NTBlocks.STRIPED_SQUASH.get());
-        dropSelf(NTBlocks.AUTUMN_CROCUS.get());
-        dropSelf(NTBlocks.BRACKEN.get());
-        dropSelf(NTBlocks.GORSE.get());
-        dropSelf(NTBlocks.CALIFORNIA_POPPY.get());
-        dropSelf(NTBlocks.SAGEBRUSH.get());
-        dropSelf(NTBlocks.AGAVE.get());
-        dropSelf(NTBlocks.DRY_GRASS.get());
-        dropSelf(NTBlocks.TRILLIUM.get());
-        dropSelf(NTBlocks.BROMELIAD.get());
-        dropSelf(NTBlocks.BLUEBELL.get());
-        dropSelf(NTBlocks.PURPLE_BLUEBELL.get());
 
-        add(NTBlocks.HEATHER_PETALS.get(), this::createPetalsDrops);
-        add(NTBlocks.LAVENDER_PETALS.get(), this::createPetalsDrops);
-        add(NTBlocks.ASTER_PETALS.get(), this::createPetalsDrops);
 
         dropOther(NTBlocks.BLUE_PODZOL.get(), Blocks.DIRT);
-        dropSelf(NTBlocks.SILVER_SAGE.get());
-        dropSelf(NTBlocks.BLEEDING_HEART.get());
-        dropSelf(NTBlocks.PURPLE_CONEFLOWER.get());
-        dropSelf(NTBlocks.WILD_COLUMBINE.get());
-        dropSelf(NTBlocks.CARDINAL_FLOWER.get());
 
-        add(NTBlocks.IRIS.get(), block -> createDoublePlantWithSeedDrops(block, block));
     }
 
     protected LootTable.Builder createPetalsDrops(Block block) {

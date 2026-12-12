@@ -8,18 +8,18 @@
   },
   "downfall": 0.5,
   "effects": {
-    "fog_color": 14543086,
-    "foliage_color": 6200910,
-    "grass_color": 7516250,
+    "fog_color": 14477040,
+    "foliage_color": 6268522,
+    "grass_color": 7320698,
     "music": {
       "max_delay": 24000,
       "min_delay": 12000,
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.meadow"
     },
-    "sky_color": 11127016,
-    "water_color": 7321042,
-    "water_fog_color": 1919587
+    "sky_color": 10274032,
+    "water_color": 4887510,
+    "water_fog_color": 1195891
   },
   "features": [
     [],
@@ -76,7 +76,8 @@
       "novamterram:thaw_grass_placed",
       "novamterram:thaw_willow_placed",
       "novamterram:thaw_flowers_placed",
-      "novamterram:thaw_crocus_placed"
+      "novamterram:thaw_crocus_placed",
+      "novamterram:thaw_squill_placed"
     ],
     [
       "minecraft:freeze_top_layer",

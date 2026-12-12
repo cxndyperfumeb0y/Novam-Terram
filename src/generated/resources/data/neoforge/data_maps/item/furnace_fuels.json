@@ -3,6 +3,12 @@
     "novamterram:lignite_coal": {
       "burn_time": 1200
     },
+    "novamterram:peat": {
+      "burn_time": 3200
+    },
+    "novamterram:peat_turf": {
+      "burn_time": 800
+    },
     "novamterram:spruce_cone": {
       "burn_time": 300
     }

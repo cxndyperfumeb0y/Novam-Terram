@@ -2,6 +2,7 @@ package net.candyperfumeboy.novamterram.datagen;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.block.NTFlora;
 import net.candyperfumeboy.novamterram.block.NTGem;
 import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
@@ -123,20 +124,21 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.SLABS).add(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_SLAB.get(), NTBlocks.CUT_OLIVINE_SANDSTONE_SLAB.get(), NTBlocks.SMOOTH_AMBER_SANDSTONE_SLAB.get(), NTBlocks.CUT_AMBER_SANDSTONE_SLAB.get(), NTBlocks.SMOOTH_WHITE_SANDSTONE_SLAB.get(), NTBlocks.CUT_WHITE_SANDSTONE_SLAB.get(), NTBlocks.OLIVINE_SANDSTONE_SLAB.get(), NTBlocks.AMBER_SANDSTONE_SLAB.get(), NTBlocks.WHITE_SANDSTONE_SLAB.get());
 
         // --- FLORA ---
-        tag(BlockTags.SMALL_FLOWERS).add(NTBlocks.HEATHER.get(), NTBlocks.PURPLE_BLUEBELL.get(), NTBlocks.BLUEBELL.get(), NTBlocks.LAVENDER.get(), NTBlocks.ASTER.get(), NTBlocks.THISTLE.get(), NTBlocks.GOLDENROD.get(), NTBlocks.AUTUMN_CROCUS.get(), NTBlocks.SAFFRON_CROCUS.get(), NTBlocks.BROMELIAD.get(), NTBlocks.TRILLIUM.get(), NTBlocks.BUNCHBERRY.get(), NTBlocks.LINGONBERRY.get(), NTBlocks.FLAME_AZALEA.get(), NTBlocks.SILVER_SAGE.get(), NTBlocks.BLEEDING_HEART.get(), NTBlocks.PURPLE_CONEFLOWER.get(), NTBlocks.WILD_COLUMBINE.get(), NTBlocks.CARDINAL_FLOWER.get(), NTBlocks.GLACIER_LILY.get(), NTBlocks.FROSTBELL.get(), NTBlocks.CALIFORNIA_POPPY.get(), NTBlocks.GORSE.get(), NTBlocks.SAGEBRUSH.get(), NTBlocks.AGAVE.get(), NTBlocks.DRY_GRASS.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(NTBlocks.BLUE_MOSS_BLOCK.get(), NTBlocks.WILLOW_LEAVES.get());
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(NTBlocks.PEAT.get());
         // Peat and sphagnum count as soil, so saplings, flowers and trees can stand on them
         tag(BlockTags.DIRT).add(NTBlocks.PEAT.get());
-        tag(BlockTags.SMALL_FLOWERS).add(NTBlocks.SNOWDROP.get(), NTBlocks.VIOLET_CROCUS.get(), NTBlocks.GOLDEN_CROCUS.get(),
-                NTBlocks.PASQUEFLOWER.get(), NTBlocks.SUNDEW.get(), NTBlocks.SIBERIAN_SQUILL.get(), NTBlocks.COLTSFOOT.get(),
-                NTBlocks.RED_BANEBERRY.get(), NTBlocks.LABRADOR_TEA.get());
-        tag(BlockTags.SAPLINGS).add(NTBlocks.SILVERBIRCH_SAPLING.get());
         tag(BlockTags.LEAVES).add(NTBlocks.WILLOW_LEAVES.get());
-        tag(BlockTags.TALL_FLOWERS).add(NTBlocks.IRIS.get(), NTBlocks.FROST_LUPINE.get());
+        for (NTFlora.Plant plant : NTFlora.all()) {
+            switch (plant.kind()) {
+                case CROSS, CROSS_CUSTOM -> tag(BlockTags.SMALL_FLOWERS).add(plant.block().get());
+                case TALL -> tag(BlockTags.TALL_FLOWERS).add(plant.block().get());
+                case SAPLING -> tag(BlockTags.SAPLINGS).add(plant.block().get());
+                default -> { }
+            }
+        }
         NTBlocks.BIRD_FEEDERS.values().forEach(feeder -> tag(BlockTags.MINEABLE_WITH_AXE).add(feeder.get()));
         tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.MAPLE_SPOUT.get(), NTBlocks.WHITE_PUMPKIN.get(), NTBlocks.STRIPED_SQUASH.get());
-        tag(BlockTags.SAPLINGS).add(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING.get(), NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING.get(), NTBlocks.PAULOWNIA_SAPLING.get(), NTBlocks.WHITE_PAULOWNIA_SAPLING.get(), NTBlocks.VIOLET_PAULOWNIA_SAPLING.get(), NTBlocks.WISTERIA_SAPLING.get(), NTBlocks.WHITE_MYRTLE_SAPLING.get(), NTBlocks.RED_MYRTLE_SAPLING.get(), NTBlocks.PURPLE_MYRTLE_SAPLING.get());
         tag(BlockTags.LEAVES).add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), NTBlocks.GOLDEN_ASPEN_LEAVES.get(), NTBlocks.FROSTED_SPRUCE_LEAVES.get(), NTBlocks.FRASER_FIR_LEAVES.get(), NTBlocks.RHODODENDRON_LEAVES.get(), NTBlocks.PAULOWNIA_LEAVES.get(), NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), NTBlocks.WISTERIA_LEAVES.get(), NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.RED_MYRTLE_LEAVES.get(), NTBlocks.PURPLE_MYRTLE_LEAVES.get(), NTBlocks.OLIVE_LEAVES.get());
 
         for (var pot : NTBlocks.POTTED_SAPLINGS) {

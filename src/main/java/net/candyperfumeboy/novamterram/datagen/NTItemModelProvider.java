@@ -4,6 +4,7 @@ import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.block.NTFlora;
 import net.candyperfumeboy.novamterram.item.NTItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
@@ -53,12 +54,10 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.BLUEBERRY.get());
         basicItem(NTItems.SPRUCE_CONE.get());
         basicBlockItem(NTBlocks.HANGING_BLUE_LICHEN);
-        basicBlockItem(NTBlocks.GLACIER_LILY); basicBlockItem(NTBlocks.FROSTBELL); basicBlockItem(NTBlocks.FROST_FERN); basicBlockItem(NTBlocks.GLOWCAP);
-        basicBlockItem(NTBlocks.BUNCHBERRY); basicBlockItem(NTBlocks.LINGONBERRY); basicBlockItem(NTBlocks.FLAME_AZALEA);
-        withExistingParent("blueberry_bush", mcLoc("item/generated")).texture("layer0", modLoc("item/blueberry_bush"));
+        basicBlockItem(NTBlocks.GLOWCAP);
+
         basicItem(NTItems.ALMOND.get());
         basicItem(NTItems.PISTACHIO.get());
-        withExistingParent("pomegranate_shrub", mcLoc("item/generated")).texture("layer0", modLoc("item/pomegranate_shrub"));
         basicItem(NTItems.HICKORY_NUT.get());
         basicItem(NTItems.SAUTEED_CHANTERELLE.get());
         basicBlockItem(NTBlocks.CHANTERELLE);
@@ -71,7 +70,6 @@ public class NTItemModelProvider extends ItemModelProvider {
         this.withExistingParent("amber_sandstone_wall", mcLoc("block/wall_inventory")).texture("wall", modLoc("block/amber_sandstone_top"));
         // White
         this.withExistingParent("white_sandstone_wall", mcLoc("block/wall_inventory")).texture("wall", modLoc("block/white_sandstone_top"));
-
 
         // --- ROCKS (walls need their own inventory model) ---
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
@@ -99,33 +97,29 @@ public class NTItemModelProvider extends ItemModelProvider {
         }
 
         // --- FLORA ---
-        saplingItem(NTBlocks.SILVERBIRCH_SAPLING);
-        basicBlockItem(NTBlocks.COTTON_GRASS); basicBlockItem(NTBlocks.SUNDEW); basicBlockItem(NTBlocks.SNOWDROP);
-        basicBlockItem(NTBlocks.VIOLET_CROCUS); basicBlockItem(NTBlocks.GOLDEN_CROCUS); basicBlockItem(NTBlocks.PASQUEFLOWER);
-        basicBlockItem(NTBlocks.SIBERIAN_SQUILL); basicBlockItem(NTBlocks.COLTSFOOT); basicBlockItem(NTBlocks.RED_BANEBERRY); basicBlockItem(NTBlocks.LABRADOR_TEA);
-        basicItem(NTItems.PEAT.get());
-        saplingItem(NTBlocks.ORANGE_AUTUMNAL_PINE_SAPLING); saplingItem(NTBlocks.YELLOW_AUTUMNAL_PINE_SAPLING);
-        saplingItem(NTBlocks.WHITE_PAULOWNIA_SAPLING); saplingItem(NTBlocks.VIOLET_PAULOWNIA_SAPLING); saplingItem(NTBlocks.WISTERIA_SAPLING);
-        saplingItem(NTBlocks.PAULOWNIA_SAPLING); saplingItem(NTBlocks.PURPLE_MYRTLE_SAPLING); saplingItem(NTBlocks.WHITE_MYRTLE_SAPLING); saplingItem(NTBlocks.RED_MYRTLE_SAPLING);
-        simpleBlockItemModel(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET); simpleBlockItemModel(NTBlocks.MAPLE_LEAF_CARPET); simpleBlockItemModel(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET);
-        simpleBlockItemModel(NTBlocks.PAULOWNIA_LEAF_CARPET); simpleBlockItemModel(NTBlocks.MYRTLE_LEAF_CARPET);
-        simpleBlockItemModel(NTBlocks.RED_MYRTLE_LEAF_CARPET); simpleBlockItemModel(NTBlocks.PURPLE_MYRTLE_LEAF_CARPET);
+        floraItems();
+
+        basicItem(NTItems.PEAT_TURF.get());
+
         simpleBlockItemModel(NTBlocks.OLIVE_LEAVES);
         podzolItem(NTBlocks.BLUE_PODZOL);
-        basicBlockItem(NTBlocks.HEATHER); basicBlockItem(NTBlocks.LAVENDER); basicBlockItem(NTBlocks.ASTER); basicBlockItem(NTBlocks.BLUEBELL); basicBlockItem(NTBlocks.PURPLE_BLUEBELL);
-        basicBlockItem(NTBlocks.GOLDENROD); basicBlockItem(NTBlocks.SAFFRON_CROCUS); basicBlockItem(NTBlocks.AUTUMN_CROCUS); basicBlockItem(NTBlocks.BRACKEN);
-        basicBlockItem(NTBlocks.GORSE); basicBlockItem(NTBlocks.CALIFORNIA_POPPY); basicBlockItem(NTBlocks.SAGEBRUSH); basicBlockItem(NTBlocks.AGAVE); basicBlockItem(NTBlocks.DRY_GRASS);
-        basicBlockItem(NTBlocks.THISTLE); basicBlockItem(NTBlocks.TRILLIUM); basicBlockItem(NTBlocks.BROMELIAD);
-        basicBlockItem(NTBlocks.HEATHER_PETALS); basicBlockItem(NTBlocks.LAVENDER_PETALS); basicBlockItem(NTBlocks.ASTER_PETALS);
-        basicBlockItem(NTBlocks.SILVER_SAGE); basicBlockItem(NTBlocks.BLEEDING_HEART);
-        irisItem(NTBlocks.IRIS);
-        basicBlockItem(NTBlocks.PURPLE_CONEFLOWER);
-        basicBlockItem(NTBlocks.WILD_COLUMBINE);
-        basicBlockItem(NTBlocks.CARDINAL_FLOWER);
 
     }
 
     // --- HELPERS ---
+    /** Item models of every plant in NTFlora. (Tall plants get theirs together with their block state.) */
+    private void floraItems() {
+        for (NTFlora.Plant plant : NTFlora.all()) {
+            String name = plant.name();
+            switch (plant.kind()) {
+                case CROSS, CROSS_CUSTOM, SAPLING, PETALS -> basicBlockItem(plant.block());
+                case BUSH -> withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("item/" + name));
+                case LEAF_CARPET, TINTED_CARPET -> simpleBlockItemModel(plant.block());
+                case TALL -> { }
+            }
+        }
+    }
+
     public void irisItem(DeferredBlock<Block> block) { String name = block.getId().getPath(); withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("item/" + name)); }
     public void basicBlockItem(DeferredBlock<Block> block) { String name = block.getId().getPath(); withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name)); }
     private ItemModelBuilder saplingItemModel(String name) { return withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name)); }

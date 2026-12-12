@@ -8,25 +8,26 @@
   },
   "downfall": 0.8,
   "effects": {
-    "fog_color": 13161164,
-    "foliage_color": 9674831,
-    "grass_color": 9083474,
+    "fog_color": 12108992,
+    "foliage_color": 8163157,
+    "grass_color": 9083483,
     "music": {
       "max_delay": 24000,
       "min_delay": 12000,
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.swamp"
     },
-    "sky_color": 10335433,
-    "water_color": 5009267,
-    "water_fog_color": 1452074
+    "sky_color": 9415102,
+    "water_color": 4877162,
+    "water_fog_color": 1714730
   },
   "features": [
     [],
     [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface",
-      "novamterram:muskeg_tarn_placed"
+      "novamterram:muskeg_tarn_placed",
+      "novamterram:muskeg_pool_placed"
     ],
     [
       "minecraft:amethyst_geode",
@@ -78,6 +79,7 @@
       "novamterram:muskeg_log_placed",
       "novamterram:muskeg_grass_placed",
       "novamterram:muskeg_plants_placed",
+      "novamterram:muskeg_tea_placed",
       "novamterram:muskeg_berries_placed"
     ],
     [

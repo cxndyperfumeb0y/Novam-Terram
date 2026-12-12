@@ -31,6 +31,18 @@
                   "Name": "novamterram:pasqueflower"
                 },
                 "weight": 3
+              },
+              {
+                "data": {
+                  "Name": "novamterram:coltsfoot"
+                },
+                "weight": 3
+              },
+              {
+                "data": {
+                  "Name": "novamterram:siberian_squill"
+                },
+                "weight": 3
               }
             ]
           }

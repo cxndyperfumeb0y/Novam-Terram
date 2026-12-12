@@ -8,18 +8,18 @@
   },
   "downfall": 0.6,
   "effects": {
-    "fog_color": 14083310,
-    "foliage_color": 8165998,
-    "grass_color": 9087098,
+    "fog_color": 13162736,
+    "foliage_color": 7053948,
+    "grass_color": 8368268,
     "music": {
       "max_delay": 24000,
       "min_delay": 12000,
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.grove"
     },
-    "sky_color": 10994659,
-    "water_color": 5214133,
-    "water_fog_color": 1060936
+    "sky_color": 9285864,
+    "water_color": 4482768,
+    "water_fog_color": 729687
   },
   "features": [
     [],
@@ -78,6 +78,7 @@
       "novamterram:silverbirch_grass_placed",
       "novamterram:silverbirch_fern_placed",
       "novamterram:silverbirch_flowers_placed",
+      "novamterram:silverbirch_red_placed",
       "novamterram:silverbirch_snowbells_placed",
       "novamterram:silverbirch_bunchberry_placed"
     ],

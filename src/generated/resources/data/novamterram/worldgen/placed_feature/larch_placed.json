@@ -6,20 +6,10 @@
       "group": "trees"
     },
     {
-      "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:weighted_list",
-        "distribution": [
-          {
-            "data": 3,
-            "weight": 4
-          },
-          {
-            "data": 4,
-            "weight": 1
-          }
-        ]
-      }
+      "type": "minecraft:noise_based_count",
+      "noise_factor": 90.0,
+      "noise_offset": 0.0,
+      "noise_to_count_ratio": 3
     },
     {
       "type": "minecraft:in_square"

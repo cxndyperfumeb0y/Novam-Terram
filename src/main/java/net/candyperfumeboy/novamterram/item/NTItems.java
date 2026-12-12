@@ -27,8 +27,8 @@ public class NTItems {
 
     // --- MINERALS ---
     public static final DeferredItem<Item> LIGNITE_COAL = ITEMS.registerSimpleItem("lignite_coal");
-    /** Dug from peat blocks; a slow fuel. Four make a peat block. */
-    public static final DeferredItem<Item> PEAT = ITEMS.registerSimpleItem("peat");
+    /** Cut turf from peat blocks; a slow fuel. Four make a peat block. (Not named "peat": the block's own item already is.) */
+    public static final DeferredItem<Item> PEAT_TURF = ITEMS.registerSimpleItem("peat_turf");
 
     // --- MOB DROPS ---
     public static final DeferredItem<Item> BEAR_CLAW = ITEMS.registerSimpleItem("bear_claw");
