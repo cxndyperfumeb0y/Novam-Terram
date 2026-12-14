@@ -198,6 +198,7 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
 
 
         dropOther(NTBlocks.BLUE_PODZOL.get(), Blocks.DIRT);
+        dropOther(NTBlocks.RED_PODZOL.get(), Blocks.DIRT);
 
     }
 

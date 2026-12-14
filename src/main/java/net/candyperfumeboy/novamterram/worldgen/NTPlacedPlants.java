@@ -52,7 +52,7 @@ final class NTPlacedPlants {
                 onGround(CountPlacement.of(1)));
         // Silverbirch Taiga floor: ferns, grass, white flowers, frost plants and bunchberry, all under the canopy
         register(context, SILVERBIRCH_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
-                underCanopy(CountPlacement.of(2)));
+                underCanopy(CountPlacement.of(3)));
         register(context, SILVERBIRCH_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
                 underCanopy(CountPlacement.of(4)));
         register(context, SILVERBIRCH_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_FLOWERS_KEY),
@@ -67,6 +67,19 @@ final class NTPlacedPlants {
                 onGround(CountPlacement.of(2)));
         register(context, MUSKEG_BERRIES_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(4)));
+        // Blackwood Forest: floor plants, mushrooms, huckleberries, ferns, and lilies on the lakes
+        register(context, BLACKWOOD_FLOOR_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACKWOOD_FLOOR_KEY),
+                underCanopy(CountPlacement.of(2)));
+        register(context, BLACKWOOD_MUSHROOMS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACKWOOD_MUSHROOMS_KEY),
+                underCanopy(CountPlacement.of(2)));
+        register(context, BLACKWOOD_HUCKLEBERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.HUCKLEBERRY_PATCH),
+                underCanopy(RarityFilter.onAverageOnceEvery(2)));
+        register(context, BLACKWOOD_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
+                underCanopy(CountPlacement.of(2)));
+        register(context, BLACKWOOD_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
+                underCanopy(CountPlacement.of(2)));
+        register(context, BLACKWOOD_LAKE_LILIES_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_WATERLILY),
+                List.of(CountPlacement.of(3), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
         register(context, MUSKEG_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
                 onSurface(CountPlacement.of(2)));
 

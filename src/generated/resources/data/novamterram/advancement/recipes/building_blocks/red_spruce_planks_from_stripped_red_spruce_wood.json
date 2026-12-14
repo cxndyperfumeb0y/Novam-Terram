@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_stripped_red_spruce_wood": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:stripped_red_spruce_wood"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:red_spruce_planks_from_stripped_red_spruce_wood"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_stripped_red_spruce_wood"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:red_spruce_planks_from_stripped_red_spruce_wood"
+    ]
+  }
+}

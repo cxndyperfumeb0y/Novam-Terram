@@ -6,19 +6,16 @@ import net.candyperfumeboy.novamterram.block.custom.OliveHangingBlock;
 import net.candyperfumeboy.novamterram.item.NTItems;
 import net.candyperfumeboy.novamterram.worldgen.tree.NTTreeGrowers;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -219,11 +216,17 @@ public class NTBlocks {
     public static final DeferredBlock<Block> RED_BANEBERRY = NTFlora.cross("red_baneberry", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> SILVERBIRCH_SAPLING = NTFlora.sapling("silverbirch_sapling", NTTreeGrowers.SILVERBIRCH, Blocks.BIRCH_SAPLING, 0.3F);
 
-    // ---- Larch Muskeg: peat, sphagnum, and the plants of the bog ----
+    // ---- Larch Muskeg: peat and the plants of the bog ----
     public static final DeferredBlock<Block> PEAT = registerBlock("peat",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).mapColor(MapColor.TERRACOTTA_BROWN).sound(SoundType.MUD)));
     public static final DeferredBlock<Block> LABRADOR_TEA = NTFlora.cross("labrador_tea", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> COTTON_GRASS = NTFlora.cross("cotton_grass", MobEffects.SATURATION, Blocks.FERN, 0.65F);
+    // ---- Blackwood Forest: the plants of the dark spruce woods and their lakes ----
+    public static final DeferredBlock<Block> PORCINI = NTFlora.cross("porcini", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> WINTERGREEN = NTFlora.cross("wintergreen", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> TWINFLOWER = NTFlora.cross("twinflower", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> CATTAIL = NTFlora.tall("cattail", 0.65F);
+    public static final DeferredBlock<Block> HUCKLEBERRY_BUSH = NTFlora.bush("huckleberry_bush", () -> net.candyperfumeboy.novamterram.item.NTItems.HUCKLEBERRY.get(), 0.5F);
     public static final DeferredBlock<Block> SUNDEW = NTFlora.cross("sundew", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
 
     // ==========================================
@@ -241,6 +244,7 @@ public class NTBlocks {
     public static final DeferredBlock<SlabBlock> SMOOTH_OLIVINE_SANDSTONE_SLAB = registerBlock("smooth_olivine_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_SANDSTONE_SLAB)));
     public static final DeferredBlock<SlabBlock> CUT_OLIVINE_SANDSTONE_SLAB = registerBlock("cut_olivine_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CUT_SANDSTONE_SLAB)));
     public static final DeferredBlock<Block> BLUE_PODZOL = registerBlock("blue_podzol", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.PODZOL).sound(SoundType.ROOTED_DIRT)));
+    public static final DeferredBlock<Block> RED_PODZOL = registerBlock("red_podzol", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.PODZOL).sound(SoundType.ROOTED_DIRT)));
     public static final DeferredBlock<Block> WHITE_SAND = sand("white_sand", 0xFFFFFF);
 
     public static final DeferredBlock<Block> WHITE_SANDSTONE = stoneBlock("white_sandstone", Blocks.SANDSTONE);
@@ -317,8 +321,12 @@ public class NTBlocks {
     public static final NTWoodSet LARCH = new NTWoodSet("larch", NTWoodTypes.LARCH_SET, NTWoodTypes.LARCH,
             NTTreeGrowers.LARCH, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS, null);
 
+    /** Red spruce: the dark conifer of the Blackwood Forest, with deep red-brown wood. */
+    public static final NTWoodSet RED_SPRUCE = new NTWoodSet("red_spruce", NTWoodTypes.RED_SPRUCE_SET, NTWoodTypes.RED_SPRUCE,
+            NTTreeGrowers.RED_SPRUCE, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS, null);
+
     /** Loop over this to do something for every wood (models, tags, recipes, creative tab...). */
-    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH);
+    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE);
 
     /** Vanilla woods that get a bird feeder (the mod's own woods are added from WOOD_SETS). */
     public static final List<String> VANILLA_FEEDER_WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia",

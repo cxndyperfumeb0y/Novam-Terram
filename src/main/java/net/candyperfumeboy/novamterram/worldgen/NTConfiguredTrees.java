@@ -333,6 +333,18 @@ final class NTConfiguredTrees {
                 hand(NTBlocks.LARCH.log.get(), NTBlocks.LARCH.leaves.get(), 13, 3.4F, 0F));
         register(context, BOG_SNAG_KEY, NTFeatures.BOG_SNAG.get(),
                 hand(NTBlocks.LARCH.log.get(), NTBlocks.LARCH.leaves.get(), 5, 1.6F, 0F));
+        // Blackwood Forest: dark red spruces, the giant red spruce on a 2x2 trunk, black pines and dead snags (see BlackwoodTree)
+        register(context, RED_SPRUCE_TREE_KEY, NTFeatures.RED_SPRUCE_TREE.get(),
+                hand(NTBlocks.RED_SPRUCE.log.get(), NTBlocks.RED_SPRUCE.leaves.get(), 15, 3.2F, 0F));
+        register(context, GREAT_RED_SPRUCE_KEY, NTFeatures.GREAT_RED_SPRUCE.get(),
+                hand(NTBlocks.RED_SPRUCE.log.get(), NTBlocks.RED_SPRUCE.leaves.get(), 28, 6.0F, 0F));
+        register(context, BLACK_PINE_KEY, NTFeatures.BLACK_PINE.get(),
+                hand(NTBlocks.RED_SPRUCE.log.get(), NTBlocks.RED_SPRUCE.leaves.get(), 17, 2.8F, 0F));
+        // a tiny shrub: dark oak stem under a small tuft of red maple leaves, on a patch of red podzol
+        register(context, RED_SHRUB_KEY, NTFeatures.RED_SHRUB.get(),
+                hand(Blocks.DARK_OAK_LOG, NTBlocks.MAPLE.leaves.get(), 1, 1.5F, 0F));
+        register(context, BLACKWOOD_SNAG_KEY, NTFeatures.BLACKWOOD_SNAG.get(),
+                hand(NTBlocks.RED_SPRUCE.log.get(), NTBlocks.RED_SPRUCE.leaves.get(), 7, 1.6F, 0F));
         register(context, SILVERBIRCH_SHRUB_KEY, NTFeatures.RHODODENDRON_THICKET.get(),
                 hand(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, 1, 1.8F, 0F));
         register(context, WILLOW_SHRUB_KEY, NTFeatures.RHODODENDRON_THICKET.get(),

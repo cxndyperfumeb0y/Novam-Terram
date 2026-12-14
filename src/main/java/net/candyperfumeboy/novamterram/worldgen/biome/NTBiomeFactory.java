@@ -56,6 +56,7 @@ public class NTBiomeFactory {
         context.register(NTBiomes.THAW_MEADOWS,          createThawMeadows(features, carvers));
         context.register(NTBiomes.SILVERBIRCH_TAIGA,     createSilverbirchTaiga(features, carvers));
         context.register(NTBiomes.LARCH_MUSKEG,          createLarchMuskeg(features, carvers));
+        context.register(NTBiomes.BLACKWOOD_FOREST,      createBlackwoodForest(features, carvers));
     }
 
     // -------------------------------------------------------------------------
@@ -69,6 +70,13 @@ public class NTBiomeFactory {
     private static BiomeGenerationSettings.Builder baseGen(
             HolderGetter<PlacedFeature> f,
             HolderGetter<ConfiguredWorldCarver<?>> c) {
+        return baseGen(f, c, true);
+    }
+
+    /** {@code freeze} false leaves out the vanilla snow-and-ice pass, for a cold biome that places its own patchy snow and ice. */
+    private static BiomeGenerationSettings.Builder baseGen(
+            HolderGetter<PlacedFeature> f,
+            HolderGetter<ConfiguredWorldCarver<?>> c, boolean freeze) {
         BiomeGenerationSettings.Builder gen = new BiomeGenerationSettings.Builder(f, c);
         BiomeDefaultFeatures.addDefaultCarversAndLakes(gen);
         BiomeDefaultFeatures.addDefaultCrystalFormations(gen);
@@ -76,7 +84,9 @@ public class NTBiomeFactory {
         BiomeDefaultFeatures.addDefaultUndergroundVariety(gen);
         BiomeDefaultFeatures.addDefaultOres(gen);
         BiomeDefaultFeatures.addDefaultSprings(gen);
-        BiomeDefaultFeatures.addSurfaceFreezing(gen);
+        if (freeze) {
+            BiomeDefaultFeatures.addSurfaceFreezing(gen);
+        }
         return gen;
     }
 
@@ -870,6 +880,7 @@ public class NTBiomeFactory {
         // Mild enough that the snow is only left in patches (no freezing here), with a pale spring sky and fresh green grass
         return biome(climate(true, 0.2f, 0.5f),
                 colors(0x4A93D6, 0x123F73, 0xDCE6F0, 0x9CC4F0, 0x6FB47A, 0x5FA66A)
+                        .grassColorModifier(BiomeSpecialEffects.GrassColorModifier.SWAMP)   // patchy two-tone grass, like a swamp
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_MEADOW)),
                 spawns, gen);
     }
@@ -906,7 +917,7 @@ public class NTBiomeFactory {
     }
 
     private static Biome createLarchMuskeg(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers, false);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Frozen pools first, then the peat hummocks that stand out of the flat bog, then trees and plants on them
@@ -920,16 +931,59 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.MUSKEG_PLANTS_PLACED,
                 NTPlacedFeatures.MUSKEG_TEA_PLACED,
                 NTPlacedFeatures.MUSKEG_BERRIES_PLACED);
+        // A cold bog that snows: patchy snow on the ground and thin ice on part of the water, not a solid freeze
+        add(gen, Decoration.TOP_LAYER_MODIFICATION, NTPlacedFeatures.MUSKEG_SNOW_PLACED, NTPlacedFeatures.MUSKEG_ICE_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 10, 2, 5);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 6, 2, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 4, 2, 3);
 
-        // Cold and wet: peat-brown water, a low grey fog and the olive of sedge and sphagnum
+        // Cold and wet: peat-brown water, a low grey fog and the olive of sedge and moss
         return biome(climate(true, 0.0f, 0.8f),
                 colors(0x4A6B6A, 0x1A2A2A, 0xB8C4C0, 0x8FA9BE, 0x8A9A5B, 0x7C8F55)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_SWAMP)),
+                spawns, gen);
+    }
+
+    private static Biome createBlackwoodForest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        // Lakes and pools first, then boulders; then a dense wood of red spruce and black pine over a floor of mushrooms, berries and ferns
+        add(gen, Decoration.LAKES, NTPlacedFeatures.BLACKWOOD_LAKE_PLACED, NTPlacedFeatures.BLACKWOOD_POOL_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("slate"));
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.BLACKWOOD_GREAT_PLACED,
+                NTPlacedFeatures.BLACKWOOD_SPRUCE_PLACED,
+                NTPlacedFeatures.BLACKWOOD_PINE_PLACED,
+                NTPlacedFeatures.BLACKWOOD_SNAG_PLACED,
+                NTPlacedFeatures.BLACKWOOD_SHRUB_PLACED,
+                NTPlacedFeatures.BLACKWOOD_STUMP_PLACED,
+                NTPlacedFeatures.BLACKWOOD_LOG_PLACED,
+                NTPlacedFeatures.BLACKWOOD_MOSS_PLACED,
+                NTPlacedFeatures.BLACKWOOD_LAKE_REEDS_PLACED,
+                NTPlacedFeatures.BLACKWOOD_LAKE_LILIES_PLACED,
+                NTPlacedFeatures.BLACKWOOD_FLOOR_PLACED,
+                NTPlacedFeatures.BLACKWOOD_MUSHROOMS_PLACED,
+                NTPlacedFeatures.BLACKWOOD_HUCKLEBERRY_PLACED,
+                NTPlacedFeatures.BLACKWOOD_FERN_PLACED,
+                NTPlacedFeatures.BLACKWOOD_GRASS_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 6, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 6, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 8, 3, 5);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 5, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 6, 2, 4);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.COD, 12, 3, 6);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.SALMON, 8, 1, 4);
+
+        // Cool and wet, under a grey-blue sky: dark teal lake water, a low green-grey fog and the deep olive of spruce needles
+        return biome(climate(true, 0.25f, 0.85f),
+                colors(0x2F5A6B, 0x0F2A33, 0x9AA8A0, 0x7C97AE, 0x4F6B3A, 0x3F5A32)
+                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_GROVE)),
                 spawns, gen);
     }
 }

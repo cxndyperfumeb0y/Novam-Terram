@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:blackwood_snag",
+  "config": {
+    "base_height": 7,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:red_spruce_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:red_spruce_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 1.6
+  }
+}

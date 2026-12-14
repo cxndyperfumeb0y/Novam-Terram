@@ -11,6 +11,7 @@
     "fog_color": 14477040,
     "foliage_color": 6268522,
     "grass_color": 7320698,
+    "grass_color_modifier": "swamp",
     "music": {
       "max_delay": 24000,
       "min_delay": 12000,

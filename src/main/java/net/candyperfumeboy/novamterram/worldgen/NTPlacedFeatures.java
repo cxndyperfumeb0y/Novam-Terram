@@ -417,6 +417,27 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> MUSKEG_BERRIES_PLACED       = registerKey("muskeg_berries_placed");
     public static final ResourceKey<PlacedFeature> MUSKEG_GRASS_PLACED         = registerKey("muskeg_grass_placed");
 
+    // --- BLACKWOOD FOREST ---
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_SPRUCE_PLACED     = registerKey("blackwood_spruce_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_GREAT_PLACED      = registerKey("blackwood_great_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_PINE_PLACED       = registerKey("blackwood_pine_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_SNAG_PLACED       = registerKey("blackwood_snag_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_SHRUB_PLACED      = registerKey("blackwood_shrub_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_LAKE_PLACED       = registerKey("blackwood_lake_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_POOL_PLACED       = registerKey("blackwood_pool_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_LAKE_REEDS_PLACED = registerKey("blackwood_lake_reeds_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_MOSS_PLACED       = registerKey("blackwood_moss_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_STUMP_PLACED      = registerKey("blackwood_stump_placed");
+    public static final ResourceKey<PlacedFeature> MUSKEG_SNOW_PLACED          = registerKey("muskeg_snow_placed");
+    public static final ResourceKey<PlacedFeature> MUSKEG_ICE_PLACED           = registerKey("muskeg_ice_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_LAKE_LILIES_PLACED = registerKey("blackwood_lake_lilies_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_LOG_PLACED        = registerKey("blackwood_log_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_FLOOR_PLACED      = registerKey("blackwood_floor_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_MUSHROOMS_PLACED  = registerKey("blackwood_mushrooms_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_HUCKLEBERRY_PLACED = registerKey("blackwood_huckleberry_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_FERN_PLACED       = registerKey("blackwood_fern_placed");
+    public static final ResourceKey<PlacedFeature> BLACKWOOD_GRASS_PLACED      = registerKey("blackwood_grass_placed");
+
     /** Where each rock's boulders are placed, keyed by rock name. */
     public static final java.util.Map<String, ResourceKey<PlacedFeature>> ROCK_BOULDERS = new java.util.LinkedHashMap<>();
     static {

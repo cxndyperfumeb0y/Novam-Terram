@@ -208,6 +208,8 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
             odds = new int[]{30, 10, 0, 60};   // the snowy taiga's bears: dark and silver-tipped
         else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.LARCH_MUSKEG))
             odds = new int[]{45, 25, 0, 30};
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLACKWOOD_FOREST))
+            odds = new int[]{55, 20, 0, 25};   // dark bears for the dark wood
         else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.THAW_MEADOWS))
             odds = new int[]{20, 45, 25, 10};      // a few bears wander in off the taiga
         else if (biome.is(net.minecraft.world.level.biome.Biomes.SNOWY_TAIGA)) odds = new int[]{30, 10, 0, 60};

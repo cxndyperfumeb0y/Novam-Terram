@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:black_pine",
+  "config": {
+    "base_height": 17,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:red_spruce_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:red_spruce_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 2.8
+  }
+}

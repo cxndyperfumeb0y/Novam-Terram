@@ -41,6 +41,31 @@ final class NTConfiguredTerrain {
                 new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(Blocks.BIRCH_LOG.defaultBlockState()));
         register(context, FALLEN_LARCH_KEY, NTFeatures.COLD_FALLEN_LOG.get(),
                 new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(NTBlocks.LARCH.log.get().defaultBlockState()));
+        // Blackwood Forest: wide gravel-floored lakes, small mud pools, fallen red spruce and cattails on the banks
+        register(context, BLACKWOOD_LAKE_KEY, NTFeatures.SEALED_POOL.get(),
+                new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.GRAVEL.defaultBlockState(),
+                        UniformInt.of(6, 11), UniformInt.of(1, 2)));
+        register(context, BLACKWOOD_POOL_KEY, NTFeatures.SEALED_POOL.get(),
+                new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.MUD.defaultBlockState(),
+                        UniformInt.of(3, 5), UniformInt.of(1, 2)));
+        register(context, FALLEN_RED_SPRUCE_KEY, NTFeatures.COLD_FALLEN_LOG.get(),
+                new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(NTBlocks.RED_SPRUCE.log.get().defaultBlockState()));
+        register(context, SHORE_MOSS_KEY, NTFeatures.SHORE_MOSS.get(),
+                net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE);
+        register(context, HOLLOW_STUMP_KEY, NTFeatures.HOLLOW_STUMP.get(),
+                net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE);
+        // Larch Muskeg: scattered snow in patches, and thin ice on part of the water, instead of freezing everything
+        register(context, MUSKEG_SNOW_PATCH, Feature.RANDOM_PATCH,
+                new RandomPatchConfiguration(40, 6, 2,
+                        PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK,
+                                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.SNOW.defaultBlockState())))));
+        register(context, MUSKEG_ICE_PATCH, Feature.DISK,
+                new DiskConfiguration(
+                        new RuleBasedBlockStateProvider(BlockStateProvider.simple(Blocks.ICE.defaultBlockState()), List.of()),
+                        BlockPredicate.matchesBlocks(List.of(Blocks.WATER)),
+                        UniformInt.of(2, 4), 1));
+        register(context, SHORE_REEDS_KEY, NTFeatures.SHORE_REEDS.get(),
+                net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE);
         register(context, BOG_HUMMOCK_KEY, NTFeatures.BOG_HUMMOCK.get(),
                 net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE);
         register(context, THAW_SNOW_KEY, NTFeatures.THAW_SNOW.get(),

@@ -97,6 +97,22 @@
       },
       "trigger": "minecraft:location"
     },
+    "blackwood_forest": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:blackwood_forest"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "blue_grove": {
       "conditions": {
         "player": [
@@ -452,6 +468,9 @@
     ],
     [
       "larch_muskeg"
+    ],
+    [
+      "blackwood_forest"
     ]
   ],
   "rewards": {

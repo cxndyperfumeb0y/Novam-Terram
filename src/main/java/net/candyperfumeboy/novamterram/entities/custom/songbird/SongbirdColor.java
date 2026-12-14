@@ -100,6 +100,7 @@ public enum SongbirdColor {
         if (biome.is(NTBiomes.ANDEAN_HILLS)) return pick(random, BLUE, GOLDFINCH, GREEN, SPARROW);
         if (biome.is(NTBiomes.THAW_MEADOWS)) return pick(random, ROBIN, SPARROW, GOLDFINCH, BLUE, WHITE);
         if (biome.is(NTBiomes.SILVERBIRCH_TAIGA)) return pick(random, CHICKADEE, CHICKADEE, WHITE, CARDINAL, BLUE);
+        if (biome.is(NTBiomes.BLACKWOOD_FOREST)) return pick(random, CHICKADEE, CHICKADEE, ROBIN, SPARROW, BLUE);
         if (biome.is(NTBiomes.LARCH_MUSKEG)) return pick(random, SPARROW, CHICKADEE, ROBIN, WHITE);
         if (biome.is(NTBiomes.COASTAL_CHAPARRAL)) return pick(random, BLUE, SPARROW, GOLDFINCH);
 

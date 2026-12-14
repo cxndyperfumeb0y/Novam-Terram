@@ -111,6 +111,17 @@ final class NTPlacedTrees {
         // Larch Muskeg: lacy larches well apart, with drowned snags between them and low willow-free open bog
         register(context, LARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.LARCH_TREE_KEY),
                 spacedDryGround(NoiseBasedCountPlacement.of(3, 90.0D, 0.0D)));   // loose stands and open bog
+        // Blackwood Forest: a dense stand of red spruce with black pines among them, the odd giant, and dead snags
+        register(context, BLACKWOOD_SPRUCE_PLACED, configured.getOrThrow(NTConfiguredFeatures.RED_SPRUCE_TREE_KEY),
+                spacedDryGround(NoiseBasedCountPlacement.of(7, 120.0D, 0.3D)));   // fuller stands with the odd glade
+        register(context, BLACKWOOD_GREAT_PLACED, configured.getOrThrow(NTConfiguredFeatures.GREAT_RED_SPRUCE_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
+        register(context, BLACKWOOD_PINE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACK_PINE_KEY),
+                spacedDryGround(CountPlacement.of(1)));
+        register(context, BLACKWOOD_SNAG_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACKWOOD_SNAG_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
+        register(context, BLACKWOOD_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.RED_SHRUB_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
         register(context, BOG_SNAG_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOG_SNAG_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
         // Silverbirch Taiga: low birch thickets and saplings between the trees

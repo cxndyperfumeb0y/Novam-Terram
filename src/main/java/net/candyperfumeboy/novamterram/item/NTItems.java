@@ -84,6 +84,8 @@ public class NTItems {
     public static final DeferredItem<Item> SPRUCE_CONE = ITEMS.register("spruce_cone", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> BLUEBERRY = ITEMS.register("blueberry",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
+    public static final DeferredItem<Item> HUCKLEBERRY = ITEMS.register("huckleberry",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
 
     // --- SAFFRON GROVE ---
     public static final DeferredItem<Item> SAFFRON_THREADS = ITEMS.register("saffron_threads",

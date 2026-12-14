@@ -29,6 +29,10 @@
       "required": false
     },
     {
+      "id": "novamterram:blackwood_forest",
+      "required": false
+    },
+    {
       "id": "novamterram:larch_muskeg",
       "required": false
     }

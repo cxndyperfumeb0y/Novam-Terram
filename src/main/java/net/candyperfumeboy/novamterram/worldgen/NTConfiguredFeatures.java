@@ -176,6 +176,24 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_FLOWERS_KEY     = registerKey("silverbirch_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_SNOWBELLS_KEY   = registerKey("silverbirch_snowbells");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BUNCHBERRY_PATCH            = registerKey("bunchberry_patch");
+
+    // --- BLACKWOOD FOREST ---
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RED_SPRUCE_TREE_KEY         = registerKey("red_spruce_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GREAT_RED_SPRUCE_KEY        = registerKey("great_red_spruce");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLACK_PINE_KEY              = registerKey("black_pine");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLACKWOOD_SNAG_KEY          = registerKey("blackwood_snag");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RED_SHRUB_KEY               = registerKey("red_shrub");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLACKWOOD_LAKE_KEY          = registerKey("blackwood_lake");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLACKWOOD_POOL_KEY          = registerKey("blackwood_pool");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_RED_SPRUCE_KEY       = registerKey("fallen_red_spruce");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHORE_REEDS_KEY             = registerKey("shore_reeds");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHORE_MOSS_KEY              = registerKey("shore_moss");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HOLLOW_STUMP_KEY            = registerKey("hollow_stump");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MUSKEG_SNOW_PATCH           = registerKey("muskeg_snow_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MUSKEG_ICE_PATCH            = registerKey("muskeg_ice_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLACKWOOD_FLOOR_KEY         = registerKey("blackwood_floor");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLACKWOOD_MUSHROOMS_KEY     = registerKey("blackwood_mushrooms");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HUCKLEBERRY_PATCH           = registerKey("huckleberry_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> LINGONBERRY_PATCH           = registerKey("lingonberry_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> COVE_WILDFLOWER_PATCH       = registerKey("cove_wildflower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_TREES_SELECTOR        = registerKey("royal_trees_selector");

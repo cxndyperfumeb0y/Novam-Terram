@@ -547,10 +547,22 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         var thaw = NTBiomes.THAW_MEADOWS.location();
         var birch = NTBiomes.SILVERBIRCH_TAIGA.location();
         var muskeg = NTBiomes.LARCH_MUSKEG.location();
+        var blackwood = NTBiomes.BLACKWOOD_FOREST.location();
 
         this.tag(BiomeTags.IS_OVERWORLD).addOptional(thaw).addOptional(birch).addOptional(muskeg);
         this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(thaw).addOptional(birch).addOptional(muskeg);
         this.tag(Tags.Biomes.IS_SNOWY).addOptional(birch).addOptional(muskeg);
+        this.tag(BiomeTags.IS_OVERWORLD).addOptional(blackwood);
+        this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(blackwood);
+        this.tag(Tags.Biomes.IS_WET_OVERWORLD).addOptional(blackwood);
+        this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD).addOptional(blackwood);
+        this.tag(BiomeTags.IS_TAIGA).addOptional(blackwood);
+        this.tag(BiomeTags.IS_FOREST).addOptional(blackwood);
+        this.tag(Tags.Biomes.IS_CONIFEROUS_TREE).addOptional(blackwood);
+        this.tag(BiomeTags.HAS_MINESHAFT).addOptional(blackwood);
+        this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(blackwood);
+        this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).addOptional(blackwood);
+        this.tag(NTBiomeTags.HAS_SLATE).addOptional(blackwood);
         this.tag(BiomeTags.IS_TAIGA).addOptional(birch);
         this.tag(BiomeTags.IS_FOREST).addOptional(birch);
         this.tag(Tags.Biomes.IS_CONIFEROUS_TREE).addOptional(muskeg);

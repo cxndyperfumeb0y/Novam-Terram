@@ -2,21 +2,16 @@ package net.candyperfumeboy.novamterram.worldgen.biome.features;
 
 import com.mojang.serialization.Codec;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
-import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
  * Ground shapes of the Silverbirch Taiga: fallen logs lying in the snow. (The silver birches themselves are

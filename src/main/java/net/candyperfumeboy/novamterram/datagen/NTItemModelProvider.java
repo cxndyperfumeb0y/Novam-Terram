@@ -52,6 +52,7 @@ public class NTItemModelProvider extends ItemModelProvider {
 
         basicItem(NTItems.POMEGRANATE.get());
         basicItem(NTItems.BLUEBERRY.get());
+        basicItem(NTItems.HUCKLEBERRY.get());
         basicItem(NTItems.SPRUCE_CONE.get());
         basicBlockItem(NTBlocks.HANGING_BLUE_LICHEN);
         basicBlockItem(NTBlocks.GLOWCAP);
@@ -103,6 +104,7 @@ public class NTItemModelProvider extends ItemModelProvider {
 
         simpleBlockItemModel(NTBlocks.OLIVE_LEAVES);
         podzolItem(NTBlocks.BLUE_PODZOL);
+        podzolItem(NTBlocks.RED_PODZOL);
 
     }
 
@@ -120,10 +122,8 @@ public class NTItemModelProvider extends ItemModelProvider {
         }
     }
 
-    public void irisItem(DeferredBlock<Block> block) { String name = block.getId().getPath(); withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("item/" + name)); }
     public void basicBlockItem(DeferredBlock<Block> block) { String name = block.getId().getPath(); withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name)); }
     private ItemModelBuilder saplingItemModel(String name) { return withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name)); }
-    private ItemModelBuilder saplingItem(DeferredBlock<Block> item) { return saplingItemModel(item.getId().getPath()); }
     public void buttonItem(String name, String baseBlockName) { this.withExistingParent(name, mcLoc("block/button_inventory")).texture("texture", modLoc("block/" + baseBlockName)); }
     public void buttonItem(DeferredBlock<?> block, DeferredBlock<Block> baseBlock) { buttonItem(block.getId().getPath(), baseBlock.getId().getPath()); }
     public void fenceItem(String name, String baseBlockName) { this.withExistingParent(name, mcLoc("block/fence_inventory")).texture("texture", modLoc("block/" + baseBlockName)); }

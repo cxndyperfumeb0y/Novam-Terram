@@ -47,7 +47,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
 
         // --- SHOVEL MINEABLE ---
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
-                .add(NTBlocks.OLIVINE_SAND.get(), NTBlocks.BLUE_PODZOL.get(),
+                .add(NTBlocks.OLIVINE_SAND.get(), NTBlocks.BLUE_PODZOL.get(), NTBlocks.RED_PODZOL.get(),
                         NTBlocks.SAFFRON_MOSS.get(), NTBlocks.AMBER_SAND.get(),
                         NTBlocks.WHITE_SAND.get());
 
@@ -116,7 +116,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         // --- SAND & DIRT ---
         tag(BlockTags.SAND).add(NTBlocks.OLIVINE_SAND.get(), NTBlocks.AMBER_SAND.get(), NTBlocks.WHITE_SAND.get());
         tag(BlockTags.CAMEL_SAND_STEP_SOUND_BLOCKS).add(NTBlocks.OLIVINE_SAND.get(), NTBlocks.AMBER_SAND.get(), NTBlocks.WHITE_SAND.get());
-        tag(BlockTags.DIRT).add(NTBlocks.BLUE_PODZOL.get(), NTBlocks.SAFFRON_MOSS.get(), NTBlocks.BLUE_MOSS_BLOCK.get());
+        tag(BlockTags.DIRT).add(NTBlocks.BLUE_PODZOL.get(), NTBlocks.RED_PODZOL.get(), NTBlocks.SAFFRON_MOSS.get(), NTBlocks.BLUE_MOSS_BLOCK.get());
 
         // --- INFRASTRUCTURE ---
         tag(BlockTags.WALLS).add(NTBlocks.OLIVINE_SANDSTONE_WALL.get(), NTBlocks.AMBER_SANDSTONE_WALL.get(), NTBlocks.WHITE_SANDSTONE_WALL.get());
@@ -126,7 +126,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         // --- FLORA ---
         tag(BlockTags.MINEABLE_WITH_HOE).add(NTBlocks.BLUE_MOSS_BLOCK.get(), NTBlocks.WILLOW_LEAVES.get());
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(NTBlocks.PEAT.get());
-        // Peat and sphagnum count as soil, so saplings, flowers and trees can stand on them
+        // Peat counts as soil, so saplings, flowers and trees can stand on them
         tag(BlockTags.DIRT).add(NTBlocks.PEAT.get());
         tag(BlockTags.LEAVES).add(NTBlocks.WILLOW_LEAVES.get());
         for (NTFlora.Plant plant : NTFlora.all()) {

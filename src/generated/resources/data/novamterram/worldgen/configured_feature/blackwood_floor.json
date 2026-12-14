@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "novamterram:twinflower"
+                },
+                "weight": 4
+              },
+              {
+                "data": {
+                  "Name": "novamterram:wintergreen"
+                },
+                "weight": 5
+              },
+              {
+                "data": {
+                  "Name": "novamterram:lingonberry"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "novamterram:bunchberry"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "minecraft:fern"
+                },
+                "weight": 3
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        }
+      ]
+    },
+    "tries": 40,
+    "xz_spread": 6,
+    "y_spread": 2
+  }
+}

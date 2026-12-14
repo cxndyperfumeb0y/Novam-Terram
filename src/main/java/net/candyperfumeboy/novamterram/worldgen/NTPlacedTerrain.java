@@ -32,13 +32,30 @@ final class NTPlacedTerrain {
         // Silverbirch Taiga: fallen white birch logs
         register(context, SILVERBIRCH_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FALLEN_SILVERBIRCH_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(2)));
-        // Larch Muskeg: frozen pools, peat and sphagnum hummocks, and fallen larch
+        // Larch Muskeg: frozen pools, peat hummocks, and fallen larch
         register(context, MUSKEG_TARN_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOREAL_TARN),
                 onGround(RarityFilter.onAverageOnceEvery(3)));
         register(context, MUSKEG_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.MUSKEG_POOL_KEY),
                 onSurface(RarityFilter.onAverageOnceEvery(2)));
         register(context, MUSKEG_HUMMOCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOG_HUMMOCK_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(2)));
+        // Blackwood Forest: wide lakes, small pools, cattails on the banks and fallen red spruce
+        register(context, BLACKWOOD_LAKE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACKWOOD_LAKE_KEY),
+                onGround(CountPlacement.of(2)));
+        register(context, BLACKWOOD_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACKWOOD_POOL_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, BLACKWOOD_LAKE_REEDS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SHORE_REEDS_KEY),
+                onGround(CountPlacement.of(6)));
+        register(context, BLACKWOOD_MOSS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SHORE_MOSS_KEY),
+                onGround(CountPlacement.of(6)));
+        register(context, BLACKWOOD_STUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.HOLLOW_STUMP_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(5)));
+        register(context, MUSKEG_SNOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.MUSKEG_SNOW_PATCH),
+                onGround(CountPlacement.of(4)));
+        register(context, MUSKEG_ICE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MUSKEG_ICE_PATCH),
+                List.of(CountPlacement.of(3), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
+        register(context, BLACKWOOD_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FALLEN_RED_SPRUCE_KEY),
+                onGround(CountPlacement.of(1)));
         register(context, MUSKEG_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FALLEN_LARCH_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(3)));
 

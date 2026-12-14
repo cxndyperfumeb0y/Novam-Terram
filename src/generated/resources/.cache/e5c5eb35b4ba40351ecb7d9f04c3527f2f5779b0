@@ -1,6 +1,6 @@
-// 1.21.1	2026-12-11T18:57:49.4410483	Advancements
+// 1.21.1	2026-12-11T22:36:14.3240757	Advancements
 8e3731ed1e56c1ea77e1cfe11fc2a6ee59f25394 data/novamterram/advancement/all_gems.json
-53276ca3eab6a20e449d8991f219c8ee210ca6e2 data/novamterram/advancement/explorer.json
+fbf3e00c3f361e7296324924aca1da5db621d68b data/novamterram/advancement/explorer.json
 92c27ad03c16e097ec58945546d0732f2b3f6bfe data/novamterram/advancement/first_gem.json
 a119cb4aa5b20c6210e450f51c15227355bbd1eb data/novamterram/advancement/geologist.json
 1dfeca3cbdb3f2a2e840c59d0d067856548e1e76 data/novamterram/advancement/petrified_cactus.json
@@ -12,6 +12,7 @@ fbb70ff73abf61774fec77de81c68e8029b26d62 data/novamterram/advancement/visit_adir
 d3d6e76ae60a39eee431e6f43b190e31baaedcb6 data/novamterram/advancement/visit_andean_hills.json
 1f1051f87a46b0e5933ec7ce425267cfe914b216 data/novamterram/advancement/visit_appalachian_highlands.json
 f377f47cf8336f5e76b0ef5e21b1be02d9689851 data/novamterram/advancement/visit_autumnal_taiga.json
+e1275d6c723dc8688604f9e288cb9da69d013dd9 data/novamterram/advancement/visit_blackwood_forest.json
 0c8eb97bf8c3a63b227b153d66bc5eac860cfbe1 data/novamterram/advancement/visit_bluebell_woods.json
 72df097cb7aea5899d0e94ac23f30a099d1362b1 data/novamterram/advancement/visit_blue_grove.json
 e0d4b05a418d1d9270f780d33f4baca9a0525d79 data/novamterram/advancement/visit_caldera_grotto.json

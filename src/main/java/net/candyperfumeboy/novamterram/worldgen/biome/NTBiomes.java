@@ -47,6 +47,7 @@ public class NTBiomes {
         public static final ResourceKey<Biome> THAW_MEADOWS = registerKey("thaw_meadows");
         public static final ResourceKey<Biome> SILVERBIRCH_TAIGA = registerKey("silverbirch_taiga");
         public static final ResourceKey<Biome> LARCH_MUSKEG = registerKey("larch_muskeg");
+        public static final ResourceKey<Biome> BLACKWOOD_FOREST = registerKey("blackwood_forest");
 
         // Helper method to create keys
         private static ResourceKey<Biome> registerKey(String name) {

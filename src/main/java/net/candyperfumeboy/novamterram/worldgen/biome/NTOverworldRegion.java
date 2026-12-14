@@ -35,6 +35,7 @@ public class NTOverworldRegion extends Region {
                 Config.ENABLE_AMBER_SANDS.get(), Config.ENABLE_CYPRESS_FEN.get(), Config.ENABLE_FUNGAL_REACH.get(), Config.ENABLE_GALLERY_FOREST.get());
         net.candyperfumeboy.novamterram.NovamTerram.LOGGER.info("Novam Terram cold biome switches: thawMeadows={} silverbirch={} larchMuskeg={}",
                 Config.ENABLE_THAW_MEADOWS.get(), Config.ENABLE_SILVERBIRCH_TAIGA.get(), Config.ENABLE_LARCH_MUSKEG.get());
+        net.candyperfumeboy.novamterram.NovamTerram.LOGGER.info("Novam Terram blackwood switch: blackwood={}", Config.ENABLE_BLACKWOOD_FOREST.get());
         NTSlotRules slots = new NTSlotRules();
 
         // ---- Uncommon and shape-specific first (earlier rules win) ----
@@ -112,10 +113,15 @@ public class NTOverworldRegion extends Region {
         // country and is bordered by snowy biomes. It comes first (earlier rules win), so the Silverbirch Taiga below
         // gets the rest of the snowy taiga.
         slots.give(NTBiomes.LARCH_MUSKEG, Config.ENABLE_LARCH_MUSKEG::get, Biomes.SNOWY_TAIGA)
-                .erosion(0.45F, 1.0F);
+                .continentalness(-0.11F, 0.45F)   // low, near-coast ground: never the high inland country
+                .erosion(0.55F, 1.0F);            // and only the flattest of it
         // About two thirds of the rest of the snowy taiga; the remainder stays vanilla so the two can meet
         slots.give(NTBiomes.SILVERBIRCH_TAIGA, Config.ENABLE_SILVERBIRCH_TAIGA::get, Biomes.SNOWY_TAIGA)
                 .weirdness(-1.0F, 0.3F);
+        // The Blackwood Forest takes the flatter, calmer side of the ordinary taiga (lakes need level ground); the rest stays vanilla
+        slots.give(NTBiomes.BLACKWOOD_FOREST, Config.ENABLE_BLACKWOOD_FOREST::get, Biomes.TAIGA)
+                .erosion(0.1F, 1.0F)
+                .weirdness(-1.0F, 0.2F);
         // Snowy plains inland, on the plain (negative weirdness) side only: ice spikes and the coast stay vanilla
         slots.give(NTBiomes.THAW_MEADOWS, Config.ENABLE_THAW_MEADOWS::get, Biomes.SNOWY_PLAINS)
                 .continentalness(0.03F, 1.0F)

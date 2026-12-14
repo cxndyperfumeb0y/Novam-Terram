@@ -72,6 +72,9 @@
     "novamterram:cardinal_flower": {
       "chance": 0.65
     },
+    "novamterram:cattail": {
+      "chance": 0.65
+    },
     "novamterram:chanterelle": {
       "chance": 0.65
     },
@@ -134,6 +137,12 @@
     },
     "novamterram:hickory_sapling": {
       "chance": 0.3
+    },
+    "novamterram:huckleberry": {
+      "chance": 0.3
+    },
+    "novamterram:huckleberry_bush": {
+      "chance": 0.5
     },
     "novamterram:iris": {
       "chance": 0.65
@@ -219,6 +228,9 @@
     "novamterram:pomegranate_shrub": {
       "chance": 0.5
     },
+    "novamterram:porcini": {
+      "chance": 0.65
+    },
     "novamterram:purple_bluebell": {
       "chance": 0.65
     },
@@ -250,6 +262,12 @@
       "chance": 0.3
     },
     "novamterram:red_myrtle_sapling": {
+      "chance": 0.3
+    },
+    "novamterram:red_spruce_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:red_spruce_sapling": {
       "chance": 0.3
     },
     "novamterram:rhododendron_leaves": {
@@ -291,6 +309,9 @@
     "novamterram:trillium": {
       "chance": 0.65
     },
+    "novamterram:twinflower": {
+      "chance": 0.65
+    },
     "novamterram:violet_crocus": {
       "chance": 0.65
     },
@@ -320,6 +341,9 @@
     },
     "novamterram:willow_leaves": {
       "chance": 0.3
+    },
+    "novamterram:wintergreen": {
+      "chance": 0.65
     },
     "novamterram:wisteria_leaves": {
       "chance": 0.3

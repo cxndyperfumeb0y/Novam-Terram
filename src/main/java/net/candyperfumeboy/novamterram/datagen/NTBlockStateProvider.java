@@ -158,6 +158,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
 
         // --- SPECIALS & FLOWERS ---
         podzolVariant(NTBlocks.BLUE_PODZOL.get(), "blue_podzol");
+        podzolVariant(NTBlocks.RED_PODZOL.get(), "red_podzol");
 
         floraStates();
         saffronCrocus(NTBlocks.SAFFRON_CROCUS.get());

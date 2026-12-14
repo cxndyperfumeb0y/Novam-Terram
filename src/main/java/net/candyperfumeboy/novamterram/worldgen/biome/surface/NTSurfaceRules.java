@@ -62,6 +62,7 @@ public class NTSurfaceRules {
     private static final RuleSource AMBER_SAND       = block(NTBlocks.AMBER_SAND.get());
     private static final RuleSource AMBER_SANDSTONE  = block(NTBlocks.AMBER_SANDSTONE.get());
     private static final RuleSource BLUE_PODZOL      = block(NTBlocks.BLUE_PODZOL.get());
+    private static final RuleSource RED_PODZOL       = block(NTBlocks.RED_PODZOL.get());
     private static final RuleSource WHITE_SAND       = block(NTBlocks.WHITE_SAND.get());
     private static final RuleSource PEAT             = block(NTBlocks.PEAT.get());
 
@@ -195,6 +196,7 @@ public class NTSurfaceRules {
                 // soapstone over slate under the silver birches; shale over slate under the bog; chalk and limestone under the meltwater meadows
                 forBiome(NTBiomes.SILVERBIRCH_TAIGA, when(aboveDeepslate, when(blotch, graded(NTBlocks.SOAPSTONE, NTBlocks.SLATE, "nt_silverbirch_slate", 28, 36)))),
                 forBiome(NTBiomes.LARCH_MUSKEG,   when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_muskeg_slate", 24, 32))),
+                forBiome(NTBiomes.BLACKWOOD_FOREST, when(aboveDeepslate, when(blotch, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_blackwood_gneiss", 16, 24)))),
                 forBiome(NTBiomes.THAW_MEADOWS,   when(aboveDeepslate, when(blotch, graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_thaw_limestone", 40, 48)))),
                 // serpentinite: green highland rock
                 forBiome(NTBiomes.CLOUD_FOREST,   when(aboveDeepslate, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_cloud_soapstone", 20, 28))),
@@ -348,6 +350,7 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.THAW_MEADOWS, thawMeadows()),
                 forBiome(NTBiomes.SILVERBIRCH_TAIGA, silverbirchTaiga()),
                 forBiome(NTBiomes.LARCH_MUSKEG, larchMuskeg()),
+                forBiome(NTBiomes.BLACKWOOD_FOREST, blackwoodForest()),
 
                 forBiome(Biomes.RIVER,           riverBed()),
 
@@ -409,6 +412,7 @@ public class NTSurfaceRules {
                                         forBiome(NTBiomes.COASTAL_CHAPARRAL, rock(NTBlocks.RHYOLITE)),
                                         forBiome(NTBiomes.SILVERBIRCH_TAIGA, rock(NTBlocks.SOAPSTONE)),
                                         forBiome(NTBiomes.LARCH_MUSKEG, rock(NTBlocks.SHALE)),
+                                        forBiome(NTBiomes.BLACKWOOD_FOREST, sequence(when(noise(Noises.GRAVEL, 0.25), rock(NTBlocks.SLATE)), ANDESITE)),
                                         forBiome(NTBiomes.THAW_MEADOWS, rock(NTBlocks.CHALK)),
                                         // Every other Novam Terram biome. (This used to be a bare STONE, which also
                                         // turned steep ground in vanilla biomes to stone.)
@@ -440,11 +444,10 @@ public class NTSurfaceRules {
                         DIRT));
     }
 
-    // ---- Thaw Meadows: fresh turf, dark wet soil and moss where the snow has only just gone ----
+    // ---- Thaw Meadows: fresh turf, bare trampled ground and washes of meltwater gravel ----
     private static RuleSource thawMeadows() {
         return landSurface(sequence(
                 when(noise(Noises.SURFACE, 0.6), COARSE_DIRT),               // bare, trampled ground
-                when(noise(Noises.PATCH, 0.45, 0.7), MOSS_BLOCK),            // moss in the damp hollows
                 when(noise(Noises.GRAVEL, 0.55), GRAVEL),                    // washes of gravel left by the meltwater
                 GRASS), DIRT);
     }
@@ -458,7 +461,7 @@ public class NTSurfaceRules {
                 GRASS), DIRT);
     }
 
-    // ---- Larch Muskeg: clay and cold mud at the water; grass and dirt with patches of peat and sphagnum ----
+    // ---- Larch Muskeg: clay and cold mud at the water; grass and dirt with patches of peat ----
     private static RuleSource larchMuskeg() {
         return landSurface(sequence(
                 onShore(sequence(
@@ -467,6 +470,18 @@ public class NTSurfaceRules {
                 when(noise(Noises.PATCH, 0.62), PEAT),          // peat only in small bare patches
                 when(noise(Noises.SURFACE, 0.6), MOSS_BLOCK),   // moss in rarer ones
                 when(noise(Noises.GRAVEL, 0.5), COARSE_DIRT),
+                GRASS), DIRT);
+    }
+
+    // ---- Blackwood Forest: needle-litter podzol with occasional patches of red podzol and coarse dirt ----
+    private static RuleSource blackwoodForest() {
+        return landSurface(sequence(
+                onShore(sequence(
+                        when(noise(Noises.PATCH, 0.4), MUD),
+                        GRAVEL)),
+                when(noise(Noises.PATCH, 0.55), RED_PODZOL),     // red podzol only now and then
+                when(noise(Noises.SURFACE, 0.2), PODZOL),
+                when(noise(Noises.GRAVEL, 0.55), COARSE_DIRT),
                 GRASS), DIRT);
     }
 
@@ -732,14 +747,6 @@ public class NTSurfaceRules {
                 GRASS), DIRT);
     }
 
-    // ---- Black Forest: dark, poor soil -------------------------------------------------------
-    private static RuleSource blackForest() {
-        return landSurface(sequence(
-                when(noise(Noises.PATCH,   0.35), PODZOL),
-                when(noise(Noises.SURFACE, 0.45), COARSE_DIRT),
-                GRASS), DIRT);
-    }
-
     // ---- Cloud Forest: mossy and wet low down, bare earth and stone on the upper slopes -------
     private static RuleSource cloudForest() {
         return landSurface(sequence(
@@ -795,20 +802,6 @@ public class NTSurfaceRules {
         return landSurface(sequence(
                 onShore(when(noise(Noises.SWAMP, 0.0), MUD)),
                 when(noise(Noises.PATCH, 0.35), ROOTED_DIRT),
-                GRASS), DIRT);
-    }
-
-    // ---- Cedar Slopes: forest soil low down, gravel and bare rock higher up ------------------
-    private static RuleSource cedarSlopes() {
-        return landSurface(sequence(
-                when(atOrAbove(155), sequence(
-                        when(noise(Noises.SURFACE, -0.2), STONE),
-                        GRAVEL)),
-                when(atOrAbove(130), sequence(
-                        when(noise(Noises.PATCH,   0.1), GRAVEL),
-                        when(noise(Noises.SURFACE, 0.2), COARSE_DIRT),
-                        GRASS)),
-                when(noise(Noises.SURFACE, 0.4), PODZOL),
                 GRASS), DIRT);
     }
 

@@ -20,12 +20,12 @@ public class Config {
     // Mediterranean & Coastal
     public static final ModConfigSpec.BooleanValue ENABLE_AEGEAN = toggle("biomes.enable_aegean_coast", "Should the Aegean Coast biome generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_MAQUIS = toggle("biomes.enable_maquis", "Should the Maquis Shrubland biome generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_MAQUIS = toggle("biomes.enable_maquis", "Should the Maquis biome generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_COASTAL_CHAPARRAL = toggle("biomes.enable_coastal_chaparral", "Should the arid Coastal Chaparral generate?", true);
 
     // Forests & Woods
-    public static final ModConfigSpec.BooleanValue ENABLE_BLUE_GROVE = toggle("biomes.enable_blue_grove", "Should the Blue Grove biome generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_BLUE_GROVE = toggle("biomes.enable_blue_grove", "Should the Blue Taiga Grove generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_ROYAL_FOREST = toggle("biomes.enable_royal_forest", "Should the rare, flowering Royal Forest (Paulownia trees) generate?", true);
 
@@ -42,7 +42,7 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_CLOUD_FOREST = toggle("biomes.enable_cloud_forest", "Should the misty Cloud Forest (Andean variant) generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_HEATH = toggle("biomes.enable_heath", "Should the Heath biome generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_HEATH = toggle("biomes.enable_heath", "Should the Highland Heath generate?", true);
 
     // Taigas & Cold Biomes
     public static final ModConfigSpec.BooleanValue ENABLE_AUTUMNAL_TAIGA = toggle("biomes.enable_autumnal_taiga", "Should the Autumnal Taiga (Orange/Yellow Pines) generate?", true);
@@ -53,6 +53,8 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_LARCH_MUSKEG = toggle("biomes.enable_larch_muskeg", "Should the Larch Muskeg (a cold peat bog of gold larches) generate?", true);
 
+    public static final ModConfigSpec.BooleanValue ENABLE_BLACKWOOD_FOREST = toggle("biomes.enable_blackwood_forest", "Should the Blackwood Forest (a dark red spruce and black pine wood full of lakes, mushrooms and berries) generate?", true);
+
     // Wetlands & Rivers
     public static final ModConfigSpec.BooleanValue ENABLE_MIRROR_MIRE = toggle("biomes.enable_mirror_mire", "Should the Mirror Mire generate as a rare heart within Blue Groves?", true);
 
@@ -61,7 +63,7 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_GALLERY_FOREST = toggle("biomes.enable_gallery_forest", "Should the narrow Gallery Forest generate along rivers?", true);
 
     // Exotic & Tropical
-    public static final ModConfigSpec.BooleanValue ENABLE_RAINFOREST = toggle("biomes.enable_rainforest", "Should the Rainforest biome generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_RAINFOREST = toggle("biomes.enable_rainforest", "Should the Emerald Rainforest generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_SAFFRON_GROVE = toggle("biomes.enable_saffron_grove", "Should the humid, orange-hazed Saffron Grove generate?", true);
 

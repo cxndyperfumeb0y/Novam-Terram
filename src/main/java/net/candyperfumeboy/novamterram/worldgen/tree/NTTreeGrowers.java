@@ -53,6 +53,9 @@ public final class NTTreeGrowers {
 
     /** Larch grows the lacy cone; silverbirch saplings grow the weeping form (the others are placed by the world, not planted). */
     public static final TreeGrower LARCH = single("larch", NTConfiguredFeatures.LARCH_TREE_KEY);
+    /** Red spruce: the dark Blackwood spruce from one sapling, the giant from four. */
+    public static final TreeGrower RED_SPRUCE = withMega("red_spruce",
+            NTConfiguredFeatures.GREAT_RED_SPRUCE_KEY, NTConfiguredFeatures.RED_SPRUCE_TREE_KEY);
     public static final TreeGrower SILVERBIRCH = single("silverbirch", NTConfiguredFeatures.SILVERBIRCH_WEEPING_KEY);
 
     private static TreeGrower single(String name, ResourceKey<ConfiguredFeature<?, ?>> tree) {

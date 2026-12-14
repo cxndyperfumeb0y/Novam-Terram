@@ -72,6 +72,22 @@ public class NTFeatures {
             FEATURES.register("bog_snag", () -> new LarchTree(HandTreeConfiguration.CODEC, LarchTree.Kind.SNAG));
     public static final DeferredHolder<Feature<?>, LarchMuskeg.Hummock> BOG_HUMMOCK =
             FEATURES.register("bog_hummock", () -> new LarchMuskeg.Hummock(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, BlackwoodTree> RED_SPRUCE_TREE =
+            FEATURES.register("red_spruce_tree", () -> new BlackwoodTree(HandTreeConfiguration.CODEC, BlackwoodTree.Kind.RED_SPRUCE));
+    public static final DeferredHolder<Feature<?>, BlackwoodTree> GREAT_RED_SPRUCE =
+            FEATURES.register("great_red_spruce", () -> new BlackwoodTree(HandTreeConfiguration.CODEC, BlackwoodTree.Kind.GREAT));
+    public static final DeferredHolder<Feature<?>, BlackwoodTree> BLACK_PINE =
+            FEATURES.register("black_pine", () -> new BlackwoodTree(HandTreeConfiguration.CODEC, BlackwoodTree.Kind.PINE));
+    public static final DeferredHolder<Feature<?>, BlackwoodTree> BLACKWOOD_SNAG =
+            FEATURES.register("blackwood_snag", () -> new BlackwoodTree(HandTreeConfiguration.CODEC, BlackwoodTree.Kind.SNAG));
+    public static final DeferredHolder<Feature<?>, BlackwoodTree> RED_SHRUB =
+            FEATURES.register("red_shrub", () -> new BlackwoodTree(HandTreeConfiguration.CODEC, BlackwoodTree.Kind.SHRUB));
+    public static final DeferredHolder<Feature<?>, BlackwoodForest.ShoreMoss> SHORE_MOSS =
+            FEATURES.register("shore_moss", () -> new BlackwoodForest.ShoreMoss(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, BlackwoodForest.HollowStump> HOLLOW_STUMP =
+            FEATURES.register("hollow_stump", () -> new BlackwoodForest.HollowStump(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, BlackwoodForest.ShoreReeds> SHORE_REEDS =
+            FEATURES.register("shore_reeds", () -> new BlackwoodForest.ShoreReeds(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, SilverbirchTaiga.FallenLog> COLD_FALLEN_LOG =
             FEATURES.register("cold_fallen_log", () -> new SilverbirchTaiga.FallenLog(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, ThawMeadows.Snow> THAW_SNOW =

@@ -43,6 +43,10 @@
     "novamterram:larch_log",
     "novamterram:larch_wood",
     "novamterram:stripped_larch_log",
-    "novamterram:stripped_larch_wood"
+    "novamterram:stripped_larch_wood",
+    "novamterram:red_spruce_log",
+    "novamterram:red_spruce_wood",
+    "novamterram:stripped_red_spruce_log",
+    "novamterram:stripped_red_spruce_wood"
   ]
 }

@@ -83,7 +83,8 @@
       "novamterram:muskeg_berries_placed"
     ],
     [
-      "minecraft:freeze_top_layer"
+      "novamterram:muskeg_snow_placed",
+      "novamterram:muskeg_ice_placed"
     ]
   ],
   "has_precipitation": true,

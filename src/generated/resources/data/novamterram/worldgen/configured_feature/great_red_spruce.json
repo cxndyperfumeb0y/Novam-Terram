@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:great_red_spruce",
+  "config": {
+    "base_height": 28,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:red_spruce_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:red_spruce_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 6.0
+  }
+}

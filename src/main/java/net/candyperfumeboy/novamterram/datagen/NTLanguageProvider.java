@@ -171,7 +171,18 @@ public class NTLanguageProvider extends LanguageProvider {
             if (last.equals("overworld_weight")) {
                 name = "biome_frequency";
             }
-            add(prefix + last, toTitle(name));
+            String title = toTitle(name);
+            if (last.startsWith("enable_")) {
+                // a biome switch carries the biome's in-game name, so the two always match
+                for (var biome : NTBiomes.ALL) {
+                    String id = biome.location().getPath();
+                    if (name.equals(id) || name.startsWith(id + "_")) {
+                        title = biomeTitles.getOrDefault(biome, toTitle(id));
+                        break;
+                    }
+                }
+            }
+            add(prefix + last, title);
             add(prefix + last + ".tooltip", comment);
         });
     }
@@ -182,7 +193,11 @@ public class NTLanguageProvider extends LanguageProvider {
         named.add(key);
     }
 
+    /** The in-game name of every biome that has a special name; the config screen uses the same names. */
+    private final Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>, String> biomeTitles = new LinkedHashMap<>();
+
     private void biomeName(net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome> biome, String name) {
+        biomeTitles.put(biome, name);
         add(Util.makeDescriptionId("biome", biome.location()), name);
     }
 

@@ -277,7 +277,7 @@ final class NTConfiguredPlants {
                 patch(64, 3, 1, mix()
                         .add(NTBlocks.VIOLET_CROCUS.get().defaultBlockState(), 3)
                         .add(NTBlocks.GOLDEN_CROCUS.get().defaultBlockState(), 1)));
-        // Larch Muskeg: cotton grass and sundews on the sphagnum
+        // Larch Muskeg: cotton grass and sundews on the moss and peat
         register(context, BOG_PLANTS_KEY, Feature.RANDOM_PATCH,
                 patch(34, 5, 2, mix()
                         .add(NTBlocks.COTTON_GRASS.get().defaultBlockState(), 6)
@@ -335,6 +335,27 @@ final class NTConfiguredPlants {
                                 .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 3), 3)
                         .add(NTBlocks.BLUEBERRY_BUSH.get().defaultBlockState()
                                 .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 2), 2))));
+        register(context, HUCKLEBERRY_PATCH, Feature.RANDOM_PATCH,
+                patch(10, 3, 1, new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                        .add(NTBlocks.HUCKLEBERRY_BUSH.get().defaultBlockState()
+                                .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 3), 3)
+                        .add(NTBlocks.HUCKLEBERRY_BUSH.get().defaultBlockState()
+                                .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 2), 2))));
+        // Blackwood Forest floor: twinflower and wintergreen in the needle litter, with lingonberry, bunchberry and ferns
+        register(context, BLACKWOOD_FLOOR_KEY, Feature.RANDOM_PATCH,
+                patch(40, 6, 2, mix()
+                        .add(NTBlocks.TWINFLOWER.get().defaultBlockState(), 4)
+                        .add(NTBlocks.WINTERGREEN.get().defaultBlockState(), 5)
+                        .add(NTBlocks.LINGONBERRY.get().defaultBlockState(), 2)
+                        .add(NTBlocks.BUNCHBERRY.get().defaultBlockState(), 2)
+                        .add(Blocks.FERN.defaultBlockState(), 3)));
+        // ...and the mushrooms of a dark wood: porcini and chanterelle, with the common brown and red caps
+        register(context, BLACKWOOD_MUSHROOMS_KEY, Feature.RANDOM_PATCH,
+                patch(26, 5, 2, mix()
+                        .add(NTBlocks.PORCINI.get().defaultBlockState(), 6)
+                        .add(NTBlocks.CHANTERELLE.get().defaultBlockState(), 3)
+                        .add(Blocks.BROWN_MUSHROOM.defaultBlockState(), 3)
+                        .add(Blocks.RED_MUSHROOM.defaultBlockState(), 2)));
         register(context, BLUE_LICHEN_PATCH, Feature.RANDOM_PATCH,
                 carpetPatch(32, 5, leafCarpet(NTBlocks.BLUE_LICHEN.get())));
         // a single snow layer on top of the spruce boughs

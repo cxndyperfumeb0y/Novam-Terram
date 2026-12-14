@@ -33,6 +33,10 @@
       "required": false
     },
     {
+      "id": "novamterram:blackwood_forest",
+      "required": false
+    },
+    {
       "id": "novamterram:silverbirch_taiga",
       "required": false
     }

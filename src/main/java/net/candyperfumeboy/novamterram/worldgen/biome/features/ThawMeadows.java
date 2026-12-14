@@ -1,21 +1,17 @@
 package net.candyperfumeboy.novamterram.worldgen.biome.features;
 
 import com.mojang.serialization.Codec;
-import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
@@ -47,16 +43,16 @@ public final class ThawMeadows {
                     int z = chunk.getMinBlockZ() + dz;
                     double wave = Math.sin(x * 0.105 + 1.3) + Math.sin(z * 0.087 + 0.4) + Math.sin((x + z) * 0.063)
                             + 0.7 * Math.sin((x - 2 * z) * 0.121);
-                    if (wave > 0.95) {
-                        continue;   // melted out
+                    if (wave > -0.55) {
+                        continue;   // melted out: most of the meadow is bare turf
                     }
                     int layers;
-                    if (wave < -0.9) {
-                        layers = 3 + random.nextInt(2);
-                    } else if (wave < 0.0) {
-                        layers = 2 + random.nextInt(2);
-                    } else if (random.nextFloat() < 0.65F) {
-                        layers = 1;
+                    if (wave < -1.6) {
+                        layers = 2 + random.nextInt(2);   // the deep middle of a drift
+                    } else if (wave < -0.95) {
+                        layers = 1 + random.nextInt(2);
+                    } else if (random.nextFloat() < 0.7F) {
+                        layers = 1;                       // a thin, broken fringe
                     } else {
                         continue;
                     }
