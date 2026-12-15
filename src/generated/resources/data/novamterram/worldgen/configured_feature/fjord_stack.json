@@ -1,0 +1,39 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "novamterram:gneiss"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "minecraft:andesite"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:stone"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:moss_block"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "lean": 1,
+    "max_height": 13,
+    "min_height": 6,
+    "radius_ratio": 0.22,
+    "taper": 0.6
+  }
+}

@@ -82,6 +82,7 @@ public class NTDataMapProvider extends DataMapProvider {
 
         composters.add(NTItems.BLUEBERRY.getId(), new Compostable(0.3F), false);
         composters.add(NTItems.HUCKLEBERRY.getId(), new Compostable(0.3F), false);
+        composters.add(NTItems.CRANBERRY.getId(), new Compostable(0.3F), false);
         composters.add(NTItems.MYRTLE_BERRY.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.BLUE_MOSS_BLOCK.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.HANGING_BLUE_LICHEN.getId(), new Compostable(0.3F), false);

@@ -31,6 +31,22 @@
     {
       "id": "novamterram:larch_muskeg",
       "required": false
+    },
+    {
+      "id": "novamterram:fjord_coast",
+      "required": false
+    },
+    {
+      "id": "novamterram:meltwater_basin",
+      "required": false
+    },
+    {
+      "id": "novamterram:cranberry_bog",
+      "required": false
+    },
+    {
+      "id": "novamterram:tidal_flats",
+      "required": false
     }
   ]
 }

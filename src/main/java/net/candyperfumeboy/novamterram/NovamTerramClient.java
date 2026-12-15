@@ -1,11 +1,15 @@
 package net.candyperfumeboy.novamterram;
 
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
+import net.candyperfumeboy.novamterram.client.GolemTrimLayer;
+import net.candyperfumeboy.novamterram.client.GourdHeadLayer;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.block.NTParticles;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.candyperfumeboy.novamterram.entities.NTModelLayers;
 import net.candyperfumeboy.novamterram.entities.custom.bears.BrownBearRenderer;
+import net.candyperfumeboy.novamterram.entities.custom.seal.SealModel;
+import net.candyperfumeboy.novamterram.entities.custom.seal.SealRenderer;
 import net.candyperfumeboy.novamterram.entities.custom.bears.NTBearModel;
 import net.candyperfumeboy.novamterram.entities.custom.bears.SpectacledBearRenderer;
 import net.candyperfumeboy.novamterram.entities.custom.faun.FaunModel;
@@ -86,6 +90,12 @@ public class NovamTerramClient {
 
     @SubscribeEvent
     public static void onItemColors(RegisterColorHandlersEvent.Item event) {
+        // trimmed golem plating: the pattern overlay layer takes the material's colour
+        event.register((stack, tintIndex) -> {
+            net.candyperfumeboy.novamterram.golemtrim.GolemTrim trim = stack.get(net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.TRIM_COMPONENT.get());
+            return tintIndex == 1 && trim != null
+                    ? 0xFF000000 | net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.colourOf(trim.material()) : -1;
+        }, net.candyperfumeboy.novamterram.item.NTItems.GOLEM_PLATING.get());
         event.register((stack, tint) -> net.minecraft.world.level.FoliageColor.getDefaultColor(), NTBlocks.BAOBAB.leaves.get());
         event.register((stack, tint) -> whiten(net.minecraft.world.level.FoliageColor.getDefaultColor(), 0.0F),
                 NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.MYRTLE_LEAF_CARPET.get());
@@ -100,7 +110,25 @@ public class NovamTerramClient {
             for (NTWoodSet wood : NTBlocks.WOOD_SETS) {
                 Sheets.addWoodType(wood.woodType);
             }
+            // the pattern picks the golem plating's icon model (0.1 per pattern, in the order of NTGolemTrims.PATTERNS)
+            net.minecraft.client.renderer.item.ItemProperties.register(net.candyperfumeboy.novamterram.item.NTItems.GOLEM_PLATING.get(),
+                    ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "golem_pattern"), (stack, level, entity, seed) -> {
+                        net.candyperfumeboy.novamterram.golemtrim.GolemTrim trim = stack.get(net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.TRIM_COMPONENT.get());
+                        return trim == null ? 0.0F
+                                : (net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.PATTERNS.indexOf(trim.pattern()) + 1) * 0.1F;
+                    });
         });
+    }
+
+    /** Golem trims on iron golems, and this mod's pumpkins and squashes on snow golems' heads. */
+    @SubscribeEvent
+    public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
+        if (event.getRenderer(EntityType.IRON_GOLEM) instanceof net.minecraft.client.renderer.entity.IronGolemRenderer renderer) {
+            renderer.addLayer(new GolemTrimLayer(renderer, event.getEntityModels()));
+        }
+        if (event.getRenderer(EntityType.SNOW_GOLEM) instanceof net.minecraft.client.renderer.entity.SnowGolemRenderer renderer) {
+            renderer.addLayer(new GourdHeadLayer(renderer));
+        }
     }
 
 
@@ -110,6 +138,7 @@ public class NovamTerramClient {
         event.registerEntityRenderer(NTEntities.DESERT_FOX.get(), context -> new NTFoxRenderer(context, "warm_fox"));
         event.registerEntityRenderer(NTEntities.SPECTACLED_BEAR.get(), SpectacledBearRenderer::new);
         event.registerEntityRenderer(NTEntities.BROWN_BEAR.get(), BrownBearRenderer::new);
+        event.registerEntityRenderer(NTEntities.SEAL.get(), SealRenderer::new);
 
         // This renderer now handles its own OcelotCollarLayer internally!
         event.registerEntityRenderer(EntityType.OCELOT, NTOcelotRenderer::new);
@@ -137,6 +166,7 @@ public class NovamTerramClient {
         event.registerLayerDefinition(NTModelLayers.SONGBIRD_LAYER, SongbirdModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.FAUN_LAYER, FaunModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.BROWN_BEAR_LAYER, NTBearModel::createBodyLayer);
+        event.registerLayerDefinition(NTModelLayers.SEAL_LAYER, SealModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.SPECTACLED_BEAR_LAYER, NTBearModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.HYENA_LAYER, HyenaModel::createBodyLayer);
 

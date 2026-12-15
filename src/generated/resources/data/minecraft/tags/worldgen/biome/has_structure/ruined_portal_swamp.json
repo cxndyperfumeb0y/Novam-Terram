@@ -11,6 +11,10 @@
     {
       "id": "novamterram:larch_muskeg",
       "required": false
+    },
+    {
+      "id": "novamterram:cranberry_bog",
+      "required": false
     }
   ]
 }

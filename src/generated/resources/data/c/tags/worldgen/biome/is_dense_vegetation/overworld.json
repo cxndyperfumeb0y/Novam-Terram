@@ -43,6 +43,10 @@
     {
       "id": "novamterram:silverbirch_taiga",
       "required": false
+    },
+    {
+      "id": "novamterram:karst_jungle",
+      "required": false
     }
   ]
 }

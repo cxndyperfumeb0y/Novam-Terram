@@ -32,3 +32,15 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 ## Cheap-token habits
 - Prefer registries and loops over per-item lines. One file per biome. Split giant files when touched.
 - Batch feedback; the assistant works best from a fresh GitHub checkout.
+
+## Golem trims, gourds, vanilla-biome revamps (added later)
+- `golemtrim/`: iron golem trims (patterns rivet/band/chevron/plate; materials in `NTGolemTrims`), plating item, `GolemTrimRecipe` (stateless unit-codec recipe, so it needs `equals`/`hashCode`), events, shears dispenser, trades. Client code (layers, tint, item properties) lives in `NovamTerramClient` and `client/`. Config toggles under "features." in `Config`.
+- Gourds: white pumpkin, striped squash, carved/jack-o'-lantern versions; they also make snow golem heads (attachment `GOURD_HEAD`).
+- Vanilla biome revamps live in `worldgen/biome/features/` (`SavannaRevamp`, `DesertRevamp`, `TaigaRevamp`, `GloomRevamp` for Swamp/Dark Forest). Rule: KEEP the vanilla trees and add new shapes and understory on top; do not remove vanilla trees unless asked. Give every placed feature its own registry name per biome.
+- Never mix two leaf types in one tree. Add-only advancements are hand-written JSON in `data/novamterram/advancement/`.
+
+## Seals, songbird colours and biome rocks (update 29)
+- Seals are the one explicitly requested exception to the "no new custom mobs" rule. Code is in `entities/custom/seal/` (entity, box-part model, renderer); textures `textures/entity/seal/seal_{grey,harbor,dark}.png` (64x64). The model, animations and sounds (vanilla dolphin/frog placeholders) have never been seen in game and may need proportion tweaks.
+- Songbird colours: every Novam Terram biome and the common vanilla biomes have a line in `SongbirdColor.forBiome`. New colours must be appended at the END of the enum (birds are saved by index) and need `songbird_<name>.png` (32x32). WREN and JUNCO were added in update 29.
+- Rock tags: `HAS_LIMESTONE` and `HAS_TRAVERTINE` must never share a biome. The natural-bridge feature is added once per tag, so a shared biome gets it twice and the world crashes with "Feature order cycle found". (Joshua Tree Mesa did this in updates 27-28.)
+- Camel and bee are in biome spawn lists, so `NTEntityEvents` registers spawn placements for them (NeoForge logs an error otherwise).

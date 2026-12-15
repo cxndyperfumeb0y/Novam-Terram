@@ -68,6 +68,7 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> BEARS_TAIGA = registerKey("brown_bears_taiga");
     public static final ResourceKey<BiomeModifier> BEARS_FOREST = registerKey("brown_bears_forest");
     public static final ResourceKey<BiomeModifier> BEARS_HIGHLAND = registerKey("brown_bears_highland");
+    public static final ResourceKey<BiomeModifier> SEALS_COLD_SHORES = registerKey("seals_cold_shores");
 
 
     // --- RIVERS, MYRTLE FIELDS, ROYAL FOREST ---
@@ -138,6 +139,8 @@ public class NTBiomeModifiers {
         net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleJacaranda.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.SavannaRevamp.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.DesertRevamp.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.TaigaRevamp.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.GloomRevamp.modifiers(context, biomes, placedFeatures);
 
     }
 
@@ -178,6 +181,12 @@ public class NTBiomeModifiers {
         bears(context, biomes, BEARS_FOREST, 4, Biomes.FOREST, Biomes.BIRCH_FOREST,
                 Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST);
         bears(context, biomes, BEARS_HIGHLAND, 3, Biomes.WINDSWEPT_FOREST, Biomes.MEADOW, Biomes.GROVE);
+
+        // Seals haul out on cold beaches and rocky shores (they also live in the Fjord Coast and Meltwater Basin)
+        context.register(SEALS_COLD_SHORES, new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, Biomes.SNOWY_BEACH, Biomes.STONY_SHORE),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.candyperfumeboy.novamterram.entities.NTEntities.SEAL.get(), 4, 2, 5))));
     }
 
     @SafeVarargs

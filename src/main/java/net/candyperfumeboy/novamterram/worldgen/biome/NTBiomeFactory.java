@@ -17,6 +17,7 @@ import net.minecraft.sounds.Musics;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.NewBiomeFeatures;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
@@ -37,6 +38,11 @@ public class NTBiomeFactory {
         context.register(NTBiomes.MATORRAL_HILLS, createMatorralHills(features, carvers));
         context.register(NTBiomes.SAHEL, createSahel(features, carvers));
         context.register(NTBiomes.PRAIRIE_SCRUB, createPrairieScrub(features, carvers));
+        context.register(NTBiomes.KARST_JUNGLE, createKarstJungle(features, carvers));
+        context.register(NTBiomes.FJORD_COAST, createFjordCoast(features, carvers));
+        context.register(NTBiomes.MELTWATER_BASIN, createMeltwaterBasin(features, carvers));
+        context.register(NTBiomes.JOSHUA_TREE_MESA, createJoshuaTreeMesa(features, carvers));
+        context.register(NTBiomes.CRANBERRY_BOG, createCranberryBog(features, carvers));
         context.register(NTBiomes.MIOMBO_WOODLAND, createMiomboWoodland(features, carvers));
         context.register(NTBiomes.RAINFOREST,       createRainforest(features, carvers));
         context.register(NTBiomes.CYPRESS_FEN,      createCypressFen(features, carvers));
@@ -609,6 +615,138 @@ public class NTBiomeFactory {
 
         return biome(climate(true, 0.8f, 0.2f),
                 colors(0x3F7FD8, 0x0F2F66, 0xD8DCB8, 0x8EB7F5, 0x9BC24B, 0x6FA83F),
+                spawns, gen);
+    }
+
+    /** Karst Jungle: limestone towers standing out of wet jungle, with sinkholes, mossy boulders and hanging vines. */
+    private static Biome createKarstJungle(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+        add(gen, Decoration.LAKES, NewBiomeFeatures.K_POOL_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.K_SINKHOLE_PLACED, NewBiomeFeatures.K_BOULDER_PLACED, NewBiomeFeatures.K_MOSSY_PLACED,
+                NewBiomeFeatures.K_ARCH_PLACED, NewBiomeFeatures.K_PINNACLE_PLACED);
+        add(gen, Decoration.UNDERGROUND_DECORATION, NewBiomeFeatures.K_DRIPSTONE_PLACED, NewBiomeFeatures.K_LARGE_DRIPSTONE_PLACED, NewBiomeFeatures.K_LICHEN_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NewBiomeFeatures.K_JUNGLE_PLACED,
+                NewBiomeFeatures.K_MEGA_PLACED,
+                NewBiomeFeatures.K_BUSH_PLACED,
+                NewBiomeFeatures.K_TEAK_PLACED,
+                NewBiomeFeatures.K_TREE_FERN_PLACED,
+                NewBiomeFeatures.K_FERNS_PLACED,
+                NewBiomeFeatures.K_GRASS_PLACED,
+                NewBiomeFeatures.K_BAMBOO_PLACED,
+                NewBiomeFeatures.K_UNDERGROWTH_PLACED,
+                NewBiomeFeatures.K_VINES_PLACED);
+        spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 30, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 4, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.PANDA, 2, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 4);
+        return biome(climate(true, 0.9f, 0.9f),
+                colors(0x2FA6B0, 0x0E4D55, 0xC0D8D0, 0x7FB8E8, 0x5DB82A, 0x3FA020),
+                spawns, gen);
+    }
+
+    /** Fjord Coast: spruce and pine on steep cold cliffs above long flooded channels; mossy rock, tarns and snow patches. */
+    private static Biome createFjordCoast(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+        add(gen, Decoration.LAKES, NewBiomeFeatures.F_TARN_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.F_ERRATIC_PLACED, NewBiomeFeatures.F_ROCK_PLACED,
+                NewBiomeFeatures.F_MOSS_PLACED, NewBiomeFeatures.F_SNOW_PLACED, NewBiomeFeatures.F_STACK_PLACED);
+        add(gen, Decoration.FLUID_SPRINGS, NewBiomeFeatures.F_WATERFALL_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NewBiomeFeatures.F_SPRUCE_PLACED,
+                NewBiomeFeatures.F_PINE_PLACED,
+                NewBiomeFeatures.F_FROST_PLACED,
+                NewBiomeFeatures.F_BIRCH_PLACED,
+                NewBiomeFeatures.F_GRASS_PLACED,
+                NewBiomeFeatures.F_FERNS_PLACED,
+                NewBiomeFeatures.F_LINGONBERRY_PLACED,
+                NewBiomeFeatures.F_REEDS_PLACED,
+                NewBiomeFeatures.F_KELP_PLACED);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 6, 2, 3);
+        spawn(spawns, MobCategory.WATER_CREATURE, EntityType.SQUID, 4, 1, 3);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.SALMON, 20, 1, 5);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SEAL.get(), 8, 2, 5);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 4, 1, 3);
+        return biome(climate(true, 0.1f, 0.7f),
+                colors(0x2C7FA8, 0x123B5A, 0xCFE0EA, 0x9CC3E6, 0x7FA860, 0x5E8C55),
+                spawns, gen);
+    }
+
+    /** Meltwater Basin: a flat, cold outwash plain of glacial tarns, gravel bars, erratics and the first thaw flowers. */
+    private static Biome createMeltwaterBasin(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers, false);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+        add(gen, Decoration.LAKES, NewBiomeFeatures.M_POOL_PLACED, NewBiomeFeatures.M_TARN_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.M_ERRATIC_PLACED, NewBiomeFeatures.M_ICE_PLACED, NewBiomeFeatures.M_SNOW_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NewBiomeFeatures.M_SPRUCE_PLACED,
+                NewBiomeFeatures.M_BIRCH_PLACED,
+                NewBiomeFeatures.M_WILLOW_PLACED,
+                NewBiomeFeatures.M_GRASS_PLACED,
+                NewBiomeFeatures.M_FLOWERS_PLACED,
+                NewBiomeFeatures.M_CROCUS_PLACED,
+                NewBiomeFeatures.M_REEDS_PLACED);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 4, 1, 2);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.SALMON, 10, 1, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SEAL.get(), 3, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 5, 1, 3);
+        return biome(climate(true, 0.2f, 0.6f),
+                colors(0x4BB8D4, 0x1E6A80, 0xDCEAF0, 0xA8CCF0, 0x8DB86A, 0x6FA060),
+                spawns, gen);
+    }
+
+    /** Joshua Tree Mesa: flat-topped desert mesas with joshua trees, yucca-like scrub, buttes and a few cacti. */
+    private static Biome createJoshuaTreeMesa(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.J_BUTTE_PLACED, NewBiomeFeatures.J_ROCK_PLACED, NewBiomeFeatures.J_BOULDER_PLACED,
+                NewBiomeFeatures.J_ARCH_PLACED, NewBiomeFeatures.J_HOODOO_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NewBiomeFeatures.J_TREE_PLACED,
+                NewBiomeFeatures.J_TREE_SPARSE_PLACED,
+                NewBiomeFeatures.J_DEAD_BUSH_PLACED,
+                NewBiomeFeatures.J_CACTUS_PLACED,
+                NewBiomeFeatures.J_GRASS_PLACED,
+                NewBiomeFeatures.J_FLOWERS_PLACED,
+                NewBiomeFeatures.J_YUCCA_PLACED);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.ARMADILLO, 6, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 3, 1, 3);
+        return biome(climate(false, 1.6f, 0.0f),
+                colors(0x3F76E4, 0x050533, 0xE8D8B0, 0x6EB1FF, 0xB5B467, 0xA5A855),
+                spawns, gen);
+    }
+
+    /** Cranberry Bog: a cool, flat peat bog of cranberry mats, bog tea and hummocks, with a few stunted larches and snags. */
+    private static Biome createCranberryBog(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+        add(gen, Decoration.LAKES, NewBiomeFeatures.C_BOG_POOL_PLACED, NewBiomeFeatures.C_FEN_POOL_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.C_LOG_PLACED, NewBiomeFeatures.C_MOSS_PLACED, NewBiomeFeatures.C_HUMMOCK_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NewBiomeFeatures.C_LARCH_PLACED,
+                NewBiomeFeatures.C_SNAG_PLACED,
+                NewBiomeFeatures.C_SPRUCE_PLACED,
+                NewBiomeFeatures.C_CRANBERRY_PLACED,
+                NewBiomeFeatures.C_SPHAGNUM_PLACED,
+                NewBiomeFeatures.C_HUCKLEBERRY_PLACED,
+                NewBiomeFeatures.C_PLANTS_PLACED,
+                NewBiomeFeatures.C_TEA_PLACED,
+                NewBiomeFeatures.C_REEDS_PLACED);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 6, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 6, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 5, 1, 3);
+        return biome(climate(true, 0.35f, 0.9f),
+                colors(0x5A7F6A, 0x2A3A30, 0xB8C4B8, 0x9FB5C8, 0x7A8C4F, 0x5E7A40),
                 spawns, gen);
     }
 

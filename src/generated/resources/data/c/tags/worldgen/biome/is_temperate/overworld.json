@@ -47,6 +47,10 @@
     {
       "id": "novamterram:willow_bottomland",
       "required": false
+    },
+    {
+      "id": "novamterram:cranberry_bog",
+      "required": false
     }
   ]
 }

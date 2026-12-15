@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:old_growth_pine_taiga",
+  "features": [
+    "novamterram:taiga_revamp_pine_great_red_spruce",
+    "novamterram:taiga_revamp_pine_spire_spruce"
+  ],
+  "step": "vegetal_decoration"
+}

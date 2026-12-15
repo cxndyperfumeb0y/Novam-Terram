@@ -15,6 +15,9 @@ public class NTModelLayers {
     public static final ModelLayerLocation BROWN_BEAR_LAYER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "brown_bear"), "main");
 
+    public static final ModelLayerLocation SEAL_LAYER = new ModelLayerLocation(
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "seal"), "main");
+
     public static final ModelLayerLocation SPECTACLED_BEAR_LAYER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "spectacled_bear"), "main");
 

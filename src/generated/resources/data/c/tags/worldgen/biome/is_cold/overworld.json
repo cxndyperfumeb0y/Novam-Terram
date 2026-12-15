@@ -47,6 +47,14 @@
     {
       "id": "novamterram:alder_carr",
       "required": false
+    },
+    {
+      "id": "novamterram:fjord_coast",
+      "required": false
+    },
+    {
+      "id": "novamterram:meltwater_basin",
+      "required": false
     }
   ]
 }

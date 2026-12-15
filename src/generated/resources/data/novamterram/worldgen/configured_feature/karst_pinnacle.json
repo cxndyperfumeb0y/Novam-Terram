@@ -1,0 +1,39 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "novamterram:limestone"
+          },
+          "weight": 7
+        },
+        {
+          "data": {
+            "Name": "minecraft:calcite"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:moss_block"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "lean": 1,
+    "max_height": 22,
+    "min_height": 12,
+    "radius_ratio": 0.16,
+    "taper": 0.5
+  }
+}

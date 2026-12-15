@@ -39,7 +39,19 @@
                       "type": "minecraft:add",
                       "argument1": {
                         "type": "minecraft:add",
-                        "argument1": "novamterram:andean_boost",
+                        "argument1": {
+                          "type": "minecraft:add",
+                          "argument1": "novamterram:andean_boost",
+                          "argument2": {
+                            "type": "minecraft:add",
+                            "argument1": "novamterram:karst_boost",
+                            "argument2": {
+                              "type": "minecraft:add",
+                              "argument1": "novamterram:fjord_boost",
+                              "argument2": "novamterram:joshua_boost"
+                            }
+                          }
+                        },
                         "argument2": "novamterram:ozark_plateau_boost"
                       },
                       "argument2": "novamterram:autumn_ridge_boost"

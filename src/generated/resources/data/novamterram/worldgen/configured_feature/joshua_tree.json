@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:joshua_tree",
+  "config": {
+    "base_height": 5,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "minecraft:azalea_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "minecraft:acacia_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 1.5
+  }
+}

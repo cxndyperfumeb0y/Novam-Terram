@@ -2,6 +2,7 @@ package net.candyperfumeboy.novamterram.entities;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.entities.custom.bears.BrownBearEntity;
+import net.candyperfumeboy.novamterram.entities.custom.seal.SealEntity;
 import net.candyperfumeboy.novamterram.entities.custom.bears.SpectacledBearEntity;
 import net.candyperfumeboy.novamterram.entities.custom.faun.FaunEntity;
 import net.candyperfumeboy.novamterram.entities.custom.foxes.DesertFoxEntity;
@@ -63,6 +64,10 @@ public class NTEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<BrownBearEntity>> BROWN_BEAR =
             creature("brown_bear", BrownBearEntity::new, builder -> builder
                     .sized(1.5F, 1.5F).clientTrackingRange(10));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SealEntity>> SEAL =
+            creature("seal", SealEntity::new, builder -> builder
+                    .sized(1.0F, 0.7F).eyeHeight(0.5F).clientTrackingRange(10));
 
     // --- Cat Variants ---
     public static final DeferredHolder<CatVariant, CatVariant> SALEEM =

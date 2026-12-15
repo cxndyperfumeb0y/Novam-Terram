@@ -84,6 +84,8 @@ public class NTItems {
     public static final DeferredItem<Item> SPRUCE_CONE = ITEMS.register("spruce_cone", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> BLUEBERRY = ITEMS.register("blueberry",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
+    public static final DeferredItem<Item> CRANBERRY = ITEMS.register("cranberry",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
     public static final DeferredItem<Item> HUCKLEBERRY = ITEMS.register("huckleberry",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
 
@@ -97,9 +99,12 @@ public class NTItems {
     public static final java.util.Map<String, DeferredItem<Item>> GOLEM_TRIM_TEMPLATES = new java.util.LinkedHashMap<>();
     static {
         for (String pattern : net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.PATTERNS) {
-            GOLEM_TRIM_TEMPLATES.put(pattern, ITEMS.register("golem_trim_template_" + pattern, () -> new Item(new Item.Properties())));
+            GOLEM_TRIM_TEMPLATES.put(pattern, ITEMS.register("golem_trim_template_" + pattern, () -> net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.template(pattern)));
         }
     }
+
+    public static final DeferredItem<Item> GOLEM_PLATING = ITEMS.register("golem_plating",
+            () -> new net.candyperfumeboy.novamterram.golemtrim.GolemPlatingItem(new Item.Properties().stacksTo(16)));
 
     // --- AUTUMNAL TAIGA GOURDS ---
     public static final DeferredItem<Item> WHITE_PUMPKIN_SOUP = ITEMS.register("white_pumpkin_soup",
@@ -161,6 +166,8 @@ public class NTItems {
             spawnEgg("spectacled_bear_spawn_egg", NTEntities.SPECTACLED_BEAR, 0x111111, 0xE8D7B5);
     public static final DeferredItem<DeferredSpawnEggItem> BROWN_BEAR_SPAWN_EGG =
             spawnEgg("brown_bear_spawn_egg", NTEntities.BROWN_BEAR, 0x4B3621, 0xA68B6D);
+    public static final DeferredItem<DeferredSpawnEggItem> SEAL_SPAWN_EGG =
+            spawnEgg("seal_spawn_egg", NTEntities.SEAL, 0x8E979E, 0x3B4248);
     public static final DeferredItem<DeferredSpawnEggItem> HYENA_SPAWN_EGG =
             spawnEgg("hyena_spawn_egg", NTEntities.HYENA, 0xBA9F7B, 0x3E2E24);
     public static final DeferredItem<DeferredSpawnEggItem> FAUN_SPAWN_EGG =

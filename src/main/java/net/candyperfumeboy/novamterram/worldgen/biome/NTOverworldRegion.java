@@ -191,6 +191,11 @@ public class NTOverworldRegion extends Region {
         if (Config.ENABLE_ANDEAN_HILLS.get()) mapper.accept(Pair.of(never, NTBiomes.ANDEAN_HILLS));
         if (Config.ENABLE_MATORRAL_HILLS.get()) mapper.accept(Pair.of(never, NTBiomes.MATORRAL_HILLS));
         if (Config.ENABLE_PRAIRIE_SCRUB.get()) mapper.accept(Pair.of(never, NTBiomes.PRAIRIE_SCRUB));
+        if (Config.ENABLE_KARST_JUNGLE.get()) mapper.accept(Pair.of(never, NTBiomes.KARST_JUNGLE));
+        if (Config.ENABLE_FJORD_COAST.get()) mapper.accept(Pair.of(never, NTBiomes.FJORD_COAST));
+        if (Config.ENABLE_MELTWATER_BASIN.get()) mapper.accept(Pair.of(never, NTBiomes.MELTWATER_BASIN));
+        if (Config.ENABLE_JOSHUA_TREE_MESA.get()) mapper.accept(Pair.of(never, NTBiomes.JOSHUA_TREE_MESA));
+        if (Config.ENABLE_CRANBERRY_BOG.get()) mapper.accept(Pair.of(never, NTBiomes.CRANBERRY_BOG));
         if (Config.ENABLE_MIOMBO_WOODLAND.get()) mapper.accept(Pair.of(never, NTBiomes.MIOMBO_WOODLAND));
         if (Config.ENABLE_SAHEL.get()) mapper.accept(Pair.of(never, NTBiomes.SAHEL));
         if (Config.ENABLE_MONSOON_FOREST.get()) mapper.accept(Pair.of(never, NTBiomes.MONSOON_FOREST));

@@ -27,7 +27,10 @@ public enum SongbirdColor {
     SPARROW(1.02F, 3, 1.59F, 1.59F, 1.59F, 1.89F),
     ORIOLE(0.88F, 5, 1.06F, 1.33F, 1.59F, 1.33F, 1.78F),
     GREEN(0.85F, 3, 1.00F, 1.50F, 1.00F, 1.50F),
-    WHITE(1.15F, 7, 1.50F, 1.78F, 2.00F);
+    WHITE(1.15F, 7, 1.50F, 1.78F, 2.00F),
+    // added later: keep them last so birds saved by index keep their colour
+    WREN(1.20F, 2, 1.89F, 2.00F, 1.89F, 2.00F, 1.68F, 1.89F),
+    JUNCO(1.05F, 4, 1.33F, 1.33F, 1.59F, 1.33F);
 
     private final float voice;
     private final int beat;
@@ -103,6 +106,28 @@ public enum SongbirdColor {
         if (biome.is(NTBiomes.BLACKWOOD_FOREST)) return pick(random, CHICKADEE, CHICKADEE, ROBIN, SPARROW, BLUE);
         if (biome.is(NTBiomes.LARCH_MUSKEG)) return pick(random, SPARROW, CHICKADEE, ROBIN, WHITE);
         if (biome.is(NTBiomes.COASTAL_CHAPARRAL)) return pick(random, BLUE, SPARROW, GOLDFINCH);
+        if (biome.is(NTBiomes.KARST_JUNGLE)) return pick(random, GREEN, GREEN, ORIOLE, BLUE);
+        if (biome.is(NTBiomes.FJORD_COAST)) return pick(random, WHITE, JUNCO, BLUE, CHICKADEE, WREN);
+        if (biome.is(NTBiomes.MELTWATER_BASIN)) return pick(random, WHITE, JUNCO, JUNCO, BLUE, ROBIN);
+        if (biome.is(NTBiomes.JOSHUA_TREE_MESA)) return pick(random, WREN, WREN, SPARROW, ORIOLE);
+        if (biome.is(NTBiomes.CRANBERRY_BOG)) return pick(random, ROBIN, WREN, JUNCO, CHICKADEE, ORIOLE);
+
+        if (biome.is(NTBiomes.MATORRAL_HILLS)) return pick(random, SPARROW, WREN, GOLDFINCH);
+        if (biome.is(NTBiomes.PRAIRIE_SCRUB)) return pick(random, SPARROW, GOLDFINCH, WREN);
+        if (biome.is(NTBiomes.MIOMBO_WOODLAND)) return pick(random, GREEN, ORIOLE, GOLDFINCH, WREN);
+        if (biome.is(NTBiomes.SAHEL)) return pick(random, WREN, SPARROW, ORIOLE);
+        if (biome.is(NTBiomes.AMBER_SANDS)) return pick(random, WREN, SPARROW);
+        if (biome.is(NTBiomes.FUNGAL_REACH)) return pick(random, JUNCO, CHICKADEE, WHITE);
+        if (biome.is(NTBiomes.APPALACHIAN_HIGHLANDS)) return pick(random, CARDINAL, BLUE, ROBIN, JUNCO);
+        if (biome.is(NTBiomes.ADIRONDACK_HIGHLANDS)) return pick(random, JUNCO, CHICKADEE, WHITE, BLUE);
+        if (biome.is(NTBiomes.MONSOON_FOREST)) return pick(random, GREEN, ORIOLE, CARDINAL);
+        if (biome.is(NTBiomes.MORAINE_HILLS)) return pick(random, JUNCO, ROBIN, CHICKADEE);
+        if (biome.is(NTBiomes.PIEDMONT)) return pick(random, CARDINAL, ROBIN, BLUE, GOLDFINCH);
+        if (biome.is(NTBiomes.COASTAL_DUNES)) return pick(random, SPARROW, WREN, WHITE);
+        if (biome.is(NTBiomes.TIDAL_FLATS)) return pick(random, WHITE, SPARROW, JUNCO);
+        if (biome.is(NTBiomes.WILLOW_BOTTOMLAND)) return pick(random, ORIOLE, ROBIN, WREN, GREEN);
+        if (biome.is(NTBiomes.ALDER_CARR)) return pick(random, WREN, CHICKADEE, ROBIN, JUNCO);
+        if (biome.is(NTBiomes.SEAGRASS_SHELF)) return pick(random, WHITE, SPARROW);
 
         // --- Vanilla biomes ---
         if (biome.value().coldEnoughToSnow(pos)) return pick(random, CARDINAL, CHICKADEE, WHITE);
@@ -114,7 +139,11 @@ public enum SongbirdColor {
         if (biome.is(Biomes.PLAINS) || biome.is(Biomes.SUNFLOWER_PLAINS)) {
             return pick(random, SPARROW, GOLDFINCH, ROBIN);
         }
-        if (biome.is(BiomeTags.IS_SAVANNA) || biome.is(Biomes.DESERT)) return pick(random, SPARROW, ORIOLE);
+        if (biome.is(BiomeTags.IS_BADLANDS)) return pick(random, SPARROW, WREN, ORIOLE);
+        if (biome.is(Biomes.SWAMP) || biome.is(Biomes.MANGROVE_SWAMP)) return pick(random, WREN, ORIOLE, GREEN);
+        if (biome.is(BiomeTags.IS_BEACH) || biome.is(Biomes.STONY_SHORE)) return pick(random, WHITE, SPARROW, JUNCO);
+        if (biome.is(BiomeTags.IS_MOUNTAIN) || biome.is(Biomes.WINDSWEPT_HILLS) || biome.is(Biomes.WINDSWEPT_FOREST)) return pick(random, JUNCO, CHICKADEE, BLUE);
+        if (biome.is(BiomeTags.IS_SAVANNA) || biome.is(Biomes.DESERT)) return pick(random, SPARROW, WREN, ORIOLE);
         return random(random); // everywhere else, including most Novam Terram forests
     }
 

@@ -134,6 +134,7 @@ public class NTCreativeModTabs {
                         output.accept(NTItems.SPRUCE_CONE.get());
                         output.accept(NTBlocks.GLOWCAP.get());
                         output.accept(NTItems.BLUEBERRY.get());
+                        output.accept(NTItems.CRANBERRY.get());
                         output.accept(NTItems.SAFFRON_THREADS.get());
                         output.accept(NTItems.SAFFRON_STEW.get());
                         output.accept(NTItems.POMEGRANATE.get());
@@ -147,6 +148,7 @@ public class NTCreativeModTabs {
 
                         output.accept(NTItems.SPECTACLED_BEAR_SPAWN_EGG.get());
                         output.accept(NTItems.BROWN_BEAR_SPAWN_EGG.get());
+                        output.accept(NTItems.SEAL_SPAWN_EGG.get());
                         output.accept(NTItems.SONGBIRD_SPAWN_EGG.get());
                         output.accept(NTItems.FAUN_SPAWN_EGG.get());
                         output.accept(NTItems.HYENA_SPAWN_EGG.get());

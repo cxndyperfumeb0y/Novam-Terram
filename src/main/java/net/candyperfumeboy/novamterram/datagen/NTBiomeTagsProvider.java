@@ -652,5 +652,31 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.WILLOW_BOTTOMLAND.location());
         this.tag(NTBiomeTags.HAS_LIMESTONE).addOptional(thaw).addOptional(muskeg);
         this.tag(NTBiomeTags.HAS_SLATE).addOptional(birch).addOptional(muskeg);
+
+        // ---- Karst Jungle, Fjord Coast, Meltwater Basin, Joshua Tree Mesa, Cranberry Bog ----
+        var karst = NTBiomes.KARST_JUNGLE.location();
+        var fjord = NTBiomes.FJORD_COAST.location();
+        var melt = NTBiomes.MELTWATER_BASIN.location();
+        var joshua = NTBiomes.JOSHUA_TREE_MESA.location();
+        var bog = NTBiomes.CRANBERRY_BOG.location();
+        this.tag(BiomeTags.IS_OVERWORLD).addOptional(karst).addOptional(fjord).addOptional(melt).addOptional(joshua).addOptional(bog);
+        this.tag(BiomeTags.IS_JUNGLE).addOptional(karst);
+        this.tag(BiomeTags.IS_TAIGA).addOptional(fjord);
+        this.tag(Tags.Biomes.IS_HOT_OVERWORLD).addOptional(karst).addOptional(joshua);
+        this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(fjord).addOptional(melt);
+        this.tag(Tags.Biomes.IS_TEMPERATE_OVERWORLD).addOptional(bog);
+        this.tag(Tags.Biomes.IS_WET_OVERWORLD).addOptional(karst).addOptional(bog);
+        this.tag(Tags.Biomes.IS_DRY_OVERWORLD).addOptional(joshua);
+        this.tag(Tags.Biomes.IS_SANDY).addOptional(joshua);
+        this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD).addOptional(karst);
+        this.tag(Tags.Biomes.IS_SPARSE_VEGETATION_OVERWORLD).addOptional(joshua).addOptional(melt);
+        this.tag(Tags.Biomes.IS_CONIFEROUS_TREE).addOptional(fjord);
+        this.tag(Tags.Biomes.IS_SWAMP).addOptional(bog);
+        this.tag(BiomeTags.HAS_RUINED_PORTAL_SWAMP).addOptional(bog);
+        this.tag(NTBiomeTags.HAS_LIMESTONE).addOptional(karst); // not Joshua: it is in HAS_TRAVERTINE, and the two tags must share no biome (bridges would be added twice = feature order cycle)
+        this.tag(NTBiomeTags.HAS_MARBLE).addOptional(karst);
+        this.tag(NTBiomeTags.HAS_TRAVERTINE).addOptional(joshua);
+        this.tag(NTBiomeTags.HAS_GNEISS).addOptional(fjord).addOptional(melt);
+        this.tag(NTBiomeTags.HAS_SLATE).addOptional(fjord).addOptional(melt).addOptional(bog).addOptional(NTBiomes.TIDAL_FLATS.location());
     }
 }

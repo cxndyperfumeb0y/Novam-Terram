@@ -1,0 +1,40 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:sandstone"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "minecraft:smooth_sandstone"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "novamterram:travertine"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:cut_sandstone"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "cap": 2,
+    "lean": 1,
+    "max_height": 11,
+    "min_height": 6,
+    "neck": 0.35,
+    "radius_ratio": 0.18
+  }
+}

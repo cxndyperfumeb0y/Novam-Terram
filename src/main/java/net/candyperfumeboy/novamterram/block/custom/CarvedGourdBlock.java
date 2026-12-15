@@ -44,7 +44,7 @@ public class CarvedGourdBlock extends CarvedPumpkinBlock {
 
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        if (oldState.is(state.getBlock())) {
+        if (oldState.is(state.getBlock()) || !net.candyperfumeboy.novamterram.Config.ENABLE_GOURD_GOLEMS.get()) {
             return;
         }
         BlockPattern.BlockPatternMatch match = snowGolemPattern().find(level, pos);
@@ -62,6 +62,10 @@ public class CarvedGourdBlock extends CarvedPumpkinBlock {
         }
         BlockPos spawn = match.getBlock(0, 2, 0).getPos();
         golem.moveTo(spawn.getX() + 0.5, spawn.getY() + 0.05, spawn.getZ() + 0.5, 0.0F, 0.0F);
+        // it wears this mod's pumpkin instead of the vanilla one (GourdHeadLayer draws it; shears take it off)
+        golem.setPumpkin(false);
+        golem.setData(net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.GOURD_HEAD.get(),
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(this).getPath());
         level.addFreshEntity(golem);
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, golem.getBoundingBox().inflate(5.0))) {
             CriteriaTriggers.SUMMONED_ENTITY.trigger(player, golem);

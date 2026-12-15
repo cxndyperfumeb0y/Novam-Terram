@@ -251,6 +251,28 @@ final class NTConfiguredTerrain {
                 .height(8, 13).radius(0.18F).neck(0.35F).cap(2).lean(1).foundation(10)
                 .build());
 
+        // The newest biomes' rock: limestone arches and pinnacles in the karst, gneiss sea stacks in the fjord,
+        // sandstone arches and hoodoos on the mesas
+        register(context, KARST_ARCH_KEY, NTFeatures.NATURAL_ARCH.get(), SpireConfiguration.builder(rockMix(
+                        NTBlocks.LIMESTONE.rock.get(), 7, Blocks.CALCITE, 2, Blocks.TUFF, 1, Blocks.MOSS_BLOCK, 1))
+                .height(10, 16).radius(0.22F).foundation(10)
+                .build());
+        register(context, KARST_PINNACLE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        NTBlocks.LIMESTONE.rock.get(), 7, Blocks.CALCITE, 2, Blocks.TUFF, 1, Blocks.MOSS_BLOCK, 1))
+                .height(12, 22).radius(0.16F).taper(0.5F).lean(1).foundation(8)
+                .build());
+        register(context, FJORD_STACK_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        NTBlocks.GNEISS.rock.get(), 6, Blocks.ANDESITE, 3, Blocks.STONE, 3, Blocks.MOSS_BLOCK, 1))
+                .height(6, 13).radius(0.22F).taper(0.6F).lean(1).foundation(8)
+                .build());
+        register(context, JOSHUA_ARCH_KEY, NTFeatures.NATURAL_ARCH.get(), SpireConfiguration.builder(rockMix(
+                        Blocks.SANDSTONE, 6, Blocks.SMOOTH_SANDSTONE, 2, NTBlocks.TRAVERTINE.rock.get(), 2, Blocks.CUT_SANDSTONE, 1))
+                .height(8, 13).radius(0.22F).foundation(10)
+                .build());
+        register(context, JOSHUA_HOODOO_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        Blocks.SANDSTONE, 6, Blocks.SMOOTH_SANDSTONE, 2, NTBlocks.TRAVERTINE.rock.get(), 2, Blocks.CUT_SANDSTONE, 1))
+                .height(6, 11).radius(0.18F).neck(0.35F).cap(2).lean(1).foundation(8)
+                .build());
         register(context, AMBER_ARCH_KEY, NTFeatures.NATURAL_ARCH.get(), SpireConfiguration.builder(amberMix())
                 .height(9, 14).radius(0.22F).foundation(10)
                 .build());

@@ -155,6 +155,26 @@
     {
       "id": "novamterram:seagrass_shelf",
       "required": false
+    },
+    {
+      "id": "novamterram:karst_jungle",
+      "required": false
+    },
+    {
+      "id": "novamterram:fjord_coast",
+      "required": false
+    },
+    {
+      "id": "novamterram:meltwater_basin",
+      "required": false
+    },
+    {
+      "id": "novamterram:joshua_tree_mesa",
+      "required": false
+    },
+    {
+      "id": "novamterram:cranberry_bog",
+      "required": false
     }
   ]
 }

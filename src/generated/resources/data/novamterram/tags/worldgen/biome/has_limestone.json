@@ -31,6 +31,10 @@
     {
       "id": "novamterram:larch_muskeg",
       "required": false
+    },
+    {
+      "id": "novamterram:karst_jungle",
+      "required": false
     }
   ]
 }

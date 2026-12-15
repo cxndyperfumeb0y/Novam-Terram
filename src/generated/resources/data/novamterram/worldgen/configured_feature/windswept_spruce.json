@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:windswept_spruce_tree",
+  "config": {
+    "base_height": 11,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "minecraft:spruce_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "minecraft:spruce_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 3.4
+  }
+}

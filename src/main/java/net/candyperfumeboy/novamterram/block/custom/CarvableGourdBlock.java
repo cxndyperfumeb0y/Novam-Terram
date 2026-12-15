@@ -30,6 +30,18 @@ public class CarvableGourdBlock extends Block {
         this.carved = carved;
     }
 
+    /** Turns this gourd into its carved block, facing the given way, and drops four pumpkin seeds. Used by shears and dispensers. */
+    public void carve(Level level, BlockPos pos, Direction facing) {
+        level.playSound(null, pos, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.setBlock(pos, carved.get().defaultBlockState().setValue(CarvedPumpkinBlock.FACING, facing), 11);
+        ItemEntity seeds = new ItemEntity(level,
+                pos.getX() + 0.5 + facing.getStepX() * 0.65, pos.getY() + 0.1, pos.getZ() + 0.5 + facing.getStepZ() * 0.65,
+                new ItemStack(Items.PUMPKIN_SEEDS, 4));
+        seeds.setDeltaMovement(0.05 * facing.getStepX() + level.random.nextDouble() * 0.02, 0.05,
+                0.05 * facing.getStepZ() + level.random.nextDouble() * 0.02);
+        level.addFreshEntity(seeds);
+    }
+
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
@@ -41,14 +53,7 @@ public class CarvableGourdBlock extends Block {
         }
         Direction clicked = hit.getDirection();
         Direction facing = clicked.getAxis() == Direction.Axis.Y ? player.getDirection().getOpposite() : clicked;
-        level.playSound(null, pos, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 1.0F, 1.0F);
-        level.setBlock(pos, carved.get().defaultBlockState().setValue(CarvedPumpkinBlock.FACING, facing), 11);
-        ItemEntity seeds = new ItemEntity(level,
-                pos.getX() + 0.5 + facing.getStepX() * 0.65, pos.getY() + 0.1, pos.getZ() + 0.5 + facing.getStepZ() * 0.65,
-                new ItemStack(Items.PUMPKIN_SEEDS, 4));
-        seeds.setDeltaMovement(0.05 * facing.getStepX() + level.random.nextDouble() * 0.02, 0.05,
-                0.05 * facing.getStepZ() + level.random.nextDouble() * 0.02);
-        level.addFreshEntity(seeds);
+        carve(level, pos, facing);
         stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
         level.gameEvent(player, GameEvent.SHEAR, pos);
         player.awardStat(Stats.ITEM_USED.get(Items.SHEARS));

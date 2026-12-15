@@ -1,0 +1,40 @@
+{
+  "parent": "novamterram:golem_plating",
+  "display": {
+    "icon": {
+      "id": "novamterram:golem_trim_template_rivet"
+    },
+    "title": {
+      "text": "Dressing the Guardian"
+    },
+    "description": {
+      "text": "Find a golem trim template"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "novamterram:golem_trim_template_rivet",
+              "novamterram:golem_trim_template_band",
+              "novamterram:golem_trim_template_chevron",
+              "novamterram:golem_trim_template_plate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

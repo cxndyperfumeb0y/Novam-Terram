@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:swamp",
+  "features": [
+    "novamterram:gloom_revamp_swamp_willow",
+    "novamterram:gloom_revamp_swamp_willow_shrub",
+    "novamterram:gloom_revamp_swamp_snag",
+    "novamterram:gloom_revamp_swamp_reeds",
+    "novamterram:gloom_revamp_swamp_fungus",
+    "novamterram:gloom_revamp_swamp_lilies",
+    "novamterram:gloom_revamp_swamp_moss",
+    "novamterram:gloom_revamp_swamp_hollow_log",
+    "novamterram:gloom_revamp_swamp_stump"
+  ],
+  "step": "vegetal_decoration"
+}

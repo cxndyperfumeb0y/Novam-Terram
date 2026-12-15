@@ -1,0 +1,38 @@
+{
+  "type": "novamterram:natural_arch",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "novamterram:limestone"
+          },
+          "weight": 7
+        },
+        {
+          "data": {
+            "Name": "minecraft:calcite"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:moss_block"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "foundation": 10,
+    "max_height": 16,
+    "min_height": 10,
+    "radius_ratio": 0.22
+  }
+}

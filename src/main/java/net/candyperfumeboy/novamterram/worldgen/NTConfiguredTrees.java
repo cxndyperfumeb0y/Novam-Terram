@@ -297,6 +297,14 @@ final class NTConfiguredTrees {
                 hand(Blocks.OAK_LOG, NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), 8, 3.2F, 0.08F));
         register(context, FROST_SPRUCE_KEY, NTFeatures.FROST_SPRUCE_TREE.get(),
                 hand(Blocks.SPRUCE_LOG, NTBlocks.FROSTED_SPRUCE_LEAVES.get(), 19, 3.6F, 0F));
+        register(context, SPIRE_SPRUCE_KEY, NTFeatures.SPIRE_SPRUCE_TREE.get(),
+                hand(Blocks.SPRUCE_LOG, Blocks.SPRUCE_LEAVES, 20, 2.6F, 0F));
+        register(context, WINDSWEPT_SPRUCE_KEY, NTFeatures.WINDSWEPT_SPRUCE_TREE.get(),
+                hand(Blocks.SPRUCE_LOG, Blocks.SPRUCE_LEAVES, 11, 3.4F, 0F));
+        register(context, SNOWY_SPRUCE_KEY, NTFeatures.SNOWY_SPRUCE_TREE.get(),
+                hand(Blocks.SPRUCE_LOG, Blocks.SPRUCE_LEAVES, 13, 3.4F, 0F));
+        register(context, JOSHUA_TREE_KEY, NTFeatures.JOSHUA_TREE.get(),
+                hand(Blocks.ACACIA_LOG, Blocks.AZALEA_LEAVES, 5, 1.5F, 0F));
         register(context, FRASER_FIR_KEY, NTFeatures.FRASER_FIR_TREE.get(),
                 hand(Blocks.SPRUCE_LOG, NTBlocks.FRASER_FIR_LEAVES.get(), 14, 2.6F, 0F));
         register(context, KRUMMHOLZ_BIRCH_KEY, NTFeatures.KRUMMHOLZ_BIRCH.get(),

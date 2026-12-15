@@ -85,7 +85,17 @@ public class NTLanguageProvider extends LanguageProvider {
         // Creative tab
         add("creativetab.novam_terram_tab", "Novam Terram: Nature");
         add("creativetab.novam_terram_geology_tab", "Novam Terram: Geology");
-        add("message.novamterram.golem_trim.needs_material", "Hold a trim material in your other hand");
+        add("item.novamterram.smithing_template.golem_trim.applies_to", "Golem Plating");
+        add("item.novamterram.smithing_template.golem_trim.ingredients", "Ingots & Crystals");
+        add("item.novamterram.smithing_template.golem_trim.base_slot_description", "Add golem plating");
+        add("item.novamterram.smithing_template.golem_trim.additions_slot_description", "Add an ingot or crystal");
+        add("item.novamterram.golem_plating.trim", "Golem Trim:");
+        for (String pattern : net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.PATTERNS) {
+            add("trim_pattern.novamterram." + pattern, toTitle(pattern) + " Golem Trim");
+        }
+        for (String material : net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.materialNames()) {
+            add("trim_material.novamterram.golem." + material, toTitle(material) + " Material");
+        }
 
         addConfigText();
 

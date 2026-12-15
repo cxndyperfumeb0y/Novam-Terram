@@ -46,6 +46,14 @@ public class NTFeatures {
 
     public static final DeferredHolder<Feature<?>, FrostSpruceTree> FROST_SPRUCE_TREE =
             FEATURES.register("frost_spruce_tree", () -> new FrostSpruceTree(HandTreeConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, TaigaSpruceTree> SPIRE_SPRUCE_TREE =
+            FEATURES.register("spire_spruce_tree", () -> new TaigaSpruceTree(HandTreeConfiguration.CODEC, TaigaSpruceTree.Style.SPIRE));
+    public static final DeferredHolder<Feature<?>, TaigaSpruceTree> WINDSWEPT_SPRUCE_TREE =
+            FEATURES.register("windswept_spruce_tree", () -> new TaigaSpruceTree(HandTreeConfiguration.CODEC, TaigaSpruceTree.Style.WINDSWEPT));
+    public static final DeferredHolder<Feature<?>, TaigaSpruceTree> SNOWY_SPRUCE_TREE =
+            FEATURES.register("snowy_spruce_tree", () -> new TaigaSpruceTree(HandTreeConfiguration.CODEC, TaigaSpruceTree.Style.SNOWY));
+    public static final DeferredHolder<Feature<?>, JoshuaTree> JOSHUA_TREE =
+            FEATURES.register("joshua_tree", () -> new JoshuaTree(HandTreeConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, FraserFirTree> FRASER_FIR_TREE =
             FEATURES.register("fraser_fir_tree", () -> new FraserFirTree(HandTreeConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, KrummholzBirch> KRUMMHOLZ_BIRCH =

@@ -11,6 +11,10 @@
     {
       "id": "novamterram:matorral_hills",
       "required": false
+    },
+    {
+      "id": "novamterram:karst_jungle",
+      "required": false
     }
   ]
 }

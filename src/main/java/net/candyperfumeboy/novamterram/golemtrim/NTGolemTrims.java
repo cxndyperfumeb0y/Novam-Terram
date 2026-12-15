@@ -33,6 +33,24 @@ public class NTGolemTrims {
                     .sync(GolemTrim.STREAM_CODEC)
                     .build());
 
+    /** The trim carried by trimmed golem plating. */
+    public static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(NovamTerram.MOD_ID);
+    public static final java.util.function.Supplier<net.minecraft.core.component.DataComponentType<GolemTrim>> TRIM_COMPONENT =
+            COMPONENTS.registerComponentType("golem_trim", b -> b.persistent(GolemTrim.CODEC).networkSynchronized(GolemTrim.STREAM_CODEC));
+
+    public static final DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<?>> RECIPE_SERIALIZERS =
+            DeferredRegister.create(net.minecraft.core.registries.Registries.RECIPE_SERIALIZER, NovamTerram.MOD_ID);
+    static {
+        RECIPE_SERIALIZERS.register("golem_trim", () -> GolemTrimRecipe.SERIALIZER);
+    }
+
+    /** Which pumpkin or squash block a snow golem wears (the block's id path). Vanilla golems have none. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<String>> GOURD_HEAD = ATTACHMENTS.register("gourd_head",
+            () -> AttachmentType.builder((Supplier<String>) () -> null)
+                    .serialize(com.mojang.serialization.Codec.STRING)
+                    .sync(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8)
+                    .build());
+
     /** Material name to 0xRRGGBB tint. */
     private static Map<String, Integer> colours;
     /** Item to material name. */
@@ -40,6 +58,8 @@ public class NTGolemTrims {
 
     public static void register(IEventBus bus) {
         ATTACHMENTS.register(bus);
+        COMPONENTS.register(bus);
+        RECIPE_SERIALIZERS.register(bus);
     }
 
     private static void init() {
@@ -79,6 +99,32 @@ public class NTGolemTrims {
     public static int colourOf(String material) {
         init();
         return colours.getOrDefault(material, 0xFFFFFF);
+    }
+
+    /** All material names, for the language file. */
+    public static java.util.Set<String> materialNames() {
+        init();
+        return colours.keySet();
+    }
+
+    /** A smithing template item for one pattern, built like vanilla's armor trim template. */
+    public static Item template(String pattern) {
+        net.minecraft.network.chat.MutableComponent applies = net.minecraft.network.chat.Component.translatable("item.novamterram.smithing_template.golem_trim.applies_to").withStyle(net.minecraft.ChatFormatting.BLUE);
+        net.minecraft.network.chat.MutableComponent ingredients = net.minecraft.network.chat.Component.translatable("item.novamterram.smithing_template.golem_trim.ingredients").withStyle(net.minecraft.ChatFormatting.BLUE);
+        net.minecraft.network.chat.MutableComponent title = net.minecraft.network.chat.Component.translatable("trim_pattern.novamterram." + pattern).withStyle(net.minecraft.ChatFormatting.GRAY);
+        net.minecraft.network.chat.MutableComponent baseSlot = net.minecraft.network.chat.Component.translatable("item.novamterram.smithing_template.golem_trim.base_slot_description");
+        net.minecraft.network.chat.MutableComponent addSlot = net.minecraft.network.chat.Component.translatable("item.novamterram.smithing_template.golem_trim.additions_slot_description");
+        java.util.List<net.minecraft.resources.ResourceLocation> baseIcons = java.util.List.of(
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_ingot"));
+        java.util.List<net.minecraft.resources.ResourceLocation> addIcons = java.util.List.of(
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_ingot"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_redstone_dust"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_lapis_lazuli"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_quartz"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_diamond"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_emerald"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_amethyst_shard"));
+        return new net.minecraft.world.item.SmithingTemplateItem(applies, ingredients, title, baseSlot, addSlot, baseIcons, addIcons);
     }
 
     /** The pattern a template item stands for, or null. */

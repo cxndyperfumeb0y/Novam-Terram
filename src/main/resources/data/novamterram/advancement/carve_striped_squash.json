@@ -1,0 +1,37 @@
+{
+  "parent": "novamterram:carve_white_pumpkin",
+  "display": {
+    "icon": {
+      "id": "novamterram:striped_jack_o_lantern"
+    },
+    "title": {
+      "text": "Striped Glow"
+    },
+    "description": {
+      "text": "Carve and light a striped squash"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "novamterram:striped_jack_o_lantern"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

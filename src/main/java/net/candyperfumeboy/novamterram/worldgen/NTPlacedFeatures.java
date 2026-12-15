@@ -513,6 +513,9 @@ public class NTPlacedFeatures {
         NTPlacedTerrain.bootstrap(context);
         NTGeologyWorldgen.placed(context);
         NTTransitional.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.TaigaRevamp.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.GloomRevamp.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.NewBiomeFeatures.placed(context);
         gateSource = null;
         net.candyperfumeboy.novamterram.worldgen.biome.features.SavannaRevamp.variants(context);
     }

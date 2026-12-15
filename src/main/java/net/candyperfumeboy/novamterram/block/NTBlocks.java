@@ -248,6 +248,9 @@ public class NTBlocks {
     public static final DeferredBlock<Block> TORCH_LILY = NTFlora.tall("torch_lily", 0.65F);
     public static final DeferredBlock<Block> ELEPHANT_GRASS = NTFlora.tall("elephant_grass", 0.5F);
     public static final DeferredBlock<Block> CATTAIL = NTFlora.tall("cattail", 0.65F);
+    public static final DeferredBlock<Block> JOSHUA_SAPLING = NTFlora.sapling("joshua_sapling", NTTreeGrowers.JOSHUA, Blocks.ACACIA_SAPLING, 0.3F);
+    public static final DeferredBlock<Block> CRANBERRY_BUSH = NTFlora.bush("cranberry_bush", () -> net.candyperfumeboy.novamterram.item.NTItems.CRANBERRY.get(), 0.5F);
+    public static final DeferredBlock<Block> SPHAGNUM = NTFlora.leafCarpet("sphagnum", MapColor.COLOR_LIGHT_GREEN, null, 0.3F);
     public static final DeferredBlock<Block> HUCKLEBERRY_BUSH = NTFlora.bush("huckleberry_bush", () -> net.candyperfumeboy.novamterram.item.NTItems.HUCKLEBERRY.get(), 0.5F);
     public static final DeferredBlock<Block> SUNDEW = NTFlora.cross("sundew", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
 

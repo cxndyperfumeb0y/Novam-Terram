@@ -117,6 +117,19 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                     .unlockedBy("has_" + gn, has(gourd.get()))
                     .save(recipeOutput);
         }
+        // golem plating: eight iron ingots. Trimming it is a smithing recipe (data/novamterram/recipe/golem_trim_smithing.json).
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, NTItems.GOLEM_PLATING.get())
+                .pattern("III").pattern("I I").pattern("III")
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .save(recipeOutput);
+        // a golem trim template copies itself: seven diamonds, an iron block and the template, as in vanilla
+        NTItems.GOLEM_TRIM_TEMPLATES.forEach((pattern, template) ->
+                ShapedRecipeBuilder.shaped(RecipeCategory.MISC, template.get(), 2)
+                        .pattern("DTD").pattern("DID").pattern("DDD")
+                        .define('D', Items.DIAMOND).define('T', template.get()).define('I', Items.IRON_BLOCK)
+                        .unlockedBy("has_golem_trim_template_" + pattern, has(template.get()))
+                        .save(recipeOutput, NovamTerram.MOD_ID + ":golem_trim_template_" + pattern + "_duplication"));
         // jack-o'-lanterns: a carved gourd over a torch, as in vanilla
         for (var pair : java.util.List.of(
                 java.util.Map.entry(NTBlocks.CARVED_WHITE_PUMPKIN, NTBlocks.WHITE_JACK_O_LANTERN),

@@ -19,6 +19,10 @@
     {
       "id": "novamterram:silverbirch_taiga",
       "required": false
+    },
+    {
+      "id": "novamterram:fjord_coast",
+      "required": false
     }
   ]
 }

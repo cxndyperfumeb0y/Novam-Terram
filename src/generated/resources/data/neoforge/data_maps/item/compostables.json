@@ -105,6 +105,12 @@
     "novamterram:cotton_grass": {
       "chance": 0.65
     },
+    "novamterram:cranberry": {
+      "chance": 0.3
+    },
+    "novamterram:cranberry_bush": {
+      "chance": 0.5
+    },
     "novamterram:desert_marigold": {
       "chance": 0.65
     },
@@ -181,6 +187,9 @@
       "chance": 0.3
     },
     "novamterram:jacaranda_sapling": {
+      "chance": 0.3
+    },
+    "novamterram:joshua_sapling": {
       "chance": 0.3
     },
     "novamterram:labrador_tea": {
@@ -362,6 +371,9 @@
     },
     "novamterram:snowdrop": {
       "chance": 0.65
+    },
+    "novamterram:sphagnum": {
+      "chance": 0.3
     },
     "novamterram:striped_squash": {
       "chance": 0.65

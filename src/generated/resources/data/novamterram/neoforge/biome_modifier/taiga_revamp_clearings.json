@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:taiga",
+  "features": [
+    "novamterram:taiga_revamp_clearing_grass",
+    "novamterram:taiga_revamp_clearing_flowers"
+  ],
+  "step": "vegetal_decoration"
+}

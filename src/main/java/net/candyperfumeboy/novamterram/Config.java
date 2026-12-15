@@ -46,6 +46,16 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_PRAIRIE_SCRUB = toggle("biomes.enable_prairie_scrub", "Should the Prairie Scrub (the dry, shrubby fringe where plains start to give way to arid land) generate?", true);
 
+    public static final ModConfigSpec.BooleanValue ENABLE_KARST_JUNGLE = toggle("biomes.enable_karst_jungle", "Should the Karst Jungle (limestone towers rising out of wet jungle) generate?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_FJORD_COAST = toggle("biomes.enable_fjord_coast", "Should the Fjord Coast (cold coast of steep cliffs cut by long flooded channels) generate?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_MELTWATER_BASIN = toggle("biomes.enable_meltwater_basin", "Should the Meltwater Basin (a flat cold outwash basin of glacial pools and gravel) generate?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_JOSHUA_TREE_MESA = toggle("biomes.enable_joshua_tree_mesa", "Should the Joshua Tree Mesa (flat-topped desert mesas with joshua trees) generate?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_CRANBERRY_BOG = toggle("biomes.enable_cranberry_bog", "Should the Cranberry Bog (a cool, flat, wet peat bog) generate?", true);
+
     public static final ModConfigSpec.BooleanValue ENABLE_MIOMBO_WOODLAND = toggle("biomes.enable_miombo_woodland", "Should the Miombo Woodland (the open woodland belt between jungle and savanna) generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_CLOUD_FOREST = toggle("biomes.enable_cloud_forest", "Should the Cloud Forest (the mist-wreathed, moss-hung highland of the wet volcanic islands) generate?", true);
@@ -117,6 +127,15 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_ORES = toggle("features.enable_ores",
             "Should our ores and gems generate underground?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_GOLEM_TRIMS = toggle("features.enable_golem_trims",
+            "Can iron golems be trimmed with golem plating (and can the plating be made at a smithing table)?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_GOURD_GOLEMS = toggle("features.enable_gourd_golems",
+            "Do carved white pumpkins, striped squashes and their jack-o'-lanterns bring snow golems to life?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_DISPENSER_SHEARS = toggle("features.enable_dispenser_shears",
+            "Can dispensers with shears carve our gourds and take trims and gourd heads off golems?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_GOLEM_AND_GOURD_TRADES = toggle("features.enable_golem_and_gourd_trades",
+            "Do villagers and the wandering trader trade gourds, golem plating and golem trim templates?", true);
 
     // --- TERRAIN SETTINGS ---
 

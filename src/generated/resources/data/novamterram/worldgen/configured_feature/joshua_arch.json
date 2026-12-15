@@ -1,0 +1,38 @@
+{
+  "type": "novamterram:natural_arch",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:sandstone"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "minecraft:smooth_sandstone"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "novamterram:travertine"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:cut_sandstone"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "foundation": 10,
+    "max_height": 13,
+    "min_height": 8,
+    "radius_ratio": 0.22
+  }
+}

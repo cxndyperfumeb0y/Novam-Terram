@@ -137,6 +137,42 @@ public final class NTSpecialPlacement {
     private static final float MIRE_E_MIN =  0.05F;   // flat ground only
     private static final float MIRE_W_MIN =  0.27F;   // keeps it away from rivers
 
+    // ---- Karst Jungle: warm, wet lowland jungle on its weirdness side (terrain: karst_boost.json, whose masks match these limits).
+    // It is checked before the Andean and Matorral hills, because the towers lift the ground high enough to qualify for them.
+    private static final float KARST_T_MIN = 0.28F, KARST_T_MAX = 0.52F;
+    private static final float KARST_H_MIN = 0.35F;
+    private static final float KARST_C_MIN = 0.15F;
+    private static final float KARST_E_MIN = -0.20F, KARST_E_MAX = 0.35F;
+    private static final float KARST_W_MIN = 0.35F;
+
+    // ---- Fjord Coast: the cold coast (terrain: fjord_boost.json). Checked first of the cold special biomes.
+    private static final float FJORD_T_MIN = -0.50F, FJORD_T_MAX = -0.10F;
+    private static final float FJORD_C_MIN = -0.03F, FJORD_C_MAX = 0.25F;
+
+    // ---- Meltwater Basin: cold, flat, inland ground on one weirdness band, with no terrain change of its own ----
+    private static final float MELT_T_MIN = -0.55F, MELT_T_MAX = -0.38F;
+    private static final float MELT_H_MIN = -0.10F;
+    private static final float MELT_C_MIN = 0.25F;
+    private static final float MELT_E_MIN = 0.45F;
+    private static final float MELT_W_MIN = 0.10F, MELT_W_MAX = 0.40F;
+    private static final float MELT_MAX_LIFT = 0.35F;
+
+    // ---- Joshua Tree Mesa: hot, dry, inland; only the flat tops of the mesas (terrain: joshua_boost.json), which the Sahel
+    // (low ground, lift at most 0.30) never reaches. Checked before the Sahel.
+    private static final float JOSHUA_T_MIN = 0.50F;
+    private static final float JOSHUA_H_MAX = -0.20F;
+    private static final float JOSHUA_C_MIN = 0.20F;
+    private static final float JOSHUA_E_MAX = 0.35F;
+    private static final float JOSHUA_MIN_LIFT = 0.40F;
+
+    // ---- Cranberry Bog: cool, wet, flat lowland on the plain (negative weirdness) side ----
+    private static final float BOG_T_MIN = -0.40F, BOG_T_MAX = -0.12F;
+    private static final float BOG_H_MIN = 0.30F;
+    private static final float BOG_C_MIN = 0.0F, BOG_C_MAX = 0.45F;
+    private static final float BOG_E_MIN = 0.55F;
+    private static final float BOG_W_MAX = 0.0F;
+    private static final float BOG_MAX_LIFT = 0.30F;
+
     private static final Map<BiomeSource, Map<ResourceKey<Biome>, Holder<Biome>>> CACHE = new ConcurrentHashMap<>();
 
     public static Holder<Biome> apply(BiomeSource source, Holder<Biome> chosen,
@@ -190,6 +226,18 @@ public final class NTSpecialPlacement {
             return vanilla && (chosen.is(net.minecraft.tags.BiomeTags.IS_FOREST) || chosen.is(net.minecraft.tags.BiomeTags.IS_TAIGA)
                     || chosen.is(Biomes.PLAINS) || chosen.is(Biomes.SNOWY_PLAINS) || chosen.is(Biomes.SUNFLOWER_PLAINS));
         }
+        if (wanted.equals(NTBiomes.KARST_JUNGLE)) {
+            return chosen.is(net.minecraft.tags.BiomeTags.IS_JUNGLE) || chosen.is(NTBiomes.RAINFOREST);
+        }
+        if (wanted.equals(NTBiomes.JOSHUA_TREE_MESA)) {
+            return chosen.is(Biomes.DESERT) || chosen.is(Biomes.SAVANNA) || chosen.is(Biomes.SAVANNA_PLATEAU) || chosen.is(NTBiomes.SAHEL);
+        }
+        if (wanted.equals(NTBiomes.FJORD_COAST) || wanted.equals(NTBiomes.MELTWATER_BASIN) || wanted.equals(NTBiomes.CRANBERRY_BOG)) {
+            // vanilla land (and the cold beaches and shores of the fjord): never our own biomes, rivers or deep water
+            boolean vanilla = chosen.unwrapKey().map(k -> k.location().getNamespace().equals("minecraft")).orElse(false);
+            return vanilla && !chosen.is(net.minecraft.tags.BiomeTags.IS_OCEAN) && !chosen.is(net.minecraft.tags.BiomeTags.IS_DEEP_OCEAN)
+                    && !chosen.is(Biomes.MUSHROOM_FIELDS);
+        }
         if (wanted.equals(NTBiomes.PRAIRIE_SCRUB)) {
             return chosen.is(Biomes.PLAINS) || chosen.is(Biomes.SUNFLOWER_PLAINS) || chosen.is(Biomes.SAVANNA)
                     || chosen.is(NTBiomes.MYRTLE_FIELDS);
@@ -211,6 +259,26 @@ public final class NTSpecialPlacement {
             if (!(dry || wet) || !Config.ENABLE_AEGEAN.get()) return null;
             boolean maquis = lift >= ISLAND_CENTRE_LIFT && h >= MAQUIS_MIN_HUMIDITY && Config.ENABLE_MAQUIS.get();
             return maquis ? NTBiomes.MAQUIS : NTBiomes.AEGEAN;
+        }
+
+        if (Config.ENABLE_KARST_JUNGLE.get() && c >= KARST_C_MIN && t >= KARST_T_MIN && t <= KARST_T_MAX && h >= KARST_H_MIN
+                && e >= KARST_E_MIN && e <= KARST_E_MAX && w >= KARST_W_MIN) {
+            return NTBiomes.KARST_JUNGLE;
+        }
+        if (Config.ENABLE_FJORD_COAST.get() && c >= FJORD_C_MIN && c <= FJORD_C_MAX && t >= FJORD_T_MIN && t <= FJORD_T_MAX) {
+            return NTBiomes.FJORD_COAST;
+        }
+        if (Config.ENABLE_JOSHUA_TREE_MESA.get() && lift >= JOSHUA_MIN_LIFT && c >= JOSHUA_C_MIN && t >= JOSHUA_T_MIN
+                && h <= JOSHUA_H_MAX && e <= JOSHUA_E_MAX) {
+            return NTBiomes.JOSHUA_TREE_MESA;
+        }
+        if (Config.ENABLE_MELTWATER_BASIN.get() && lift <= MELT_MAX_LIFT && c >= MELT_C_MIN && e >= MELT_E_MIN
+                && t >= MELT_T_MIN && t <= MELT_T_MAX && h >= MELT_H_MIN && w >= MELT_W_MIN && w <= MELT_W_MAX) {
+            return NTBiomes.MELTWATER_BASIN;
+        }
+        if (Config.ENABLE_CRANBERRY_BOG.get() && lift <= BOG_MAX_LIFT && c >= BOG_C_MIN && c <= BOG_C_MAX && e >= BOG_E_MIN
+                && t >= BOG_T_MIN && t <= BOG_T_MAX && h >= BOG_H_MIN && w <= BOG_W_MAX) {
+            return NTBiomes.CRANBERRY_BOG;
         }
 
         if (Config.ENABLE_MATORRAL_HILLS.get() && lift >= MATORRAL_MIN_LIFT && c >= ANDEAN_C_MIN && e <= MATORRAL_E_MAX

@@ -35,6 +35,10 @@
     {
       "id": "novamterram:larch_muskeg",
       "required": false
+    },
+    {
+      "id": "novamterram:fjord_coast",
+      "required": false
     }
   ]
 }

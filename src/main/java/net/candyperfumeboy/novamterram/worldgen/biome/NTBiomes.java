@@ -29,6 +29,11 @@ public class NTBiomes {
         public static final ResourceKey<Biome> ANDEAN_HILLS = registerKey("andean_hills");
         public static final ResourceKey<Biome> MATORRAL_HILLS = registerKey("matorral_hills");
         public static final ResourceKey<Biome> PRAIRIE_SCRUB = registerKey("prairie_scrub");
+        public static final ResourceKey<Biome> KARST_JUNGLE = registerKey("karst_jungle");
+        public static final ResourceKey<Biome> FJORD_COAST = registerKey("fjord_coast");
+        public static final ResourceKey<Biome> MELTWATER_BASIN = registerKey("meltwater_basin");
+        public static final ResourceKey<Biome> JOSHUA_TREE_MESA = registerKey("joshua_tree_mesa");
+        public static final ResourceKey<Biome> CRANBERRY_BOG = registerKey("cranberry_bog");
         public static final ResourceKey<Biome> MIOMBO_WOODLAND = registerKey("miombo_woodland");
         public static final ResourceKey<Biome> SAHEL = registerKey("sahel");
         public static final ResourceKey<Biome> RAINFOREST = registerKey("rainforest");

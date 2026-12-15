@@ -234,12 +234,20 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.MATORRAL_HILLS, when(aboveDeepslate, when(blotch, rock(NTBlocks.MARBLE)))),
                 forBiome(NTBiomes.SAHEL,          when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 forBiome(NTBiomes.MIOMBO_WOODLAND, when(aboveDeepslate, when(blotch, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_miombo_soapstone", 20, 28)))),
+                forBiome(NTBiomes.KARST_JUNGLE,   when(aboveDeepslate, graded(NTBlocks.LIMESTONE, NTBlocks.MARBLE, "nt_karst_marble", 18, 26))),
+                forBiome(NTBiomes.FJORD_COAST,    when(aboveDeepslate, graded(NTBlocks.GNEISS, NTBlocks.SLATE, "nt_fjord_slate", 16, 24))),
+                forBiome(NTBiomes.MELTWATER_BASIN, when(aboveDeepslate, graded(NTBlocks.GNEISS, NTBlocks.SLATE, "nt_melt_slate", 16, 24))),
+                forBiome(NTBiomes.JOSHUA_TREE_MESA, when(aboveDeepslate, graded(NTBlocks.TRAVERTINE, NTBlocks.LIMESTONE, "nt_mesa_limestone", 30, 40))),
+                forBiome(NTBiomes.CRANBERRY_BOG,  when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_bog_slate", 24, 32))),
                 forBiome(NTBiomes.PRAIRIE_SCRUB,  when(aboveDeepslate, when(blotch, graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_prairie_limestone", 40, 48)))),
                 forBiome(NTBiomes.MONSOON_FOREST, when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_monsoon_slate", 24, 32))),
                 forBiome(NTBiomes.MORAINE_HILLS,  when(aboveDeepslate, when(blotch, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_moraine_gneiss", 16, 24)))),
                 forBiome(NTBiomes.PIEDMONT,       when(aboveDeepslate, when(blotch, rock(NTBlocks.GNEISS)))),
                 forBiome(NTBiomes.WILLOW_BOTTOMLAND, when(aboveDeepslate, when(blotch, graded(NTBlocks.SHALE, NTBlocks.LIMESTONE, "nt_bottom_limestone", 30, 38)))),
                 forBiome(NTBiomes.ALDER_CARR,     when(aboveDeepslate, when(blotch, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_carr_slate", 24, 32)))),
+                // mudstone of the flats (shale over slate) and the chalky sea floor of the shelf
+                forBiome(NTBiomes.TIDAL_FLATS,    when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_flats_slate", 24, 32))),
+                forBiome(NTBiomes.SEAGRASS_SHELF, when(aboveDeepslate, graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_shelf_limestone", 30, 40))),
 
                 // Vanilla biomes get the three rocks of the everyday landscape, in broad patches. These start
                 // below the surface layers, so the grass, dirt and sand on top stay as they are.
@@ -375,8 +383,14 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.MONSOON_FOREST, monsoonForest()),
                 forBiome(NTBiomes.SAHEL, sahel()),
                 forBiome(NTBiomes.PRAIRIE_SCRUB, prairieScrub()),
+                forBiome(NTBiomes.KARST_JUNGLE, karstJungle()),
+                forBiome(NTBiomes.FJORD_COAST, fjordCoast()),
+                forBiome(NTBiomes.MELTWATER_BASIN, meltwaterBasin()),
+                forBiome(NTBiomes.JOSHUA_TREE_MESA, joshuaTreeMesa()),
+                forBiome(NTBiomes.CRANBERRY_BOG, cranberryBog()),
                 forBiome(NTBiomes.MIOMBO_WOODLAND, miombo()),
                 forBiome(Biomes.DESERT, desert()),
+                forBiome(Biomes.TAIGA, taiga()),
                 forBiome(Biomes.RIVER,           riverBed()),
 
                 // Vanilla Forest and Flower Forest keep their grass and dirt, with a little variation
@@ -442,6 +456,14 @@ public class NTSurfaceRules {
                                         forBiome(NTBiomes.LARCH_MUSKEG, rock(NTBlocks.SHALE)),
                                         forBiome(NTBiomes.BLACKWOOD_FOREST, sequence(when(noise(Noises.GRAVEL, 0.25), rock(NTBlocks.SLATE)), ANDESITE)),
                                         forBiome(NTBiomes.THAW_MEADOWS, rock(NTBlocks.CHALK)),
+                                        forBiome(NTBiomes.KARST_JUNGLE, sequence(when(noise(Noises.PATCH, 0.3), MOSS_BLOCK), rock(NTBlocks.LIMESTONE))),
+                                        forBiome(NTBiomes.FJORD_COAST, sequence(when(noise(Noises.SURFACE, 0.3), block(Blocks.GRANITE)), rock(NTBlocks.GNEISS))),
+                                        forBiome(NTBiomes.JOSHUA_TREE_MESA, sequence(
+                                                band("nt_mesa_a", 76, 80, block(Blocks.SMOOTH_SANDSTONE)),
+                                                band("nt_mesa_b", 88, 92, rock(NTBlocks.TRAVERTINE)),
+                                                band("nt_mesa_c", 100, 104, block(Blocks.CUT_SANDSTONE)),
+                                                band("nt_mesa_d", 112, 115, block(Blocks.SMOOTH_SANDSTONE)),
+                                                when(noise(Noises.PATCH, 0.3), rock(NTBlocks.TRAVERTINE)), SANDSTONE)),
                                         // Every other Novam Terram biome. (This used to be a bare STONE, which also
                                         // turned steep ground in vanilla biomes to stone.)
                                         when(anyNovamTerramBiome(), STONE)))));
@@ -508,6 +530,50 @@ public class NTSurfaceRules {
                         when(noise(Noises.PATCH, 0.3), MUD),
                         COARSE_DIRT)),
                 when(noise(Noises.PATCH, 0.6), COARSE_DIRT),
+                GRASS), DIRT);
+    }
+
+    // ---- Karst Jungle: grass with moss and podzol; the towers are limestone (the steep-ground rule above) ----
+    private static RuleSource karstJungle() {
+        return landSurface(sequence(
+                when(noise(Noises.PATCH, 0.55), MOSS_BLOCK),
+                when(noise(Noises.SURFACE, 0.6), PODZOL),
+                GRASS), DIRT);
+    }
+
+    // ---- Fjord Coast: grass with gravel shingle, moss and coarse dirt ----
+    private static RuleSource fjordCoast() {
+        return landSurface(sequence(
+                onShore(GRAVEL),                                  // shingle beaches at the head of every inlet
+                when(noise(Noises.GRAVEL, 0.45), GRAVEL),
+                when(noise(Noises.PATCH, 0.5), MOSS_BLOCK),
+                when(noise(Noises.SURFACE, 0.55), COARSE_DIRT),
+                GRASS), DIRT);
+    }
+
+    // ---- Meltwater Basin: mostly gravel outwash, with sand bars, clay and thin grass ----
+    private static RuleSource meltwaterBasin() {
+        return landSurface(sequence(
+                when(noise(Noises.GRAVEL, 0.1), GRAVEL),
+                when(noise(Noises.PATCH, 0.3), SAND),
+                when(noise(Noises.SURFACE, 0.55), CLAY),
+                GRASS), DIRT);
+    }
+
+    // ---- Joshua Tree Mesa: sand with gravel pavement and coarse dirt, sandstone below ----
+    private static RuleSource joshuaTreeMesa() {
+        return surface(sequence(
+                when(noise(Noises.GRAVEL, 0.6), GRAVEL),
+                when(noise(Noises.PATCH, 0.45), COARSE_DIRT),
+                SAND), SANDSTONE);
+    }
+
+    // ---- Cranberry Bog: peat and moss with pockets of mud, grass between ----
+    private static RuleSource cranberryBog() {
+        return landSurface(sequence(
+                when(noise(Noises.SURFACE, 0.3), PEAT),
+                when(noise(Noises.PATCH, 0.4), MOSS_BLOCK),
+                when(noise(Noises.GRAVEL, 0.6), MUD),
                 GRASS), DIRT);
     }
 
@@ -624,6 +690,15 @@ public class NTSurfaceRules {
                         rock(NTBlocks.GNEISS)))),
                 when(noise(Noises.PATCH, 0.5), MOSS_BLOCK),
                 when(noise(Noises.PATCH, 0.3, 0.6), PODZOL),
+                GRASS), DIRT);
+    }
+
+    // ---- Taiga: podzol, moss and coarse dirt patches in the grass, like a real boreal floor ----
+    private static RuleSource taiga() {
+        return landSurface(sequence(
+                when(noise(Noises.PATCH, 0.7, 0.8), PODZOL),              // needle litter, rare
+                when(noise(Noises.PATCH, 0.81),       MOSS_BLOCK),         // mossy hollows
+                when(noise(Noises.SURFACE, 0.55),     COARSE_DIRT),        // bare, trodden earth
                 GRASS), DIRT);
     }
 

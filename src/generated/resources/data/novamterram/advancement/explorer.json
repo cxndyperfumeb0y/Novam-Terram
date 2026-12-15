@@ -225,6 +225,22 @@
       },
       "trigger": "minecraft:location"
     },
+    "cranberry_bog": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:cranberry_bog"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "cypress_fen": {
       "conditions": {
         "player": [
@@ -241,6 +257,22 @@
       },
       "trigger": "minecraft:location"
     },
+    "fjord_coast": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:fjord_coast"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "heath": {
       "conditions": {
         "player": [
@@ -250,6 +282,38 @@
             "predicate": {
               "location": {
                 "biomes": "novamterram:heath"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "joshua_tree_mesa": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:joshua_tree_mesa"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "karst_jungle": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:karst_jungle"
               }
             }
           }
@@ -298,6 +362,22 @@
             "predicate": {
               "location": {
                 "biomes": "novamterram:matorral_hills"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "meltwater_basin": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:meltwater_basin"
               }
             }
           }
@@ -612,6 +692,21 @@
     ],
     [
       "prairie_scrub"
+    ],
+    [
+      "karst_jungle"
+    ],
+    [
+      "fjord_coast"
+    ],
+    [
+      "meltwater_basin"
+    ],
+    [
+      "joshua_tree_mesa"
+    ],
+    [
+      "cranberry_bog"
     ],
     [
       "miombo_woodland"
