@@ -83,7 +83,9 @@ public class NTLanguageProvider extends LanguageProvider {
 
     private void addText() {
         // Creative tab
-        add("creativetab.novam_terram_tab", "Novam Terram");
+        add("creativetab.novam_terram_tab", "Novam Terram: Nature");
+        add("creativetab.novam_terram_geology_tab", "Novam Terram: Geology");
+        add("message.novamterram.golem_trim.needs_material", "Hold a trim material in your other hand");
 
         addConfigText();
 

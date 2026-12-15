@@ -21,116 +21,30 @@ public class NTCreativeModTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, NovamTerram.MOD_ID);
 
+    /** Geology: gems, ores, every rock family, the sands and sandstones and the soils. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> NOVAM_TERRAM_GEOLOGY_TAB =
+            CREATIVE_MODE_TABS.register("novam_terram_geology_tab", () -> CreativeModeTab.builder()
+                    .title(Component.translatable("creativetab.novam_terram_geology_tab"))
+                    .icon(() -> new ItemStack(NTBlocks.GEMS.get(0).cut.get()))
+                    .displayItems((parameters, tabOutput) -> geology(tabOutput))
+                    .build());
+
+    /** The natural world: trees, wood, leaves, plants, foods, mob drops and spawn eggs (and anything not yet sorted). */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> NOVAM_TERRAM_TAB =
             CREATIVE_MODE_TABS.register("novam_terram_tab", () -> CreativeModeTab.builder()
                     .title(Component.translatable("creativetab.novam_terram_tab"))
                     .icon(() -> new ItemStack(NTItems.OLIVE.get()))
-
+                    .withTabsBefore(NOVAM_TERRAM_GEOLOGY_TAB.getKey())
                     .displayItems((parameters, tabOutput) -> {
 
-                        // Remember everything that gets added below, so the catch-all at the end can find the rest.
+                        // Remember everything that gets added, so the catch-all at the end can find the rest.
+                        // Everything on the geology tab counts as already shown.
                         Set<Item> shown = new HashSet<>();
+                        geology((stack, visibility) -> shown.add(stack.getItem()));
                         CreativeModeTab.Output output = (stack, visibility) -> {
                             shown.add(stack.getItem());
                             tabOutput.accept(stack, visibility);
                         };
-
-                        // --- MINERALS & ORES ---
-                        // Every gem lists the same way: gem, rough gem, then its ores in stone, deepslate and every rock
-                        for (var gem : NTBlocks.GEMS) {
-                            gem(output, gem);
-                        }
-
-                        output.accept(NTItems.LIGNITE_COAL.get());
-                        output.accept(NTBlocks.LIGNITE_BLOCK.get());
-                        output.accept(NTBlocks.LIGNITE_ORE.get());
-                        output.accept(NTBlocks.DEEPSLATE_LIGNITE_ORE.get());
-                        output.accept(NTBlocks.LIGNITE_NETHER_ORE.get());
-                        output.accept(NTBlocks.LIGNITE_END_ORE.get());
-
-                        // --- ROCKS ---
-                        for (NTRockSet rock : NTBlocks.ROCK_SETS) {
-                            output.accept(rock.rock.get());
-                            output.accept(rock.cobble.get());
-                            output.accept(rock.cobbleStairs.get());
-                            output.accept(rock.cobbleSlab.get());
-                            output.accept(rock.cobbleWall.get());
-                            output.accept(rock.mossyCobble.get());
-                            output.accept(rock.mossyStairs.get());
-                            output.accept(rock.mossySlab.get());
-                            output.accept(rock.mossyWall.get());
-                            output.accept(rock.pillar.get());
-                            output.accept(rock.tiles.get());
-                            output.accept(rock.tileStairs.get());
-                            output.accept(rock.tileSlab.get());
-                            output.accept(rock.stairs.get());
-                            output.accept(rock.slab.get());
-                            output.accept(rock.wall.get());
-                            output.accept(rock.polished.get());
-                            output.accept(rock.polishedStairs.get());
-                            output.accept(rock.polishedSlab.get());
-                            output.accept(rock.bricks.get());
-                            output.accept(rock.brickStairs.get());
-                            output.accept(rock.brickSlab.get());
-                            output.accept(rock.brickWall.get());
-                            output.accept(rock.chiseled.get());
-                            output.accept(rock.polishedWall.get());
-                            output.accept(rock.tileWall.get());
-                            output.accept(rock.crackedBricks.get());
-                            output.accept(rock.crackedTiles.get());
-                            output.accept(rock.mossyBricks.get());
-                            output.accept(rock.mossyBrickStairs.get());
-                            output.accept(rock.mossyBrickSlab.get());
-                            output.accept(rock.mossyBrickWall.get());
-                            output.accept(rock.button.get());
-                            output.accept(rock.pressurePlate.get());
-                            output.accept(rock.polishedButton.get());
-                            output.accept(rock.polishedPressurePlate.get());
-                        }
-
-                        // --- SANDS, SOILS & STONE ---
-                        output.accept(NTBlocks.BLUE_PODZOL.get());
-                        output.accept(NTBlocks.SAFFRON_MOSS.get());
-
-                        // Olivine Set
-                        output.accept(NTBlocks.OLIVINE_SAND.get());
-                        output.accept(NTBlocks.OLIVINE_SANDSTONE.get());
-                        output.accept(NTBlocks.CUT_OLIVINE_SANDSTONE.get());
-                        output.accept(NTBlocks.CHISELED_OLIVINE_SANDSTONE.get());
-                        output.accept(NTBlocks.OLIVINE_SANDSTONE_STAIRS.get());
-                        output.accept(NTBlocks.OLIVINE_SANDSTONE_SLAB.get());
-                        output.accept(NTBlocks.OLIVINE_SANDSTONE_WALL.get());
-                        output.accept(NTBlocks.SMOOTH_OLIVINE_SANDSTONE.get());
-                        output.accept(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_STAIRS.get());
-                        output.accept(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_SLAB.get());
-                        output.accept(NTBlocks.CUT_OLIVINE_SANDSTONE_SLAB.get());
-
-                        // Amber Set
-                        output.accept(NTBlocks.AMBER_SAND.get());
-                        output.accept(NTBlocks.AMBER_SANDSTONE.get());
-                        output.accept(NTBlocks.CUT_AMBER_SANDSTONE.get());
-                        output.accept(NTBlocks.CHISELED_AMBER_SANDSTONE.get());
-                        output.accept(NTBlocks.AMBER_SANDSTONE_STAIRS.get());
-                        output.accept(NTBlocks.AMBER_SANDSTONE_SLAB.get());
-                        output.accept(NTBlocks.AMBER_SANDSTONE_WALL.get());
-                        output.accept(NTBlocks.SMOOTH_AMBER_SANDSTONE.get());
-                        output.accept(NTBlocks.SMOOTH_AMBER_SANDSTONE_STAIRS.get());
-                        output.accept(NTBlocks.SMOOTH_AMBER_SANDSTONE_SLAB.get());
-                        output.accept(NTBlocks.CUT_AMBER_SANDSTONE_SLAB.get());
-                        output.accept(NTBlocks.PETRIFIED_CACTUS.get());
-
-                        // White Sand/Sandstone Set
-                        output.accept(NTBlocks.WHITE_SAND.get());
-                        output.accept(NTBlocks.WHITE_SANDSTONE.get());
-                        output.accept(NTBlocks.CUT_WHITE_SANDSTONE.get());
-                        output.accept(NTBlocks.CHISELED_WHITE_SANDSTONE.get());
-                        output.accept(NTBlocks.WHITE_SANDSTONE_STAIRS.get());
-                        output.accept(NTBlocks.WHITE_SANDSTONE_SLAB.get());
-                        output.accept(NTBlocks.WHITE_SANDSTONE_WALL.get());
-                        output.accept(NTBlocks.SMOOTH_WHITE_SANDSTONE.get());
-                        output.accept(NTBlocks.SMOOTH_WHITE_SANDSTONE_STAIRS.get());
-                        output.accept(NTBlocks.SMOOTH_WHITE_SANDSTONE_SLAB.get());
-                        output.accept(NTBlocks.CUT_WHITE_SANDSTONE_SLAB.get());
 
                         // --- WOOD SETS ---
                         for (NTWoodSet wood : NTBlocks.WOOD_SETS) {
@@ -184,6 +98,13 @@ public class NTCreativeModTabs {
                         output.accept(NTItems.HICKORY_NUT.get());
                         output.accept(NTBlocks.WHITE_PUMPKIN.get());
                         output.accept(NTBlocks.STRIPED_SQUASH.get());
+                        output.accept(NTBlocks.CARVED_WHITE_PUMPKIN.get());
+                        output.accept(NTBlocks.WHITE_JACK_O_LANTERN.get());
+                        output.accept(NTBlocks.CARVED_STRIPED_SQUASH.get());
+                        output.accept(NTBlocks.STRIPED_JACK_O_LANTERN.get());
+                        output.accept(NTItems.WHITE_PUMPKIN_SOUP.get());
+                        output.accept(NTItems.STRIPED_SQUASH_SOUP.get());
+                        output.accept(NTItems.ROASTED_SQUASH_SEEDS.get());
 
                         output.accept(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
                         output.accept(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
@@ -246,6 +167,106 @@ public class NTCreativeModTabs {
 
     public static void register(IEventBus eventBus) {
         CREATIVE_MODE_TABS.register(eventBus);
+    }
+
+    private static void geology(CreativeModeTab.Output output) {
+        // --- MINERALS & ORES ---
+        // Every gem lists the same way: gem, rough gem, then its ores in stone, deepslate and every rock
+        for (var gem : NTBlocks.GEMS) {
+            gem(output, gem);
+        }
+
+        output.accept(NTItems.LIGNITE_COAL.get());
+        output.accept(NTBlocks.LIGNITE_BLOCK.get());
+        output.accept(NTBlocks.LIGNITE_ORE.get());
+        output.accept(NTBlocks.DEEPSLATE_LIGNITE_ORE.get());
+        output.accept(NTBlocks.LIGNITE_NETHER_ORE.get());
+        output.accept(NTBlocks.LIGNITE_END_ORE.get());
+
+        // --- ROCKS ---
+        for (NTRockSet rock : NTBlocks.ROCK_SETS) {
+            output.accept(rock.rock.get());
+            output.accept(rock.cobble.get());
+            output.accept(rock.cobbleStairs.get());
+            output.accept(rock.cobbleSlab.get());
+            output.accept(rock.cobbleWall.get());
+            output.accept(rock.mossyCobble.get());
+            output.accept(rock.mossyStairs.get());
+            output.accept(rock.mossySlab.get());
+            output.accept(rock.mossyWall.get());
+            output.accept(rock.pillar.get());
+            output.accept(rock.tiles.get());
+            output.accept(rock.tileStairs.get());
+            output.accept(rock.tileSlab.get());
+            output.accept(rock.stairs.get());
+            output.accept(rock.slab.get());
+            output.accept(rock.wall.get());
+            output.accept(rock.polished.get());
+            output.accept(rock.polishedStairs.get());
+            output.accept(rock.polishedSlab.get());
+            output.accept(rock.bricks.get());
+            output.accept(rock.brickStairs.get());
+            output.accept(rock.brickSlab.get());
+            output.accept(rock.brickWall.get());
+            output.accept(rock.chiseled.get());
+            output.accept(rock.polishedWall.get());
+            output.accept(rock.tileWall.get());
+            output.accept(rock.crackedBricks.get());
+            output.accept(rock.crackedTiles.get());
+            output.accept(rock.mossyBricks.get());
+            output.accept(rock.mossyBrickStairs.get());
+            output.accept(rock.mossyBrickSlab.get());
+            output.accept(rock.mossyBrickWall.get());
+            output.accept(rock.button.get());
+            output.accept(rock.pressurePlate.get());
+            output.accept(rock.polishedButton.get());
+            output.accept(rock.polishedPressurePlate.get());
+        }
+
+        // --- SANDS, SOILS & STONE ---
+        output.accept(NTBlocks.BLUE_PODZOL.get());
+        output.accept(NTBlocks.SAFFRON_MOSS.get());
+
+        // Olivine Set
+        output.accept(NTBlocks.OLIVINE_SAND.get());
+        output.accept(NTBlocks.OLIVINE_SANDSTONE.get());
+        output.accept(NTBlocks.CUT_OLIVINE_SANDSTONE.get());
+        output.accept(NTBlocks.CHISELED_OLIVINE_SANDSTONE.get());
+        output.accept(NTBlocks.OLIVINE_SANDSTONE_STAIRS.get());
+        output.accept(NTBlocks.OLIVINE_SANDSTONE_SLAB.get());
+        output.accept(NTBlocks.OLIVINE_SANDSTONE_WALL.get());
+        output.accept(NTBlocks.SMOOTH_OLIVINE_SANDSTONE.get());
+        output.accept(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_STAIRS.get());
+        output.accept(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_SLAB.get());
+        output.accept(NTBlocks.CUT_OLIVINE_SANDSTONE_SLAB.get());
+
+        // Amber Set
+        output.accept(NTBlocks.AMBER_SAND.get());
+        output.accept(NTBlocks.AMBER_SANDSTONE.get());
+        output.accept(NTBlocks.CUT_AMBER_SANDSTONE.get());
+        output.accept(NTBlocks.CHISELED_AMBER_SANDSTONE.get());
+        output.accept(NTBlocks.AMBER_SANDSTONE_STAIRS.get());
+        output.accept(NTBlocks.AMBER_SANDSTONE_SLAB.get());
+        output.accept(NTBlocks.AMBER_SANDSTONE_WALL.get());
+        output.accept(NTBlocks.SMOOTH_AMBER_SANDSTONE.get());
+        output.accept(NTBlocks.SMOOTH_AMBER_SANDSTONE_STAIRS.get());
+        output.accept(NTBlocks.SMOOTH_AMBER_SANDSTONE_SLAB.get());
+        output.accept(NTBlocks.CUT_AMBER_SANDSTONE_SLAB.get());
+        output.accept(NTBlocks.PETRIFIED_CACTUS.get());
+
+        // White Sand/Sandstone Set
+        output.accept(NTBlocks.WHITE_SAND.get());
+        output.accept(NTBlocks.WHITE_SANDSTONE.get());
+        output.accept(NTBlocks.CUT_WHITE_SANDSTONE.get());
+        output.accept(NTBlocks.CHISELED_WHITE_SANDSTONE.get());
+        output.accept(NTBlocks.WHITE_SANDSTONE_STAIRS.get());
+        output.accept(NTBlocks.WHITE_SANDSTONE_SLAB.get());
+        output.accept(NTBlocks.WHITE_SANDSTONE_WALL.get());
+        output.accept(NTBlocks.SMOOTH_WHITE_SANDSTONE.get());
+        output.accept(NTBlocks.SMOOTH_WHITE_SANDSTONE_STAIRS.get());
+        output.accept(NTBlocks.SMOOTH_WHITE_SANDSTONE_SLAB.get());
+        output.accept(NTBlocks.CUT_WHITE_SANDSTONE_SLAB.get());
+
     }
 
     /** One gem's entries: the gem, the rough gem, then every ore of that gem (stone, deepslate and host rocks). */

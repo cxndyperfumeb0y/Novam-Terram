@@ -135,9 +135,9 @@ public class NTBiomeModifiers {
         registerGeologyModifiers(context, biomes, placedFeatures);
         NTGeologyWorldgen.modifiers(context);
         registerRiverAndMeadowModifiers(context, biomes, placedFeatures);
-        NTJacaranda.modifiers(context, biomes, placedFeatures);
-        NTSavannaRevamp.modifiers(context, biomes, placedFeatures);
-        NTDesertRevamp.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleJacaranda.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.SavannaRevamp.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.DesertRevamp.modifiers(context, biomes, placedFeatures);
 
     }
 
@@ -576,7 +576,7 @@ public class NTBiomeModifiers {
                         NTPlacedFeatures.ROYAL_HUGE_RED, NTPlacedFeatures.ROYAL_HUGE_BROWN, NTPlacedFeatures.ROYAL_ROOTS), veg));
     }
 
-    static ResourceKey<BiomeModifier> registerKey(String name) {
+    public static ResourceKey<BiomeModifier> registerKey(String name) {
         return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, name));
     }
 }

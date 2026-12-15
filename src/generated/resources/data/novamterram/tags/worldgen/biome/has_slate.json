@@ -17,6 +17,14 @@
       "required": false
     },
     {
+      "id": "novamterram:moraine_hills",
+      "required": false
+    },
+    {
+      "id": "novamterram:alder_carr",
+      "required": false
+    },
+    {
       "id": "novamterram:silverbirch_taiga",
       "required": false
     },

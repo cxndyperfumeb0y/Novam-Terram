@@ -393,7 +393,7 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(NTBlocks.ALMOND.log.get()),
                 new ForkingTrunkPlacer(4, 2, 1),
                 BlockStateProvider.simple(NTBlocks.ALMOND.leaves.get()),
-                new RandomSpreadFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(2), 70),
+                new RandomSpreadFoliagePlacer(ConstantInt.of(3), ConstantInt.of(1), ConstantInt.of(2), 76),
                 new TwoLayersFeatureSize(1, 0, 2))
                 .decorators(List.of(new SafeBeehiveDecorator(0.04F)))
                 .ignoreVines().build());
@@ -401,7 +401,7 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(NTBlocks.PISTACHIO.log.get()),
                 new BendingTrunkPlacer(4, 1, 1, 3, ConstantInt.of(1)),
                 BlockStateProvider.simple(NTBlocks.PISTACHIO.leaves.get()),
-                new BlobFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), 2),
+                new BlobFoliagePlacer(ConstantInt.of(3), ConstantInt.of(1), 2),   // offset 1: a layer of leaves over the top log
                 new TwoLayersFeatureSize(1, 0, 2))
                 .decorators(List.of(new SafeBeehiveDecorator(0.03F), new AlterGroundDecorator(new WeightedStateProvider(
                         SimpleWeightedRandomList.<BlockState>builder()

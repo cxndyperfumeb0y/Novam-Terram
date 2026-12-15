@@ -6,12 +6,8 @@
       "group": "trees"
     },
     {
-      "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:uniform",
-        "max_inclusive": 3,
-        "min_inclusive": 2
-      }
+      "type": "minecraft:rarity_filter",
+      "chance": 2
     },
     {
       "type": "minecraft:in_square"

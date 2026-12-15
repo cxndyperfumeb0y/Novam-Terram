@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "novamterram:block/carved_white_pumpkin",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "novamterram:block/carved_white_pumpkin"
+    },
+    "facing=south": {
+      "model": "novamterram:block/carved_white_pumpkin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "novamterram:block/carved_white_pumpkin",
+      "y": 270
+    }
+  }
+}

@@ -168,7 +168,7 @@
     {
       "type": "novamterram:placement_filter",
       "mode": "below",
-      "y": 124
+      "y": 134
     },
     {
       "type": "minecraft:biome"

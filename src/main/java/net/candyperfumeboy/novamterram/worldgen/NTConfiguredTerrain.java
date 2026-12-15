@@ -66,7 +66,7 @@ final class NTConfiguredTerrain {
                 .height(3, 7).radius(0.35F).taper(0.3F).lean(1).foundation(2).satellites(2)
                 .build());
         register(context, DESERT_BUTTE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
-                        Blocks.SANDSTONE, 50, Blocks.CUT_SANDSTONE, 20, Blocks.SMOOTH_SANDSTONE, 15, Blocks.RED_SANDSTONE, 15))
+                        Blocks.SANDSTONE, 50, Blocks.CUT_SANDSTONE, 20, Blocks.SMOOTH_SANDSTONE, 15, Blocks.CHISELED_SANDSTONE, 5))
                 .height(5, 12).radius(0.3F).taper(0.4F).lean(1).foundation(3).satellites(3)
                 .build());
         register(context, DESERT_ROCK_KEY, Feature.FOREST_ROCK,

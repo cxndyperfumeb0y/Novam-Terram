@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T20:23:43.8155076	Loot Tables
+// 1.21.1	2026-12-14T21:08:58.5704858	Loot Tables
 9a7802bfa4393505d71cd81b184c14a2a37580cb data/novamterram/loot_table/blocks/acacia_bird_feeder.json
 0d680d20b92c793f917dd1af3160f45945325c6b data/novamterram/loot_table/blocks/agave.json
 a5813ed02666bde1ad20e41508de062671a92add data/novamterram/loot_table/blocks/alder_bird_feeder.json
@@ -133,6 +133,8 @@ b762e077fb56b20b1f72a96bbe8d690a0987cf49 data/novamterram/loot_table/blocks/brom
 9384256bbf1b88337f6278f8e8f57bd421ca7429 data/novamterram/loot_table/blocks/bunchberry.json
 f7be6e4c34a43cdb51712619c31cf206b90a9af0 data/novamterram/loot_table/blocks/california_poppy.json
 2d5d7ea2ec063a97b24a6fc9f97bc3fd0cc5d895 data/novamterram/loot_table/blocks/cardinal_flower.json
+bdad43550da76054c81c98fe61d3c9efc7e885e7 data/novamterram/loot_table/blocks/carved_striped_squash.json
+f0cefdc071697d1c1c178cda25f3976056ac8d8c data/novamterram/loot_table/blocks/carved_white_pumpkin.json
 a05c727b1eb3aefebc37946b374e3c7420ba02eb data/novamterram/loot_table/blocks/cattail.json
 458d08668ca4746445125a833a57d6b264f8b207 data/novamterram/loot_table/blocks/chalk.json
 5e916f792ffab3d361c5974b81638b8da3685bcc data/novamterram/loot_table/blocks/chalk_bricks.json
@@ -804,6 +806,7 @@ f15de49be09daa24ae7b3c715000b24c2508b312 data/novamterram/loot_table/blocks/soap
 e32fc94eb886240955411bcaac64c876807e11cf data/novamterram/loot_table/blocks/soapstone_tile_wall.json
 978a45145162ee92f032b4aa82d3bc9f449affe9 data/novamterram/loot_table/blocks/soapstone_wall.json
 9249e9be511d453eade847f4e312ee962aabe69b data/novamterram/loot_table/blocks/spruce_bird_feeder.json
+b4869b9aeb51ca93a89f361bf8a67885b8a6fb56 data/novamterram/loot_table/blocks/striped_jack_o_lantern.json
 bc872a151671dc62cb20622bec42c8df10f5a457 data/novamterram/loot_table/blocks/striped_squash.json
 e20a97fbddd0903ce08cc6cb62d772ba8fc31705 data/novamterram/loot_table/blocks/stripped_alder_log.json
 fd9a814d15d372af8e508dbbeabbbfd348b23fc8 data/novamterram/loot_table/blocks/stripped_alder_wood.json
@@ -902,6 +905,7 @@ d85c132615bc54026ce60e82513fa0ae0d1e88c6 data/novamterram/loot_table/blocks/weep
 bf41a8e84e4fb115e764025b916d0a2b4aa05a7a data/novamterram/loot_table/blocks/weeping_willow_wall_hanging_sign.json
 574d1e029da1446f1cd7d8e2e99c6a230dde6dd6 data/novamterram/loot_table/blocks/weeping_willow_wall_sign.json
 b861933a7cb64701862e65d3924f537babfb506b data/novamterram/loot_table/blocks/weeping_willow_wood.json
+1ab35117f41bcfffb26bb1c8b8bde46d33a51be1 data/novamterram/loot_table/blocks/white_jack_o_lantern.json
 5919100f255c2dafc0896595a76482a6c90416c1 data/novamterram/loot_table/blocks/white_myrtle_leaves.json
 da259dce6a6bf242293bb5d5f65b1d947c33cb79 data/novamterram/loot_table/blocks/white_myrtle_sapling.json
 0c37a6cb59ce39290108754203fba59586fb708c data/novamterram/loot_table/blocks/white_paulownia_leaves.json

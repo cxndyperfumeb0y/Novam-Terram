@@ -175,6 +175,17 @@ public class NTBlockStateProvider extends BlockStateProvider {
             String gn = gourd.getId().getPath();
             simpleBlockWithItem(gourd.get(), models().cubeColumn(gn, modLoc("block/" + gn + "_side"), modLoc("block/" + gn + "_top")));
         }
+        // carved and lit: the face on the front (north), the whole gourd's side and top elsewhere; facing picks the rotation
+        for (String[] g : new String[][]{{"white_pumpkin", "carved_white_pumpkin", "white_jack_o_lantern"},
+                {"striped_squash", "carved_striped_squash", "striped_jack_o_lantern"}}) {
+            for (int i = 1; i <= 2; i++) {
+                String name = g[i];
+                var model = models().orientable(name, modLoc("block/" + g[0] + "_side"), modLoc("block/" + name), modLoc("block/" + g[0] + "_top"));
+                Block block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(modLoc(name));
+                horizontalBlock(block, model);
+                simpleBlockItem(block, model);
+            }
+        }
 
 
         // --- ROYAL FOREST FLORA ---

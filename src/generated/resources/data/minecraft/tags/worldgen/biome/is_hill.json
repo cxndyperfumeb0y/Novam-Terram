@@ -31,10 +31,6 @@
     {
       "id": "novamterram:piedmont",
       "required": false
-    },
-    {
-      "id": "novamterram:ozark_glades",
-      "required": false
     }
   ]
 }

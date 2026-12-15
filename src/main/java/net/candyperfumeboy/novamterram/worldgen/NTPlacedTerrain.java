@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
+import net.candyperfumeboy.novamterram.worldgen.biome.features.NTTransitional;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Vec3i;

@@ -76,15 +76,6 @@ public class NTOverworldRegion extends Region {
         // ---- The shallow sea beside the coast ----
         slots.give(NTBiomes.SEAGRASS_SHELF, Config.ENABLE_SEAGRASS_SHELF::get, Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.COLD_OCEAN)
                 .continentalness(-0.32F, -0.19F);
-        // ---- Parkland: the ecotone between dry plains (below -0.2 humidity) and forest (above -0.1) ----
-        slots.give(NTBiomes.PARKLAND, Config.ENABLE_PARKLAND::get, Biomes.PLAINS)
-                .temperature(-0.45F, 0.2F)
-                .humidity(-0.2F, -0.1F)
-                .continentalness(0.03F, 1.0F);
-        slots.give(NTBiomes.PARKLAND, Config.ENABLE_PARKLAND::get, Biomes.FOREST)
-                .temperature(-0.45F, 0.2F)
-                .humidity(-0.1F, -0.03F)
-                .continentalness(0.03F, 1.0F);
         // A rare, special grove: only a small corner of the mild forest climate, far inland
         slots.give(NTBiomes.ROYAL_FOREST, Config.ENABLE_ROYAL_FOREST::get, Biomes.FOREST)
                 .temperature(-0.08F, 0.12F)
@@ -205,7 +196,6 @@ public class NTOverworldRegion extends Region {
         if (Config.ENABLE_MONSOON_FOREST.get()) mapper.accept(Pair.of(never, NTBiomes.MONSOON_FOREST));
         if (Config.ENABLE_MORAINE_HILLS.get()) mapper.accept(Pair.of(never, NTBiomes.MORAINE_HILLS));
         if (Config.ENABLE_PIEDMONT.get()) mapper.accept(Pair.of(never, NTBiomes.PIEDMONT));
-        if (Config.ENABLE_OZARK_GLADES.get()) mapper.accept(Pair.of(never, NTBiomes.OZARK_GLADES));
         if (Config.ENABLE_OZARK_FOREST.get()) mapper.accept(Pair.of(never, NTBiomes.OZARK_FOREST));
         if (Config.ENABLE_ADIRONDACK_HIGHLANDS.get()) mapper.accept(Pair.of(never, NTBiomes.ADIRONDACK_HIGHLANDS));
         if (Config.ENABLE_APPALACHIAN_HIGHLANDS.get()) mapper.accept(Pair.of(never, NTBiomes.APPALACHIAN_HIGHLANDS));

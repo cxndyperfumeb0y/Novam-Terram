@@ -3,6 +3,8 @@ package net.candyperfumeboy.novamterram.block;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTGem.Ore;
 import net.candyperfumeboy.novamterram.block.custom.OliveHangingBlock;
+import net.candyperfumeboy.novamterram.block.custom.CarvedGourdBlock;
+import net.candyperfumeboy.novamterram.block.custom.CarvableGourdBlock;
 import net.candyperfumeboy.novamterram.item.NTItems;
 import net.candyperfumeboy.novamterram.worldgen.tree.NTTreeGrowers;
 import net.minecraft.core.BlockPos;
@@ -317,10 +319,19 @@ public class NTBlocks {
             () -> new HalfTransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.HONEY_BLOCK)));
 
     // Gourds for the Autumnal Taiga floor
+    // carved and lit versions come first: the whole gourds below refer to them
+    public static final DeferredBlock<Block> CARVED_WHITE_PUMPKIN = registerBlock("carved_white_pumpkin",
+            () -> new CarvedGourdBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CARVED_PUMPKIN).mapColor(MapColor.QUARTZ)));
+    public static final DeferredBlock<Block> WHITE_JACK_O_LANTERN = registerBlock("white_jack_o_lantern",
+            () -> new CarvedGourdBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JACK_O_LANTERN).mapColor(MapColor.QUARTZ)));
+    public static final DeferredBlock<Block> CARVED_STRIPED_SQUASH = registerBlock("carved_striped_squash",
+            () -> new CarvedGourdBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CARVED_PUMPKIN).mapColor(MapColor.COLOR_LIGHT_GREEN)));
+    public static final DeferredBlock<Block> STRIPED_JACK_O_LANTERN = registerBlock("striped_jack_o_lantern",
+            () -> new CarvedGourdBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JACK_O_LANTERN).mapColor(MapColor.COLOR_LIGHT_GREEN)));
     public static final DeferredBlock<Block> WHITE_PUMPKIN = registerBlock("white_pumpkin",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.PUMPKIN).mapColor(MapColor.QUARTZ)));
+            () -> new CarvableGourdBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PUMPKIN).mapColor(MapColor.QUARTZ), CARVED_WHITE_PUMPKIN));
     public static final DeferredBlock<Block> STRIPED_SQUASH = registerBlock("striped_squash",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.PUMPKIN).mapColor(MapColor.COLOR_LIGHT_GREEN)));
+            () -> new CarvableGourdBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PUMPKIN).mapColor(MapColor.COLOR_LIGHT_GREEN), CARVED_STRIPED_SQUASH));
 
     /** Maple: red leaves (the red autumn tree), a warm light wood. The Autumnal Taiga's one wood. */
     public static final NTWoodSet MAPLE = new NTWoodSet("maple", NTWoodTypes.MAPLE_SET, NTWoodTypes.MAPLE,

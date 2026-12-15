@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T20:23:43.8795082	Item Models: novamterram
+// 1.21.1	2026-12-14T21:08:58.6267696	Item Models: novamterram
 73ec7d1f749ac7ae99398ab9102acf710bcbc2ab assets/novamterram/models/item/agave.json
 b67e7bf72ee679ed9fd8cb4a6a40cbd93ff975ca assets/novamterram/models/item/alder_boat.json
 9daa525cc8352c22d59210e2f1bead5ad09baa66 assets/novamterram/models/item/alder_button.json
@@ -106,6 +106,10 @@ a741ae6baa7958e96a1bac5908af5443c077e5a2 assets/novamterram/models/item/gneiss_t
 9b40d4545b532ec3953efab64fdbf0ec680381aa assets/novamterram/models/item/goldenrod_tea.json
 d47e3ed3f7ce774da8837a72a18c0c58a3308091 assets/novamterram/models/item/golden_broom.json
 5e87e7bc9371c4767fc7c01a6940257e9e8f6e77 assets/novamterram/models/item/golden_crocus.json
+4994c9b6adac6b92d32ed953992cdf8ebe6756d2 assets/novamterram/models/item/golem_trim_template_band.json
+73b076ade10f976533f76eca32089a440ddeb0ec assets/novamterram/models/item/golem_trim_template_chevron.json
+03858c5943c00217e998c0689f1d5888d0dfe568 assets/novamterram/models/item/golem_trim_template_plate.json
+b6691b3784126d8333631fb9f63f83e800dbc0f0 assets/novamterram/models/item/golem_trim_template_rivet.json
 dc84f47c6d0b5a2164438f8fbad488098fbbb760 assets/novamterram/models/item/gorse.json
 33ca8036a73a13c8d007dfa45b9d7d349207b8fd assets/novamterram/models/item/hanging_blue_lichen.json
 ac5a9c771980e4022e0abd3a69eb6fcf3173a24c assets/novamterram/models/item/heather.json
@@ -292,6 +296,7 @@ d878917d9e6f8679a193b675016c8860030624a2 assets/novamterram/models/item/red_spru
 f1881737eafb1bf404495ef6e249a02a05d113b6 assets/novamterram/models/item/rhyolite_button.json
 f3cd5619d15fb8ffc22219ea0fa4cff2460ac217 assets/novamterram/models/item/rhyolite_tile_wall.json
 9fbe5ab263dd5484c3350dea62f120d7e7dca2d2 assets/novamterram/models/item/rhyolite_wall.json
+d92cbe659034f0d1940e632b66c46dfb3ef354da assets/novamterram/models/item/roasted_squash_seeds.json
 1646cfc73d4969ae9fd1501ec074966faa5ce5c0 assets/novamterram/models/item/rosemary.json
 d59a87ea40334d41ad4f5f9b3e5686a8c14a32fe assets/novamterram/models/item/rosewood_boat.json
 6d8d9acd1d11f3d98dbbcfe05ffd23c089719bd1 assets/novamterram/models/item/rosewood_button.json
@@ -331,6 +336,7 @@ a08cc7c1877bb1c9aab795edd167690f3b834b54 assets/novamterram/models/item/soapston
 70ccc4fa390f7daf4741689c47f06f3ee860bae1 assets/novamterram/models/item/spruce_cone.json
 21b7e69e7f24046e188405dd2d5373aaf9a813d3 assets/novamterram/models/item/spruce_sap.json
 3fde713e64ff4eba5cb49f62bb5cf741f249a5cc assets/novamterram/models/item/spruce_tip_syrup.json
+7a6892364b8439585160f7a86fc57b019069e1fa assets/novamterram/models/item/striped_squash_soup.json
 723367d4e78292e4b84343ec7d4356d2c80f9539 assets/novamterram/models/item/sundew.json
 dcda6584879d506dc9bf21fd0dd46f93ea777878 assets/novamterram/models/item/teak_boat.json
 1a0819ff73f9b9f742d91cc33dfd2560a61019c3 assets/novamterram/models/item/teak_button.json
@@ -457,6 +463,7 @@ a7eb21b13c438bc957b021866c500bed5741c4cc assets/novamterram/models/item/weeping_
 db0d077cbf1b3b535fd86fa7e4cb5d006021794d assets/novamterram/models/item/weeping_willow_sign.json
 d4b4fa6a0fcb33375d87fd8555b3ab1a4794791b assets/novamterram/models/item/white_myrtle_sapling.json
 495c69484d58edd509ce568b591f21d61f6f8baa assets/novamterram/models/item/white_paulownia_sapling.json
+0ad1dfbd48429ff17a2fdbd4a9fe0e330fbc5ade assets/novamterram/models/item/white_pumpkin_soup.json
 acad67cb67e9cbdddf61fe4a95f5b4d566c82852 assets/novamterram/models/item/white_sandstone_wall.json
 178a716b90f1cae2a695901fd3218284fb0ffe05 assets/novamterram/models/item/wild_columbine.json
 42fcb66f47ce55a3600e1a27d4c378cf49a1a2b3 assets/novamterram/models/item/wild_lavender.json

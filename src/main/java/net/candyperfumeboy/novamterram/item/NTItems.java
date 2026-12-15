@@ -93,6 +93,23 @@ public class NTItems {
     public static final DeferredItem<Item> SAFFRON_STEW = ITEMS.register("saffron_stew",
             () -> new ContainerFoodItem(new Item.Properties().stacksTo(1)
                     .food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.9f).build()), Items.BOWL));
+    // --- IRON GOLEM TRIM TEMPLATES (see golemtrim/NTGolemTrims) ---
+    public static final java.util.Map<String, DeferredItem<Item>> GOLEM_TRIM_TEMPLATES = new java.util.LinkedHashMap<>();
+    static {
+        for (String pattern : net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.PATTERNS) {
+            GOLEM_TRIM_TEMPLATES.put(pattern, ITEMS.register("golem_trim_template_" + pattern, () -> new Item(new Item.Properties())));
+        }
+    }
+
+    // --- AUTUMNAL TAIGA GOURDS ---
+    public static final DeferredItem<Item> WHITE_PUMPKIN_SOUP = ITEMS.register("white_pumpkin_soup",
+            () -> new ContainerFoodItem(new Item.Properties().stacksTo(1)
+                    .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8f).build()), Items.BOWL));
+    public static final DeferredItem<Item> STRIPED_SQUASH_SOUP = ITEMS.register("striped_squash_soup",
+            () -> new ContainerFoodItem(new Item.Properties().stacksTo(1)
+                    .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8f).build()), Items.BOWL));
+    public static final DeferredItem<Item> ROASTED_SQUASH_SEEDS = ITEMS.register("roasted_squash_seeds",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4f).fast().build())));
     public static final DeferredItem<Item> POMEGRANATE = ITEMS.register("pomegranate",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build())));
     public static final DeferredItem<Item> ALMOND = ITEMS.register("almond",

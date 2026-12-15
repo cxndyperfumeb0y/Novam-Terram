@@ -583,14 +583,12 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         var monsoon = NTBiomes.MONSOON_FOREST.location();
         var moraine = NTBiomes.MORAINE_HILLS.location();
         var piedmont = NTBiomes.PIEDMONT.location();
-        var glades = NTBiomes.OZARK_GLADES.location();
         var dunes = NTBiomes.COASTAL_DUNES.location();
         var flats = NTBiomes.TIDAL_FLATS.location();
         var bottom = NTBiomes.WILLOW_BOTTOMLAND.location();
         var carr = NTBiomes.ALDER_CARR.location();
-        var park = NTBiomes.PARKLAND.location();
         var shelf = NTBiomes.SEAGRASS_SHELF.location();
-        for (var id : new net.minecraft.resources.ResourceLocation[]{monsoon, moraine, piedmont, glades, dunes, flats, bottom, carr, park, shelf}) {
+        for (var id : new net.minecraft.resources.ResourceLocation[]{monsoon, moraine, piedmont, dunes, flats, bottom, carr, shelf}) {
             this.tag(BiomeTags.IS_OVERWORLD).addOptional(id);
             this.tag(BiomeTags.HAS_STRONGHOLD).addOptional(id);
         }
@@ -599,23 +597,20 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(Tags.Biomes.IS_WET_OVERWORLD).addOptional(monsoon).addOptional(bottom).addOptional(carr).addOptional(flats);
         this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD).addOptional(monsoon);
         this.tag(BiomeTags.IS_FOREST).addOptional(monsoon).addOptional(piedmont).addOptional(moraine).addOptional(bottom).addOptional(carr);
-        this.tag(Tags.Biomes.IS_DECIDUOUS_TREE).addOptional(piedmont).addOptional(bottom).addOptional(park).addOptional(glades);
+        this.tag(Tags.Biomes.IS_DECIDUOUS_TREE).addOptional(piedmont).addOptional(bottom);
         this.tag(Tags.Biomes.IS_CONIFEROUS_TREE).addOptional(moraine).addOptional(carr);
         this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(moraine).addOptional(carr);
-        this.tag(Tags.Biomes.IS_TEMPERATE_OVERWORLD).addOptional(piedmont).addOptional(glades).addOptional(flats).addOptional(bottom).addOptional(park);
-        this.tag(Tags.Biomes.IS_PLAINS).addOptional(park);
-        this.tag(Tags.Biomes.IS_DRY_OVERWORLD).addOptional(dunes).addOptional(glades);
+        this.tag(Tags.Biomes.IS_TEMPERATE_OVERWORLD).addOptional(piedmont).addOptional(flats).addOptional(bottom);
+        this.tag(Tags.Biomes.IS_DRY_OVERWORLD).addOptional(dunes);
         this.tag(Tags.Biomes.IS_SANDY).addOptional(dunes).addOptional(flats);
-        this.tag(BiomeTags.IS_HILL).addOptional(moraine).addOptional(piedmont).addOptional(glades);
+        this.tag(BiomeTags.IS_HILL).addOptional(moraine).addOptional(piedmont);
         this.tag(BiomeTags.IS_BEACH).addOptional(dunes).addOptional(flats);
         this.tag(BiomeTags.IS_OCEAN).addOptional(shelf);
         this.tag(Tags.Biomes.IS_AQUATIC).addOptional(shelf);
-        this.tag(BiomeTags.HAS_MINESHAFT).addOptional(moraine).addOptional(piedmont).addOptional(glades).addOptional(park).addOptional(monsoon).addOptional(bottom).addOptional(carr);
-        this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(moraine).addOptional(piedmont).addOptional(glades).addOptional(park).addOptional(monsoon).addOptional(bottom).addOptional(carr);
+        this.tag(BiomeTags.HAS_MINESHAFT).addOptional(moraine).addOptional(piedmont).addOptional(monsoon).addOptional(bottom).addOptional(carr);
+        this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(moraine).addOptional(piedmont).addOptional(monsoon).addOptional(bottom).addOptional(carr);
         this.tag(BiomeTags.HAS_RUINED_PORTAL_OCEAN).addOptional(shelf);
         this.tag(BiomeTags.HAS_BURIED_TREASURE).addOptional(dunes).addOptional(flats);
-        this.tag(BiomeTags.HAS_VILLAGE_PLAINS).addOptional(park);
-        this.tag(BiomeTags.HAS_PILLAGER_OUTPOST).addOptional(park).addOptional(glades);
         this.tag(BiomeTags.HAS_SHIPWRECK_BEACHED).addOptional(dunes).addOptional(flats);
         this.tag(BiomeTags.HAS_SHIPWRECK).addOptional(shelf);
         this.tag(BiomeTags.HAS_OCEAN_RUIN_WARM).addOptional(shelf);
@@ -644,6 +639,17 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).addOptional(muskeg);
 
         // Geology: the rock bodies under each biome (see NTSurfaceRules.deepRock for the ground itself)
+        // Every biome whose deepRock is one of these rocks is listed, so the gem and bridge features match the ground.
+        this.tag(NTBiomeTags.HAS_GNEISS).addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location()).addOptional(NTBiomes.ADIRONDACK_HIGHLANDS.location())
+                .addOptional(NTBiomes.PIEDMONT.location());
+        this.tag(NTBiomeTags.HAS_RHYOLITE).addOptional(NTBiomes.COASTAL_CHAPARRAL.location());
+        this.tag(NTBiomeTags.HAS_MARBLE).addOptional(NTBiomes.MATORRAL_HILLS.location());
+        this.tag(NTBiomeTags.HAS_TRAVERTINE).addOptional(NTBiomes.SAHEL.location());
+        this.tag(NTBiomeTags.HAS_SERPENTINITE).addOptional(NTBiomes.MIOMBO_WOODLAND.location());
+        this.tag(NTBiomeTags.HAS_SLATE).addOptional(NTBiomes.MORAINE_HILLS.location()).addOptional(NTBiomes.ALDER_CARR.location());
+        this.tag(NTBiomeTags.HAS_LIMESTONE).addOptional(NTBiomes.RAINFOREST.location()).addOptional(NTBiomes.PRAIRIE_SCRUB.location())
+                .addOptional(NTBiomes.MONSOON_FOREST.location())
+                .addOptional(NTBiomes.WILLOW_BOTTOMLAND.location());
         this.tag(NTBiomeTags.HAS_LIMESTONE).addOptional(thaw).addOptional(muskeg);
         this.tag(NTBiomeTags.HAS_SLATE).addOptional(birch).addOptional(muskeg);
     }

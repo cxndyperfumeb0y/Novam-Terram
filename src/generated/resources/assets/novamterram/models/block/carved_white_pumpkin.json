@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "novamterram:block/carved_white_pumpkin",
+    "side": "novamterram:block/white_pumpkin_side",
+    "top": "novamterram:block/white_pumpkin_top"
+  }
+}

@@ -401,38 +401,6 @@
       },
       "trigger": "minecraft:location"
     },
-    "ozark_glades": {
-      "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "biomes": "novamterram:ozark_glades"
-              }
-            }
-          }
-        ]
-      },
-      "trigger": "minecraft:location"
-    },
-    "parkland": {
-      "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "biomes": "novamterram:parkland"
-              }
-            }
-          }
-        ]
-      },
-      "trigger": "minecraft:location"
-    },
     "piedmont": {
       "conditions": {
         "player": [
@@ -718,9 +686,6 @@
       "piedmont"
     ],
     [
-      "ozark_glades"
-    ],
-    [
       "coastal_dunes"
     ],
     [
@@ -731,9 +696,6 @@
     ],
     [
       "alder_carr"
-    ],
-    [
-      "parkland"
     ],
     [
       "seagrass_shelf"

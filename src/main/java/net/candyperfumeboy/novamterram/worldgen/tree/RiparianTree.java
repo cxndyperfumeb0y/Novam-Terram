@@ -118,7 +118,8 @@ public class RiparianTree extends Feature<HandTreeConfiguration> {
             tree.blob(end.above(), 2.4, 1.5, 2.4, 0.88F);
             tips.add(end);
         }
-        // the low dome that joins the boughs together
+        // the low dome that joins the boughs together, with a guaranteed cap so the top of the trunk is never bare
+        capTrunk(tree, top);
         tree.disc(top.above(2), reach - 0.8, 0.0, 0.9F);
         tree.disc(top.above(1), reach + 0.8, 0.0, 0.85F);
         tree.disc(top, reach + 1.6, 1.8, 0.7F);
@@ -146,7 +147,19 @@ public class RiparianTree extends Feature<HandTreeConfiguration> {
                 tree.log(origin.above(y).relative(d), log, d.getAxis());   // a short side twig
             }
         }
+        // an unbroken spine of leaf from the log to the tip, so the tip is never floating
+        capTrunk(tree, origin.above(height - 1));
+        tree.leaf(origin.above(height + 1));
         tree.leaf(origin.above(height + 2));
+    }
+
+    /** A solid cap over the top log: the block above it and its four neighbours, so the end of the trunk is never exposed. */
+    private static void capTrunk(TreeBuilder tree, BlockPos topLog) {
+        tree.leaf(topLog.above());
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            tree.leaf(topLog.above().relative(d));
+            tree.leaf(topLog.relative(d));
+        }
     }
 
     /** Rosewood: a tall dark straight trunk, flared base, a few wide flat crowns near the top. */
@@ -179,6 +192,7 @@ public class RiparianTree extends Feature<HandTreeConfiguration> {
             tree.disc(end, crown - 1.4, 0.0, 0.9F);
             tips.add(end);
         }
+        capTrunk(tree, top);
         tree.disc(top.above(2), crown - 0.5, 0.0, 0.92F);
         tree.disc(top.above(3), crown - 1.8, 0.0, 0.92F);
         tips.add(top);

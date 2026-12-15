@@ -24,9 +24,9 @@
         },
         {
           "data": {
-            "Name": "minecraft:red_sandstone"
+            "Name": "minecraft:chiseled_sandstone"
           },
-          "weight": 15
+          "weight": 5
         }
       ]
     },

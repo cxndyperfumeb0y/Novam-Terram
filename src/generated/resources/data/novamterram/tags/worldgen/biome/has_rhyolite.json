@@ -7,6 +7,10 @@
     {
       "id": "novamterram:caldera_grotto",
       "required": false
+    },
+    {
+      "id": "novamterram:coastal_chaparral",
+      "required": false
     }
   ]
 }

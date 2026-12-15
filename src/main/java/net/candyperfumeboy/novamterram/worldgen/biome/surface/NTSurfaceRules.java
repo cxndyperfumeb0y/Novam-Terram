@@ -230,6 +230,17 @@ public class NTSurfaceRules {
                 // rhyolite: the old volcanic hills behind the California coast
                 forBiome(NTBiomes.COASTAL_CHAPARRAL, when(aboveDeepslate, rock(NTBlocks.RHYOLITE))),
 
+                // The transitional and newer biomes: each gets the rock of the ground it grows on
+                forBiome(NTBiomes.MATORRAL_HILLS, when(aboveDeepslate, when(blotch, rock(NTBlocks.MARBLE)))),
+                forBiome(NTBiomes.SAHEL,          when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
+                forBiome(NTBiomes.MIOMBO_WOODLAND, when(aboveDeepslate, when(blotch, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_miombo_soapstone", 20, 28)))),
+                forBiome(NTBiomes.PRAIRIE_SCRUB,  when(aboveDeepslate, when(blotch, graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_prairie_limestone", 40, 48)))),
+                forBiome(NTBiomes.MONSOON_FOREST, when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_monsoon_slate", 24, 32))),
+                forBiome(NTBiomes.MORAINE_HILLS,  when(aboveDeepslate, when(blotch, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_moraine_gneiss", 16, 24)))),
+                forBiome(NTBiomes.PIEDMONT,       when(aboveDeepslate, when(blotch, rock(NTBlocks.GNEISS)))),
+                forBiome(NTBiomes.WILLOW_BOTTOMLAND, when(aboveDeepslate, when(blotch, graded(NTBlocks.SHALE, NTBlocks.LIMESTONE, "nt_bottom_limestone", 30, 38)))),
+                forBiome(NTBiomes.ALDER_CARR,     when(aboveDeepslate, when(blotch, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_carr_slate", 24, 32)))),
+
                 // Vanilla biomes get the three rocks of the everyday landscape, in broad patches. These start
                 // below the surface layers, so the grass, dirt and sand on top stay as they are.
                 forBiome(Biomes.PLAINS,           vanillaRock(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_vanilla_chalk_limestone", 40, 48)),
@@ -341,6 +352,7 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.MAQUIS,        maquis()),
                 forBiome(NTBiomes.COASTAL_CHAPARRAL, coastalChaparral()),
                 forBiome(NTBiomes.SAFFRON_GROVE, saffronGrove()),
+                forBiome(NTBiomes.PIEDMONT,      piedmont()),
                 forBiome(NTBiomes.AMBER_SANDS,   amberSands()),
                 forBiome(NTBiomes.CALDERA_GROTTO, calderaGrotto()),
                 forBiome(NTBiomes.FUNGAL_REACH,  fungalReach()),
@@ -515,11 +527,10 @@ public class NTSurfaceRules {
                 GRASS), DIRT);
     }
 
-    // ---- Desert: sand with drifts of red sand and gravel pavement, sandstone below ----
+    // ---- Desert: plain sand with gravel pavement, sandstone below ----
     private static RuleSource desert() {
         return surface(sequence(
                 when(noise(Noises.GRAVEL, 0.62), GRAVEL),                    // desert pavement
-                when(noise(Noises.PATCH, 0.5), RED_SAND),                    // red drifts
                 SAND), SANDSTONE);
     }
 
@@ -790,11 +801,23 @@ public class NTSurfaceRules {
     }
 
     // ---- Saffron Grove: patches of saffron moss and podzol ------------------------------------
+    // ---- Piedmont: red clay showing through the turf, leaf-litter podzol under the hardwoods ----
+    private static RuleSource piedmont() {
+        return landSurface(sequence(
+                when(noise(Noises.PATCH,   0.45), sequence(                          // eroded red-clay patches on the slopes
+                        when(noise(Noises.SURFACE, 0.1, 0.5), ORANGE_TERRACOTTA),
+                        COARSE_DIRT)),
+                when(noise(Noises.SURFACE, 0.35), PODZOL),                           // leaf litter
+                when(noise(Noises.GRAVEL,  0.6),  GRAVEL),                           // creek gravel
+                GRASS), DIRT);
+    }
+
     private static RuleSource saffronGrove() {
         return landSurface(sequence(
-                when(noise(Noises.PATCH,   0.5),  SAFFRON_MOSS),     // a few golden moss meadows in the green grass
-                when(noise(Noises.SURFACE, 0.4),  COARSE_DIRT),      // small patches of trodden earth
-                when(noise(Noises.GRAVEL,  0.6),  GRAVEL),           // mountain stream beds
+                when(noise(Noises.PATCH,   0.28), SAFFRON_MOSS),     // broad golden moss meadows in the green grass
+                when(noise(Noises.SURFACE, 0.15, 0.3), MOSS_BLOCK),  // cool green moss between them
+                when(noise(Noises.SURFACE, 0.3),  COARSE_DIRT),      // patches of trodden earth
+                when(noise(Noises.GRAVEL,  0.5),  GRAVEL),           // mountain stream beds
                 GRASS), DIRT);
     }
 

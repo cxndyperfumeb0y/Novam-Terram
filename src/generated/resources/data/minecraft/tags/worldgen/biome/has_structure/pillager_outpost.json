@@ -51,14 +51,6 @@
     {
       "id": "novamterram:caldera_grotto",
       "required": false
-    },
-    {
-      "id": "novamterram:parkland",
-      "required": false
-    },
-    {
-      "id": "novamterram:ozark_glades",
-      "required": false
     }
   ]
 }

@@ -1,6 +1,7 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.NTTransitional;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -368,7 +369,7 @@ public class NTConfiguredFeatures {
                 ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, name));
     }
 
-    static <FC extends FeatureConfiguration, F extends Feature<FC>> void register(
+    public static <FC extends FeatureConfiguration, F extends Feature<FC>> void register(
             BootstrapContext<ConfiguredFeature<?, ?>> context,
             ResourceKey<ConfiguredFeature<?, ?>> key,
             F feature, FC configuration) {

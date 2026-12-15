@@ -33,6 +33,7 @@ public class NovamTerram {
         // Registry Systems
         NTBlocks.register(modEventBus);
         NTItems.register(modEventBus);
+        net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.register(modEventBus);
         NTEntities.register(modEventBus);
         NTBoatEntities.register(modEventBus);
         NTSignBlockEntities.register(modEventBus);

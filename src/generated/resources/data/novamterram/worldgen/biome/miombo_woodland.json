@@ -73,6 +73,9 @@
     [
       "minecraft:glow_lichen",
       "novamterram:miombo_tree_placed",
+      "novamterram:miombo_gold_placed",
+      "novamterram:miombo_copper_placed",
+      "novamterram:miombo_acacia_placed",
       "novamterram:miombo_young_placed",
       "novamterram:miombo_scrub_placed",
       "novamterram:miombo_ground_placed",

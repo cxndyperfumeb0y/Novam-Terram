@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T20:23:43.8135082	Tags for minecraft:block mod id novamterram
+// 1.21.1	2026-12-14T21:08:58.5685043	Tags for minecraft:block mod id novamterram
 b10d3bedd9697b76c548b58a9d026e0a354435e2 data/c/tags/block/cobblestones.json
 f4f1ef9009c0ba19b6c6975899d5060516531fcc data/c/tags/block/ores.json
 18bb7770bf70661a8d7923770f71c6e685d19bad data/c/tags/block/ores_in_ground/deepslate.json
@@ -20,7 +20,7 @@ b59bcaf74b27a36b45e3c5a738bb7f32d57f6df4 data/minecraft/tags/block/fences.json
 728e545d2764b3f0bad892c6bfd2f4ce31a492d4 data/minecraft/tags/block/leaves.json
 9f0b0850688fe60e3413e074043249469d079cd7 data/minecraft/tags/block/logs.json
 9f0b0850688fe60e3413e074043249469d079cd7 data/minecraft/tags/block/logs_that_burn.json
-e4be475c243b9f1d3c32b964ef3e57432e754cbd data/minecraft/tags/block/mineable/axe.json
+b736852640307bcce383e1a0f80eee07b80f8b01 data/minecraft/tags/block/mineable/axe.json
 c3a984b739cb9af13212c73a300c1fde601a0019 data/minecraft/tags/block/mineable/hoe.json
 c09acb9de3688a622863385bf9aef71ec1e1c685 data/minecraft/tags/block/mineable/pickaxe.json
 679ed9e8b314f22b19f98d78c467c35dba9bbb45 data/minecraft/tags/block/mineable/shovel.json

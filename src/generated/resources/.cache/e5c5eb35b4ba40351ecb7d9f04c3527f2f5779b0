@@ -1,6 +1,6 @@
-// 1.21.1	2026-12-14T19:53:03.0406478	Advancements
+// 1.21.1	2026-12-14T21:08:58.6290445	Advancements
 8e3731ed1e56c1ea77e1cfe11fc2a6ee59f25394 data/novamterram/advancement/all_gems.json
-9c8800a811bd56a3a3cc639b8fc8cfa4ef3bf189 data/novamterram/advancement/explorer.json
+51ee8a87d89de0c6ba1637b6a170ac2e284ac2f7 data/novamterram/advancement/explorer.json
 92c27ad03c16e097ec58945546d0732f2b3f6bfe data/novamterram/advancement/first_gem.json
 a119cb4aa5b20c6210e450f51c15227355bbd1eb data/novamterram/advancement/geologist.json
 1dfeca3cbdb3f2a2e840c59d0d067856548e1e76 data/novamterram/advancement/petrified_cactus.json
@@ -32,8 +32,6 @@ d8624227d6922ad675fc80990768cabb0a5329d8 data/novamterram/advancement/visit_mons
 18a0a175d42435d7efd879da3c4c4ac7b567555f data/novamterram/advancement/visit_moraine_hills.json
 a8946a15e347242d0ea9f743daa01d82b836e7ff data/novamterram/advancement/visit_myrtle_fields.json
 c27beeb7c94650d528738f65c9538e37b71021bc data/novamterram/advancement/visit_ozark_forest.json
-aa76173fc7a9c0c71795ec2ef8768c1fec22296e data/novamterram/advancement/visit_ozark_glades.json
-d983da2447194f016365a25f042d6704e9988d29 data/novamterram/advancement/visit_parkland.json
 e2a508933fc2ac55e7fe67cad67c9307623b32e2 data/novamterram/advancement/visit_piedmont.json
 188331e179d47f235638c10501f4bb99f5429910 data/novamterram/advancement/visit_prairie_scrub.json
 dd493f6f501cd8d052a1326df41480d6c7e9b292 data/novamterram/advancement/visit_rainforest.json

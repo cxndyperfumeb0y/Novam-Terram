@@ -37,14 +37,6 @@
       "required": false
     },
     {
-      "id": "novamterram:parkland",
-      "required": false
-    },
-    {
-      "id": "novamterram:ozark_glades",
-      "required": false
-    },
-    {
       "id": "novamterram:silverbirch_taiga",
       "required": false
     }

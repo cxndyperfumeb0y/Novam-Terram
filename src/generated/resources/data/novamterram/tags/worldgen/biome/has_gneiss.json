@@ -7,6 +7,18 @@
     {
       "id": "novamterram:andean_hills",
       "required": false
+    },
+    {
+      "id": "novamterram:appalachian_highlands",
+      "required": false
+    },
+    {
+      "id": "novamterram:adirondack_highlands",
+      "required": false
+    },
+    {
+      "id": "novamterram:piedmont",
+      "required": false
     }
   ]
 }

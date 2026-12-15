@@ -2,7 +2,7 @@ package net.candyperfumeboy.novamterram.worldgen.biome;
 
 import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
-import net.candyperfumeboy.novamterram.worldgen.NTTransitional;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.NTTransitional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.particles.ParticleTypes;
@@ -66,12 +66,10 @@ public class NTBiomeFactory {
         context.register(NTBiomes.MONSOON_FOREST,        createMonsoonForest(features, carvers));
         context.register(NTBiomes.MORAINE_HILLS,         createMoraineHills(features, carvers));
         context.register(NTBiomes.PIEDMONT,              createPiedmont(features, carvers));
-        context.register(NTBiomes.OZARK_GLADES,          createOzarkGlades(features, carvers));
         context.register(NTBiomes.COASTAL_DUNES,         createCoastalDunes(features, carvers));
         context.register(NTBiomes.TIDAL_FLATS,           createTidalFlats(features, carvers));
         context.register(NTBiomes.WILLOW_BOTTOMLAND,     createWillowBottomland(features, carvers));
         context.register(NTBiomes.ALDER_CARR,            createAlderCarr(features, carvers));
-        context.register(NTBiomes.PARKLAND,              createParkland(features, carvers));
         context.register(NTBiomes.SEAGRASS_SHELF,        createSeagrassShelf(features, carvers));
     }
 
@@ -262,7 +260,7 @@ public class NTBiomeFactory {
 
         // A high mountain valley: soft golden haze, clear sky, sunlit olive-green grass and foliage
         return biome(climate(true, 0.7f, 0.4f),
-                colors(0x4FA3B5, 0x1D3B44, 0xEFE6CC, 0x8FB6E6, 0x8EB04C, 0x78963C)
+                colors(0x4FA3B5, 0x1D3B44, 0xEFE6CC, 0x8FB6E6, 0xA2C45E, 0x86A843)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_FOREST)),
                 spawns, gen);
     }
@@ -446,7 +444,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.DONKEY, 25, 1, 2);
 
         return biome(climate(true, 0.5f, 0.5f),
-                colors(0x5E7C8C, 0x232323, 0xC0D8FF, 0x78A7FF, 0x899B5C, 0x778A4A)
+                colors(0x5E7C8C, 0x232323, 0xC0D8FF, 0x78A7FF, 0x86A95A, 0x769B4B)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_MEADOW)),
                 spawns, gen);
     }
@@ -626,6 +624,9 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.MIOMBO_LOG_PLACED, NTPlacedFeatures.MIOMBO_MOUND_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.MIOMBO_TREE_PLACED,
+                NTTransitional.MIOMBO_GOLD_PLACED,
+                NTTransitional.MIOMBO_COPPER_PLACED,
+                NTTransitional.MIOMBO_ACACIA_PLACED,
                 NTTransitional.MIOMBO_YOUNG_PLACED,
                 NTPlacedFeatures.MIOMBO_SCRUB_PLACED,
                 NTPlacedFeatures.MIOMBO_GROUND_PLACED,
@@ -1122,7 +1123,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.SALMON, 8, 1, 4);
 
         // Cool and wet, under a grey-blue sky: dark teal lake water, a low green-grey fog and the deep olive of spruce needles
-        return biome(climate(true, 0.25f, 0.85f),
+        return biome(climate(true, 0.5f, 0.85f),   // temperate on purpose: a colder value let the vanilla freeze pass snow the high ground
                 colors(0x2F5A6B, 0x0F2A33, 0x9AA8A0, 0x7C97AE, 0x4F6B3A, 0x3F5A32)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_GROVE)),
                 spawns, gen);
@@ -1196,6 +1197,8 @@ public class NTBiomeFactory {
                 NTTransitional.PIEDMONT_HICKORY_PLACED,
                 NTTransitional.PIEDMONT_MAPLE_PLACED,
                 NTTransitional.PIEDMONT_BIRCH_PLACED,
+                NTTransitional.PIEDMONT_POPLAR_PLACED,
+                NTTransitional.PIEDMONT_RHODODENDRON_PLACED,
                 NTTransitional.PIEDMONT_LOG_PLACED,
                 NTTransitional.PIEDMONT_GRASS_PLACED,
                 NTTransitional.PIEDMONT_FERN_PLACED,
@@ -1207,30 +1210,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
 
         return biome(climate(true, 0.6f, 0.75f),
-                colors(0x3C8FB0, 0x12384A, 0xC3D0D6, 0x86AEDC, 0x6FA24C, 0x5A9440)
-                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST)),
-                spawns, gen);
-    }
-
-    /** Ozark Glades: the open, stony, drier foothills of the Ozarks: red cedars and post oaks over prairie wildflowers. */
-    private static Biome createOzarkGlades(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        MobSpawnSettings.Builder spawns = baseSpawns();
-
-        add(gen, Decoration.VEGETAL_DECORATION,
-                NTTransitional.GLADE_CEDAR_PLACED,
-                NTTransitional.GLADE_OAK_PLACED,
-                NTTransitional.GLADE_STUMP_PLACED,
-                NTTransitional.GLADE_GRASS_PLACED,
-                NTTransitional.GLADE_FLOWERS_PLACED);
-
-        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 12, 1, 4);
-        spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 10, 1, 3);
-        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 10, 2, 3);
-        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
-
-        return biome(climate(true, 0.65f, 0.4f),
-                colors(0x2F9FC4, 0x0F3D52, 0xCFDBE3, 0x7FB0E8, 0x86AC55, 0x6E9A48)
+                colors(0x3C8FB0, 0x12384A, 0xC3D0D6, 0x86AEDC, 0x93AE47, 0x7FA03A)   // a warm gold-green, unlike the cool green of the neighbouring forests
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST)),
                 spawns, gen);
     }
@@ -1324,34 +1304,6 @@ public class NTBiomeFactory {
 
         return biome(climate(true, 0.2f, 0.7f),
                 colors(0x3A82A8, 0x0F3248, 0xC0D0DA, 0x8FB4DA, 0x72A064, 0x5C8C58),
-                spawns, gen);
-    }
-
-    /** Parkland: the open, tree-dotted ground between plains and forest. Broad oaks, a few birches, meadow flowers. */
-    private static Biome createParkland(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
-        MobSpawnSettings.Builder spawns = baseSpawns();
-
-        add(gen, Decoration.VEGETAL_DECORATION,
-                NTTransitional.PARK_POND_PLACED,
-                NTTransitional.PARK_LILY_PLACED,
-                NTTransitional.PARK_OAK_PLACED,
-                NTTransitional.PARK_COPSE_PLACED,
-                NTTransitional.PARK_BIRCH_PLACED,
-                NTTransitional.PARK_GRASS_PLACED,
-                NTTransitional.PARK_BED_PLACED,
-                NTTransitional.PARK_GARDEN_PLACED,
-                NTTransitional.PARK_FLOWERS_PLACED,
-                NTTransitional.PARK_BERRY_PLACED);
-
-        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
-        spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 6, 2, 3);
-        spawn(spawns, MobCategory.CREATURE, EntityType.SHEEP, 10, 2, 4);
-        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
-
-        return biome(climate(true, 0.7f, 0.5f),
-                colors(0x3FA0D8, 0x0F4468, 0xD0DDD0, 0x84B4F0, 0x7BD14A, 0x5CBA38),   // a vivid, manicured green
                 spawns, gen);
     }
 

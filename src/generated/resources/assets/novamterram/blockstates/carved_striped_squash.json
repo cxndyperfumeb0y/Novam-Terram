@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "novamterram:block/carved_striped_squash",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "novamterram:block/carved_striped_squash"
+    },
+    "facing=south": {
+      "model": "novamterram:block/carved_striped_squash",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "novamterram:block/carved_striped_squash",
+      "y": 270
+    }
+  }
+}

@@ -16,8 +16,8 @@
     "foliage_placer": {
       "type": "minecraft:random_spread_foliage_placer",
       "foliage_height": 2,
-      "leaf_placement_attempts": 70,
-      "offset": 0,
+      "leaf_placement_attempts": 76,
+      "offset": 1,
       "radius": 3
     },
     "foliage_provider": {

@@ -11,6 +11,10 @@
     {
       "id": "novamterram:myrtle_fields",
       "required": false
+    },
+    {
+      "id": "novamterram:sahel",
+      "required": false
     }
   ]
 }

@@ -127,7 +127,7 @@ public final class NTSpecialPlacement {
     private static final float MONSOON_MAX_LIFT = 0.30F;
 
     // ---- Foothill tiers: the lower slopes under each highland (same climate and erosion box, but lower ground) ----
-    // Moraine Hills sit under the Adirondacks, Piedmont under the Appalachians, Ozark Glades under the Ozarks.
+    // Moraine Hills sit under the Adirondacks, Piedmont under the Appalachians.
     private static final float FOOTHILL_DEPTH = 0.10F;   // how far below the highland's own limit the foothill tier reaches
 
     // ---- Mirror Mire: strictly inside the Blue Grove box, leaving a ring of grove around it ----
@@ -184,7 +184,7 @@ public final class NTSpecialPlacement {
         if (wanted.equals(NTBiomes.MONSOON_FOREST)) {
             return chosen.is(Biomes.DESERT);
         }
-        if (wanted.equals(NTBiomes.MORAINE_HILLS) || wanted.equals(NTBiomes.PIEDMONT) || wanted.equals(NTBiomes.OZARK_GLADES)) {
+        if (wanted.equals(NTBiomes.MORAINE_HILLS) || wanted.equals(NTBiomes.PIEDMONT)) {
             // vanilla woods, taiga and plains only: never another Novam Terram biome, rivers, beaches or swamps
             boolean vanilla = chosen.unwrapKey().map(k -> k.location().getNamespace().equals("minecraft")).orElse(false);
             return vanilla && (chosen.is(net.minecraft.tags.BiomeTags.IS_FOREST) || chosen.is(net.minecraft.tags.BiomeTags.IS_TAIGA)
@@ -273,11 +273,6 @@ public final class NTSpecialPlacement {
                 && w < OZARK_MAX_WEIRDNESS && h >= 0.17F && c >= 0.22F
                 && e >= -0.60F && e <= 0.0F && t >= -0.22F && t <= 0.10F) {
             return NTBiomes.PIEDMONT;
-        }
-        if (Config.ENABLE_OZARK_GLADES.get() && h <= 0.03F && lift >= OZARK_MIN_LIFT - FOOTHILL_DEPTH && lift < OZARK_MIN_LIFT
-                && w < OZARK_MAX_WEIRDNESS && c >= 0.22F && e >= -0.38F && e <= 0.02F
-                && t >= -0.12F && t <= 0.12F) {
-            return NTBiomes.OZARK_GLADES;
         }
 
         if (Config.ENABLE_COASTAL_CHAPARRAL.get() && c >= CHAP_C_MIN && c <= CHAP_C_MAX

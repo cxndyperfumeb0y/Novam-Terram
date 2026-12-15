@@ -7,6 +7,10 @@
     {
       "id": "novamterram:maquis",
       "required": false
+    },
+    {
+      "id": "novamterram:matorral_hills",
+      "required": false
     }
   ]
 }

@@ -1,6 +1,7 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.NTTransitional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -513,17 +514,17 @@ public class NTPlacedFeatures {
         NTGeologyWorldgen.placed(context);
         NTTransitional.placed(context);
         gateSource = null;
-        NTSavannaRevamp.variants(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.SavannaRevamp.variants(context);
     }
 
     /** Every placed feature built through register(), so a biome-specific copy can be made of it. */
-    static final java.util.Map<ResourceKey<PlacedFeature>, PlacedFeature> BUILT = new java.util.HashMap<>();
+    public static final java.util.Map<ResourceKey<PlacedFeature>, PlacedFeature> BUILT = new java.util.HashMap<>();
 
     /** Which file is being registered right now; used to pick each feature's config group. */
     private static String gateSource = null;
 
     /** Sets which config group the next registered features belong to (used by NTTransitional). */
-    static void gate(String group) {
+    public static void gate(String group) {
         gateSource = group;
     }
 
@@ -555,12 +556,12 @@ public class NTPlacedFeatures {
         return orePlacement(net.minecraft.world.level.levelgen.placement.RarityFilter.onAverageOnceEvery(chance), heightRange);
     }
 
-    static ResourceKey<PlacedFeature> registerKey(String name) {
+    public static ResourceKey<PlacedFeature> registerKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE,
                 ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, name));
     }
 
-    static void register(
+    public static void register(
             BootstrapContext<PlacedFeature> context,
             ResourceKey<PlacedFeature> key,
             Holder<ConfiguredFeature<?, ?>> configuration,
@@ -581,17 +582,17 @@ public class NTPlacedFeatures {
     // ----------------------------------------------------------------------------------------
 
     /** On whatever the surface is, including water and leaves. */
-    static List<PlacementModifier> onSurface(PlacementModifier howOften) {
+    public static List<PlacementModifier> onSurface(PlacementModifier howOften) {
         return List.of(howOften, InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
     }
 
     /** On the top solid block. */
-    static List<PlacementModifier> onGround(PlacementModifier howOften) {
+    public static List<PlacementModifier> onGround(PlacementModifier howOften) {
         return List.of(howOften, InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome());
     }
 
     /** The Appalachian tree line: trees stop here, and the heath balds (open grass, flowers and azalea shrubs) take over. */
-    public static final int APPALACHIAN_TREELINE = 124;
+    public static final int APPALACHIAN_TREELINE = 134;
 
     /** Below this height the Appalachian hardwoods thrive; above it the spruce-fir belt takes over until the tree line. */
     public static final int APPALACHIAN_FIR_LINE = 100;
@@ -607,7 +608,7 @@ public class NTPlacedFeatures {
     }
 
     /** On the top solid block, never under water. */
-    static List<PlacementModifier> onDryGround(PlacementModifier howOften) {
+    public static List<PlacementModifier> onDryGround(PlacementModifier howOften) {
         return List.of(howOften, InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(0),
                 PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome());
     }

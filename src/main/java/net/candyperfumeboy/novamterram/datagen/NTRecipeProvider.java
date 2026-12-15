@@ -109,7 +109,34 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                     .requires(Items.EGG)
                     .unlockedBy("has_" + gn, has(gourd.get()))
                     .save(recipeOutput, NovamTerram.MOD_ID + ":pumpkin_pie_from_" + gn);
+            // a hearty soup: the gourd, a carrot and a bowl
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, gourd == NTBlocks.WHITE_PUMPKIN ? NTItems.WHITE_PUMPKIN_SOUP.get() : NTItems.STRIPED_SQUASH_SOUP.get())
+                    .requires(Items.BOWL)
+                    .requires(gourd.get())
+                    .requires(Items.CARROT)
+                    .unlockedBy("has_" + gn, has(gourd.get()))
+                    .save(recipeOutput);
         }
+        // jack-o'-lanterns: a carved gourd over a torch, as in vanilla
+        for (var pair : java.util.List.of(
+                java.util.Map.entry(NTBlocks.CARVED_WHITE_PUMPKIN, NTBlocks.WHITE_JACK_O_LANTERN),
+                java.util.Map.entry(NTBlocks.CARVED_STRIPED_SQUASH, NTBlocks.STRIPED_JACK_O_LANTERN))) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, pair.getValue().get())
+                    .pattern("A").pattern("B")
+                    .define('A', pair.getKey().get()).define('B', Items.TORCH)
+                    .unlockedBy("has_" + pair.getKey().getId().getPath(), has(pair.getKey().get()))
+                    .save(recipeOutput);
+        }
+        // pumpkin seeds roast into a quick snack (furnace, smoker or campfire)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(Items.PUMPKIN_SEEDS), RecipeCategory.FOOD, NTItems.ROASTED_SQUASH_SEEDS.get(), 0.1F, 200)
+                .unlockedBy("has_pumpkin_seeds", has(Items.PUMPKIN_SEEDS))
+                .save(recipeOutput);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(Items.PUMPKIN_SEEDS), RecipeCategory.FOOD, NTItems.ROASTED_SQUASH_SEEDS.get(), 0.1F, 100)
+                .unlockedBy("has_pumpkin_seeds", has(Items.PUMPKIN_SEEDS))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":roasted_squash_seeds_from_smoking");
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(Items.PUMPKIN_SEEDS), RecipeCategory.FOOD, NTItems.ROASTED_SQUASH_SEEDS.get(), 0.1F, 600)
+                .unlockedBy("has_pumpkin_seeds", has(Items.PUMPKIN_SEEDS))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":roasted_squash_seeds_from_campfire");
         // Sap tapping: the spout is copper and sticks; sap is cooked down into syrup
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, NTBlocks.MAPLE_SPOUT.get(), 2)
                 .pattern("CC")

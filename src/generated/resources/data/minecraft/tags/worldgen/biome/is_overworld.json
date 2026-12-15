@@ -137,10 +137,6 @@
       "required": false
     },
     {
-      "id": "novamterram:ozark_glades",
-      "required": false
-    },
-    {
       "id": "novamterram:coastal_dunes",
       "required": false
     },
@@ -154,10 +150,6 @@
     },
     {
       "id": "novamterram:alder_carr",
-      "required": false
-    },
-    {
-      "id": "novamterram:parkland",
       "required": false
     },
     {

@@ -2,6 +2,7 @@ package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.BluebellWoods;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.NTTransitional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
@@ -24,7 +25,7 @@ import java.util.List;
 import static net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures.*;
 
 /** Where trees and shrubs grow. The keys are listed in NTPlacedFeatures. */
-final class NTPlacedTrees {
+public final class NTPlacedTrees {
 
     /** The same rules plus the Bluebell Woods glade/density map. */
     private static List<PlacementModifier> withDensity(List<PlacementModifier> rules) {
@@ -44,7 +45,7 @@ final class NTPlacedTrees {
      * Keeps new trees from sprouting right beside existing ones: skips a spot if a trunk is within
      * two blocks, or if another tree's leaves hang close above it.
      */
-    static PlacementModifier spaced() {
+    public static PlacementModifier spaced() {
         return BlockPredicateFilter.forPredicate(BlockPredicate.not(BlockPredicate.anyOf(
                 nearby(BlockTags.LOGS, 2, 0), nearby(BlockTags.LOGS, -2, 0), nearby(BlockTags.LOGS, 0, 2), nearby(BlockTags.LOGS, 0, -2),
                 nearby(BlockTags.LOGS, 1, 1), nearby(BlockTags.LOGS, -1, -1), nearby(BlockTags.LOGS, 1, -1), nearby(BlockTags.LOGS, -1, 1),
@@ -136,9 +137,9 @@ final class NTPlacedTrees {
         // Miombo Woodland: a real woodland of broad flat-crowned trees with thorn scrub below
         // (a dense stand, but the slow noise thins it out into open clearings: those are the dambos)
         register(context, MIOMBO_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MIOMBO_TREE_KEY),
-                spacedDryGround(NoiseThresholdCountPlacement.of(-0.3D, 1, 6)));
+                spacedDryGround(NoiseThresholdCountPlacement.of(-0.3D, 0, 3)));   // thinner than before: open glades between the stands
         register(context, MIOMBO_SCRUB_PLACED, configured.getOrThrow(NTTransitional.MIOMBO_THICKET_KEY),
-                spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(2, 3))));
+                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
         // Prairie Scrub: scattered low sage bushes
         register(context, PRAIRIE_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.PRAIRIE_SHRUB_KEY),
                 spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(1, 2))));
