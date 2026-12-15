@@ -23,6 +23,7 @@
     "novamterram:pistachio_bird_feeder",
     "novamterram:larch_bird_feeder",
     "novamterram:red_spruce_bird_feeder",
+    "novamterram:baobab_bird_feeder",
     "novamterram:maple_spout",
     "novamterram:white_pumpkin",
     "novamterram:striped_squash",
@@ -229,6 +230,23 @@
     "novamterram:red_spruce_sign",
     "novamterram:red_spruce_wall_sign",
     "novamterram:red_spruce_hanging_sign",
-    "novamterram:red_spruce_wall_hanging_sign"
+    "novamterram:red_spruce_wall_hanging_sign",
+    "novamterram:baobab_log",
+    "novamterram:baobab_wood",
+    "novamterram:stripped_baobab_log",
+    "novamterram:stripped_baobab_wood",
+    "novamterram:baobab_planks",
+    "novamterram:baobab_stairs",
+    "novamterram:baobab_slab",
+    "novamterram:baobab_fence",
+    "novamterram:baobab_fence_gate",
+    "novamterram:baobab_door",
+    "novamterram:baobab_trapdoor",
+    "novamterram:baobab_pressure_plate",
+    "novamterram:baobab_button",
+    "novamterram:baobab_sign",
+    "novamterram:baobab_wall_sign",
+    "novamterram:baobab_hanging_sign",
+    "novamterram:baobab_wall_hanging_sign"
   ]
 }

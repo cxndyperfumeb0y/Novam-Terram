@@ -1,0 +1,27 @@
+{
+  "feature": "novamterram:savanna_grass",
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "plants"
+    },
+    {
+      "type": "minecraft:count",
+      "count": 3
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:count",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:savanna_scrub",
+  "config": {
+    "base_height": 2,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "minecraft:acacia_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "minecraft:acacia_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 2.4
+  }
+}

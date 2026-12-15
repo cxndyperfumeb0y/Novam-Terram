@@ -118,6 +118,43 @@ final class NTPlacedTrees {
                 spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
         register(context, BLACKWOOD_PINE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACK_PINE_KEY),
                 spacedDryGround(CountPlacement.of(1)));
+        // Jacarandas in the Sparse Jungle
+        // Revamped savannas: rare giant baobabs, tall umbrella trees and low thorn scrub
+        // Andean Hills: queñua groves in sheltered pockets, and low wind-bent krummholz
+        register(context, ANDEAN_QUENUA_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_QUENUA_KEY),
+                spacedDryGround(NoiseBasedCountPlacement.of(2, 90.0D, 0.0D)));
+        register(context, ANDEAN_KRUMMHOLZ_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_KRUMMHOLZ_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
+        // Matorral Hills: dense low shrubs, a few stunted olives and thorn scrub
+        register(context, MATORRAL_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.MATORRAL_SHRUB_KEY),
+                spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(4, 6))));
+        register(context, MATORRAL_OLIVE_PLACED, configured.getOrThrow(NTConfiguredFeatures.OLIVE_TREE_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(12)));
+        register(context, MATORRAL_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_SCRUB_KEY),
+                spacedDryGround(CountPlacement.of(1)));
+        // Sahel: scattered umbrella acacias and thorn scrub, a baobab now and then
+        // Miombo Woodland: a real woodland of broad flat-crowned trees with thorn scrub below
+        register(context, MIOMBO_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MIOMBO_TREE_KEY),
+                spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(2, 3))));
+        register(context, MIOMBO_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_SCRUB_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
+        // Prairie Scrub: scattered low sage bushes
+        register(context, PRAIRIE_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.PRAIRIE_SHRUB_KEY),
+                spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(1, 2))));
+        register(context, SAHEL_BAOBAB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_BAOBAB_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(30)));
+        register(context, SAHEL_UMBRELLA_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_UMBRELLA_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(8)));
+        register(context, SAHEL_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_SCRUB_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, SAVANNA_BAOBAB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_BAOBAB_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(11)));
+        register(context, SAVANNA_UMBRELLA_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_UMBRELLA_KEY),
+                spacedDryGround(CountPlacement.of(2)));
+        register(context, SAVANNA_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_SCRUB_KEY),
+                spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(2, 3))));
+        register(context, JUNGLE_JACARANDA_PLACED, configured.getOrThrow(NTConfiguredFeatures.JACARANDA_TREE_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
         register(context, BLACKWOOD_SNAG_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACKWOOD_SNAG_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
         register(context, BLACKWOOD_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.RED_SHRUB_KEY),
@@ -381,17 +418,26 @@ final class NTPlacedTrees {
 
         // Ozark understory: dogwood and redbud in the gaps between the oaks
 
-        // Gallery Forest: wide umbrella-crowned trees along the river, with open sunny gaps between them
-        register(context, GALLERY_FIG_PLACED, configured.getOrThrow(NTConfiguredFeatures.GALLERY_FIG_KEY),
+        // Riverine Oasis: wide umbrella-crowned trees along the river, with open sunny gaps between them
+        // Riverine Oasis: almond and pistachio groves beside the river
+        register(context, RIVERINE_ALMOND_PLACED, configured.getOrThrow(NTConfiguredFeatures.ALMOND_TREE_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(5)));
+        register(context, RIVERINE_PISTACHIO_PLACED, configured.getOrThrow(NTConfiguredFeatures.PISTACHIO_TREE_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(6)));
+        register(context, RIVERINE_FIG_PLACED, configured.getOrThrow(NTConfiguredFeatures.RIVERINE_FIG_KEY),
                 spacedDryGround(PlacementUtils.countExtra(2, 0.1f, 1)));
-        register(context, GALLERY_CROWN_PLACED, configured.getOrThrow(NTConfiguredFeatures.GALLERY_CROWN_KEY),
+        register(context, RIVERINE_CROWN_PLACED, configured.getOrThrow(NTConfiguredFeatures.RIVERINE_CROWN_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
 
         // Cloud Forest: a few huge mahogany giants, with slim balsa trees filling in beneath them
         register(context, CLOUD_GIANT_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_GIANT_TREE_KEY),
                 spacedDryGround(PlacementUtils.countExtra(1, 0.2f, 1)));
         register(context, CLOUD_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
-                spacedDryGround(PlacementUtils.countExtra(5, 0.1f, 1)));
+                spacedDryGround(PlacementUtils.countExtra(3, 0.1f, 1)));   // fewer slim balsas now that the elfin trees fill the gaps
+        register(context, CLOUD_ELFIN_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_ELFIN_KEY),
+                spacedDryGround(PlacementUtils.countExtra(3, 0.1f, 1)));
+        register(context, CLOUD_TREE_FERN_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_TREE_FERN_KEY),
+                spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(4, 7))));
 
         register(context, MAHOGANY_SHRUB_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MAHOGANY_SHRUB_KEY),
                 onDryGround(PlacementUtils.countExtra(4, 0.1f, 2)));   // shrubs: fewer than before, they were very dense

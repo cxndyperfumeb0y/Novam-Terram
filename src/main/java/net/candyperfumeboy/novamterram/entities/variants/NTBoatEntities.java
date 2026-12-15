@@ -89,6 +89,12 @@ public class NTBoatEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<NTChestBoatEntity>> RED_SPRUCE_CHEST_BOAT =
             registerChestBoat("red_spruce_chest_boat");
 
+    // --- BAOBAB ---
+    public static final DeferredHolder<EntityType<?>, EntityType<NTBoatEntity>> BAOBAB_BOAT =
+            registerBoat("baobab_boat");
+    public static final DeferredHolder<EntityType<?>, EntityType<NTChestBoatEntity>> BAOBAB_CHEST_BOAT =
+            registerChestBoat("baobab_chest_boat");
+
     // ==========================================
     // THE HELPER FOR NTITEMS
     // ==========================================
@@ -107,6 +113,7 @@ public class NTBoatEntities {
             case "red_cedar" -> isChestBoat ? RED_CEDAR_CHEST_BOAT : RED_CEDAR_BOAT;
             case "larch" -> isChestBoat ? LARCH_CHEST_BOAT : LARCH_BOAT;
             case "red_spruce" -> isChestBoat ? RED_SPRUCE_CHEST_BOAT : RED_SPRUCE_BOAT;
+            case "baobab" -> isChestBoat ? BAOBAB_CHEST_BOAT : BAOBAB_BOAT;
 
             default -> throw new IllegalArgumentException("No boat entity registered for wood type: " + name);
         };

@@ -61,6 +61,9 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // ============================================================
 
         this.tag(BiomeTags.IS_OVERWORLD)
+                .addOptional(NTBiomes.MIOMBO_WOODLAND.location())
+                .addOptional(NTBiomes.PRAIRIE_SCRUB.location())
+                .addOptional(NTBiomes.SAHEL.location())
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location())
 
                 .addOptional(NTBiomes.COASTAL_CHAPARRAL.location())
@@ -69,13 +72,14 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location())
                 .addOptional(NTBiomes.CLOUD_FOREST.location())
 
-                .addOptional(NTBiomes.GALLERY_FOREST.location())
+                .addOptional(NTBiomes.RIVERINE_OASIS.location())
                 .addOptional(NTBiomes.BLUE_GROVE.location())
                 .addOptional(NTBiomes.ADIRONDACK_HIGHLANDS.location())
                 .addOptional(NTBiomes.AEGEAN.location())
                 .addOptional(NTBiomes.MAQUIS.location())
                 .addOptional(NTBiomes.HEATH.location())
                 .addOptional(NTBiomes.ANDEAN_HILLS.location())
+                .addOptional(NTBiomes.MATORRAL_HILLS.location())
                 .addOptional(NTBiomes.RAINFOREST.location())
                 .addOptional(NTBiomes.CYPRESS_FEN.location())
                 .addOptional(NTBiomes.MIRROR_MIRE.location())
@@ -130,11 +134,12 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         this.tag(Tags.Biomes.IS_DRY_OVERWORLD)
                 .addOptional(NTBiomes.COASTAL_CHAPARRAL.location())
-                .addOptional(NTBiomes.GALLERY_FOREST.location());
+                .addOptional(NTBiomes.RIVERINE_OASIS.location());
 
         this.tag(Tags.Biomes.IS_SPARSE_VEGETATION_OVERWORLD)
+                .addOptional(NTBiomes.PRAIRIE_SCRUB.location())
                 .addOptional(NTBiomes.COASTAL_CHAPARRAL.location())
-                .addOptional(NTBiomes.GALLERY_FOREST.location());
+                .addOptional(NTBiomes.RIVERINE_OASIS.location());
 
         this.tag(Tags.Biomes.IS_MOUNTAIN)
                 .addOptional(NTBiomes.CLOUD_FOREST.location());
@@ -179,7 +184,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         this.tag(NTBiomeTags.HAS_TRAVERTINE)
                 .addOptional(NTBiomes.AMBER_SANDS.location())
-                .addOptional(NTBiomes.GALLERY_FOREST.location())
+                .addOptional(NTBiomes.RIVERINE_OASIS.location())
                 .addOptional(NTBiomes.MYRTLE_FIELDS.location());
 
 
@@ -208,7 +213,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
                 .addOptional(NTBiomes.OZARK_FOREST.location())
                 .addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location())
-                .addOptional(NTBiomes.GALLERY_FOREST.location())
+                .addOptional(NTBiomes.RIVERINE_OASIS.location())
                 .addOptional(NTBiomes.ROYAL_FOREST.location())    // dense temperate woodland
                 .addOptional(NTBiomes.AUTUMNAL_TAIGA.location())  // forested, mixed
                 .addOptional(NTBiomes.SAFFRON_GROVE.location());  // open warm grove
@@ -217,10 +222,13 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // Saffron Grove is warm and open with sparse trees — savanna is the
         // closest vanilla archetype. Myrtle Fields is meadow-like, not savanna.
         this.tag(BiomeTags.IS_SAVANNA)
+                .addOptional(NTBiomes.MIOMBO_WOODLAND.location())
+                .addOptional(NTBiomes.SAHEL.location())
                 .addOptional(NTBiomes.SAFFRON_GROVE.location());
 
         // --- Hills / Extreme Hills ---
         this.tag(BiomeTags.IS_HILL)
+                .addOptional(NTBiomes.MATORRAL_HILLS.location())
                 .addOptional(NTBiomes.ROYAL_FOREST.location())    // rolling forest terrain
                 .addOptional(NTBiomes.HEATH.location())           // open rolling upland
                 .addOptional(NTBiomes.MAQUIS.location())          // scrubby Mediterranean hills
@@ -272,8 +280,10 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // Hot (temp > 0.8): MAQUIS 0.85, RAINFOREST 0.95, SAFFRON_GROVE 0.9,
         //                   AMBER_SANDS 1.5, CALDERA_GROTTO 0.95
         this.tag(Tags.Biomes.IS_HOT_OVERWORLD)
+                .addOptional(NTBiomes.MIOMBO_WOODLAND.location())
+                .addOptional(NTBiomes.SAHEL.location())
                 .addOptional(NTBiomes.COASTAL_CHAPARRAL.location())
-                .addOptional(NTBiomes.GALLERY_FOREST.location())
+                .addOptional(NTBiomes.RIVERINE_OASIS.location())
                 .addOptional(NTBiomes.MAQUIS.location())
                 .addOptional(NTBiomes.RAINFOREST.location())
                 .addOptional(NTBiomes.SAFFRON_GROVE.location())
@@ -318,6 +328,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // Dry (low downfall, arid or mediterranean)
         // The Saffron Grove is a dry steppe now (downfall 0.25), so it counts as dry again.
         this.tag(Tags.Biomes.IS_DRY_OVERWORLD)
+                .addOptional(NTBiomes.PRAIRIE_SCRUB.location())
+                .addOptional(NTBiomes.SAHEL.location())
                 .addOptional(NTBiomes.SAFFRON_GROVE.location())
                 .addOptional(NTBiomes.MAQUIS.location())
                 .addOptional(NTBiomes.AMBER_SANDS.location());
@@ -338,6 +350,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         // Sparse vegetation (trees present but infrequent)
         this.tag(Tags.Biomes.IS_SPARSE_VEGETATION_OVERWORLD)
+                .addOptional(NTBiomes.SAHEL.location())
+                .addOptional(NTBiomes.MATORRAL_HILLS.location())
                 .addOptional(NTBiomes.HEATH.location())
                 .addOptional(NTBiomes.MAQUIS.location())
                 .addOptional(NTBiomes.ANDEAN_HILLS.location())
@@ -362,7 +376,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.OZARK_FOREST.location())
                 .addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location())   // oak and hickory
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location())
-                .addOptional(NTBiomes.GALLERY_FOREST.location());
+                .addOptional(NTBiomes.RIVERINE_OASIS.location());
 
         // Jungle trees (large, tropical)
         this.tag(Tags.Biomes.IS_JUNGLE_TREE)
@@ -377,6 +391,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         // Plains-like (open, flat-ish, grassy)
         this.tag(Tags.Biomes.IS_PLAINS)
+                .addOptional(NTBiomes.PRAIRIE_SCRUB.location())
                 .addOptional(NTBiomes.MYRTLE_FIELDS.location())
                 .addOptional(NTBiomes.HEATH.location());
 
@@ -483,6 +498,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         // Plains village (thatched, pastoral)
         this.tag(BiomeTags.HAS_VILLAGE_PLAINS)
+                .addOptional(NTBiomes.PRAIRIE_SCRUB.location())
                 .addOptional(NTBiomes.MYRTLE_FIELDS.location())
                 .addOptional(NTBiomes.HEATH.location());
 
@@ -497,6 +513,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         // Savanna village (acacia wood, open layout)
         this.tag(BiomeTags.HAS_VILLAGE_SAVANNA)
+                .addOptional(NTBiomes.MIOMBO_WOODLAND.location())
+                .addOptional(NTBiomes.SAHEL.location())
                 .addOptional(NTBiomes.SAFFRON_GROVE.location())
                 .addOptional(NTBiomes.ANDEAN_HILLS.location());   // open highland
 

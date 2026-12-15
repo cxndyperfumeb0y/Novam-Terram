@@ -1,11 +1,19 @@
 {
   "values": [
     {
+      "id": "novamterram:miombo_woodland",
+      "required": false
+    },
+    {
+      "id": "novamterram:sahel",
+      "required": false
+    },
+    {
       "id": "novamterram:coastal_chaparral",
       "required": false
     },
     {
-      "id": "novamterram:gallery_forest",
+      "id": "novamterram:riverine_oasis",
       "required": false
     },
     {

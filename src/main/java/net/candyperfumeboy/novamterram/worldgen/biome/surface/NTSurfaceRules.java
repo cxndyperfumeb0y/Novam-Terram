@@ -50,6 +50,8 @@ public class NTSurfaceRules {
     private static final RuleSource SNOW_BLOCK   = block(Blocks.SNOW_BLOCK);
     private static final RuleSource PACKED_ICE   = block(Blocks.PACKED_ICE);
     private static final RuleSource MOSS_BLOCK   = block(Blocks.MOSS_BLOCK);
+    private static final RuleSource SANDSTONE      = block(Blocks.SANDSTONE);
+    private static final RuleSource RED_SAND        = block(Blocks.RED_SAND);
     private static final RuleSource RED_SANDSTONE      = block(Blocks.RED_SANDSTONE);
     private static final RuleSource ORANGE_TERRACOTTA  = block(Blocks.ORANGE_TERRACOTTA);
     private static final RuleSource BROWN_TERRACOTTA   = block(Blocks.BROWN_TERRACOTTA);
@@ -211,7 +213,7 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.ADIRONDACK_HIGHLANDS, when(aboveDeepslate, when(blotch, rock(NTBlocks.GNEISS)))),
                 // travertine: pale spring and river-terrace stone
                 forBiome(NTBiomes.AMBER_SANDS,    when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
-                forBiome(NTBiomes.GALLERY_FOREST, when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
+                forBiome(NTBiomes.RIVERINE_OASIS, when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 forBiome(NTBiomes.MYRTLE_FIELDS,  when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 // chalk: the pale downland under the bluebell woods
                 forBiome(NTBiomes.BLUEBELL_WOODS, when(aboveDeepslate, sequence(
@@ -327,6 +329,7 @@ public class NTSurfaceRules {
                 // cold -> wet -> forest -> grassland -> mediterranean -> arid / volcanic -> fungal
                 forBiome(NTBiomes.BLUE_GROVE,    blueGrove()),
                 forBiome(NTBiomes.ANDEAN_HILLS,  andeanHills()),
+                forBiome(NTBiomes.MATORRAL_HILLS, matorralHills()),
                 forBiome(NTBiomes.AUTUMNAL_TAIGA, autumnalTaiga()),
                 forBiome(NTBiomes.MIRROR_MIRE,   mirrorMire()),
                 forBiome(NTBiomes.CYPRESS_FEN,   cypressFen()),
@@ -343,7 +346,7 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.FUNGAL_REACH,  fungalReach()),
                 forBiome(NTBiomes.BLUEBELL_WOODS, bluebellWoods()),
                 forBiome(NTBiomes.CLOUD_FOREST,  cloudForest()),
-                forBiome(NTBiomes.GALLERY_FOREST, galleryForest()),
+                forBiome(NTBiomes.RIVERINE_OASIS, riverineOasis()),
                 forBiome(NTBiomes.OZARK_FOREST,  ozarkForest()),
                 forBiome(NTBiomes.APPALACHIAN_HIGHLANDS, appalachianHighlands()),
                 forBiome(NTBiomes.ADIRONDACK_HIGHLANDS, adirondackHighlands()),
@@ -352,9 +355,15 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.LARCH_MUSKEG, larchMuskeg()),
                 forBiome(NTBiomes.BLACKWOOD_FOREST, blackwoodForest()),
 
+                forBiome(NTBiomes.SAHEL, sahel()),
+                forBiome(NTBiomes.PRAIRIE_SCRUB, prairieScrub()),
+                forBiome(NTBiomes.MIOMBO_WOODLAND, miombo()),
+                forBiome(Biomes.DESERT, desert()),
                 forBiome(Biomes.RIVER,           riverBed()),
 
                 // Vanilla Forest and Flower Forest keep their grass and dirt, with a little variation
+                forBiome(Biomes.SAVANNA,         savannaFloor()),
+                forBiome(Biomes.SAVANNA_PLATEAU, savannaFloor()),
                 forBiome(Biomes.FOREST,          forestFloor()),
                 forBiome(Biomes.FLOWER_FOREST,   flowerForestFloor()),
                 forBiome(Biomes.BIRCH_FOREST,    birchFloor()),
@@ -382,6 +391,7 @@ public class NTSurfaceRules {
                 when(SurfaceRules.waterBlockCheck(0, 0),
                         when(SurfaceRules.stoneDepthCheck(0, true, CaveSurface.FLOOR),
                                 sequence(
+                                        forBiome(NTBiomes.MATORRAL_HILLS, SurfaceRules.bandlands()),   // striped ochre scarps
                                         forBiome(NTBiomes.AEGEAN, marble()),
                                         forBiome(NTBiomes.MAQUIS, marble()),
                                         forBiome(NTBiomes.ANDEAN_HILLS, sequence(when(noise(Noises.SURFACE, 0.0), rock(NTBlocks.GNEISS)), ANDESITE)),
@@ -390,7 +400,7 @@ public class NTSurfaceRules {
                                         forBiome(NTBiomes.HEATH, rock(NTBlocks.GNEISS)),
                                         forBiome(NTBiomes.FUNGAL_REACH, rock(NTBlocks.SLATE)),
                                         forBiome(NTBiomes.CYPRESS_FEN, rock(NTBlocks.LIMESTONE)),
-                                        forBiome(NTBiomes.GALLERY_FOREST, rock(NTBlocks.TRAVERTINE)),
+                                        forBiome(NTBiomes.RIVERINE_OASIS, rock(NTBlocks.TRAVERTINE)),
                                         forBiome(NTBiomes.MYRTLE_FIELDS, rock(NTBlocks.TRAVERTINE)),
                                         forBiome(NTBiomes.AMBER_SANDS, AMBER_BANDS),
                                         forBiome(NTBiomes.CALDERA_GROTTO, BASALT),
@@ -473,6 +483,48 @@ public class NTSurfaceRules {
                 GRASS), DIRT);
     }
 
+    // ---- Revamped vanilla savanna: dry coarse-dirt patches and baked mud at the waterholes, grass elsewhere ----
+    private static RuleSource savannaFloor() {
+        return landSurface(sequence(
+                onShore(sequence(
+                        when(noise(Noises.PATCH, 0.3), MUD),
+                        COARSE_DIRT)),
+                when(noise(Noises.PATCH, 0.6), COARSE_DIRT),
+                GRASS), DIRT);
+    }
+
+    // ---- Prairie Scrub: grass with patches of dry coarse dirt and a little exposed gravel ----
+    private static RuleSource prairieScrub() {
+        return landSurface(sequence(
+                when(noise(Noises.GRAVEL, 0.65), GRAVEL),
+                when(noise(Noises.PATCH, 0.5), COARSE_DIRT),
+                GRASS), DIRT);
+    }
+
+    // ---- Miombo Woodland: rooted, root-knotted earth and bare coarse dirt under the trees ----
+    private static RuleSource miombo() {
+        return landSurface(sequence(
+                when(noise(Noises.PATCH, 0.45), ROOTED_DIRT),
+                when(noise(Noises.SURFACE, 0.55), COARSE_DIRT),
+                GRASS), DIRT);
+    }
+
+    // ---- Desert: sand with drifts of red sand and gravel pavement, sandstone below ----
+    private static RuleSource desert() {
+        return surface(sequence(
+                when(noise(Noises.GRAVEL, 0.62), GRAVEL),                    // desert pavement
+                when(noise(Noises.PATCH, 0.5), RED_SAND),                    // red drifts
+                SAND), SANDSTONE);
+    }
+
+    // ---- Sahel: thin dry grass, with drifted sand and baked coarse dirt breaking it up ----
+    private static RuleSource sahel() {
+        return landSurface(sequence(
+                when(noise(Noises.SURFACE, 0.45), SAND),                     // wind-drifted sand
+                when(noise(Noises.PATCH, 0.3), COARSE_DIRT),                 // baked, bare ground
+                GRASS), DIRT);
+    }
+
     // ---- Blackwood Forest: needle-litter podzol with occasional patches of red podzol and coarse dirt ----
     private static RuleSource blackwoodForest() {
         return landSurface(sequence(
@@ -544,7 +596,18 @@ public class NTSurfaceRules {
                         when(noise(Noises.PATCH, 0.2), block(Blocks.GRAVEL)),
                         when(noise(Noises.PATCH, 0.5), block(Blocks.COARSE_DIRT)),
                         GRASS)),
+                when(noise(Noises.GRAVEL, 0.62), GRAVEL),                    // scree on the slopes
+                when(noise(Noises.PATCH, 0.7), MOSS_BLOCK),                  // damp mossy hollows
                 when(noise(Noises.PATCH, 0.45), ROOTED_DIRT),
+                GRASS), DIRT);
+    }
+
+    // ---- Matorral Hills: dry golden grass with patches of coarse dirt and stony scree ----
+    private static RuleSource matorralHills() {
+        return landSurface(sequence(
+                when(noise(Noises.GRAVEL, 0.6), GRAVEL),
+                when(noise(Noises.PATCH, 0.64), ORANGE_TERRACOTTA),          // baked ochre ground
+                when(noise(Noises.PATCH, 0.5), COARSE_DIRT),
                 GRASS), DIRT);
     }
 
@@ -609,10 +672,8 @@ public class NTSurfaceRules {
 
     // ---- Myrtle Fields: open meadow, a little coarse dirt -------------------------------------
     private static RuleSource myrtleFields() {
-        // Footpaths wind through the meadow: a thin band of packed dirt edged with coarse dirt
+        // (no footpaths any more: open grass with the odd patch of coarse dirt)
         return landSurface(sequence(
-                when(noise(Noises.POWDER_SNOW, -0.03, 0.03), block(Blocks.DIRT_PATH)),
-                when(noise(Noises.POWDER_SNOW, -0.07, 0.07), COARSE_DIRT),
                 when(noise(Noises.SURFACE, 0.7), COARSE_DIRT),
                 GRASS), DIRT);
     }
@@ -797,10 +858,12 @@ public class NTSurfaceRules {
                 GRASS), DIRT);
     }
 
-    // ---- Gallery Forest: damp mud at the river's edge, rich grass, roots under the big trees --
-    private static RuleSource galleryForest() {
+    // ---- Riverine Oasis: damp mud at the river's edge, rich grass, roots under the big trees --
+    private static RuleSource riverineOasis() {
         return landSurface(sequence(
-                onShore(when(noise(Noises.SWAMP, 0.0), MUD)),
+                onShore(sequence(
+                        when(noise(Noises.SWAMP, 0.0), MUD),
+                        when(noise(Noises.GRAVEL, 0.5), GRAVEL))),             // mud banks and gravel bars at the water
                 when(noise(Noises.PATCH, 0.35), ROOTED_DIRT),
                 GRASS), DIRT);
     }

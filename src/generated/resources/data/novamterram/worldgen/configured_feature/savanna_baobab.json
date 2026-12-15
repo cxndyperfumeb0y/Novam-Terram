@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:savanna_baobab",
+  "config": {
+    "base_height": 15,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:baobab_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:baobab_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 3.0
+  }
+}

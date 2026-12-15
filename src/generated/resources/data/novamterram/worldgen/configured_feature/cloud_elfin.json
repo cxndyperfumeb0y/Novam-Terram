@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:cloud_elfin",
+  "config": {
+    "base_height": 9,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "minecraft:azalea_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:mahogany_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 3.8
+  }
+}

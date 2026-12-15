@@ -161,6 +161,7 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.PAULOWNIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.PAULOWNIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.WHITE_PAULOWNIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.VIOLET_PAULOWNIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        add(NTBlocks.JACARANDA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.JACARANDA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.WISTERIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.WISTERIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.WHITE_MYRTLE_LEAVES.get(), block ->
                 withBerries(block, createLeavesDrops(block, NTBlocks.WHITE_MYRTLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES)));

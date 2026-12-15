@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "novamterram:prairie_scrub",
+      "required": false
+    },
+    {
       "id": "novamterram:myrtle_fields",
       "required": false
     },

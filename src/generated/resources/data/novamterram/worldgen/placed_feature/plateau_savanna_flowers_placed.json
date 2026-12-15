@@ -1,0 +1,27 @@
+{
+  "feature": "novamterram:savanna_flowers",
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "plants"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 3
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:count",
+      "count": 1
+    }
+  ]
+}

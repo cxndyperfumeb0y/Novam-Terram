@@ -50,6 +50,40 @@ final class NTConfiguredTerrain {
                         UniformInt.of(3, 5), UniformInt.of(1, 2)));
         register(context, FALLEN_RED_SPRUCE_KEY, NTFeatures.COLD_FALLEN_LOG.get(),
                 new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(NTBlocks.RED_SPRUCE.log.get().defaultBlockState()));
+        // Matorral tors: weathered granite stacks banded with ochre terracotta
+        register(context, MATORRAL_TOR_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        Blocks.GRANITE, 55, Blocks.ORANGE_TERRACOTTA, 20, Blocks.YELLOW_TERRACOTTA, 15, Blocks.TERRACOTTA, 10))
+                .height(5, 11).radius(0.3F).taper(0.45F).lean(1).foundation(3).satellites(3)
+                .build());
+        register(context, ANDEAN_TARN_KEY, NTFeatures.SEALED_POOL.get(),
+                new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.GRAVEL.defaultBlockState(),
+                        UniformInt.of(4, 7), UniformInt.of(1, 2)));
+        register(context, ANDEAN_TALUS_KEY, Feature.FOREST_ROCK,
+                new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(Blocks.ANDESITE.defaultBlockState()));
+        // Prairie buttes: squat sandstone and terracotta knobs; desert buttes are taller sandstone pillars
+        register(context, PRAIRIE_BUTTE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        Blocks.SANDSTONE, 45, Blocks.TERRACOTTA, 30, Blocks.ORANGE_TERRACOTTA, 15, Blocks.YELLOW_TERRACOTTA, 10))
+                .height(3, 7).radius(0.35F).taper(0.3F).lean(1).foundation(2).satellites(2)
+                .build());
+        register(context, DESERT_BUTTE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        Blocks.SANDSTONE, 50, Blocks.CUT_SANDSTONE, 20, Blocks.SMOOTH_SANDSTONE, 15, Blocks.RED_SANDSTONE, 15))
+                .height(5, 12).radius(0.3F).taper(0.4F).lean(1).foundation(3).satellites(3)
+                .build());
+        register(context, DESERT_ROCK_KEY, Feature.FOREST_ROCK,
+                new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(Blocks.SANDSTONE.defaultBlockState()));
+        // Cloud Forest: little mossy pools where the mist collects
+        register(context, CLOUD_POOL_KEY, NTFeatures.SEALED_POOL.get(),
+                new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.MOSS_BLOCK.defaultBlockState(),
+                        UniformInt.of(3, 5), UniformInt.of(1, 2)));
+        register(context, SAVANNA_POOL_KEY, NTFeatures.SEALED_POOL.get(),
+                new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.COARSE_DIRT.defaultBlockState(),
+                        UniformInt.of(4, 7), UniformInt.of(1, 2)));
+        register(context, SAVANNA_LOG_KEY, NTFeatures.DRY_FALLEN_LOG.get(),
+                new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(Blocks.ACACIA_LOG.defaultBlockState()));
+        register(context, SAVANNA_BOULDER_KEY, Feature.FOREST_ROCK,
+                new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(Blocks.GRANITE.defaultBlockState()));
+        register(context, SAVANNA_MOUND_KEY, NTFeatures.TERMITE_MOUND.get(),
+                net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE);
         register(context, SHORE_MOSS_KEY, NTFeatures.SHORE_MOSS.get(),
                 net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE);
         register(context, HOLLOW_STUMP_KEY, NTFeatures.HOLLOW_STUMP.get(),
@@ -251,27 +285,26 @@ final class NTConfiguredTerrain {
         register(context, CLOUD_UNDERGROWTH_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3,
                 PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(
                                 SimpleWeightedRandomList.<BlockState>builder()
-                                        .add(Blocks.FERN.defaultBlockState(), 46)
+                                        .add(Blocks.FERN.defaultBlockState(), 40)
                                         .add(Blocks.LARGE_FERN.defaultBlockState(), 22)
-                                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 14)
-                                        .add(Blocks.MOSS_CARPET.defaultBlockState(), 10)
-                                        .add(Blocks.BLUE_ORCHID.defaultBlockState(), 5)
+                                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 8)
+                                        .add(Blocks.MOSS_CARPET.defaultBlockState(), 12)
+                                        .add(NTBlocks.BROMELIAD.get().defaultBlockState(), 9)
+                                        .add(Blocks.BLUE_ORCHID.defaultBlockState(), 4)
                                         .add(Blocks.RED_MUSHROOM.defaultBlockState(), 3))),
                         net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.allOf(
                                 net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.ONLY_IN_AIR_PREDICATE,
                                 net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.hasSturdyFace(
                                         new net.minecraft.core.Vec3i(0, -1, 0), net.minecraft.core.Direction.UP)))));
 
-        // Gallery Forest floor: lush tall grass and ferns on the damp river banks, with a few wildflowers
-        register(context, GALLERY_UNDERGROWTH_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3,
+        // Riverine Oasis floor: lush tall grass and ferns on the damp river banks, with a few wildflowers
+        register(context, RIVERINE_UNDERGROWTH_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3,
                 PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(
                         SimpleWeightedRandomList.<BlockState>builder()
-                                .add(Blocks.SHORT_GRASS.defaultBlockState(), 52)
+                                .add(Blocks.SHORT_GRASS.defaultBlockState(), 50)
                                 .add(Blocks.TALL_GRASS.defaultBlockState(), 34)
-                                .add(Blocks.FERN.defaultBlockState(), 3)
-                                .add(Blocks.AZURE_BLUET.defaultBlockState(), 5)
-                                .add(Blocks.CORNFLOWER.defaultBlockState(), 3)
-                                .add(Blocks.WHITE_TULIP.defaultBlockState(), 3))))));
+                                .add(NTBlocks.OLEANDER.get().defaultBlockState(), 9)
+                                .add(Blocks.AZURE_BLUET.defaultBlockState(), 4))))));
 
         // Copper and gold showing in the sandstone, cliffs and bands
         RuleTest warmRock = new BlockMatchTest(NTBlocks.AMBER_SANDSTONE.get());

@@ -122,6 +122,8 @@ public class NTBlocks {
     public static final DeferredBlock<Block> VIOLET_PAULOWNIA_LEAVES = leaves("violet_paulownia_leaves", Blocks.OAK_LEAVES, NTParticles.PAULOWNIA_LEAF);
     public static final DeferredBlock<Block> VIOLET_PAULOWNIA_SAPLING = NTFlora.sapling("violet_paulownia_sapling", NTTreeGrowers.VIOLET_PAULOWNIA, Blocks.OAK_SAPLING, 0.3F);
     public static final DeferredBlock<Block> WISTERIA_LEAVES = leaves("wisteria_leaves", Blocks.OAK_LEAVES, NTParticles.PURPLE_MYRTLE_LEAF);
+    public static final DeferredBlock<Block> JACARANDA_LEAVES = leaves("jacaranda_leaves", Blocks.OAK_LEAVES, null);
+    public static final DeferredBlock<Block> JACARANDA_SAPLING = NTFlora.sapling("jacaranda_sapling", NTTreeGrowers.JACARANDA, Blocks.JUNGLE_SAPLING, 0.3F);
     public static final DeferredBlock<Block> WISTERIA_SAPLING = NTFlora.sapling("wisteria_sapling", NTTreeGrowers.WISTERIA, Blocks.OAK_SAPLING, 0.3F);
     public static final DeferredBlock<Block> PAULOWNIA_LEAF_CARPET = NTFlora.leafCarpet("paulownia_leaf_carpet", MapColor.COLOR_PURPLE, () -> PAULOWNIA_LEAVES.get(), 0.3F);
 
@@ -179,6 +181,7 @@ public class NTBlocks {
     public static final DeferredBlock<Block> GORSE = NTFlora.cross("gorse", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     // ---- Coastal Chaparral flora ----
     public static final DeferredBlock<Block> CALIFORNIA_POPPY = NTFlora.cross("california_poppy", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> OLEANDER = NTFlora.cross("oleander", MobEffects.REGENERATION, Blocks.ALLIUM, 0.65F);
     public static final DeferredBlock<Block> SAGEBRUSH = NTFlora.cross("sagebrush", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     public static final DeferredBlock<Block> AGAVE = NTFlora.cross("agave", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     public static final DeferredBlock<Block> DRY_GRASS = NTFlora.cross("dry_grass", MobEffects.SATURATION, Blocks.FERN, 0.3F);
@@ -225,6 +228,21 @@ public class NTBlocks {
     public static final DeferredBlock<Block> PORCINI = NTFlora.cross("porcini", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> WINTERGREEN = NTFlora.cross("wintergreen", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> TWINFLOWER = NTFlora.cross("twinflower", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> GOLDEN_BROOM = NTFlora.cross("golden_broom", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> WILD_LAVENDER = NTFlora.cross("wild_lavender", MobEffects.REGENERATION, Blocks.ALLIUM, 0.65F);
+    public static final DeferredBlock<Block> ROSEMARY = NTFlora.cross("rosemary", MobEffects.SATURATION, Blocks.FERN, 0.5F);
+    public static final DeferredBlock<Block> BLANKET_FLOWER = NTFlora.cross("blanket_flower", MobEffects.REGENERATION, Blocks.POPPY, 0.65F);
+    public static final DeferredBlock<Block> YUCCA = NTFlora.cross("yucca", MobEffects.SATURATION, Blocks.FERN, 0.5F);
+    public static final DeferredBlock<Block> DESERT_MARIGOLD = NTFlora.cross("desert_marigold", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> PRICKLY_PEAR = NTFlora.cross("prickly_pear", MobEffects.SATURATION, Blocks.FERN, 0.5F);
+    public static final DeferredBlock<Block> PAMPAS_GRASS = NTFlora.tall("pampas_grass", 0.5F);
+    public static final DeferredBlock<Block> ALPINE_GENTIAN = NTFlora.cross("alpine_gentian", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> YARETA = NTFlora.cross("yareta", MobEffects.SATURATION, Blocks.FERN, 0.5F);
+    public static final DeferredBlock<Block> PUYA = NTFlora.tall("puya", 0.65F);
+    public static final DeferredBlock<Block> PROTEA = NTFlora.cross("protea", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> RED_ALOE = NTFlora.cross("red_aloe", MobEffects.FIRE_RESISTANCE, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> TORCH_LILY = NTFlora.tall("torch_lily", 0.65F);
+    public static final DeferredBlock<Block> ELEPHANT_GRASS = NTFlora.tall("elephant_grass", 0.5F);
     public static final DeferredBlock<Block> CATTAIL = NTFlora.tall("cattail", 0.65F);
     public static final DeferredBlock<Block> HUCKLEBERRY_BUSH = NTFlora.bush("huckleberry_bush", () -> net.candyperfumeboy.novamterram.item.NTItems.HUCKLEBERRY.get(), 0.5F);
     public static final DeferredBlock<Block> SUNDEW = NTFlora.cross("sundew", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
@@ -325,8 +343,12 @@ public class NTBlocks {
     public static final NTWoodSet RED_SPRUCE = new NTWoodSet("red_spruce", NTWoodTypes.RED_SPRUCE_SET, NTWoodTypes.RED_SPRUCE,
             NTTreeGrowers.RED_SPRUCE, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS, null);
 
+    /** Baobab: the great swollen tree of the savanna, with grey bark and a pale, warm wood. */
+    public static final NTWoodSet BAOBAB = new NTWoodSet("baobab", NTWoodTypes.BAOBAB_SET, NTWoodTypes.BAOBAB,
+            NTTreeGrowers.BAOBAB, Blocks.ACACIA_LOG, Blocks.ACACIA_PLANKS, null);
+
     /** Loop over this to do something for every wood (models, tags, recipes, creative tab...). */
-    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE);
+    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB);
 
     /** Vanilla woods that get a bird feeder (the mod's own woods are added from WOOD_SETS). */
     public static final List<String> VANILLA_FEEDER_WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia",
@@ -393,7 +415,7 @@ public class NTBlocks {
         for (DeferredBlock<Block> leaves : List.of(ORANGE_AUTUMNAL_LEAVES, YELLOW_AUTUMNAL_LEAVES, GOLDEN_ASPEN_LEAVES, PAULOWNIA_LEAVES,
                 FROSTED_SPRUCE_LEAVES, FRASER_FIR_LEAVES, RHODODENDRON_LEAVES,
                 WHITE_MYRTLE_LEAVES, RED_MYRTLE_LEAVES, PURPLE_MYRTLE_LEAVES, OLIVE_LEAVES,
-                WHITE_PAULOWNIA_LEAVES, VIOLET_PAULOWNIA_LEAVES, WISTERIA_LEAVES, WILLOW_LEAVES)) {
+                WHITE_PAULOWNIA_LEAVES, VIOLET_PAULOWNIA_LEAVES, WISTERIA_LEAVES, WILLOW_LEAVES, JACARANDA_LEAVES)) {
             fire.setFlammable(leaves.get(), 30, 60);
         }
     }

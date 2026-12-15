@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:andean_quenua",
+  "config": {
+    "base_height": 5,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "minecraft:azalea_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "minecraft:mangrove_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 2.4
+  }
+}

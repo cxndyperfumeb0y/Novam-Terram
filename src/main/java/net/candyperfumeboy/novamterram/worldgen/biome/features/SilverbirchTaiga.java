@@ -25,8 +25,16 @@ public final class SilverbirchTaiga {
      * snow on top of some of it. Used for the white birch logs of the Silverbirch Taiga and the larch logs of the Muskeg.
      */
     public static class FallenLog extends Feature<BlockStateConfiguration> {
+        private final boolean snow;
+
         public FallenLog(Codec<BlockStateConfiguration> codec) {
+            this(codec, true);
+        }
+
+        /** snow = false gives a bare log (for warm biomes). */
+        public FallenLog(Codec<BlockStateConfiguration> codec, boolean snow) {
             super(codec);
+            this.snow = snow;
         }
 
         @Override
@@ -60,7 +68,7 @@ public final class SilverbirchTaiga {
             for (int i = 0; i < count; i++) {
                 level.setBlock(spots[i], log, 2);
                 BlockPos top = spots[i].above();
-                if (random.nextFloat() < 0.4F && level.isEmptyBlock(top)) {
+                if (snow && random.nextFloat() < 0.4F && level.isEmptyBlock(top)) {
                     level.setBlock(top, Blocks.SNOW.defaultBlockState(), 2);
                 }
             }

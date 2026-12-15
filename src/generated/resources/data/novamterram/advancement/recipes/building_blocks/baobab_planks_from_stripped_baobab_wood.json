@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_stripped_baobab_wood": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:stripped_baobab_wood"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:baobab_planks_from_stripped_baobab_wood"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_stripped_baobab_wood"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:baobab_planks_from_stripped_baobab_wood"
+    ]
+  }
+}

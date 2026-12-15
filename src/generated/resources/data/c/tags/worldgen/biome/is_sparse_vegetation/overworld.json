@@ -1,11 +1,23 @@
 {
   "values": [
     {
+      "id": "novamterram:prairie_scrub",
+      "required": false
+    },
+    {
       "id": "novamterram:coastal_chaparral",
       "required": false
     },
     {
-      "id": "novamterram:gallery_forest",
+      "id": "novamterram:riverine_oasis",
+      "required": false
+    },
+    {
+      "id": "novamterram:sahel",
+      "required": false
+    },
+    {
+      "id": "novamterram:matorral_hills",
       "required": false
     },
     {

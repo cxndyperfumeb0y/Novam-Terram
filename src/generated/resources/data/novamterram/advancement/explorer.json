@@ -257,6 +257,38 @@
       },
       "trigger": "minecraft:location"
     },
+    "matorral_hills": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:matorral_hills"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "miombo_woodland": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:miombo_woodland"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "mirror_mire": {
       "conditions": {
         "player": [
@@ -305,6 +337,22 @@
       },
       "trigger": "minecraft:location"
     },
+    "prairie_scrub": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:prairie_scrub"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "rainforest": {
       "conditions": {
         "player": [
@@ -346,6 +394,22 @@
             "predicate": {
               "location": {
                 "biomes": "novamterram:saffron_grove"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "sahel": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:sahel"
               }
             }
           }
@@ -414,6 +478,18 @@
     ],
     [
       "andean_hills"
+    ],
+    [
+      "matorral_hills"
+    ],
+    [
+      "prairie_scrub"
+    ],
+    [
+      "miombo_woodland"
+    ],
+    [
+      "sahel"
     ],
     [
       "rainforest"

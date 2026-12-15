@@ -26,29 +26,29 @@ public class NTOverworldRegion extends Region {
         // novamterram-common.toml, restart the game and make a NEW world (existing chunks keep what they have).
         net.candyperfumeboy.novamterram.NovamTerram.LOGGER.info(
                 "Novam Terram biome switches: aegean={} maquis={} caldera={} cloud={} blueGrove={} mire={} chaparral={} andean={} saffron={} "
-                        + "ozark={} appalachian={} adirondack={} bluebell={} royal={} taiga={} heath={} myrtle={} rainforest={} amber={} cypress={} fungal={} gallery={}",
+                        + "ozark={} appalachian={} adirondack={} bluebell={} royal={} taiga={} heath={} myrtle={} rainforest={} amber={} cypress={} fungal={} riverine={}",
                 Config.ENABLE_AEGEAN.get(), Config.ENABLE_MAQUIS.get(), Config.ENABLE_CALDERA_GROTTO.get(), Config.ENABLE_CLOUD_FOREST.get(),
                 Config.ENABLE_BLUE_GROVE.get(), Config.ENABLE_MIRROR_MIRE.get(), Config.ENABLE_COASTAL_CHAPARRAL.get(), Config.ENABLE_ANDEAN_HILLS.get(),
                 Config.ENABLE_SAFFRON_GROVE.get(), Config.ENABLE_OZARK_FOREST.get(), Config.ENABLE_APPALACHIAN_HIGHLANDS.get(),
                 Config.ENABLE_ADIRONDACK_HIGHLANDS.get(), Config.ENABLE_BLUEBELL_WOODS.get(), Config.ENABLE_ROYAL_FOREST.get(),
                 Config.ENABLE_AUTUMNAL_TAIGA.get(), Config.ENABLE_HEATH.get(), Config.ENABLE_MYRTLE_FIELDS.get(), Config.ENABLE_RAINFOREST.get(),
-                Config.ENABLE_AMBER_SANDS.get(), Config.ENABLE_CYPRESS_FEN.get(), Config.ENABLE_FUNGAL_REACH.get(), Config.ENABLE_GALLERY_FOREST.get());
+                Config.ENABLE_AMBER_SANDS.get(), Config.ENABLE_CYPRESS_FEN.get(), Config.ENABLE_FUNGAL_REACH.get(), Config.ENABLE_RIVERINE_OASIS.get());
         net.candyperfumeboy.novamterram.NovamTerram.LOGGER.info("Novam Terram cold biome switches: thawMeadows={} silverbirch={} larchMuskeg={}",
                 Config.ENABLE_THAW_MEADOWS.get(), Config.ENABLE_SILVERBIRCH_TAIGA.get(), Config.ENABLE_LARCH_MUSKEG.get());
         net.candyperfumeboy.novamterram.NovamTerram.LOGGER.info("Novam Terram blackwood switch: blackwood={}", Config.ENABLE_BLACKWOOD_FOREST.get());
         NTSlotRules slots = new NTSlotRules();
 
         // ---- Uncommon and shape-specific first (earlier rules win) ----
-        // Gallery forests are narrow ribbons of tall trees along warm rivers, through desert country
+        // The Riverine Oasis is a narrow green ribbon of groves along warm rivers, through desert country
         // and desert country (in wet jungle country everything is forest anyway). Widen the bands to make
         // the ribbon wider.
         // Desert only (not savanna or forest), and only the strip right beside the river valley.
-        slots.give(NTBiomes.GALLERY_FOREST, Config.ENABLE_GALLERY_FOREST::get, Biomes.DESERT)
+        slots.give(NTBiomes.RIVERINE_OASIS, Config.ENABLE_RIVERINE_OASIS::get, Biomes.DESERT)
                 .temperature(0.2F, 1.0F)
                 .continentalness(-0.19F, 1.0F)   // not out at sea
                 .erosion(-1.0F, 0.55F)           // rivers only run through erosion 0 to 5; flatter valleys are swamp, not river
                 .weirdness(-0.12F, -0.05F);
-        slots.give(NTBiomes.GALLERY_FOREST, Config.ENABLE_GALLERY_FOREST::get, Biomes.DESERT)
+        slots.give(NTBiomes.RIVERINE_OASIS, Config.ENABLE_RIVERINE_OASIS::get, Biomes.DESERT)
                 .temperature(0.2F, 1.0F)
                 .continentalness(-0.19F, 1.0F)
                 .erosion(-1.0F, 0.55F)
@@ -59,7 +59,7 @@ public class NTOverworldRegion extends Region {
                 .humidity(-0.06F, 0.06F)
                 .continentalness(0.1F, 1.0F)
                 .weirdness(0.75F, 1.0F);
-        // (The Saffron Grove has no slot here either: it is the high valley inside the Andean Hills, placed by NTSpecialPlacement.)
+        // (The Saffron Grove has no slot here either: it is a rare high grove in the middle of the Andean Hills, placed by NTSpecialPlacement.)
         // (Coastal Chaparral has no slot here: it is placed by NTSpecialPlacement, along warm coasts only.)
 
         // ---- Common: roughly half of a similar vanilla biome ----
@@ -156,6 +156,10 @@ public class NTOverworldRegion extends Region {
         if (Config.ENABLE_MIRROR_MIRE.get()) mapper.accept(Pair.of(never, NTBiomes.MIRROR_MIRE));
         if (Config.ENABLE_COASTAL_CHAPARRAL.get()) mapper.accept(Pair.of(never, NTBiomes.COASTAL_CHAPARRAL));
         if (Config.ENABLE_ANDEAN_HILLS.get()) mapper.accept(Pair.of(never, NTBiomes.ANDEAN_HILLS));
+        if (Config.ENABLE_MATORRAL_HILLS.get()) mapper.accept(Pair.of(never, NTBiomes.MATORRAL_HILLS));
+        if (Config.ENABLE_PRAIRIE_SCRUB.get()) mapper.accept(Pair.of(never, NTBiomes.PRAIRIE_SCRUB));
+        if (Config.ENABLE_MIOMBO_WOODLAND.get()) mapper.accept(Pair.of(never, NTBiomes.MIOMBO_WOODLAND));
+        if (Config.ENABLE_SAHEL.get()) mapper.accept(Pair.of(never, NTBiomes.SAHEL));
         if (Config.ENABLE_OZARK_FOREST.get()) mapper.accept(Pair.of(never, NTBiomes.OZARK_FOREST));
         if (Config.ENABLE_ADIRONDACK_HIGHLANDS.get()) mapper.accept(Pair.of(never, NTBiomes.ADIRONDACK_HIGHLANDS));
         if (Config.ENABLE_APPALACHIAN_HIGHLANDS.get()) mapper.accept(Pair.of(never, NTBiomes.APPALACHIAN_HIGHLANDS));

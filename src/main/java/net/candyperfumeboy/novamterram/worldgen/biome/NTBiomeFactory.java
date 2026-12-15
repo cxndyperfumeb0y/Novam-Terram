@@ -33,6 +33,10 @@ public class NTBiomeFactory {
         context.register(NTBiomes.MAQUIS,           createMaquis(features, carvers));
         context.register(NTBiomes.HEATH,            createHeath(features, carvers));
         context.register(NTBiomes.ANDEAN_HILLS,     createAndeanHills(features, carvers));
+        context.register(NTBiomes.MATORRAL_HILLS, createMatorralHills(features, carvers));
+        context.register(NTBiomes.SAHEL, createSahel(features, carvers));
+        context.register(NTBiomes.PRAIRIE_SCRUB, createPrairieScrub(features, carvers));
+        context.register(NTBiomes.MIOMBO_WOODLAND, createMiomboWoodland(features, carvers));
         context.register(NTBiomes.RAINFOREST,       createRainforest(features, carvers));
         context.register(NTBiomes.CYPRESS_FEN,      createCypressFen(features, carvers));
         context.register(NTBiomes.MIRROR_MIRE,      createMirrorMire(features, carvers));
@@ -52,7 +56,7 @@ public class NTBiomeFactory {
         context.register(NTBiomes.ADIRONDACK_HIGHLANDS,  createAdirondackHighlands(features, carvers));
         context.register(NTBiomes.CLOUD_FOREST,          createCloudForest(features, carvers));
 
-        context.register(NTBiomes.GALLERY_FOREST,        createGalleryForest(features, carvers));
+        context.register(NTBiomes.RIVERINE_OASIS,        createRiverineOasis(features, carvers));
         context.register(NTBiomes.THAW_MEADOWS,          createThawMeadows(features, carvers));
         context.register(NTBiomes.SILVERBIRCH_TAIGA,     createSilverbirchTaiga(features, carvers));
         context.register(NTBiomes.LARCH_MUSKEG,          createLarchMuskeg(features, carvers));
@@ -491,13 +495,21 @@ public class NTBiomeFactory {
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
+        // Alpine tarns and fans of fallen rock, then the rest
+        add(gen, Decoration.LAKES, NTPlacedFeatures.ANDEAN_TARN_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ANDEAN_TALUS_PLACED);
         add(gen, Decoration.SURFACE_STRUCTURES, NTPlacedFeatures.ANDEAN_SPIRE_PLACED_KEY);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.ANDEAN_BEAR_CAVE_PLACED,
                 NTPlacedFeatures.TUFF_BOULDER_PLACED,
                 NTPlacedFeatures.ANDEAN_CAIRN_PLACED,
                 NTPlacedFeatures.ANDEAN_GRASS_PLACED,
-                NTPlacedFeatures.ANDEAN_VEGETATION_PLACED);
+                NTPlacedFeatures.ANDEAN_VEGETATION_PLACED,
+                NTPlacedFeatures.ANDEAN_QUENUA_PLACED,
+                NTPlacedFeatures.ANDEAN_KRUMMHOLZ_PLACED,
+                NTPlacedFeatures.ANDEAN_FLOWERS_PLACED,
+                NTPlacedFeatures.ANDEAN_PUYA_PLACED,
+                NTPlacedFeatures.ANDEAN_STREAM_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 1, 3);
         spawn(spawns, MobCategory.CREATURE, NTEntities.SPECTACLED_BEAR.get(), 8, 1, 2);
@@ -511,6 +523,105 @@ public class NTBiomeFactory {
                 spawns, gen);
     }
 
+    /** Matorral: dry, aromatic shrubland on the lower slopes around the Andean Hills. Dense low bushes, a few stunted olives, broom, lavender and rosemary, granite tors and banded scarps. */
+    private static Biome createMatorralHills(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.MATORRAL_TOR_PLACED, NTPlacedFeatures.MATORRAL_BOULDER_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.MATORRAL_SHRUB_PLACED,
+                NTPlacedFeatures.MATORRAL_OLIVE_PLACED,
+                NTPlacedFeatures.MATORRAL_SCRUB_PLACED,
+                NTPlacedFeatures.MATORRAL_GRASS_PLACED,
+                NTPlacedFeatures.MATORRAL_TALL_PLACED,
+                NTPlacedFeatures.MATORRAL_FLOWERS_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.GOAT, 12, 3, 5);
+        spawn(spawns, MobCategory.CREATURE, EntityType.LLAMA, 12, 3, 5);
+        spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 8, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.DONKEY, 4, 1, 2);
+
+        return biome(climate(false, 0.8f, 0.2f),
+                colors(0x4FA0C8, 0x123F55, 0xF2DDB0, 0x8FB4F2, 0xA4AE62, 0x8DA352),
+                spawns, gen);
+    }
+
+    /** Sahel: the semi-arid belt between savanna and desert. Thin dry grass, drifted sand, scattered umbrella acacias and thorn scrub, rare baobabs. */
+    private static Biome createSahel(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.SAHEL_BOULDER_PLACED, NTPlacedFeatures.SAHEL_MOUND_PLACED,
+                NTPlacedFeatures.SAHEL_LOG_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.SAHEL_BAOBAB_PLACED,
+                NTPlacedFeatures.SAHEL_UMBRELLA_PLACED,
+                NTPlacedFeatures.SAHEL_SCRUB_PLACED,
+                NTPlacedFeatures.SAHEL_GRASS_PLACED,
+                NTPlacedFeatures.SAHEL_TALL_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, EntityType.CAMEL, 8, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.ARMADILLO, 8, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.DONKEY, 6, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 5, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 4, 1, 2);
+
+        return biome(climate(false, 1.3f, 0.0f),
+                colors(0x4C9FB8, 0x1D4A5C, 0xE6D6A0, 0xA4B9E8, 0xB8B35E, 0xA3A24C),
+                spawns, gen);
+    }
+
+    /** Prairie Scrub: the dry fringe of the plains. Short and tall grass, sagebrush, blanket flowers and yucca, sandstone buttes and a few low sage bushes. */
+    private static Biome createPrairieScrub(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.PRAIRIE_BUTTE_PLACED, NTPlacedFeatures.PRAIRIE_BOULDER_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.PRAIRIE_SHRUB_PLACED,
+                NTPlacedFeatures.PRAIRIE_GRASS_PLACED,
+                NTPlacedFeatures.PRAIRIE_FLOWERS_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 8, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.DONKEY, 4, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.SHEEP, 8, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 5, 1, 3);
+
+        return biome(climate(true, 0.8f, 0.2f),
+                colors(0x3F7FD8, 0x0F2F66, 0xD8DCB8, 0x8EB7F5, 0xA6B865, 0x93A85A),
+                spawns, gen);
+    }
+
+    /** Miombo Woodland: open woodland of broad flat-crowned trees with copper new leaves, dry grass and fern ground, torch lilies and proteas in the clearings. */
+    private static Biome createMiomboWoodland(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.MIOMBO_LOG_PLACED, NTPlacedFeatures.MIOMBO_MOUND_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.MIOMBO_TREE_PLACED,
+                NTPlacedFeatures.MIOMBO_SCRUB_PLACED,
+                NTPlacedFeatures.MIOMBO_GROUND_PLACED,
+                NTPlacedFeatures.MIOMBO_TALL_PLACED,
+                NTPlacedFeatures.MIOMBO_FLOWERS_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 6, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.DONKEY, 6, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 4);
+
+        return biome(climate(true, 0.95f, 0.4f),
+                colors(0x3E9EB5, 0x16465A, 0xDCCFA0, 0x9FC0F0, 0x9FB352, 0x7E9E40),
+                spawns, gen);
+    }
+
     private static Biome createRainforest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("shale"));
@@ -519,7 +630,7 @@ public class NTBiomeFactory {
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
 
         // Giants first, then the canopy, the undergrowth, reeds along the banks and vines hanging over it all
-        // (vines last, the same as the Cloud and Gallery forests, or Minecraft refuses to load: "feature order cycle")
+        // (vines last, the same as the Cloud Forest and Riverine Oasis, or Minecraft refuses to load: "feature order cycle")
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.RAINFOREST_MELON,
                 NTPlacedFeatures.RAINFOREST_WATERLILY,
@@ -809,16 +920,22 @@ public class NTBiomeFactory {
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("serpentinite"));
         MobSpawnSettings.Builder spawns = baseSpawns();
 
-        // Mossy boulders, then the giants and the slimmer trees under them, then the ferny floor and vines
+        // Mossy boulders and little mossy pools, then the giants, the gnarled elfin trees and tree ferns under them,
+        // then the ferny floor and vines (vines last: the order the other jungle biomes use)
         add(gen, Decoration.LOCAL_MODIFICATIONS, MiscOverworldPlacements.FOREST_ROCK);
+        add(gen, Decoration.LAKES, NTPlacedFeatures.CLOUD_POOL_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.CLOUD_GIANT_PLACED,
                 NTPlacedFeatures.CLOUD_TREE_PLACED,
+                NTPlacedFeatures.CLOUD_ELFIN_PLACED,
+                NTPlacedFeatures.CLOUD_TREE_FERN_PLACED,
                 NTPlacedFeatures.CLOUD_UNDERGROWTH_PLACED,
                 VegetationPlacements.VINES);
 
         spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 20, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 8, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 8, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 1, 3);
 
         // The pale grey-green fog is what makes it feel like standing in cloud
         return biome(climate(true, 0.8f, 1.0f),
@@ -827,18 +944,22 @@ public class NTBiomeFactory {
                 spawns, gen);
     }
 
-    private static Biome createGalleryForest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+    private static Biome createRiverineOasis(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
-        // Wide umbrella-crowned acacia-wood trees, spaced apart so sunlight reaches a grassy floor, with a few vines
-        // hanging off them and reeds at the water. Around it the land is open savanna or desert. (Deliberately nothing
-        // like the Rainforest: no tall jungle trees, no ferns, no dense shrubs.)
+        // A narrow green ribbon through the desert: wide umbrella-crowned acacia-wood figs, almond and pistachio groves,
+        // oleander and cattails along the banks, with a few vines. Sandstone boulders and fallen logs lie about.
+        // (Deliberately nothing like the Rainforest: no tall jungle trees, no ferns, no dense shrubs.)
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.RIVERINE_ROCK_PLACED, NTPlacedFeatures.RIVERINE_LOG_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTPlacedFeatures.GALLERY_FIG_PLACED,
-                NTPlacedFeatures.GALLERY_CROWN_PLACED,
-                NTPlacedFeatures.GALLERY_SHRUB_PLACED,
-                NTPlacedFeatures.GALLERY_UNDERGROWTH_PLACED,
+                NTPlacedFeatures.RIVERINE_FIG_PLACED,
+                NTPlacedFeatures.RIVERINE_ALMOND_PLACED,
+                NTPlacedFeatures.RIVERINE_PISTACHIO_PLACED,
+                NTPlacedFeatures.RIVERINE_CROWN_PLACED,
+                NTPlacedFeatures.RIVERINE_SHRUB_PLACED,
+                NTPlacedFeatures.RIVERINE_UNDERGROWTH_PLACED,
+                NTPlacedFeatures.RIVERINE_REEDS_PLACED,
                 // Reeds before vines: this is the order the vanilla jungles use, and a different order
                 // makes Minecraft refuse to load ("feature order cycle")
                 VegetationPlacements.PATCH_SUGAR_CANE,
@@ -846,7 +967,7 @@ public class NTBiomeFactory {
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 6, 1, 2);
-        spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 4, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.CAMEL, 5, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 10, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.DONKEY, 5, 1, 3);
 

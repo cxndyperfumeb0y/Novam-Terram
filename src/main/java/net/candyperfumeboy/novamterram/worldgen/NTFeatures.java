@@ -80,6 +80,26 @@ public class NTFeatures {
             FEATURES.register("black_pine", () -> new BlackwoodTree(HandTreeConfiguration.CODEC, BlackwoodTree.Kind.PINE));
     public static final DeferredHolder<Feature<?>, BlackwoodTree> BLACKWOOD_SNAG =
             FEATURES.register("blackwood_snag", () -> new BlackwoodTree(HandTreeConfiguration.CODEC, BlackwoodTree.Kind.SNAG));
+    public static final DeferredHolder<Feature<?>, JacarandaTree> JACARANDA_TREE =
+            FEATURES.register("jacaranda_tree", () -> new JacarandaTree(HandTreeConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, AndeanTree> ANDEAN_QUENUA =
+            FEATURES.register("andean_quenua", () -> new AndeanTree(HandTreeConfiguration.CODEC, AndeanTree.Kind.QUENUA));
+    public static final DeferredHolder<Feature<?>, AndeanTree> ANDEAN_KRUMMHOLZ =
+            FEATURES.register("andean_krummholz", () -> new AndeanTree(HandTreeConfiguration.CODEC, AndeanTree.Kind.KRUMMHOLZ));
+    public static final DeferredHolder<Feature<?>, SavannaTree> SAVANNA_BAOBAB =
+            FEATURES.register("savanna_baobab", () -> new SavannaTree(HandTreeConfiguration.CODEC, SavannaTree.Kind.BAOBAB));
+    public static final DeferredHolder<Feature<?>, SavannaTree> SAVANNA_UMBRELLA =
+            FEATURES.register("savanna_umbrella", () -> new SavannaTree(HandTreeConfiguration.CODEC, SavannaTree.Kind.UMBRELLA));
+    public static final DeferredHolder<Feature<?>, SavannaTree> MIOMBO_TREE =
+            FEATURES.register("miombo_tree", () -> new SavannaTree(HandTreeConfiguration.CODEC, SavannaTree.Kind.MIOMBO));
+    public static final DeferredHolder<Feature<?>, CloudTree> CLOUD_ELFIN =
+            FEATURES.register("cloud_elfin", () -> new CloudTree(HandTreeConfiguration.CODEC, CloudTree.Kind.ELFIN));
+    public static final DeferredHolder<Feature<?>, CloudTree> CLOUD_TREE_FERN =
+            FEATURES.register("cloud_tree_fern", () -> new CloudTree(HandTreeConfiguration.CODEC, CloudTree.Kind.TREE_FERN));
+    public static final DeferredHolder<Feature<?>, SavannaTree> SAVANNA_SCRUB =
+            FEATURES.register("savanna_scrub", () -> new SavannaTree(HandTreeConfiguration.CODEC, SavannaTree.Kind.SCRUB));
+    public static final DeferredHolder<Feature<?>, TermiteMound> TERMITE_MOUND =
+            FEATURES.register("termite_mound", () -> new TermiteMound(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, BlackwoodTree> RED_SHRUB =
             FEATURES.register("red_shrub", () -> new BlackwoodTree(HandTreeConfiguration.CODEC, BlackwoodTree.Kind.SHRUB));
     public static final DeferredHolder<Feature<?>, BlackwoodForest.ShoreMoss> SHORE_MOSS =
@@ -130,6 +150,8 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, BluebellWoods.Pond> BLUEBELL_POND =
             FEATURES.register("bluebell_pond", () -> new BluebellWoods.Pond(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, SilverbirchTaiga.FallenLog> DRY_FALLEN_LOG =
+            FEATURES.register("dry_fallen_log", () -> new SilverbirchTaiga.FallenLog(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC, false));
     public static final DeferredHolder<Feature<?>, ForestDetails.HollowLog> FOREST_HOLLOW_LOG =
             FEATURES.register("forest_hollow_log", () -> new ForestDetails.HollowLog(NoneFeatureConfiguration.CODEC));
 

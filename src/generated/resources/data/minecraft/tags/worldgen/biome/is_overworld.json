@@ -1,6 +1,18 @@
 {
   "values": [
     {
+      "id": "novamterram:miombo_woodland",
+      "required": false
+    },
+    {
+      "id": "novamterram:prairie_scrub",
+      "required": false
+    },
+    {
+      "id": "novamterram:sahel",
+      "required": false
+    },
+    {
       "id": "novamterram:bluebell_woods",
       "required": false
     },
@@ -21,7 +33,7 @@
       "required": false
     },
     {
-      "id": "novamterram:gallery_forest",
+      "id": "novamterram:riverine_oasis",
       "required": false
     },
     {
@@ -46,6 +58,10 @@
     },
     {
       "id": "novamterram:andean_hills",
+      "required": false
+    },
+    {
+      "id": "novamterram:matorral_hills",
       "required": false
     },
     {

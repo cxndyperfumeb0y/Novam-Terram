@@ -47,6 +47,10 @@
     "novamterram:red_spruce_log",
     "novamterram:red_spruce_wood",
     "novamterram:stripped_red_spruce_log",
-    "novamterram:stripped_red_spruce_wood"
+    "novamterram:stripped_red_spruce_wood",
+    "novamterram:baobab_log",
+    "novamterram:baobab_wood",
+    "novamterram:stripped_baobab_log",
+    "novamterram:stripped_baobab_wood"
   ]
 }

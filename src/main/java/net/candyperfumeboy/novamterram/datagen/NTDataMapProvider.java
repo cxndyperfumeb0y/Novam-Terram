@@ -64,6 +64,7 @@ public class NTDataMapProvider extends DataMapProvider {
         composters.add(NTBlocks.WHITE_PAULOWNIA_LEAVES.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.VIOLET_PAULOWNIA_LEAVES.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.WISTERIA_LEAVES.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.JACARANDA_LEAVES.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.PAULOWNIA_LEAVES.getId(), new Compostable(0.3F), false);
 
         // --- White Myrtle ---

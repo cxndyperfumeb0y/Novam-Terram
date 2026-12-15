@@ -62,6 +62,94 @@ final class NTConfiguredPlants {
                         .add(Blocks.SHORT_GRASS.defaultBlockState(), 80)
                         .add(Blocks.FERN.defaultBlockState(), 20)));
 
+
+        // Revamped savanna: long grass with dry tufts and a scatter of warm flowers
+        // Andean Hills: alpine flowers and cushion plants, and the rare tall puya
+        register(context, ANDEAN_FLOWERS_KEY, Feature.RANDOM_PATCH,
+                patch(32, 6, 2, mix()
+                        .add(NTBlocks.ALPINE_GENTIAN.get().defaultBlockState(), 6)
+                        .add(NTBlocks.YARETA.get().defaultBlockState(), 5)
+                        .add(Blocks.CORNFLOWER.defaultBlockState(), 2)
+                        .add(Blocks.AZURE_BLUET.defaultBlockState(), 2)));
+        // Matorral Hills: golden broom, wild lavender and rosemary between the bushes; pampas grass and puya stand tall above them
+        register(context, MATORRAL_FLOWERS_KEY, Feature.RANDOM_PATCH,
+                patch(36, 6, 2, mix()
+                        .add(NTBlocks.GOLDEN_BROOM.get().defaultBlockState(), 6)
+                        .add(NTBlocks.WILD_LAVENDER.get().defaultBlockState(), 8)
+                        .add(NTBlocks.ROSEMARY.get().defaultBlockState(), 6)
+                        .add(NTBlocks.AGAVE.get().defaultBlockState(), 3)
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 8)))
+        ;
+        register(context, MATORRAL_TALL_KEY, Feature.RANDOM_PATCH,
+                patch(36, 6, 2, mix()
+                        .add(NTBlocks.PAMPAS_GRASS.get().defaultBlockState(), 8)
+                        .add(NTBlocks.PUYA.get().defaultBlockState(), 2)));
+        register(context, ANDEAN_PUYA_KEY, Feature.RANDOM_PATCH,
+                patch(14, 4, 2, BlockStateProvider.simple(NTBlocks.PUYA.get().defaultBlockState())));
+        register(context, SAVANNA_GRASS_KEY, Feature.RANDOM_PATCH,
+                patch(64, 7, 3, mix()
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 80)
+                        .add(Blocks.FERN.defaultBlockState(), 6)
+                        .add(Blocks.DEAD_BUSH.defaultBlockState(), 3)));
+        register(context, SAVANNA_FLOWERS_KEY, Feature.RANDOM_PATCH,
+                patch(20, 6, 2, mix()
+                        .add(Blocks.DANDELION.defaultBlockState(), 5)
+                        .add(Blocks.ORANGE_TULIP.defaultBlockState(), 3)
+                        .add(Blocks.OXEYE_DAISY.defaultBlockState(), 3)
+                        .add(Blocks.POPPY.defaultBlockState(), 2)
+                        .add(NTBlocks.PROTEA.get().defaultBlockState(), 5)
+                        .add(NTBlocks.RED_ALOE.get().defaultBlockState(), 4)));
+        // Sahel: thin dry grass, dead bushes and the odd red aloe
+        // Miombo: dry leaf-litter ground of short grass and ferns, and torch lilies, proteas and aloes in the clearings
+        // Riverine Oasis: cattail beds along the banks
+        register(context, RIVERINE_REEDS_KEY, Feature.RANDOM_PATCH,
+                patch(36, 5, 2, mix()
+                        .add(NTBlocks.CATTAIL.get().defaultBlockState(), 1)))
+        ;
+        register(context, MIOMBO_GROUND_KEY, Feature.RANDOM_PATCH,
+                patch(48, 7, 3, mix()
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 60)
+                        .add(Blocks.FERN.defaultBlockState(), 14)
+                        .add(Blocks.TALL_GRASS.defaultBlockState(), 6)
+                        .add(Blocks.DEAD_BUSH.defaultBlockState(), 4)))
+        ;
+        register(context, MIOMBO_FLOWERS_KEY, Feature.RANDOM_PATCH,
+                patch(24, 6, 2, mix()
+                        .add(NTBlocks.TORCH_LILY.get().defaultBlockState(), 6)
+                        .add(NTBlocks.PROTEA.get().defaultBlockState(), 4)
+                        .add(NTBlocks.RED_ALOE.get().defaultBlockState(), 3)
+                        .add(Blocks.OXEYE_DAISY.defaultBlockState(), 2)));
+        // Prairie Scrub: short grass and tall grass, with sagebrush, blanket flowers and yucca between
+        register(context, PRAIRIE_GRASS_KEY, Feature.RANDOM_PATCH,
+                patch(64, 7, 3, mix()
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 80)
+                        .add(Blocks.TALL_GRASS.defaultBlockState(), 12)
+                        .add(Blocks.DEAD_BUSH.defaultBlockState(), 2)))
+        ;
+        register(context, PRAIRIE_FLOWERS_KEY, Feature.RANDOM_PATCH,
+                patch(28, 6, 2, mix()
+                        .add(NTBlocks.SAGEBRUSH.get().defaultBlockState(), 9)
+                        .add(NTBlocks.BLANKET_FLOWER.get().defaultBlockState(), 6)
+                        .add(NTBlocks.YUCCA.get().defaultBlockState(), 3)
+                        .add(Blocks.DANDELION.defaultBlockState(), 2)))
+        ;
+        // Desert: marigolds and prickly pears among the dead bushes
+        register(context, DESERT_FLOWERS_KEY, Feature.RANDOM_PATCH,
+                patch(20, 6, 2, mix()
+                        .add(NTBlocks.DESERT_MARIGOLD.get().defaultBlockState(), 6)
+                        .add(NTBlocks.PRICKLY_PEAR.get().defaultBlockState(), 5)
+                        .add(Blocks.DEAD_BUSH.defaultBlockState(), 5)))
+        ;
+        register(context, SAHEL_GRASS_KEY, Feature.RANDOM_PATCH,
+                patch(40, 7, 3, mix()
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 75)
+                        .add(Blocks.DEAD_BUSH.defaultBlockState(), 12)
+                        .add(NTBlocks.RED_ALOE.get().defaultBlockState(), 2)));
+        register(context, SAVANNA_TALL_KEY, Feature.RANDOM_PATCH,
+                patch(40, 6, 2, mix()
+                        .add(NTBlocks.ELEPHANT_GRASS.get().defaultBlockState(), 7)
+                        .add(NTBlocks.TORCH_LILY.get().defaultBlockState(), 2)));
+
         register(context, RAINFOREST_GRASS, Feature.RANDOM_PATCH,
                 patch(40, 6, 2, mix()
                         .add(Blocks.SHORT_GRASS.defaultBlockState(), 70)

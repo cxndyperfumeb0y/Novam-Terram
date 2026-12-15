@@ -80,7 +80,7 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
         this.goalSelector.addGoal(11, new RandomLookAroundGoal(this));
 
         // Added to every bear: age is not known yet here, and the goal checks isBaby() itself.
-        this.goalSelector.addGoal(3, new BabyScavengerGoal(this));
+        this.goalSelector.addGoal(3, new BabyScavengerGoal(this, stack -> stack.is(ItemTags.FOX_FOOD)));
 
         this.targetSelector.addGoal(1, new BrownBearHurtByTargetGoal());
         this.targetSelector.addGoal(2, new BrownBearAttackPlayersGoal());
@@ -772,38 +772,4 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
         }
     }
 
-    static class BabyScavengerGoal extends Goal {
-        private final BrownBearEntity baby;
-        private ItemEntity food;
-
-        public BabyScavengerGoal(BrownBearEntity b) {
-            this.baby = b;
-            this.setFlags(EnumSet.of(Flag.MOVE));
-        }
-
-        @Override
-        public boolean canUse() {
-            if (!baby.isBaby() || baby.isPassenger() || baby.getRandom().nextInt(10) != 0) return false;
-            List<ItemEntity> items = baby.level().getEntitiesOfClass(ItemEntity.class, baby.getBoundingBox().inflate(6.0D), i -> i.getItem().is(ItemTags.FOX_FOOD));
-            food = items.isEmpty() ? null : items.get(0);
-            return food != null;
-        }
-
-        @Override
-        public boolean canContinueToUse() {
-            return food != null && food.isAlive() && baby.isBaby() && baby.distanceToSqr(food) < 100.0D;
-        }
-
-        @Override
-        public void tick() {
-            if (baby.getNavigation().isDone()) baby.getNavigation().moveTo(food, 1.2D);
-            if (baby.distanceToSqr(food) < 2.5D) {
-                food.getItem().shrink(1);
-                if (food.getItem().isEmpty()) food.discard();
-                baby.heal(2.0F);
-                baby.playSound(SoundEvents.PANDA_EAT, 1.0F, 1.0F);
-                food = null;
-            }
-        }
-    }
 }

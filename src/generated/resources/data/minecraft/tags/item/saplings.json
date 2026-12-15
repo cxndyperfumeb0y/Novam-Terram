@@ -5,6 +5,7 @@
     "novamterram:paulownia_sapling",
     "novamterram:white_paulownia_sapling",
     "novamterram:violet_paulownia_sapling",
+    "novamterram:jacaranda_sapling",
     "novamterram:wisteria_sapling",
     "novamterram:white_myrtle_sapling",
     "novamterram:red_myrtle_sapling",
@@ -21,6 +22,7 @@
     "novamterram:almond_sapling",
     "novamterram:pistachio_sapling",
     "novamterram:larch_sapling",
-    "novamterram:red_spruce_sapling"
+    "novamterram:red_spruce_sapling",
+    "novamterram:baobab_sapling"
   ]
 }

@@ -25,11 +25,13 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "novamterram:andean_tarn_placed"
     ],
     [
       "minecraft:amethyst_geode",
-      "novamterram:gneiss_boulder_placed"
+      "novamterram:gneiss_boulder_placed",
+      "novamterram:andean_talus_placed"
     ],
     [
       "minecraft:monster_room",
@@ -81,7 +83,12 @@
       "novamterram:tuff_boulder_placed",
       "novamterram:andean_cairn_placed",
       "novamterram:andean_grass_placed",
-      "novamterram:andean_vegetation_placed"
+      "novamterram:andean_vegetation_placed",
+      "novamterram:andean_quenua_placed",
+      "novamterram:andean_krummholz_placed",
+      "novamterram:andean_flowers_placed",
+      "novamterram:andean_puya_placed",
+      "novamterram:andean_stream_placed"
     ],
     [
       "minecraft:freeze_top_layer"

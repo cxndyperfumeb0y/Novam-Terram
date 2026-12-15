@@ -46,10 +46,16 @@ public final class NTSpecialPlacement {
     // "lift" is the terrain offset above the flat sea floor; height is roughly y = 35 + 128 * lift, so 0.50 is about y=100.
     // Raise it for fewer, higher Andean hills; lower it if too little of the mountain country turns Andean.
     private static final float ANDEAN_MIN_LIFT = 0.56F;
-    // The Saffron Grove is the high valley inside the Andean Hills: the same climate, where the weirdness is near 0
-    // (the valley floors between the peaks, which sit at about +-0.67). Widen SAFFRON_MAX_WEIRDNESS for broader groves.
-    private static final float SAFFRON_MAX_WEIRDNESS = 0.22F;
-    private static final float SAFFRON_MIN_LIFT = 0.56F;   // the same height as the Andean Hills, so the grove is a valley INSIDE the highlands, never their flanks
+    // The Matorral Hills: the lower, drier slopes around the highlands. The terrain boost fades out between humidity
+    // -0.30 and -0.05 (andean_boost.json), so savanna country no longer gets dragged up; the part that still rises
+    // (and every lower flank of the Andean Hills) becomes matorral. Lower MATORRAL_MIN_LIFT for wider matorral.
+    private static final float MATORRAL_H_MIN = -0.30F;
+    private static final float MATORRAL_E_MAX = -0.12F;
+    private static final float MATORRAL_MIN_LIFT = 0.30F;
+    // The Saffron Grove is a rare grove in the very middle of the Andean Hills, like the wooded plateaus of the badlands:
+    // only the highest ground of the highlands, so it caps the range instead of climbing its flanks and cliffs.
+    // Raise SAFFRON_MIN_LIFT (y = 35 + 128 * lift, so 0.80 is about y=137) for fewer, smaller groves; lower it for more.
+    private static final float SAFFRON_MIN_LIFT = 0.80F;
 
     // ---- Ozark Forest: a big forested highland of rounded ridges and deep hollows (terrain: ozark_plateau_boost.json) ----
     // Cool-mild band only (Andean Hills start at 0.22, the cold highlands are below -0.15), well inland and on sloping ground.
@@ -93,6 +99,28 @@ public final class NTSpecialPlacement {
     private static final float GROVE_MAX_LIFT = 0.55F;
     private static final float GROVE_H_MIN =  0.05F, GROVE_H_MAX =  0.28F;   // stays well clear of the Autumnal Taiga (humidity 0.37 and up)
     private static final float GROVE_C_MIN = -0.15F;
+
+    // ---- Sahel: the dry belt where savanna meets desert. Vanilla savanna ends at temperature 0.55 and desert starts there,
+    // so a band straddling 0.55 (dry side only, humidity under -0.10 is savanna) is exactly where the two would touch.
+    // Widen the temperature band for a broader Sahel; raise SAHEL_H_MAX toward 0 to let it creep into wetter ground.
+    private static final float SAHEL_T_MIN = 0.47F, SAHEL_T_MAX = 0.63F;
+    private static final float SAHEL_H_MAX = -0.08F;
+    private static final float SAHEL_C_MIN = 0.0F;        // inland only, so beaches and shores stay vanilla
+    private static final float SAHEL_MAX_LIFT = 0.30F;    // low, open ground; mountains in this climate stay as they are
+
+    // ---- Miombo Woodland: the open woodland belt between jungle (humidity above 0.10) and savanna (below -0.10), in the
+    // humidity gap where vanilla puts ordinary forest. Widen the humidity band for a broader belt.
+    private static final float MIOMBO_T_MIN = 0.22F, MIOMBO_T_MAX = 0.52F;
+    private static final float MIOMBO_H_MIN = -0.12F, MIOMBO_H_MAX = 0.08F;
+    private static final float MIOMBO_C_MIN = 0.0F;
+    private static final float MIOMBO_MAX_LIFT = 0.30F;
+
+    // ---- Prairie Scrub: the dry, warm fringe of the plains, where grassland starts to thin out towards savanna and desert.
+    // Widen the temperature band or raise PRAIRIE_H_MAX (towards -0.10) for more of it.
+    private static final float PRAIRIE_T_MIN = 0.02F, PRAIRIE_T_MAX = 0.22F;
+    private static final float PRAIRIE_H_MAX = -0.20F;
+    private static final float PRAIRIE_C_MIN = 0.0F;
+    private static final float PRAIRIE_MAX_LIFT = 0.30F;
 
     // ---- Mirror Mire: strictly inside the Blue Grove box, leaving a ring of grove around it ----
     private static final float MIRE_T_MIN = -0.77F, MIRE_T_MAX = -0.58F;
@@ -151,14 +179,35 @@ public final class NTSpecialPlacement {
             return maquis ? NTBiomes.MAQUIS : NTBiomes.AEGEAN;
         }
 
+        if (Config.ENABLE_MATORRAL_HILLS.get() && lift >= MATORRAL_MIN_LIFT && c >= ANDEAN_C_MIN && e <= MATORRAL_E_MAX
+                && t >= ANDEAN_T_MIN && t <= ANDEAN_T_MAX && h >= MATORRAL_H_MIN
+                && !(h >= ANDEAN_H_MIN && e <= ANDEAN_E_MAX && lift >= ANDEAN_MIN_LIFT)) {
+            return NTBiomes.MATORRAL_HILLS;
+        }
+
         if (c >= ANDEAN_C_MIN && e <= ANDEAN_E_MAX && t >= ANDEAN_T_MIN && t <= ANDEAN_T_MAX && h >= ANDEAN_H_MIN) {
-            boolean valley = Math.abs(w) <= SAFFRON_MAX_WEIRDNESS;
-            if (valley && Config.ENABLE_SAFFRON_GROVE.get()) {
-                if (lift >= SAFFRON_MIN_LIFT) return NTBiomes.SAFFRON_GROVE;
-            } else if (Config.ENABLE_ANDEAN_HILLS.get() && lift >= ANDEAN_MIN_LIFT) {
+            if (lift >= SAFFRON_MIN_LIFT && Config.ENABLE_SAFFRON_GROVE.get()) {
+                return NTBiomes.SAFFRON_GROVE;
+            }
+            if (Config.ENABLE_ANDEAN_HILLS.get() && lift >= ANDEAN_MIN_LIFT) {
                 return NTBiomes.ANDEAN_HILLS;
             }
             // lower ground in this climate is left to the vanilla biomes
+        }
+
+        if (Config.ENABLE_SAHEL.get() && lift <= SAHEL_MAX_LIFT && c >= SAHEL_C_MIN
+                && t >= SAHEL_T_MIN && t <= SAHEL_T_MAX && h <= SAHEL_H_MAX) {
+            return NTBiomes.SAHEL;
+        }
+
+        if (Config.ENABLE_MIOMBO_WOODLAND.get() && lift <= MIOMBO_MAX_LIFT && c >= MIOMBO_C_MIN
+                && t >= MIOMBO_T_MIN && t <= MIOMBO_T_MAX && h >= MIOMBO_H_MIN && h <= MIOMBO_H_MAX) {
+            return NTBiomes.MIOMBO_WOODLAND;
+        }
+
+        if (Config.ENABLE_PRAIRIE_SCRUB.get() && lift <= PRAIRIE_MAX_LIFT && c >= PRAIRIE_C_MIN
+                && t >= PRAIRIE_T_MIN && t <= PRAIRIE_T_MAX && h <= PRAIRIE_H_MAX) {
+            return NTBiomes.PRAIRIE_SCRUB;
         }
 
         if (Config.ENABLE_ADIRONDACK_HIGHLANDS.get() && lift >= ADIRONDACK_MIN_LIFT

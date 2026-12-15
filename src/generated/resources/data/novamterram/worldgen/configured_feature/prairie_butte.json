@@ -1,0 +1,41 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:sandstone"
+          },
+          "weight": 45
+        },
+        {
+          "data": {
+            "Name": "minecraft:terracotta"
+          },
+          "weight": 30
+        },
+        {
+          "data": {
+            "Name": "minecraft:orange_terracotta"
+          },
+          "weight": 15
+        },
+        {
+          "data": {
+            "Name": "minecraft:yellow_terracotta"
+          },
+          "weight": 10
+        }
+      ]
+    },
+    "foundation": 2,
+    "lean": 1,
+    "max_height": 7,
+    "min_height": 3,
+    "radius_ratio": 0.35,
+    "satellites": 2,
+    "taper": 0.3
+  }
+}

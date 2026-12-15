@@ -68,6 +68,40 @@ final class NTPlacedPlants {
         register(context, MUSKEG_BERRIES_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(4)));
         // Blackwood Forest: floor plants, mushrooms, huckleberries, ferns, and lilies on the lakes
+        register(context, ANDEAN_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_FLOWERS_KEY),
+                onGround(CountPlacement.of(2)));
+        register(context, ANDEAN_PUYA_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_PUYA_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(4)));
+        register(context, MATORRAL_GRASS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_GRASS_KEY),
+                onSurface(CountPlacement.of(4)));
+        register(context, MATORRAL_TALL_PLACED, configured.getOrThrow(NTConfiguredFeatures.MATORRAL_TALL_KEY),
+                onSurface(RarityFilter.onAverageOnceEvery(3)));
+        register(context, MATORRAL_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.MATORRAL_FLOWERS_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, RIVERINE_REEDS_PLACED, configured.getOrThrow(NTConfiguredFeatures.RIVERINE_REEDS_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, MIOMBO_GROUND_PLACED, configured.getOrThrow(NTConfiguredFeatures.MIOMBO_GROUND_KEY),
+                onSurface(CountPlacement.of(4)));
+        register(context, MIOMBO_TALL_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_TALL_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
+        register(context, MIOMBO_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.MIOMBO_FLOWERS_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
+        register(context, PRAIRIE_GRASS_PLACED, configured.getOrThrow(NTConfiguredFeatures.PRAIRIE_GRASS_KEY),
+                onSurface(CountPlacement.of(7)));
+        register(context, PRAIRIE_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.PRAIRIE_FLOWERS_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        register(context, DESERT_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.DESERT_FLOWERS_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
+        register(context, SAHEL_GRASS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAHEL_GRASS_KEY),
+                onSurface(CountPlacement.of(2)));
+        register(context, SAHEL_TALL_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_TALL_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(5)));
+        register(context, SAVANNA_GRASS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_GRASS_KEY),
+                onSurface(CountPlacement.of(3)));
+        register(context, SAVANNA_TALL_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_TALL_KEY),
+                onSurface(RarityFilter.onAverageOnceEvery(2)));
+        register(context, SAVANNA_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_FLOWERS_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
         register(context, BLACKWOOD_FLOOR_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACKWOOD_FLOOR_KEY),
                 underCanopy(CountPlacement.of(2)));
         register(context, BLACKWOOD_MUSHROOMS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACKWOOD_MUSHROOMS_KEY),
@@ -136,8 +170,8 @@ final class NTPlacedPlants {
         register(context, FLOWER_MEADOW_TALL_PLACED, configured.getOrThrow(VegetationFeatures.FOREST_FLOWERS),
                 onSurface(NoiseBasedCountPlacement.of(-4, 160.0D, 0.0D)));
 
-        // Low acacia shrubs scattered through the Gallery Forest
-        register(context, GALLERY_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.GALLERY_SHRUB_KEY),
+        // Low acacia shrubs scattered through the Riverine Oasis
+        register(context, RIVERINE_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.RIVERINE_SHRUB_KEY),
                 onDryGround(PlacementUtils.countExtra(3, 0.1f, 2)));
 
         register(context, MYRTLE_MELON, configured.getOrThrow(VegetationFeatures.PATCH_MELON),

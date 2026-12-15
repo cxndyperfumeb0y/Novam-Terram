@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "novamterram:matorral_hills",
+      "required": false
+    },
+    {
       "id": "novamterram:royal_forest",
       "required": false
     },

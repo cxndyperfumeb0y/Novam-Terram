@@ -148,6 +148,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
         leavesBlock(NTBlocks.WHITE_PAULOWNIA_LEAVES.get());
         leavesBlock(NTBlocks.VIOLET_PAULOWNIA_LEAVES.get());
         leavesBlock(NTBlocks.WISTERIA_LEAVES.get());
+        leavesBlock(NTBlocks.JACARANDA_LEAVES.get());
 
         myrtleLeavesBlock(NTBlocks.WHITE_MYRTLE_LEAVES.get());
         myrtleLeavesBlock(NTBlocks.RED_MYRTLE_LEAVES.get());

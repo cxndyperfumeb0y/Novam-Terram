@@ -39,7 +39,7 @@ public class NTAdvancements implements AdvancementProvider.AdvancementGenerator 
     private static final ResourceLocation BACKGROUND = ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png");
 
     /** Biomes that are off by default in the config, so they are not needed for the big biome advancement. */
-    private static final List<ResourceKey<Biome>> OPTIONAL_BIOMES = List.of(NTBiomes.GALLERY_FOREST, NTBiomes.FUNGAL_REACH);
+    private static final List<ResourceKey<Biome>> OPTIONAL_BIOMES = List.of(NTBiomes.RIVERINE_OASIS, NTBiomes.FUNGAL_REACH);
 
     static {
         put("root", "Novam Terram", "A new land lies beyond the old one.");

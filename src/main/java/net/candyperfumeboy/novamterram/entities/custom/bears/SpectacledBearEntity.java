@@ -48,6 +48,8 @@ import java.util.List;
 import java.util.UUID;
 
 public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
+    private static final Ingredient SCAVENGE_FOODS = Ingredient.of(Items.POTATO, Items.SWEET_BERRIES, Items.HONEYCOMB);
+
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(SpectacledBearEntity.class, EntityDataSerializers.INT);
     // The one player this bear trusts (synced so the client knows too).
     private static final EntityDataAccessor<java.util.Optional<UUID>> DATA_TRUSTED_PLAYER = SynchedEntityData.defineId(SpectacledBearEntity.class, EntityDataSerializers.OPTIONAL_UUID);
@@ -97,7 +99,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
         this.goalSelector.addGoal(14, new RandomLookAroundGoal(this));
 
         // Added to every bear: age is not known yet here, and the goal checks isBaby() itself.
-        this.goalSelector.addGoal(3, new BabyScavengerGoal(this));
+        this.goalSelector.addGoal(3, new BabyScavengerGoal(this, SCAVENGE_FOODS::test));
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::isAngryAt));
@@ -627,27 +629,4 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
         @Override public void stop() { super.stop(); bear.setSleepyTime(false); }
     }
 
-    static class BabyScavengerGoal extends Goal {
-        private final SpectacledBearEntity baby;
-        private ItemEntity food;
-        private static final Ingredient FOODS = Ingredient.of(Items.POTATO, Items.SWEET_BERRIES, Items.HONEYCOMB);
-        public BabyScavengerGoal(SpectacledBearEntity b) { this.baby = b; this.setFlags(EnumSet.of(Flag.MOVE)); }
-        @Override public boolean canUse() {
-            if (!baby.isBaby() || baby.isPassenger() || baby.getRandom().nextInt(10) != 0) return false;
-            List<ItemEntity> items = baby.level().getEntitiesOfClass(ItemEntity.class, baby.getBoundingBox().inflate(6.0D), i -> FOODS.test(i.getItem()));
-            food = items.isEmpty() ? null : items.get(0);
-            return food != null;
-        }
-        @Override public boolean canContinueToUse() { return food != null && food.isAlive() && baby.isBaby() && baby.distanceToSqr(food) < 100.0D; }
-        @Override public void tick() {
-            if (baby.getNavigation().isDone()) baby.getNavigation().moveTo(food, 1.2D);
-            if (baby.distanceToSqr(food) < 2.5D) {
-                food.getItem().shrink(1);
-                if (food.getItem().isEmpty()) food.discard();
-                baby.heal(2.0F);
-                baby.playSound(SoundEvents.PANDA_EAT, 1.0F, 1.0F);
-                food = null;
-            }
-        }
-    }
 }

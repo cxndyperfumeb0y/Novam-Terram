@@ -38,6 +38,9 @@ public class NTWoodTypes {
     public static final BlockSetType RED_SPRUCE_SET = BlockSetType.register(new BlockSetType("red_spruce"));
     public static final WoodType RED_SPRUCE = WoodType.register(new WoodType("novamterram:red_spruce", RED_SPRUCE_SET));
 
+    public static final BlockSetType BAOBAB_SET = BlockSetType.register(new BlockSetType("baobab"));
+    public static final WoodType BAOBAB = WoodType.register(new WoodType("novamterram:baobab", BAOBAB_SET));
+
     public static final BlockSetType ASPEN_SET = BlockSetType.register(new BlockSetType("aspen"));
     public static final WoodType ASPEN = WoodType.register(new WoodType("novamterram:aspen", ASPEN_SET));
 

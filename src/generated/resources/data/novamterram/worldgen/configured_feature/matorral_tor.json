@@ -1,0 +1,41 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:granite"
+          },
+          "weight": 55
+        },
+        {
+          "data": {
+            "Name": "minecraft:orange_terracotta"
+          },
+          "weight": 20
+        },
+        {
+          "data": {
+            "Name": "minecraft:yellow_terracotta"
+          },
+          "weight": 15
+        },
+        {
+          "data": {
+            "Name": "minecraft:terracotta"
+          },
+          "weight": 10
+        }
+      ]
+    },
+    "foundation": 3,
+    "lean": 1,
+    "max_height": 11,
+    "min_height": 5,
+    "radius_ratio": 0.3,
+    "satellites": 3,
+    "taper": 0.45
+  }
+}

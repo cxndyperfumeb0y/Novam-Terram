@@ -72,6 +72,10 @@ public class NovamTerramClient {
 
     @SubscribeEvent
     public static void onBlockColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tint) -> level != null && pos != null
+                        ? net.minecraft.client.renderer.BiomeColors.getAverageFoliageColor(level, pos)
+                        : net.minecraft.world.level.FoliageColor.getDefaultColor(),
+                NTBlocks.BAOBAB.leaves.get());
         event.register((state, level, pos, tint) -> myrtleTint(level, pos, 0.0F),
                 NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.MYRTLE_LEAF_CARPET.get());
         event.register((state, level, pos, tint) -> myrtleTint(level, pos, 0.0F),
@@ -82,6 +86,7 @@ public class NovamTerramClient {
 
     @SubscribeEvent
     public static void onItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tint) -> net.minecraft.world.level.FoliageColor.getDefaultColor(), NTBlocks.BAOBAB.leaves.get());
         event.register((stack, tint) -> whiten(net.minecraft.world.level.FoliageColor.getDefaultColor(), 0.0F),
                 NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.MYRTLE_LEAF_CARPET.get());
         event.register((stack, tint) -> whiten(net.minecraft.world.level.FoliageColor.getDefaultColor(), 0.0F),

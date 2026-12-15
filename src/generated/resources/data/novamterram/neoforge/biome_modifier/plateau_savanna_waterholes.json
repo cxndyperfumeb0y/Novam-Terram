@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:savanna_plateau",
+  "features": "novamterram:plateau_savanna_pool_placed",
+  "step": "lakes"
+}

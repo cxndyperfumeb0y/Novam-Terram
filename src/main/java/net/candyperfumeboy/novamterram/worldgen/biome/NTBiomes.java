@@ -27,6 +27,10 @@ public class NTBiomes {
         public static final ResourceKey<Biome> MAQUIS = registerKey("maquis");
         public static final ResourceKey<Biome> HEATH = registerKey("heath");
         public static final ResourceKey<Biome> ANDEAN_HILLS = registerKey("andean_hills");
+        public static final ResourceKey<Biome> MATORRAL_HILLS = registerKey("matorral_hills");
+        public static final ResourceKey<Biome> PRAIRIE_SCRUB = registerKey("prairie_scrub");
+        public static final ResourceKey<Biome> MIOMBO_WOODLAND = registerKey("miombo_woodland");
+        public static final ResourceKey<Biome> SAHEL = registerKey("sahel");
         public static final ResourceKey<Biome> RAINFOREST = registerKey("rainforest");
         public static final ResourceKey<Biome> CYPRESS_FEN = registerKey("cypress_fen");
         public static final ResourceKey<Biome> MIRROR_MIRE = registerKey("mirror_mire");
@@ -43,7 +47,7 @@ public class NTBiomes {
         public static final ResourceKey<Biome> COASTAL_CHAPARRAL = registerKey("coastal_chaparral");
         public static final ResourceKey<Biome> OZARK_FOREST = registerKey("ozark_forest");
         public static final ResourceKey<Biome> CLOUD_FOREST = registerKey("cloud_forest");
-        public static final ResourceKey<Biome> GALLERY_FOREST = registerKey("gallery_forest");
+        public static final ResourceKey<Biome> RIVERINE_OASIS = registerKey("riverine_oasis");
         public static final ResourceKey<Biome> THAW_MEADOWS = registerKey("thaw_meadows");
         public static final ResourceKey<Biome> SILVERBIRCH_TAIGA = registerKey("silverbirch_taiga");
         public static final ResourceKey<Biome> LARCH_MUSKEG = registerKey("larch_muskeg");

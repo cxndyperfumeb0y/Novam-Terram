@@ -135,6 +135,9 @@ public class NTBiomeModifiers {
         registerGeologyModifiers(context, biomes, placedFeatures);
         NTGeologyWorldgen.modifiers(context);
         registerRiverAndMeadowModifiers(context, biomes, placedFeatures);
+        NTJacaranda.modifiers(context, biomes, placedFeatures);
+        NTSavannaRevamp.modifiers(context, biomes, placedFeatures);
+        NTDesertRevamp.modifiers(context, biomes, placedFeatures);
 
     }
 
@@ -519,7 +522,7 @@ public class NTBiomeModifiers {
         context.register(RIVER_BANK_CANE, new BiomeModifiers.AddFeaturesBiomeModifier(river, placed(features, NTPlacedFeatures.RIVER_BANK_CANE), veg));
         // Banks in Novam Terram's own biomes: reeds in the warm and wet ones, ferns in the cool and shady ones
         context.register(RIVER_BANK_REEDS, new BiomeModifiers.AddFeaturesBiomeModifier(
-                biomeSet(biomes, nt("heath"), nt("myrtle_fields"), nt("bluebell_woods"), nt("saffron_grove"), nt("gallery_forest"),
+                biomeSet(biomes, nt("heath"), nt("myrtle_fields"), nt("bluebell_woods"), nt("saffron_grove"), nt("riverine_oasis"),
                         nt("mirror_mire"), nt("coastal_chaparral"), nt("maquis"), nt("aegean")),
                 placed(features, NTPlacedFeatures.RIVER_BANK_REEDS), veg));
         context.register(RIVER_BANK_FERNS, new BiomeModifiers.AddFeaturesBiomeModifier(

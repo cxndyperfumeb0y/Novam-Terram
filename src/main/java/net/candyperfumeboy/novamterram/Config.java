@@ -40,7 +40,15 @@ public class Config {
     // Highlands & Mountains
     public static final ModConfigSpec.BooleanValue ENABLE_ANDEAN_HILLS = toggle("biomes.enable_andean_hills", "Should the Andean Hills biome generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_CLOUD_FOREST = toggle("biomes.enable_cloud_forest", "Should the misty Cloud Forest (Andean variant) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_MATORRAL_HILLS = toggle("biomes.enable_matorral_hills", "Should the Matorral Hills (the dry shrubland on the lower slopes around the Andean Hills) generate?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_SAHEL = toggle("biomes.enable_sahel", "Should the Sahel (the dry transition belt where savanna meets desert) generate?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_PRAIRIE_SCRUB = toggle("biomes.enable_prairie_scrub", "Should the Prairie Scrub (the dry, shrubby fringe where plains start to give way to arid land) generate?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_MIOMBO_WOODLAND = toggle("biomes.enable_miombo_woodland", "Should the Miombo Woodland (the open woodland belt between jungle and savanna) generate?", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_CLOUD_FOREST = toggle("biomes.enable_cloud_forest", "Should the Cloud Forest (the mist-wreathed, moss-hung highland of the wet volcanic islands) generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_HEATH = toggle("biomes.enable_heath", "Should the Highland Heath generate?", true);
 
@@ -60,7 +68,7 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_CYPRESS_FEN = toggle("biomes.enable_cypress_fen", "Should the Cypress Fen biome generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_GALLERY_FOREST = toggle("biomes.enable_gallery_forest", "Should the narrow Gallery Forest generate along rivers?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_RIVERINE_OASIS = toggle("biomes.enable_riverine_oasis", "Should the narrow Riverine Oasis (a green ribbon of groves, reeds and oleander along desert rivers) generate?", true);
 
     // Exotic & Tropical
     public static final ModConfigSpec.BooleanValue ENABLE_RAINFOREST = toggle("biomes.enable_rainforest", "Should the Emerald Rainforest generate?", true);

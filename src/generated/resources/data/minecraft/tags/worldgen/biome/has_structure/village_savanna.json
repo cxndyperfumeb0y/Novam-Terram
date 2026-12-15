@@ -1,6 +1,14 @@
 {
   "values": [
     {
+      "id": "novamterram:miombo_woodland",
+      "required": false
+    },
+    {
+      "id": "novamterram:sahel",
+      "required": false
+    },
+    {
       "id": "novamterram:saffron_grove",
       "required": false
     },

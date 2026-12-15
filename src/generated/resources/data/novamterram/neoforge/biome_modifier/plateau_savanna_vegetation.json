@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:savanna_plateau",
+  "features": [
+    "novamterram:plateau_savanna_baobab_placed",
+    "novamterram:plateau_savanna_umbrella_placed",
+    "novamterram:plateau_savanna_scrub_placed",
+    "novamterram:plateau_savanna_grass_placed",
+    "novamterram:plateau_savanna_tall_placed",
+    "novamterram:plateau_savanna_flowers_placed",
+    "novamterram:plateau_savanna_log_placed",
+    "novamterram:plateau_savanna_mound_placed"
+  ],
+  "step": "vegetal_decoration"
+}

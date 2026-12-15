@@ -46,6 +46,51 @@ final class NTPlacedTerrain {
                 onGround(RarityFilter.onAverageOnceEvery(2)));
         register(context, BLACKWOOD_LAKE_REEDS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SHORE_REEDS_KEY),
                 onGround(CountPlacement.of(6)));
+        register(context, ANDEAN_TARN_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_TARN_KEY),
+                onSurface(RarityFilter.onAverageOnceEvery(8)));
+        register(context, ANDEAN_TALUS_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_TALUS_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(5)));
+        register(context, ANDEAN_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
+                onGround(RarityFilter.onAverageOnceEvery(11)));
+        register(context, MATORRAL_TOR_PLACED, configured.getOrThrow(NTConfiguredFeatures.MATORRAL_TOR_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(14), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
+        register(context, MATORRAL_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_BOULDER_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(9)));
+        register(context, RIVERINE_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_LOG_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(12)));
+        register(context, RIVERINE_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.DESERT_ROCK_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(14)));
+        register(context, MIOMBO_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_LOG_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(9)));
+        register(context, MIOMBO_MOUND_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_MOUND_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(15)));
+        register(context, PRAIRIE_BUTTE_PLACED, configured.getOrThrow(NTConfiguredFeatures.PRAIRIE_BUTTE_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(18), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
+        register(context, PRAIRIE_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_BOULDER_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(16)));
+        register(context, DESERT_BUTTE_PLACED, configured.getOrThrow(NTConfiguredFeatures.DESERT_BUTTE_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(22), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
+        register(context, DESERT_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.DESERT_ROCK_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(12)));
+        register(context, CLOUD_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_POOL_KEY),
+                onSurface(RarityFilter.onAverageOnceEvery(10)));
+        register(context, SAHEL_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_BOULDER_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(20)));
+        register(context, SAHEL_MOUND_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_MOUND_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(18)));
+        register(context, SAHEL_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_LOG_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(16)));
+        register(context, SAVANNA_MOUND_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_MOUND_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(13)));
+        register(context, SAVANNA_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_POOL_KEY),
+                onSurface(RarityFilter.onAverageOnceEvery(9)));
+        register(context, SAVANNA_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_LOG_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(10)));
+        register(context, SAVANNA_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_BOULDER_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(15)));
         register(context, BLACKWOOD_MOSS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SHORE_MOSS_KEY),
                 onGround(CountPlacement.of(6)));
         register(context, BLACKWOOD_STUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.HOLLOW_STUMP_KEY),
@@ -115,7 +160,7 @@ final class NTPlacedTerrain {
         register(context, CHAPARRAL_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHAPARRAL_ROCK),
                 onSurface(RarityFilter.onAverageOnceEvery(7)));
         register(context, HEATH_TOR_PLACED, configured.getOrThrow(NTConfiguredFeatures.HEATH_TOR),
-                List.of(RarityFilter.onAverageOnceEvery(12), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(13), InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
         register(context, FEN_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_POOL),
                 onSurface(RarityFilter.onAverageOnceEvery(2)));
@@ -238,7 +283,7 @@ final class NTPlacedTerrain {
         register(context, CLOUD_UNDERGROWTH_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_UNDERGROWTH_KEY),
                 onSurface(CountPlacement.of(8)));
 
-        register(context, GALLERY_UNDERGROWTH_PLACED, configured.getOrThrow(NTConfiguredFeatures.GALLERY_UNDERGROWTH_KEY),
+        register(context, RIVERINE_UNDERGROWTH_PLACED, configured.getOrThrow(NTConfiguredFeatures.RIVERINE_UNDERGROWTH_KEY),
                 onSurface(CountPlacement.of(10)));
 
         // Ore pockets start 1 to 4 blocks under the surface so some of them show in cliffs and dune troughs

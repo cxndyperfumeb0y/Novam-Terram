@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:jacaranda_tree",
+  "config": {
+    "base_height": 8,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:jacaranda_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "minecraft:jungle_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 3.6
+  }
+}

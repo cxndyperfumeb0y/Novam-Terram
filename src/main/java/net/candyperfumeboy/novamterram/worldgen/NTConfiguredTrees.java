@@ -343,6 +343,19 @@ final class NTConfiguredTrees {
         // a tiny shrub: dark oak stem under a small tuft of red maple leaves, on a patch of red podzol
         register(context, RED_SHRUB_KEY, NTFeatures.RED_SHRUB.get(),
                 hand(Blocks.DARK_OAK_LOG, NTBlocks.MAPLE.leaves.get(), 1, 1.5F, 0F));
+        // Revamped savannas: a giant baobab, a tall umbrella tree and low thorn scrub
+        register(context, SAVANNA_BAOBAB_KEY, NTFeatures.SAVANNA_BAOBAB.get(),
+                hand(NTBlocks.BAOBAB.wood.get(), NTBlocks.BAOBAB.leaves.get(), 15, 3.0F, 0F));
+        register(context, SAVANNA_UMBRELLA_KEY, NTFeatures.SAVANNA_UMBRELLA.get(),
+                hand(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES, 8, 4.0F, 0F));
+        register(context, SAVANNA_SCRUB_KEY, NTFeatures.SAVANNA_SCRUB.get(),
+                hand(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES, 2, 2.4F, 0F));
+        register(context, ANDEAN_QUENUA_KEY, NTFeatures.ANDEAN_QUENUA.get(),
+                hand(Blocks.MANGROVE_LOG, Blocks.AZALEA_LEAVES, 5, 2.4F, 0F));
+        register(context, ANDEAN_KRUMMHOLZ_KEY, NTFeatures.ANDEAN_KRUMMHOLZ.get(),
+                hand(Blocks.MANGROVE_LOG, Blocks.AZALEA_LEAVES, 2, 2.0F, 0F));
+        register(context, JACARANDA_TREE_KEY, NTFeatures.JACARANDA_TREE.get(),
+                hand(Blocks.JUNGLE_LOG, NTBlocks.JACARANDA_LEAVES.get(), 8, 3.6F, 0F));
         register(context, BLACKWOOD_SNAG_KEY, NTFeatures.BLACKWOOD_SNAG.get(),
                 hand(NTBlocks.RED_SPRUCE.log.get(), NTBlocks.RED_SPRUCE.leaves.get(), 7, 1.6F, 0F));
         register(context, SILVERBIRCH_SHRUB_KEY, NTFeatures.RHODODENDRON_THICKET.get(),
@@ -429,6 +442,12 @@ final class NTConfiguredTrees {
         // =====================================================================================
         //  MEDITERRANEAN: Aegean, Maquis, Coastal Chaparral
         // =====================================================================================
+        // Matorral: a dense low bush of grey-green olive leaves on a short acacia stem
+        register(context, MATORRAL_SHRUB_KEY, Feature.TREE, shrub(Blocks.ACACIA_LOG, NTBlocks.OLIVE_LEAVES.get()));
+        // Miombo woodland: broad flat-crowned acacia-wood trees; Prairie Scrub: low grey-green sage bushes
+        register(context, MIOMBO_TREE_KEY, NTFeatures.MIOMBO_TREE.get(),
+                hand(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES, 7, 4.0F, 0F));
+        register(context, PRAIRIE_SHRUB_KEY, Feature.TREE, shrub(Blocks.OAK_LOG, NTBlocks.OLIVE_LEAVES.get()));
         register(context, OLIVE_TREE_KEY, NTFeatures.OLIVE_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.OLIVE_LEAVES.get(), 4, 2.6F, 0F));
         // Chaparral: low, tough, tangled scrub oak
@@ -452,25 +471,30 @@ final class NTConfiguredTrees {
         register(context, BALSA_TREE_KEY, NTFeatures.CANOPY_TREE.get(),
                 hand(NTBlocks.BALSA.log.get(), NTBlocks.BALSA.leaves.get(), 11, 3.2F, 0F));
         // Cloud Forest emergent giants: dark mahogany, tall enough to rise out of the mist
+        // Cloud Forest: gnarled moss-hung elfin trees and tree ferns grow under the giants
+        register(context, CLOUD_ELFIN_KEY, NTFeatures.CLOUD_ELFIN.get(),
+                hand(NTBlocks.MAHOGANY.log.get(), Blocks.AZALEA_LEAVES, 9, 3.8F, 0F));
+        register(context, CLOUD_TREE_FERN_KEY, NTFeatures.CLOUD_TREE_FERN.get(),
+                hand(Blocks.DARK_OAK_WOOD, Blocks.JUNGLE_LEAVES, 4, 2.0F, 0F));
         register(context, CLOUD_GIANT_TREE_KEY, NTFeatures.CANOPY_TREE.get(),
                 hand(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get(), 20, 4.6F, 0F));
-        // Gallery Forest: riverside trees with wide, flat, umbrella-shaped crowns in acacia wood (not the tall jungle teak
+        // Riverine Oasis: riverside trees with wide, flat, umbrella-shaped crowns in acacia wood (not the tall jungle teak
         // and balsa of the rainforest). Leafy vines hang from them. The "fig" has a forking trunk, the "crown" a thick one.
-        register(context, GALLERY_FIG_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+        register(context, RIVERINE_FIG_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.ACACIA_LOG),
                 new ForkingTrunkPlacer(7, 3, 3),
                 BlockStateProvider.simple(Blocks.ACACIA_LEAVES),
                 new AcaciaFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                 new TwoLayersFeatureSize(1, 0, 2))
                 .decorators(List.of(new LeaveVineDecorator(0.12F))).ignoreVines().build());
-        register(context, GALLERY_CROWN_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+        register(context, RIVERINE_CROWN_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.ACACIA_LOG),
                 new DarkOakTrunkPlacer(6, 2, 1),
                 BlockStateProvider.simple(Blocks.ACACIA_LEAVES),
                 new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
                 new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))
                 .decorators(List.of(new TrunkBaseDecorator(), new LeaveVineDecorator(0.1F))).ignoreVines().build());
-        register(context, GALLERY_SHRUB_KEY, Feature.TREE, shrub(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES));
+        register(context, RIVERINE_SHRUB_KEY, Feature.TREE, shrub(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES));
 
         register(context, MAHOGANY_SHRUB_KEY, Feature.TREE, shrub(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get()));
         register(context, GROTTO_TREE_KEY, NTFeatures.CALDERA_BANYAN.get(), NoneFeatureConfiguration.INSTANCE);

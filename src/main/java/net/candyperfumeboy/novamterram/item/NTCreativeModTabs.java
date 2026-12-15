@@ -198,6 +198,7 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.WHITE_PAULOWNIA_LEAVES.get());
                         output.accept(NTBlocks.VIOLET_PAULOWNIA_LEAVES.get());
                         output.accept(NTBlocks.WISTERIA_LEAVES.get());
+                        output.accept(NTBlocks.JACARANDA_LEAVES.get());
 
                         output.accept(NTBlocks.WHITE_MYRTLE_LEAVES.get());
                         output.accept(NTBlocks.RED_MYRTLE_LEAVES.get());
