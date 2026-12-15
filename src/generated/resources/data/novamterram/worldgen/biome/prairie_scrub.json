@@ -9,8 +9,8 @@
   "downfall": 0.2,
   "effects": {
     "fog_color": 14212280,
-    "foliage_color": 9676890,
-    "grass_color": 10926181,
+    "foliage_color": 7317567,
+    "grass_color": 10207819,
     "sky_color": 9353205,
     "water_color": 4161496,
     "water_fog_color": 995174
@@ -19,7 +19,8 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "novamterram:prairie_pothole_placed"
     ],
     [
       "minecraft:amethyst_geode",
@@ -70,8 +71,10 @@
     ],
     [
       "minecraft:glow_lichen",
+      "novamterram:prairie_bur_oak_placed",
       "novamterram:prairie_shrub_placed",
       "novamterram:prairie_grass_placed",
+      "novamterram:prairie_tall_placed",
       "novamterram:prairie_flowers_placed"
     ],
     [

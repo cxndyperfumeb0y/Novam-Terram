@@ -6,12 +6,10 @@
       "group": "trees"
     },
     {
-      "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:uniform",
-        "max_inclusive": 3,
-        "min_inclusive": 2
-      }
+      "type": "minecraft:noise_threshold_count",
+      "above_noise": 6,
+      "below_noise": 1,
+      "noise_level": -0.3
     },
     {
       "type": "minecraft:in_square"

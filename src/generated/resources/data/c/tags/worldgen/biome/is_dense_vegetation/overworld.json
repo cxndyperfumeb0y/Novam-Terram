@@ -37,6 +37,10 @@
       "required": false
     },
     {
+      "id": "novamterram:monsoon_forest",
+      "required": false
+    },
+    {
       "id": "novamterram:silverbirch_taiga",
       "required": false
     }

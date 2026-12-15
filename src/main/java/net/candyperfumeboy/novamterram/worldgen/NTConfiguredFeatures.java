@@ -196,6 +196,9 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SAVANNA_BOULDER_KEY         = registerKey("savanna_boulder");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SAVANNA_GRASS_KEY           = registerKey("savanna_grass");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MIOMBO_TREE_KEY = registerKey("miombo_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILLOW_TREE_KEY = registerKey("willow_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ALDER_TREE_KEY = registerKey("alder_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ROSEWOOD_TREE_KEY = registerKey("rosewood_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MIOMBO_GROUND_KEY = registerKey("miombo_ground");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MIOMBO_FLOWERS_KEY = registerKey("miombo_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PRAIRIE_BUTTE_KEY = registerKey("prairie_butte");

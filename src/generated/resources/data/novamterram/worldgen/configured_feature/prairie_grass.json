@@ -21,13 +21,7 @@
                     "half": "lower"
                   }
                 },
-                "weight": 12
-              },
-              {
-                "data": {
-                  "Name": "minecraft:dead_bush"
-                },
-                "weight": 2
+                "weight": 14
               }
             ]
           }

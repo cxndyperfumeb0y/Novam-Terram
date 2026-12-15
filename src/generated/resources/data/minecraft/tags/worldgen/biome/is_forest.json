@@ -41,6 +41,26 @@
       "required": false
     },
     {
+      "id": "novamterram:monsoon_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:piedmont",
+      "required": false
+    },
+    {
+      "id": "novamterram:moraine_hills",
+      "required": false
+    },
+    {
+      "id": "novamterram:willow_bottomland",
+      "required": false
+    },
+    {
+      "id": "novamterram:alder_carr",
+      "required": false
+    },
+    {
       "id": "novamterram:silverbirch_taiga",
       "required": false
     }

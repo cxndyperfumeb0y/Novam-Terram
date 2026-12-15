@@ -25,6 +25,14 @@
       "required": false
     },
     {
+      "id": "novamterram:moraine_hills",
+      "required": false
+    },
+    {
+      "id": "novamterram:alder_carr",
+      "required": false
+    },
+    {
       "id": "novamterram:larch_muskeg",
       "required": false
     }

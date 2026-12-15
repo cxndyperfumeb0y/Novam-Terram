@@ -88,6 +88,10 @@
     "novamterram:pistachio_stairs",
     "novamterram:larch_stairs",
     "novamterram:red_spruce_stairs",
-    "novamterram:baobab_stairs"
+    "novamterram:baobab_stairs",
+    "novamterram:miombo_stairs",
+    "novamterram:weeping_willow_stairs",
+    "novamterram:alder_stairs",
+    "novamterram:rosewood_stairs"
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_stripped_weeping_willow_wood": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:stripped_weeping_willow_wood"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:weeping_willow_planks_from_stripped_weeping_willow_wood"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_stripped_weeping_willow_wood"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:weeping_willow_planks_from_stripped_weeping_willow_wood"
+    ]
+  }
+}

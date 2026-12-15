@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:rosewood_tree",
+  "config": {
+    "base_height": 14,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:rosewood_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:rosewood_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 4.2
+  }
+}

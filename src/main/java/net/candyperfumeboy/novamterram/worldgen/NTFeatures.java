@@ -92,6 +92,12 @@ public class NTFeatures {
             FEATURES.register("savanna_umbrella", () -> new SavannaTree(HandTreeConfiguration.CODEC, SavannaTree.Kind.UMBRELLA));
     public static final DeferredHolder<Feature<?>, SavannaTree> MIOMBO_TREE =
             FEATURES.register("miombo_tree", () -> new SavannaTree(HandTreeConfiguration.CODEC, SavannaTree.Kind.MIOMBO));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> WILLOW_TREE =
+            FEATURES.register("willow_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.WILLOW));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> ALDER_TREE =
+            FEATURES.register("alder_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.ALDER));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> ROSEWOOD_TREE =
+            FEATURES.register("rosewood_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.ROSEWOOD));
     public static final DeferredHolder<Feature<?>, CloudTree> CLOUD_ELFIN =
             FEATURES.register("cloud_elfin", () -> new CloudTree(HandTreeConfiguration.CODEC, CloudTree.Kind.ELFIN));
     public static final DeferredHolder<Feature<?>, CloudTree> CLOUD_TREE_FERN =

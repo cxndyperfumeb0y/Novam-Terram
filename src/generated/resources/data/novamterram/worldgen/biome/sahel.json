@@ -74,8 +74,10 @@
       "novamterram:sahel_baobab_placed",
       "novamterram:sahel_umbrella_placed",
       "novamterram:sahel_scrub_placed",
+      "novamterram:sahel_shrub_placed",
       "novamterram:sahel_grass_placed",
-      "novamterram:sahel_tall_placed"
+      "novamterram:sahel_tall_placed",
+      "novamterram:sahel_flowers_placed"
     ],
     [
       "minecraft:freeze_top_layer"

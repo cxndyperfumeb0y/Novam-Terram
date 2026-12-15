@@ -35,6 +35,14 @@
     {
       "id": "novamterram:caldera_grotto",
       "required": false
+    },
+    {
+      "id": "novamterram:monsoon_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:coastal_dunes",
+      "required": false
     }
   ]
 }

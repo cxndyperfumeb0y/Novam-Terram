@@ -27,6 +27,14 @@
     {
       "id": "novamterram:amber_sands",
       "required": false
+    },
+    {
+      "id": "novamterram:coastal_dunes",
+      "required": false
+    },
+    {
+      "id": "novamterram:ozark_glades",
+      "required": false
     }
   ]
 }

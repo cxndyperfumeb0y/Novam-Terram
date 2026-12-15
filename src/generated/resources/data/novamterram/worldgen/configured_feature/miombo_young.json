@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:savanna_scrub",
+  "config": {
+    "base_height": 3,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:miombo_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:miombo_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 2.6
+  }
+}

@@ -33,6 +33,22 @@
       "required": false
     },
     {
+      "id": "novamterram:monsoon_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:willow_bottomland",
+      "required": false
+    },
+    {
+      "id": "novamterram:alder_carr",
+      "required": false
+    },
+    {
+      "id": "novamterram:tidal_flats",
+      "required": false
+    },
+    {
       "id": "novamterram:larch_muskeg",
       "required": false
     }

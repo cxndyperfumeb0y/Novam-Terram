@@ -1,0 +1,186 @@
+package net.candyperfumeboy.novamterram.worldgen.tree;
+
+import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * The trees of the wet lowlands and the monsoon forest.
+ * <ul>
+ *   <li>WILLOW: a short, thick, leaning trunk that splits into arching boughs under a low dome of leaves, with long
+ *       curtains of leaves hanging from the rim almost to the water.</li>
+ *   <li>ALDER: a slender upright trunk under a narrow, layered, cone-shaped crown, the tree of the carr.</li>
+ *   <li>ROSEWOOD: a tall, straight, dark trunk on a flared base that opens high up into a few wide flat crowns,
+ *       with lianas hanging from the limbs.</li>
+ * </ul>
+ */
+public class RiparianTree extends Feature<HandTreeConfiguration> {
+    public enum Kind { WILLOW, ALDER, ROSEWOOD }
+
+    private final Kind kind;
+
+    public RiparianTree(Codec<HandTreeConfiguration> codec, Kind kind) {
+        super(codec);
+        this.kind = kind;
+    }
+
+    @Override
+    public boolean place(FeaturePlaceContext<HandTreeConfiguration> context) {
+        WorldGenLevel level = context.level();
+        RandomSource random = context.random();
+        HandTreeConfiguration config = context.config();
+        BlockPos origin = context.origin();
+
+        if (!level.getBlockState(origin.below()).is(BlockTags.DIRT)) {
+            return false;
+        }
+        int height = config.baseHeight() + random.nextInt(kind == Kind.ROSEWOOD ? 5 : 3);
+        // one kind of leaf per tree
+        TreeBuilder tree = new TreeBuilder(level, random, config.leavesBlock(), config.leavesBlock(), 0F);
+        if (kind == Kind.WILLOW) {
+            tree.wet();
+        }
+        for (int y = 0; y <= height + 2; y++) {
+            if (!tree.canHold(origin.above(y))) {
+                return false;
+            }
+        }
+        List<BlockPos> limbTips = new ArrayList<>();
+        switch (kind) {
+            case WILLOW -> willow(tree, config, origin, height, random, limbTips);
+            case ALDER -> alder(tree, config, origin, height, random);
+            case ROSEWOOD -> rosewood(tree, config, origin, height, random, limbTips);
+        }
+        tree.finish();
+
+        // Hanging parts go in after the crown, each only where its anchor leaf really exists
+        if (kind == Kind.WILLOW) {
+            for (BlockPos tip : limbTips) {
+                for (int i = 0; i < 14; i++) {
+                    double a = random.nextDouble() * Math.PI * 2;
+                    int r = 2 + random.nextInt(2);
+                    BlockPos anchor = tip.offset((int) Math.round(Math.cos(a) * r), -1, (int) Math.round(Math.sin(a) * r));
+                    if (tree.hasLeaf(anchor)) {
+                        tree.hangLeaves(anchor, config.leavesBlock(), 3 + random.nextInt(5));
+                    }
+                }
+            }
+        } else if (kind == Kind.ROSEWOOD) {
+            for (BlockPos tip : limbTips) {
+                for (int i = 0; i < 5; i++) {
+                    BlockPos anchor = tip.offset(random.nextInt(5) - 2, -1, random.nextInt(5) - 2);
+                    if (tree.hasLeaf(anchor)) {
+                        tree.hangVine(anchor, Direction.Plane.HORIZONTAL.getRandomDirection(random), 3 + random.nextInt(6));
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    /** Willow: a leaning, doubled-up trunk, arching boughs, a low dome and curtains of leaves. */
+    private void willow(TreeBuilder tree, HandTreeConfiguration config, BlockPos origin, int height, RandomSource random, List<BlockPos> tips) {
+        Block log = config.logBlock();
+        Direction lean = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+        BlockPos column = origin;
+        int bend = Math.max(2, height / 2);
+        for (int y = 0; y < height; y++) {
+            if (y == bend || y == bend + 2) {
+                column = column.relative(lean);
+            }
+            tree.log(column.above(y), log, Direction.Axis.Y);
+            if (y < 3) {   // a fat, rooty base
+                tree.log(column.above(y).relative(lean.getClockWise()), log, Direction.Axis.Y);
+            }
+        }
+        BlockPos top = column.above(height);
+        tree.log(top, log, Direction.Axis.Y);
+        double reach = Math.max(3.5, config.radius());
+        int boughs = 5 + random.nextInt(3);
+        double turn = random.nextDouble() * Math.PI * 2;
+        for (int i = 0; i < boughs; i++) {
+            double a = turn + i * (Math.PI * 2 / boughs) + (random.nextDouble() - 0.5) * 0.4;
+            BlockPos start = top.below(random.nextInt(3));
+            double r = reach * (0.8 + random.nextDouble() * 0.5);
+            BlockPos mid = start.offset((int) Math.round(Math.cos(a) * r * 0.5), 1 + random.nextInt(2), (int) Math.round(Math.sin(a) * r * 0.5));
+            BlockPos end = start.offset((int) Math.round(Math.cos(a) * r), 0, (int) Math.round(Math.sin(a) * r));
+            tree.line(start, mid, log);
+            tree.line(mid, end, log);
+            tree.blob(end.above(), 2.4, 1.5, 2.4, 0.88F);
+            tips.add(end);
+        }
+        // the low dome that joins the boughs together
+        tree.disc(top.above(2), reach - 0.8, 0.0, 0.9F);
+        tree.disc(top.above(1), reach + 0.8, 0.0, 0.85F);
+        tree.disc(top, reach + 1.6, 1.8, 0.7F);
+        tips.add(top);
+    }
+
+    /** Alder: a slim straight trunk under stacked, shrinking rings of leaves. */
+    private void alder(TreeBuilder tree, HandTreeConfiguration config, BlockPos origin, int height, RandomSource random) {
+        Block log = config.logBlock();
+        for (int y = 0; y < height; y++) {
+            tree.log(origin.above(y), log, Direction.Axis.Y);
+        }
+        double base = Math.max(2.4, config.radius());
+        int crown = height - 3;                        // the leaf cone starts a third of the way up
+        for (int y = height + 1; y >= height - crown; y--) {
+            double t = (double) (height + 1 - y) / (crown + 1);     // 0 at the tip, 1 at the lowest ring
+            double r = 0.6 + base * t;
+            // every second ring is a little narrower, so the cone has a layered edge
+            if (((height + 1 - y) & 1) == 1) r -= 0.7;
+            if (r > 0.4) {
+                tree.disc(origin.above(y), r, 0.0, 0.92F);
+            }
+            if (y <= height - 2 && ((height - y) % 3 == 0)) {
+                Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+                tree.log(origin.above(y).relative(d), log, d.getAxis());   // a short side twig
+            }
+        }
+        tree.leaf(origin.above(height + 2));
+    }
+
+    /** Rosewood: a tall dark straight trunk, flared base, a few wide flat crowns near the top. */
+    private void rosewood(TreeBuilder tree, HandTreeConfiguration config, BlockPos origin, int height, RandomSource random, List<BlockPos> tips) {
+        Block log = config.logBlock();
+        for (int y = 0; y < height; y++) {
+            tree.log(origin.above(y), log, Direction.Axis.Y);
+        }
+        // the flared base: short buttresses
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            if (random.nextFloat() < 0.75F) {
+                tree.log(origin.relative(d), log, Direction.Axis.Y);
+                if (random.nextBoolean()) {
+                    tree.log(origin.relative(d).above(), log, Direction.Axis.Y);
+                }
+            }
+        }
+        BlockPos top = origin.above(height);
+        tree.log(top, log, Direction.Axis.Y);
+        int limbs = 3 + random.nextInt(2);
+        double turn = random.nextDouble() * Math.PI * 2;
+        double crown = Math.max(3.6, config.radius());
+        for (int i = 0; i < limbs; i++) {
+            double a = turn + i * (Math.PI * 2 / limbs) + (random.nextDouble() - 0.5) * 0.5;
+            int r = 3 + random.nextInt(3);
+            BlockPos start = top.below(random.nextInt(3));
+            BlockPos end = start.offset((int) Math.round(Math.cos(a) * r), 2 + random.nextInt(2), (int) Math.round(Math.sin(a) * r));
+            tree.line(start, end, log);
+            tree.disc(end.above(), crown, 0.0, 0.9F);
+            tree.disc(end, crown - 1.4, 0.0, 0.9F);
+            tips.add(end);
+        }
+        tree.disc(top.above(2), crown - 0.5, 0.0, 0.92F);
+        tree.disc(top.above(3), crown - 1.8, 0.0, 0.92F);
+        tips.add(top);
+    }
+}

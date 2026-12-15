@@ -81,6 +81,10 @@ public final class NTTransitional {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MONSOON_FLOWERS_KEY = cfg("monsoon_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MONSOON_GROUND_KEY = cfg("monsoon_ground");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MONSOON_POOL_KEY = cfg("monsoon_pool");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MONSOON_SCRUB_KEY = cfg("monsoon_scrub");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MONSOON_LOG_KEY = cfg("monsoon_fallen_log");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MONSOON_MUD_KEY = cfg("monsoon_mud");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MONSOON_ORCHID_KEY = cfg("monsoon_orchids");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GLADE_FLOWERS_KEY = cfg("glade_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> DUNE_MOUND_KEY = cfg("dune_mound");
     public static final ResourceKey<ConfiguredFeature<?, ?>> DUNE_SCRUB_KEY = cfg("dune_scrub");
@@ -95,6 +99,9 @@ public final class NTTransitional {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PARK_FLOWERS_KEY = cfg("park_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PARK_GRASS_KEY = cfg("park_grass");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PARK_OAK_KEY = cfg("park_oak");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PARK_BED_KEY = cfg("park_bed");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PARK_GARDEN_KEY = cfg("park_garden");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PARK_POND_KEY = cfg("park_pond");
 
     // =====================================================================================
     //  Placed feature keys
@@ -115,7 +122,11 @@ public final class NTTransitional {
     public static final ResourceKey<PlacedFeature> PRAIRIE_POTHOLE_PLACED = placedKey("prairie_pothole_placed");
 
     // Monsoon Forest
-    public static final ResourceKey<PlacedFeature> MONSOON_TEAK_PLACED = placedKey("monsoon_teak_placed");
+    public static final ResourceKey<PlacedFeature> MONSOON_ROSEWOOD_PLACED = placedKey("monsoon_rosewood_placed");
+    public static final ResourceKey<PlacedFeature> MONSOON_LOG_PLACED = placedKey("monsoon_log_placed");
+    public static final ResourceKey<PlacedFeature> MONSOON_MUD_PLACED = placedKey("monsoon_mud_placed");
+    public static final ResourceKey<PlacedFeature> MONSOON_LILY_PLACED = placedKey("monsoon_lily_placed");
+    public static final ResourceKey<PlacedFeature> MONSOON_ORCHID_PLACED = placedKey("monsoon_orchid_placed");
     public static final ResourceKey<PlacedFeature> MONSOON_SHRUB_PLACED = placedKey("monsoon_shrub_placed");
     public static final ResourceKey<PlacedFeature> MONSOON_BAMBOO_PLACED = placedKey("monsoon_bamboo_placed");
     public static final ResourceKey<PlacedFeature> MONSOON_GROUND_PLACED = placedKey("monsoon_ground_placed");
@@ -163,6 +174,8 @@ public final class NTTransitional {
     public static final ResourceKey<PlacedFeature> BOTTOM_REEDS_PLACED = placedKey("bottomland_reeds_placed");
     public static final ResourceKey<PlacedFeature> BOTTOM_GROUND_PLACED = placedKey("bottomland_ground_placed");
     public static final ResourceKey<PlacedFeature> BOTTOM_FLOWERS_PLACED = placedKey("bottomland_flowers_placed");
+    public static final ResourceKey<PlacedFeature> BOTTOM_WILLOW_TREE_PLACED = placedKey("bottom_willow_tree_placed");
+    public static final ResourceKey<PlacedFeature> CARR_ALDER_PLACED = placedKey("carr_alder_placed");
     public static final ResourceKey<PlacedFeature> CARR_SPRUCE_PLACED = placedKey("carr_spruce_placed");
     public static final ResourceKey<PlacedFeature> CARR_BIRCH_PLACED = placedKey("carr_birch_placed");
     public static final ResourceKey<PlacedFeature> CARR_WILLOW_PLACED = placedKey("carr_willow_placed");
@@ -171,6 +184,11 @@ public final class NTTransitional {
     public static final ResourceKey<PlacedFeature> CARR_BERRY_PLACED = placedKey("carr_berry_placed");
 
     // Parkland
+    public static final ResourceKey<PlacedFeature> PARK_COPSE_PLACED = placedKey("park_copse_placed");
+    public static final ResourceKey<PlacedFeature> PARK_BED_PLACED = placedKey("park_bed_placed");
+    public static final ResourceKey<PlacedFeature> PARK_GARDEN_PLACED = placedKey("park_garden_placed");
+    public static final ResourceKey<PlacedFeature> PARK_POND_PLACED = placedKey("park_pond_placed");
+    public static final ResourceKey<PlacedFeature> PARK_LILY_PLACED = placedKey("park_lily_placed");
     public static final ResourceKey<PlacedFeature> PARK_OAK_PLACED = placedKey("park_oak_placed");
     public static final ResourceKey<PlacedFeature> PARK_BIRCH_PLACED = placedKey("park_birch_placed");
     public static final ResourceKey<PlacedFeature> PARK_GRASS_PLACED = placedKey("park_grass_placed");
@@ -290,6 +308,21 @@ public final class NTTransitional {
                         .add(s(Blocks.FERN), 22)
                         .add(s(Blocks.TALL_GRASS), 10)
                         .add(s(Blocks.LARGE_FERN), 6)));
+        NTConfiguredFeatures.register(context, MONSOON_SCRUB_KEY, Feature.TREE,
+                shrub(NTBlocks.ROSEWOOD.log.get(), NTBlocks.ROSEWOOD.leaves.get()));
+        NTConfiguredFeatures.register(context, MONSOON_LOG_KEY, NTFeatures.DRY_FALLEN_LOG.get(),
+                new BlockStateConfiguration(s(NTBlocks.ROSEWOOD.log.get())));
+        NTConfiguredFeatures.register(context, MONSOON_MUD_KEY, Feature.DISK,
+                new net.minecraft.world.level.levelgen.feature.configurations.DiskConfiguration(
+                        new net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedBlockStateProvider(BlockStateProvider.simple(Blocks.MUD.defaultBlockState()), List.of()),
+                        net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.matchesBlocks(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.COARSE_DIRT),
+                        UniformInt.of(2, 4), 1));
+        NTConfiguredFeatures.register(context, MONSOON_ORCHID_KEY, Feature.RANDOM_PATCH,
+                patch(22, 5, 2, mix()
+                        .add(s(Blocks.BLUE_ORCHID), 5)
+                        .add(s(NTBlocks.TORCH_LILY.get()), 3)
+                        .add(s(NTBlocks.PROTEA.get()), 3)
+                        .add(s(NTBlocks.BROMELIAD.get()), 4)));
         NTConfiguredFeatures.register(context, MONSOON_POOL_KEY, NTFeatures.SEALED_POOL.get(),
                 new DeltaFeatureConfiguration(s(Blocks.WATER), s(Blocks.MUD), UniformInt.of(4, 7), UniformInt.of(1, 2)));
 
@@ -339,8 +372,21 @@ public final class NTTransitional {
 
         // ---- Parkland ----
         NTConfiguredFeatures.register(context, PARK_OAK_KEY, Feature.TREE, broadOak());
+        // Mown lawn: short grass only, never tall grass, ferns or bushes
         NTConfiguredFeatures.register(context, PARK_GRASS_KEY, Feature.RANDOM_PATCH,
-                patch(48, 7, 3, mix().add(s(Blocks.SHORT_GRASS), 70).add(s(Blocks.TALL_GRASS), 8)));
+                patch(64, 8, 3, mix().add(s(Blocks.SHORT_GRASS), 1)));
+        // Flower beds: small, dense, single-colour drifts of tulips; and a mixed bulb garden
+        NTConfiguredFeatures.register(context, PARK_BED_KEY, Feature.RANDOM_PATCH,
+                patch(60, 3, 1, mix()
+                        .add(s(Blocks.RED_TULIP), 1).add(s(Blocks.ORANGE_TULIP), 1)
+                        .add(s(Blocks.PINK_TULIP), 1).add(s(Blocks.WHITE_TULIP), 1)));
+        NTConfiguredFeatures.register(context, PARK_GARDEN_KEY, Feature.RANDOM_PATCH,
+                patch(40, 4, 1, mix()
+                        .add(s(Blocks.ALLIUM), 3).add(s(Blocks.CORNFLOWER), 3)
+                        .add(s(Blocks.LILY_OF_THE_VALLEY), 2).add(s(Blocks.AZURE_BLUET), 2)));
+        // Ornamental pond: clean water edged with gravel
+        NTConfiguredFeatures.register(context, PARK_POND_KEY, NTFeatures.SEALED_POOL.get(),
+                new DeltaFeatureConfiguration(s(Blocks.WATER), s(Blocks.GRAVEL), UniformInt.of(3, 5), UniformInt.of(1, 2)));
         NTConfiguredFeatures.register(context, PARK_FLOWERS_KEY, Feature.RANDOM_PATCH,
                 patch(28, 6, 2, mix()
                         .add(s(Blocks.DANDELION), 4)
@@ -396,10 +442,18 @@ public final class NTTransitional {
                 onSurface(RarityFilter.onAverageOnceEvery(7)));
 
         // ---- Monsoon Forest ----
-        gate("trees", context, MONSOON_TEAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.TEAK_TREE_KEY),
-                spaced(PlacementUtils.countExtra(2, 0.3F, 1)));
-        gate("trees", context, MONSOON_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.MAHOGANY_SHRUB_KEY),
-                spaced(CountPlacement.of(UniformInt.of(2, 3))));
+        gate("trees", context, MONSOON_ROSEWOOD_PLACED, configured.getOrThrow(NTConfiguredFeatures.ROSEWOOD_TREE_KEY),
+                spaced(PlacementUtils.countExtra(2, 0.25F, 1)));
+        gate("trees", context, MONSOON_SHRUB_PLACED, configured.getOrThrow(MONSOON_SCRUB_KEY),
+                spaced(CountPlacement.of(UniformInt.of(2, 4))));
+        gate("terrain", context, MONSOON_LOG_PLACED, configured.getOrThrow(MONSOON_LOG_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(8)));
+        gate("terrain", context, MONSOON_MUD_PLACED, configured.getOrThrow(MONSOON_MUD_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(6)));
+        gate("plants", context, MONSOON_LILY_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_WATERLILY),
+                onSurface(CountPlacement.of(3)));
+        gate("plants", context, MONSOON_ORCHID_PLACED, configured.getOrThrow(MONSOON_ORCHID_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(3)));
         gate("plants", context, MONSOON_BAMBOO_PLACED, configured.getOrThrow(VegetationFeatures.BAMBOO_NO_PODZOL),
                 onSurface(NoiseBasedCountPlacement.of(6, 120.0D, 0.0D)));
         gate("plants", context, MONSOON_GROUND_PLACED, configured.getOrThrow(MONSOON_GROUND_KEY),
@@ -417,7 +471,7 @@ public final class NTTransitional {
         gate("trees", context, MORAINE_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
                 spaced(RarityFilter.onAverageOnceEvery(4)));
         gate("trees", context, MORAINE_ASPEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_ASPEN_KEY),
-                spaced(RarityFilter.onAverageOnceEvery(5)));
+                spaced(NoiseThresholdCountPlacement.of(-0.2D, 0, 4)));   // aspen stands: the only place aspens grow now
         gate("terrain", context, MORAINE_ERRATIC_PLACED, configured.getOrThrow(NTConfiguredFeatures.GLACIAL_ERRATIC),
                 onGround(RarityFilter.onAverageOnceEvery(5)));
         gate("plants", context, MORAINE_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
@@ -429,11 +483,11 @@ public final class NTTransitional {
 
         // ---- Piedmont (Appalachian foothills): oak-hickory-maple woods ----
         gate("trees", context, PIEDMONT_OAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.POST_OAK_TREE_KEY),
-                spaced(PlacementUtils.countExtra(2, 0.3F, 1)));
+                spaced(PlacementUtils.countExtra(2, 0.25F, 1)));
         gate("trees", context, PIEDMONT_HICKORY_PLACED, configured.getOrThrow(NTConfiguredFeatures.HICKORY_TREE_KEY),
-                spaced(PlacementUtils.countExtra(0, 0.7F, 1)));
+                spaced(PlacementUtils.countExtra(0, 0.5F, 1)));
         gate("trees", context, PIEDMONT_MAPLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MAPLE_SELECTOR),
-                spaced(PlacementUtils.countExtra(1, 0.3F, 1)));
+                spaced(PlacementUtils.countExtra(1, 0.25F, 1)));
         gate("trees", context, PIEDMONT_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
                 spaced(RarityFilter.onAverageOnceEvery(5)));
         gate("plants", context, PIEDMONT_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
@@ -449,7 +503,7 @@ public final class NTTransitional {
         gate("trees", context, GLADE_CEDAR_PLACED, configured.getOrThrow(NTConfiguredFeatures.RED_CEDAR_TREE_KEY),
                 spaced(RarityFilter.onAverageOnceEvery(3)));
         gate("trees", context, GLADE_OAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.POST_OAK_TREE_KEY),
-                spaced(PlacementUtils.countExtra(0, 0.6F, 1)));
+                spaced(PlacementUtils.countExtra(0, 0.5F, 1)));
         gate("plants", context, GLADE_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
                 onSurface(CountPlacement.of(5)));
         gate("plants", context, GLADE_FLOWERS_PLACED, configured.getOrThrow(GLADE_FLOWERS_KEY),
@@ -480,8 +534,10 @@ public final class NTTransitional {
                 onGround(RarityFilter.onAverageOnceEvery(11)));
 
         // ---- Willow Bottomland (temperate river banks) ----
+        gate("trees", context, BOTTOM_WILLOW_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.WILLOW_TREE_KEY),
+                spaced(PlacementUtils.countExtra(3, 0.25F, 1)));   // the willow is the signature tree here
         gate("trees", context, BOTTOM_OAK_PLACED, configured.getOrThrow(TreeFeatures.FANCY_OAK),
-                spaced(PlacementUtils.countExtra(1, 0.2F, 1)));
+                spaced(RarityFilter.onAverageOnceEvery(4)));
         gate("trees", context, BOTTOM_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
                 spaced(RarityFilter.onAverageOnceEvery(3)));
         gate("trees", context, BOTTOM_WILLOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.WILLOW_SHRUB_KEY),
@@ -494,10 +550,12 @@ public final class NTTransitional {
                 onGround(RarityFilter.onAverageOnceEvery(3)));
 
         // ---- Alder Carr (cold river banks) ----
+        gate("trees", context, CARR_ALDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.ALDER_TREE_KEY),
+                spaced(PlacementUtils.countExtra(4, 0.25F, 1)));   // alder is the signature tree here
         gate("trees", context, CARR_SPRUCE_PLACED, configured.getOrThrow(TreeFeatures.SPRUCE),
-                spaced(PlacementUtils.countExtra(1, 0.25F, 1)));
+                spaced(RarityFilter.onAverageOnceEvery(5)));
         gate("trees", context, CARR_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
-                spaced(RarityFilter.onAverageOnceEvery(2)));
+                spaced(RarityFilter.onAverageOnceEvery(5)));
         gate("trees", context, CARR_WILLOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.WILLOW_SHRUB_KEY),
                 spaced(CountPlacement.of(UniformInt.of(3, 5))));
         gate("plants", context, CARR_REEDS_PLACED, configured.getOrThrow(FLATS_REEDS_KEY),
@@ -508,10 +566,21 @@ public final class NTTransitional {
                 onSurface(RarityFilter.onAverageOnceEvery(7)));
 
         // ---- Parkland ----
+        // Lone specimen oaks standing in the open, and small copses of oak and birch (noise clumps, a few trees each)
         gate("trees", context, PARK_OAK_PLACED, configured.getOrThrow(PARK_OAK_KEY),
-                spaced(PlacementUtils.countExtra(0, 0.35F, 1)));
+                spaced(PlacementUtils.countExtra(0, 0.5F, 1)));
+        gate("trees", context, PARK_COPSE_PLACED, configured.getOrThrow(TreeFeatures.OAK),
+                spaced(NoiseThresholdCountPlacement.of(0.3D, 0, 5)));
         gate("trees", context, PARK_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
-                spaced(RarityFilter.onAverageOnceEvery(6)));
+                spaced(NoiseThresholdCountPlacement.of(0.3D, 0, 4)));
+        gate("plants", context, PARK_BED_PLACED, configured.getOrThrow(PARK_BED_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(4)));
+        gate("plants", context, PARK_GARDEN_PLACED, configured.getOrThrow(PARK_GARDEN_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(5)));
+        gate("terrain", context, PARK_POND_PLACED, configured.getOrThrow(PARK_POND_KEY),
+                onSurface(RarityFilter.onAverageOnceEvery(9)));
+        gate("plants", context, PARK_LILY_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_WATERLILY),
+                onSurface(CountPlacement.of(2)));
         gate("plants", context, PARK_GRASS_PLACED, configured.getOrThrow(PARK_GRASS_KEY),
                 onSurface(CountPlacement.of(4)));
         gate("plants", context, PARK_FLOWERS_PLACED, configured.getOrThrow(PARK_FLOWERS_KEY),

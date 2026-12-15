@@ -13,6 +13,10 @@
       "required": false
     },
     {
+      "id": "novamterram:parkland",
+      "required": false
+    },
+    {
       "id": "novamterram:thaw_meadows",
       "required": false
     }

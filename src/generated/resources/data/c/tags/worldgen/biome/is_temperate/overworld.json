@@ -35,6 +35,26 @@
     {
       "id": "novamterram:royal_forest",
       "required": false
+    },
+    {
+      "id": "novamterram:piedmont",
+      "required": false
+    },
+    {
+      "id": "novamterram:ozark_glades",
+      "required": false
+    },
+    {
+      "id": "novamterram:tidal_flats",
+      "required": false
+    },
+    {
+      "id": "novamterram:willow_bottomland",
+      "required": false
+    },
+    {
+      "id": "novamterram:parkland",
+      "required": false
     }
   ]
 }

@@ -3,6 +3,14 @@
     {
       "id": "novamterram:aegean",
       "required": false
+    },
+    {
+      "id": "novamterram:coastal_dunes",
+      "required": false
+    },
+    {
+      "id": "novamterram:tidal_flats",
+      "required": false
     }
   ]
 }

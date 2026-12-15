@@ -3,6 +3,14 @@
     {
       "id": "novamterram:cypress_fen",
       "required": false
+    },
+    {
+      "id": "novamterram:monsoon_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:tidal_flats",
+      "required": false
     }
   ]
 }

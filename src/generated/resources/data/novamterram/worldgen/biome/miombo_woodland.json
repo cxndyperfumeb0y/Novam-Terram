@@ -9,8 +9,8 @@
   "downfall": 0.4,
   "effects": {
     "fog_color": 14471072,
-    "foliage_color": 8298048,
-    "grass_color": 10466130,
+    "foliage_color": 8822844,
+    "grass_color": 10729546,
     "sky_color": 10469616,
     "water_color": 4103861,
     "water_fog_color": 1459802
@@ -19,10 +19,12 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "novamterram:miombo_dambo_pool_placed"
     ],
     [
       "minecraft:amethyst_geode",
+      "novamterram:miombo_inselberg_placed",
       "novamterram:miombo_log_placed",
       "novamterram:miombo_mound_placed"
     ],
@@ -71,8 +73,10 @@
     [
       "minecraft:glow_lichen",
       "novamterram:miombo_tree_placed",
+      "novamterram:miombo_young_placed",
       "novamterram:miombo_scrub_placed",
       "novamterram:miombo_ground_placed",
+      "novamterram:miombo_dambo_placed",
       "novamterram:miombo_tall_placed",
       "novamterram:miombo_flowers_placed"
     ],

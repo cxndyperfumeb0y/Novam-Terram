@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_miombo_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:miombo_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:miombo_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_miombo_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:miombo_slab"
+    ]
+  }
+}

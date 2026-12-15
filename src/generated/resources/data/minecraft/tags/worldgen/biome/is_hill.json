@@ -23,6 +23,18 @@
     {
       "id": "novamterram:appalachian_highlands",
       "required": false
+    },
+    {
+      "id": "novamterram:moraine_hills",
+      "required": false
+    },
+    {
+      "id": "novamterram:piedmont",
+      "required": false
+    },
+    {
+      "id": "novamterram:ozark_glades",
+      "required": false
     }
   ]
 }

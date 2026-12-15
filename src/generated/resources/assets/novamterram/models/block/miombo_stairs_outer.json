@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "novamterram:block/miombo_planks",
+    "side": "novamterram:block/miombo_planks",
+    "top": "novamterram:block/miombo_planks"
+  }
+}

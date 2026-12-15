@@ -128,7 +128,7 @@ public final class NTSpecialPlacement {
 
     // ---- Foothill tiers: the lower slopes under each highland (same climate and erosion box, but lower ground) ----
     // Moraine Hills sit under the Adirondacks, Piedmont under the Appalachians, Ozark Glades under the Ozarks.
-    private static final float FOOTHILL_DEPTH = 0.15F;   // how far below the highland's own limit the foothill tier reaches
+    private static final float FOOTHILL_DEPTH = 0.10F;   // how far below the highland's own limit the foothill tier reaches
 
     // ---- Mirror Mire: strictly inside the Blue Grove box, leaving a ring of grove around it ----
     private static final float MIRE_T_MIN = -0.77F, MIRE_T_MAX = -0.58F;
@@ -263,20 +263,20 @@ public final class NTSpecialPlacement {
             return NTBiomes.OZARK_FOREST;
         }
 
-        // Foothill tiers: the same climate and erosion as the highland above, on the lower ground below its limit
+        // Foothill tiers: only the slopes of their own range. Each box is the FULL-STRENGTH core of that range's terrain boost
+        // (the ramped edges of the boost are just vanilla hills), so the lift band below the highland limit is really its flank.
         if (Config.ENABLE_MORAINE_HILLS.get() && lift >= ADIRONDACK_MIN_LIFT - FOOTHILL_DEPTH && lift < ADIRONDACK_MIN_LIFT
-                && c >= ADIRONDACK_C_MIN && e >= ADIRONDACK_E_MIN && e <= ADIRONDACK_E_MAX
-                && t >= ADIRONDACK_T_MIN && t <= ADIRONDACK_T_MAX) {
+                && c >= 0.22F && e >= -0.70F && e <= -0.20F && t >= -0.46F && t <= -0.34F) {
             return NTBiomes.MORAINE_HILLS;
         }
         if (Config.ENABLE_PIEDMONT.get() && lift >= APPALACHIAN_MIN_LIFT - FOOTHILL_DEPTH && lift < APPALACHIAN_MIN_LIFT
-                && w < OZARK_MAX_WEIRDNESS && h >= APPALACHIAN_H_MIN && c >= APPALACHIAN_C_MIN
-                && e >= APPALACHIAN_E_MIN && e <= APPALACHIAN_E_MAX && t >= APPALACHIAN_T_MIN && t <= APPALACHIAN_T_MAX) {
+                && w < OZARK_MAX_WEIRDNESS && h >= 0.17F && c >= 0.22F
+                && e >= -0.60F && e <= 0.0F && t >= -0.22F && t <= 0.10F) {
             return NTBiomes.PIEDMONT;
         }
-        if (Config.ENABLE_OZARK_GLADES.get() && h <= OZARK_H_MAX && lift >= OZARK_MIN_LIFT - FOOTHILL_DEPTH && lift < OZARK_MIN_LIFT
-                && w < OZARK_MAX_WEIRDNESS && c >= OZARK_C_MIN && e >= OZARK_E_MIN && e <= OZARK_E_MAX
-                && t >= OZARK_T_MIN && t <= OZARK_T_MAX) {
+        if (Config.ENABLE_OZARK_GLADES.get() && h <= 0.03F && lift >= OZARK_MIN_LIFT - FOOTHILL_DEPTH && lift < OZARK_MIN_LIFT
+                && w < OZARK_MAX_WEIRDNESS && c >= 0.22F && e >= -0.38F && e <= 0.02F
+                && t >= -0.12F && t <= 0.12F) {
             return NTBiomes.OZARK_GLADES;
         }
 

@@ -12,6 +12,10 @@
     "novamterram:pistachio_button",
     "novamterram:larch_button",
     "novamterram:red_spruce_button",
-    "novamterram:baobab_button"
+    "novamterram:baobab_button",
+    "novamterram:miombo_button",
+    "novamterram:weeping_willow_button",
+    "novamterram:alder_button",
+    "novamterram:rosewood_button"
   ]
 }

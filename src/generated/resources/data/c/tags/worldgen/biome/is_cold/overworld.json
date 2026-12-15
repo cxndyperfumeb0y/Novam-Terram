@@ -39,6 +39,14 @@
     {
       "id": "novamterram:blackwood_forest",
       "required": false
+    },
+    {
+      "id": "novamterram:moraine_hills",
+      "required": false
+    },
+    {
+      "id": "novamterram:alder_carr",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:willow_tree",
+  "config": {
+    "base_height": 7,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:weeping_willow_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:weeping_willow_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 4.5
+  }
+}

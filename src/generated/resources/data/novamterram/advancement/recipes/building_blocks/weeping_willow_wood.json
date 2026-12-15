@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:weeping_willow_wood"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_weeping_willow_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:weeping_willow_log"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_weeping_willow_log"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:weeping_willow_wood"
+    ]
+  }
+}

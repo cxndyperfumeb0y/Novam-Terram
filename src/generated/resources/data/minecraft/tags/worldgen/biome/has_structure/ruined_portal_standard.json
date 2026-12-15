@@ -2,6 +2,34 @@
   "values": [
     "#minecraft:is_overworld",
     {
+      "id": "novamterram:moraine_hills",
+      "required": false
+    },
+    {
+      "id": "novamterram:piedmont",
+      "required": false
+    },
+    {
+      "id": "novamterram:ozark_glades",
+      "required": false
+    },
+    {
+      "id": "novamterram:parkland",
+      "required": false
+    },
+    {
+      "id": "novamterram:monsoon_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:willow_bottomland",
+      "required": false
+    },
+    {
+      "id": "novamterram:alder_carr",
+      "required": false
+    },
+    {
       "id": "novamterram:blackwood_forest",
       "required": false
     },

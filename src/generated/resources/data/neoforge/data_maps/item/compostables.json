@@ -3,6 +3,12 @@
     "novamterram:agave": {
       "chance": 0.5
     },
+    "novamterram:alder_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:alder_sapling": {
+      "chance": 0.3
+    },
     "novamterram:almond": {
       "chance": 0.3
     },
@@ -67,6 +73,9 @@
       "chance": 0.3
     },
     "novamterram:blueberry_bush": {
+      "chance": 0.5
+    },
+    "novamterram:bluestem": {
       "chance": 0.5
     },
     "novamterram:bracken": {
@@ -207,6 +216,12 @@
     "novamterram:maple_sapling": {
       "chance": 0.3
     },
+    "novamterram:miombo_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:miombo_sapling": {
+      "chance": 0.3
+    },
     "novamterram:myrtle_berry": {
       "chance": 0.3
     },
@@ -262,6 +277,9 @@
       "chance": 0.5
     },
     "novamterram:porcini": {
+      "chance": 0.65
+    },
+    "novamterram:prairie_clover": {
       "chance": 0.65
     },
     "novamterram:prickly_pear": {
@@ -321,6 +339,12 @@
     "novamterram:rosemary": {
       "chance": 0.5
     },
+    "novamterram:rosewood_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:rosewood_sapling": {
+      "chance": 0.3
+    },
     "novamterram:saffron_crocus": {
       "chance": 0.65
     },
@@ -370,6 +394,12 @@
       "chance": 0.3
     },
     "novamterram:violet_paulownia_sapling": {
+      "chance": 0.3
+    },
+    "novamterram:weeping_willow_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:weeping_willow_sapling": {
       "chance": 0.3
     },
     "novamterram:white_myrtle_leaves": {

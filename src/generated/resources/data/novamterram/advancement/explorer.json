@@ -33,6 +33,22 @@
       },
       "trigger": "minecraft:location"
     },
+    "alder_carr": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:alder_carr"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "amber_sands": {
       "conditions": {
         "player": [
@@ -193,6 +209,22 @@
       },
       "trigger": "minecraft:location"
     },
+    "coastal_dunes": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:coastal_dunes"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "cypress_fen": {
       "conditions": {
         "player": [
@@ -305,6 +337,38 @@
       },
       "trigger": "minecraft:location"
     },
+    "monsoon_forest": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:monsoon_forest"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "moraine_hills": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:moraine_hills"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "myrtle_fields": {
       "conditions": {
         "player": [
@@ -330,6 +394,54 @@
             "predicate": {
               "location": {
                 "biomes": "novamterram:ozark_forest"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "ozark_glades": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:ozark_glades"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "parkland": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:parkland"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "piedmont": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:piedmont"
               }
             }
           }
@@ -417,6 +529,22 @@
       },
       "trigger": "minecraft:location"
     },
+    "seagrass_shelf": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:seagrass_shelf"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "silverbirch_taiga": {
       "conditions": {
         "player": [
@@ -442,6 +570,38 @@
             "predicate": {
               "location": {
                 "biomes": "novamterram:thaw_meadows"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "tidal_flats": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:tidal_flats"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "willow_bottomland": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "novamterram:willow_bottomland"
               }
             }
           }
@@ -547,6 +707,36 @@
     ],
     [
       "blackwood_forest"
+    ],
+    [
+      "monsoon_forest"
+    ],
+    [
+      "moraine_hills"
+    ],
+    [
+      "piedmont"
+    ],
+    [
+      "ozark_glades"
+    ],
+    [
+      "coastal_dunes"
+    ],
+    [
+      "tidal_flats"
+    ],
+    [
+      "willow_bottomland"
+    ],
+    [
+      "alder_carr"
+    ],
+    [
+      "parkland"
+    ],
+    [
+      "seagrass_shelf"
     ]
   ],
   "rewards": {

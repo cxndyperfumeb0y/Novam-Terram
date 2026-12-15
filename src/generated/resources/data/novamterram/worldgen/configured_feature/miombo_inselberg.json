@@ -1,0 +1,41 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:granite"
+          },
+          "weight": 70
+        },
+        {
+          "data": {
+            "Name": "minecraft:polished_granite"
+          },
+          "weight": 10
+        },
+        {
+          "data": {
+            "Name": "minecraft:stone"
+          },
+          "weight": 12
+        },
+        {
+          "data": {
+            "Name": "minecraft:coarse_dirt"
+          },
+          "weight": 8
+        }
+      ]
+    },
+    "foundation": 3,
+    "lean": 1,
+    "max_height": 12,
+    "min_height": 5,
+    "radius_ratio": 0.34,
+    "satellites": 4,
+    "taper": 0.3
+  }
+}

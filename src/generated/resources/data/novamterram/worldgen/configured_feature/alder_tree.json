@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:alder_tree",
+  "config": {
+    "base_height": 10,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:alder_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:alder_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 3.4
+  }
+}

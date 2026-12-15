@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/rosewood_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/rosewood_planks"
+    },
+    "type=top": {
+      "model": "novamterram:block/rosewood_slab_top"
+    }
+  }
+}

@@ -1,13 +1,17 @@
 {
-  "feature": "novamterram:savanna_scrub",
+  "feature": "novamterram:miombo_thicket",
   "placement": [
     {
       "type": "novamterram:placement_filter",
       "group": "trees"
     },
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 3
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 3,
+        "min_inclusive": 2
+      }
     },
     {
       "type": "minecraft:in_square"

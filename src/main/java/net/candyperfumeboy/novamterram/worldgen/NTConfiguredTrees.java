@@ -445,6 +445,13 @@ final class NTConfiguredTrees {
         // Miombo woodland: broad flat-crowned trees of miombo wood; Prairie Scrub: low oak thickets
         register(context, MIOMBO_TREE_KEY, NTFeatures.MIOMBO_TREE.get(),
                 hand(NTBlocks.MIOMBO.log.get(), NTBlocks.MIOMBO.leaves.get(), 7, 4.0F, 0F));
+        // The wet-lowland and monsoon trees: each its own wood, its own single leaf
+        register(context, WILLOW_TREE_KEY, NTFeatures.WILLOW_TREE.get(),
+                hand(NTBlocks.WILLOW.log.get(), NTBlocks.WILLOW.leaves.get(), 7, 4.5F, 0F));
+        register(context, ALDER_TREE_KEY, NTFeatures.ALDER_TREE.get(),
+                hand(NTBlocks.ALDER.log.get(), NTBlocks.ALDER.leaves.get(), 10, 3.4F, 0F));
+        register(context, ROSEWOOD_TREE_KEY, NTFeatures.ROSEWOOD_TREE.get(),
+                hand(NTBlocks.ROSEWOOD.log.get(), NTBlocks.ROSEWOOD.leaves.get(), 14, 4.2F, 0F));
         // Prairie shrubs: low oak thickets whose ordinary leaves take the prairie's own bright foliage colour (no olive, that is Matorral)
         register(context, PRAIRIE_SHRUB_KEY, Feature.TREE, shrub(Blocks.OAK_LOG, Blocks.OAK_LEAVES));
         register(context, OLIVE_TREE_KEY, NTFeatures.OLIVE_TREE.get(),

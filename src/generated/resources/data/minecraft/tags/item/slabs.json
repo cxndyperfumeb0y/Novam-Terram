@@ -91,6 +91,10 @@
     "novamterram:pistachio_slab",
     "novamterram:larch_slab",
     "novamterram:red_spruce_slab",
-    "novamterram:baobab_slab"
+    "novamterram:baobab_slab",
+    "novamterram:miombo_slab",
+    "novamterram:weeping_willow_slab",
+    "novamterram:alder_slab",
+    "novamterram:rosewood_slab"
   ]
 }

@@ -10,9 +10,15 @@
             "entries": [
               {
                 "data": {
-                  "Name": "novamterram:sagebrush"
+                  "Name": "novamterram:purple_coneflower"
                 },
-                "weight": 9
+                "weight": 8
+              },
+              {
+                "data": {
+                  "Name": "novamterram:prairie_clover"
+                },
+                "weight": 7
               },
               {
                 "data": {
@@ -22,7 +28,7 @@
               },
               {
                 "data": {
-                  "Name": "novamterram:yucca"
+                  "Name": "novamterram:sagebrush"
                 },
                 "weight": 3
               },
@@ -30,7 +36,7 @@
                 "data": {
                   "Name": "minecraft:dandelion"
                 },
-                "weight": 2
+                "weight": 3
               }
             ]
           }

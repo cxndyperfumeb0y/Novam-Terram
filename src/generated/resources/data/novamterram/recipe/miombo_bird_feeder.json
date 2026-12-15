@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "novamterram:miombo_planks"
+    },
+    "S": {
+      "item": "novamterram:miombo_slab"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "P P",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:miombo_bird_feeder"
+  }
+}

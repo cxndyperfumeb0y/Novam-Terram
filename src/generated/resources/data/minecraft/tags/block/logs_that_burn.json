@@ -51,6 +51,22 @@
     "novamterram:baobab_log",
     "novamterram:baobab_wood",
     "novamterram:stripped_baobab_log",
-    "novamterram:stripped_baobab_wood"
+    "novamterram:stripped_baobab_wood",
+    "novamterram:miombo_log",
+    "novamterram:miombo_wood",
+    "novamterram:stripped_miombo_log",
+    "novamterram:stripped_miombo_wood",
+    "novamterram:weeping_willow_log",
+    "novamterram:weeping_willow_wood",
+    "novamterram:stripped_weeping_willow_log",
+    "novamterram:stripped_weeping_willow_wood",
+    "novamterram:alder_log",
+    "novamterram:alder_wood",
+    "novamterram:stripped_alder_log",
+    "novamterram:stripped_alder_wood",
+    "novamterram:rosewood_log",
+    "novamterram:rosewood_wood",
+    "novamterram:stripped_rosewood_log",
+    "novamterram:stripped_rosewood_wood"
   ]
 }

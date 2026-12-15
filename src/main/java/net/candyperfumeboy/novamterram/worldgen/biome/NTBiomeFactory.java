@@ -389,7 +389,6 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.BLUE_BOULDER_FIELD_PLACED,
                 NTPlacedFeatures.BLUE_MUSHROOM_PLACED,
                 NTPlacedFeatures.MEGA_BLUE_SPRUCE_PLACED_KEY,
-                NTPlacedFeatures.SILVER_ASPEN_PLACED_KEY,
                 NTPlacedFeatures.BLUE_GROVE_GRASS_PLACED,
                 NTPlacedFeatures.BLUE_GROVE_FLOWER_PATCH_PLACED,
                 NTPlacedFeatures.BLUE_GROVE_MEADOW_PLACED,
@@ -401,7 +400,7 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.OXEYE_DAISY_PLACED);
         add(gen, Decoration.TOP_LAYER_MODIFICATION, NTPlacedFeatures.BLUE_GROVE_SNOW_PLACED_KEY, NTPlacedFeatures.BLUE_SNOW_BOUGHS_PLACED);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.BLUE_ERRATIC_PLACED, NTPlacedFeatures.BLUE_MOSSY_ROCK_PLACED);
-        add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.FALLEN_ASPEN_LOG_PLACED, NTPlacedFeatures.FALLEN_BLUE_LOG_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.FALLEN_BLUE_LOG_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
         spawn(spawns, MobCategory.MONSTER, EntityType.STRAY, 20, 2, 3);
@@ -557,7 +556,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.DONKEY, 4, 1, 2);
 
         return biome(climate(false, 0.8f, 0.2f),
-                colors(0x4FA0C8, 0x123F55, 0xF2DDB0, 0x8FB4F2, 0xA4AE62, 0x8DA352),
+                colors(0x4FA0C8, 0x123F55, 0xF2DDB0, 0x8FB4F2, 0x98B458, 0x7FA64B),
                 spawns, gen);
     }
 
@@ -915,7 +914,6 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.ADIRONDACK_KRUMMHOLZ_PLACED,
                 NTPlacedFeatures.ADIRONDACK_PINE_PLACED,
                 NTPlacedFeatures.ADIRONDACK_BIRCH_PLACED,
-                NTPlacedFeatures.ADIRONDACK_ASPEN_PLACED,
                 NTPlacedFeatures.ADIRONDACK_LOG_PLACED,
                 NTPlacedFeatures.ADIRONDACK_GRASS_PLACED,
                 NTPlacedFeatures.ADIRONDACK_FERN_PLACED,
@@ -1142,8 +1140,12 @@ public class NTBiomeFactory {
 
         add(gen, Decoration.LAKES, NTTransitional.MONSOON_POOL_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTTransitional.MONSOON_TEAK_PLACED,
+                NTTransitional.MONSOON_ROSEWOOD_PLACED,
                 NTTransitional.MONSOON_SHRUB_PLACED,
+                NTTransitional.MONSOON_LOG_PLACED,
+                NTTransitional.MONSOON_MUD_PLACED,
+                NTTransitional.MONSOON_LILY_PLACED,
+                NTTransitional.MONSOON_ORCHID_PLACED,
                 NTTransitional.MONSOON_BAMBOO_PLACED,
                 NTTransitional.MONSOON_GROUND_PLACED,
                 NTTransitional.MONSOON_FERN_PLACED,
@@ -1283,6 +1285,7 @@ public class NTBiomeFactory {
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.BOTTOM_WILLOW_TREE_PLACED,
                 NTTransitional.BOTTOM_OAK_PLACED,
                 NTTransitional.BOTTOM_BIRCH_PLACED,
                 NTTransitional.BOTTOM_WILLOW_PLACED,
@@ -1307,6 +1310,7 @@ public class NTBiomeFactory {
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.CARR_ALDER_PLACED,
                 NTTransitional.CARR_SPRUCE_PLACED,
                 NTTransitional.CARR_BIRCH_PLACED,
                 NTTransitional.CARR_WILLOW_PLACED,
@@ -1330,18 +1334,24 @@ public class NTBiomeFactory {
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.PARK_POND_PLACED,
+                NTTransitional.PARK_LILY_PLACED,
                 NTTransitional.PARK_OAK_PLACED,
+                NTTransitional.PARK_COPSE_PLACED,
                 NTTransitional.PARK_BIRCH_PLACED,
                 NTTransitional.PARK_GRASS_PLACED,
+                NTTransitional.PARK_BED_PLACED,
+                NTTransitional.PARK_GARDEN_PLACED,
                 NTTransitional.PARK_FLOWERS_PLACED,
                 NTTransitional.PARK_BERRY_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 6, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.SHEEP, 10, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
 
         return biome(climate(true, 0.7f, 0.5f),
-                colors(0x3FA0D8, 0x0F4468, 0xD0DDD0, 0x84B4F0, 0x8CC050, 0x6AA83C),
+                colors(0x3FA0D8, 0x0F4468, 0xD0DDD0, 0x84B4F0, 0x7BD14A, 0x5CBA38),   // a vivid, manicured green
                 spawns, gen);
     }
 

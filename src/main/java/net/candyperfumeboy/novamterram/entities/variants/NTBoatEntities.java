@@ -101,6 +101,20 @@ public class NTBoatEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<NTChestBoatEntity>> MIOMBO_CHEST_BOAT =
             registerChestBoat("miombo_chest_boat");
 
+    // --- WILLOW / ALDER / ROSEWOOD ---
+    public static final DeferredHolder<EntityType<?>, EntityType<NTBoatEntity>> WILLOW_BOAT =
+            registerBoat("weeping_willow_boat");
+    public static final DeferredHolder<EntityType<?>, EntityType<NTChestBoatEntity>> WILLOW_CHEST_BOAT =
+            registerChestBoat("weeping_willow_chest_boat");
+    public static final DeferredHolder<EntityType<?>, EntityType<NTBoatEntity>> ALDER_BOAT =
+            registerBoat("alder_boat");
+    public static final DeferredHolder<EntityType<?>, EntityType<NTChestBoatEntity>> ALDER_CHEST_BOAT =
+            registerChestBoat("alder_chest_boat");
+    public static final DeferredHolder<EntityType<?>, EntityType<NTBoatEntity>> ROSEWOOD_BOAT =
+            registerBoat("rosewood_boat");
+    public static final DeferredHolder<EntityType<?>, EntityType<NTChestBoatEntity>> ROSEWOOD_CHEST_BOAT =
+            registerChestBoat("rosewood_chest_boat");
+
     // ==========================================
     // THE HELPER FOR NTITEMS
     // ==========================================
@@ -121,6 +135,9 @@ public class NTBoatEntities {
             case "red_spruce" -> isChestBoat ? RED_SPRUCE_CHEST_BOAT : RED_SPRUCE_BOAT;
             case "baobab" -> isChestBoat ? BAOBAB_CHEST_BOAT : BAOBAB_BOAT;
             case "miombo" -> isChestBoat ? MIOMBO_CHEST_BOAT : MIOMBO_BOAT;
+            case "weeping_willow" -> isChestBoat ? WILLOW_CHEST_BOAT : WILLOW_BOAT;
+            case "alder" -> isChestBoat ? ALDER_CHEST_BOAT : ALDER_BOAT;
+            case "rosewood" -> isChestBoat ? ROSEWOOD_CHEST_BOAT : ROSEWOOD_BOAT;
 
             default -> throw new IllegalArgumentException("No boat entity registered for wood type: " + name);
         };

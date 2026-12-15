@@ -126,12 +126,17 @@ public class NTOverworldRegion extends Region {
                 .weirdness(0.4F, 1.0F);
         // All the wet jungle country is rainforest, on both sides of its rivers (rivers are widened by
         // rainforest_river_boost.json). Only the drier fringe stays vanilla jungle.
+        // Rainforest is the LOWLAND jungle (erosion -0.2 and up): wet, flat and partly flooded (lowland_adjust.json caps and
+        // dips that ground). The hilly jungle (low erosion) stays vanilla jungle.
         slots.give(NTBiomes.RAINFOREST, Config.ENABLE_RAINFOREST::get, Biomes.JUNGLE)
-                .humidity(0.3F, 1.0F);
+                .humidity(0.3F, 1.0F)
+                .erosion(-0.2F, 1.0F);
         slots.give(NTBiomes.RAINFOREST, Config.ENABLE_RAINFOREST::get, Biomes.BAMBOO_JUNGLE)
                 .humidity(0.3F, 1.0F)
+                .erosion(-0.2F, 1.0F)
                 .weirdness(-1.0F, 0.0F);
         slots.give(NTBiomes.RAINFOREST, Config.ENABLE_RAINFOREST::get, Biomes.BAMBOO_JUNGLE)
+                .erosion(-0.2F, 1.0F)
                 .weirdness(0.4F, 1.0F);
         slots.give(NTBiomes.HEATH, Config.ENABLE_HEATH::get, Biomes.WINDSWEPT_FOREST, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_HILLS)
                 .weirdness(-1.0F, 0.0F);

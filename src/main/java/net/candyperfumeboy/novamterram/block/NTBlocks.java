@@ -353,8 +353,20 @@ public class NTBlocks {
     public static final NTWoodSet MIOMBO = new NTWoodSet("miombo", NTWoodTypes.MIOMBO_SET, NTWoodTypes.MIOMBO,
             NTTreeGrowers.MIOMBO, Blocks.ACACIA_LOG, Blocks.ACACIA_PLANKS, null);
 
+    /** Willow: the pale, soft, yellow-grey timber of the river bottoms, with its own silvery-green leaves. */
+    public static final NTWoodSet WILLOW = new NTWoodSet("weeping_willow", NTWoodTypes.WILLOW_SET, NTWoodTypes.WILLOW,
+            NTTreeGrowers.WILLOW, Blocks.OAK_LOG, Blocks.OAK_PLANKS, null);
+
+    /** Alder: the pinkish timber of the carr, with a dark grey bark and deep blue-green leaves. */
+    public static final NTWoodSet ALDER = new NTWoodSet("alder", NTWoodTypes.ALDER_SET, NTWoodTypes.ALDER,
+            NTTreeGrowers.ALDER, Blocks.BIRCH_LOG, Blocks.BIRCH_PLANKS, null);
+
+    /** Rosewood: the dark red-purple timber of the monsoon forest. */
+    public static final NTWoodSet ROSEWOOD = new NTWoodSet("rosewood", NTWoodTypes.ROSEWOOD_SET, NTWoodTypes.ROSEWOOD,
+            NTTreeGrowers.ROSEWOOD, Blocks.DARK_OAK_LOG, Blocks.DARK_OAK_PLANKS, null);
+
     /** Loop over this to do something for every wood (models, tags, recipes, creative tab...). */
-    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB, MIOMBO);
+    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB, MIOMBO, WILLOW, ALDER, ROSEWOOD);
 
     /** Vanilla woods that get a bird feeder (the mod's own woods are added from WOOD_SETS). */
     public static final List<String> VANILLA_FEEDER_WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia",
