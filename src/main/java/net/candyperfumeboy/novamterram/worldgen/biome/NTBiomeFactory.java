@@ -2,6 +2,7 @@ package net.candyperfumeboy.novamterram.worldgen.biome;
 
 import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
+import net.candyperfumeboy.novamterram.worldgen.NTTransitional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.particles.ParticleTypes;
@@ -61,6 +62,17 @@ public class NTBiomeFactory {
         context.register(NTBiomes.SILVERBIRCH_TAIGA,     createSilverbirchTaiga(features, carvers));
         context.register(NTBiomes.LARCH_MUSKEG,          createLarchMuskeg(features, carvers));
         context.register(NTBiomes.BLACKWOOD_FOREST,      createBlackwoodForest(features, carvers));
+
+        context.register(NTBiomes.MONSOON_FOREST,        createMonsoonForest(features, carvers));
+        context.register(NTBiomes.MORAINE_HILLS,         createMoraineHills(features, carvers));
+        context.register(NTBiomes.PIEDMONT,              createPiedmont(features, carvers));
+        context.register(NTBiomes.OZARK_GLADES,          createOzarkGlades(features, carvers));
+        context.register(NTBiomes.COASTAL_DUNES,         createCoastalDunes(features, carvers));
+        context.register(NTBiomes.TIDAL_FLATS,           createTidalFlats(features, carvers));
+        context.register(NTBiomes.WILLOW_BOTTOMLAND,     createWillowBottomland(features, carvers));
+        context.register(NTBiomes.ALDER_CARR,            createAlderCarr(features, carvers));
+        context.register(NTBiomes.PARKLAND,              createParkland(features, carvers));
+        context.register(NTBiomes.SEAGRASS_SHELF,        createSeagrassShelf(features, carvers));
     }
 
     // -------------------------------------------------------------------------
@@ -561,8 +573,10 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.SAHEL_BAOBAB_PLACED,
                 NTPlacedFeatures.SAHEL_UMBRELLA_PLACED,
                 NTPlacedFeatures.SAHEL_SCRUB_PLACED,
+                NTTransitional.SAHEL_SHRUB_PLACED,
                 NTPlacedFeatures.SAHEL_GRASS_PLACED,
-                NTPlacedFeatures.SAHEL_TALL_PLACED);
+                NTPlacedFeatures.SAHEL_TALL_PLACED,
+                NTTransitional.SAHEL_FLOWERS_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, EntityType.CAMEL, 8, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.ARMADILLO, 8, 2, 3);
@@ -575,16 +589,19 @@ public class NTBiomeFactory {
                 spawns, gen);
     }
 
-    /** Prairie Scrub: the dry fringe of the plains. Short and tall grass, sagebrush, blanket flowers and yucca, sandstone buttes and a few low sage bushes. */
+    /** Prairie Scrub: the dry fringe of the plains. Bright tallgrass and bluestem, coneflowers and prairie clover, low oak thickets, a lone broad oak, potholes and sandstone buttes. */
     private static Biome createPrairieScrub(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
+        add(gen, Decoration.LAKES, NTTransitional.PRAIRIE_POTHOLE_PLACED);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.PRAIRIE_BUTTE_PLACED, NTPlacedFeatures.PRAIRIE_BOULDER_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.PRAIRIE_OAK_PLACED,
                 NTPlacedFeatures.PRAIRIE_SHRUB_PLACED,
                 NTPlacedFeatures.PRAIRIE_GRASS_PLACED,
+                NTTransitional.PRAIRIE_TALL_PLACED,
                 NTPlacedFeatures.PRAIRIE_FLOWERS_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 8, 2, 4);
@@ -594,21 +611,26 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 5, 1, 3);
 
         return biome(climate(true, 0.8f, 0.2f),
-                colors(0x3F7FD8, 0x0F2F66, 0xD8DCB8, 0x8EB7F5, 0xA6B865, 0x93A85A),
+                colors(0x3F7FD8, 0x0F2F66, 0xD8DCB8, 0x8EB7F5, 0x9BC24B, 0x6FA83F),
                 spawns, gen);
     }
 
-    /** Miombo Woodland: open woodland of broad flat-crowned trees with copper new leaves, dry grass and fern ground, torch lilies and proteas in the clearings. */
+    /** Miombo Woodland: a dense, closed-canopy woodland of broad flat-crowned miombo trees, with granite inselbergs, termite mounds and grassy dambos. */
     private static Biome createMiomboWoodland(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
-        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.MIOMBO_LOG_PLACED, NTPlacedFeatures.MIOMBO_MOUND_PLACED);
+        // Granite inselbergs and termite mounds stand out of the woodland; dambos (grassy, damp hollows) open up in it
+        add(gen, Decoration.LAKES, NTTransitional.MIOMBO_DAMBO_POOL_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTTransitional.MIOMBO_INSELBERG_PLACED,
+                NTPlacedFeatures.MIOMBO_LOG_PLACED, NTPlacedFeatures.MIOMBO_MOUND_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.MIOMBO_TREE_PLACED,
+                NTTransitional.MIOMBO_YOUNG_PLACED,
                 NTPlacedFeatures.MIOMBO_SCRUB_PLACED,
                 NTPlacedFeatures.MIOMBO_GROUND_PLACED,
+                NTTransitional.MIOMBO_DAMBO_PLACED,
                 NTPlacedFeatures.MIOMBO_TALL_PLACED,
                 NTPlacedFeatures.MIOMBO_FLOWERS_PLACED);
 
@@ -618,7 +640,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 4);
 
         return biome(climate(true, 0.95f, 0.4f),
-                colors(0x3E9EB5, 0x16465A, 0xDCCFA0, 0x9FC0F0, 0x9FB352, 0x7E9E40),
+                colors(0x3E9EB5, 0x16465A, 0xDCCFA0, 0x9FC0F0, 0xA3B84A, 0x86A03C),
                 spawns, gen);
     }
 
@@ -1105,6 +1127,252 @@ public class NTBiomeFactory {
         return biome(climate(true, 0.25f, 0.85f),
                 colors(0x2F5A6B, 0x0F2A33, 0x9AA8A0, 0x7C97AE, 0x4F6B3A, 0x3F5A32)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_GROVE)),
+                spawns, gen);
+    }
+
+    // -------------------------------------------------------------------------
+    // TRANSITIONAL BIOMES (update 16)
+    // -------------------------------------------------------------------------
+
+    /** Monsoon Forest: the hot, wet end of the climate map, where vanilla only has desert. Teak and bamboo, ferns, muddy wallows. */
+    private static Biome createMonsoonForest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        add(gen, Decoration.LAKES, NTTransitional.MONSOON_POOL_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.MONSOON_TEAK_PLACED,
+                NTTransitional.MONSOON_SHRUB_PLACED,
+                NTTransitional.MONSOON_BAMBOO_PLACED,
+                NTTransitional.MONSOON_GROUND_PLACED,
+                NTTransitional.MONSOON_FERN_PLACED,
+                NTTransitional.MONSOON_FLOWERS_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 6, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 4, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 8, 2, 4);
+
+        return biome(climate(true, 1.2f, 0.85f),
+                colors(0x2FB8A6, 0x145A52, 0xA8CBB0, 0x7CB7F5, 0x6FB82E, 0x4E9E2A),
+                spawns, gen);
+    }
+
+    /** Moraine Hills: the glacial foothills below the Adirondack Highlands. Spruce, birch and aspen among erratics and blueberry heath. */
+    private static Biome createMoraineHills(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTTransitional.MORAINE_ERRATIC_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.MORAINE_SPRUCE_PLACED,
+                NTTransitional.MORAINE_BIRCH_PLACED,
+                NTTransitional.MORAINE_ASPEN_PLACED,
+                NTTransitional.MORAINE_GRASS_PLACED,
+                NTTransitional.MORAINE_BERRY_PLACED,
+                NTTransitional.MORAINE_BUNCHBERRY_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 8, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 6, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
+
+        return biome(climate(true, 0.25f, 0.65f),
+                colors(0x3E7CA6, 0x0F3047, 0xC4D6E2, 0x8FB4DA, 0x78A262, 0x5E8E4F)
+                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST)),
+                spawns, gen);
+    }
+
+    /** Piedmont: the rolling oak, hickory and maple foothills below the Appalachian Highlands. */
+    private static Biome createPiedmont(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.PIEDMONT_OAK_PLACED,
+                NTTransitional.PIEDMONT_HICKORY_PLACED,
+                NTTransitional.PIEDMONT_MAPLE_PLACED,
+                NTTransitional.PIEDMONT_BIRCH_PLACED,
+                NTTransitional.PIEDMONT_LOG_PLACED,
+                NTTransitional.PIEDMONT_GRASS_PLACED,
+                NTTransitional.PIEDMONT_FERN_PLACED,
+                NTTransitional.PIEDMONT_FLOWERS_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 12, 1, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 10, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
+
+        return biome(climate(true, 0.6f, 0.75f),
+                colors(0x3C8FB0, 0x12384A, 0xC3D0D6, 0x86AEDC, 0x6FA24C, 0x5A9440)
+                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST)),
+                spawns, gen);
+    }
+
+    /** Ozark Glades: the open, stony, drier foothills of the Ozarks: red cedars and post oaks over prairie wildflowers. */
+    private static Biome createOzarkGlades(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.GLADE_CEDAR_PLACED,
+                NTTransitional.GLADE_OAK_PLACED,
+                NTTransitional.GLADE_STUMP_PLACED,
+                NTTransitional.GLADE_GRASS_PLACED,
+                NTTransitional.GLADE_FLOWERS_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 12, 1, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 10, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 10, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
+
+        return biome(climate(true, 0.65f, 0.4f),
+                colors(0x2F9FC4, 0x0F3D52, 0xCFDBE3, 0x7FB0E8, 0x86AC55, 0x6E9A48)
+                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST)),
+                spawns, gen);
+    }
+
+    /** Coastal Dunes: the warm beach. Sand mounds, dead scrub, grassy crests, driftwood and cane by the water. */
+    private static Biome createCoastalDunes(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
+        BiomeDefaultFeatures.commonSpawns(spawns);
+
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTTransitional.DUNE_MOUND_PLACED, NTTransitional.DUNE_DRIFTWOOD_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.DUNE_SCRUB_PLACED,
+                NTTransitional.DUNE_GRASS_PLACED,
+                NTTransitional.DUNE_CANE_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, EntityType.TURTLE, 5, 2, 5);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 4, 1, 3);
+
+        return biome(climate(true, 0.9f, 0.3f),
+                colors(0x43D5EE, 0x045F6E, 0xE8DDB0, 0x8FC0F5, 0xB4B860, 0x9FA650),
+                spawns, gen);
+    }
+
+    /** Tidal Flats: the temperate, muddy shore. Mud and clay flats, shallow pools, cattails and driftwood. */
+    private static Biome createTidalFlats(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
+        BiomeDefaultFeatures.commonSpawns(spawns);
+
+        add(gen, Decoration.LAKES, NTTransitional.FLATS_POOL_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTTransitional.FLATS_DRIFTWOOD_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.FLATS_REEDS_PLACED,
+                NTTransitional.FLATS_GRASS_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, EntityType.TURTLE, 5, 2, 5);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 8, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 1, 3);
+
+        return biome(climate(true, 0.6f, 0.7f),
+                colors(0x4A9FA8, 0x1A4A52, 0xBFC8C2, 0x84B4E8, 0x8CAA5A, 0x6C9448),
+                spawns, gen);
+    }
+
+    /** Willow Bottomland: the lush floodplain along temperate rivers. Oaks, birches, willows, reeds and damp meadow. */
+    private static Biome createWillowBottomland(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.BOTTOM_OAK_PLACED,
+                NTTransitional.BOTTOM_BIRCH_PLACED,
+                NTTransitional.BOTTOM_WILLOW_PLACED,
+                NTTransitional.BOTTOM_REEDS_PLACED,
+                NTTransitional.BOTTOM_GROUND_PLACED,
+                NTTransitional.BOTTOM_FLOWERS_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 6, 2, 4);
+        spawn(spawns, MobCategory.WATER_CREATURE, EntityType.SQUID, 4, 1, 2);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.SALMON, 10, 1, 3);
+
+        return biome(climate(true, 0.65f, 0.8f),
+                colors(0x3E9CB8, 0x14424F, 0xC9D8D0, 0x86B4E8, 0x7BAA48, 0x5E9540),
+                spawns, gen);
+    }
+
+    /** Alder Carr: wet, mossy woodland along cold rivers. Spruce, birch and willow thickets over ferns, berries and reeds. */
+    private static Biome createAlderCarr(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.CARR_SPRUCE_PLACED,
+                NTTransitional.CARR_BIRCH_PLACED,
+                NTTransitional.CARR_WILLOW_PLACED,
+                NTTransitional.CARR_REEDS_PLACED,
+                NTTransitional.CARR_GROUND_PLACED,
+                NTTransitional.CARR_BERRY_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.SALMON, 12, 1, 3);
+
+        return biome(climate(true, 0.2f, 0.7f),
+                colors(0x3A82A8, 0x0F3248, 0xC0D0DA, 0x8FB4DA, 0x72A064, 0x5C8C58),
+                spawns, gen);
+    }
+
+    /** Parkland: the open, tree-dotted ground between plains and forest. Broad oaks, a few birches, meadow flowers. */
+    private static Biome createParkland(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.PARK_OAK_PLACED,
+                NTTransitional.PARK_BIRCH_PLACED,
+                NTTransitional.PARK_GRASS_PLACED,
+                NTTransitional.PARK_FLOWERS_PLACED,
+                NTTransitional.PARK_BERRY_PLACED);
+
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 6, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
+
+        return biome(climate(true, 0.7f, 0.5f),
+                colors(0x3FA0D8, 0x0F4468, 0xD0DDD0, 0x84B4F0, 0x8CC050, 0x6AA83C),
+                spawns, gen);
+    }
+
+    /** Seagrass Shelf: the shallow sea near the coast: seagrass meadows, kelp and sea pickles over sand. */
+    private static Biome createSeagrassShelf(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = new BiomeGenerationSettings.Builder(features, carvers);
+        BiomeDefaultFeatures.addOceanCarvers(gen);
+        BiomeDefaultFeatures.addDefaultCrystalFormations(gen);
+        BiomeDefaultFeatures.addDefaultMonsterRoom(gen);
+        BiomeDefaultFeatures.addDefaultUndergroundVariety(gen);
+        BiomeDefaultFeatures.addDefaultOres(gen);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
+        BiomeDefaultFeatures.addDefaultSprings(gen);
+        BiomeDefaultFeatures.addSurfaceFreezing(gen);
+        MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
+        BiomeDefaultFeatures.commonSpawns(spawns);
+
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.SHELF_SEAGRASS_PLACED,
+                NTTransitional.SHELF_TALL_SEAGRASS_PLACED,
+                NTTransitional.SHELF_KELP_PLACED,
+                NTTransitional.SHELF_PICKLE_PLACED);
+
+        spawn(spawns, MobCategory.WATER_CREATURE, EntityType.SQUID, 4, 1, 3);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.COD, 20, 3, 6);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.SALMON, 8, 1, 3);
+        spawn(spawns, MobCategory.WATER_CREATURE, EntityType.DOLPHIN, 3, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.TURTLE, 4, 2, 4);
+
+        return biome(climate(true, 0.7f, 0.5f),
+                colors(0x45B8D0, 0x1B6A80, 0xC0D8F0, 0x7EB6F5, 0x79C05A, 0x71A74D),
                 spawns, gen);
     }
 }

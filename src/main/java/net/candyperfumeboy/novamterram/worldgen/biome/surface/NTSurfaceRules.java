@@ -355,6 +355,12 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.LARCH_MUSKEG, larchMuskeg()),
                 forBiome(NTBiomes.BLACKWOOD_FOREST, blackwoodForest()),
 
+                forBiome(NTBiomes.COASTAL_DUNES, coastalDunes()),
+                forBiome(NTBiomes.TIDAL_FLATS, tidalFlats()),
+                forBiome(NTBiomes.SEAGRASS_SHELF, seagrassShelf()),
+                forBiome(NTBiomes.WILLOW_BOTTOMLAND, willowBottomland()),
+                forBiome(NTBiomes.ALDER_CARR, alderCarr()),
+                forBiome(NTBiomes.MONSOON_FOREST, monsoonForest()),
                 forBiome(NTBiomes.SAHEL, sahel()),
                 forBiome(NTBiomes.PRAIRIE_SCRUB, prairieScrub()),
                 forBiome(NTBiomes.MIOMBO_WOODLAND, miombo()),
@@ -515,6 +521,56 @@ public class NTSurfaceRules {
                 when(noise(Noises.GRAVEL, 0.62), GRAVEL),                    // desert pavement
                 when(noise(Noises.PATCH, 0.5), RED_SAND),                    // red drifts
                 SAND), SANDSTONE);
+    }
+
+    // ---- Coastal Dunes: sand and sandstone, with grassy crests ----
+    private static RuleSource coastalDunes() {
+        return surface(sequence(
+                when(SurfaceRules.waterBlockCheck(0, 0), when(noise(Noises.PATCH, 0.4), GRASS)),   // grassy crests above the water
+                SAND), SANDSTONE);
+    }
+
+    // ---- Tidal Flats: mud and clay flats with sand between ----
+    private static RuleSource tidalFlats() {
+        return surface(sequence(
+                when(noise(Noises.SWAMP, -0.1), MUD),
+                when(noise(Noises.PATCH, 0.3), CLAY),
+                SAND), DIRT);
+    }
+
+    // ---- Seagrass Shelf: a sandy sea floor with gravel and clay patches ----
+    private static RuleSource seagrassShelf() {
+        return surface(sequence(
+                when(noise(Noises.GRAVEL, 0.55), GRAVEL),
+                when(noise(Noises.SWAMP, 0.45), CLAY),
+                SAND), SANDSTONE);
+    }
+
+    // ---- Willow Bottomland: wet river-bank soil, mud and gravel at the water ----
+    private static RuleSource willowBottomland() {
+        return landSurface(sequence(
+                onShore(sequence(
+                        when(noise(Noises.SWAMP, 0.1), MUD),
+                        when(noise(Noises.GRAVEL, 0.5), GRAVEL))),
+                GRASS), DIRT);
+    }
+
+    // ---- Alder Carr: peaty, mossy banks of a cold river ----
+    private static RuleSource alderCarr() {
+        return landSurface(sequence(
+                onShore(sequence(
+                        when(noise(Noises.SWAMP, 0.0), MUD),
+                        GRAVEL)),
+                when(noise(Noises.PATCH, 0.4), PODZOL),
+                GRASS), DIRT);
+    }
+
+    // ---- Monsoon Forest: rich red-brown forest earth with muddy wallows ----
+    private static RuleSource monsoonForest() {
+        return landSurface(sequence(
+                onShore(when(noise(Noises.SWAMP, 0.2), MUD)),
+                when(noise(Noises.PATCH, 0.4), ROOTED_DIRT),
+                GRASS), DIRT);
     }
 
     // ---- Sahel: thin dry grass, with drifted sand and baked coarse dirt breaking it up ----

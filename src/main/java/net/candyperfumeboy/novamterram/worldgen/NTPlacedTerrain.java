@@ -61,10 +61,10 @@ final class NTPlacedTerrain {
                 onGround(RarityFilter.onAverageOnceEvery(12)));
         register(context, RIVERINE_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.DESERT_ROCK_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(14)));
-        register(context, MIOMBO_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_LOG_KEY),
+        register(context, MIOMBO_LOG_PLACED, configured.getOrThrow(NTTransitional.MIOMBO_LOG_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(9)));
         register(context, MIOMBO_MOUND_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_MOUND_KEY),
-                onGround(RarityFilter.onAverageOnceEvery(15)));
+                onGround(RarityFilter.onAverageOnceEvery(9)));
         register(context, PRAIRIE_BUTTE_PLACED, configured.getOrThrow(NTConfiguredFeatures.PRAIRIE_BUTTE_KEY),
                 List.of(RarityFilter.onAverageOnceEvery(18), InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));

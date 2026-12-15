@@ -53,13 +53,50 @@ public class NTOverworldRegion extends Region {
                 .continentalness(-0.19F, 1.0F)
                 .erosion(-1.0F, 0.55F)
                 .weirdness(0.05F, 0.12F);
+        // ---- River valleys: the banks of temperate and cold rivers (the same narrow band beside the river as the Riverine Oasis) ----
+        for (float[] band : new float[][]{{-0.12F, -0.05F}, {0.05F, 0.12F}}) {
+            slots.give(NTBiomes.WILLOW_BOTTOMLAND, Config.ENABLE_WILLOW_BOTTOMLAND::get,
+                            Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST)
+                    .temperature(-0.3F, 0.2F)
+                    .continentalness(-0.11F, 1.0F)
+                    .erosion(-1.0F, 0.55F)
+                    .weirdness(band[0], band[1]);
+            slots.give(NTBiomes.ALDER_CARR, Config.ENABLE_ALDER_CARR::get,
+                            Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.SNOWY_PLAINS)
+                    .temperature(-1.0F, -0.3F)
+                    .continentalness(-0.11F, 1.0F)
+                    .erosion(-1.0F, 0.55F)
+                    .weirdness(band[0], band[1]);
+        }
+        // ---- Coasts: warm beaches become dunes, temperate beaches become tidal flats ----
+        slots.give(NTBiomes.COASTAL_DUNES, Config.ENABLE_COASTAL_DUNES::get, Biomes.BEACH)
+                .temperature(0.2F, 1.0F);
+        slots.give(NTBiomes.TIDAL_FLATS, Config.ENABLE_TIDAL_FLATS::get, Biomes.BEACH)
+                .temperature(-0.45F, 0.2F);
+        // ---- The shallow sea beside the coast ----
+        slots.give(NTBiomes.SEAGRASS_SHELF, Config.ENABLE_SEAGRASS_SHELF::get, Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.COLD_OCEAN)
+                .continentalness(-0.32F, -0.19F);
+        // ---- Parkland: the ecotone between dry plains (below -0.2 humidity) and forest (above -0.1) ----
+        slots.give(NTBiomes.PARKLAND, Config.ENABLE_PARKLAND::get, Biomes.PLAINS)
+                .temperature(-0.45F, 0.2F)
+                .humidity(-0.2F, -0.1F)
+                .continentalness(0.03F, 1.0F);
+        slots.give(NTBiomes.PARKLAND, Config.ENABLE_PARKLAND::get, Biomes.FOREST)
+                .temperature(-0.45F, 0.2F)
+                .humidity(-0.1F, -0.03F)
+                .continentalness(0.03F, 1.0F);
         // A rare, special grove: only a small corner of the mild forest climate, far inland
         slots.give(NTBiomes.ROYAL_FOREST, Config.ENABLE_ROYAL_FOREST::get, Biomes.FOREST)
                 .temperature(-0.08F, 0.12F)
                 .humidity(-0.06F, 0.06F)
                 .continentalness(0.1F, 1.0F)
                 .weirdness(0.75F, 1.0F);
-        // (The Saffron Grove has no slot here either: it is a rare high grove in the middle of the Andean Hills, placed by NTSpecialPlacement.)
+        // The Saffron Grove lives only on the wooded plateau badlands (the badlands' tree-covered tablelands). It comes before
+        // the Amber Sands rules so it wins there; the Amber Sands keep the bare badlands.
+        slots.give(NTBiomes.SAFFRON_GROVE, Config.ENABLE_SAFFRON_GROVE::get, Biomes.WOODED_BADLANDS);
+        // Windswept savanna's ragged terrain is vanilla and rough near the coast; only far inland does it stay.
+        slots.give(Biomes.SAVANNA, () -> true, Biomes.WINDSWEPT_SAVANNA)
+                .continentalness(-1.0F, 0.35F);
         // (Coastal Chaparral has no slot here: it is placed by NTSpecialPlacement, along warm coasts only.)
 
         // ---- Common: roughly half of a similar vanilla biome ----
@@ -98,7 +135,7 @@ public class NTOverworldRegion extends Region {
                 .weirdness(0.4F, 1.0F);
         slots.give(NTBiomes.HEATH, Config.ENABLE_HEATH::get, Biomes.WINDSWEPT_FOREST, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_HILLS)
                 .weirdness(-1.0F, 0.0F);
-        slots.give(NTBiomes.AMBER_SANDS, Config.ENABLE_AMBER_SANDS::get, Biomes.BADLANDS, Biomes.WOODED_BADLANDS)
+        slots.give(NTBiomes.AMBER_SANDS, Config.ENABLE_AMBER_SANDS::get, Biomes.BADLANDS)
                 .weirdness(-1.0F, 0.0F);
         slots.give(NTBiomes.AMBER_SANDS, Config.ENABLE_AMBER_SANDS::get, Biomes.ERODED_BADLANDS)
                 .weirdness(0.4F, 1.0F);
@@ -160,9 +197,12 @@ public class NTOverworldRegion extends Region {
         if (Config.ENABLE_PRAIRIE_SCRUB.get()) mapper.accept(Pair.of(never, NTBiomes.PRAIRIE_SCRUB));
         if (Config.ENABLE_MIOMBO_WOODLAND.get()) mapper.accept(Pair.of(never, NTBiomes.MIOMBO_WOODLAND));
         if (Config.ENABLE_SAHEL.get()) mapper.accept(Pair.of(never, NTBiomes.SAHEL));
+        if (Config.ENABLE_MONSOON_FOREST.get()) mapper.accept(Pair.of(never, NTBiomes.MONSOON_FOREST));
+        if (Config.ENABLE_MORAINE_HILLS.get()) mapper.accept(Pair.of(never, NTBiomes.MORAINE_HILLS));
+        if (Config.ENABLE_PIEDMONT.get()) mapper.accept(Pair.of(never, NTBiomes.PIEDMONT));
+        if (Config.ENABLE_OZARK_GLADES.get()) mapper.accept(Pair.of(never, NTBiomes.OZARK_GLADES));
         if (Config.ENABLE_OZARK_FOREST.get()) mapper.accept(Pair.of(never, NTBiomes.OZARK_FOREST));
         if (Config.ENABLE_ADIRONDACK_HIGHLANDS.get()) mapper.accept(Pair.of(never, NTBiomes.ADIRONDACK_HIGHLANDS));
         if (Config.ENABLE_APPALACHIAN_HIGHLANDS.get()) mapper.accept(Pair.of(never, NTBiomes.APPALACHIAN_HIGHLANDS));
-        if (Config.ENABLE_SAFFRON_GROVE.get()) mapper.accept(Pair.of(never, NTBiomes.SAFFRON_GROVE));
     }
 }

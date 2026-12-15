@@ -41,10 +41,8 @@ public class SavannaTree extends Feature<HandTreeConfiguration> {
             return false;
         }
         int height = config.baseHeight() + random.nextInt(kind == Kind.BAOBAB ? 5 : kind == Kind.UMBRELLA ? 5 : kind == Kind.MIOMBO ? 3 : 2);
-        // miombo canopies carry a scatter of copper-red new leaves among the green
-        TreeBuilder tree = kind == Kind.MIOMBO
-                ? new TreeBuilder(level, random, config.leavesBlock(), net.candyperfumeboy.novamterram.block.NTBlocks.MAPLE.leaves.get(), 0.10F)
-                : new TreeBuilder(level, random, config.leavesBlock(), config.leavesBlock(), 0F);
+        // one kind of leaf per tree
+        TreeBuilder tree = new TreeBuilder(level, random, config.leavesBlock(), config.leavesBlock(), 0F);
         for (int y = 0; y <= height + 2; y++) {
             if (!tree.canHold(origin.above(y))) {
                 return false;

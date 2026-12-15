@@ -578,6 +578,49 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.IS_FOREST).addOptional(blackwood);
         this.tag(Tags.Biomes.IS_CONIFEROUS_TREE).addOptional(blackwood);
         this.tag(BiomeTags.HAS_MINESHAFT).addOptional(blackwood);
+
+        // ---- Transitional biomes (update 16) ----
+        var monsoon = NTBiomes.MONSOON_FOREST.location();
+        var moraine = NTBiomes.MORAINE_HILLS.location();
+        var piedmont = NTBiomes.PIEDMONT.location();
+        var glades = NTBiomes.OZARK_GLADES.location();
+        var dunes = NTBiomes.COASTAL_DUNES.location();
+        var flats = NTBiomes.TIDAL_FLATS.location();
+        var bottom = NTBiomes.WILLOW_BOTTOMLAND.location();
+        var carr = NTBiomes.ALDER_CARR.location();
+        var park = NTBiomes.PARKLAND.location();
+        var shelf = NTBiomes.SEAGRASS_SHELF.location();
+        for (var id : new net.minecraft.resources.ResourceLocation[]{monsoon, moraine, piedmont, glades, dunes, flats, bottom, carr, park, shelf}) {
+            this.tag(BiomeTags.IS_OVERWORLD).addOptional(id);
+            this.tag(BiomeTags.HAS_STRONGHOLD).addOptional(id);
+        }
+        // Monsoon Forest: hot, wet, dense, jungle-like
+        this.tag(Tags.Biomes.IS_HOT_OVERWORLD).addOptional(monsoon).addOptional(dunes);
+        this.tag(Tags.Biomes.IS_WET_OVERWORLD).addOptional(monsoon).addOptional(bottom).addOptional(carr).addOptional(flats);
+        this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD).addOptional(monsoon);
+        this.tag(BiomeTags.IS_FOREST).addOptional(monsoon).addOptional(piedmont).addOptional(moraine).addOptional(bottom).addOptional(carr);
+        this.tag(Tags.Biomes.IS_DECIDUOUS_TREE).addOptional(piedmont).addOptional(bottom).addOptional(park).addOptional(glades);
+        this.tag(Tags.Biomes.IS_CONIFEROUS_TREE).addOptional(moraine).addOptional(carr);
+        this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(moraine).addOptional(carr);
+        this.tag(Tags.Biomes.IS_TEMPERATE_OVERWORLD).addOptional(piedmont).addOptional(glades).addOptional(flats).addOptional(bottom).addOptional(park);
+        this.tag(Tags.Biomes.IS_PLAINS).addOptional(park);
+        this.tag(Tags.Biomes.IS_DRY_OVERWORLD).addOptional(dunes).addOptional(glades);
+        this.tag(Tags.Biomes.IS_SANDY).addOptional(dunes).addOptional(flats);
+        this.tag(BiomeTags.IS_HILL).addOptional(moraine).addOptional(piedmont).addOptional(glades);
+        this.tag(BiomeTags.IS_BEACH).addOptional(dunes).addOptional(flats);
+        this.tag(BiomeTags.IS_OCEAN).addOptional(shelf);
+        this.tag(Tags.Biomes.IS_AQUATIC).addOptional(shelf);
+        this.tag(BiomeTags.HAS_MINESHAFT).addOptional(moraine).addOptional(piedmont).addOptional(glades).addOptional(park).addOptional(monsoon).addOptional(bottom).addOptional(carr);
+        this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(moraine).addOptional(piedmont).addOptional(glades).addOptional(park).addOptional(monsoon).addOptional(bottom).addOptional(carr);
+        this.tag(BiomeTags.HAS_RUINED_PORTAL_OCEAN).addOptional(shelf);
+        this.tag(BiomeTags.HAS_BURIED_TREASURE).addOptional(dunes).addOptional(flats);
+        this.tag(BiomeTags.HAS_VILLAGE_PLAINS).addOptional(park);
+        this.tag(BiomeTags.HAS_PILLAGER_OUTPOST).addOptional(park).addOptional(glades);
+        this.tag(BiomeTags.HAS_SHIPWRECK_BEACHED).addOptional(dunes).addOptional(flats);
+        this.tag(BiomeTags.HAS_SHIPWRECK).addOptional(shelf);
+        this.tag(BiomeTags.HAS_OCEAN_RUIN_WARM).addOptional(shelf);
+        this.tag(BiomeTags.PLAYS_UNDERWATER_MUSIC).addOptional(shelf);
+        this.tag(BiomeTags.SPAWNS_WARM_VARIANT_FROGS).addOptional(monsoon).addOptional(flats);
         this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(blackwood);
         this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).addOptional(blackwood);
         this.tag(NTBiomeTags.HAS_SLATE).addOptional(blackwood);

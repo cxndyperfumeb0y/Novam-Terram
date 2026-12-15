@@ -52,13 +52,11 @@ final class NTConfiguredTrees {
         register(context, HIGHLAND_BIRCH_KEY, Feature.TREE, birch(9, 4, List.of()));
         register(context, TALL_BIRCH_KEY, Feature.TREE, birch(10, 4, List.of(
                 new LeaveVineDecorator(0.20F), new TrunkVineDecorator(), new SafeBeehiveDecorator(0.05F))));
-        // Golden birch: the same slim birch, but with yellow autumn leaves (and the odd orange one), for the golden stands
+        // Golden birch: the same slim birch, but with yellow autumn leaves (one kind of leaf per tree), for the golden stands
         register(context, GOLDEN_BIRCH_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.BIRCH_LOG),
                 new StraightTrunkPlacer(8, 4, 0),
-                new WeightedStateProvider(net.minecraft.util.random.SimpleWeightedRandomList.<net.minecraft.world.level.block.state.BlockState>builder()
-                        .add(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get().defaultBlockState(), 6)
-                        .add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get().defaultBlockState(), 1)),
+                BlockStateProvider.simple(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()),
                 new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
                 new TwoLayersFeatureSize(1, 0, 2))
                 .ignoreVines().build());
@@ -444,10 +442,11 @@ final class NTConfiguredTrees {
         // =====================================================================================
         // Matorral: a dense low bush of grey-green olive leaves on a short acacia stem
         register(context, MATORRAL_SHRUB_KEY, Feature.TREE, shrub(Blocks.ACACIA_LOG, NTBlocks.OLIVE_LEAVES.get()));
-        // Miombo woodland: broad flat-crowned acacia-wood trees; Prairie Scrub: low grey-green sage bushes
+        // Miombo woodland: broad flat-crowned trees of miombo wood; Prairie Scrub: low oak thickets
         register(context, MIOMBO_TREE_KEY, NTFeatures.MIOMBO_TREE.get(),
-                hand(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES, 7, 4.0F, 0F));
-        register(context, PRAIRIE_SHRUB_KEY, Feature.TREE, shrub(Blocks.OAK_LOG, NTBlocks.OLIVE_LEAVES.get()));
+                hand(NTBlocks.MIOMBO.log.get(), NTBlocks.MIOMBO.leaves.get(), 7, 4.0F, 0F));
+        // Prairie shrubs: low oak thickets whose ordinary leaves take the prairie's own bright foliage colour (no olive, that is Matorral)
+        register(context, PRAIRIE_SHRUB_KEY, Feature.TREE, shrub(Blocks.OAK_LOG, Blocks.OAK_LEAVES));
         register(context, OLIVE_TREE_KEY, NTFeatures.OLIVE_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.OLIVE_LEAVES.get(), 4, 2.6F, 0F));
         // Chaparral: low, tough, tangled scrub oak

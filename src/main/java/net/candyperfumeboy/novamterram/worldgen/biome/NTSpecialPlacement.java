@@ -54,8 +54,6 @@ public final class NTSpecialPlacement {
     private static final float MATORRAL_MIN_LIFT = 0.30F;
     // The Saffron Grove is a rare grove in the very middle of the Andean Hills, like the wooded plateaus of the badlands:
     // only the highest ground of the highlands, so it caps the range instead of climbing its flanks and cliffs.
-    // Raise SAFFRON_MIN_LIFT (y = 35 + 128 * lift, so 0.80 is about y=137) for fewer, smaller groves; lower it for more.
-    private static final float SAFFRON_MIN_LIFT = 0.80F;
 
     // ---- Ozark Forest: a big forested highland of rounded ridges and deep hollows (terrain: ozark_plateau_boost.json) ----
     // Cool-mild band only (Andean Hills start at 0.22, the cold highlands are below -0.15), well inland and on sloping ground.
@@ -118,9 +116,19 @@ public final class NTSpecialPlacement {
     // ---- Prairie Scrub: the dry, warm fringe of the plains, where grassland starts to thin out towards savanna and desert.
     // Widen the temperature band or raise PRAIRIE_H_MAX (towards -0.10) for more of it.
     private static final float PRAIRIE_T_MIN = 0.02F, PRAIRIE_T_MAX = 0.22F;
-    private static final float PRAIRIE_H_MAX = -0.20F;
+    private static final float PRAIRIE_H_MAX = -0.22F;
     private static final float PRAIRIE_C_MIN = 0.0F;
     private static final float PRAIRIE_MAX_LIFT = 0.30F;
+
+    // ---- Monsoon Forest: the hot, very wet end of the map, where vanilla puts desert at every humidity ----
+    private static final float MONSOON_T_MIN = 0.55F;
+    private static final float MONSOON_H_MIN = 0.10F;
+    private static final float MONSOON_C_MIN = 0.0F;
+    private static final float MONSOON_MAX_LIFT = 0.30F;
+
+    // ---- Foothill tiers: the lower slopes under each highland (same climate and erosion box, but lower ground) ----
+    // Moraine Hills sit under the Adirondacks, Piedmont under the Appalachians, Ozark Glades under the Ozarks.
+    private static final float FOOTHILL_DEPTH = 0.15F;   // how far below the highland's own limit the foothill tier reaches
 
     // ---- Mirror Mire: strictly inside the Blue Grove box, leaving a ring of grove around it ----
     private static final float MIRE_T_MIN = -0.77F, MIRE_T_MAX = -0.58F;
@@ -147,6 +155,8 @@ public final class NTSpecialPlacement {
                 target.continentalness() / 10000.0F, target.erosion() / 10000.0F,
                 target.weirdness() / 10000.0F);
         if (wanted == null) return chosen;
+        // The transitional biomes only ever replace the vanilla biomes they are meant to blend (never swamp, beach, etc.).
+        if (!allowed(wanted, chosen)) return chosen;
 
         // possibleBiomes only holds our biomes in the Overworld, so other dimensions are untouched.
         Map<ResourceKey<Biome>, Holder<Biome>> known = CACHE.computeIfAbsent(source, s -> new ConcurrentHashMap<>());
@@ -161,6 +171,30 @@ public final class NTSpecialPlacement {
             return chosen;
         }
         return holder;
+    }
+
+    /** True when the biome vanilla chose is one this special biome is allowed to take over. */
+    private static boolean allowed(ResourceKey<Biome> wanted, Holder<Biome> chosen) {
+        if (wanted.equals(NTBiomes.SAHEL)) {
+            return chosen.is(Biomes.SAVANNA) || chosen.is(Biomes.DESERT) || chosen.is(Biomes.SAVANNA_PLATEAU);
+        }
+        if (wanted.equals(NTBiomes.MIOMBO_WOODLAND)) {
+            return chosen.is(Biomes.FOREST) || chosen.is(Biomes.SAVANNA);
+        }
+        if (wanted.equals(NTBiomes.MONSOON_FOREST)) {
+            return chosen.is(Biomes.DESERT);
+        }
+        if (wanted.equals(NTBiomes.MORAINE_HILLS) || wanted.equals(NTBiomes.PIEDMONT) || wanted.equals(NTBiomes.OZARK_GLADES)) {
+            // vanilla woods, taiga and plains only: never another Novam Terram biome, rivers, beaches or swamps
+            boolean vanilla = chosen.unwrapKey().map(k -> k.location().getNamespace().equals("minecraft")).orElse(false);
+            return vanilla && (chosen.is(net.minecraft.tags.BiomeTags.IS_FOREST) || chosen.is(net.minecraft.tags.BiomeTags.IS_TAIGA)
+                    || chosen.is(Biomes.PLAINS) || chosen.is(Biomes.SNOWY_PLAINS) || chosen.is(Biomes.SUNFLOWER_PLAINS));
+        }
+        if (wanted.equals(NTBiomes.PRAIRIE_SCRUB)) {
+            return chosen.is(Biomes.PLAINS) || chosen.is(Biomes.SUNFLOWER_PLAINS) || chosen.is(Biomes.SAVANNA)
+                    || chosen.is(NTBiomes.MYRTLE_FIELDS);
+        }
+        return true;
     }
 
     /** Returns the special biome for this climate, or null to leave the normal choice. */
@@ -186,13 +220,15 @@ public final class NTSpecialPlacement {
         }
 
         if (c >= ANDEAN_C_MIN && e <= ANDEAN_E_MAX && t >= ANDEAN_T_MIN && t <= ANDEAN_T_MAX && h >= ANDEAN_H_MIN) {
-            if (lift >= SAFFRON_MIN_LIFT && Config.ENABLE_SAFFRON_GROVE.get()) {
-                return NTBiomes.SAFFRON_GROVE;
-            }
             if (Config.ENABLE_ANDEAN_HILLS.get() && lift >= ANDEAN_MIN_LIFT) {
                 return NTBiomes.ANDEAN_HILLS;
             }
             // lower ground in this climate is left to the vanilla biomes
+        }
+
+        if (Config.ENABLE_MONSOON_FOREST.get() && lift <= MONSOON_MAX_LIFT && c >= MONSOON_C_MIN
+                && t >= MONSOON_T_MIN && h >= MONSOON_H_MIN) {
+            return NTBiomes.MONSOON_FOREST;
         }
 
         if (Config.ENABLE_SAHEL.get() && lift <= SAHEL_MAX_LIFT && c >= SAHEL_C_MIN
@@ -225,6 +261,23 @@ public final class NTSpecialPlacement {
         if (Config.ENABLE_OZARK_FOREST.get() && h <= OZARK_H_MAX && lift >= OZARK_MIN_LIFT && w < OZARK_MAX_WEIRDNESS
                 && c >= OZARK_C_MIN && e >= OZARK_E_MIN && e <= OZARK_E_MAX && t >= OZARK_T_MIN && t <= OZARK_T_MAX) {
             return NTBiomes.OZARK_FOREST;
+        }
+
+        // Foothill tiers: the same climate and erosion as the highland above, on the lower ground below its limit
+        if (Config.ENABLE_MORAINE_HILLS.get() && lift >= ADIRONDACK_MIN_LIFT - FOOTHILL_DEPTH && lift < ADIRONDACK_MIN_LIFT
+                && c >= ADIRONDACK_C_MIN && e >= ADIRONDACK_E_MIN && e <= ADIRONDACK_E_MAX
+                && t >= ADIRONDACK_T_MIN && t <= ADIRONDACK_T_MAX) {
+            return NTBiomes.MORAINE_HILLS;
+        }
+        if (Config.ENABLE_PIEDMONT.get() && lift >= APPALACHIAN_MIN_LIFT - FOOTHILL_DEPTH && lift < APPALACHIAN_MIN_LIFT
+                && w < OZARK_MAX_WEIRDNESS && h >= APPALACHIAN_H_MIN && c >= APPALACHIAN_C_MIN
+                && e >= APPALACHIAN_E_MIN && e <= APPALACHIAN_E_MAX && t >= APPALACHIAN_T_MIN && t <= APPALACHIAN_T_MAX) {
+            return NTBiomes.PIEDMONT;
+        }
+        if (Config.ENABLE_OZARK_GLADES.get() && h <= OZARK_H_MAX && lift >= OZARK_MIN_LIFT - FOOTHILL_DEPTH && lift < OZARK_MIN_LIFT
+                && w < OZARK_MAX_WEIRDNESS && c >= OZARK_C_MIN && e >= OZARK_E_MIN && e <= OZARK_E_MAX
+                && t >= OZARK_T_MIN && t <= OZARK_T_MAX) {
+            return NTBiomes.OZARK_GLADES;
         }
 
         if (Config.ENABLE_COASTAL_CHAPARRAL.get() && c >= CHAP_C_MIN && c <= CHAP_C_MAX

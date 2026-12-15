@@ -68,6 +68,16 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_CYPRESS_FEN = toggle("biomes.enable_cypress_fen", "Should the Cypress Fen biome generate?", true);
 
+    public static final ModConfigSpec.BooleanValue ENABLE_MONSOON_FOREST = toggle("biomes.enable_monsoon_forest", "Should the Monsoon Forest (a hot, very wet forest where vanilla would only place desert) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_MORAINE_HILLS = toggle("biomes.enable_moraine_hills", "Should the Moraine Hills (the glacial foothills below the Adirondack Highlands) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_PIEDMONT = toggle("biomes.enable_piedmont", "Should the Piedmont (the hardwood foothills below the Appalachian Highlands) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_OZARK_GLADES = toggle("biomes.enable_ozark_glades", "Should the Ozark Glades (the open, stony foothills below the Ozark Forest) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_COASTAL_DUNES = toggle("biomes.enable_coastal_dunes", "Should the Coastal Dunes (the warm-climate beach) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_TIDAL_FLATS = toggle("biomes.enable_tidal_flats", "Should the Tidal Flats (the temperate-climate muddy shore) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_WILLOW_BOTTOMLAND = toggle("biomes.enable_willow_bottomland", "Should the Willow Bottomland (a floodplain ribbon along temperate rivers) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_ALDER_CARR = toggle("biomes.enable_alder_carr", "Should the Alder Carr (a wet woodland ribbon along cold rivers) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_PARKLAND = toggle("biomes.enable_parkland", "Should the Parkland (open, tree-dotted ground between plains and forest) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_SEAGRASS_SHELF = toggle("biomes.enable_seagrass_shelf", "Should the Seagrass Shelf (the shallow seagrass sea beside the coast) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_RIVERINE_OASIS = toggle("biomes.enable_riverine_oasis", "Should the narrow Riverine Oasis (a green ribbon of groves, reeds and oleander along desert rivers) generate?", true);
 
     // Exotic & Tropical

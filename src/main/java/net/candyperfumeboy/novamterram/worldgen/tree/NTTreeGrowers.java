@@ -29,6 +29,7 @@ public final class NTTreeGrowers {
     public static final TreeGrower VIOLET_PAULOWNIA = single("violet_paulownia", NTConfiguredFeatures.VIOLET_PAULOWNIA_TREE_KEY);
     public static final TreeGrower JACARANDA = single("jacaranda", NTConfiguredFeatures.JACARANDA_TREE_KEY);
     public static final TreeGrower BAOBAB = single("baobab", NTConfiguredFeatures.SAVANNA_BAOBAB_KEY);
+    public static final TreeGrower MIOMBO = single("miombo", NTConfiguredFeatures.MIOMBO_TREE_KEY);
     public static final TreeGrower WISTERIA = single("wisteria", NTConfiguredFeatures.WISTERIA_TREE_KEY);
 
     // ---- Flowering myrtles ----

@@ -41,6 +41,9 @@ public class NTWoodTypes {
     public static final BlockSetType BAOBAB_SET = BlockSetType.register(new BlockSetType("baobab"));
     public static final WoodType BAOBAB = WoodType.register(new WoodType("novamterram:baobab", BAOBAB_SET));
 
+    public static final BlockSetType MIOMBO_SET = BlockSetType.register(new BlockSetType("miombo"));
+    public static final WoodType MIOMBO = WoodType.register(new WoodType("novamterram:miombo", MIOMBO_SET));
+
     public static final BlockSetType ASPEN_SET = BlockSetType.register(new BlockSetType("aspen"));
     public static final WoodType ASPEN = WoodType.register(new WoodType("novamterram:aspen", ASPEN_SET));
 

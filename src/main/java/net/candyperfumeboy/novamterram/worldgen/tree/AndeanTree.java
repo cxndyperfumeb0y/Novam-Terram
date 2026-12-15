@@ -40,7 +40,7 @@ public class AndeanTree extends Feature<HandTreeConfiguration> {
         }
         Block log = config.logBlock();
         int height = config.baseHeight() + random.nextInt(kind == Kind.QUENUA ? 3 : 2);
-        TreeBuilder tree = new TreeBuilder(level, random, config.leavesBlock(), Blocks.FLOWERING_AZALEA_LEAVES, 0.07F);
+        TreeBuilder tree = new TreeBuilder(level, random, config.leavesBlock(), config.leavesBlock(), 0F);   // one kind of leaf per tree
         for (int y = 0; y <= height + 1; y++) {
             if (!tree.canHold(origin.above(y))) {
                 return false;

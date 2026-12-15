@@ -134,19 +134,20 @@ final class NTPlacedTrees {
                 spacedDryGround(CountPlacement.of(1)));
         // Sahel: scattered umbrella acacias and thorn scrub, a baobab now and then
         // Miombo Woodland: a real woodland of broad flat-crowned trees with thorn scrub below
+        // (a dense stand, but the slow noise thins it out into open clearings: those are the dambos)
         register(context, MIOMBO_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MIOMBO_TREE_KEY),
+                spacedDryGround(NoiseThresholdCountPlacement.of(-0.3D, 1, 6)));
+        register(context, MIOMBO_SCRUB_PLACED, configured.getOrThrow(NTTransitional.MIOMBO_THICKET_KEY),
                 spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(2, 3))));
-        register(context, MIOMBO_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_SCRUB_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
         // Prairie Scrub: scattered low sage bushes
         register(context, PRAIRIE_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.PRAIRIE_SHRUB_KEY),
                 spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(1, 2))));
         register(context, SAHEL_BAOBAB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_BAOBAB_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(30)));
         register(context, SAHEL_UMBRELLA_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_UMBRELLA_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(8)));
+                spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
         register(context, SAHEL_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_SCRUB_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
+                spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(1, 2))));
         register(context, SAVANNA_BAOBAB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_BAOBAB_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(11)));
         register(context, SAVANNA_UMBRELLA_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_UMBRELLA_KEY),

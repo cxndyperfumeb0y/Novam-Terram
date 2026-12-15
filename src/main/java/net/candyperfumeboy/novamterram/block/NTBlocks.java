@@ -232,6 +232,8 @@ public class NTBlocks {
     public static final DeferredBlock<Block> WILD_LAVENDER = NTFlora.cross("wild_lavender", MobEffects.REGENERATION, Blocks.ALLIUM, 0.65F);
     public static final DeferredBlock<Block> ROSEMARY = NTFlora.cross("rosemary", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     public static final DeferredBlock<Block> BLANKET_FLOWER = NTFlora.cross("blanket_flower", MobEffects.REGENERATION, Blocks.POPPY, 0.65F);
+    public static final DeferredBlock<Block> PRAIRIE_CLOVER = NTFlora.cross("prairie_clover", MobEffects.SATURATION, Blocks.POPPY, 0.65F);
+    public static final DeferredBlock<Block> BLUESTEM = NTFlora.tall("bluestem", 0.5F);
     public static final DeferredBlock<Block> YUCCA = NTFlora.cross("yucca", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     public static final DeferredBlock<Block> DESERT_MARIGOLD = NTFlora.cross("desert_marigold", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> PRICKLY_PEAR = NTFlora.cross("prickly_pear", MobEffects.SATURATION, Blocks.FERN, 0.5F);
@@ -347,8 +349,12 @@ public class NTBlocks {
     public static final NTWoodSet BAOBAB = new NTWoodSet("baobab", NTWoodTypes.BAOBAB_SET, NTWoodTypes.BAOBAB,
             NTTreeGrowers.BAOBAB, Blocks.ACACIA_LOG, Blocks.ACACIA_PLANKS, null);
 
+    /** Miombo: the fine-grained salmon-orange timber of the miombo woodland, with rough warm-brown bark and its own lime-olive leaves. */
+    public static final NTWoodSet MIOMBO = new NTWoodSet("miombo", NTWoodTypes.MIOMBO_SET, NTWoodTypes.MIOMBO,
+            NTTreeGrowers.MIOMBO, Blocks.ACACIA_LOG, Blocks.ACACIA_PLANKS, null);
+
     /** Loop over this to do something for every wood (models, tags, recipes, creative tab...). */
-    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB);
+    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB, MIOMBO);
 
     /** Vanilla woods that get a bird feeder (the mod's own woods are added from WOOD_SETS). */
     public static final List<String> VANILLA_FEEDER_WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia",

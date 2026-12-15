@@ -511,6 +511,7 @@ public class NTPlacedFeatures {
         gateSource = "terrain";
         NTPlacedTerrain.bootstrap(context);
         NTGeologyWorldgen.placed(context);
+        NTTransitional.placed(context);
         gateSource = null;
         NTSavannaRevamp.variants(context);
     }
@@ -520,6 +521,11 @@ public class NTPlacedFeatures {
 
     /** Which file is being registered right now; used to pick each feature's config group. */
     private static String gateSource = null;
+
+    /** Sets which config group the next registered features belong to (used by NTTransitional). */
+    static void gate(String group) {
+        gateSource = group;
+    }
 
     private static String groupFor(ResourceKey<PlacedFeature> key) {
         if ("trees".equals(gateSource) || "plants".equals(gateSource)) {

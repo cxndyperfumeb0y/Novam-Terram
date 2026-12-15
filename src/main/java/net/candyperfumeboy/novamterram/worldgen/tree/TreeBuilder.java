@@ -149,8 +149,44 @@ public final class TreeBuilder {
         }
     }
 
+    /** Longest stretch a trunk or root is carried down to reach the ground on a slope. */
+    private static final int MAX_ANCHOR = 10;
+
+    /**
+     * Carries the lowest logs of the tree (trunk base, buttresses, roots at the lowest level) straight down until they meet solid ground,
+     * so nothing hangs in the air on a slope, a ledge or beside a drop. Does nothing where there is no ground close by.
+     */
+    private void anchorToGround() {
+        if (logs.isEmpty()) return;
+        int minY = Integer.MAX_VALUE;
+        for (BlockPos p : logs) minY = Math.min(minY, p.getY());
+        List<BlockPos> added = new ArrayList<>();
+        for (BlockPos log : logs) {
+            if (log.getY() > minY) continue;
+            BlockState state = level.getBlockState(log);
+            if (!state.hasProperty(RotatedPillarBlock.AXIS)) continue;
+            BlockState pillar = state.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+            int depth = 0;
+            BlockPos.MutableBlockPos q = log.below().mutable();
+            while (depth < MAX_ANCHOR && canHold(q) && !logs.contains(q)) {
+                q.move(Direction.DOWN);
+                depth++;
+            }
+            if (depth == 0 || depth >= MAX_ANCHOR) continue;   // already grounded, or no ground close enough
+            BlockPos.MutableBlockPos w = log.below().mutable();
+            for (int i = 0; i < depth; i++) {
+                BlockPos at = w.immutable();
+                level.setBlock(at, pillar, 2);
+                added.add(at);
+                w.move(Direction.DOWN);
+            }
+        }
+        logs.addAll(added);
+    }
+
     /** Writes the leaves, working out how far each one is from a log. */
     void finish() {
+        anchorToGround();
         Map<BlockPos, Integer> distance = new HashMap<>();
         Deque<BlockPos> queue = new ArrayDeque<>();
         for (BlockPos log : logs) {

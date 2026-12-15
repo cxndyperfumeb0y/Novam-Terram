@@ -43,10 +43,8 @@ public class CloudTree extends Feature<HandTreeConfiguration> {
             return false;
         }
         int height = config.baseHeight() + random.nextInt(kind == Kind.ELFIN ? 4 : 3);
-        // the elfin trees carry a scatter of flowering leaves among the green
-        TreeBuilder tree = kind == Kind.ELFIN
-                ? new TreeBuilder(level, random, config.leavesBlock(), Blocks.FLOWERING_AZALEA_LEAVES, 0.15F)
-                : new TreeBuilder(level, random, config.leavesBlock(), config.leavesBlock(), 0F);
+        // one kind of leaf per tree
+        TreeBuilder tree = new TreeBuilder(level, random, config.leavesBlock(), config.leavesBlock(), 0F);
         for (int y = 0; y <= height + 2; y++) {
             if (!tree.canHold(origin.above(y))) {
                 return false;

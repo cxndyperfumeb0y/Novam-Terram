@@ -123,15 +123,15 @@ final class NTConfiguredPlants {
         register(context, PRAIRIE_GRASS_KEY, Feature.RANDOM_PATCH,
                 patch(64, 7, 3, mix()
                         .add(Blocks.SHORT_GRASS.defaultBlockState(), 80)
-                        .add(Blocks.TALL_GRASS.defaultBlockState(), 12)
-                        .add(Blocks.DEAD_BUSH.defaultBlockState(), 2)))
+                        .add(Blocks.TALL_GRASS.defaultBlockState(), 14)))
         ;
         register(context, PRAIRIE_FLOWERS_KEY, Feature.RANDOM_PATCH,
                 patch(28, 6, 2, mix()
-                        .add(NTBlocks.SAGEBRUSH.get().defaultBlockState(), 9)
+                        .add(NTBlocks.PURPLE_CONEFLOWER.get().defaultBlockState(), 8)
+                        .add(NTBlocks.PRAIRIE_CLOVER.get().defaultBlockState(), 7)
                         .add(NTBlocks.BLANKET_FLOWER.get().defaultBlockState(), 6)
-                        .add(NTBlocks.YUCCA.get().defaultBlockState(), 3)
-                        .add(Blocks.DANDELION.defaultBlockState(), 2)))
+                        .add(NTBlocks.SAGEBRUSH.get().defaultBlockState(), 3)
+                        .add(Blocks.DANDELION.defaultBlockState(), 3)))
         ;
         // Desert: marigolds and prickly pears among the dead bushes
         register(context, DESERT_FLOWERS_KEY, Feature.RANDOM_PATCH,

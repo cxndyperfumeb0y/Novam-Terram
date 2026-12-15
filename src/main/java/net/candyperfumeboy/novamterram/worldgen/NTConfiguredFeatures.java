@@ -349,6 +349,7 @@ public class NTConfiguredFeatures {
         NTConfiguredPlants.bootstrap(context);
         NTConfiguredTerrain.bootstrap(context);
         NTGeologyWorldgen.configured(context);
+        NTTransitional.configured(context);
     }
 
     /** One boulder of each of our rocks, keyed by rock name ("gneiss" -> gneiss_boulder). */

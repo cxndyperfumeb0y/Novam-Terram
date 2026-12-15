@@ -81,7 +81,7 @@ final class NTPlacedPlants {
         register(context, RIVERINE_REEDS_PLACED, configured.getOrThrow(NTConfiguredFeatures.RIVERINE_REEDS_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(2)));
         register(context, MIOMBO_GROUND_PLACED, configured.getOrThrow(NTConfiguredFeatures.MIOMBO_GROUND_KEY),
-                onSurface(CountPlacement.of(4)));
+                onSurface(CountPlacement.of(6)));
         register(context, MIOMBO_TALL_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_TALL_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(3)));
         register(context, MIOMBO_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.MIOMBO_FLOWERS_KEY),
@@ -93,9 +93,9 @@ final class NTPlacedPlants {
         register(context, DESERT_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.DESERT_FLOWERS_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(3)));
         register(context, SAHEL_GRASS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAHEL_GRASS_KEY),
-                onSurface(CountPlacement.of(2)));
+                onSurface(CountPlacement.of(4)));
         register(context, SAHEL_TALL_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_TALL_KEY),
-                onGround(RarityFilter.onAverageOnceEvery(5)));
+                onGround(RarityFilter.onAverageOnceEvery(4)));
         register(context, SAVANNA_GRASS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_GRASS_KEY),
                 onSurface(CountPlacement.of(3)));
         register(context, SAVANNA_TALL_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_TALL_KEY),
