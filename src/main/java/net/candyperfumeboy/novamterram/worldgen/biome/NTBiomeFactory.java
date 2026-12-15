@@ -1347,15 +1347,8 @@ public class NTBiomeFactory {
 
     /** Seagrass Shelf: the shallow sea near the coast: seagrass meadows, kelp and sea pickles over sand. */
     private static Biome createSeagrassShelf(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = new BiomeGenerationSettings.Builder(features, carvers);
-        BiomeDefaultFeatures.addOceanCarvers(gen);
-        BiomeDefaultFeatures.addDefaultCrystalFormations(gen);
-        BiomeDefaultFeatures.addDefaultMonsterRoom(gen);
-        BiomeDefaultFeatures.addDefaultUndergroundVariety(gen);
-        BiomeDefaultFeatures.addDefaultOres(gen);
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
-        BiomeDefaultFeatures.addDefaultSprings(gen);
-        BiomeDefaultFeatures.addSurfaceFreezing(gen);
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.commonSpawns(spawns);
 
