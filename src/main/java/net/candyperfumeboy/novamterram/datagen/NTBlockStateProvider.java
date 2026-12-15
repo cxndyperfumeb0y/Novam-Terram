@@ -165,6 +165,9 @@ public class NTBlockStateProvider extends BlockStateProvider {
         saffronCrocus(NTBlocks.SAFFRON_CROCUS.get());
         simpleBlockWithItem(NTBlocks.BLUE_MOSS_BLOCK.get(), models().cubeAll("blue_moss_block", modLoc("block/blue_moss_block")));
         hangingLichenBlock(NTBlocks.HANGING_BLUE_LICHEN.get());
+        wreathBlock(NTBlocks.LAVENDER_WREATH.get());
+        wreathBlock(NTBlocks.GOLDENROD_WREATH.get());
+        wreathBlock(NTBlocks.HEATHER_WREATH.get());
         crossBlock(NTBlocks.GLOWCAP.get());
         crossBlock(NTBlocks.CHANTERELLE.get());
         spoutBlock(NTBlocks.MAPLE_SPOUT.get());
@@ -513,6 +516,20 @@ public class NTBlockStateProvider extends BlockStateProvider {
                 .modelForState().modelFile(body).addModel()
                 .partialState().with(net.candyperfumeboy.novamterram.block.custom.HangingBlueLichenBlock.TIP, true)
                 .modelForState().modelFile(tip).addModel();
+    }
+
+    /** A flat ring on the back of its block space, facing the way the block does (a wreath hangs on a wall). */
+    private void wreathBlock(Block block) {
+        String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
+        ModelFile model = models().getBuilder("block/" + name)
+                .texture("particle", modLoc("block/" + name))
+                .texture("wreath", modLoc("block/" + name))
+                .element().from(1, 1, 15).to(15, 15, 16)
+                .face(net.minecraft.core.Direction.NORTH).uvs(0, 0, 16, 16).texture("#wreath").end()
+                .face(net.minecraft.core.Direction.SOUTH).uvs(0, 0, 16, 16).texture("#wreath").end()
+                .end()
+                .renderType("cutout");
+        horizontalBlock(block, model);
     }
 
     private void crossBlock(Block block) {

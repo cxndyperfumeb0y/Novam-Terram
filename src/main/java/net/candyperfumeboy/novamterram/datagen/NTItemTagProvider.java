@@ -75,6 +75,19 @@ public class NTItemTagProvider extends ItemTagsProvider {
         // AEGEAN ITEMS (Olive)
         // ==========================================
         this.tag(Tags.Items.FOODS).add(NTItems.OLIVE.get());
+
+        // ---- Forage: berries for cooking, and the plants goats and llamas graze ----
+        this.tag(net.candyperfumeboy.novamterram.item.NTItemTags.FORAGE_BERRIES)
+                .add(NTItems.BLUEBERRY.get(), NTItems.CRANBERRY.get(), NTItems.HUCKLEBERRY.get(),
+                        net.minecraft.world.item.Items.SWEET_BERRIES, net.minecraft.world.item.Items.GLOW_BERRIES);
+        this.tag(net.candyperfumeboy.novamterram.item.NTItemTags.GOAT_FORAGE)
+                .add(NTBlocks.ALPINE_GENTIAN.get().asItem(), NTBlocks.YARETA.get().asItem(), NTBlocks.FROSTBELL.get().asItem(),
+                        NTBlocks.GLACIER_LILY.get().asItem(), NTBlocks.COLTSFOOT.get().asItem(), NTBlocks.THISTLE.get().asItem(),
+                        NTBlocks.WILD_COLUMBINE.get().asItem(), NTBlocks.BRACKEN.get().asItem(), NTBlocks.SAGEBRUSH.get().asItem());
+        this.tag(net.candyperfumeboy.novamterram.item.NTItemTags.LLAMA_FORAGE)
+                .add(NTBlocks.PUYA.get().asItem(), NTBlocks.YARETA.get().asItem(), NTBlocks.BLUESTEM.get().asItem(),
+                        NTBlocks.DRY_GRASS.get().asItem(), NTBlocks.ELEPHANT_GRASS.get().asItem(), NTBlocks.PAMPAS_GRASS.get().asItem(),
+                        NTBlocks.ALPINE_GENTIAN.get().asItem(), NTBlocks.THISTLE.get().asItem());
         this.tag(Tags.Items.SEEDS).add(NTItems.OLIVE.get());
         this.tag(Tags.Items.DYES_GREEN).add(NTItems.OLIVE.get()); // Olives make green dye!
         this.tag(ItemTags.TALL_FLOWERS).add(NTBlocks.IRIS.get().asItem(), NTBlocks.FROST_LUPINE.get().asItem());

@@ -126,6 +126,15 @@ public class NovamTerramClient {
         if (event.getRenderer(EntityType.IRON_GOLEM) instanceof net.minecraft.client.renderer.entity.IronGolemRenderer renderer) {
             renderer.addLayer(new GolemTrimLayer(renderer, event.getEntityModels()));
         }
+        if (event.getRenderer(EntityType.LLAMA) instanceof net.minecraft.client.renderer.entity.LlamaRenderer renderer) {
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.HerdMarkingLayer<>(renderer, "llama"));
+        }
+        if (event.getRenderer(EntityType.TRADER_LLAMA) instanceof net.minecraft.client.renderer.entity.LlamaRenderer renderer) {
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.HerdMarkingLayer<>(renderer, "llama"));
+        }
+        if (event.getRenderer(EntityType.GOAT) instanceof net.minecraft.client.renderer.entity.GoatRenderer renderer) {
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.HerdMarkingLayer<>(renderer, "goat"));
+        }
         if (event.getRenderer(EntityType.SNOW_GOLEM) instanceof net.minecraft.client.renderer.entity.SnowGolemRenderer renderer) {
             renderer.addLayer(new GourdHeadLayer(renderer));
         }

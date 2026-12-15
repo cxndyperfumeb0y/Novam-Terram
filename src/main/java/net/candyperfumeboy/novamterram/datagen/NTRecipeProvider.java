@@ -96,6 +96,58 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         flowerToDye(recipeOutput, NTBlocks.ASTER_PETALS, Items.WHITE_DYE, "aster_petals");
         flowerToDye(recipeOutput, NTBlocks.TRILLIUM, Items.LIGHT_GRAY_DYE, "trillium");
         flowerToDye(recipeOutput, NTBlocks.THISTLE, Items.PURPLE_DYE, "thistle");
+        // every other flower gives a dye of its own colour (tall flowers give two)
+        flowerToDye(recipeOutput, NTBlocks.GORSE, Items.YELLOW_DYE, "gorse");
+        flowerToDye(recipeOutput, NTBlocks.GOLDEN_CROCUS, Items.YELLOW_DYE, "golden_crocus");
+        flowerToDye(recipeOutput, NTBlocks.COLTSFOOT, Items.YELLOW_DYE, "coltsfoot");
+        flowerToDye(recipeOutput, NTBlocks.GOLDEN_BROOM, Items.YELLOW_DYE, "golden_broom");
+        flowerToDye(recipeOutput, NTBlocks.DESERT_MARIGOLD, Items.YELLOW_DYE, "desert_marigold");
+        flowerToDye(recipeOutput, NTBlocks.FLAME_AZALEA, Items.ORANGE_DYE, "flame_azalea");
+        flowerToDye(recipeOutput, NTBlocks.CALIFORNIA_POPPY, Items.ORANGE_DYE, "california_poppy");
+        flowerToDye(recipeOutput, NTBlocks.VIOLET_CROCUS, Items.PURPLE_DYE, "violet_crocus");
+        flowerToDye(recipeOutput, NTBlocks.PASQUEFLOWER, Items.PURPLE_DYE, "pasqueflower");
+        flowerToDye(recipeOutput, NTBlocks.WILD_LAVENDER, Items.PURPLE_DYE, "wild_lavender");
+        flowerToDye(recipeOutput, NTBlocks.RED_BANEBERRY, Items.RED_DYE, "red_baneberry");
+        flowerToDye(recipeOutput, NTBlocks.BLANKET_FLOWER, Items.RED_DYE, "blanket_flower");
+        flowerToDye(recipeOutput, NTBlocks.OLEANDER, Items.PINK_DYE, "oleander");
+        flowerToDye(recipeOutput, NTBlocks.TWINFLOWER, Items.PINK_DYE, "twinflower");
+        flowerToDye(recipeOutput, NTBlocks.PRAIRIE_CLOVER, Items.PINK_DYE, "prairie_clover");
+        flowerToDye(recipeOutput, NTBlocks.PROTEA, Items.PINK_DYE, "protea");
+        flowerToDye(recipeOutput, NTBlocks.SNOWDROP, Items.WHITE_DYE, "snowdrop");
+        flowerToDye(recipeOutput, NTBlocks.GLACIER_LILY, Items.WHITE_DYE, "glacier_lily");
+        flowerToDye(recipeOutput, NTBlocks.FROSTBELL, Items.LIGHT_BLUE_DYE, "frostbell");
+        flowerToDye(recipeOutput, NTBlocks.SIBERIAN_SQUILL, Items.BLUE_DYE, "siberian_squill");
+        flowerToDye(recipeOutput, NTBlocks.ALPINE_GENTIAN, Items.BLUE_DYE, "alpine_gentian");
+        flowerToDye(recipeOutput, NTBlocks.FROST_LUPINE, Items.BLUE_DYE, 2, "frost_lupine");
+        flowerToDye(recipeOutput, NTBlocks.TORCH_LILY, Items.ORANGE_DYE, 2, "torch_lily");
+
+        // ---- Bees and honey: a honey bottle and two flowers make a flower honey ----
+        flowerHoney(recipeOutput, NTItems.LAVENDER_HONEY, NTBlocks.LAVENDER, "lavender");
+        flowerHoney(recipeOutput, NTItems.HEATHER_HONEY, NTBlocks.HEATHER, "heather");
+        flowerHoney(recipeOutput, NTItems.GOLDENROD_HONEY, NTBlocks.GOLDENROD, "goldenrod");
+        flowerHoney(recipeOutput, NTItems.COLUMBINE_HONEY, NTBlocks.WILD_COLUMBINE, "columbine");
+
+        // ---- Foraging: pie, honeyed berries and a forager's stew ----
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.BERRY_PIE.get())
+                .requires(net.minecraft.world.item.crafting.Ingredient.of(net.candyperfumeboy.novamterram.item.NTItemTags.FORAGE_BERRIES), 3)
+                .requires(Items.SUGAR).requires(Items.EGG)
+                .unlockedBy("has_blueberry", has(NTItems.BLUEBERRY.get()))
+                .save(recipeOutput);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.HONEYED_BERRIES.get(), 3)
+                .requires(net.minecraft.world.item.crafting.Ingredient.of(net.candyperfumeboy.novamterram.item.NTItemTags.FORAGE_BERRIES), 3)
+                .requires(Items.HONEY_BOTTLE)
+                .unlockedBy("has_blueberry", has(NTItems.BLUEBERRY.get()))
+                .save(recipeOutput);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.FORAGERS_STEW.get())
+                .requires(Items.BOWL).requires(NTBlocks.PORCINI.get()).requires(NTBlocks.WINTERGREEN.get())
+                .requires(net.candyperfumeboy.novamterram.item.NTItemTags.FORAGE_BERRIES)
+                .unlockedBy("has_porcini", has(NTBlocks.PORCINI.get()))
+                .save(recipeOutput);
+
+        // ---- Wreaths: eight flowers in a ring ----
+        wreath(recipeOutput, NTBlocks.LAVENDER_WREATH, NTBlocks.LAVENDER, "lavender");
+        wreath(recipeOutput, NTBlocks.GOLDENROD_WREATH, NTBlocks.GOLDENROD, "goldenrod");
+        wreath(recipeOutput, NTBlocks.HEATHER_WREATH, NTBlocks.HEATHER, "heather");
         // Gourds: seeds, and a pie, so they are worth picking
         for (var gourd : java.util.List.of(NTBlocks.WHITE_PUMPKIN, NTBlocks.STRIPED_SQUASH)) {
             String gn = gourd.getId().getPath();
@@ -603,6 +655,30 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .requires(flower.get())
                 .unlockedBy("has_" + name, has(flower.get()))
                 .save(recipeOutput, NovamTerram.MOD_ID + ":" + getItemName(dye) + "_from_" + name);
+    }
+
+    /** Tall flowers give two dyes. */
+    private void flowerToDye(RecipeOutput recipeOutput, DeferredHolder<Block, Block> flower, Item dye, int count, String name) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, dye, count)
+                .requires(flower.get())
+                .unlockedBy("has_" + name, has(flower.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":" + getItemName(dye) + "_from_" + name);
+    }
+
+    private void flowerHoney(RecipeOutput recipeOutput, net.neoforged.neoforge.registries.DeferredItem<Item> honey,
+                             DeferredHolder<Block, Block> flower, String name) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, honey.get())
+                .requires(Items.HONEY_BOTTLE).requires(flower.get(), 2)
+                .unlockedBy("has_" + name, has(flower.get()))
+                .save(recipeOutput);
+    }
+
+    private void wreath(RecipeOutput recipeOutput, DeferredHolder<Block, Block> wreath, DeferredHolder<Block, Block> flower, String name) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, wreath.get())
+                .pattern("FFF").pattern("F F").pattern("FFF")
+                .define('F', flower.get())
+                .unlockedBy("has_" + name, has(flower.get()))
+                .save(recipeOutput);
     }
 
     private void leafCarpetRecipe(RecipeOutput recipeOutput, DeferredHolder<Block, Block> carpet, DeferredHolder<Block, ? extends Block> leaves) {

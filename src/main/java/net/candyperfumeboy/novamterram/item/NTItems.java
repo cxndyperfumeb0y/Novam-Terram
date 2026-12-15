@@ -80,6 +80,20 @@ public class NTItems {
     public static final DeferredItem<Item> SAUTEED_CHANTERELLE = ITEMS.register("sauteed_chanterelle",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build())));
 
+    // ---- Flower honeys (honey bottle + two flowers) and foraged food ----
+    public static final DeferredItem<Item> LAVENDER_HONEY = flowerHoney("lavender_honey", MobEffects.REGENERATION, 160, 0);
+    public static final DeferredItem<Item> HEATHER_HONEY = flowerHoney("heather_honey", MobEffects.FIRE_RESISTANCE, 1200, 0);
+    public static final DeferredItem<Item> GOLDENROD_HONEY = flowerHoney("goldenrod_honey", MobEffects.MOVEMENT_SPEED, 900, 0);
+    public static final DeferredItem<Item> COLUMBINE_HONEY = flowerHoney("columbine_honey", MobEffects.JUMP, 900, 1);
+    public static final DeferredItem<Item> BERRY_PIE = ITEMS.register("berry_pie",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.5f).build())));
+    public static final DeferredItem<Item> HONEYED_BERRIES = ITEMS.register("honeyed_berries",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5f).fast().build())));
+    public static final DeferredItem<Item> FORAGERS_STEW = ITEMS.register("foragers_stew",
+            () -> new ContainerFoodItem(new Item.Properties().stacksTo(1)
+                    .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8f)
+                            .effect(() -> new MobEffectInstance(MobEffects.SATURATION, 40, 0), 1.0F).build()), Items.BOWL));
+
     // --- BLUE GROVE ---
     public static final DeferredItem<Item> SPRUCE_CONE = ITEMS.register("spruce_cone", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> BLUEBERRY = ITEMS.register("blueberry",
@@ -133,11 +147,6 @@ public class NTItems {
     /** Sage tea also clears harmful effects (poison, wither, hunger and so on). */
     public static final DeferredItem<Item> SAGE_TEA       = tea("sage_tea",       MobEffects.ABSORPTION, 1200, true);
 
-    /** Heather honey: honey infused with heather. Drinking it clears harmful effects. */
-    public static final DeferredItem<Item> HEATHER_HONEY = ITEMS.register("heather_honey",
-            () -> ContainerFoodItem.tea(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
-                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).alwaysEdible()
-                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F).build()), true));
 
     // --- MYRTLE ---
     public static final DeferredItem<Item> MYRTLE_BERRY = ITEMS.register("myrtle_berry",
@@ -174,6 +183,12 @@ public class NTItems {
             spawnEgg("faun_spawn_egg", NTEntities.FAUN, 0x5D4037, 0xD7CCC8);
     public static final DeferredItem<DeferredSpawnEggItem> SONGBIRD_SPAWN_EGG =
             spawnEgg("songbird_spawn_egg", NTEntities.SONGBIRD, 0x3498DB, 0xECF0F1);
+
+    private static DeferredItem<Item> flowerHoney(String name, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect, int ticks, int level) {
+        return ITEMS.register(name, () -> ContainerFoodItem.syrup(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+                .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.1f)
+                        .effect(() -> new MobEffectInstance(effect, ticks, level), 1.0F).build())));
+    }
 
     private static DeferredItem<DeferredSpawnEggItem> spawnEgg(
             String name, Supplier<? extends EntityType<? extends Mob>> mob, int baseColor, int spotColor) {

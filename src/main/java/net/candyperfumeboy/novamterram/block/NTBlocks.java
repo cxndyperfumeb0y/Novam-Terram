@@ -174,6 +174,13 @@ public class NTBlocks {
             () -> new OliveHangingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA).noCollission().instabreak().randomTicks()));
     public static final DeferredBlock<Block> OLIVE_LEAVES = registerBlock("olive_leaves",
             () -> new OliveLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).randomTicks()));
+    // ---- Wreaths: hung on the side of a block, made from eight flowers ----
+    public static final DeferredBlock<Block> LAVENDER_WREATH = registerBlock("lavender_wreath", () -> new net.candyperfumeboy.novamterram.block.custom.WreathBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollission().instabreak().sound(SoundType.GRASS).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    public static final DeferredBlock<Block> GOLDENROD_WREATH = registerBlock("goldenrod_wreath", () -> new net.candyperfumeboy.novamterram.block.custom.WreathBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).noCollission().instabreak().sound(SoundType.GRASS).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    public static final DeferredBlock<Block> HEATHER_WREATH = registerBlock("heather_wreath", () -> new net.candyperfumeboy.novamterram.block.custom.WreathBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().sound(SoundType.GRASS).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
     public static final DeferredBlock<Block> SILVER_SAGE = NTFlora.cross("silver_sage", MobEffects.ABSORPTION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> PURPLE_CONEFLOWER = NTFlora.cross("purple_coneflower", MobEffects.DAMAGE_RESISTANCE, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> WILD_COLUMBINE = NTFlora.cross("wild_columbine", MobEffects.JUMP, Blocks.DANDELION, 0.65F);

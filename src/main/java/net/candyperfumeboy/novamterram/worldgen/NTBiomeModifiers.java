@@ -69,6 +69,8 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> BEARS_FOREST = registerKey("brown_bears_forest");
     public static final ResourceKey<BiomeModifier> BEARS_HIGHLAND = registerKey("brown_bears_highland");
     public static final ResourceKey<BiomeModifier> SEALS_COLD_SHORES = registerKey("seals_cold_shores");
+    public static final ResourceKey<BiomeModifier> GOATS_HIGHLANDS = registerKey("goats_highlands");
+    public static final ResourceKey<BiomeModifier> LLAMAS_UPLANDS = registerKey("llamas_uplands");
 
 
     // --- RIVERS, MYRTLE FIELDS, ROYAL FOREST ---
@@ -181,6 +183,19 @@ public class NTBiomeModifiers {
         bears(context, biomes, BEARS_FOREST, 4, Biomes.FOREST, Biomes.BIRCH_FOREST,
                 Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST);
         bears(context, biomes, BEARS_HIGHLAND, 3, Biomes.WINDSWEPT_FOREST, Biomes.MEADOW, Biomes.GROVE);
+
+        // Goat herds on our rocky highlands and moraines, llama herds on the dry uplands and prairie scrub
+        context.register(GOATS_HIGHLANDS, new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.ADIRONDACK_HIGHLANDS,
+                        net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MORAINE_HILLS,
+                        net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.APPALACHIAN_HIGHLANDS),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.GOAT, 6, 2, 4))));
+        context.register(LLAMAS_UPLANDS, new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MATORRAL_HILLS,
+                        net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.PRAIRIE_SCRUB),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.LLAMA, 5, 3, 5))));
 
         // Seals haul out on cold beaches and rocky shores (they also live in the Fjord Coast and Meltwater Basin)
         context.register(SEALS_COLD_SHORES, new BiomeModifiers.AddSpawnsBiomeModifier(

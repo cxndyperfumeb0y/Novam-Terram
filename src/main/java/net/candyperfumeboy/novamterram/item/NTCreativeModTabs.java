@@ -135,6 +135,16 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.GLOWCAP.get());
                         output.accept(NTItems.BLUEBERRY.get());
                         output.accept(NTItems.CRANBERRY.get());
+                        output.accept(NTBlocks.LAVENDER_WREATH.get());
+                        output.accept(NTBlocks.GOLDENROD_WREATH.get());
+                        output.accept(NTBlocks.HEATHER_WREATH.get());
+                        output.accept(NTItems.LAVENDER_HONEY.get());
+                        output.accept(NTItems.HEATHER_HONEY.get());
+                        output.accept(NTItems.GOLDENROD_HONEY.get());
+                        output.accept(NTItems.COLUMBINE_HONEY.get());
+                        output.accept(NTItems.BERRY_PIE.get());
+                        output.accept(NTItems.HONEYED_BERRIES.get());
+                        output.accept(NTItems.FORAGERS_STEW.get());
                         output.accept(NTItems.SAFFRON_THREADS.get());
                         output.accept(NTItems.SAFFRON_STEW.get());
                         output.accept(NTItems.POMEGRANATE.get());

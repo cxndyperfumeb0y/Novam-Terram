@@ -59,8 +59,18 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.BLUEBERRY.get());
         basicItem(NTItems.HUCKLEBERRY.get());
         basicItem(NTItems.CRANBERRY.get());
+        basicItem(NTItems.LAVENDER_HONEY.get());
+        basicItem(NTItems.HEATHER_HONEY.get());
+        basicItem(NTItems.GOLDENROD_HONEY.get());
+        basicItem(NTItems.COLUMBINE_HONEY.get());
+        basicItem(NTItems.BERRY_PIE.get());
+        basicItem(NTItems.HONEYED_BERRIES.get());
+        basicItem(NTItems.FORAGERS_STEW.get());
         basicItem(NTItems.SPRUCE_CONE.get());
         basicBlockItem(NTBlocks.HANGING_BLUE_LICHEN);
+        basicBlockItem(NTBlocks.LAVENDER_WREATH);
+        basicBlockItem(NTBlocks.GOLDENROD_WREATH);
+        basicBlockItem(NTBlocks.HEATHER_WREATH);
         basicBlockItem(NTBlocks.GLOWCAP);
 
         basicItem(NTItems.ALMOND.get());
