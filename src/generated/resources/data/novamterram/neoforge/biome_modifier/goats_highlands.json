@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "novamterram:adirondack_highlands",
+    "novamterram:moraine_hills",
+    "novamterram:appalachian_highlands"
+  ],
+  "spawners": {
+    "type": "minecraft:goat",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 6
+  }
+}

@@ -661,6 +661,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         var bog = NTBiomes.CRANBERRY_BOG.location();
         this.tag(BiomeTags.IS_OVERWORLD).addOptional(karst).addOptional(fjord).addOptional(melt).addOptional(joshua).addOptional(bog);
         this.tag(BiomeTags.IS_JUNGLE).addOptional(karst);
+        this.tag(BiomeTags.IS_BADLANDS).addOptional(joshua);          // it now grows on the mesa climate, so it counts as badlands
+        this.tag(BiomeTags.HAS_MINESHAFT_MESA).addOptional(joshua);
         this.tag(BiomeTags.IS_TAIGA).addOptional(fjord);
         this.tag(Tags.Biomes.IS_HOT_OVERWORLD).addOptional(karst).addOptional(joshua);
         this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(fjord).addOptional(melt);

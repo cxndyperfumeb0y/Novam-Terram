@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_blanket_flower": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:blanket_flower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:red_dye_from_blanket_flower"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_blanket_flower"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:red_dye_from_blanket_flower"
+    ]
+  }
+}

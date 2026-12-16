@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "novamterram:porcini"
+    },
+    {
+      "item": "novamterram:wintergreen"
+    },
+    {
+      "tag": "novamterram:forage_berries"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:foragers_stew"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "novamterram:matorral_hills",
+    "novamterram:prairie_scrub"
+  ],
+  "spawners": {
+    "type": "minecraft:llama",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 5
+  }
+}

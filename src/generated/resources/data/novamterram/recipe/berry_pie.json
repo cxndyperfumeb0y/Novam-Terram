@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "novamterram:forage_berries"
+    },
+    {
+      "tag": "novamterram:forage_berries"
+    },
+    {
+      "tag": "novamterram:forage_berries"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:egg"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:berry_pie"
+  }
+}

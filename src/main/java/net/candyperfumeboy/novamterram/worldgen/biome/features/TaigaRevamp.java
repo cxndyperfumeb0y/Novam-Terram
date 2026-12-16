@@ -58,8 +58,6 @@ public final class TaigaRevamp {
     private static final ResourceKey<PlacedFeature> GIANT_STUMP = key("giant_stump");
     private static final ResourceKey<PlacedFeature> SNOW_PATCHES = key("snow_patches");
     private static final ResourceKey<PlacedFeature> SNOWY_FROST = key("snowy_frost_spruce");
-    private static final ResourceKey<PlacedFeature> PINE_GREAT = key("pine_great_red_spruce");
-    private static final ResourceKey<PlacedFeature> SPRUCE_GREAT = key("spruce_great_red_spruce");
     // understory shared by all four, in this order
     private static final ResourceKey<PlacedFeature> BERRIES = key("berries");
     private static final ResourceKey<PlacedFeature> BUNCHBERRY = key("bunchberry");
@@ -107,8 +105,6 @@ public final class TaigaRevamp {
         tree(context, configured.getOrThrow(NTConfiguredFeatures.SPIRE_SPRUCE_KEY), PINE_SPIRE, RarityFilter.onAverageOnceEvery(4));
         tree(context, configured.getOrThrow(NTConfiguredFeatures.SPIRE_SPRUCE_KEY), SPRUCE_SPIRE, RarityFilter.onAverageOnceEvery(4));
         tree(context, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY), SNOWY_FROST, RarityFilter.onAverageOnceEvery(2));
-        tree(context, configured.getOrThrow(NTConfiguredFeatures.GREAT_RED_SPRUCE_KEY), PINE_GREAT, RarityFilter.onAverageOnceEvery(7));
-        tree(context, configured.getOrThrow(NTConfiguredFeatures.GREAT_RED_SPRUCE_KEY), SPRUCE_GREAT, RarityFilter.onAverageOnceEvery(6));
 
         NTPlacedFeatures.gate("plants");
         plant(context, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH), BERRIES, RarityFilter.onAverageOnceEvery(2));
@@ -156,8 +152,8 @@ public final class TaigaRevamp {
                 biomes.getOrThrow(Biomes.OLD_GROWTH_PINE_TAIGA), biomes.getOrThrow(Biomes.OLD_GROWTH_SPRUCE_TAIGA));
         add(context, biomes, features, ADD_TAIGA, Biomes.TAIGA, TAIGA_FIR, TAIGA_FROST, TAIGA_SPIRE, TAIGA_WIND);
         add(context, biomes, features, ADD_SNOWY, Biomes.SNOWY_TAIGA, SNOWY_FROST, SNOWY_LADEN, SNOWY_WIND);
-        add(context, biomes, features, ADD_PINE, Biomes.OLD_GROWTH_PINE_TAIGA, PINE_GREAT, PINE_SPIRE);
-        add(context, biomes, features, ADD_SPRUCE, Biomes.OLD_GROWTH_SPRUCE_TAIGA, SPRUCE_GREAT, SPRUCE_SPIRE);
+        add(context, biomes, features, ADD_PINE, Biomes.OLD_GROWTH_PINE_TAIGA, PINE_SPIRE);
+        add(context, biomes, features, ADD_SPRUCE, Biomes.OLD_GROWTH_SPRUCE_TAIGA, SPRUCE_SPIRE);
 
         context.register(ADD_CLEARINGS, new BiomeModifiers.AddFeaturesBiomeModifier(HolderSet.direct(biomes.getOrThrow(Biomes.TAIGA)),
                 HolderSet.direct(features.getOrThrow(CLEARING_GRASS), features.getOrThrow(CLEARING_FLOWERS)),

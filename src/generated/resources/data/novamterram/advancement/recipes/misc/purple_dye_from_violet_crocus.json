@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:purple_dye_from_violet_crocus"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_violet_crocus": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:violet_crocus"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_violet_crocus"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:purple_dye_from_violet_crocus"
+    ]
+  }
+}

@@ -23,16 +23,19 @@ public class HerdMarkingLayer<T extends LivingEntity, M extends EntityModel<T>> 
     /** @param prefix "llama" or "goat": textures/entity/markings/PREFIX_dark.png, _pale.png and _speckle.png */
     public HerdMarkingLayer(RenderLayerParent<T, M> parent, String prefix) {
         super(parent);
-        this.markings = new ResourceLocation[] {
-                ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/markings/" + prefix + "_dark.png"),
-                ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/markings/" + prefix + "_pale.png"),
-                ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/markings/" + prefix + "_speckle.png")};
+        String[] names = prefix.equals("llama")
+                ? new String[] {"dark", "pale", "speckle", "socks", "mask"}
+                : new String[] {"dark", "pale", "speckle", "dapple", "frost"};
+        this.markings = new ResourceLocation[names.length];
+        for (int i = 0; i < names.length; i++) {
+            this.markings[i] = ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/markings/" + prefix + "_" + names[i] + ".png");
+        }
     }
 
-    /** -1 for a plain coat, otherwise 0 to 2. */
+    /** -1 for a plain coat (four animals in nine), otherwise 0 to 4. */
     public static int markingOf(LivingEntity entity) {
-        int roll = Math.floorMod(entity.getUUID().hashCode(), 6);
-        return roll < 3 ? -1 : roll - 3;
+        int roll = Math.floorMod(entity.getUUID().hashCode(), 9);
+        return roll < 4 ? -1 : roll - 4;
     }
 
     @Override

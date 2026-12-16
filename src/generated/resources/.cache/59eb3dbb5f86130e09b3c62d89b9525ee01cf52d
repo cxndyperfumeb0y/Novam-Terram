@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T01:19:05.5968411	Loot Tables
+// 1.21.1	2026-12-15T02:01:12.8408983	Loot Tables
 9a7802bfa4393505d71cd81b184c14a2a37580cb data/novamterram/loot_table/blocks/acacia_bird_feeder.json
 0d680d20b92c793f917dd1af3160f45945325c6b data/novamterram/loot_table/blocks/agave.json
 a5813ed02666bde1ad20e41508de062671a92add data/novamterram/loot_table/blocks/alder_bird_feeder.json
@@ -273,6 +273,7 @@ b10cd6095d72f3074ea22ff388a9fc520c2f881d data/novamterram/loot_table/blocks/gnei
 27962daca8f0974e6d0322da1de05e1b51313030 data/novamterram/loot_table/blocks/gneiss_tile_wall.json
 b85dfe365b4c0dce190838c4bc54ba8d4c54f44d data/novamterram/loot_table/blocks/gneiss_wall.json
 f729a0beb42bb8ce5419f14401faf847193e297e data/novamterram/loot_table/blocks/goldenrod.json
+9c29288cedb35a752860d038d431accc06fbc79e data/novamterram/loot_table/blocks/goldenrod_wreath.json
 dceb1dcf04f32feaf99d905b64ea9ba52e8569bd data/novamterram/loot_table/blocks/golden_aspen_leaves.json
 165583551c0ad93fad43c682f109827477573ec8 data/novamterram/loot_table/blocks/golden_broom.json
 28045ed8aae8e86b4f4fdb1b57fe6e1dad1145cb data/novamterram/loot_table/blocks/golden_crocus.json
@@ -280,6 +281,7 @@ dceb1dcf04f32feaf99d905b64ea9ba52e8569bd data/novamterram/loot_table/blocks/gold
 e2f7a91774518247f141e65c4641859fb3e5dda8 data/novamterram/loot_table/blocks/hanging_blue_lichen.json
 2799286630d37cd6f8270a8332e6774551de8815 data/novamterram/loot_table/blocks/heather.json
 5b75bfb9f668146ce7cd5bbefd8b41fa1cc1f23d data/novamterram/loot_table/blocks/heather_petals.json
+e60f949c0574b2526a9fd18cbec795320df5bc5f data/novamterram/loot_table/blocks/heather_wreath.json
 79493747c0d8ce754a9d906d10e4c1c6a910378f data/novamterram/loot_table/blocks/hickory_bird_feeder.json
 41b00d1063efaf364615febe97a2ff06824a86b2 data/novamterram/loot_table/blocks/hickory_button.json
 03cbfea06e0094ddfbefebadaed28eaf2d841b50 data/novamterram/loot_table/blocks/hickory_door.json
@@ -328,6 +330,7 @@ c66425ff13294b80391f6fb7f0a7e220a3b090d2 data/novamterram/loot_table/blocks/larc
 8f99fac5c741ef6237939b04f9dedfc57d6cc5da data/novamterram/loot_table/blocks/larch_wood.json
 558ee05520c61110f07bd5c902a07d03dd62c7ab data/novamterram/loot_table/blocks/lavender.json
 af8f36e16acf03d5d49a09c42d012f64e1414cbe data/novamterram/loot_table/blocks/lavender_petals.json
+043f690a9418633954172db7c58c19420d251460 data/novamterram/loot_table/blocks/lavender_wreath.json
 575f464142505db52c2f89f32f77f5ad2703cb8c data/novamterram/loot_table/blocks/lignite_block.json
 58752a0027b7d1587d657520c6f2f7506384189c data/novamterram/loot_table/blocks/lignite_end_ore.json
 bf6098da5d5c59e1d74fd5264c9f70ff7aa2b911 data/novamterram/loot_table/blocks/lignite_nether_ore.json

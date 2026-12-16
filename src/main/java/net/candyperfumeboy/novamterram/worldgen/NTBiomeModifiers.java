@@ -71,6 +71,8 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> SEALS_COLD_SHORES = registerKey("seals_cold_shores");
     public static final ResourceKey<BiomeModifier> GOATS_HIGHLANDS = registerKey("goats_highlands");
     public static final ResourceKey<BiomeModifier> LLAMAS_UPLANDS = registerKey("llamas_uplands");
+    public static final ResourceKey<BiomeModifier> GOATS_PEAKS = registerKey("goats_peaks");
+    public static final ResourceKey<BiomeModifier> GOATS_FJORD_KARST = registerKey("goats_fjord_karst");
 
 
     // --- RIVERS, MYRTLE FIELDS, ROYAL FOREST ---
@@ -143,6 +145,7 @@ public class NTBiomeModifiers {
         net.candyperfumeboy.novamterram.worldgen.biome.features.DesertRevamp.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.TaigaRevamp.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.GloomRevamp.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.BurrowFeatures.modifiers(context, biomes, placedFeatures);
 
     }
 
@@ -191,6 +194,16 @@ public class NTBiomeModifiers {
                         net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.APPALACHIAN_HIGHLANDS),
                 java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
                         net.minecraft.world.entity.EntityType.GOAT, 6, 2, 4))));
+        // big herds on the Andean heights, smaller ones on the fjord cliffs and the karst towers
+        context.register(GOATS_PEAKS, new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.ANDEAN_HILLS),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.GOAT, 12, 3, 6))));
+        context.register(GOATS_FJORD_KARST, new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.FJORD_COAST,
+                        net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.KARST_JUNGLE),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.GOAT, 5, 2, 3))));
         context.register(LLAMAS_UPLANDS, new BiomeModifiers.AddSpawnsBiomeModifier(
                 biomeSet(biomes, net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MATORRAL_HILLS,
                         net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.PRAIRIE_SCRUB),

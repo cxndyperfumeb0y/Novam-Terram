@@ -1,5 +1,5 @@
 {
-  "feature": "novamterram:great_red_spruce",
+  "feature": "minecraft:huge_red_mushroom",
   "placement": [
     {
       "type": "novamterram:placement_filter",
@@ -7,7 +7,7 @@
     },
     {
       "type": "minecraft:rarity_filter",
-      "chance": 6
+      "chance": 18
     },
     {
       "type": "minecraft:in_square"

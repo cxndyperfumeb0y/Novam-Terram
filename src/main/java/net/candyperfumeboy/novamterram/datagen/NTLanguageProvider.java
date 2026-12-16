@@ -56,6 +56,7 @@ public class NTLanguageProvider extends LanguageProvider {
         biomeName(NTBiomes.BLUE_GROVE, "Blue Taiga Grove");
         biomeName(NTBiomes.AEGEAN, "Aegean Coast");
         biomeName(NTBiomes.HEATH, "Highland Heath");
+        biomeName(NTBiomes.BLACKWOOD_FOREST, "The Blackwoods");
         addBlock(NTBlocks.LIGNITE_BLOCK, "Block of Lignite");
         addBlock(NTBlocks.LIGNITE_NETHER_ORE, "Nether Lignite Ore");
         addBlock(NTBlocks.LIGNITE_END_ORE, "End Lignite Ore");

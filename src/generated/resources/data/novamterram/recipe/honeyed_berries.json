@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "novamterram:forage_berries"
+    },
+    {
+      "tag": "novamterram:forage_berries"
+    },
+    {
+      "tag": "novamterram:forage_berries"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "novamterram:honeyed_berries"
+  }
+}

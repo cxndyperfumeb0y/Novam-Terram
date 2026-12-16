@@ -51,6 +51,10 @@ public class NTAdvancements implements AdvancementProvider.AdvancementGenerator 
         put("geologist", "Geologist", "Collect every kind of rock: marble, limestone, slate, serpentinite, rhyolite, gneiss, travertine, chalk, shale and soapstone.");
         for (ResourceKey<Biome> key : NTBiomes.ALL) {
             String name = key.location().getPath();
+            if (name.equals("blackwood_forest")) {
+                put("visit_" + name, "The Blackwoods", "Visit the Blackwoods.");   // its in-game name (the id stays the same)
+                continue;
+            }
             put("visit_" + name, NTLanguageProvider.toTitle(name), "Visit the " + NTLanguageProvider.toTitle(name) + ".");
         }
     }

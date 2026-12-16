@@ -4,7 +4,7 @@
     "base_height": 1,
     "bee_chance": 0.0,
     "leaves": {
-      "Name": "novamterram:willow_leaves",
+      "Name": "novamterram:weeping_willow_leaves",
       "Properties": {
         "distance": "7",
         "persistent": "false",

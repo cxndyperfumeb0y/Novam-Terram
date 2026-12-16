@@ -442,6 +442,9 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> THAW_FLOWERS_PLACED         = registerKey("thaw_flowers_placed");
     public static final ResourceKey<PlacedFeature> THAW_CROCUS_PLACED          = registerKey("thaw_crocus_placed");
     public static final ResourceKey<PlacedFeature> THAW_GRASS_PLACED           = registerKey("thaw_grass_placed");
+    public static final ResourceKey<PlacedFeature> MATORRAL_DOME_PLACED = registerKey("matorral_dome_placed");
+    public static final ResourceKey<PlacedFeature> MATORRAL_UMBRELLA_PLACED = registerKey("matorral_umbrella_placed");
+    public static final ResourceKey<PlacedFeature> MATORRAL_COLUMN_PLACED = registerKey("matorral_column_placed");
     public static final ResourceKey<PlacedFeature> THAW_WILLOW_PLACED          = registerKey("thaw_willow_placed");
     public static final ResourceKey<PlacedFeature> SILVERBIRCH_TREES_PLACED    = registerKey("silverbirch_trees_placed");
     public static final ResourceKey<PlacedFeature> THAW_SQUILL_PLACED = registerKey("thaw_squill_placed");
@@ -516,6 +519,7 @@ public class NTPlacedFeatures {
         net.candyperfumeboy.novamterram.worldgen.biome.features.TaigaRevamp.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.GloomRevamp.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.NewBiomeFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.BurrowFeatures.placed(context);
         gateSource = null;
         net.candyperfumeboy.novamterram.worldgen.biome.features.SavannaRevamp.variants(context);
     }

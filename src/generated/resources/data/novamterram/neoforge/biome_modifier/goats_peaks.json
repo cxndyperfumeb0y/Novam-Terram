@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "novamterram:andean_hills",
+  "spawners": {
+    "type": "minecraft:goat",
+    "maxCount": 6,
+    "minCount": 3,
+    "weight": 12
+  }
+}

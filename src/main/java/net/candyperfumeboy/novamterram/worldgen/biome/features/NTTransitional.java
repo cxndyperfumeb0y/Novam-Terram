@@ -259,7 +259,7 @@ public final class NTTransitional {
         NTConfiguredFeatures.register(context, MIOMBO_GOLD_KEY, NTFeatures.MIOMBO_TREE.get(),
                 HandTreeConfiguration.of(NTBlocks.MIOMBO.log.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), 7, 4.0F, 0F));
         NTConfiguredFeatures.register(context, MIOMBO_COPPER_KEY, NTFeatures.MIOMBO_TREE.get(),
-                HandTreeConfiguration.of(NTBlocks.MIOMBO.log.get(), NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), 7, 4.0F, 0F));
+                HandTreeConfiguration.of(NTBlocks.MIOMBO.log.get(), NTBlocks.WILLOW.leaves.get(), 7, 4.0F, 0F));
         NTConfiguredFeatures.register(context, MIOMBO_ACACIA_KEY, NTFeatures.SAVANNA_UMBRELLA.get(),
                 HandTreeConfiguration.of(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES, 8, 4.0F, 0F));
         NTConfiguredFeatures.register(context, MIOMBO_THICKET_KEY, Feature.TREE,

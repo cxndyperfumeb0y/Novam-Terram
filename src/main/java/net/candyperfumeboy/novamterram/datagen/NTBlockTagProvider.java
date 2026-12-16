@@ -133,10 +133,15 @@ public class NTBlockTagProvider extends BlockTagsProvider {
             switch (plant.kind()) {
                 case CROSS, CROSS_CUSTOM -> tag(BlockTags.SMALL_FLOWERS).add(plant.block().get());
                 case TALL -> tag(BlockTags.TALL_FLOWERS).add(plant.block().get());
+                case BUSH -> tag(BlockTags.FLOWERS).add(plant.block().get());   // berry bushes are visited by bees too
                 case SAPLING -> tag(BlockTags.SAPLINGS).add(plant.block().get());
                 default -> { }
             }
         }
+        // bees also work the blossoming trees
+        tag(BlockTags.FLOWERS).add(NTBlocks.PAULOWNIA_LEAVES.get(), NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(),
+                NTBlocks.WISTERIA_LEAVES.get(), NTBlocks.JACARANDA_LEAVES.get(), NTBlocks.RHODODENDRON_LEAVES.get(),
+                NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.RED_MYRTLE_LEAVES.get(), NTBlocks.PURPLE_MYRTLE_LEAVES.get());
         NTBlocks.BIRD_FEEDERS.values().forEach(feeder -> tag(BlockTags.MINEABLE_WITH_AXE).add(feeder.get()));
         tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.MAPLE_SPOUT.get(), NTBlocks.WHITE_PUMPKIN.get(), NTBlocks.STRIPED_SQUASH.get(),
                 NTBlocks.CARVED_WHITE_PUMPKIN.get(), NTBlocks.WHITE_JACK_O_LANTERN.get(), NTBlocks.CARVED_STRIPED_SQUASH.get(), NTBlocks.STRIPED_JACK_O_LANTERN.get());

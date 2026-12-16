@@ -460,7 +460,7 @@ final class NTPlacedPlants {
         register(context, AUTUMNAL_BRAMBLES_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_BRAMBLES),
                 onSurface(RarityFilter.onAverageOnceEvery(14)));
         register(context, AUTUMNAL_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_LEAF_PILE_KEY),
-                underLeaves(8, NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), NTBlocks.MAPLE.leaves.get()));
+                underLeaves(8, NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), NTBlocks.MAPLE.leaves.get()));
 
         register(context, GOLDEN_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_LEAF_PILE_KEY),
                 underLeaves(10, NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));

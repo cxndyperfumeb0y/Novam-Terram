@@ -34,6 +34,9 @@ public class NTItems {
     public static final DeferredItem<Item> BEAR_CLAW = ITEMS.registerSimpleItem("bear_claw");
 
     // --- FOOD ---
+    /** Worn by a goat: it follows its keeper, rings as it walks and never wanders off for good. */
+    public static final DeferredItem<Item> GOAT_BELL = ITEMS.register("goat_bell",
+            () -> new Item(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<Item> OLIVE = ITEMS.register("olive",
             () -> new OliveItem(new Item.Properties()
                     .food(new FoodProperties.Builder()

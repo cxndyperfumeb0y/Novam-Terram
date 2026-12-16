@@ -1,5 +1,5 @@
 {
-  "feature": "novamterram:matorral_shrub",
+  "feature": "novamterram:savanna_scrub",
   "placement": [
     {
       "type": "novamterram:placement_filter",
@@ -9,8 +9,8 @@
       "type": "minecraft:count",
       "count": {
         "type": "minecraft:uniform",
-        "max_inclusive": 6,
-        "min_inclusive": 4
+        "max_inclusive": 4,
+        "min_inclusive": 2
       }
     },
     {

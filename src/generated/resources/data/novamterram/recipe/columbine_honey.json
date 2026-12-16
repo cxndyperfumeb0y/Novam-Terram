@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "item": "novamterram:wild_columbine"
+    },
+    {
+      "item": "novamterram:wild_columbine"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:columbine_honey"
+  }
+}

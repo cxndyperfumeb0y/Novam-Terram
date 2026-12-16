@@ -71,7 +71,9 @@
     [
       "minecraft:glow_lichen",
       "novamterram:matorral_shrub_placed",
-      "novamterram:matorral_olive_placed",
+      "novamterram:matorral_dome_placed",
+      "novamterram:matorral_umbrella_placed",
+      "novamterram:matorral_column_placed",
       "novamterram:matorral_scrub_placed",
       "novamterram:matorral_grass_placed",
       "novamterram:matorral_tall_placed",

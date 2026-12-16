@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "item": "novamterram:lavender"
+    },
+    {
+      "item": "novamterram:lavender"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:lavender_honey"
+  }
+}

@@ -6,13 +6,18 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 
 import java.util.Locale;
 
 /** The faun's coat colours. */
 public enum FaunCoat {
-    FOREST("faun"), AUTUMN("faun_autumn"), SNOW("faun_snow"), WHITE("faun_white");
+    // New coats go at the END: the coat is synced by position.
+    FOREST("faun"), AUTUMN("faun_autumn"), SNOW("faun_snow"), WHITE("faun_white"),
+    DARK("faun_dark"), DUN("faun_dun"), SPOTTED("faun_spotted"), ASH("faun_ash");
 
     /** Edit data/novamterram/tags/worldgen/biome/autumn_faun_biomes.json to change where autumn coats appear. */
     private static final TagKey<Biome> AUTUMN_BIOMES = TagKey.create(Registries.BIOME,
@@ -52,8 +57,21 @@ public enum FaunCoat {
 
     /** White is not tied to a biome; it is rolled separately as a rare spawn. */
     public static FaunCoat forBiome(Holder<Biome> biome, BlockPos pos) {
-        if (biome.is(AUTUMN_BIOMES)) return AUTUMN;
-        if (biome.value().coldEnoughToSnow(pos)) return SNOW;
-        return FOREST;
+        return forBiome(biome, pos, RandomSource.create(pos.asLong()));
+    }
+
+    /** Dark coats in gloomy woods, dun in dry country, and the rest mix the forest brown with spotted and ash-grey coats. */
+    public static FaunCoat forBiome(Holder<Biome> biome, BlockPos pos, RandomSource random) {
+        if (biome.is(AUTUMN_BIOMES)) return random.nextInt(5) == 0 ? SPOTTED : AUTUMN;
+        if (biome.value().coldEnoughToSnow(pos)) return random.nextInt(4) == 0 ? ASH : SNOW;
+        if (biome.is(Biomes.DARK_FOREST) || biome.is(Biomes.SWAMP) || biome.is(Biomes.MANGROVE_SWAMP) || biome.is(Biomes.OLD_GROWTH_SPRUCE_TAIGA)
+                || biome.is(Biomes.OLD_GROWTH_PINE_TAIGA)) {
+            return random.nextInt(3) == 0 ? FOREST : DARK;
+        }
+        if (biome.is(BiomeTags.IS_SAVANNA) || biome.is(BiomeTags.IS_BADLANDS) || biome.is(Biomes.DESERT) || biome.is(Biomes.WINDSWEPT_SAVANNA)) {
+            return random.nextInt(4) == 0 ? FOREST : DUN;
+        }
+        int roll = random.nextInt(10);
+        return roll < 2 ? SPOTTED : roll < 3 ? ASH : roll < 4 ? DARK : FOREST;
     }
 }

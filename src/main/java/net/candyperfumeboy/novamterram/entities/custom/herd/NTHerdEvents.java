@@ -25,6 +25,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
+import net.candyperfumeboy.novamterram.entities.custom.bears.SpectacledBearEntity;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
@@ -133,6 +135,43 @@ public class NTHerdEvents {
             Vec3 motion = goat.getDeltaMovement();
             goat.setDeltaMovement(motion.x, 0.45D, motion.z);   // a kid leaps for no reason
             goat.hasImpulse = true;
+        }
+    }
+
+    /** Goats hate spectacled bears: an adult goat that sees one charges it. */
+    @SubscribeEvent
+    public static void onGoatFeud(EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof Goat goat) || goat.level().isClientSide || goat.isBaby()) return;
+        if ((goat.tickCount + goat.getId()) % 5 != 0) return;
+        List<SpectacledBearEntity> bears = goat.level().getEntitiesOfClass(SpectacledBearEntity.class, goat.getBoundingBox().inflate(12.0D, 4.0D, 12.0D),
+                bear -> bear.isAlive() && !bear.isBaby());
+        if (bears.isEmpty()) return;
+        SpectacledBearEntity nearest = bears.get(0);
+        for (SpectacledBearEntity bear : bears) {
+            if (bear.distanceToSqr(goat) < nearest.distanceToSqr(goat)) nearest = bear;
+        }
+        GoatCharge.charge(goat, nearest);
+        // the rest of the herd joins in
+        for (Goat other : goat.level().getEntitiesOfClass(Goat.class, goat.getBoundingBox().inflate(10.0D))) {
+            if (other != goat) GoatCharge.charge(other, nearest);
+        }
+    }
+
+    /** A bear never turns on a goat: it runs from them (its avoid goal), it does not fight back. */
+    @SubscribeEvent
+    public static void onBearTarget(LivingChangeTargetEvent event) {
+        if (event.getEntity() instanceof SpectacledBearEntity && event.getNewAboutToBeSetTarget() instanceof Goat) {
+            event.setCanceled(true);
+        }
+    }
+
+    /** A hurt goat's herd charges whatever hurt it. */
+    @SubscribeEvent
+    public static void onGoatHurt(LivingIncomingDamageEvent event) {
+        if (!(event.getEntity() instanceof Goat victim) || victim.level().isClientSide) return;
+        if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || attacker instanceof Goat || attacker instanceof Player) return;
+        for (Goat member : victim.level().getEntitiesOfClass(Goat.class, victim.getBoundingBox().inflate(10.0D))) {
+            GoatCharge.charge(member, attacker);
         }
     }
 

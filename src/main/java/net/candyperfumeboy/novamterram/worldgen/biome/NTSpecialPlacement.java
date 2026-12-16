@@ -146,7 +146,7 @@ public final class NTSpecialPlacement {
     private static final float KARST_W_MIN = 0.35F;
 
     // ---- Fjord Coast: the cold coast (terrain: fjord_boost.json). Checked first of the cold special biomes.
-    private static final float FJORD_T_MIN = -0.50F, FJORD_T_MAX = -0.10F;
+    private static final float FJORD_T_MIN = -0.80F, FJORD_T_MAX = -0.26F;   // vanilla's cold and frozen oceans are colder than -0.15, so the sea beside it is always cold
     private static final float FJORD_C_MIN = -0.03F, FJORD_C_MAX = 0.25F;
 
     // ---- Meltwater Basin: cold, flat, inland ground on one weirdness band, with no terrain change of its own ----
@@ -159,19 +159,19 @@ public final class NTSpecialPlacement {
 
     // ---- Joshua Tree Mesa: hot, dry, inland; only the flat tops of the mesas (terrain: joshua_boost.json), which the Sahel
     // (low ground, lift at most 0.30) never reaches. Checked before the Sahel.
-    private static final float JOSHUA_T_MIN = 0.50F;
-    private static final float JOSHUA_H_MAX = -0.20F;
-    private static final float JOSHUA_C_MIN = 0.20F;
-    private static final float JOSHUA_E_MAX = 0.35F;
-    private static final float JOSHUA_MIN_LIFT = 0.40F;
+    // Joshua Tree Mesa: the climate of vanilla's plain badlands (hot, arid, inland), hotter than the Andean band (which ends at 0.55)
+    // so the two never compete. Only plain badlands are replaced (see allowed()); eroded and wooded badlands stay vanilla.
+    private static final float JOSHUA_T_MIN = 0.58F;
+    private static final float JOSHUA_H_MAX = -0.10F;
+    private static final float JOSHUA_C_MIN = 0.10F;
 
     // ---- Cranberry Bog: cool, wet, flat lowland on the plain (negative weirdness) side ----
     private static final float BOG_T_MIN = -0.40F, BOG_T_MAX = -0.12F;
     private static final float BOG_H_MIN = 0.30F;
     private static final float BOG_C_MIN = 0.0F, BOG_C_MAX = 0.45F;
-    private static final float BOG_E_MIN = 0.55F;
+    private static final float BOG_E_MIN = 0.62F;   // the flattest ground only
     private static final float BOG_W_MAX = 0.0F;
-    private static final float BOG_MAX_LIFT = 0.30F;
+    private static final float BOG_MAX_LIFT = 0.22F;
 
     private static final Map<BiomeSource, Map<ResourceKey<Biome>, Holder<Biome>>> CACHE = new ConcurrentHashMap<>();
 
@@ -191,6 +191,14 @@ public final class NTSpecialPlacement {
                 target.continentalness() / 10000.0F, target.erosion() / 10000.0F,
                 target.weirdness() / 10000.0F);
         if (wanted == null) return chosen;
+        if (wanted.equals(NTBiomes.JOSHUA_TREE_MESA) && !allowed(wanted, chosen)) {
+            // not badlands here: the ground goes to whatever else would have taken it (Sahel, Matorral and so on)
+            wanted = pick(false, offset - VANILLA_DEEP_OCEAN_OFFSET,
+                    target.temperature() / 10000.0F, target.humidity() / 10000.0F,
+                    target.continentalness() / 10000.0F, target.erosion() / 10000.0F,
+                    target.weirdness() / 10000.0F);
+            if (wanted == null) return chosen;
+        }
         // The transitional biomes only ever replace the vanilla biomes they are meant to blend (never swamp, beach, etc.).
         if (!allowed(wanted, chosen)) return chosen;
 
@@ -230,9 +238,17 @@ public final class NTSpecialPlacement {
             return chosen.is(net.minecraft.tags.BiomeTags.IS_JUNGLE) || chosen.is(NTBiomes.RAINFOREST);
         }
         if (wanted.equals(NTBiomes.JOSHUA_TREE_MESA)) {
-            return chosen.is(Biomes.DESERT) || chosen.is(Biomes.SAVANNA) || chosen.is(Biomes.SAVANNA_PLATEAU) || chosen.is(NTBiomes.SAHEL);
+            return chosen.is(Biomes.BADLANDS);
         }
-        if (wanted.equals(NTBiomes.FJORD_COAST) || wanted.equals(NTBiomes.MELTWATER_BASIN) || wanted.equals(NTBiomes.CRANBERRY_BOG)) {
+        if (wanted.equals(NTBiomes.FJORD_COAST)) {
+            // only cold vanilla coast and land beside a cold sea: never forest or plains
+            boolean vanilla = chosen.unwrapKey().map(k -> k.location().getNamespace().equals("minecraft")).orElse(false);
+            return vanilla && !chosen.is(net.minecraft.tags.BiomeTags.IS_OCEAN) && !chosen.is(net.minecraft.tags.BiomeTags.IS_DEEP_OCEAN)
+                    && (chosen.is(net.minecraft.tags.BiomeTags.IS_TAIGA) || chosen.is(Biomes.SNOWY_BEACH) || chosen.is(Biomes.SNOWY_PLAINS)
+                    || chosen.is(Biomes.STONY_SHORE) || chosen.is(Biomes.GROVE) || chosen.is(Biomes.SNOWY_SLOPES) || chosen.is(Biomes.ICE_SPIKES)
+                    || chosen.is(Biomes.WINDSWEPT_HILLS));
+        }
+        if (wanted.equals(NTBiomes.MELTWATER_BASIN) || wanted.equals(NTBiomes.CRANBERRY_BOG)) {
             // vanilla land (and the cold beaches and shores of the fjord): never our own biomes, rivers or deep water
             boolean vanilla = chosen.unwrapKey().map(k -> k.location().getNamespace().equals("minecraft")).orElse(false);
             return vanilla && !chosen.is(net.minecraft.tags.BiomeTags.IS_OCEAN) && !chosen.is(net.minecraft.tags.BiomeTags.IS_DEEP_OCEAN)
@@ -247,6 +263,11 @@ public final class NTSpecialPlacement {
 
     /** Returns the special biome for this climate, or null to leave the normal choice. */
     static ResourceKey<Biome> pick(float lift, float t, float h, float c, float e, float w) {
+        return pick(true, lift, t, h, c, e, w);
+    }
+
+    /** @param joshua false leaves out the Joshua Tree Mesa, for ground where vanilla chose something other than plain badlands. */
+    static ResourceKey<Biome> pick(boolean joshua, float lift, float t, float h, float c, float e, float w) {
         if (c >= ISLAND_C_MIN && c <= ISLAND_C_MAX) {
             if (lift < ISLAND_SHORE_LIFT) return null;
             boolean wet = t >= TROPICAL_MIN_TEMP && h >= TROPICAL_MIN_HUMIDITY;
@@ -268,8 +289,7 @@ public final class NTSpecialPlacement {
         if (Config.ENABLE_FJORD_COAST.get() && c >= FJORD_C_MIN && c <= FJORD_C_MAX && t >= FJORD_T_MIN && t <= FJORD_T_MAX) {
             return NTBiomes.FJORD_COAST;
         }
-        if (Config.ENABLE_JOSHUA_TREE_MESA.get() && lift >= JOSHUA_MIN_LIFT && c >= JOSHUA_C_MIN && t >= JOSHUA_T_MIN
-                && h <= JOSHUA_H_MAX && e <= JOSHUA_E_MAX) {
+        if (joshua && Config.ENABLE_JOSHUA_TREE_MESA.get() && c >= JOSHUA_C_MIN && t >= JOSHUA_T_MIN && h <= JOSHUA_H_MAX) {
             return NTBiomes.JOSHUA_TREE_MESA;
         }
         if (Config.ENABLE_MELTWATER_BASIN.get() && lift <= MELT_MAX_LIFT && c >= MELT_C_MIN && e >= MELT_E_MIN

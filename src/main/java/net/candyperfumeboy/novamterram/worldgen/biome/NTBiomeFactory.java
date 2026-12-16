@@ -547,7 +547,9 @@ public class NTBiomeFactory {
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.MATORRAL_TOR_PLACED, NTPlacedFeatures.MATORRAL_BOULDER_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.MATORRAL_SHRUB_PLACED,
-                NTPlacedFeatures.MATORRAL_OLIVE_PLACED,
+                NTPlacedFeatures.MATORRAL_DOME_PLACED,
+                NTPlacedFeatures.MATORRAL_UMBRELLA_PLACED,
+                NTPlacedFeatures.MATORRAL_COLUMN_PLACED,
                 NTPlacedFeatures.MATORRAL_SCRUB_PLACED,
                 NTPlacedFeatures.MATORRAL_GRASS_PLACED,
                 NTPlacedFeatures.MATORRAL_TALL_PLACED,
@@ -629,6 +631,9 @@ public class NTBiomeFactory {
         add(gen, Decoration.UNDERGROUND_DECORATION, NewBiomeFeatures.K_DRIPSTONE_PLACED, NewBiomeFeatures.K_LARGE_DRIPSTONE_PLACED, NewBiomeFeatures.K_LICHEN_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NewBiomeFeatures.K_JUNGLE_PLACED,
+                NewBiomeFeatures.K_TOWER_PLACED,
+                NewBiomeFeatures.K_TERRACE_PLACED,
+                NewBiomeFeatures.K_LEANER_PLACED,
                 NewBiomeFeatures.K_MEGA_PLACED,
                 NewBiomeFeatures.K_BUSH_PLACED,
                 NewBiomeFeatures.K_TEAK_PLACED,
@@ -712,6 +717,7 @@ public class NTBiomeFactory {
         add(gen, Decoration.VEGETAL_DECORATION,
                 NewBiomeFeatures.J_TREE_PLACED,
                 NewBiomeFeatures.J_TREE_SPARSE_PLACED,
+                NewBiomeFeatures.J_SAGUARO_PLACED,
                 NewBiomeFeatures.J_DEAD_BUSH_PLACED,
                 NewBiomeFeatures.J_CACTUS_PLACED,
                 NewBiomeFeatures.J_GRASS_PLACED,
@@ -745,6 +751,9 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 6, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 6, 2, 3);
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 5, 1, 3);
+        // the bog crawls with spiders, on top of the usual hostile mix
+        spawn(spawns, MobCategory.MONSTER, EntityType.SPIDER, 60, 2, 4);
+        spawn(spawns, MobCategory.MONSTER, EntityType.CAVE_SPIDER, 12, 1, 2);
         return biome(climate(true, 0.35f, 0.9f),
                 colors(0x5A7F6A, 0x2A3A30, 0xB8C4B8, 0x9FB5C8, 0x7A8C4F, 0x5E7A40),
                 spawns, gen);

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_flame_azalea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:flame_azalea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:orange_dye_from_flame_azalea"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_flame_azalea"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:orange_dye_from_flame_azalea"
+    ]
+  }
+}

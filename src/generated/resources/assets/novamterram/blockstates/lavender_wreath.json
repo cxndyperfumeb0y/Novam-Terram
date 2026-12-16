@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "novamterram:block/lavender_wreath",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "novamterram:block/lavender_wreath"
+    },
+    "facing=south": {
+      "model": "novamterram:block/lavender_wreath",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "novamterram:block/lavender_wreath",
+      "y": 270
+    }
+  }
+}

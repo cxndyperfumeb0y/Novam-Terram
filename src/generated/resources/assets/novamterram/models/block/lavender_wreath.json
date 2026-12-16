@@ -1,0 +1,41 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#wreath",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#wreath",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        1,
+        1,
+        15
+      ],
+      "to": [
+        15,
+        15,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "novamterram:block/lavender_wreath",
+    "wreath": "novamterram:block/lavender_wreath"
+  }
+}

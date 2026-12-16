@@ -1,5 +1,5 @@
 {
-  "feature": "novamterram:olive_tree",
+  "feature": "novamterram:wisteria_tree",
   "placement": [
     {
       "type": "novamterram:placement_filter",
@@ -7,7 +7,7 @@
     },
     {
       "type": "minecraft:rarity_filter",
-      "chance": 12
+      "chance": 16
     },
     {
       "type": "minecraft:in_square"

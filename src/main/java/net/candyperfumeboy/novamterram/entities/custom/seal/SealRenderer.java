@@ -8,11 +8,15 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
 public class SealRenderer extends MobRenderer<SealEntity, SealModel> {
-    // grey, harbor (spotted), dark
+    // grey, harbor (spotted), dark, ringed, leopard, sand, silver
     private static final ResourceLocation[] COATS = {
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/seal/seal_grey.png"),
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/seal/seal_harbor.png"),
-            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/seal/seal_dark.png")};
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/seal/seal_dark.png"),
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/seal/seal_ringed.png"),
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/seal/seal_leopard.png"),
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/seal/seal_sand.png"),
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/seal/seal_silver.png")};
 
     public SealRenderer(EntityRendererProvider.Context context) {
         super(context, new SealModel(context.bakeLayer(NTModelLayers.SEAL_LAYER)), 0.5F);

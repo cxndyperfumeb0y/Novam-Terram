@@ -161,8 +161,11 @@ public class FaunModel<T extends FaunEntity> extends EntityModel<T> {
 
         // Looking around (added on top of the resting pose)
         float look = (hiding ? 0.3F : 1.0F) * (1.0F - graze);
-        this.head.yRot += netHeadYaw * Mth.DEG_TO_RAD * look;
-        this.head.xRot += headPitch * Mth.DEG_TO_RAD * look;
+        // eased and limited, and shared between neck and head so it never snaps round
+        float[] eased = entity.smoothLook(Mth.clamp(netHeadYaw, -50.0F, 50.0F), Mth.clamp(headPitch, -28.0F, 28.0F), ageInTicks);
+        this.neck.yRot += eased[0] * Mth.DEG_TO_RAD * look * 0.4F;
+        this.head.yRot += eased[0] * Mth.DEG_TO_RAD * look * 0.6F;
+        this.head.xRot += eased[1] * Mth.DEG_TO_RAD * look;
 
         // Walking, turning into a bounding gallop when running
         float amount = Math.min(limbSwingAmount, 1.0F) * (hiding ? 0.05F : 1.0F);

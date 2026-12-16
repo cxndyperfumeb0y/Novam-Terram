@@ -129,10 +129,38 @@ public class NovamTerramClient {
         if (event.getRenderer(EntityType.LLAMA) instanceof net.minecraft.client.renderer.entity.LlamaRenderer renderer) {
             renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.HerdMarkingLayer<>(renderer, "llama"));
         }
-        if (event.getRenderer(EntityType.TRADER_LLAMA) instanceof net.minecraft.client.renderer.entity.LlamaRenderer renderer) {
+        if ((Object) event.getRenderer(EntityType.TRADER_LLAMA) instanceof net.minecraft.client.renderer.entity.LlamaRenderer renderer) {
             renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.HerdMarkingLayer<>(renderer, "llama"));
         }
+        if (event.getRenderer(EntityType.PIG) instanceof net.minecraft.client.renderer.entity.PigRenderer renderer) {
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.coats.VanillaCoatLayer<>(renderer,
+                    e -> net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/entity/pig/pig.png"),
+                    net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.PIG, net.minecraft.world.entity.animal.Pig::isSaddled));
+        }
+        if (event.getRenderer(EntityType.COW) instanceof net.minecraft.client.renderer.entity.CowRenderer renderer) {
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.coats.VanillaCoatLayer<>(renderer,
+                    e -> net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/entity/cow/cow.png"),
+                    net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.COW, e -> false));
+        }
+        if (event.getRenderer(EntityType.CHICKEN) instanceof net.minecraft.client.renderer.entity.ChickenRenderer renderer) {
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.coats.VanillaCoatLayer<>(renderer,
+                    e -> net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/entity/chicken.png"),
+                    net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.CHICKEN, e -> false));
+        }
+        if (event.getRenderer(EntityType.TURTLE) instanceof net.minecraft.client.renderer.entity.TurtleRenderer renderer) {
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.coats.VanillaCoatLayer<>(renderer,
+                    e -> net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/entity/turtle/big_sea_turtle.png"),
+                    net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.TURTLE, e -> false));
+        }
+        if (event.getRenderer(EntityType.WOLF) instanceof net.minecraft.client.renderer.entity.WolfRenderer renderer) {
+            // tamed wolves keep their own vanilla coat so the collar and armour show; angry wild wolves use the angry texture
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.coats.VanillaCoatLayer<>(renderer,
+                    e -> net.minecraft.resources.ResourceLocation.withDefaultNamespace(e.isAngry() ? "textures/entity/wolf/wolf_angry.png" : "textures/entity/wolf/wolf.png"),
+                    net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.WOLF, net.minecraft.world.entity.animal.Wolf::isTame));
+        }
         if (event.getRenderer(EntityType.GOAT) instanceof net.minecraft.client.renderer.entity.GoatRenderer renderer) {
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.GoatCoatLayer<>(renderer));
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.GoatBellLayer(renderer, event.getEntityModels()));
             renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.HerdMarkingLayer<>(renderer, "goat"));
         }
         if (event.getRenderer(EntityType.SNOW_GOLEM) instanceof net.minecraft.client.renderer.entity.SnowGolemRenderer renderer) {
@@ -176,6 +204,7 @@ public class NovamTerramClient {
         event.registerLayerDefinition(NTModelLayers.FAUN_LAYER, FaunModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.BROWN_BEAR_LAYER, NTBearModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.SEAL_LAYER, SealModel::createBodyLayer);
+        event.registerLayerDefinition(NTModelLayers.GOAT_BELL_LAYER, net.candyperfumeboy.novamterram.entities.custom.herd.GoatBellLayer::createLayer);
         event.registerLayerDefinition(NTModelLayers.SPECTACLED_BEAR_LAYER, NTBearModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.HYENA_LAYER, HyenaModel::createBodyLayer);
 

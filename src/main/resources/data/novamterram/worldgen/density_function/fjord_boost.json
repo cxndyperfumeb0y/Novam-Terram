@@ -100,7 +100,7 @@
         "shift_y": 0.0,
         "shift_z": "minecraft:shift_z"
        },
-       "argument2": 0.55
+       "argument2": 0.8
       },
       "argument2": 19.999999999999982
      },
@@ -126,7 +126,7 @@
         },
         "argument2": -1.0
        },
-       "argument2": -0.05
+       "argument2": -0.26
       },
       "argument2": 14.285714285714286
      },

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gorse": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:gorse"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:yellow_dye_from_gorse"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gorse"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:yellow_dye_from_gorse"
+    ]
+  }
+}

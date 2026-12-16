@@ -95,7 +95,33 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
         if (this.warningSoundTicks > 0) this.warningSoundTicks--;
         if (!this.level().isClientSide) {
             this.updatePersistentAnger((ServerLevel) this.level(), true);
+            // Cubs ride on a grown bear's back for a while, then climb off (and always once they grow up).
+            if (this.getVehicle() instanceof BrownBearEntity && (!this.isBaby() || this.getRandom().nextInt(600) == 0)) {
+                this.stopRiding();
+                this.cubRideCooldown = 1200;
+            }
+            if (this.cubRideCooldown > 0) this.cubRideCooldown--;
+            if (this.isBaby() && !this.isPassenger() && this.cubRideCooldown == 0 && this.getTarget() == null
+                    && this.tickCount % 20 == 0 && this.getRandom().nextInt(25) == 0) {
+                for (BrownBearEntity parent : this.level().getEntitiesOfClass(BrownBearEntity.class, this.getBoundingBox().inflate(4.0D))) {
+                    if (!parent.isBaby() && parent.getPassengers().isEmpty() && !parent.isPassenger()) {
+                        this.startRiding(parent, true);
+                        break;
+                    }
+                }
+            }
         }
+    }
+
+    private int cubRideCooldown;
+
+    @Override
+    public void positionRider(net.minecraft.world.entity.Entity passenger, MoveFunction moveFunction) {
+        if (!this.hasPassenger(passenger)) return;
+        float radian = this.yBodyRot * ((float) Math.PI / 180F);
+        double back = -0.4D;
+        moveFunction.accept(passenger, this.getX() + back * net.minecraft.util.Mth.sin(radian),
+                this.getY() + this.getBbHeight() * 0.8D, this.getZ() - back * net.minecraft.util.Mth.cos(radian));
     }
 
     /* --- NEW FISHING GOAL --- */

@@ -44,6 +44,7 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.ROASTED_SQUASH_SEEDS.get());
         basicItem(NTItems.HEATHER_HONEY.get());
         basicItem(NTItems.MYRTLE_BERRY.get());
+        basicItem(NTItems.GOAT_BELL.get());
         basicItem(NTItems.MYRTLE_TEA.get());
         basicItem(NTItems.MYRTLE_HONEY.get());
         basicItem(NTItems.LAVENDER_TEA.get());
@@ -60,7 +61,6 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.HUCKLEBERRY.get());
         basicItem(NTItems.CRANBERRY.get());
         basicItem(NTItems.LAVENDER_HONEY.get());
-        basicItem(NTItems.HEATHER_HONEY.get());
         basicItem(NTItems.GOLDENROD_HONEY.get());
         basicItem(NTItems.COLUMBINE_HONEY.get());
         basicItem(NTItems.BERRY_PIE.get());

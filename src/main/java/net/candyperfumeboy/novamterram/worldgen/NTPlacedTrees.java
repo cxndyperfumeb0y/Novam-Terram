@@ -127,10 +127,15 @@ public final class NTPlacedTrees {
         register(context, ANDEAN_KRUMMHOLZ_PLACED, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_KRUMMHOLZ_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
         // Matorral Hills: dense low shrubs, a few stunted olives and thorn scrub
-        register(context, MATORRAL_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.MATORRAL_SHRUB_KEY),
-                spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(4, 6))));
-        register(context, MATORRAL_OLIVE_PLACED, configured.getOrThrow(NTConfiguredFeatures.OLIVE_TREE_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(12)));
+        // (the olive shrubs and olives are gone: the hills now have three sparse, well-shaped trees)
+        register(context, MATORRAL_DOME_PLACED, configured.getOrThrow(NTConfiguredFeatures.MATORRAL_DOME_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(14)));
+        register(context, MATORRAL_UMBRELLA_PLACED, configured.getOrThrow(NTConfiguredFeatures.MATORRAL_UMBRELLA_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(18)));
+        register(context, MATORRAL_COLUMN_PLACED, configured.getOrThrow(NTConfiguredFeatures.MATORRAL_COLUMN_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(24)));
+        register(context, MATORRAL_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_SCRUB_KEY),
+                spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(2, 4))));
         register(context, MATORRAL_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_SCRUB_KEY),
                 spacedDryGround(CountPlacement.of(1)));
         // Sahel: scattered umbrella acacias and thorn scrub, a baobab now and then

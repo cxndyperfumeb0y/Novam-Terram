@@ -123,7 +123,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
 
         // ---- Bees and honey: a honey bottle and two flowers make a flower honey ----
         flowerHoney(recipeOutput, NTItems.LAVENDER_HONEY, NTBlocks.LAVENDER, "lavender");
-        flowerHoney(recipeOutput, NTItems.HEATHER_HONEY, NTBlocks.HEATHER, "heather");
         flowerHoney(recipeOutput, NTItems.GOLDENROD_HONEY, NTBlocks.GOLDENROD, "goldenrod");
         flowerHoney(recipeOutput, NTItems.COLUMBINE_HONEY, NTBlocks.WILD_COLUMBINE, "columbine");
 
@@ -169,6 +168,12 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                     .unlockedBy("has_" + gn, has(gourd.get()))
                     .save(recipeOutput);
         }
+        // goat bell: a gold cup with an iron clapper
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, NTItems.GOAT_BELL.get())
+                .pattern(" N ").pattern("GGG").pattern("G G")
+                .define('N', Items.IRON_NUGGET).define('G', Items.GOLD_NUGGET)
+                .unlockedBy("has_gold_nugget", has(Items.GOLD_NUGGET))
+                .save(recipeOutput);
         // golem plating: eight iron ingots. Trimming it is a smithing recipe (data/novamterram/recipe/golem_trim_smithing.json).
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, NTItems.GOLEM_PLATING.get())
                 .pattern("III").pattern("I I").pattern("III")

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_alpine_gentian": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:alpine_gentian"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:blue_dye_from_alpine_gentian"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_alpine_gentian"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:blue_dye_from_alpine_gentian"
+    ]
+  }
+}

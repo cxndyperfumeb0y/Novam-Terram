@@ -153,6 +153,14 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPIRE_SPRUCE_KEY            = registerKey("spire_spruce");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WINDSWEPT_SPRUCE_KEY        = registerKey("windswept_spruce");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SNOWY_SPRUCE_KEY            = registerKey("snowy_spruce");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MATORRAL_DOME_KEY            = registerKey("matorral_dome_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MATORRAL_UMBRELLA_KEY        = registerKey("matorral_umbrella_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MATORRAL_COLUMN_KEY          = registerKey("matorral_column_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> KARST_TOWER_KEY             = registerKey("karst_tower_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> KARST_TERRACE_KEY           = registerKey("karst_terrace_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> KARST_LEANER_KEY            = registerKey("karst_leaner_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RABBIT_BURROW_KEY           = registerKey("rabbit_burrow");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SAGUARO_KEY                 = registerKey("saguaro");
     public static final ResourceKey<ConfiguredFeature<?, ?>> JOSHUA_TREE_KEY            = registerKey("joshua_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FRASER_FIR_KEY              = registerKey("fraser_fir");
     public static final ResourceKey<ConfiguredFeature<?, ?>> KRUMMHOLZ_BIRCH_KEY         = registerKey("krummholz_birch");

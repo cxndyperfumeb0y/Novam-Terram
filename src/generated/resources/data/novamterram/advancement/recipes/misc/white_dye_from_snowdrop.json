@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_snowdrop": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:snowdrop"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:white_dye_from_snowdrop"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_snowdrop"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:white_dye_from_snowdrop"
+    ]
+  }
+}

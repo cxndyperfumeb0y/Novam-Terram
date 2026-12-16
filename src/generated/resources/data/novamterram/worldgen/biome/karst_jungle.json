@@ -79,6 +79,9 @@
     [
       "minecraft:glow_lichen",
       "novamterram:newbiome_k_jungle",
+      "novamterram:newbiome_k_tower",
+      "novamterram:newbiome_k_terrace",
+      "novamterram:newbiome_k_leaner",
       "novamterram:newbiome_k_mega",
       "novamterram:newbiome_k_bush",
       "novamterram:newbiome_k_teak",

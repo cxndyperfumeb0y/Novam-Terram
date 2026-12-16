@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T01:19:05.6402365	Item Models: novamterram
+// 1.21.1	2026-12-15T13:27:24.4657407	Item Models: novamterram
 73ec7d1f749ac7ae99398ab9102acf710bcbc2ab assets/novamterram/models/item/agave.json
 b67e7bf72ee679ed9fd8cb4a6a40cbd93ff975ca assets/novamterram/models/item/alder_boat.json
 9daa525cc8352c22d59210e2f1bead5ad09baa66 assets/novamterram/models/item/alder_button.json
@@ -47,6 +47,7 @@ f32b89ace5931d3fca43e2bc159e54d6f6dc0e15 assets/novamterram/models/item/baobab_h
 9b91fe0b2efc211886ea2ba193494e5973266a0a assets/novamterram/models/item/baobab_sapling.json
 1a0202f68b59e1e59e4637da535738c23d35152a assets/novamterram/models/item/baobab_sign.json
 dc3beaf3e420143d35345d0758ba46ec8f93d629 assets/novamterram/models/item/bear_claw.json
+3ac301deb0f95abe0ec5b7ed30c81b9411d6adf8 assets/novamterram/models/item/berry_pie.json
 799f20db348641c778bf0b75a27677069232e353 assets/novamterram/models/item/birch_sap.json
 f35a64629488fa5f174d466ec9163ec35c3a9964 assets/novamterram/models/item/birch_syrup.json
 d7ef706f2f289285f2476c305e59b2f42264012a assets/novamterram/models/item/blanket_flower.json
@@ -85,6 +86,7 @@ d38bd783554e72c8f997d3716fdc488291381c4f assets/novamterram/models/item/cobbled_
 c8291d3e5efa2d967ae1df46c8a0b5e1b55db129 assets/novamterram/models/item/cobbled_soapstone_wall.json
 bb70c93e3b4f40d73205bf29c5c4854f3f530d89 assets/novamterram/models/item/cobbled_travertine_wall.json
 faa5f3a97e6434f202db03906d615fe81d31730e assets/novamterram/models/item/coltsfoot.json
+18b1654f7e26163c8ea4e26e78da506018268606 assets/novamterram/models/item/columbine_honey.json
 1f3bc386ada9e9ab0ddd6a2c63de3721fe3662eb assets/novamterram/models/item/columbine_tea.json
 44e47462d9c772d03c7d046b70bed1ea21b10410 assets/novamterram/models/item/coneflower_tea.json
 bf177c588d1cb68da27bf95c78542d966f48569b assets/novamterram/models/item/cotton_grass.json
@@ -94,6 +96,7 @@ fc6e5c3a20cb4a9ed46a70a2d2fd403f54fdafed assets/novamterram/models/item/cranberr
 d3fa994426ae4a31b64973a5ef1757d75dd3c2a8 assets/novamterram/models/item/dry_grass.json
 3b150c4e54771a67e04546d4efb22922d3967640 assets/novamterram/models/item/flame_azalea.json
 a23073731cb68297e1d66300ec49569413046ac8 assets/novamterram/models/item/fluorite.json
+9358b970f9d1c9211195024653248a513379dd76 assets/novamterram/models/item/foragers_stew.json
 d17869b220b9d929b4e44ccb7a253fe16bcb549b assets/novamterram/models/item/frostbell.json
 460657577ac5bde3bba36bf9966565f573981e96 assets/novamterram/models/item/frostbell_tea.json
 ce5e44ac11e5175ac0249b8f1d523e5a616efe7f assets/novamterram/models/item/frost_fern.json
@@ -104,8 +107,11 @@ ce5e44ac11e5175ac0249b8f1d523e5a616efe7f assets/novamterram/models/item/frost_fe
 c36b22b7a227f2a43331bb7a2442bce54ba4558b assets/novamterram/models/item/gneiss_button.json
 a741ae6baa7958e96a1bac5908af5443c077e5a2 assets/novamterram/models/item/gneiss_tile_wall.json
 34dacee6c27f4cdd477f5337cbdb8ddce79eced6 assets/novamterram/models/item/gneiss_wall.json
+2ff1566cc09691e0ccabca76891652628dbb9b4b assets/novamterram/models/item/goat_bell.json
 36e5adc722f4710a74c3b647cc973dc4ce617c8a assets/novamterram/models/item/goldenrod.json
+0d8ad0686dee64fdfc82018813574995529b9ca9 assets/novamterram/models/item/goldenrod_honey.json
 9b40d4545b532ec3953efab64fdbf0ec680381aa assets/novamterram/models/item/goldenrod_tea.json
+fc93d04f7cac0115998453abad4c95481f9ab895 assets/novamterram/models/item/goldenrod_wreath.json
 d47e3ed3f7ce774da8837a72a18c0c58a3308091 assets/novamterram/models/item/golden_broom.json
 5e87e7bc9371c4767fc7c01a6940257e9e8f6e77 assets/novamterram/models/item/golden_crocus.json
 609a17ca7f3af470bcf678ff96e26a12a701c0c5 assets/novamterram/models/item/golem_plating.json
@@ -123,6 +129,7 @@ ac5a9c771980e4022e0abd3a69eb6fcf3173a24c assets/novamterram/models/item/heather.
 dd3c869e9d42e41e2e9bb09206c9db6b1da37f4a assets/novamterram/models/item/heather_honey.json
 fa3f9fe7eb8ae02084b8bfded711ec9649172357 assets/novamterram/models/item/heather_petals.json
 f091cbf662945df38d8c2ae854b13e2bb86a2c4c assets/novamterram/models/item/heather_tea.json
+9eeb7e6ba3bf4c308a90a8d5908d0180e097be99 assets/novamterram/models/item/heather_wreath.json
 539221894efdca655a7f5cb0ed243afd901f5fa5 assets/novamterram/models/item/hickory_boat.json
 61cfae907edbc01470311dc438fe91439f824c25 assets/novamterram/models/item/hickory_button.json
 81fad7b727cb1f31d1505cbafeaabc1245b27d1a assets/novamterram/models/item/hickory_chest_boat.json
@@ -134,6 +141,7 @@ f091cbf662945df38d8c2ae854b13e2bb86a2c4c assets/novamterram/models/item/heather_
 753ee8bff495ddf790f03555955c70a793d584fa assets/novamterram/models/item/hickory_sapling.json
 42d259f0cbdf2bf2daacdf7e3755cd4d74d5c8be assets/novamterram/models/item/hickory_sign.json
 8021ae165093e02d48b53842e7888dbeb8c25e1b assets/novamterram/models/item/hickory_syrup.json
+1e1580e9873ee9f7be95109a380945d094172d93 assets/novamterram/models/item/honeyed_berries.json
 c3d358bee6f7133ebf46d9c34f8b91c4c8340b65 assets/novamterram/models/item/huckleberry.json
 18b85ce721bdba4024de36733c5cbd68d4f5adf6 assets/novamterram/models/item/huckleberry_bush.json
 5627a4020d8a431368d412f06f9461ae17ab0c63 assets/novamterram/models/item/iolite.json
@@ -151,8 +159,10 @@ c93fc994bf652d58cd4856134e130af619d1c25e assets/novamterram/models/item/larch_ha
 e161fca6b00e6b04c9cf0b09b79a1b8a4f69591d assets/novamterram/models/item/larch_sapling.json
 8df4fe990b1abafc9864cc5853d70266bf4b3611 assets/novamterram/models/item/larch_sign.json
 c2a9b58386d9a98a4bf14f49ed76f316b2793e40 assets/novamterram/models/item/lavender.json
+85e5957ced7578293419067e277f023f62fd3318 assets/novamterram/models/item/lavender_honey.json
 37e363f3511fecbcfd6a4e24752c883073f05c69 assets/novamterram/models/item/lavender_petals.json
 1abf9631f8b60e3a8594cf67c196bfc191e43316 assets/novamterram/models/item/lavender_tea.json
+ed45c6bc88a41e5877e1039cc8a870096b65c37d assets/novamterram/models/item/lavender_wreath.json
 6155f81ed724a13c7b00731275335c7c23c0e149 assets/novamterram/models/item/lignite_coal.json
 c415994fb556de6724acea66ee48a0a26684c973 assets/novamterram/models/item/limestone_brick_wall.json
 448a400847287285eec1fb6cce125f91bed12576 assets/novamterram/models/item/limestone_button.json

@@ -157,7 +157,7 @@ public class FaunEntity extends Animal {
         this.goalSelector.addGoal(12, new EatBlockGoal(this));
         this.goalSelector.addGoal(13, new FaunGoals.HerdGoal(this));
         this.goalSelector.addGoal(14, new WaterAvoidingRandomStrollGoal(this, 1.0D));
-        this.goalSelector.addGoal(15, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(15, new LookAtPlayerGoal(this, Player.class, 8.0F, 0.01F));
         this.goalSelector.addGoal(16, new RandomLookAroundGoal(this));
     }
 
@@ -379,7 +379,7 @@ public class FaunEntity extends Animal {
             this.setCoat(FaunCoat.WHITE);
             this.setSex(true); // the white stag
         } else {
-            this.setCoat(FaunCoat.forBiome(level.getBiome(this.blockPosition()), this.blockPosition()));
+            this.setCoat(FaunCoat.forBiome(level.getBiome(this.blockPosition()), this.blockPosition(), this.random));
             this.setSex(this.random.nextBoolean());
         }
         return super.finalizeSpawn(level, difficulty, spawnType, data);
@@ -535,6 +535,28 @@ public class FaunEntity extends Animal {
         builder.define(IS_SPARRING, false);
         builder.define(COAT, 0);
         builder.define(CROWN_COLOR, FaunFlowers.DEFAULT_COLOR);
+    }
+
+    // The head turns slowly and only so far, like a real deer: the body follows for anything wider.
+    @Override public int getMaxHeadYRot() { return 45; }
+    @Override public int getMaxHeadXRot() { return 25; }
+    @Override public int getHeadRotSpeed() { return 6; }
+
+    // Client-side smoothing for the model (it is shared between all fauns, so the state lives here).
+    private float smoothYaw, smoothPitch, lastLookAge;
+
+    public float[] smoothLook(float yaw, float pitch, float age) {
+        float dt = age - this.lastLookAge;
+        this.lastLookAge = age;
+        if (dt <= 0.0F || dt > 5.0F) {   // first frame, or a long gap: no easing
+            this.smoothYaw = yaw;
+            this.smoothPitch = pitch;
+        } else {
+            float k = 1.0F - (float) Math.exp(-dt * 0.22F);
+            this.smoothYaw += (yaw - this.smoothYaw) * k;
+            this.smoothPitch += (pitch - this.smoothPitch) * k;
+        }
+        return new float[] {this.smoothYaw, this.smoothPitch};
     }
 
     public FaunCoat getCoat() { return FaunCoat.byIndex(this.entityData.get(COAT)); }

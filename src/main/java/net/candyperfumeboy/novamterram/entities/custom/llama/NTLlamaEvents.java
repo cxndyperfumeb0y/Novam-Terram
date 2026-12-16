@@ -35,7 +35,14 @@ public class NTLlamaEvents {
                 stepHeight.setBaseValue(1.0f);
             }
             // 2. GUARDIAN AI: Target monsters
-            llama.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(llama, Monster.class, true));
+            // (grown llamas only, and never creepers: a llama spitting at one would get everyone blown up)
+            llama.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(llama, Monster.class, 10, true, false,
+                    target -> !(target instanceof net.minecraft.world.entity.monster.Creeper)) {
+                @Override
+                public boolean canUse() {
+                    return !this.mob.isBaby() && super.canUse();
+                }
+            });
         }
     }
 
@@ -125,9 +132,12 @@ public class NTLlamaEvents {
                 Vec3 dir = victim.position().subtract(event.getSource().getDirectEntity().position()).normalize().scale(0.8);
                 victim.setDeltaMovement(dir.x, 0.3, dir.z);
 
-                List<Goat> goats = victim.level().getEntitiesOfClass(Goat.class, victim.getBoundingBox().inflate(12.0D));
-                for (Goat goat : goats) {
-                    goat.setTarget(victim);
+                // goats cannot be told to attack through setTarget (they have no goals), so send them charging
+                if (!(victim instanceof Goat) && !(victim instanceof Llama)) {
+                    List<Goat> goats = victim.level().getEntitiesOfClass(Goat.class, victim.getBoundingBox().inflate(12.0D));
+                    for (Goat goat : goats) {
+                        net.candyperfumeboy.novamterram.entities.custom.herd.GoatCharge.charge(goat, victim);
+                    }
                 }
             }
         }

@@ -431,7 +431,7 @@ final class NTConfiguredPlants {
                         .add(NTBlocks.CRANBERRY_BUSH.get().defaultBlockState()
                                 .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 2), 2))));
         register(context, SPHAGNUM_PATCH, Feature.RANDOM_PATCH,
-                patch(40, 5, 2, BlockStateProvider.simple(NTBlocks.SPHAGNUM.get().defaultBlockState())));
+                patch(20, 4, 2, BlockStateProvider.simple(NTBlocks.SPHAGNUM.get().defaultBlockState())));
         register(context, YUCCA_PATCH, Feature.FLOWER,
                 patch(8, 4, 2, BlockStateProvider.simple(NTBlocks.YUCCA.get().defaultBlockState())));
         register(context, HUCKLEBERRY_PATCH, Feature.RANDOM_PATCH,

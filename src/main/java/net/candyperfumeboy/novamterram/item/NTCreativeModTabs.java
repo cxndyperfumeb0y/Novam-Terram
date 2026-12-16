@@ -70,7 +70,6 @@ public class NTCreativeModTabs {
                         }
 
                         // --- SPECIAL TREES ---
-                        output.accept(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get());
                         output.accept(NTItems.MAPLE_SYRUP.get());
                         output.accept(NTItems.MAPLE_SAP.get());
                         output.accept(NTItems.BIRCH_SAP.get());
@@ -111,7 +110,6 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.FROSTED_SPRUCE_LEAVES.get());
                         output.accept(NTBlocks.FRASER_FIR_LEAVES.get());
                         output.accept(NTBlocks.RHODODENDRON_LEAVES.get());
-                        output.accept(NTBlocks.WILLOW_LEAVES.get());
                         output.accept(NTBlocks.PEAT.get());
                         output.accept(NTItems.PEAT_TURF.get());
 
@@ -139,7 +137,6 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.GOLDENROD_WREATH.get());
                         output.accept(NTBlocks.HEATHER_WREATH.get());
                         output.accept(NTItems.LAVENDER_HONEY.get());
-                        output.accept(NTItems.HEATHER_HONEY.get());
                         output.accept(NTItems.GOLDENROD_HONEY.get());
                         output.accept(NTItems.COLUMBINE_HONEY.get());
                         output.accept(NTItems.BERRY_PIE.get());
@@ -153,6 +150,7 @@ public class NTCreativeModTabs {
 
                         // --- MOB DROPS & SPAWN EGGS ---
                         output.accept(NTItems.BEAR_CLAW.get());
+                        output.accept(NTItems.GOAT_BELL.get());
                         output.accept(NTItems.SILVER_FOX_SPAWN_EGG.get());
                         output.accept(NTItems.DESERT_FOX_SPAWN_EGG.get());
 

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T01:19:05.5918168	Tags for minecraft:item mod id novamterram
+// 1.21.1	2026-12-15T02:01:12.836666	Tags for minecraft:item mod id novamterram
 b10d3bedd9697b76c548b58a9d026e0a354435e2 data/c/tags/item/cobblestones.json
 e090e80dd4abc0965592818d627c42493983401f data/c/tags/item/dyes/green.json
 99afeea3b7beef0148a1fc0df5507a80dbf8264e data/c/tags/item/dyes/light_blue.json
@@ -55,3 +55,6 @@ b59bcaf74b27a36b45e3c5a738bb7f32d57f6df4 data/minecraft/tags/item/wooden_fences.
 930a71db9524ba4b8c62dc33834edd330e849bf1 data/minecraft/tags/item/wooden_slabs.json
 e83a507a48d5eaf4b9574838d382c8581d09f3e9 data/minecraft/tags/item/wooden_stairs.json
 1111c509c30221dd2e6e619163915f6a50b87af3 data/minecraft/tags/item/wooden_trapdoors.json
+f5498fa202a1d968b21bdb19e486c48dba9c0cfd data/novamterram/tags/item/forage_berries.json
+0fc91fc8632abf52185effd7be7c0629d22de388 data/novamterram/tags/item/goat_forage.json
+b142e8b676b4336f3d46bb5e824658966fbf8579 data/novamterram/tags/item/llama_forage.json

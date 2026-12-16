@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T01:27:47.66796	Tags for minecraft:worldgen/biome mod id novamterram
+// 1.21.1	2026-12-15T02:01:12.913112	Tags for minecraft:worldgen/biome mod id novamterram
 0ef174bff55611893caafe3b007d497f60e80f3c data/c/tags/worldgen/biome/is_aquatic.json
 c64edff80a07c5c348caeea979784c08eb58abba data/c/tags/worldgen/biome/is_cold/overworld.json
 4fc55e16f7181760e6ed591fec686a0b315898fe data/c/tags/worldgen/biome/is_dense_vegetation/overworld.json
@@ -30,6 +30,7 @@ f0de13e11148a5abaceb3cd5fb711acdbaa7dc4b data/minecraft/tags/worldgen/biome/has_
 caf424ce3711e05ea0666b97e742e023809a1026 data/minecraft/tags/worldgen/biome/has_structure/igloo.json
 f871b967aa8d62399ea0e5e6707846d826985a28 data/minecraft/tags/worldgen/biome/has_structure/jungle_temple.json
 ec56415d5fc26b90da504948cd94eb0c916a786b data/minecraft/tags/worldgen/biome/has_structure/mineshaft.json
+53a11ff971259ac115c44242662a4f5b3d1fbf1a data/minecraft/tags/worldgen/biome/has_structure/mineshaft_mesa.json
 2b6a2bfbd01d58c8195fb8c821fa7c13b2f5685e data/minecraft/tags/worldgen/biome/has_structure/ocean_ruin_warm.json
 176d85c6f84939a1f4725ad00b3f9fd55cdc234b data/minecraft/tags/worldgen/biome/has_structure/pillager_outpost.json
 2b6a2bfbd01d58c8195fb8c821fa7c13b2f5685e data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_ocean.json
@@ -44,7 +45,7 @@ ec56415d5fc26b90da504948cd94eb0c916a786b data/minecraft/tags/worldgen/biome/has_
 f8c31022576829722979f8bec87bf5ba5ef1696b data/minecraft/tags/worldgen/biome/has_structure/village_plains.json
 04755200ed7dcaaaf82665d3d50f7a5a881dafe6 data/minecraft/tags/worldgen/biome/has_structure/village_savanna.json
 fe27fa7998873e3ab1680034f8b114d13d74dd0a data/minecraft/tags/worldgen/biome/has_structure/village_taiga.json
-0f5f7b4cb30a6673dfd7182ab6d070c287b1b133 data/minecraft/tags/worldgen/biome/is_badlands.json
+153dca1dd137b43907b67d6588b53b4bac219df5 data/minecraft/tags/worldgen/biome/is_badlands.json
 8ab056bcf4b738b8b6d5fb57928d6913f63e1a1c data/minecraft/tags/worldgen/biome/is_beach.json
 fb7e4e3927d8c581e4b3f5a238c8d2b50aeb2920 data/minecraft/tags/worldgen/biome/is_forest.json
 85d797e7b6e077501515f22e948140ff6868bd3c data/minecraft/tags/worldgen/biome/is_hill.json

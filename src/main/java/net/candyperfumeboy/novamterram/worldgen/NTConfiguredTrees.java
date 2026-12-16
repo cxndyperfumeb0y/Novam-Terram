@@ -224,15 +224,15 @@ final class NTConfiguredTrees {
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_STOUT_KEY)))));
 
 
-        register(context, ORANGE_AUTUMNAL_PINE, Feature.TREE, autumnMega(Blocks.SPRUCE_LOG, NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), 26, 8));
+        register(context, ORANGE_AUTUMNAL_PINE, Feature.TREE, autumnMega(Blocks.SPRUCE_LOG, NTBlocks.WILLOW.leaves.get(), 26, 8));
         register(context, YELLOW_AUTUMNAL_PINE, Feature.TREE, autumnMega(Blocks.SPRUCE_LOG, NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), 23, 7));
-        register(context, SMALL_ORANGE_PINE, Feature.TREE, smallPine(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get()));
+        register(context, SMALL_ORANGE_PINE, Feature.TREE, smallPine(NTBlocks.WILLOW.leaves.get()));
         register(context, SMALL_YELLOW_PINE, Feature.TREE, smallPine(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
 
         // Orange, yellow, or a vanilla spruce for variety
 
         // ---- Autumnal Taiga maples: broad, forking, round-crowned trees in orange or yellow ----
-        register(context, ORANGE_MAPLE_TREE, Feature.TREE, maple(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get()));
+        register(context, ORANGE_MAPLE_TREE, Feature.TREE, maple(NTBlocks.WILLOW.leaves.get()));
         register(context, YELLOW_MAPLE_TREE, Feature.TREE, maple(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
         register(context, RED_MAPLE_TREE, Feature.TREE, maple(NTBlocks.MAPLE.leaves.get()));
         // Every maple is ONE colour all over; the wild mix just picks which colour each tree gets
@@ -303,6 +303,20 @@ final class NTConfiguredTrees {
                 hand(Blocks.SPRUCE_LOG, Blocks.SPRUCE_LEAVES, 11, 3.4F, 0F));
         register(context, SNOWY_SPRUCE_KEY, NTFeatures.SNOWY_SPRUCE_TREE.get(),
                 hand(Blocks.SPRUCE_LOG, Blocks.SPRUCE_LEAVES, 13, 3.4F, 0F));
+        register(context, RABBIT_BURROW_KEY, NTFeatures.RABBIT_BURROW.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, SAGUARO_KEY, NTFeatures.SAGUARO.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, KARST_TOWER_KEY, NTFeatures.KARST_TOWER_TREE.get(),
+                hand(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 15, 3.4F, 0F));
+        register(context, KARST_TERRACE_KEY, NTFeatures.KARST_TERRACE_TREE.get(),
+                hand(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 12, 4.4F, 0F));
+        register(context, KARST_LEANER_KEY, NTFeatures.KARST_LEANER_TREE.get(),
+                hand(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 9, 3.6F, 0F));
+        register(context, MATORRAL_DOME_KEY, NTFeatures.MATORRAL_DOME_TREE.get(),
+                hand(Blocks.DARK_OAK_LOG, Blocks.OAK_LEAVES, 5, 3.4F, 0F));
+        register(context, MATORRAL_UMBRELLA_KEY, NTFeatures.MATORRAL_UMBRELLA_TREE.get(),
+                hand(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES, 5, 3.6F, 0F));
+        register(context, MATORRAL_COLUMN_KEY, NTFeatures.MATORRAL_COLUMN_TREE.get(),
+                hand(Blocks.SPRUCE_LOG, Blocks.SPRUCE_LEAVES, 11, 2.6F, 0F));
         register(context, JOSHUA_TREE_KEY, NTFeatures.JOSHUA_TREE.get(),
                 hand(Blocks.ACACIA_LOG, Blocks.AZALEA_LEAVES, 5, 1.5F, 0F));
         register(context, FRASER_FIR_KEY, NTFeatures.FRASER_FIR_TREE.get(),
@@ -367,7 +381,7 @@ final class NTConfiguredTrees {
         register(context, SILVERBIRCH_SHRUB_KEY, NTFeatures.RHODODENDRON_THICKET.get(),
                 hand(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, 1, 1.8F, 0F));
         register(context, WILLOW_SHRUB_KEY, NTFeatures.RHODODENDRON_THICKET.get(),
-                hand(Blocks.OAK_LOG, NTBlocks.WILLOW_LEAVES.get(), 1, 1.7F, 0F));
+                hand(Blocks.OAK_LOG, NTBlocks.WILLOW.leaves.get(), 1, 1.7F, 0F));
         register(context, WHITE_MYRTLE_TREE_KEY, NTFeatures.MYRTLE_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.WHITE_MYRTLE_LEAVES.get(), 5, 2.3F, 0.1F));
         register(context, RED_MYRTLE_TREE_KEY, NTFeatures.MYRTLE_TREE.get(),

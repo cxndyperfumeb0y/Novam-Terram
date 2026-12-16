@@ -51,6 +51,20 @@ public class NTGolemTrims {
                     .sync(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8)
                     .build());
 
+    /** The player (UUID text) who hung a bell on this goat. Synced so the client can draw the bell. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<String>> GOAT_BELL = ATTACHMENTS.register("goat_bell",
+            () -> AttachmentType.builder((Supplier<String>) () -> null)
+                    .serialize(com.mojang.serialization.Codec.STRING)
+                    .sync(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8)
+                    .build());
+
+    /** Biome coat of a pig, cow, chicken, turtle or wolf (see MobCoats): -1 not rolled, 0 vanilla. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> MOB_COAT = ATTACHMENTS.register("mob_coat",
+            () -> AttachmentType.builder((Supplier<Integer>) () -> -1)
+                    .serialize(com.mojang.serialization.Codec.INT)
+                    .sync(net.minecraft.network.codec.ByteBufCodecs.VAR_INT)
+                    .build());
+
     /** Material name to 0xRRGGBB tint. */
     private static Map<String, Integer> colours;
     /** Item to material name. */

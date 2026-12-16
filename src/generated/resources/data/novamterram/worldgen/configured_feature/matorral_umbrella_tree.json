@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:matorral_umbrella_tree",
+  "config": {
+    "base_height": 5,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "minecraft:acacia_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "minecraft:acacia_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 3.6
+  }
+}

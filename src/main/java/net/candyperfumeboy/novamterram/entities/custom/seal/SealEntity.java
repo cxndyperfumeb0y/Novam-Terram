@@ -97,7 +97,7 @@ public class SealEntity extends Animal {
 
     /** 0 grey, 1 harbor (spotted), 2 dark. */
     public int getCoat() { return this.entityData.get(DATA_COAT); }
-    public void setCoat(int coat) { this.entityData.set(DATA_COAT, Math.floorMod(coat, 3)); }
+    public void setCoat(int coat) { this.entityData.set(DATA_COAT, Math.floorMod(coat, 7)); }
     public boolean isResting() { return this.entityData.get(DATA_RESTING); }
     public void setResting(boolean resting) { this.entityData.set(DATA_RESTING, resting); }
 
@@ -166,7 +166,7 @@ public class SealEntity extends Animal {
                                         @Nullable SpawnGroupData data) {
         if (spawnType != MobSpawnType.BREEDING) {
             int roll = this.random.nextInt(100);
-            this.setCoat(roll < 50 ? 0 : roll < 85 ? 1 : 2);
+            this.setCoat(roll < 30 ? 0 : roll < 55 ? 1 : roll < 65 ? 2 : roll < 77 ? 3 : roll < 85 ? 4 : roll < 93 ? 5 : 6);
         }
         if (data == null) {
             data = new AgeableMob.AgeableMobGroupData(0.2F);   // one in five wild groups has a pup

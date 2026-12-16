@@ -54,6 +54,22 @@ public class NTFeatures {
             FEATURES.register("snowy_spruce_tree", () -> new TaigaSpruceTree(HandTreeConfiguration.CODEC, TaigaSpruceTree.Style.SNOWY));
     public static final DeferredHolder<Feature<?>, JoshuaTree> JOSHUA_TREE =
             FEATURES.register("joshua_tree", () -> new JoshuaTree(HandTreeConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, MatorralTree> MATORRAL_DOME_TREE =
+            FEATURES.register("matorral_dome_tree", () -> new MatorralTree(HandTreeConfiguration.CODEC, MatorralTree.Style.DOME));
+    public static final DeferredHolder<Feature<?>, MatorralTree> MATORRAL_UMBRELLA_TREE =
+            FEATURES.register("matorral_umbrella_tree", () -> new MatorralTree(HandTreeConfiguration.CODEC, MatorralTree.Style.UMBRELLA));
+    public static final DeferredHolder<Feature<?>, MatorralTree> MATORRAL_COLUMN_TREE =
+            FEATURES.register("matorral_column_tree", () -> new MatorralTree(HandTreeConfiguration.CODEC, MatorralTree.Style.COLUMN));
+    public static final DeferredHolder<Feature<?>, KarstTree> KARST_TOWER_TREE =
+            FEATURES.register("karst_tower_tree", () -> new KarstTree(HandTreeConfiguration.CODEC, KarstTree.Style.TOWER));
+    public static final DeferredHolder<Feature<?>, KarstTree> KARST_TERRACE_TREE =
+            FEATURES.register("karst_terrace_tree", () -> new KarstTree(HandTreeConfiguration.CODEC, KarstTree.Style.TERRACE));
+    public static final DeferredHolder<Feature<?>, KarstTree> KARST_LEANER_TREE =
+            FEATURES.register("karst_leaner_tree", () -> new KarstTree(HandTreeConfiguration.CODEC, KarstTree.Style.LEANER));
+    public static final DeferredHolder<Feature<?>, RabbitBurrow> RABBIT_BURROW =
+            FEATURES.register("rabbit_burrow", () -> new RabbitBurrow(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, SaguaroCactus> SAGUARO =
+            FEATURES.register("saguaro", () -> new SaguaroCactus(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, FraserFirTree> FRASER_FIR_TREE =
             FEATURES.register("fraser_fir_tree", () -> new FraserFirTree(HandTreeConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, KrummholzBirch> KRUMMHOLZ_BIRCH =

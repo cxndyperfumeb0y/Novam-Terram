@@ -46,6 +46,7 @@ public class NTTrades {
 
     @SubscribeEvent
     public static void onVillagerTrades(VillagerTradesEvent event) {
+        biomeFlavour(event);
         if (event.getType() == VillagerProfession.FARMER) {
             var trades = event.getTrades();
             // farmers buy herbs and sell teas as they level up
@@ -86,6 +87,40 @@ public class NTTrades {
                     new ItemStack(randomTemplate(random)), 2, 20, 0.05F).getOffer(entity, random));
         } else if (event.getType() == VillagerProfession.SHEPHERD) {
             event.getTrades().get(2).add(new VillagerTrades.EmeraldForItems(NTBlocks.HEATHER.get(), 12, 12, 5));
+            event.getTrades().get(3).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.GOAT_BELL.get()), 5, 1, 6, 10, 0.05F));
+            event.getTrades().get(4).add(new VillagerTrades.EmeraldForItems(Items.STRING, 20, 12, 15));
+        }
+    }
+
+    /** A trade only this kind of villager (by home biome) offers: the rest get nothing in that slot. */
+    private static net.minecraft.world.entity.npc.VillagerTrades.ItemListing only(
+            java.util.Set<net.minecraft.world.entity.npc.VillagerType> types, net.minecraft.world.entity.npc.VillagerTrades.ItemListing listing) {
+        return (entity, random) -> entity instanceof net.minecraft.world.entity.npc.Villager villager
+                && types.contains(villager.getVillagerData().getType()) ? listing.getOffer(entity, random) : null;
+    }
+
+    /** Biome flavour: what a villager sells and buys depends on the land it comes from. */
+    private static void biomeFlavour(VillagerTradesEvent event) {
+        var trades = event.getTrades();
+        var cold = java.util.Set.of(net.minecraft.world.entity.npc.VillagerType.SNOW, net.minecraft.world.entity.npc.VillagerType.TAIGA);
+        var dry = java.util.Set.of(net.minecraft.world.entity.npc.VillagerType.DESERT, net.minecraft.world.entity.npc.VillagerType.SAVANNA);
+        var wet = java.util.Set.of(net.minecraft.world.entity.npc.VillagerType.SWAMP, net.minecraft.world.entity.npc.VillagerType.JUNGLE);
+        var plains = java.util.Set.of(net.minecraft.world.entity.npc.VillagerType.PLAINS);
+        if (event.getType() == VillagerProfession.FARMER) {
+            trades.get(2).add(only(cold, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.MAPLE_SYRUP.get()), 3, 1, 8, 5, 0.05F)));
+            trades.get(2).add(only(cold, new VillagerTrades.EmeraldForItems(NTItems.CRANBERRY.get(), 12, 12, 5)));
+            trades.get(2).add(only(plains, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.BERRY_PIE.get()), 3, 1, 8, 5, 0.05F)));
+            trades.get(2).add(only(dry, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.OLIVE.get(), 4), 1, 4, 12, 5, 0.05F)));
+            trades.get(3).add(only(dry, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.HONEYED_BERRIES.get()), 3, 1, 8, 10, 0.05F)));
+            trades.get(3).add(only(wet, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.FORAGERS_STEW.get()), 3, 1, 8, 10, 0.05F)));
+        } else if (event.getType() == VillagerProfession.SHEPHERD) {
+            trades.get(3).add(only(plains, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.LAVENDER_WREATH.get()), 4, 1, 6, 10, 0.05F)));
+            trades.get(3).add(only(dry, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.GOLDENROD_WREATH.get()), 4, 1, 6, 10, 0.05F)));
+            trades.get(3).add(only(cold, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.HEATHER_WREATH.get()), 4, 1, 6, 10, 0.05F)));
+        } else if (event.getType() == VillagerProfession.LEATHERWORKER) {
+            trades.get(2).add(only(cold, new VillagerTrades.EmeraldForItems(NTItems.BEAR_CLAW.get(), 4, 12, 8)));
+        } else if (event.getType() == VillagerProfession.FISHERMAN) {
+            trades.get(2).add(only(wet, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.HONEYED_BERRIES.get()), 3, 1, 8, 5, 0.05F)));
         }
     }
 
