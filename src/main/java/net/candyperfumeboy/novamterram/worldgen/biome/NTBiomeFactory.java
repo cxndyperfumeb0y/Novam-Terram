@@ -76,7 +76,6 @@ public class NTBiomeFactory {
         context.register(NTBiomes.TIDAL_FLATS,           createTidalFlats(features, carvers));
         context.register(NTBiomes.WILLOW_BOTTOMLAND,     createWillowBottomland(features, carvers));
         context.register(NTBiomes.ALDER_CARR,            createAlderCarr(features, carvers));
-        context.register(NTBiomes.SEAGRASS_SHELF,        createSeagrassShelf(features, carvers));
     }
 
     // -------------------------------------------------------------------------
@@ -677,7 +676,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.SALMON, 20, 1, 5);
         spawn(spawns, MobCategory.CREATURE, NTEntities.SEAL.get(), 8, 2, 5);
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 4, 1, 3);
-        return biome(climate(true, 0.1f, 0.7f),
+        return biome(climate(true, 0.2f, 0.7f),
                 colors(0x2C7FA8, 0x123B5A, 0xCFE0EA, 0x9CC3E6, 0x7FA860, 0x5E8C55),
                 spawns, gen);
     }
@@ -741,7 +740,6 @@ public class NTBiomeFactory {
         add(gen, Decoration.VEGETAL_DECORATION,
                 NewBiomeFeatures.C_LARCH_PLACED,
                 NewBiomeFeatures.C_SNAG_PLACED,
-                NewBiomeFeatures.C_SPRUCE_PLACED,
                 NewBiomeFeatures.C_CRANBERRY_PLACED,
                 NewBiomeFeatures.C_SPHAGNUM_PLACED,
                 NewBiomeFeatures.C_HUCKLEBERRY_PLACED,
@@ -836,6 +834,9 @@ public class NTBiomeFactory {
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.SUNKEN_LOG_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.CYPRESS_TREE_PLACED,
+                NTPlacedFeatures.FEN_TUPELO_PLACED,
+                NTPlacedFeatures.FEN_POND_CYPRESS_PLACED,
+                NTPlacedFeatures.FEN_BUTTONBUSH_PLACED,
                 NTPlacedFeatures.FEN_GHOST_TREES_PLACED,
                 NTPlacedFeatures.FEN_KNEES_PLACED,
                 NTPlacedFeatures.FEN_MANGROVE_PLACED,
@@ -1182,6 +1183,17 @@ public class NTBiomeFactory {
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("soapstone"));
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.SILVERBIRCH_TREES_PLACED,
+                NTTransitional.SB_FROST_PLACED,
+                NTTransitional.SB_BLACK_PLACED,
+                NTTransitional.SB_SNAG_PLACED,
+                NTTransitional.SB_STUMP_PLACED,
+                NTTransitional.SB_ERRATIC_PLACED,
+                NTTransitional.SB_MOSS_PLACED,
+                NTTransitional.SB_SNOW_PLACED,
+                NTTransitional.SB_BERRY_PLACED,
+                NTTransitional.SB_CHANTERELLE_PLACED,
+                NTTransitional.SB_HUCKLEBERRY_PLACED,
+                NTTransitional.SB_MUSHROOM_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_LOG_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_SHRUB_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_GRASS_PLACED,
@@ -1214,6 +1226,7 @@ public class NTBiomeFactory {
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.MUSKEG_HUMMOCK_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.LARCH_PLACED,
+                NTTransitional.MUSKEG_BLACK_PLACED,
                 NTPlacedFeatures.BOG_SNAG_PLACED,
                 NTPlacedFeatures.MUSKEG_LOG_PLACED,
                 NTPlacedFeatures.MUSKEG_GRASS_PLACED,
@@ -1436,13 +1449,20 @@ public class NTBiomeFactory {
         BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
+        add(gen, Decoration.LAKES, NTTransitional.CARR_POOL_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTTransitional.CARR_HUMMOCK_PLACED, NTTransitional.CARR_MOSS_PLACED, NTTransitional.CARR_LOG_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTTransitional.CARR_ALDER_PLACED,
+                NTTransitional.CARR_CLUMP_PLACED,
+                NTTransitional.CARR_SALLOW_PLACED,
                 NTTransitional.CARR_SPRUCE_PLACED,
                 NTTransitional.CARR_BIRCH_PLACED,
                 NTTransitional.CARR_WILLOW_PLACED,
                 NTTransitional.CARR_REEDS_PLACED,
                 NTTransitional.CARR_GROUND_PLACED,
+                NTTransitional.CARR_TALL_PLACED,
+                NTTransitional.CARR_FUNGUS_PLACED,
+                NTTransitional.CARR_FLOWERS_PLACED,
                 NTTransitional.CARR_BERRY_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 3);
@@ -1451,30 +1471,6 @@ public class NTBiomeFactory {
 
         return biome(climate(true, 0.2f, 0.7f),
                 colors(0x3A82A8, 0x0F3248, 0xC0D0DA, 0x8FB4DA, 0x72A064, 0x5C8C58),
-                spawns, gen);
-    }
-
-    /** Seagrass Shelf: the shallow sea near the coast: seagrass meadows, kelp and sea pickles over sand. */
-    private static Biome createSeagrassShelf(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
-        MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
-        BiomeDefaultFeatures.commonSpawns(spawns);
-
-        add(gen, Decoration.VEGETAL_DECORATION,
-                NTTransitional.SHELF_SEAGRASS_PLACED,
-                NTTransitional.SHELF_TALL_SEAGRASS_PLACED,
-                NTTransitional.SHELF_KELP_PLACED,
-                NTTransitional.SHELF_PICKLE_PLACED);
-
-        spawn(spawns, MobCategory.WATER_CREATURE, EntityType.SQUID, 4, 1, 3);
-        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.COD, 20, 3, 6);
-        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.SALMON, 8, 1, 3);
-        spawn(spawns, MobCategory.WATER_CREATURE, EntityType.DOLPHIN, 3, 1, 2);
-        spawn(spawns, MobCategory.CREATURE, EntityType.TURTLE, 4, 2, 4);
-
-        return biome(climate(true, 0.7f, 0.5f),
-                colors(0x45B8D0, 0x1B6A80, 0xC0D8F0, 0x7EB6F5, 0x79C05A, 0x71A74D),
                 spawns, gen);
     }
 }

@@ -67,7 +67,7 @@ public class NTEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<SealEntity>> SEAL =
             creature("seal", SealEntity::new, builder -> builder
-                    .sized(1.0F, 0.7F).eyeHeight(0.5F).clientTrackingRange(10));
+                    .sized(1.35F, 0.95F).eyeHeight(0.68F).clientTrackingRange(10));
 
     // --- Cat Variants ---
     public static final DeferredHolder<CatVariant, CatVariant> SALEEM =

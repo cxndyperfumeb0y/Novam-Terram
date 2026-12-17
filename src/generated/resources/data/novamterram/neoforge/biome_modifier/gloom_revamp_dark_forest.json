@@ -2,6 +2,7 @@
   "type": "neoforge:add_features",
   "biomes": "minecraft:dark_forest",
   "features": [
+    "novamterram:gloom_revamp_dark_tall_oak",
     "novamterram:gloom_revamp_dark_dead_snag",
     "novamterram:gloom_revamp_dark_black_snag",
     "novamterram:gloom_revamp_dark_fungus",

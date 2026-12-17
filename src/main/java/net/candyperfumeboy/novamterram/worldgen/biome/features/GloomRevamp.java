@@ -49,6 +49,7 @@ public final class GloomRevamp {
     private static final ResourceKey<PlacedFeature> SWAMP_STUMP = key("swamp_stump");
     private static final ResourceKey<PlacedFeature> SWAMP_LILIES = key("swamp_lilies");
 
+    private static final ResourceKey<PlacedFeature> DARK_TALL = key("dark_tall_oak");
     private static final ResourceKey<PlacedFeature> DARK_SNAG = key("dark_dead_snag");
     private static final ResourceKey<PlacedFeature> DARK_BLACK_SNAG = key("dark_black_snag");
     private static final ResourceKey<PlacedFeature> DARK_STUMP = key("dark_stump");
@@ -76,6 +77,7 @@ public final class GloomRevamp {
         NTPlacedFeatures.register(context, SWAMP_RED_SHROOM, c.getOrThrow(net.minecraft.data.worldgen.features.TreeFeatures.HUGE_RED_MUSHROOM), trees(RarityFilter.onAverageOnceEvery(18)));
         NTPlacedFeatures.register(context, SWAMP_BROWN_SHROOM, c.getOrThrow(net.minecraft.data.worldgen.features.TreeFeatures.HUGE_BROWN_MUSHROOM), trees(RarityFilter.onAverageOnceEvery(18)));
         NTPlacedFeatures.register(context, SWAMP_SNAG, c.getOrThrow(NTConfiguredFeatures.BOG_SNAG_KEY), trees(RarityFilter.onAverageOnceEvery(4)));
+        NTPlacedFeatures.register(context, DARK_TALL, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_TALL_OAK_KEY), trees(CountPlacement.of(4)));
         NTPlacedFeatures.register(context, DARK_SNAG, c.getOrThrow(NTConfiguredFeatures.DEAD_SNAG_TREE_KEY), trees(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.register(context, DARK_BLACK_SNAG, c.getOrThrow(NTConfiguredFeatures.BLACKWOOD_SNAG_KEY), trees(RarityFilter.onAverageOnceEvery(5)));
         NTPlacedFeatures.gate("plants");
@@ -85,7 +87,7 @@ public final class GloomRevamp {
         surface(context, c.getOrThrow(NTConfiguredFeatures.CYPRESS_LILY_PATCH), SWAMP_LILIES, RarityFilter.onAverageOnceEvery(5));
         surface(context, c.getOrThrow(NTConfiguredFeatures.FEN_MUSHROOM_PATCH), DARK_FUNGUS, RarityFilter.onAverageOnceEvery(3));
         surface(context, c.getOrThrow(NTConfiguredFeatures.BLUE_MUSHROOM_PATCH), DARK_BLUE_FUNGUS, RarityFilter.onAverageOnceEvery(5));
-        surface(context, c.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN), DARK_FERNS, CountPlacement.of(2));
+        surface(context, c.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN), DARK_FERNS, RarityFilter.onAverageOnceEvery(5));
         NTPlacedFeatures.gate("terrain");
         ground(context, c.getOrThrow(NTConfiguredFeatures.FEN_MOSS), SWAMP_MOSS, RarityFilter.onAverageOnceEvery(3));
         ground(context, c.getOrThrow(NTConfiguredFeatures.FOREST_HOLLOW_LOG), SWAMP_LOG, RarityFilter.onAverageOnceEvery(5));
@@ -110,7 +112,7 @@ public final class GloomRevamp {
     public static void modifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
         add(context, biomes, features, ADD_SWAMP, Biomes.SWAMP, SWAMP_WISTERIA, SWAMP_RED_SHROOM, SWAMP_BROWN_SHROOM, SWAMP_SHRUB, SWAMP_SNAG, SWAMP_REEDS,
                 SWAMP_FUNGUS, SWAMP_LILIES, SWAMP_MOSS, SWAMP_LOG, SWAMP_STUMP);
-        add(context, biomes, features, ADD_DARK, Biomes.DARK_FOREST, DARK_SNAG, DARK_BLACK_SNAG, DARK_FUNGUS, DARK_BLUE_FUNGUS,
+        add(context, biomes, features, ADD_DARK, Biomes.DARK_FOREST, DARK_TALL, DARK_SNAG, DARK_BLACK_SNAG, DARK_FUNGUS, DARK_BLUE_FUNGUS,
                 DARK_FERNS, DARK_STUMP, DARK_LOG, DARK_BOULDER, DARK_MOSS);
     }
 

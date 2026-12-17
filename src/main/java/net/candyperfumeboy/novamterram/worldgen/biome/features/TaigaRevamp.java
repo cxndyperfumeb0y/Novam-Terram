@@ -26,8 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * An overhaul of the four vanilla taigas that keeps the vanilla trees. The new hand-built shapes (fraser fir, frost spruce,
- * great red spruce) are added among them, not instead of them, and the understory is much fuller: berry thickets, bunchberry,
+ * An overhaul of the four vanilla taigas that keeps the vanilla trees. The new hand-built shapes (fraser fir, frost spruce, black spruce) are added among them, not instead of them, and the understory is much fuller: berry thickets, bunchberry,
  * chanterelles, mushrooms, ferns, grass, berry bushes, fallen logs, hollow stumps, snags, mossy boulders and moss.
  * Podzol is rare in the plain taiga's ground (see NTSurfaceRules).
  * <p>
@@ -58,6 +57,8 @@ public final class TaigaRevamp {
     private static final ResourceKey<PlacedFeature> GIANT_STUMP = key("giant_stump");
     private static final ResourceKey<PlacedFeature> SNOW_PATCHES = key("snow_patches");
     private static final ResourceKey<PlacedFeature> SNOWY_FROST = key("snowy_frost_spruce");
+    private static final ResourceKey<PlacedFeature> TAIGA_BLACK = key("taiga_black_spruce");
+    private static final ResourceKey<PlacedFeature> SNOWY_BLACK = key("snowy_black_spruce");
     // understory shared by all four, in this order
     private static final ResourceKey<PlacedFeature> BERRIES = key("berries");
     private static final ResourceKey<PlacedFeature> BUNCHBERRY = key("bunchberry");
@@ -105,6 +106,9 @@ public final class TaigaRevamp {
         tree(context, configured.getOrThrow(NTConfiguredFeatures.SPIRE_SPRUCE_KEY), PINE_SPIRE, RarityFilter.onAverageOnceEvery(4));
         tree(context, configured.getOrThrow(NTConfiguredFeatures.SPIRE_SPRUCE_KEY), SPRUCE_SPIRE, RarityFilter.onAverageOnceEvery(4));
         tree(context, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY), SNOWY_FROST, RarityFilter.onAverageOnceEvery(2));
+        // black spruce: variety in the plain and the snowy taiga only (not the old-growth taigas)
+        tree(context, configured.getOrThrow(NTConfiguredFeatures.BLACK_SPRUCE_KEY), TAIGA_BLACK, RarityFilter.onAverageOnceEvery(3));
+        tree(context, configured.getOrThrow(NTConfiguredFeatures.BLACK_SPRUCE_KEY), SNOWY_BLACK, RarityFilter.onAverageOnceEvery(3));
 
         NTPlacedFeatures.gate("plants");
         plant(context, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH), BERRIES, RarityFilter.onAverageOnceEvery(2));
@@ -123,10 +127,10 @@ public final class TaigaRevamp {
         ground(context, configured.getOrThrow(NTConfiguredFeatures.MOSSY_ERRATIC), ERRATIC, RarityFilter.onAverageOnceEvery(24));
         ground(context, configured.getOrThrow(NTConfiguredFeatures.HOLLOW_STUMP_KEY), GIANT_STUMP, RarityFilter.onAverageOnceEvery(16));
         ground(context, configured.getOrThrow(NTConfiguredFeatures.MUSKEG_SNOW_PATCH), SNOW_PATCHES, CountPlacement.of(3));
-        ground(context, configured.getOrThrow(NTConfiguredFeatures.FALLEN_RED_SPRUCE_KEY), LOGS_MORE, RarityFilter.onAverageOnceEvery(3));
-        ground(context, configured.getOrThrow(NTConfiguredFeatures.FALLEN_RED_SPRUCE_KEY), LOGS, RarityFilter.onAverageOnceEvery(2));
+        ground(context, configured.getOrThrow(NTConfiguredFeatures.FALLEN_SPRUCE_KEY), LOGS_MORE, RarityFilter.onAverageOnceEvery(3));
+        ground(context, configured.getOrThrow(NTConfiguredFeatures.FALLEN_SPRUCE_KEY), LOGS, RarityFilter.onAverageOnceEvery(2));
         ground(context, configured.getOrThrow(NTConfiguredFeatures.HOLLOW_STUMP_KEY), STUMPS, RarityFilter.onAverageOnceEvery(4));
-        ground(context, configured.getOrThrow(NTConfiguredFeatures.BLACKWOOD_SNAG_KEY), SNAGS, RarityFilter.onAverageOnceEvery(5));
+        ground(context, configured.getOrThrow(NTConfiguredFeatures.TAIGA_SNAG_KEY), SNAGS, RarityFilter.onAverageOnceEvery(5));
         ground(context, configured.getOrThrow(NTConfiguredFeatures.MOSSY_COBBLESTONE_BOULDER), BOULDERS, RarityFilter.onAverageOnceEvery(6));
         ground(context, configured.getOrThrow(NTConfiguredFeatures.SHORE_MOSS_KEY), MOSS, CountPlacement.of(5));
         NTPlacedFeatures.gate(null);
@@ -150,8 +154,8 @@ public final class TaigaRevamp {
     public static void modifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
         HolderSet<Biome> all = HolderSet.direct(biomes.getOrThrow(Biomes.TAIGA), biomes.getOrThrow(Biomes.SNOWY_TAIGA),
                 biomes.getOrThrow(Biomes.OLD_GROWTH_PINE_TAIGA), biomes.getOrThrow(Biomes.OLD_GROWTH_SPRUCE_TAIGA));
-        add(context, biomes, features, ADD_TAIGA, Biomes.TAIGA, TAIGA_FIR, TAIGA_FROST, TAIGA_SPIRE, TAIGA_WIND);
-        add(context, biomes, features, ADD_SNOWY, Biomes.SNOWY_TAIGA, SNOWY_FROST, SNOWY_LADEN, SNOWY_WIND);
+        add(context, biomes, features, ADD_TAIGA, Biomes.TAIGA, TAIGA_FIR, TAIGA_FROST, TAIGA_SPIRE, TAIGA_WIND, TAIGA_BLACK);
+        add(context, biomes, features, ADD_SNOWY, Biomes.SNOWY_TAIGA, SNOWY_FROST, SNOWY_LADEN, SNOWY_WIND, SNOWY_BLACK);
         add(context, biomes, features, ADD_PINE, Biomes.OLD_GROWTH_PINE_TAIGA, PINE_SPIRE);
         add(context, biomes, features, ADD_SPRUCE, Biomes.OLD_GROWTH_SPRUCE_TAIGA, SPRUCE_SPIRE);
 

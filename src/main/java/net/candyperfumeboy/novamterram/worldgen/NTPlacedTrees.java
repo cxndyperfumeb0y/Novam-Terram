@@ -108,7 +108,7 @@ public final class NTPlacedTrees {
 
         // Silverbirch Taiga: a good stand of white birches in three outlines (a rare ghost birch is among them)
         register(context, SILVERBIRCH_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_TREES_SELECTOR),
-                spacedDryGround(NoiseBasedCountPlacement.of(3, 110.0D, 0.1D)));   // loose stands with open glades
+                spacedDryGround(NoiseBasedCountPlacement.of(5, 110.0D, 0.1D)));   // stands with open glades
         // Larch Muskeg: lacy larches well apart, with drowned snags between them and low willow-free open bog
         register(context, LARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.LARCH_TREE_KEY),
                 spacedDryGround(NoiseBasedCountPlacement.of(3, 90.0D, 0.0D)));   // loose stands and open bog
@@ -244,16 +244,27 @@ public final class NTPlacedTrees {
 
         // A few mangroves standing in the bayou channels
         register(context, FEN_MANGROVE_PLACED, configured.getOrThrow(TreeFeatures.MANGROVE),
-                List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(4), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(4), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, BiomeFilter.biome()));
 
+        // The fen is open and varied rather than a wall of cypress: fewer bald cypresses, with tupelos, slim pond cypresses
+        // and flowering buttonbush thickets between them
         register(context, FEN_GHOST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_GHOST_CYPRESS_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
 
         register(context, CYPRESS_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_CYPRESS_KEY),
-                List.of(PlacementUtils.countExtra(5, 0.2f, 2), InSquarePlacement.spread(),
+                List.of(PlacementUtils.countExtra(2, 0.2f, 1), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
+        register(context, FEN_TUPELO_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_TUPELO_KEY),
+                List.of(PlacementUtils.countExtra(1, 0.25f, 1), InSquarePlacement.spread(),
+                        SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
+        register(context, FEN_POND_CYPRESS_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_POND_CYPRESS_KEY),
+                List.of(PlacementUtils.countExtra(1, 0.25f, 1), InSquarePlacement.spread(),
+                        SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
+        register(context, FEN_BUTTONBUSH_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_BUTTONBUSH_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
+                        SurfaceWaterDepthFilter.forMaxDepth(1), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
 
         // Sapling survival checks for bonemeal compatibility
 

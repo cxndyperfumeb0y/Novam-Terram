@@ -73,15 +73,10 @@ public class NTOverworldRegion extends Region {
                 .temperature(0.2F, 1.0F);
         slots.give(NTBiomes.TIDAL_FLATS, Config.ENABLE_TIDAL_FLATS::get, Biomes.BEACH)
                 .temperature(-0.45F, 0.2F);
-        // ---- The shallow sea beside the coast ----
-        slots.give(NTBiomes.SEAGRASS_SHELF, Config.ENABLE_SEAGRASS_SHELF::get, Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.COLD_OCEAN)
-                .continentalness(-0.32F, -0.19F);
-        // A rare, special grove: only a small corner of the mild forest climate, far inland
-        slots.give(NTBiomes.ROYAL_FOREST, Config.ENABLE_ROYAL_FOREST::get, Biomes.FOREST)
-                .temperature(-0.08F, 0.12F)
-                .humidity(-0.06F, 0.06F)
-                .continentalness(0.1F, 1.0F)
-                .weirdness(0.75F, 1.0F);
+        // The Royal Forest is a grove in the valleys, placed the way the cherry grove is: it takes the mild-climate part of
+        // the cherry grove and meadow slots (the low, sheltered ground between the mountains), so it never replaces ordinary forest.
+        slots.give(NTBiomes.ROYAL_FOREST, Config.ENABLE_ROYAL_FOREST::get, Biomes.CHERRY_GROVE, Biomes.MEADOW)
+                .temperature(-0.15F, 0.2F);
         // The Saffron Grove lives only on the wooded plateau badlands (the badlands' tree-covered tablelands). It comes before
         // the Amber Sands rules so it wins there; the Amber Sands keep the bare badlands.
         slots.give(NTBiomes.SAFFRON_GROVE, Config.ENABLE_SAFFRON_GROVE::get, Biomes.WOODED_BADLANDS);
@@ -146,8 +141,9 @@ public class NTOverworldRegion extends Region {
         // country and is bordered by snowy biomes. It comes first (earlier rules win), so the Silverbirch Taiga below
         // gets the rest of the snowy taiga.
         slots.give(NTBiomes.LARCH_MUSKEG, Config.ENABLE_LARCH_MUSKEG::get, Biomes.SNOWY_TAIGA)
-                .continentalness(-0.11F, 0.45F)   // low, near-coast ground: never the high inland country
-                .erosion(0.55F, 1.0F);            // and only the flattest of it
+                .continentalness(-0.11F, 0.30F)   // low, near-coast ground: never the high inland country
+                .erosion(0.72F, 1.0F)             // only the very flattest of it
+                .weirdness(-0.5F, 0.5F);          // and a middle band, so it is a rare, restrained biome (it used to flood whole regions)
         // About two thirds of the rest of the snowy taiga; the remainder stays vanilla so the two can meet
         slots.give(NTBiomes.SILVERBIRCH_TAIGA, Config.ENABLE_SILVERBIRCH_TAIGA::get, Biomes.SNOWY_TAIGA)
                 .weirdness(-1.0F, 0.3F);

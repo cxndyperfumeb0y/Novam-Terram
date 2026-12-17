@@ -85,7 +85,6 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_TIDAL_FLATS = toggle("biomes.enable_tidal_flats", "Should the Tidal Flats (the temperate-climate muddy shore) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_WILLOW_BOTTOMLAND = toggle("biomes.enable_willow_bottomland", "Should the Willow Bottomland (a floodplain ribbon along temperate rivers) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_ALDER_CARR = toggle("biomes.enable_alder_carr", "Should the Alder Carr (a wet woodland ribbon along cold rivers) generate?", true);
-    public static final ModConfigSpec.BooleanValue ENABLE_SEAGRASS_SHELF = toggle("biomes.enable_seagrass_shelf", "Should the Seagrass Shelf (the shallow seagrass sea beside the coast) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_RIVERINE_OASIS = toggle("biomes.enable_riverine_oasis", "Should the narrow Riverine Oasis (a green ribbon of groves, reeds and oleander along desert rivers) generate?", true);
 
     // Exotic & Tropical

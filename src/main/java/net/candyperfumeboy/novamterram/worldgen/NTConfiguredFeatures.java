@@ -198,6 +198,15 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> RED_SHRUB_KEY               = registerKey("red_shrub");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLACKWOOD_LAKE_KEY          = registerKey("blackwood_lake");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLACKWOOD_POOL_KEY          = registerKey("blackwood_pool");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FEN_TUPELO_KEY              = registerKey("fen_tupelo");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FEN_POND_CYPRESS_KEY        = registerKey("fen_pond_cypress");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FEN_BUTTONBUSH_KEY          = registerKey("fen_buttonbush");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CARR_CLUMP_KEY              = registerKey("carr_alder_clump");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CARR_SALLOW_KEY             = registerKey("carr_sallow");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> DARK_FOREST_TALL_OAK_KEY    = registerKey("dark_forest_tall_oak");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLACK_SPRUCE_KEY            = registerKey("black_spruce");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TAIGA_SNAG_KEY              = registerKey("taiga_snag");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_SPRUCE_KEY           = registerKey("fallen_spruce");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_RED_SPRUCE_KEY       = registerKey("fallen_red_spruce");
     public static final ResourceKey<ConfiguredFeature<?, ?>> JACARANDA_TREE_KEY          = registerKey("jacaranda_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SAVANNA_BAOBAB_KEY          = registerKey("savanna_baobab");

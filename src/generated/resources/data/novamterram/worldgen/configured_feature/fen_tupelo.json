@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:fen_tupelo_tree",
+  "config": {
+    "base_height": 8,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "minecraft:jungle_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "minecraft:mangrove_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 3.0
+  }
+}

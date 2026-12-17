@@ -19,6 +19,10 @@
     {
       "id": "novamterram:joshua_tree_mesa",
       "required": false
+    },
+    {
+      "id": "novamterram:coastal_dunes",
+      "required": false
     }
   ]
 }

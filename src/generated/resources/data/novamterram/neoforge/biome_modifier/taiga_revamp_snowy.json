@@ -4,7 +4,8 @@
   "features": [
     "novamterram:taiga_revamp_snowy_frost_spruce",
     "novamterram:taiga_revamp_snowy_laden_spruce",
-    "novamterram:taiga_revamp_snowy_windswept_spruce"
+    "novamterram:taiga_revamp_snowy_windswept_spruce",
+    "novamterram:taiga_revamp_snowy_black_spruce"
   ],
   "step": "vegetal_decoration"
 }

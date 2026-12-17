@@ -32,6 +32,166 @@
     {
       "id": "novamterram:silverbirch_taiga",
       "required": false
+    },
+    {
+      "id": "novamterram:blue_grove",
+      "required": false
+    },
+    {
+      "id": "novamterram:aegean",
+      "required": false
+    },
+    {
+      "id": "novamterram:maquis",
+      "required": false
+    },
+    {
+      "id": "novamterram:heath",
+      "required": false
+    },
+    {
+      "id": "novamterram:andean_hills",
+      "required": false
+    },
+    {
+      "id": "novamterram:matorral_hills",
+      "required": false
+    },
+    {
+      "id": "novamterram:prairie_scrub",
+      "required": false
+    },
+    {
+      "id": "novamterram:karst_jungle",
+      "required": false
+    },
+    {
+      "id": "novamterram:fjord_coast",
+      "required": false
+    },
+    {
+      "id": "novamterram:meltwater_basin",
+      "required": false
+    },
+    {
+      "id": "novamterram:joshua_tree_mesa",
+      "required": false
+    },
+    {
+      "id": "novamterram:cranberry_bog",
+      "required": false
+    },
+    {
+      "id": "novamterram:miombo_woodland",
+      "required": false
+    },
+    {
+      "id": "novamterram:sahel",
+      "required": false
+    },
+    {
+      "id": "novamterram:rainforest",
+      "required": false
+    },
+    {
+      "id": "novamterram:cypress_fen",
+      "required": false
+    },
+    {
+      "id": "novamterram:mirror_mire",
+      "required": false
+    },
+    {
+      "id": "novamterram:autumnal_taiga",
+      "required": false
+    },
+    {
+      "id": "novamterram:royal_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:myrtle_fields",
+      "required": false
+    },
+    {
+      "id": "novamterram:saffron_grove",
+      "required": false
+    },
+    {
+      "id": "novamterram:amber_sands",
+      "required": false
+    },
+    {
+      "id": "novamterram:fungal_reach",
+      "required": false
+    },
+    {
+      "id": "novamterram:caldera_grotto",
+      "required": false
+    },
+    {
+      "id": "novamterram:bluebell_woods",
+      "required": false
+    },
+    {
+      "id": "novamterram:appalachian_highlands",
+      "required": false
+    },
+    {
+      "id": "novamterram:adirondack_highlands",
+      "required": false
+    },
+    {
+      "id": "novamterram:coastal_chaparral",
+      "required": false
+    },
+    {
+      "id": "novamterram:ozark_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:cloud_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:riverine_oasis",
+      "required": false
+    },
+    {
+      "id": "novamterram:thaw_meadows",
+      "required": false
+    },
+    {
+      "id": "novamterram:silverbirch_taiga",
+      "required": false
+    },
+    {
+      "id": "novamterram:larch_muskeg",
+      "required": false
+    },
+    {
+      "id": "novamterram:blackwood_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:monsoon_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:moraine_hills",
+      "required": false
+    },
+    {
+      "id": "novamterram:piedmont",
+      "required": false
+    },
+    {
+      "id": "novamterram:willow_bottomland",
+      "required": false
+    },
+    {
+      "id": "novamterram:alder_carr",
+      "required": false
     }
   ]
 }

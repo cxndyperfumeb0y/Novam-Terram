@@ -35,6 +35,10 @@
     {
       "id": "novamterram:karst_jungle",
       "required": false
+    },
+    {
+      "id": "novamterram:bluebell_woods",
+      "required": false
     }
   ]
 }

@@ -207,24 +207,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(Items.PUMPKIN_SEEDS), RecipeCategory.FOOD, NTItems.ROASTED_SQUASH_SEEDS.get(), 0.1F, 600)
                 .unlockedBy("has_pumpkin_seeds", has(Items.PUMPKIN_SEEDS))
                 .save(recipeOutput, NovamTerram.MOD_ID + ":roasted_squash_seeds_from_campfire");
-        // Sap tapping: the spout is copper and sticks; sap is cooked down into syrup
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, NTBlocks.MAPLE_SPOUT.get(), 2)
-                .pattern("CC")
-                .pattern("SS")
-                .define('C', Items.COPPER_INGOT)
-                .define('S', Items.STICK)
-                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
-                .save(recipeOutput);
-        // Birch, hickory and spruce saps boil down the same way
-        boilSap(recipeOutput, NTItems.BIRCH_SAP.get(), NTItems.BIRCH_SYRUP.get(), "birch_syrup");
-        boilSap(recipeOutput, NTItems.HICKORY_SAP.get(), NTItems.HICKORY_SYRUP.get(), "hickory_syrup");
-        boilSap(recipeOutput, NTItems.SPRUCE_SAP.get(), NTItems.SPRUCE_TIP_SYRUP.get(), "spruce_tip_syrup");
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(NTItems.MAPLE_SAP.get()), RecipeCategory.FOOD, NTItems.MAPLE_SYRUP.get(), 0.1F, 300)
-                .unlockedBy("has_maple_sap", has(NTItems.MAPLE_SAP.get()))
-                .save(recipeOutput, NovamTerram.MOD_ID + ":maple_syrup_from_smelting");
-        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(NTItems.MAPLE_SAP.get()), RecipeCategory.FOOD, NTItems.MAPLE_SYRUP.get(), 0.1F, 600)
-                .unlockedBy("has_maple_sap", has(NTItems.MAPLE_SAP.get()))
-                .save(recipeOutput, NovamTerram.MOD_ID + ":maple_syrup_from_campfire");
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(NTBlocks.CHANTERELLE_ITEM.get()), RecipeCategory.FOOD, NTItems.SAUTEED_CHANTERELLE.get(), 0.2F, 200)
                 .unlockedBy("has_chanterelle", has(NTBlocks.CHANTERELLE_ITEM.get()))
                 .save(recipeOutput, NovamTerram.MOD_ID + ":sauteed_chanterelle_from_smelting");
@@ -234,12 +216,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(NTBlocks.CHANTERELLE_ITEM.get()), RecipeCategory.FOOD, NTItems.SAUTEED_CHANTERELLE.get(), 0.2F, 600)
                 .unlockedBy("has_chanterelle", has(NTBlocks.CHANTERELLE_ITEM.get()))
                 .save(recipeOutput, NovamTerram.MOD_ID + ":sauteed_chanterelle_from_campfire");
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, NTBlocks.MAPLE_SYRUP_BLOCK.get())
-                .pattern("SS")
-                .pattern("SS")
-                .define('S', NTItems.MAPLE_SYRUP.get())
-                .unlockedBy("has_maple_syrup", has(NTItems.MAPLE_SYRUP.get()))
-                .save(recipeOutput);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, NTBlocks.PEAT.get())
                 .pattern("PP")
                 .pattern("PP")
@@ -632,16 +608,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .define('S', slab.get())
                 .unlockedBy("has_slab", has(slab.get())).save(out);
     }
-
-    private void boilSap(RecipeOutput recipeOutput, Item sap, Item syrup, String name) {
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(sap), RecipeCategory.FOOD, syrup, 0.1F, 300)
-                .unlockedBy("has_" + name + "_sap", has(sap))
-                .save(recipeOutput, NovamTerram.MOD_ID + ":" + name + "_from_smelting");
-        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(sap), RecipeCategory.FOOD, syrup, 0.1F, 600)
-                .unlockedBy("has_" + name + "_sap", has(sap))
-                .save(recipeOutput, NovamTerram.MOD_ID + ":" + name + "_from_campfire");
-    }
-
 
     /** Herbal tea: a bottle of water, a little sugar and the herbs. */
     private void teaRecipe(RecipeOutput recipeOutput, Item tea, ItemLike herb, int herbCount, String name) {

@@ -193,8 +193,8 @@ public final class NewBiomeFeatures {
         p(context, "terrain", J_ROCK_PLACED, c.getOrThrow(NTConfiguredFeatures.DESERT_ROCK_KEY), onGround(RarityFilter.onAverageOnceEvery(5)));
         p(context, "terrain", J_BOULDER_PLACED, c.getOrThrow(NTConfiguredFeatures.SAVANNA_BOULDER_KEY), onGround(RarityFilter.onAverageOnceEvery(10)));
         // ---- Bog ----
-        p(context, "trees", C_LARCH_PLACED, c.getOrThrow(NTConfiguredFeatures.LARCH_TREE_KEY), trees(RarityFilter.onAverageOnceEvery(5)));
-        p(context, "trees", C_SNAG_PLACED, c.getOrThrow(NTConfiguredFeatures.BOG_SNAG_KEY), trees(RarityFilter.onAverageOnceEvery(6)));
+        p(context, "trees", C_LARCH_PLACED, c.getOrThrow(NTConfiguredFeatures.LARCH_TREE_KEY), trees(RarityFilter.onAverageOnceEvery(10)));
+        p(context, "trees", C_SNAG_PLACED, c.getOrThrow(NTConfiguredFeatures.BOG_SNAG_KEY), trees(RarityFilter.onAverageOnceEvery(8)));
         p(context, "trees", C_SPRUCE_PLACED, c.getOrThrow(TreeFeatures.SPRUCE), trees(RarityFilter.onAverageOnceEvery(8)));
         p(context, "plants", C_CRANBERRY_PLACED, c.getOrThrow(NTConfiguredFeatures.CRANBERRY_PATCH), onSurface(CountPlacement.of(3)));
         // ---- rock, caves and water that give each biome its own look ----

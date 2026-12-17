@@ -588,7 +588,7 @@ public class NTBiomeModifiers {
         HolderSet<Biome> plains = biomeSet(biomes, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
         context.register(PLAINS_VEGETATION, new BiomeModifiers.AddFeaturesBiomeModifier(plains,
                 placed(features, NTPlacedFeatures.PLAINS_COPSES, NTPlacedFeatures.PLAINS_LONE_TREES,
-                        NTPlacedFeatures.PLAINS_GREAT_OAKS, NTPlacedFeatures.PLAINS_WILDFLOWERS_PLACED,
+                        NTPlacedFeatures.PLAINS_WILDFLOWERS_PLACED,
                         NTPlacedFeatures.PLAINS_TALL_GRASS, NTPlacedFeatures.PLAINS_BERRIES), veg));
         context.register(PLAINS_PONDS, new BiomeModifiers.AddFeaturesBiomeModifier(plains,
                 placed(features, NTPlacedFeatures.PLAINS_POND_PLACED), GenerationStep.Decoration.LAKES));

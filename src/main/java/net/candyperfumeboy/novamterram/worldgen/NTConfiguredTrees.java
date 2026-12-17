@@ -2,6 +2,7 @@ package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.worldgen.tree.*;
+import net.candyperfumeboy.novamterram.worldgen.tree.GlowGardenDecorator;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -179,7 +180,7 @@ final class NTConfiguredTrees {
                 new AutumnMegaTrunkPlacer(27, 8, 4),
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
                 new AutumnMegaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), ConstantInt.of(3)),
-                new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround()), new GlowGardenDecorator()))
+                 new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround()), new GlowGardenDecorator()))
                 .ignoreVines().build());
         // Stout: a short, broad, heavy old spruce
         register(context, MEGA_BLUE_STOUT_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
@@ -291,6 +292,14 @@ final class NTConfiguredTrees {
                 new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
                 new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))
                 .decorators(List.of(new TrunkBaseDecorator(), new SafeBeehiveDecorator(0.06F))).ignoreVines().build());
+        // Vanilla Dark Forest: a taller dark oak (vanilla's is 6 to 9 tall) that lifts the canopy above the old one
+        register(context, DARK_FOREST_TALL_OAK_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
+                new DarkOakTrunkPlacer(9, 3, 2),
+                BlockStateProvider.simple(Blocks.DARK_OAK_LEAVES),
+                new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
+                new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))
+                .ignoreVines().build());
         register(context, WHITE_PAULOWNIA_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), 8, 3.2F, 0.08F));
         register(context, VIOLET_PAULOWNIA_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
@@ -301,6 +310,10 @@ final class NTConfiguredTrees {
                 hand(Blocks.SPRUCE_LOG, Blocks.SPRUCE_LEAVES, 20, 2.6F, 0F));
         register(context, WINDSWEPT_SPRUCE_KEY, NTFeatures.WINDSWEPT_SPRUCE_TREE.get(),
                 hand(Blocks.SPRUCE_LOG, Blocks.SPRUCE_LEAVES, 11, 3.4F, 0F));
+        register(context, BLACK_SPRUCE_KEY, NTFeatures.BLACK_SPRUCE_TREE.get(),
+                hand(Blocks.SPRUCE_LOG, Blocks.SPRUCE_LEAVES, 12, 2.2F, 0F));
+        register(context, TAIGA_SNAG_KEY, NTFeatures.BLACKWOOD_SNAG.get(),
+                hand(Blocks.SPRUCE_LOG, Blocks.SPRUCE_LEAVES, 7, 1.6F, 0F));
         register(context, SNOWY_SPRUCE_KEY, NTFeatures.SNOWY_SPRUCE_TREE.get(),
                 hand(Blocks.SPRUCE_LOG, Blocks.SPRUCE_LEAVES, 13, 3.4F, 0F));
         register(context, RABBIT_BURROW_KEY, NTFeatures.RABBIT_BURROW.get(), NoneFeatureConfiguration.INSTANCE);
@@ -346,6 +359,16 @@ final class NTConfiguredTrees {
         // Cypress Fen: the bald cypress (see BayouCypress) and its dead grey cousin
         register(context, FEN_CYPRESS_KEY, NTFeatures.BAYOU_CYPRESS.get(),
                 hand(Blocks.OAK_LOG, Blocks.OAK_LEAVES, 14, 5.0F, 0F));
+        register(context, FEN_TUPELO_KEY, NTFeatures.FEN_TUPELO_TREE.get(),
+                hand(Blocks.MANGROVE_LOG, Blocks.JUNGLE_LEAVES, 8, 3.0F, 0F));
+        register(context, FEN_POND_CYPRESS_KEY, NTFeatures.FEN_POND_CYPRESS_TREE.get(),
+                hand(Blocks.OAK_LOG, Blocks.OAK_LEAVES, 11, 2.0F, 0F));
+        register(context, FEN_BUTTONBUSH_KEY, NTFeatures.FEN_BUTTONBUSH.get(),
+                hand(Blocks.OAK_LOG, Blocks.FLOWERING_AZALEA_LEAVES, 2, 2.0F, 0F));
+        register(context, CARR_CLUMP_KEY, NTFeatures.CARR_ALDER_CLUMP.get(),
+                hand(NTBlocks.ALDER.log.get(), NTBlocks.ALDER.leaves.get(), 8, 2.0F, 0F));
+        register(context, CARR_SALLOW_KEY, NTFeatures.FEN_BUTTONBUSH.get(),
+                hand(NTBlocks.ALDER.log.get(), NTBlocks.ALDER.leaves.get(), 2, 2.0F, 0F));
         register(context, FEN_GHOST_CYPRESS_KEY, NTFeatures.BAYOU_GHOST_CYPRESS.get(),
                 hand(Blocks.OAK_LOG, Blocks.OAK_LEAVES, 9, 2.0F, 0F));
         // Larch Muskeg: lacy gold larches and drowned grey snags (see LarchTree); willow shrubs are low catkin thickets

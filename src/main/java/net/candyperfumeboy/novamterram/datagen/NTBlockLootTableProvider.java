@@ -194,9 +194,7 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.HEATHER_WREATH.get());
         dropSelf(NTBlocks.GLOWCAP.get());
         dropSelf(NTBlocks.CHANTERELLE.get());
-        dropSelf(NTBlocks.MAPLE_SPOUT.get());
         NTBlocks.BIRD_FEEDERS.values().forEach(feeder -> dropSelf(feeder.get()));
-        dropSelf(NTBlocks.MAPLE_SYRUP_BLOCK.get());
         dropSelf(NTBlocks.WHITE_PUMPKIN.get());
         dropSelf(NTBlocks.STRIPED_SQUASH.get());
         dropSelf(NTBlocks.STRIPED_JACK_O_LANTERN.get());

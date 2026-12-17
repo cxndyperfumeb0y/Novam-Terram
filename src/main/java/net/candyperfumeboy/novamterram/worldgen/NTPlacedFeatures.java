@@ -468,6 +468,9 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> MUSKEG_GRASS_PLACED         = registerKey("muskeg_grass_placed");
 
     // --- BLACKWOOD FOREST ---
+    public static final ResourceKey<PlacedFeature> FEN_TUPELO_PLACED          = registerKey("fen_tupelo_placed");
+    public static final ResourceKey<PlacedFeature> FEN_POND_CYPRESS_PLACED    = registerKey("fen_pond_cypress_placed");
+    public static final ResourceKey<PlacedFeature> FEN_BUTTONBUSH_PLACED      = registerKey("fen_buttonbush_placed");
     public static final ResourceKey<PlacedFeature> BLACKWOOD_SPRUCE_PLACED     = registerKey("blackwood_spruce_placed");
     public static final ResourceKey<PlacedFeature> BLACKWOOD_GREAT_PLACED      = registerKey("blackwood_great_placed");
     public static final ResourceKey<PlacedFeature> BLACKWOOD_PINE_PLACED       = registerKey("blackwood_pine_placed");

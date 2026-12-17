@@ -19,10 +19,14 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "novamterram:carr_pool_placed"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "novamterram:carr_hummock_placed",
+      "novamterram:carr_moss_placed",
+      "novamterram:carr_log_placed"
     ],
     [
       "minecraft:monster_room",
@@ -69,11 +73,16 @@
     [
       "minecraft:glow_lichen",
       "novamterram:carr_alder_placed",
+      "novamterram:carr_clump_placed",
+      "novamterram:carr_sallow_placed",
       "novamterram:carr_spruce_placed",
       "novamterram:carr_birch_placed",
       "novamterram:carr_willow_placed",
       "novamterram:carr_reeds_placed",
       "novamterram:carr_ground_placed",
+      "novamterram:carr_tall_placed",
+      "novamterram:carr_fungus_placed",
+      "novamterram:carr_flowers_placed",
       "novamterram:carr_berry_placed"
     ],
     [

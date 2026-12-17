@@ -256,8 +256,9 @@ public class FaunEntity extends Animal {
     }
 
     void spookHerd(Vec3 from) {
-        for (FaunEntity other : this.nearbyFauns(16.0D)) {
-            other.spook(from, 60);
+        // the whole herd in earshot bolts, and keeps running for a good while
+        for (FaunEntity other : this.nearbyFauns(28.0D)) {
+            other.spook(from, 140);
         }
     }
 
@@ -279,7 +280,7 @@ public class FaunEntity extends Animal {
         boolean hurt = super.hurt(source, amount);
         if (hurt && !this.level().isClientSide) {
             Vec3 from = source.getSourcePosition() != null ? source.getSourcePosition() : this.position();
-            this.spook(from, 100);
+            this.spook(from, 180);
             this.spookHerd(from);
             // Hitting a faun that trusted you loses its trust
             if (source.getEntity() instanceof Player player && this.trusted.remove(player.getUUID())) {

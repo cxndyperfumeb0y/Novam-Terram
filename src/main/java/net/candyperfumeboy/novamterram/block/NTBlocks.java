@@ -321,13 +321,6 @@ public class NTBlocks {
     public static final NTWoodSet ASPEN = new NTWoodSet("aspen", NTWoodTypes.ASPEN_SET, NTWoodTypes.ASPEN,
             NTTreeGrowers.ASPEN, Blocks.BIRCH_LOG, Blocks.BIRCH_PLANKS, null);
 
-    // Maple extras
-    public static final DeferredBlock<Block> MAPLE_SPOUT = registerBlock("maple_spout",
-            () -> new net.candyperfumeboy.novamterram.block.custom.SpoutBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.COPPER).noOcclusion().randomTicks()));
-    public static final DeferredBlock<Block> MAPLE_SYRUP_BLOCK = registerBlock("maple_syrup_block",
-            () -> new HalfTransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.HONEY_BLOCK)));
-
     // Gourds for the Autumnal Taiga floor
     // carved and lit versions come first: the whole gourds below refer to them
     public static final DeferredBlock<Block> CARVED_WHITE_PUMPKIN = registerBlock("carved_white_pumpkin",

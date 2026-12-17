@@ -57,6 +57,9 @@ public class NTLanguageProvider extends LanguageProvider {
         biomeName(NTBiomes.AEGEAN, "Aegean Coast");
         biomeName(NTBiomes.HEATH, "Highland Heath");
         biomeName(NTBiomes.BLACKWOOD_FOREST, "The Blackwoods");
+        biomeName(NTBiomes.ROYAL_FOREST, "Royal Grove");
+        biomeName(NTBiomes.CYPRESS_FEN, "Cypress Swamp");
+        biomeName(NTBiomes.AMBER_SANDS, "Amber Badlands");
         addBlock(NTBlocks.LIGNITE_BLOCK, "Block of Lignite");
         addBlock(NTBlocks.LIGNITE_NETHER_ORE, "Nether Lignite Ore");
         addBlock(NTBlocks.LIGNITE_END_ORE, "End Lignite Ore");
@@ -99,6 +102,12 @@ public class NTLanguageProvider extends LanguageProvider {
         }
 
         addConfigText();
+
+        // Tags (shown by EMI and JEI)
+        add("tag.item.novamterram.forage_berries", "Forage Berries");
+        add("tag.item.novamterram.goat_forage", "Goat Forage");
+        add("tag.item.novamterram.llama_forage", "Llama Forage");
+        add("tag.entity_type.novamterram.bear_prey", "Bear Prey");
 
         // Advancements
         NTAdvancements.TEXT.forEach((id, text) -> {

@@ -170,10 +170,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
         wreathBlock(NTBlocks.HEATHER_WREATH.get());
         crossBlock(NTBlocks.GLOWCAP.get());
         crossBlock(NTBlocks.CHANTERELLE.get());
-        spoutBlock(NTBlocks.MAPLE_SPOUT.get());
         NTBlocks.BIRD_FEEDERS.forEach((wood, feeder) -> birdFeederBlock(feeder.get(), wood));
-        simpleBlockWithItem(NTBlocks.MAPLE_SYRUP_BLOCK.get(), models().cubeAll("maple_syrup_block",
-                modLoc("block/maple_syrup_block")).renderType("translucent"));
         for (var gourd : List.of(NTBlocks.WHITE_PUMPKIN, NTBlocks.STRIPED_SQUASH)) {
             String gn = gourd.getId().getPath();
             simpleBlockWithItem(gourd.get(), models().cubeColumn(gn, modLoc("block/" + gn + "_side"), modLoc("block/" + gn + "_top")));
@@ -417,56 +414,6 @@ public class NTBlockStateProvider extends BlockStateProvider {
             return ConfiguredModel.builder().modelFile(models().cross(name + "_stage" + age,
                     modLoc("block/" + name + "_stage" + age)).renderType("cutout")).build();
         });
-    }
-
-    /** The sap spout: built facing north (nozzle towards -z) and turned to its facing; shows a drop when full. */
-    private void spoutBlock(Block block) {
-        ModelFile plain = spoutModel("maple_spout", false, -1);
-        ModelFile[] bucket = {spoutModel("maple_spout_bucket_0", true, 0), spoutModel("maple_spout_bucket_1", true, 1),
-                spoutModel("maple_spout_bucket_2", true, 2), spoutModel("maple_spout_bucket_3", false, 3)};
-        getVariantBuilder(block).forAllStates(state -> {
-            int rotation = switch (state.getValue(net.candyperfumeboy.novamterram.block.custom.SpoutBlock.FACING)) {
-                case EAST -> 90;
-                case SOUTH -> 180;
-                case WEST -> 270;
-                default -> 0;
-            };
-            return ConfiguredModel.builder()
-                    .modelFile(state.getValue(net.candyperfumeboy.novamterram.block.custom.SpoutBlock.BUCKET)
-                            ? bucket[state.getValue(net.candyperfumeboy.novamterram.block.custom.SpoutBlock.SAP)] : plain)
-                    .rotationY(rotation).build();
-        });
-    }
-
-    private ModelFile spoutModel(String name, boolean withDrop, int level) {
-        BlockModelBuilder m = models().getBuilder(name)
-                .texture("particle", modLoc("block/maple_spout"))
-                .texture("0", modLoc("block/maple_spout"))
-                .texture("1", modLoc("block/maple_sap_drop"))
-                .texture("2", modLoc("block/spout_bucket"))
-                .texture("3", modLoc("block/spout_bucket_inner"))
-                .texture("4", modLoc("block/spout_sap"))
-                .renderType("cutout");
-        m.element().from(6, 4, 13).to(10, 11, 16).allFaces((d, f) -> f.texture("#0")).end();   // the plate on the log
-        m.element().from(7, 7, 9).to(9, 9, 13).allFaces((d, f) -> f.texture("#0")).end();      // the pipe
-        m.element().from(7, 5, 9).to(9, 7, 11).allFaces((d, f) -> f.texture("#0")).end();      // the tip, pointing down
-        if (level >= 0) {
-            // a bucket hanging under the tip, built from plain boxes: a base, four thin walls and a rim
-            m.element().from(5.5F, 0.5F, 7.5F).to(10.5F, 1.0F, 12.5F).allFaces((d, f) -> f.texture("#2")).end();      // base
-            m.element().from(5.5F, 1.0F, 7.5F).to(10.5F, 4.0F, 8.0F).allFaces((d, f) -> f.texture("#2")).end();      // walls
-            m.element().from(5.5F, 1.0F, 12.0F).to(10.5F, 4.0F, 12.5F).allFaces((d, f) -> f.texture("#2")).end();
-            m.element().from(5.5F, 1.0F, 8.0F).to(6.0F, 4.0F, 12.0F).allFaces((d, f) -> f.texture("#2")).end();
-            m.element().from(10.0F, 1.0F, 8.0F).to(10.5F, 4.0F, 12.0F).allFaces((d, f) -> f.texture("#2")).end();
-            m.element().from(5.25F, 4.0F, 7.25F).to(10.75F, 4.5F, 12.75F).allFaces((d, f) -> f.texture("#3")).end(); // dark rim (sits on top of the walls, which stop at y=4, so no two faces share a plane)
-            if (level > 0) {                                                                                           // the sap inside
-                float top = level == 1 ? 2.2F : level == 2 ? 3.3F : 4.2F;
-                m.element().from(6.0F, 1.0F, 8.0F).to(10.0F, top, 12.0F).allFaces((d, f) -> f.texture("#4")).end();
-            }
-        }
-        if (withDrop) {
-            m.element().from(7.5F, 2, 9.5F).to(8.5F, 5, 10.5F).allFaces((d, f) -> f.texture("#1")).end();
-        }
-        return m;
     }
 
     /** A feeder on a post: a roofed tray, with a layer of seed in it when it holds any food. */

@@ -48,6 +48,8 @@ final class NTConfiguredTerrain {
         register(context, BLACKWOOD_POOL_KEY, NTFeatures.SEALED_POOL.get(),
                 new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.MUD.defaultBlockState(),
                         UniformInt.of(3, 5), UniformInt.of(1, 2)));
+        register(context, FALLEN_SPRUCE_KEY, NTFeatures.COLD_FALLEN_LOG.get(),
+                new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(Blocks.SPRUCE_LOG.defaultBlockState()));
         register(context, FALLEN_RED_SPRUCE_KEY, NTFeatures.COLD_FALLEN_LOG.get(),
                 new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(NTBlocks.RED_SPRUCE.log.get().defaultBlockState()));
         // Matorral tors: weathered granite stacks banded with ochre terracotta

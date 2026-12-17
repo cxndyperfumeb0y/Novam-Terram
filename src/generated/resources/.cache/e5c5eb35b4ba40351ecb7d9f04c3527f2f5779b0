@@ -1,6 +1,6 @@
-// 1.21.1	2026-12-15T01:14:31.568085	Advancements
+// 1.21.1	2026-12-16T16:14:34.8867831	Advancements
 8e3731ed1e56c1ea77e1cfe11fc2a6ee59f25394 data/novamterram/advancement/all_gems.json
-92bac2a0ac7a04095c97c4f90739e3807f526ad9 data/novamterram/advancement/explorer.json
+fcd7c930f85dda83e2ca0a032a30ee2e6c3902b9 data/novamterram/advancement/explorer.json
 92c27ad03c16e097ec58945546d0732f2b3f6bfe data/novamterram/advancement/first_gem.json
 a119cb4aa5b20c6210e450f51c15227355bbd1eb data/novamterram/advancement/geologist.json
 1dfeca3cbdb3f2a2e840c59d0d067856548e1e76 data/novamterram/advancement/petrified_cactus.json
@@ -44,7 +44,6 @@ d437feaf68fd1506703ad96bdcc08ee47a4d57d3 data/novamterram/advancement/visit_rive
 fc1633ded30078d976986a965c742e8635bc1951 data/novamterram/advancement/visit_royal_forest.json
 c575ecfef8c0aa25bc84c12f45b05b80a8a908a0 data/novamterram/advancement/visit_saffron_grove.json
 4012c1eff464bdc86e8eb51f1496d65c7bd63f8b data/novamterram/advancement/visit_sahel.json
-853f8f1f47ee2e1855dad5c10267e446df14d84a data/novamterram/advancement/visit_seagrass_shelf.json
 651ff7c94103b471a789fb4e88c432a5e7805793 data/novamterram/advancement/visit_silverbirch_taiga.json
 c5ed4782e9e00f3e30075f26e5ed74a2e8e3e7d9 data/novamterram/advancement/visit_thaw_meadows.json
 7eab44275739df974addff5e080a38f89c854905 data/novamterram/advancement/visit_tidal_flats.json

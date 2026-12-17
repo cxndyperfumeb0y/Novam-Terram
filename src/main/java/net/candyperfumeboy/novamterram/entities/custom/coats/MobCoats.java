@@ -11,7 +11,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 
 /**
- * Biome coats for pigs, cows, chickens, turtles and wolves. Vanilla has a single coat for each, so the variants are the
+ * Biome coats for turtles and wolves (pigs, cows and chickens keep their vanilla look). Vanilla has a single coat for each, so the variants are the
  * vanilla texture redrawn with a tint (see {@link VanillaCoatLayer}). Index 0 is always the vanilla coat; -1 means
  * "not rolled yet". The number is a synced attachment, so it is saved with the animal and the client can see it.
  */
@@ -66,9 +66,6 @@ public final class MobCoats {
     /** Returns the coat for a new animal of this type, or UNSET when the type has no coats. */
     public static int rollFor(Entity entity, Holder<Biome> biome, BlockPos pos, RandomSource random) {
         EntityType<?> type = entity.getType();
-        if (type == EntityType.PIG) return roll(PIG_W, biome, pos, random);
-        if (type == EntityType.COW) return roll(COW_W, biome, pos, random);
-        if (type == EntityType.CHICKEN) return roll(CHICKEN_W, biome, pos, random);
         if (type == EntityType.TURTLE) return roll(TURTLE_W, biome, pos, random);
         if (type == EntityType.WOLF) return roll(WOLF_W, biome, pos, random);
         return UNSET;
@@ -76,7 +73,7 @@ public final class MobCoats {
 
     public static boolean hasCoats(Entity entity) {
         EntityType<?> t = entity.getType();
-        return t == EntityType.PIG || t == EntityType.COW || t == EntityType.CHICKEN || t == EntityType.TURTLE || t == EntityType.WOLF;
+        return t == EntityType.TURTLE || t == EntityType.WOLF;
     }
 
     public static int get(Entity entity) {

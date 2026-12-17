@@ -41,8 +41,8 @@ public final class FaunGoals {
         }
 
         private boolean runAway() {
-            Vec3 to = DefaultRandomPos.getPosAway(this.faun, 16, 7, this.faun.spookedFrom());
-            return to != null && this.faun.getNavigation().moveTo(to.x, to.y, to.z, 1.8D);
+            Vec3 to = DefaultRandomPos.getPosAway(this.faun, 24, 8, this.faun.spookedFrom());
+            return to != null && this.faun.getNavigation().moveTo(to.x, to.y, to.z, 2.0D);
         }
 
         @Override

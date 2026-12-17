@@ -52,6 +52,16 @@ public class NTFeatures {
             FEATURES.register("windswept_spruce_tree", () -> new TaigaSpruceTree(HandTreeConfiguration.CODEC, TaigaSpruceTree.Style.WINDSWEPT));
     public static final DeferredHolder<Feature<?>, TaigaSpruceTree> SNOWY_SPRUCE_TREE =
             FEATURES.register("snowy_spruce_tree", () -> new TaigaSpruceTree(HandTreeConfiguration.CODEC, TaigaSpruceTree.Style.SNOWY));
+    public static final DeferredHolder<Feature<?>, BlackSpruceTree> BLACK_SPRUCE_TREE =
+            FEATURES.register("black_spruce_tree", () -> new BlackSpruceTree(HandTreeConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, FenTree> FEN_TUPELO_TREE =
+            FEATURES.register("fen_tupelo_tree", () -> new FenTree(HandTreeConfiguration.CODEC, FenTree.Style.TUPELO));
+    public static final DeferredHolder<Feature<?>, FenTree> FEN_POND_CYPRESS_TREE =
+            FEATURES.register("fen_pond_cypress_tree", () -> new FenTree(HandTreeConfiguration.CODEC, FenTree.Style.POND));
+    public static final DeferredHolder<Feature<?>, FenTree> CARR_ALDER_CLUMP =
+            FEATURES.register("carr_alder_clump", () -> new FenTree(HandTreeConfiguration.CODEC, FenTree.Style.CLUMP));
+    public static final DeferredHolder<Feature<?>, FenTree> FEN_BUTTONBUSH =
+            FEATURES.register("fen_buttonbush", () -> new FenTree(HandTreeConfiguration.CODEC, FenTree.Style.BUTTONBUSH));
     public static final DeferredHolder<Feature<?>, JoshuaTree> JOSHUA_TREE =
             FEATURES.register("joshua_tree", () -> new JoshuaTree(HandTreeConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, MatorralTree> MATORRAL_DOME_TREE =

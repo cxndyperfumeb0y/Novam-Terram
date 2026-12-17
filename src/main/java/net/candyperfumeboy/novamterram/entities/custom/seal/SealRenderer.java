@@ -18,20 +18,24 @@ public class SealRenderer extends MobRenderer<SealEntity, SealModel> {
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/seal/seal_sand.png"),
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/seal/seal_silver.png")};
 
+    // pups are born in a soft white coat
+    private static final ResourceLocation PUP = ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/seal/seal_pup.png");
+
     public SealRenderer(EntityRendererProvider.Context context) {
-        super(context, new SealModel(context.bakeLayer(NTModelLayers.SEAL_LAYER)), 0.5F);
+        super(context, new SealModel(context.bakeLayer(NTModelLayers.SEAL_LAYER)), 0.7F);
     }
 
     @Override
     protected void scale(SealEntity seal, PoseStack poseStack, float partialTickTime) {
-        // the model is life-size at 1.0; pups are small
-        float size = seal.isBaby() ? 0.55F : 1.0F;
+        // adults are drawn a third larger than the model's own size; pups are small
+        float size = seal.isBaby() ? 0.7F : 1.35F;
         poseStack.scale(size, size, size);
         super.scale(seal, poseStack, partialTickTime);
     }
 
     @Override
     public ResourceLocation getTextureLocation(SealEntity seal) {
+        if (seal.isBaby()) return PUP;
         return COATS[Math.floorMod(seal.getCoat(), COATS.length)];
     }
 }

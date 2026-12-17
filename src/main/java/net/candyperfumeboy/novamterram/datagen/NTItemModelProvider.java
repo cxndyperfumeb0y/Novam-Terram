@@ -30,11 +30,6 @@ public class NTItemModelProvider extends ItemModelProvider {
         }
         basicItem(NTItems.BEAR_CLAW.get());
         basicItem(NTItems.OLIVE.get());
-        basicItem(NTItems.MAPLE_SYRUP.get());
-        basicItem(NTItems.MAPLE_SAP.get());
-        basicItem(NTItems.BIRCH_SAP.get()); basicItem(NTItems.BIRCH_SYRUP.get());
-        basicItem(NTItems.HICKORY_SAP.get()); basicItem(NTItems.HICKORY_SYRUP.get());
-        basicItem(NTItems.SPRUCE_SAP.get()); basicItem(NTItems.SPRUCE_TIP_SYRUP.get());
         basicItem(NTItems.SAFFRON_THREADS.get());
         basicItem(NTItems.SAFFRON_STEW.get());
         NTItems.GOLEM_TRIM_TEMPLATES.values().forEach(t -> basicItem(t.get()));
@@ -78,7 +73,6 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.HICKORY_NUT.get());
         basicItem(NTItems.SAUTEED_CHANTERELLE.get());
         basicBlockItem(NTBlocks.CHANTERELLE);
-        withExistingParent("maple_spout", mcLoc("item/generated")).texture("layer0", modLoc("item/maple_spout"));
 
         // --- SANDSTONE SETS ---
         // Olivine

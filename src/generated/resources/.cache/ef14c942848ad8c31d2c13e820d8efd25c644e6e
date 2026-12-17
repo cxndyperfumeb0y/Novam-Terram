@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T13:27:24.4657407	Item Models: novamterram
+// 1.21.1	2026-12-16T16:14:34.8827838	Item Models: novamterram
 73ec7d1f749ac7ae99398ab9102acf710bcbc2ab assets/novamterram/models/item/agave.json
 b67e7bf72ee679ed9fd8cb4a6a40cbd93ff975ca assets/novamterram/models/item/alder_boat.json
 9daa525cc8352c22d59210e2f1bead5ad09baa66 assets/novamterram/models/item/alder_button.json
@@ -48,8 +48,6 @@ f32b89ace5931d3fca43e2bc159e54d6f6dc0e15 assets/novamterram/models/item/baobab_h
 1a0202f68b59e1e59e4637da535738c23d35152a assets/novamterram/models/item/baobab_sign.json
 dc3beaf3e420143d35345d0758ba46ec8f93d629 assets/novamterram/models/item/bear_claw.json
 3ac301deb0f95abe0ec5b7ed30c81b9411d6adf8 assets/novamterram/models/item/berry_pie.json
-799f20db348641c778bf0b75a27677069232e353 assets/novamterram/models/item/birch_sap.json
-f35a64629488fa5f174d466ec9163ec35c3a9964 assets/novamterram/models/item/birch_syrup.json
 d7ef706f2f289285f2476c305e59b2f42264012a assets/novamterram/models/item/blanket_flower.json
 e73ba5e61bb02225b06e0703e0c8c3322ec27653 assets/novamterram/models/item/bleeding_heart.json
 96b3fa144d3b2b3e07b043b40e735ae66fb63d1f assets/novamterram/models/item/bluebell.json
@@ -137,10 +135,8 @@ f091cbf662945df38d8c2ae854b13e2bb86a2c4c assets/novamterram/models/item/heather_
 666f85f8c3437bcf11f0da344d9d5a71f78f21b6 assets/novamterram/models/item/hickory_fence.json
 8cabed746f0ad1b36c0f44694487daa946d71397 assets/novamterram/models/item/hickory_hanging_sign.json
 478bb4d0a3ae54ac8efa91e78a16c858c6d2e85f assets/novamterram/models/item/hickory_nut.json
-0c895d15a35a5c5d39dc38a4f3127e81337c26d3 assets/novamterram/models/item/hickory_sap.json
 753ee8bff495ddf790f03555955c70a793d584fa assets/novamterram/models/item/hickory_sapling.json
 42d259f0cbdf2bf2daacdf7e3755cd4d74d5c8be assets/novamterram/models/item/hickory_sign.json
-8021ae165093e02d48b53842e7888dbeb8c25e1b assets/novamterram/models/item/hickory_syrup.json
 1e1580e9873ee9f7be95109a380945d094172d93 assets/novamterram/models/item/honeyed_berries.json
 c3d358bee6f7133ebf46d9c34f8b91c4c8340b65 assets/novamterram/models/item/huckleberry.json
 18b85ce721bdba4024de36733c5cbd68d4f5adf6 assets/novamterram/models/item/huckleberry_bush.json
@@ -184,11 +180,8 @@ b365de906c41642783b53e3b11ff4c9067d71d66 assets/novamterram/models/item/mahogany
 9e43233162ee9e98fa2600a5ebaee94600f0c6a3 assets/novamterram/models/item/maple_fence.json
 8694c1cee4e570e7688b1e666b28d8ca5ca9443b assets/novamterram/models/item/maple_hanging_sign.json
 2baa74cd35c62d77c229e94714daa073e39325bf assets/novamterram/models/item/maple_leaf_carpet.json
-2902164052f167971c6bed20417ceb98b1165dbf assets/novamterram/models/item/maple_sap.json
 83aea1c56eae479e99817d5985a84698c01e6438 assets/novamterram/models/item/maple_sapling.json
 7b3b078e2d6ca64820ce8dfabc8f94b827cf8e58 assets/novamterram/models/item/maple_sign.json
-2c642ca098e48957e30512c6986f628336bd25d3 assets/novamterram/models/item/maple_spout.json
-314894f6543bb80514c47186a486277e330e7b44 assets/novamterram/models/item/maple_syrup.json
 4b4efa82c079080d7c74ffd8f4ffd5f240c495c2 assets/novamterram/models/item/marble_brick_wall.json
 f92f68ab9cbb9e11dfe8a3f54f99bd135d6b8b7e assets/novamterram/models/item/marble_button.json
 cd9e37f16027b5f8684f3896e29c53d0d2e2c545 assets/novamterram/models/item/marble_tile_wall.json
@@ -353,8 +346,6 @@ ac60b677ab9e1bd096729800e5339b7aef48dc31 assets/novamterram/models/item/soapston
 a08cc7c1877bb1c9aab795edd167690f3b834b54 assets/novamterram/models/item/soapstone_wall.json
 408f173dfdf2b49c0bd9b2a85c6f855ea3b4ea8d assets/novamterram/models/item/sphagnum.json
 70ccc4fa390f7daf4741689c47f06f3ee860bae1 assets/novamterram/models/item/spruce_cone.json
-21b7e69e7f24046e188405dd2d5373aaf9a813d3 assets/novamterram/models/item/spruce_sap.json
-3fde713e64ff4eba5cb49f62bb5cf741f249a5cc assets/novamterram/models/item/spruce_tip_syrup.json
 7a6892364b8439585160f7a86fc57b019069e1fa assets/novamterram/models/item/striped_squash_soup.json
 723367d4e78292e4b84343ec7d4356d2c80f9539 assets/novamterram/models/item/sundew.json
 dcda6584879d506dc9bf21fd0dd46f93ea777878 assets/novamterram/models/item/teak_boat.json

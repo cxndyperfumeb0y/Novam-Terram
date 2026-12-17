@@ -132,21 +132,6 @@ public class NovamTerramClient {
         if ((Object) event.getRenderer(EntityType.TRADER_LLAMA) instanceof net.minecraft.client.renderer.entity.LlamaRenderer renderer) {
             renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.HerdMarkingLayer<>(renderer, "llama"));
         }
-        if (event.getRenderer(EntityType.PIG) instanceof net.minecraft.client.renderer.entity.PigRenderer renderer) {
-            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.coats.VanillaCoatLayer<>(renderer,
-                    e -> net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/entity/pig/pig.png"),
-                    net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.PIG, net.minecraft.world.entity.animal.Pig::isSaddled));
-        }
-        if (event.getRenderer(EntityType.COW) instanceof net.minecraft.client.renderer.entity.CowRenderer renderer) {
-            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.coats.VanillaCoatLayer<>(renderer,
-                    e -> net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/entity/cow/cow.png"),
-                    net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.COW, e -> false));
-        }
-        if (event.getRenderer(EntityType.CHICKEN) instanceof net.minecraft.client.renderer.entity.ChickenRenderer renderer) {
-            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.coats.VanillaCoatLayer<>(renderer,
-                    e -> net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/entity/chicken.png"),
-                    net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.CHICKEN, e -> false));
-        }
         if (event.getRenderer(EntityType.TURTLE) instanceof net.minecraft.client.renderer.entity.TurtleRenderer renderer) {
             renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.coats.VanillaCoatLayer<>(renderer,
                     e -> net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/entity/turtle/big_sea_turtle.png"),

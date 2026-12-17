@@ -115,6 +115,8 @@ public class RiparianTree extends Feature<HandTreeConfiguration> {
             BlockPos end = start.offset((int) Math.round(Math.cos(a) * r), 0, (int) Math.round(Math.sin(a) * r));
             tree.line(start, mid, log);
             tree.line(mid, end, log);
+            coverBough(tree, start, mid);
+            coverBough(tree, mid, end);
             tree.blob(end.above(), 2.4, 1.5, 2.4, 0.88F);
             tips.add(end);
         }
@@ -151,6 +153,18 @@ public class RiparianTree extends Feature<HandTreeConfiguration> {
         capTrunk(tree, origin.above(height - 1));
         tree.leaf(origin.above(height + 1));
         tree.leaf(origin.above(height + 2));
+    }
+
+    /** A layer of leaf over every log of a bough (and a thinner one above that), so no log ever shows through the top of the crown. */
+    private static void coverBough(TreeBuilder tree, BlockPos a, BlockPos b) {
+        int n = Math.max(Math.abs(b.getX() - a.getX()), Math.max(Math.abs(b.getY() - a.getY()), Math.abs(b.getZ() - a.getZ())));
+        for (int i = 0; i <= n; i++) {
+            double t = n == 0 ? 0 : (double) i / n;
+            BlockPos p = a.offset((int) Math.round((b.getX() - a.getX()) * t), (int) Math.round((b.getY() - a.getY()) * t),
+                    (int) Math.round((b.getZ() - a.getZ()) * t));
+            tree.leaf(p.above());
+            tree.leaf(p.above(2));
+        }
     }
 
     /** A solid cap over the top log: the block above it and its four neighbours, so the end of the trunk is never exposed. */

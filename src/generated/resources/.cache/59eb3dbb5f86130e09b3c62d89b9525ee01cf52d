@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T02:01:12.8408983	Loot Tables
+// 1.21.1	2026-12-16T16:14:34.8216326	Loot Tables
 9a7802bfa4393505d71cd81b184c14a2a37580cb data/novamterram/loot_table/blocks/acacia_bird_feeder.json
 0d680d20b92c793f917dd1af3160f45945325c6b data/novamterram/loot_table/blocks/agave.json
 a5813ed02666bde1ad20e41508de062671a92add data/novamterram/loot_table/blocks/alder_bird_feeder.json
@@ -387,9 +387,7 @@ e2574cd86cb5d6cfe989342425a29d0a7ae7d270 data/novamterram/loot_table/blocks/mapl
 d8a570ec4d05fa93eea52b441be60c857c7c064b data/novamterram/loot_table/blocks/maple_sapling.json
 459570ac65e375d394bb228951e98aaafc32a613 data/novamterram/loot_table/blocks/maple_sign.json
 e02b5bc7968f75555b34c46f3d7aef84289d0b8a data/novamterram/loot_table/blocks/maple_slab.json
-16c946b84ca1eb74def58e66317a19fbd806e837 data/novamterram/loot_table/blocks/maple_spout.json
 09c5f7ed7538b19572f5f7e4a0530d69650b804d data/novamterram/loot_table/blocks/maple_stairs.json
-7146fc27e25d359d9ef5fdd5792bc74d0a615009 data/novamterram/loot_table/blocks/maple_syrup_block.json
 fefdad07e945d88c4844e42615ef941507f7d626 data/novamterram/loot_table/blocks/maple_trapdoor.json
 8c787d2389e820e7c191d5c18525ecf9965fbfe5 data/novamterram/loot_table/blocks/maple_wall_hanging_sign.json
 2826e48fcba549f01d2aef8f5b2f3d5e4d783326 data/novamterram/loot_table/blocks/maple_wall_sign.json

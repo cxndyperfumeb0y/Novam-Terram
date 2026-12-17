@@ -587,8 +587,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         var flats = NTBiomes.TIDAL_FLATS.location();
         var bottom = NTBiomes.WILLOW_BOTTOMLAND.location();
         var carr = NTBiomes.ALDER_CARR.location();
-        var shelf = NTBiomes.SEAGRASS_SHELF.location();
-        for (var id : new net.minecraft.resources.ResourceLocation[]{monsoon, moraine, piedmont, dunes, flats, bottom, carr, shelf}) {
+        for (var id : new net.minecraft.resources.ResourceLocation[]{monsoon, moraine, piedmont, dunes, flats, bottom, carr}) {
             this.tag(BiomeTags.IS_OVERWORLD).addOptional(id);
             this.tag(BiomeTags.HAS_STRONGHOLD).addOptional(id);
         }
@@ -605,16 +604,10 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(Tags.Biomes.IS_SANDY).addOptional(dunes).addOptional(flats);
         this.tag(BiomeTags.IS_HILL).addOptional(moraine).addOptional(piedmont);
         this.tag(BiomeTags.IS_BEACH).addOptional(dunes).addOptional(flats);
-        this.tag(BiomeTags.IS_OCEAN).addOptional(shelf);
-        this.tag(Tags.Biomes.IS_AQUATIC).addOptional(shelf);
         this.tag(BiomeTags.HAS_MINESHAFT).addOptional(moraine).addOptional(piedmont).addOptional(monsoon).addOptional(bottom).addOptional(carr);
         this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(moraine).addOptional(piedmont).addOptional(monsoon).addOptional(bottom).addOptional(carr);
-        this.tag(BiomeTags.HAS_RUINED_PORTAL_OCEAN).addOptional(shelf);
         this.tag(BiomeTags.HAS_BURIED_TREASURE).addOptional(dunes).addOptional(flats);
         this.tag(BiomeTags.HAS_SHIPWRECK_BEACHED).addOptional(dunes).addOptional(flats);
-        this.tag(BiomeTags.HAS_SHIPWRECK).addOptional(shelf);
-        this.tag(BiomeTags.HAS_OCEAN_RUIN_WARM).addOptional(shelf);
-        this.tag(BiomeTags.PLAYS_UNDERWATER_MUSIC).addOptional(shelf);
         this.tag(BiomeTags.SPAWNS_WARM_VARIANT_FROGS).addOptional(monsoon).addOptional(flats);
         this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(blackwood);
         this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).addOptional(blackwood);
@@ -678,6 +671,21 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(NTBiomeTags.HAS_LIMESTONE).addOptional(karst); // not Joshua: it is in HAS_TRAVERTINE, and the two tags must share no biome (bridges would be added twice = feature order cycle)
         this.tag(NTBiomeTags.HAS_MARBLE).addOptional(karst);
         this.tag(NTBiomeTags.HAS_TRAVERTINE).addOptional(joshua);
+        // Structures: every one of our biomes can hold a stronghold, and every land biome a mineshaft and a ruined portal
+        // (the beaches and the Joshua Tree Mesa, which has its own mesa mineshaft, are the exceptions).
+        for (var biomeKey : NTBiomes.ALL) {
+            var id = biomeKey.location();
+            this.tag(BiomeTags.IS_OVERWORLD).addOptional(id);
+            this.tag(BiomeTags.HAS_STRONGHOLD).addOptional(id);
+            if (biomeKey.equals(NTBiomes.COASTAL_DUNES) || biomeKey.equals(NTBiomes.TIDAL_FLATS)) continue;
+            this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(id);
+            if (biomeKey.equals(NTBiomes.JOSHUA_TREE_MESA)) continue;
+            this.tag(BiomeTags.HAS_MINESHAFT).addOptional(id);
+        }
+        // the woods and shores that had no rock home yet (the fjord, meltwater basin and bog are covered above)
+        this.tag(NTBiomeTags.HAS_LIMESTONE).addOptional(NTBiomes.BLUEBELL_WOODS.location());
+        this.tag(NTBiomeTags.HAS_SLATE).addOptional(NTBiomes.MIRROR_MIRE.location());
+        this.tag(NTBiomeTags.HAS_TRAVERTINE).addOptional(NTBiomes.COASTAL_DUNES.location());
         this.tag(NTBiomeTags.HAS_GNEISS).addOptional(fjord).addOptional(melt);
         this.tag(NTBiomeTags.HAS_SLATE).addOptional(fjord).addOptional(melt).addOptional(bog).addOptional(NTBiomes.TIDAL_FLATS.location());
     }

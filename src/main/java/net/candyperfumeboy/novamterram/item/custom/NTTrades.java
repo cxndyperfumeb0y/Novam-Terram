@@ -107,7 +107,7 @@ public class NTTrades {
         var wet = java.util.Set.of(net.minecraft.world.entity.npc.VillagerType.SWAMP, net.minecraft.world.entity.npc.VillagerType.JUNGLE);
         var plains = java.util.Set.of(net.minecraft.world.entity.npc.VillagerType.PLAINS);
         if (event.getType() == VillagerProfession.FARMER) {
-            trades.get(2).add(only(cold, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.MAPLE_SYRUP.get()), 3, 1, 8, 5, 0.05F)));
+            trades.get(2).add(only(cold, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.BERRY_PIE.get()), 3, 1, 8, 5, 0.05F)));
             trades.get(2).add(only(cold, new VillagerTrades.EmeraldForItems(NTItems.CRANBERRY.get(), 12, 12, 5)));
             trades.get(2).add(only(plains, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.BERRY_PIE.get()), 3, 1, 8, 5, 0.05F)));
             trades.get(2).add(only(dry, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.OLIVE.get(), 4), 1, 4, 12, 5, 0.05F)));

@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:flower_forest",
+    "minecraft:taiga",
+    "minecraft:snowy_taiga",
+    "minecraft:snowy_plains",
+    "minecraft:desert",
+    "minecraft:forest",
+    "minecraft:birch_forest"
+  ],
+  "features": "novamterram:rabbit_burrow_placed",
+  "step": "local_modifications"
+}

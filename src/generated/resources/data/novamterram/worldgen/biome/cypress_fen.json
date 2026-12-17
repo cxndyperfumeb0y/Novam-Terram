@@ -78,6 +78,9 @@
     [
       "minecraft:glow_lichen",
       "novamterram:cypress_tree_placed",
+      "novamterram:fen_tupelo_placed",
+      "novamterram:fen_pond_cypress_placed",
+      "novamterram:fen_buttonbush_placed",
       "novamterram:fen_ghost_trees_placed",
       "novamterram:fen_knees_placed",
       "novamterram:fen_mangrove_placed",

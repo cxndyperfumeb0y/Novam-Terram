@@ -139,22 +139,22 @@ public final class NTSpecialPlacement {
 
     // ---- Karst Jungle: warm, wet lowland jungle on its weirdness side (terrain: karst_boost.json, whose masks match these limits).
     // It is checked before the Andean and Matorral hills, because the towers lift the ground high enough to qualify for them.
-    private static final float KARST_T_MIN = 0.28F, KARST_T_MAX = 0.52F;
-    private static final float KARST_H_MIN = 0.35F;
-    private static final float KARST_C_MIN = 0.15F;
-    private static final float KARST_E_MIN = -0.20F, KARST_E_MAX = 0.35F;
-    private static final float KARST_W_MIN = 0.35F;
+    private static final float KARST_T_MIN = 0.24F, KARST_T_MAX = 0.56F;
+    private static final float KARST_H_MIN = 0.28F;
+    private static final float KARST_C_MIN = 0.12F;
+    private static final float KARST_E_MIN = -0.28F, KARST_E_MAX = 0.50F;
+    private static final float KARST_W_MIN = 0.20F;
 
     // ---- Fjord Coast: the cold coast (terrain: fjord_boost.json). Checked first of the cold special biomes.
-    private static final float FJORD_T_MIN = -0.80F, FJORD_T_MAX = -0.26F;   // vanilla's cold and frozen oceans are colder than -0.15, so the sea beside it is always cold
-    private static final float FJORD_C_MIN = -0.03F, FJORD_C_MAX = 0.25F;
+    private static final float FJORD_T_MIN = -0.45F, FJORD_T_MAX = -0.16F;   // exactly vanilla's COLD ocean band (-0.45..-0.15); frozen ocean (colder) never gets a fjord
+    private static final float FJORD_C_MIN = -0.19F, FJORD_C_MAX = -0.04F;   // a slice of coast only: from the cold ocean edge to just inland of the beach
 
     // ---- Meltwater Basin: cold, flat, inland ground on one weirdness band, with no terrain change of its own ----
-    private static final float MELT_T_MIN = -0.55F, MELT_T_MAX = -0.38F;
+    private static final float MELT_T_MIN = -0.58F, MELT_T_MAX = -0.34F;
     private static final float MELT_H_MIN = -0.10F;
     private static final float MELT_C_MIN = 0.25F;
-    private static final float MELT_E_MIN = 0.45F;
-    private static final float MELT_W_MIN = 0.10F, MELT_W_MAX = 0.40F;
+    private static final float MELT_E_MIN = 0.38F;
+    private static final float MELT_W_MIN = 0.05F, MELT_W_MAX = 0.45F;
     private static final float MELT_MAX_LIFT = 0.35F;
 
     // ---- Joshua Tree Mesa: hot, dry, inland; only the flat tops of the mesas (terrain: joshua_boost.json), which the Sahel
@@ -241,12 +241,11 @@ public final class NTSpecialPlacement {
             return chosen.is(Biomes.BADLANDS);
         }
         if (wanted.equals(NTBiomes.FJORD_COAST)) {
-            // only cold vanilla coast and land beside a cold sea: never forest or plains
+            // any vanilla land or beach in the thin cold-coast slice (vanilla puts plain beaches, not snowy ones, beside cold ocean),
+            // so the terrain and the biome always agree and the channels open straight into the sea
             boolean vanilla = chosen.unwrapKey().map(k -> k.location().getNamespace().equals("minecraft")).orElse(false);
             return vanilla && !chosen.is(net.minecraft.tags.BiomeTags.IS_OCEAN) && !chosen.is(net.minecraft.tags.BiomeTags.IS_DEEP_OCEAN)
-                    && (chosen.is(net.minecraft.tags.BiomeTags.IS_TAIGA) || chosen.is(Biomes.SNOWY_BEACH) || chosen.is(Biomes.SNOWY_PLAINS)
-                    || chosen.is(Biomes.STONY_SHORE) || chosen.is(Biomes.GROVE) || chosen.is(Biomes.SNOWY_SLOPES) || chosen.is(Biomes.ICE_SPIKES)
-                    || chosen.is(Biomes.WINDSWEPT_HILLS));
+                    && !chosen.is(Biomes.MUSHROOM_FIELDS);
         }
         if (wanted.equals(NTBiomes.MELTWATER_BASIN) || wanted.equals(NTBiomes.CRANBERRY_BOG)) {
             // vanilla land (and the cold beaches and shores of the fjord): never our own biomes, rivers or deep water

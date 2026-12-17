@@ -45,39 +45,6 @@ public class NTItems {
                             .fast()                     // Eat it quickly like dried kelp
                             .build())));
 
-    /** Maple syrup: a sweet drink from the Autumnal Taiga's maples. Crafted (see NTRecipeProvider). */
-    public static final DeferredItem<Item> MAPLE_SYRUP = ITEMS.register("maple_syrup",
-            () -> ContainerFoodItem.syrup(new Item.Properties()
-                    .stacksTo(16)
-                    .craftRemainder(Items.GLASS_BOTTLE)
-                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f)
-                            .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 300, 0), 1.0F).build())));
-
-    /** A bottle of raw maple sap, collected with a spout. Cook it (furnace or campfire) to make syrup. */
-    public static final DeferredItem<Item> MAPLE_SAP = ITEMS.register("maple_sap",
-            () -> new Item(new Item.Properties().stacksTo(16)));
-    // ---- Saps (collected with a spout) and the syrups boiled from them. Each syrup gives a short effect. ----
-    public static final DeferredItem<Item> BIRCH_SAP = ITEMS.register("birch_sap",
-            () -> ContainerFoodItem.syrup(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
-                    .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2f)
-                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F).build())));
-    public static final DeferredItem<Item> BIRCH_SYRUP = ITEMS.register("birch_syrup",
-            () -> ContainerFoodItem.syrup(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
-                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f)
-                            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0), 1.0F).build())));
-    public static final DeferredItem<Item> HICKORY_SAP = ITEMS.register("hickory_sap",
-            () -> new Item(new Item.Properties().stacksTo(16)));
-    public static final DeferredItem<Item> HICKORY_SYRUP = ITEMS.register("hickory_syrup",
-            () -> ContainerFoodItem.syrup(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
-                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f)
-                            .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 400, 0), 1.0F).build())));
-    public static final DeferredItem<Item> SPRUCE_SAP = ITEMS.register("spruce_sap",
-            () -> new Item(new Item.Properties().stacksTo(16)));
-    public static final DeferredItem<Item> SPRUCE_TIP_SYRUP = ITEMS.register("spruce_tip_syrup",
-            () -> ContainerFoodItem.syrup(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
-                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f)
-                            .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, 800, 0), 1.0F).build())));
-
     public static final DeferredItem<Item> HICKORY_NUT = ITEMS.register("hickory_nut",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).fast().build())));
     public static final DeferredItem<Item> SAUTEED_CHANTERELLE = ITEMS.register("sauteed_chanterelle",

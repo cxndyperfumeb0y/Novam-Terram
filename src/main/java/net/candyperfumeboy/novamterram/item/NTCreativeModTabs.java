@@ -70,16 +70,6 @@ public class NTCreativeModTabs {
                         }
 
                         // --- SPECIAL TREES ---
-                        output.accept(NTItems.MAPLE_SYRUP.get());
-                        output.accept(NTItems.MAPLE_SAP.get());
-                        output.accept(NTItems.BIRCH_SAP.get());
-                        output.accept(NTItems.BIRCH_SYRUP.get());
-                        output.accept(NTItems.HICKORY_SAP.get());
-                        output.accept(NTItems.HICKORY_SYRUP.get());
-                        output.accept(NTItems.SPRUCE_SAP.get());
-                        output.accept(NTItems.SPRUCE_TIP_SYRUP.get());
-                        output.accept(NTBlocks.MAPLE_SPOUT.get());
-                        output.accept(NTBlocks.MAPLE_SYRUP_BLOCK.get());
                         output.accept(NTBlocks.CHANTERELLE_ITEM.get());
                         output.accept(NTItems.SAUTEED_CHANTERELLE.get());
                         output.accept(NTItems.MYRTLE_BERRY.get());

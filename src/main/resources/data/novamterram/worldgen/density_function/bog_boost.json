@@ -156,7 +156,32 @@
      "max": 1.0
     }
    },
-   "argument2": -0.05
+   "argument2": {
+    "type": "minecraft:add",
+    "argument1": {
+     "type": "minecraft:add",
+     "argument1": -0.525,
+     "argument2": {
+      "type": "minecraft:mul",
+      "argument1": 0.012,
+      "argument2": {
+       "type": "minecraft:noise",
+       "noise": "novamterram:bog_hummocks",
+       "xz_scale": 1.0,
+       "y_scale": 0.0
+      }
+     }
+    },
+    "argument2": {
+     "type": "minecraft:mul",
+     "argument1": -1.0,
+     "argument2": {
+      "type": "minecraft:add",
+      "argument1": "novamterram:vanilla_offset",
+      "argument2": "novamterram:lowland_adjust"
+     }
+    }
+   }
   }
  }
 }

@@ -46,7 +46,9 @@ public class SealModel extends HierarchicalModel<SealEntity> {
                 PartPose.offset(0.0F, 21.0F, 4.0F));
         root.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(0, 30).addBox(-3.0F, -2.5F, -5.0F, 6.0F, 5.0F, 5.0F)
-                        .texOffs(24, 30).addBox(-1.5F, 0.0F, -7.0F, 3.0F, 2.0F, 2.0F),
+                        .texOffs(24, 30).addBox(-1.5F, 0.0F, -7.0F, 3.0F, 2.0F, 2.0F)
+                        // whisker bar across the muzzle (a flat plane, texture row y=50)
+                        .texOffs(0, 50).addBox(-3.5F, 0.6F, -6.4F, 7.0F, 1.0F, 0.0F),
                 PartPose.offset(0.0F, 19.5F, -7.0F));
         root.addOrReplaceChild("front_left", CubeListBuilder.create().texOffs(0, 40).addBox(0.0F, -0.5F, -1.5F, 5.0F, 1.0F, 3.0F),
                 PartPose.offsetAndRotation(4.0F, 22.5F, -4.0F, 0.0F, 0.0F, 0.45F));
@@ -68,8 +70,17 @@ public class SealModel extends HierarchicalModel<SealEntity> {
     public void setupAnim(SealEntity seal, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         this.root().getAllParts().forEach(ModelPart::resetPose);
         float rad = (float) Math.PI / 180.0F;
-        this.head.yRot = Mth.clamp(netHeadYaw, -45.0F, 45.0F) * rad;
-        this.head.xRot = Mth.clamp(headPitch, -30.0F, 30.0F) * rad;
+        // Ease the head toward where the seal looks instead of snapping to it every frame (swimming keeps changing the
+        // body pitch, which made the head twitch). The eased values live on the seal, since one model draws every seal.
+        float dt = Mth.clamp(ageInTicks - seal.animAge, 0.0F, 4.0F);
+        seal.animAge = ageInTicks;
+        float ease = 1.0F - (float) Math.exp(-dt * 0.3F);
+        float targetYaw = Mth.clamp(netHeadYaw, -40.0F, 40.0F);
+        float targetPitch = Mth.clamp(headPitch, -25.0F, 25.0F) * 0.7F;
+        seal.smoothYaw += (targetYaw - seal.smoothYaw) * ease;
+        seal.smoothPitch += (targetPitch - seal.smoothPitch) * ease;
+        this.head.yRot = seal.smoothYaw * rad;
+        this.head.xRot = seal.smoothPitch * rad;
 
         if (seal.isResting()) {
             // basking: head up, front flippers spread out flat
@@ -80,6 +91,17 @@ public class SealModel extends HierarchicalModel<SealEntity> {
             return;
         }
         float amount = Math.min(1.0F, limbSwingAmount * 2.0F);
+        if (seal.isSliding()) {
+            // belly slide on ice and snow: flat out, head up, flippers swept back
+            this.head.xRot -= 0.35F;
+            this.frontLeft.zRot = 1.1F;
+            this.frontRight.zRot = -1.1F;
+            this.frontLeft.yRot = 0.6F;
+            this.frontRight.yRot = -0.6F;
+            this.hindLeft.yRot += 0.2F;
+            this.hindRight.yRot -= 0.2F;
+            return;
+        }
         if (seal.isInWater()) {
             // swimming: the hind flippers sweep together, the front flippers trail
             float sweep = Mth.cos(limbSwing * 0.5F) * 0.5F * amount;
@@ -89,14 +111,19 @@ public class SealModel extends HierarchicalModel<SealEntity> {
             this.frontLeft.zRot = 0.9F;
             this.frontRight.zRot = -0.9F;
         } else {
-            // waddling: the whole body hops forward on the front flippers
-            float hop = Mth.abs(Mth.sin(limbSwing * 0.6F)) * 1.3F * amount;
+            // waddling: a soft, rolling hop forward on the front flippers
+            float phase = limbSwing * 0.55F;
+            float hop = Mth.sin(phase) * Mth.sin(phase) * 1.0F * amount;
             this.body.y -= hop;
-            this.head.y -= hop;
+            this.head.y -= hop * 1.1F;
+            this.head.xRot -= Mth.sin(phase) * 0.08F * amount;
             this.rump.y -= hop * 0.5F;
-            this.body.zRot = Mth.sin(limbSwing * 0.6F) * 0.08F * amount;
-            this.frontLeft.xRot = Mth.cos(limbSwing * 0.6F) * 0.9F * amount;
-            this.frontRight.xRot = -Mth.cos(limbSwing * 0.6F) * 0.9F * amount;
+            this.rump.yRot = Mth.sin(phase) * 0.12F * amount;
+            this.body.zRot = Mth.sin(phase) * 0.06F * amount;
+            this.frontLeft.xRot = Mth.cos(phase) * 0.8F * amount;
+            this.frontRight.xRot = -Mth.cos(phase) * 0.8F * amount;
+            this.hindLeft.yRot += Mth.sin(phase) * 0.15F * amount;
+            this.hindRight.yRot += Mth.sin(phase) * 0.15F * amount;
         }
     }
 }

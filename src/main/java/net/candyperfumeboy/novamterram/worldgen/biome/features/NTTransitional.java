@@ -180,13 +180,29 @@ public final class NTTransitional {
     public static final ResourceKey<PlacedFeature> CARR_REEDS_PLACED = placedKey("carr_reeds_placed");
     public static final ResourceKey<PlacedFeature> CARR_GROUND_PLACED = placedKey("carr_ground_placed");
     public static final ResourceKey<PlacedFeature> CARR_BERRY_PLACED = placedKey("carr_berry_placed");
+    // Silverbirch Taiga extras and the Muskeg's black spruce
+    public static final ResourceKey<PlacedFeature> SB_FROST_PLACED = placedKey("sb_frost_spruce_placed");
+    public static final ResourceKey<PlacedFeature> SB_BLACK_PLACED = placedKey("sb_black_spruce_placed");
+    public static final ResourceKey<PlacedFeature> SB_SNAG_PLACED = placedKey("sb_snag_placed");
+    public static final ResourceKey<PlacedFeature> SB_BERRY_PLACED = placedKey("sb_berry_placed");
+    public static final ResourceKey<PlacedFeature> SB_CHANTERELLE_PLACED = placedKey("sb_chanterelle_placed");
+    public static final ResourceKey<PlacedFeature> SB_HUCKLEBERRY_PLACED = placedKey("sb_huckleberry_placed");
+    public static final ResourceKey<PlacedFeature> SB_MUSHROOM_PLACED = placedKey("sb_mushroom_placed");
+    public static final ResourceKey<PlacedFeature> SB_MOSS_PLACED = placedKey("sb_moss_placed");
+    public static final ResourceKey<PlacedFeature> SB_STUMP_PLACED = placedKey("sb_stump_placed");
+    public static final ResourceKey<PlacedFeature> SB_ERRATIC_PLACED = placedKey("sb_erratic_placed");
+    public static final ResourceKey<PlacedFeature> SB_SNOW_PLACED = placedKey("sb_snow_placed");
+    public static final ResourceKey<PlacedFeature> MUSKEG_BLACK_PLACED = placedKey("muskeg_black_spruce_placed");
+    public static final ResourceKey<PlacedFeature> CARR_CLUMP_PLACED = placedKey("carr_clump_placed");
+    public static final ResourceKey<PlacedFeature> CARR_SALLOW_PLACED = placedKey("carr_sallow_placed");
+    public static final ResourceKey<PlacedFeature> CARR_POOL_PLACED = placedKey("carr_pool_placed");
+    public static final ResourceKey<PlacedFeature> CARR_HUMMOCK_PLACED = placedKey("carr_hummock_placed");
+    public static final ResourceKey<PlacedFeature> CARR_MOSS_PLACED = placedKey("carr_moss_placed");
+    public static final ResourceKey<PlacedFeature> CARR_LOG_PLACED = placedKey("carr_log_placed");
+    public static final ResourceKey<PlacedFeature> CARR_FUNGUS_PLACED = placedKey("carr_fungus_placed");
+    public static final ResourceKey<PlacedFeature> CARR_FLOWERS_PLACED = placedKey("carr_flowers_placed");
+    public static final ResourceKey<PlacedFeature> CARR_TALL_PLACED = placedKey("carr_tall_placed");
 
-
-    // Seagrass Shelf
-    public static final ResourceKey<PlacedFeature> SHELF_SEAGRASS_PLACED = placedKey("shelf_seagrass_placed");
-    public static final ResourceKey<PlacedFeature> SHELF_TALL_SEAGRASS_PLACED = placedKey("shelf_tall_seagrass_placed");
-    public static final ResourceKey<PlacedFeature> SHELF_KELP_PLACED = placedKey("shelf_kelp_placed");
-    public static final ResourceKey<PlacedFeature> SHELF_PICKLE_PLACED = placedKey("shelf_pickle_placed");
 
     // =====================================================================================
     //  Small helpers
@@ -514,32 +530,67 @@ public final class NTTransitional {
         gate("plants", context, BOTTOM_FLOWERS_PLACED, configured.getOrThrow(BOTTOM_FLOWERS_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(3)));
 
-        // ---- Alder Carr (cold river banks) ----
+        // ---- Alder Carr (cold river banks): a wet, mossy alder woodland with standing pools, sedge hummocks and fungi ----
         gate("trees", context, CARR_ALDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.ALDER_TREE_KEY),
-                spaced(PlacementUtils.countExtra(4, 0.25F, 1)));   // alder is the signature tree here
+                spaced(PlacementUtils.countExtra(2, 0.25F, 1)));   // single-stem alders
+        gate("trees", context, CARR_CLUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.CARR_CLUMP_KEY),
+                spaced(PlacementUtils.countExtra(2, 0.25F, 1)));   // multi-stem alder stools
+        gate("trees", context, CARR_SALLOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.CARR_SALLOW_KEY),
+                spaced(CountPlacement.of(UniformInt.of(2, 4))));   // sallow thickets
         gate("trees", context, CARR_SPRUCE_PLACED, configured.getOrThrow(TreeFeatures.SPRUCE),
-                spaced(RarityFilter.onAverageOnceEvery(5)));
+                spaced(RarityFilter.onAverageOnceEvery(9)));
         gate("trees", context, CARR_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
-                spaced(RarityFilter.onAverageOnceEvery(5)));
+                spaced(RarityFilter.onAverageOnceEvery(6)));
         gate("trees", context, CARR_WILLOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.WILLOW_SHRUB_KEY),
-                spaced(CountPlacement.of(UniformInt.of(3, 5))));
-        gate("plants", context, CARR_REEDS_PLACED, configured.getOrThrow(FLATS_REEDS_KEY),
+                spaced(CountPlacement.of(UniformInt.of(1, 3))));
+        gate("landforms", context, CARR_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_POOL),
+                onSurface(RarityFilter.onAverageOnceEvery(3)));
+        gate("landforms", context, CARR_HUMMOCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOG_HUMMOCK_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
+        gate("landforms", context, CARR_MOSS_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_MOSS),
+                onGround(CountPlacement.of(3)));
+        gate("landforms", context, CARR_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_HOLLOW_LOG),
                 onGround(RarityFilter.onAverageOnceEvery(4)));
+        gate("plants", context, CARR_REEDS_PLACED, configured.getOrThrow(FLATS_REEDS_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(2)));
         gate("plants", context, CARR_GROUND_PLACED, configured.getOrThrow(CARR_GROUND_KEY),
                 onSurface(CountPlacement.of(3)));
+        gate("plants", context, CARR_TALL_PLACED, configured.getOrThrow(net.minecraft.data.worldgen.features.VegetationFeatures.PATCH_TALL_GRASS),
+                onSurface(CountPlacement.of(1)));
+        gate("plants", context, CARR_FUNGUS_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_MUSHROOM_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(2)));
+        gate("plants", context, CARR_FLOWERS_PLACED, configured.getOrThrow(net.minecraft.data.worldgen.features.VegetationFeatures.FLOWER_SWAMP),
+                onSurface(RarityFilter.onAverageOnceEvery(2)));
         gate("plants", context, CARR_BERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
                 onSurface(RarityFilter.onAverageOnceEvery(7)));
 
-        // Lone specimen oaks standing in the open, and small copses of oak and birch (noise clumps, a few trees each)
+        // ---- Silverbirch Taiga: frosted spruces between the birches, stumps, snags, boulders and a full berry and fungus floor ----
+        gate("trees", context, SB_FROST_PLACED, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY),
+                spaced(RarityFilter.onAverageOnceEvery(4)));
+        gate("trees", context, SB_BLACK_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACK_SPRUCE_KEY),
+                spaced(RarityFilter.onAverageOnceEvery(7)));
+        gate("trees", context, SB_SNAG_PLACED, configured.getOrThrow(NTConfiguredFeatures.TAIGA_SNAG_KEY),
+                spaced(RarityFilter.onAverageOnceEvery(8)));
+        gate("plants", context, SB_BERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(3)));
+        gate("plants", context, SB_CHANTERELLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHANTERELLE_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(5)));
+        gate("plants", context, SB_HUCKLEBERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.HUCKLEBERRY_PATCH),
+                onSurface(RarityFilter.onAverageOnceEvery(4)));
+        gate("plants", context, SB_MUSHROOM_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACKWOOD_MUSHROOMS_KEY),
+                onSurface(RarityFilter.onAverageOnceEvery(4)));
+        gate("landforms", context, SB_MOSS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SHORE_MOSS_KEY),
+                onGround(CountPlacement.of(3)));
+        gate("landforms", context, SB_STUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.HOLLOW_STUMP_KEY),
+                onGround(RarityFilter.onAverageOnceEvery(9)));
+        gate("landforms", context, SB_ERRATIC_PLACED, configured.getOrThrow(NTConfiguredFeatures.MOSSY_ERRATIC),
+                onGround(RarityFilter.onAverageOnceEvery(20)));
+        gate("landforms", context, SB_SNOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.MUSKEG_SNOW_PATCH),
+                onGround(CountPlacement.of(2)));
+        // Larch Muskeg: a few stunted black spruces among the larches
+        gate("trees", context, MUSKEG_BLACK_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACK_SPRUCE_KEY),
+                spaced(RarityFilter.onAverageOnceEvery(12)));
 
-        // ---- Seagrass Shelf ----
-        gate("plants", context, SHELF_SEAGRASS_PLACED, configured.getOrThrow(AquaticFeatures.SEAGRASS_MID),
-                underwater(CountPlacement.of(48)));
-        gate("plants", context, SHELF_TALL_SEAGRASS_PLACED, configured.getOrThrow(AquaticFeatures.SEAGRASS_TALL),
-                underwater(NoiseBasedCountPlacement.of(40, 80.0D, 0.0D)));
-        gate("plants", context, SHELF_KELP_PLACED, configured.getOrThrow(AquaticFeatures.KELP),
-                underwater(NoiseBasedCountPlacement.of(30, 80.0D, 0.0D)));
-        gate("plants", context, SHELF_PICKLE_PLACED, configured.getOrThrow(AquaticFeatures.SEA_PICKLE),
-                underwater(RarityFilter.onAverageOnceEvery(14)));
+        // Lone specimen oaks standing in the open, and small copses of oak and birch (noise clumps, a few trees each)
     }
 }

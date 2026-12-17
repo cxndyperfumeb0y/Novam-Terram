@@ -215,6 +215,7 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.AMBER_SANDS,    when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 forBiome(NTBiomes.RIVERINE_OASIS, when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 forBiome(NTBiomes.MYRTLE_FIELDS,  when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
+                forBiome(NTBiomes.COASTAL_DUNES,  when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 // chalk: the pale downland under the bluebell woods
                 forBiome(NTBiomes.BLUEBELL_WOODS, when(aboveDeepslate, sequence(
                         band("nt_downs_limestone_a", 60, 62, rock(NTBlocks.LIMESTONE)),
@@ -245,9 +246,8 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.PIEDMONT,       when(aboveDeepslate, when(blotch, rock(NTBlocks.GNEISS)))),
                 forBiome(NTBiomes.WILLOW_BOTTOMLAND, when(aboveDeepslate, when(blotch, graded(NTBlocks.SHALE, NTBlocks.LIMESTONE, "nt_bottom_limestone", 30, 38)))),
                 forBiome(NTBiomes.ALDER_CARR,     when(aboveDeepslate, when(blotch, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_carr_slate", 24, 32)))),
-                // mudstone of the flats (shale over slate) and the chalky sea floor of the shelf
+                // mudstone of the flats (shale over slate)
                 forBiome(NTBiomes.TIDAL_FLATS,    when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_flats_slate", 24, 32))),
-                forBiome(NTBiomes.SEAGRASS_SHELF, when(aboveDeepslate, graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_shelf_limestone", 30, 40))),
 
                 // Vanilla biomes get the three rocks of the everyday landscape, in broad patches. These start
                 // below the surface layers, so the grass, dirt and sand on top stay as they are.
@@ -377,7 +377,6 @@ public class NTSurfaceRules {
 
                 forBiome(NTBiomes.COASTAL_DUNES, coastalDunes()),
                 forBiome(NTBiomes.TIDAL_FLATS, tidalFlats()),
-                forBiome(NTBiomes.SEAGRASS_SHELF, seagrassShelf()),
                 forBiome(NTBiomes.WILLOW_BOTTOMLAND, willowBottomland()),
                 forBiome(NTBiomes.ALDER_CARR, alderCarr()),
                 forBiome(NTBiomes.MONSOON_FOREST, monsoonForest()),
@@ -613,14 +612,6 @@ public class NTSurfaceRules {
                 when(noise(Noises.SWAMP, -0.1), MUD),
                 when(noise(Noises.PATCH, 0.3), CLAY),
                 SAND), DIRT);
-    }
-
-    // ---- Seagrass Shelf: a sandy sea floor with gravel and clay patches ----
-    private static RuleSource seagrassShelf() {
-        return surface(sequence(
-                when(noise(Noises.GRAVEL, 0.55), GRAVEL),
-                when(noise(Noises.SWAMP, 0.45), CLAY),
-                SAND), SANDSTONE);
     }
 
     // ---- Willow Bottomland: wet river-bank soil, mud and gravel at the water ----

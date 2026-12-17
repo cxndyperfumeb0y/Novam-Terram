@@ -33,6 +33,10 @@
       "required": false
     },
     {
+      "id": "novamterram:mirror_mire",
+      "required": false
+    },
+    {
       "id": "novamterram:fjord_coast",
       "required": false
     },

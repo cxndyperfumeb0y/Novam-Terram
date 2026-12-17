@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:blackwood_snag",
+  "config": {
+    "base_height": 7,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "minecraft:spruce_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "minecraft:spruce_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 1.6
+  }
+}

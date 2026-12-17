@@ -3,10 +3,6 @@
     {
       "id": "novamterram:aegean",
       "required": false
-    },
-    {
-      "id": "novamterram:seagrass_shelf",
-      "required": false
     }
   ]
 }

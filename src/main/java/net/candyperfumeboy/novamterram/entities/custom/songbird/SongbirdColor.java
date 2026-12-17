@@ -127,7 +127,6 @@ public enum SongbirdColor {
         if (biome.is(NTBiomes.TIDAL_FLATS)) return pick(random, WHITE, SPARROW, JUNCO);
         if (biome.is(NTBiomes.WILLOW_BOTTOMLAND)) return pick(random, ORIOLE, ROBIN, WREN, GREEN);
         if (biome.is(NTBiomes.ALDER_CARR)) return pick(random, WREN, CHICKADEE, ROBIN, JUNCO);
-        if (biome.is(NTBiomes.SEAGRASS_SHELF)) return pick(random, WHITE, SPARROW);
 
         // --- Vanilla biomes ---
         if (biome.value().coldEnoughToSnow(pos)) return pick(random, CARDINAL, CHICKADEE, WHITE);

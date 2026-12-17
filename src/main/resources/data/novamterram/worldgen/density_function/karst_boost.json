@@ -72,7 +72,7 @@
            "shift_y": 0.0,
            "shift_z": "minecraft:shift_z"
           },
-          "argument2": -0.2
+          "argument2": -0.16
          },
          "argument2": 12.499999999999998
         },
@@ -98,7 +98,7 @@
            },
            "argument2": -1.0
           },
-          "argument2": 0.6
+          "argument2": 0.64
          },
          "argument2": 12.500000000000007
         },
@@ -122,7 +122,7 @@
          "shift_y": 0.0,
          "shift_z": "minecraft:shift_z"
         },
-        "argument2": -0.3
+        "argument2": -0.22
        },
        "argument2": 9.999999999999996
       },
@@ -139,7 +139,7 @@
        "argument1": {
         "type": "minecraft:add",
         "argument1": "minecraft:overworld/erosion",
-        "argument2": 0.25
+        "argument2": 0.35
        },
        "argument2": 10.0
       },
@@ -157,7 +157,7 @@
          "argument1": "minecraft:overworld/erosion",
          "argument2": -1.0
         },
-        "argument2": 0.4
+        "argument2": 0.6
        },
        "argument2": 9.999999999999996
       },
@@ -173,7 +173,7 @@
      "argument1": {
       "type": "minecraft:add",
       "argument1": "minecraft:overworld/ridges",
-      "argument2": -0.3
+      "argument2": -0.12
      },
      "argument2": 9.999999999999996
     },
