@@ -51,6 +51,7 @@ public class NTHerdEvents {
     // ---- coats that suit the biome ----
     @SubscribeEvent
     public static void onFinalizeSpawn(FinalizeSpawnEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_LLAMA_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof Llama llama)) return;
         MobSpawnType type = event.getSpawnType();
         if (type != MobSpawnType.NATURAL && type != MobSpawnType.CHUNK_GENERATION) return;
@@ -73,6 +74,7 @@ public class NTHerdEvents {
     // ---- shears and forage ----
     @SubscribeEvent
     public static void onInteract(PlayerInteractEvent.EntityInteract event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS.get() || net.candyperfumeboy.novamterram.Config.ENABLE_LLAMA_BEHAVIOURS.get())) return;
         if (!(event.getTarget() instanceof Animal animal) || !(animal instanceof Llama || animal instanceof Goat)) return;
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
@@ -130,6 +132,7 @@ public class NTHerdEvents {
     // ---- behaviour ----
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS.get())) return;
         if (event.getEntity() instanceof Goat goat && goat.isBaby() && !goat.level().isClientSide
                 && goat.onGround() && goat.tickCount % 20 == 0 && goat.getRandom().nextInt(4) == 0) {
             Vec3 motion = goat.getDeltaMovement();
@@ -141,6 +144,7 @@ public class NTHerdEvents {
     /** Goats hate spectacled bears: an adult goat that sees one charges it. */
     @SubscribeEvent
     public static void onGoatFeud(EntityTickEvent.Post event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof Goat goat) || goat.level().isClientSide || goat.isBaby()) return;
         if ((goat.tickCount + goat.getId()) % 5 != 0) return;
         List<SpectacledBearEntity> bears = goat.level().getEntitiesOfClass(SpectacledBearEntity.class, goat.getBoundingBox().inflate(12.0D, 4.0D, 12.0D),
@@ -160,6 +164,7 @@ public class NTHerdEvents {
     /** A bear never turns on a goat: it runs from them (its avoid goal), it does not fight back. */
     @SubscribeEvent
     public static void onBearTarget(LivingChangeTargetEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS.get())) return;
         if (event.getEntity() instanceof SpectacledBearEntity && event.getNewAboutToBeSetTarget() instanceof Goat) {
             event.setCanceled(true);
         }
@@ -168,6 +173,7 @@ public class NTHerdEvents {
     /** A hurt goat's herd charges whatever hurt it. */
     @SubscribeEvent
     public static void onGoatHurt(LivingIncomingDamageEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof Goat victim) || victim.level().isClientSide) return;
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || attacker instanceof Goat || attacker instanceof Player) return;
         for (Goat member : victim.level().getEntitiesOfClass(Goat.class, victim.getBoundingBox().inflate(10.0D))) {
@@ -177,6 +183,7 @@ public class NTHerdEvents {
 
     @SubscribeEvent
     public static void onHurt(LivingIncomingDamageEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_LLAMA_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof Llama victim) || victim.level().isClientSide) return;
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker)) return;
         if (!(attacker instanceof Monster) && !(attacker instanceof net.minecraft.world.entity.animal.Wolf)) return;

@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "novamterram:placement_filter",
-      "group": "landforms"
+      "group": "landforms+rock_gneiss"
     },
     {
       "type": "minecraft:count",

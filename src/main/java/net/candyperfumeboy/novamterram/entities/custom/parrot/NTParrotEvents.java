@@ -73,6 +73,7 @@ public class NTParrotEvents {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_PARROT_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 0) return;
         if (player.isSpectator() || !hasShoulderParrot(player)) return;
 
@@ -120,6 +121,7 @@ public class NTParrotEvents {
     /** Sneak + use berries in the air to hand one to your shoulder parrot. */
     @SubscribeEvent
     public static void onFeedShoulderParrot(PlayerInteractEvent.RightClickItem event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_PARROT_BEHAVIOURS.get())) return;
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
         if (!player.isShiftKeyDown() || !hasShoulderParrot(player)) return;
@@ -141,6 +143,7 @@ public class NTParrotEvents {
 
     @SubscribeEvent
     public static void onParrotTick(EntityTickEvent.Post event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_PARROT_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof Parrot parrot) || !(parrot.level() instanceof ServerLevel level)) return;
         if (parrot.tickCount % 20 != 0) return;
         if (parrot.isPassenger() || parrot.isOrderedToSit() || !parrot.onGround()) return;

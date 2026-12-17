@@ -1,0 +1,39 @@
+{
+  "type": "novamterram:playa",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:packed_mud"
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "minecraft:coarse_dirt"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:terracotta"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:gravel"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "crown": {
+      "Name": "minecraft:sand"
+    },
+    "max_height": 12,
+    "min_height": 7
+  }
+}

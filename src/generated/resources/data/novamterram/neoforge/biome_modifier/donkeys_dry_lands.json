@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "novamterram:matorral_hills",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands"
+  ],
+  "spawners": {
+    "type": "minecraft:donkey",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 3
+  }
+}

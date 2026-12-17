@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:savanna",
+    "minecraft:taiga",
+    "minecraft:snowy_plains",
+    "novamterram:heath",
+    "novamterram:prairie_scrub"
+  ],
+  "features": "novamterram:crater_earth_placed",
+  "step": "local_modifications"
+}

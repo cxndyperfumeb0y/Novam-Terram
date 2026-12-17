@@ -51,6 +51,26 @@
     {
       "id": "novamterram:meltwater_basin",
       "required": false
+    },
+    {
+      "id": "novamterram:coastal_dunes",
+      "required": false
+    },
+    {
+      "id": "novamterram:tidal_flats",
+      "required": false
+    },
+    {
+      "id": "novamterram:amber_sands",
+      "required": false
+    },
+    {
+      "id": "novamterram:myrtle_fields",
+      "required": false
+    },
+    {
+      "id": "novamterram:larch_muskeg",
+      "required": false
     }
   ]
 }

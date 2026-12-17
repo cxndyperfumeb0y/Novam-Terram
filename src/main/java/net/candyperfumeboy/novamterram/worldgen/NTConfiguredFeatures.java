@@ -383,6 +383,9 @@ public class NTConfiguredFeatures {
         NTConfiguredTerrain.bootstrap(context);
         NTGeologyWorldgen.configured(context);
         NTTransitional.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.configured(context);
     }
 
     /** One boulder of each of our rocks, keyed by rock name ("gneiss" -> gneiss_boulder). */

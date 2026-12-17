@@ -67,6 +67,7 @@ public class GoatBehaviours {
     // ---------------------------------------------------------------- tick
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof Goat goat) || goat.level().isClientSide || !goat.isAlive()) return;
         long t = goat.tickCount + goat.getId();
         if (goat.isLeashed()) return;
@@ -304,6 +305,7 @@ public class GoatBehaviours {
     // ---------------------------------------------------------------- trust (wheat) and the bell
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onFeed(PlayerInteractEvent.EntityInteract event) {
+        if (!net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS.get()) return;
         if (!(event.getTarget() instanceof Goat goat) || goat.level().isClientSide || goat.isBaby()) return;
         Player player = event.getEntity();
         if (!event.getItemStack().is(Items.WHEAT)) return;
@@ -333,6 +335,7 @@ public class GoatBehaviours {
 
     @SubscribeEvent
     public static void onBell(PlayerInteractEvent.EntityInteract event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS.get())) return;
         if (!(event.getTarget() instanceof Goat goat) || goat.level().isClientSide) return;
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
@@ -370,6 +373,7 @@ public class GoatBehaviours {
     // ---------------------------------------------------------------- toughness
     @SubscribeEvent
     public static void onFall(LivingFallEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS.get())) return;
         if (event.getEntity() instanceof Goat) {
             event.setDamageMultiplier(event.getDamageMultiplier() * 0.5F);
         }
@@ -377,6 +381,7 @@ public class GoatBehaviours {
 
     @SubscribeEvent
     public static void onHurt(LivingIncomingDamageEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof Goat goat)) return;
         if (event.getSource().is(DamageTypes.FREEZE)) {
             event.setCanceled(true);

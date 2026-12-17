@@ -57,7 +57,6 @@ public class NTSurfaceRules {
     private static final RuleSource BROWN_TERRACOTTA   = block(Blocks.BROWN_TERRACOTTA);
     private static final RuleSource TERRACOTTA         = block(Blocks.TERRACOTTA);
 
-    private static final RuleSource LIMESTONE     = block(NTBlocks.LIMESTONE.rock.get());
     private static final RuleSource OLIVINE_SAND     = block(NTBlocks.OLIVINE_SAND.get());
     private static final RuleSource BLUE_MOSS       = block(NTBlocks.BLUE_MOSS_BLOCK.get());
     private static final RuleSource SAFFRON_MOSS     = block(NTBlocks.SAFFRON_MOSS.get());
@@ -73,11 +72,13 @@ public class NTSurfaceRules {
 
     /** Marble from our own rock set, looked up when the rules are built (the registry is not ready at class load). */
     private static RuleSource marble() {
-        return block(NTBlocks.MARBLE.rock.get());
+        return rock(NTBlocks.MARBLE);
     }
 
     /** Any of our rock sets, looked up when the rules are built. */
     private static RuleSource rock(net.candyperfumeboy.novamterram.block.NTRockSet set) {
+        // a rock switched off in the config is plain stone here
+        if (!net.candyperfumeboy.novamterram.Config.rockEnabled(set.name)) return block(Blocks.STONE);
         return block(set.rock.get());
     }
 
@@ -439,7 +440,7 @@ public class NTSurfaceRules {
                                                 when(noise(Noises.PATCH, 0.25), MOSS_BLOCK),
                                                 when(noise(Noises.SURFACE, 0.1), ANDESITE),
                                                 rock(NTBlocks.SERPENTINITE))),
-                                        forBiome(NTBiomes.OZARK_FOREST, LIMESTONE),
+                                        forBiome(NTBiomes.OZARK_FOREST, rock(NTBlocks.LIMESTONE)),
                                         forBiome(NTBiomes.ADIRONDACK_HIGHLANDS, sequence(when(noise(Noises.SURFACE, 0.3), block(Blocks.GRANITE)), rock(NTBlocks.GNEISS))),
                                         forBiome(NTBiomes.APPALACHIAN_HIGHLANDS, sequence(when(noise(Noises.SURFACE, 0.3), ANDESITE), rock(NTBlocks.GNEISS))),
                                         forBiome(NTBiomes.SAFFRON_GROVE, sequence(

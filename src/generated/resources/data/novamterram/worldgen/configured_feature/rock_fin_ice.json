@@ -1,0 +1,33 @@
+{
+  "type": "novamterram:rock_fin",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:packed_ice"
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "minecraft:snow_block"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:blue_ice"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "crown": {
+      "Name": "minecraft:snow_block"
+    },
+    "max_height": 8,
+    "min_height": 4
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "novamterram:pineapple"
+    },
+    {
+      "item": "novamterram:banana"
+    },
+    {
+      "item": "novamterram:papaya"
+    },
+    {
+      "item": "novamterram:passion_fruit"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:tropical_fruit_bowl"
+  }
+}

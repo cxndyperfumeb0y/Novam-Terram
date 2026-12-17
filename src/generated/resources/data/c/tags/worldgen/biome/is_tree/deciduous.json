@@ -39,6 +39,10 @@
     {
       "id": "novamterram:silverbirch_taiga",
       "required": false
+    },
+    {
+      "id": "novamterram:miombo_woodland",
+      "required": false
     }
   ]
 }

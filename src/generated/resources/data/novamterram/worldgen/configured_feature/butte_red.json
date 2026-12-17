@@ -1,0 +1,41 @@
+{
+  "type": "novamterram:butte",
+  "config": {
+    "band": {
+      "Name": "minecraft:yellow_terracotta"
+    },
+    "band_period": 7,
+    "band_thickness": 2,
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:terracotta"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:orange_terracotta"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:red_sandstone"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "crown": {
+      "Name": "minecraft:red_sand"
+    },
+    "crown_plant": {
+      "Name": "minecraft:dead_bush"
+    },
+    "max_height": 20,
+    "min_height": 12
+  }
+}

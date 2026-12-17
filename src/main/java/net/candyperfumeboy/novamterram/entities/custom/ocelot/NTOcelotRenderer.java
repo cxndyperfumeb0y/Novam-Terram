@@ -14,6 +14,10 @@ public class NTOcelotRenderer extends OcelotRenderer {
     private static final ResourceLocation GREY = texture("ocelot_grey");
     private static final ResourceLocation BROWN = texture("ocelot_brown");
     private static final ResourceLocation BLACK = texture("ocelot_black");
+    // Wild cats of other lands, variants 5 to 11 (see NTOcelotEvents.pickVariant)
+    private static final ResourceLocation[] WILD = {
+            texture("ocelot_serval"), texture("ocelot_sand"), texture("ocelot_snow"), texture("ocelot_bobcat"),
+            texture("ocelot_jaguar"), texture("ocelot_jaguarundi"), texture("ocelot_caracal")};
 
     private static ResourceLocation texture(String name) {
         return ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/ocelot/" + name + ".png");
@@ -28,7 +32,11 @@ public class NTOcelotRenderer extends OcelotRenderer {
 
     @Override
     public ResourceLocation getTextureLocation(Ocelot ocelot) {
-        return switch (((IOcelotMixin) ocelot).novamterram$getVariant()) {
+        int variant = ((IOcelotMixin) ocelot).novamterram$getVariant();
+        if (variant >= 5 && variant < 5 + WILD.length) {
+            return WILD[variant - 5];
+        }
+        return switch (variant) {
             case 1 -> WHITE;
             case 2 -> GREY;
             case 3 -> BROWN;

@@ -31,20 +31,36 @@ public class NTBearModel<T extends AbstractNTBear> extends HierarchicalModel<T> 
         this.leftFrontLeg = root.getChild("left_front_leg");
     }
 
-    public static LayerDefinition createBodyLayer() {
+    /** The plain bear (the spectacled bear). */
+    public static LayerDefinition createBodyLayer() { return build(false, false); }
+
+    /** The brown bear: the same bear with a muscular shoulder hump (painted at 0,51 on its textures). */
+    public static LayerDefinition createBrownBodyLayer() { return build(true, false); }
+
+    /** The sun bear: the same bear with its long tongue showing (painted at 0,51 on its textures). */
+    public static LayerDefinition createSunBodyLayer() { return build(false, true); }
+
+    private static LayerDefinition build(boolean hump, boolean tongue) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        root.addOrReplaceChild("head", CubeListBuilder.create()
+        CubeListBuilder headCubes = CubeListBuilder.create()
                         .texOffs(0, 0).addBox(-3.5F, -3.0F, -3.0F, 7.0F, 7.0F, 7.0F)
                         .texOffs(0, 44).addBox("mouth", -2.5F, 1.0F, -6.0F, 5.0F, 3.0F, 3.0F)
                         .texOffs(26, 0).addBox("right_ear", -4.5F, -4.0F, -1.0F, 2.0F, 2.0F, 1.0F)
-                        .texOffs(26, 0).mirror().addBox("left_ear", 2.5F, -4.0F, -1.0F, 2.0F, 2.0F, 1.0F),
-                PartPose.offset(0.0F, 10.0F, -16.0F));
+                        .texOffs(26, 0).mirror().addBox("left_ear", 2.5F, -4.0F, -1.0F, 2.0F, 2.0F, 1.0F);
+        if (tongue) {
+            headCubes = headCubes.texOffs(0, 51).addBox("tongue", -1.0F, 2.6F, -8.0F, 2.0F, 1.0F, 3.0F);
+        }
+        root.addOrReplaceChild("head", headCubes, PartPose.offset(0.0F, 10.0F, -16.0F));
 
-        root.addOrReplaceChild("body", CubeListBuilder.create()
+        CubeListBuilder bodyCubes = CubeListBuilder.create()
                         .texOffs(0, 19).addBox(-5.0F, -13.0F, -7.0F, 14.0F, 14.0F, 11.0F)
-                        .texOffs(39, 0).addBox(-4.0F, -25.0F, -7.0F, 12.0F, 12.0F, 10.0F),
+                        .texOffs(39, 0).addBox(-4.0F, -25.0F, -7.0F, 12.0F, 12.0F, 10.0F);
+        if (hump) {
+            bodyCubes = bodyCubes.texOffs(0, 51).addBox("hump", -2.0F, -24.0F, 3.0F, 8.0F, 9.0F, 4.0F);
+        }
+        root.addOrReplaceChild("body", bodyCubes,
                 // Add the rotation directly to the PartPose here
                 PartPose.offsetAndRotation(-2.0F, 9.0F, 12.0F, (float)(Math.PI / 2), 0.0F, 0.0F));
 

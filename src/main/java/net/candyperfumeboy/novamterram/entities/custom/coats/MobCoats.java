@@ -11,7 +11,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 
 /**
- * Biome coats for turtles and wolves (pigs, cows and chickens keep their vanilla look). Vanilla has a single coat for each, so the variants are the
+ * Biome coats for turtles, wolves, camels, donkeys and mules (pigs, cows and chickens keep their vanilla look). Vanilla has a single coat for each, so the variants are the
  * vanilla texture redrawn with a tint (see {@link VanillaCoatLayer}). Index 0 is always the vanilla coat; -1 means
  * "not rolled yet". The number is a synced attachment, so it is saved with the animal and the client can see it.
  */
@@ -27,6 +27,16 @@ public final class MobCoats {
     public static final int[] CHICKEN = {0, 0xFFC9925E, 0xFF55504C, 0xFFF0E3BC, 0xFF9AA0A8};      // brown, black, cream, slate
     public static final int[] TURTLE = {0, 0xFFB7C27F, 0xFFE2D1A2, 0xFF6E8A72, 0xFFD4A07A};       // olive, sandy, dark green, rusty
     public static final int[] WOLF = {0, 0xFFF6F6FB, 0xFF4A4A50, 0xFFD2A27A, 0xFFBFC2C8};         // snowy, black, rust, grey
+
+    /** Camel coats are whole redrawn textures (textures/entity/camel/camel_NAME.png), not tints, so every tint is white. */
+    public static final int[] CAMEL = {0, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF};
+    public static final String[] CAMEL_NAMES = {"", "cream", "chestnut", "dark", "grey"};
+
+    /** Donkey and mule coats are whole redrawn textures (textures/entity/horse/donkey_NAME.png and mule_NAME.png). */
+    public static final int[] DONKEY = {0, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF};
+    public static final String[] DONKEY_NAMES = {"", "brown", "dark", "white", "sorrel"};
+    public static final int[] MULE = {0, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF};
+    public static final String[] MULE_NAMES = {"", "chestnut", "dark", "grey", "bay"};
 
     private enum Climate { COLD, HOT, WET, FOREST, MOUNTAIN, OTHER }
 
@@ -51,6 +61,14 @@ public final class MobCoats {
     private static final int[][] WOLF_W = {
             {25, 50, 0, 0, 25}, {35, 0, 0, 55, 10}, {40, 0, 45, 0, 15}, {40, 0, 25, 0, 35}, {35, 0, 20, 0, 45}, {55, 0, 10, 15, 20}};
 
+    private static final int[][] CAMEL_W = {
+            {20, 0, 10, 40, 30}, {40, 25, 20, 5, 10}, {40, 10, 20, 20, 10}, {40, 10, 25, 15, 10}, {30, 10, 15, 25, 20}, {40, 20, 20, 10, 10}};
+
+    private static final int[][] DONKEY_W = {
+            {20, 10, 20, 50, 0}, {40, 25, 10, 0, 25}, {40, 30, 10, 0, 20}, {40, 20, 30, 0, 10}, {40, 20, 20, 0, 20}, {40, 20, 15, 10, 15}};
+    private static final int[][] MULE_W = {
+            {30, 0, 30, 40, 0}, {30, 25, 5, 0, 40}, {30, 20, 20, 0, 30}, {30, 15, 35, 0, 20}, {30, 15, 25, 0, 30}, {30, 20, 20, 10, 20}};
+
     private static int roll(int[][] table, Holder<Biome> biome, BlockPos pos, RandomSource random) {
         int[] w = table[climate(biome, pos).ordinal()];
         int total = 0;
@@ -68,12 +86,16 @@ public final class MobCoats {
         EntityType<?> type = entity.getType();
         if (type == EntityType.TURTLE) return roll(TURTLE_W, biome, pos, random);
         if (type == EntityType.WOLF) return roll(WOLF_W, biome, pos, random);
+        if (type == EntityType.CAMEL) return roll(CAMEL_W, biome, pos, random);
+        if (type == EntityType.DONKEY) return roll(DONKEY_W, biome, pos, random);
+        if (type == EntityType.MULE) return roll(MULE_W, biome, pos, random);
         return UNSET;
     }
 
     public static boolean hasCoats(Entity entity) {
         EntityType<?> t = entity.getType();
-        return t == EntityType.TURTLE || t == EntityType.WOLF;
+        return t == EntityType.TURTLE || t == EntityType.WOLF || t == EntityType.CAMEL
+                || t == EntityType.DONKEY || t == EntityType.MULE;
     }
 
     public static int get(Entity entity) {

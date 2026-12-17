@@ -41,6 +41,7 @@ public class NTPandaEvents {
 
     @SubscribeEvent
     public static void onEntityJoin(EntityJoinLevelEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_PANDA_BEHAVIOURS.get())) return;
         if (event.getEntity() instanceof Panda panda && !event.getLevel().isClientSide) {
             // 1. Remove Panic Behavior: Pandas are now stoic tanks
             panda.goalSelector.getAvailableGoals().removeIf(goal ->
@@ -69,6 +70,7 @@ public class NTPandaEvents {
 
     @SubscribeEvent
     public static void onPandaTick(EntityTickEvent.Post event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_PANDA_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof Panda panda) || panda.level().isClientSide) return;
 
         // I. FAMILY DYNAMICS: Cub Hitchhiking, and getting riders off again
@@ -101,6 +103,7 @@ public class NTPandaEvents {
 
     @SubscribeEvent
     public static void onPandaLand(LivingFallEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_PANDA_BEHAVIOURS.get())) return;
         if (event.getEntity() instanceof Panda panda && !panda.level().isClientSide && event.getDistance() > 2.5F) {
             handleImpact(panda);
         }

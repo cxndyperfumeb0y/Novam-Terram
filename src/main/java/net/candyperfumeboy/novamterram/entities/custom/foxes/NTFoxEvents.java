@@ -64,6 +64,7 @@ public class NTFoxEvents {
      */
     @SubscribeEvent
     public static void upgradeVanillaFoxes(EntityJoinLevelEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_FOX_BEHAVIOURS.get())) return;
         if (event.getLevel().isClientSide()) return;
         if (!(event.getEntity() instanceof Fox fox)) return;
         if (fox instanceof AbstractNTFox) return;
@@ -101,6 +102,7 @@ public class NTFoxEvents {
      */
     @SubscribeEvent
     public static void onFoxBreed(BabyEntitySpawnEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_FOX_BEHAVIOURS.get())) return;
         if (!(event.getChild() instanceof Fox baby)) return;
         if (!(baby instanceof INTFox ntBaby)) return;
 
@@ -133,6 +135,7 @@ public class NTFoxEvents {
      */
     @SubscribeEvent
     public static void onVanillaFoxInteract(PlayerInteractEvent.EntityInteract event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_FOX_BEHAVIOURS.get())) return;
         if (!(event.getTarget() instanceof Fox fox) || fox instanceof AbstractNTFox || !(fox instanceof INTFox ntFox)) return;
 
         Player player = event.getEntity();
@@ -197,6 +200,7 @@ public class NTFoxEvents {
      */
     @SubscribeEvent
     public static void onFoxTick(EntityTickEvent.Post event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_FOX_BEHAVIOURS.get())) return;
         if (event.getEntity().level().isClientSide()) return;
         if (!(event.getEntity() instanceof Fox fox)) return;
 
@@ -231,6 +235,7 @@ public class NTFoxEvents {
      */
     @SubscribeEvent
     public static void onFoxDeath(LivingDeathEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_FOX_BEHAVIOURS.get())) return;
         LivingEntity entity = event.getEntity();
         if (entity.level().isClientSide()) return;
         if (!(entity.level() instanceof ServerLevel serverLevel)) return;

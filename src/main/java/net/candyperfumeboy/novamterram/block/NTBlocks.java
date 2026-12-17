@@ -157,6 +157,20 @@ public class NTBlocks {
                     BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noCollission().instabreak()), 0.65F);
     /** A fruiting shrub for the Saffron Grove: right-click ripe ones for pomegranates. */
     public static final DeferredBlock<Block> POMEGRANATE_SHRUB = NTFlora.bush("pomegranate_shrub", () -> net.candyperfumeboy.novamterram.item.NTItems.POMEGRANATE.get(), 0.5F);
+    // ---- Tropical fruit plants for the jungles: right-click ripe ones, like the pomegranate shrub ----
+    public static final DeferredBlock<Block> PINEAPPLE_PLANT = NTFlora.bush("pineapple_plant", () -> net.candyperfumeboy.novamterram.item.NTItems.PINEAPPLE.get(), 0.5F);
+    public static final DeferredBlock<Block> BANANA_PLANT = NTFlora.bush("banana_plant", () -> net.candyperfumeboy.novamterram.item.NTItems.BANANA.get(), 0.5F);
+    public static final DeferredBlock<Block> PAPAYA_PLANT = NTFlora.bush("papaya_plant", () -> net.candyperfumeboy.novamterram.item.NTItems.PAPAYA.get(), 0.5F);
+    public static final DeferredBlock<Block> PASSION_FRUIT_VINE = NTFlora.bush("passion_fruit_vine", () -> net.candyperfumeboy.novamterram.item.NTItems.PASSION_FRUIT.get(), 0.5F);
+    // ---- Banana tree (update 55): a pseudo-stem, big leaves and bunches that ripen hanging beside the stem ----
+    public static final DeferredBlock<Block> BANANA_STEM = registerBlock("banana_stem",
+            () -> new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)
+                    .mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.BAMBOO_WOOD)));
+    public static final DeferredBlock<Block> BANANA_LEAVES = registerBlock("banana_leaves",
+            () -> new net.candyperfumeboy.novamterram.block.custom.BananaLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LEAVES).randomTicks()));
+    // No block item: the banana item is what you get from it
+    public static final DeferredBlock<Block> BANANA_HANGING = BLOCKS.register("banana_hanging",
+            () -> new net.candyperfumeboy.novamterram.block.custom.BananaHangingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA).noCollission().instabreak().randomTicks()));
     public static final DeferredBlock<Block> GOLDENROD = NTFlora.cross("goldenrod", MobEffects.MOVEMENT_SPEED, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> AUTUMN_CROCUS = NTFlora.cross("autumn_crocus", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     /** A russet fern for the Autumnal Taiga floor (a plain no-collision plant; it is not a stew flower). */
@@ -447,7 +461,7 @@ public class NTBlocks {
         for (DeferredBlock<Block> leaves : List.of(ORANGE_AUTUMNAL_LEAVES, YELLOW_AUTUMNAL_LEAVES, GOLDEN_ASPEN_LEAVES, PAULOWNIA_LEAVES,
                 FROSTED_SPRUCE_LEAVES, FRASER_FIR_LEAVES, RHODODENDRON_LEAVES,
                 WHITE_MYRTLE_LEAVES, RED_MYRTLE_LEAVES, PURPLE_MYRTLE_LEAVES, OLIVE_LEAVES,
-                WHITE_PAULOWNIA_LEAVES, VIOLET_PAULOWNIA_LEAVES, WISTERIA_LEAVES, WILLOW_LEAVES, JACARANDA_LEAVES)) {
+                WHITE_PAULOWNIA_LEAVES, VIOLET_PAULOWNIA_LEAVES, WISTERIA_LEAVES, WILLOW_LEAVES, JACARANDA_LEAVES, BANANA_LEAVES)) {
             fire.setFlammable(leaves.get(), 30, 60);
         }
     }

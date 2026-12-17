@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "novamterram:item/golem_plating",
-    "layer1": "novamterram:item/golem_plating_overlay_rivet"
-  }
-}

@@ -1,0 +1,33 @@
+{
+  "type": "novamterram:playa",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:terracotta"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:white_terracotta"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:packed_mud"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "crown": {
+      "Name": "minecraft:red_sand"
+    },
+    "max_height": 11,
+    "min_height": 7
+  }
+}

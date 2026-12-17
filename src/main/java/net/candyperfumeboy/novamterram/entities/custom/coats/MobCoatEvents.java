@@ -19,6 +19,7 @@ public class MobCoatEvents {
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_MOB_COATS.get())) return;
         if (event.getLevel().isClientSide || !MobCoats.hasCoats(event.getEntity()) || MobCoats.get(event.getEntity()) != MobCoats.UNSET) return;
         BlockPos pos = event.getEntity().blockPosition();
         MobCoats.set(event.getEntity(), Math.max(0, MobCoats.rollFor(event.getEntity(), event.getLevel().getBiome(pos), pos, event.getEntity().level().random)));
@@ -26,6 +27,7 @@ public class MobCoatEvents {
 
     @SubscribeEvent
     public static void onBaby(BabyEntitySpawnEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_MOB_COATS.get())) return;
         AgeableMob child = event.getChild();
         if (child == null || !MobCoats.hasCoats(child)) return;
         int a = MobCoats.get(event.getParentA());
@@ -38,6 +40,7 @@ public class MobCoatEvents {
     /** Wild sheep: dark wool in the dark and wet places, grey and brown in the hills, white in the cold. */
     @SubscribeEvent
     public static void onSheep(FinalizeSpawnEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_MOB_COATS.get())) return;
         if (!(event.getEntity() instanceof Sheep sheep)) return;
         MobSpawnType type = event.getSpawnType();
         if (type != MobSpawnType.NATURAL && type != MobSpawnType.CHUNK_GENERATION) return;

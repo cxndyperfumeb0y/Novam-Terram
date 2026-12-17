@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "novamterram:joshua_tree_mesa"
+  ],
+  "features": "novamterram:playa_clay_placed",
+  "step": "local_modifications"
+}

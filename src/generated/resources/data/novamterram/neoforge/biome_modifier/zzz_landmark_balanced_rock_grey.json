@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:sparse_jungle",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna",
+    "novamterram:matorral_hills"
+  ],
+  "features": "novamterram:balanced_rock_grey_placed",
+  "step": "local_modifications"
+}

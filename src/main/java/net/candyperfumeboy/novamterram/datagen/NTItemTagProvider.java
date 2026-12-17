@@ -37,6 +37,11 @@ public class NTItemTagProvider extends ItemTagsProvider {
             beaconPayment.add(gem.cut.get());
             this.tag(Tags.Items.GEMS).add(gem.cut.get());
             this.tag(Tags.Items.RAW_MATERIALS).add(gem.raw.get());
+            // per-gem tags (c:gems/opal, c:raw_materials/opal, c:ores/opal) for recipes and other mods
+            this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "gems/" + gem.name))).add(gem.cut.get());
+            this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + gem.name))).add(gem.raw.get());
+            var oreItems = this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "ores/" + gem.name)));
+            gem.ores.values().forEach(ore -> oreItems.add(ore.get().asItem()));
         }
 
         copy(BlockTags.STAIRS, ItemTags.STAIRS);

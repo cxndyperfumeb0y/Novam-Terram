@@ -1,6 +1,7 @@
 package net.candyperfumeboy.novamterram.mixin;
 
 import net.candyperfumeboy.novamterram.util.IOcelotMixin;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -36,6 +37,10 @@ public abstract class OcelotMixin extends Mob implements IOcelotMixin {
             SynchedEntityData.defineId(Ocelot.class, EntityDataSerializers.INT);
 
     @Unique
+    private static final EntityDataAccessor<Integer> NOVAMTERRAM$POSE =
+            SynchedEntityData.defineId(Ocelot.class, EntityDataSerializers.INT);
+
+    @Unique
     private static final EntityDataAccessor<ItemStack> NOVAMTERRAM$HELD =
             SynchedEntityData.defineId(Ocelot.class, EntityDataSerializers.ITEM_STACK);
 
@@ -49,6 +54,7 @@ public abstract class OcelotMixin extends Mob implements IOcelotMixin {
         builder.define(NOVAMTERRAM$VARIANT, 0);
         builder.define(NOVAMTERRAM$COLLAR, -1);
         builder.define(NOVAMTERRAM$HELD, ItemStack.EMPTY);
+        builder.define(NOVAMTERRAM$POSE, 0);
     }
 
     @Override
@@ -89,6 +95,23 @@ public abstract class OcelotMixin extends Mob implements IOcelotMixin {
     @Override
     public void novamterram$setHeldItem(ItemStack stack) {
         this.entityData.set(NOVAMTERRAM$HELD, stack);
+    }
+
+    /** A wild-cat coat is shown by its own name ("Serval", "Snow Leopard"); see the ocelot_coat lines in NTLanguageProvider. */
+    @Override
+    protected Component getTypeName() {
+        int variant = this.entityData.get(NOVAMTERRAM$VARIANT);
+        return variant > 0 ? Component.translatable("ocelot_coat.novamterram." + variant) : super.getTypeName();
+    }
+
+    @Override
+    public int novamterram$getPose() {
+        return this.entityData.get(NOVAMTERRAM$POSE);
+    }
+
+    @Override
+    public void novamterram$setPose(int pose) {
+        this.entityData.set(NOVAMTERRAM$POSE, pose);
     }
 
     @Override

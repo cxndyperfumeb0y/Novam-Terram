@@ -225,7 +225,6 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.AMBER_ARCH_PLACED,
                 NTPlacedFeatures.AMBER_OASIS_PLACED,
                 NTPlacedFeatures.AMBER_SANDS_VEGETATION_PLACED,
-                NTPlacedFeatures.AMBER_CACTUS_PLACED,
                 NTPlacedFeatures.PETRIFIED_CACTUS_PLACED,
                 NTPlacedFeatures.AMBER_SCRUB_PLACED,
                 NTPlacedFeatures.GIANT_BONES_PLACED);

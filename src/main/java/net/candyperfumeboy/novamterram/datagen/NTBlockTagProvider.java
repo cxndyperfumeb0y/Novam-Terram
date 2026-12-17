@@ -21,6 +21,10 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         super(output, lookupProvider, NovamTerram.MOD_ID, existingFileHelper);
     }
 
+    private static net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> vanillaBlockTag(String name) {
+        return BlockTags.create(net.minecraft.resources.ResourceLocation.withDefaultNamespace(name));
+    }
+
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         // --- PICKAXE MINEABLE ---
@@ -57,7 +61,9 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                         NTBlocks.FROSTED_SPRUCE_LEAVES.get(), NTBlocks.FRASER_FIR_LEAVES.get(), NTBlocks.RHODODENDRON_LEAVES.get(),
                         NTBlocks.PAULOWNIA_LEAVES.get(), NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), NTBlocks.WISTERIA_LEAVES.get(), NTBlocks.JACARANDA_LEAVES.get(), NTBlocks.WHITE_MYRTLE_LEAVES.get(),
                         NTBlocks.RED_MYRTLE_LEAVES.get(),NTBlocks.PURPLE_MYRTLE_LEAVES.get(),
-                        NTBlocks.OLIVE_LEAVES.get(), NTBlocks.OLIVE_HANGING.get());
+                        NTBlocks.OLIVE_LEAVES.get(), NTBlocks.OLIVE_HANGING.get(),
+                        NTBlocks.BANANA_LEAVES.get(), NTBlocks.BANANA_HANGING.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.BANANA_STEM.get());
 
         // --- TOOL LEVELS ---
         tag(BlockTags.NEEDS_IRON_TOOL).add(NTBlocks.DEEPSLATE_LIGNITE_ORE.get(), NTBlocks.LIGNITE_END_ORE.get(),
@@ -145,7 +151,28 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         NTBlocks.BIRD_FEEDERS.values().forEach(feeder -> tag(BlockTags.MINEABLE_WITH_AXE).add(feeder.get()));
         tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.WHITE_PUMPKIN.get(), NTBlocks.STRIPED_SQUASH.get(),
                 NTBlocks.CARVED_WHITE_PUMPKIN.get(), NTBlocks.WHITE_JACK_O_LANTERN.get(), NTBlocks.CARVED_STRIPED_SQUASH.get(), NTBlocks.STRIPED_JACK_O_LANTERN.get());
-        tag(BlockTags.LEAVES).add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), NTBlocks.GOLDEN_ASPEN_LEAVES.get(), NTBlocks.FROSTED_SPRUCE_LEAVES.get(), NTBlocks.FRASER_FIR_LEAVES.get(), NTBlocks.RHODODENDRON_LEAVES.get(), NTBlocks.PAULOWNIA_LEAVES.get(), NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), NTBlocks.WISTERIA_LEAVES.get(), NTBlocks.JACARANDA_LEAVES.get(), NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.RED_MYRTLE_LEAVES.get(), NTBlocks.PURPLE_MYRTLE_LEAVES.get(), NTBlocks.OLIVE_LEAVES.get());
+        tag(BlockTags.LEAVES).add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), NTBlocks.GOLDEN_ASPEN_LEAVES.get(), NTBlocks.FROSTED_SPRUCE_LEAVES.get(), NTBlocks.FRASER_FIR_LEAVES.get(), NTBlocks.RHODODENDRON_LEAVES.get(), NTBlocks.PAULOWNIA_LEAVES.get(), NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), NTBlocks.WISTERIA_LEAVES.get(), NTBlocks.JACARANDA_LEAVES.get(), NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.RED_MYRTLE_LEAVES.get(), NTBlocks.PURPLE_MYRTLE_LEAVES.get(), NTBlocks.OLIVE_LEAVES.get(), NTBlocks.BANANA_LEAVES.get());
+
+        // petal carpets are flowers to the bees
+        tag(BlockTags.FLOWERS).add(NTBlocks.ASTER_PETALS.get(), NTBlocks.HEATHER_PETALS.get(), NTBlocks.LAVENDER_PETALS.get());
+
+        // --- GROUND ANIMALS CAN STAND ON: without these, vanilla and our animals never spawn on our own soils and rocks ---
+        var soils = new net.minecraft.world.level.block.Block[]{NTBlocks.BLUE_PODZOL.get(), NTBlocks.RED_PODZOL.get(),
+                NTBlocks.SAFFRON_MOSS.get(), NTBlocks.BLUE_MOSS_BLOCK.get(), NTBlocks.PEAT.get()};
+        tag(vanillaBlockTag("animals_spawnable_on")).add(soils);
+        tag(vanillaBlockTag("foxes_spawnable_on")).add(soils);
+        tag(vanillaBlockTag("wolves_spawnable_on")).add(soils);
+        tag(vanillaBlockTag("rabbits_spawnable_on")).add(soils).add(NTBlocks.OLIVINE_SAND.get(), NTBlocks.AMBER_SAND.get(), NTBlocks.WHITE_SAND.get());
+        // goats climb on stone: every rock of ours is a goat's footing too
+        for (NTRockSet rock : NTBlocks.ROCK_SETS) {
+            tag(vanillaBlockTag("goats_spawnable_on")).add(rock.rock.get());
+        }
+
+        // --- per-gem ore tags (c:ores/opal and so on), for recipes and other mods ---
+        for (NTGem gem : NTBlocks.GEMS) {
+            var oreTag = tag(BlockTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "ores/" + gem.name)));
+            gem.ores.values().forEach(ore -> oreTag.add(ore.get()));
+        }
 
         for (var pot : NTBlocks.POTTED_SAPLINGS) {
             tag(BlockTags.FLOWER_POTS).add(pot.get());

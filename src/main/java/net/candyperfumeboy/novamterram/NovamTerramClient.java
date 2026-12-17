@@ -1,7 +1,6 @@
 package net.candyperfumeboy.novamterram;
 
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
-import net.candyperfumeboy.novamterram.client.GolemTrimLayer;
 import net.candyperfumeboy.novamterram.client.GourdHeadLayer;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.block.NTParticles;
@@ -90,12 +89,6 @@ public class NovamTerramClient {
 
     @SubscribeEvent
     public static void onItemColors(RegisterColorHandlersEvent.Item event) {
-        // trimmed golem plating: the pattern overlay layer takes the material's colour
-        event.register((stack, tintIndex) -> {
-            net.candyperfumeboy.novamterram.golemtrim.GolemTrim trim = stack.get(net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.TRIM_COMPONENT.get());
-            return tintIndex == 1 && trim != null
-                    ? 0xFF000000 | net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.colourOf(trim.material()) : -1;
-        }, net.candyperfumeboy.novamterram.item.NTItems.GOLEM_PLATING.get());
         event.register((stack, tint) -> net.minecraft.world.level.FoliageColor.getDefaultColor(), NTBlocks.BAOBAB.leaves.get());
         event.register((stack, tint) -> whiten(net.minecraft.world.level.FoliageColor.getDefaultColor(), 0.0F),
                 NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.MYRTLE_LEAF_CARPET.get());
@@ -110,22 +103,12 @@ public class NovamTerramClient {
             for (NTWoodSet wood : NTBlocks.WOOD_SETS) {
                 Sheets.addWoodType(wood.woodType);
             }
-            // the pattern picks the golem plating's icon model (0.1 per pattern, in the order of NTGolemTrims.PATTERNS)
-            net.minecraft.client.renderer.item.ItemProperties.register(net.candyperfumeboy.novamterram.item.NTItems.GOLEM_PLATING.get(),
-                    ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "golem_pattern"), (stack, level, entity, seed) -> {
-                        net.candyperfumeboy.novamterram.golemtrim.GolemTrim trim = stack.get(net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.TRIM_COMPONENT.get());
-                        return trim == null ? 0.0F
-                                : (net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.PATTERNS.indexOf(trim.pattern()) + 1) * 0.1F;
-                    });
         });
     }
 
-    /** Golem trims on iron golems, and this mod's pumpkins and squashes on snow golems' heads. */
+    /** This mod's pumpkins and squashes on snow golems' heads. */
     @SubscribeEvent
     public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
-        if (event.getRenderer(EntityType.IRON_GOLEM) instanceof net.minecraft.client.renderer.entity.IronGolemRenderer renderer) {
-            renderer.addLayer(new GolemTrimLayer(renderer, event.getEntityModels()));
-        }
         if (event.getRenderer(EntityType.LLAMA) instanceof net.minecraft.client.renderer.entity.LlamaRenderer renderer) {
             renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.HerdMarkingLayer<>(renderer, "llama"));
         }
@@ -143,6 +126,23 @@ public class NovamTerramClient {
                     e -> net.minecraft.resources.ResourceLocation.withDefaultNamespace(e.isAngry() ? "textures/entity/wolf/wolf_angry.png" : "textures/entity/wolf/wolf.png"),
                     net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.WOLF, net.minecraft.world.entity.animal.Wolf::isTame));
         }
+        if (event.getRenderer(EntityType.CAMEL) instanceof net.minecraft.client.renderer.entity.CamelRenderer renderer) {
+            // the coat is a whole redrawn camel texture; the saddle and bridle in it are left as in vanilla
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.coats.VanillaCoatLayer<>(renderer,
+                    e -> ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/camel/camel_"
+                            + net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.CAMEL_NAMES[net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.get(e)] + ".png"),
+                    net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.CAMEL, e -> false));
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.HerdMarkingLayer<>(renderer, "camel"));
+            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.camel.CamelArmorLayer(renderer));
+        }
+        if (event.getRenderer(EntityType.DONKEY) instanceof net.minecraft.client.renderer.entity.ChestedHorseRenderer<?> renderer) {
+            equineCoats(renderer, "donkey", net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.DONKEY,
+                    net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.DONKEY_NAMES);
+        }
+        if (event.getRenderer(EntityType.MULE) instanceof net.minecraft.client.renderer.entity.ChestedHorseRenderer<?> renderer) {
+            equineCoats(renderer, "mule", net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.MULE,
+                    net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.MULE_NAMES);
+        }
         if (event.getRenderer(EntityType.GOAT) instanceof net.minecraft.client.renderer.entity.GoatRenderer renderer) {
             renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.GoatCoatLayer<>(renderer));
             renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.GoatBellLayer(renderer, event.getEntityModels()));
@@ -154,12 +154,22 @@ public class NovamTerramClient {
     }
 
 
+    /** Donkey and mule coats are drawn over the vanilla texture; their saddle is a separate, slightly larger model and stays visible. */
+    private static <T extends net.minecraft.world.entity.animal.horse.AbstractChestedHorse> void equineCoats(
+            net.minecraft.client.renderer.entity.ChestedHorseRenderer<T> renderer, String kind, int[] tints, String[] names) {
+        renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.coats.VanillaCoatLayer<>(renderer,
+                e -> ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/horse/" + kind + "_"
+                        + names[net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.get(e)] + ".png"),
+                tints, e -> false));
+    }
+
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(NTEntities.SILVER_FOX.get(), context -> new NTFoxRenderer(context, "silver_fox"));
         event.registerEntityRenderer(NTEntities.DESERT_FOX.get(), context -> new NTFoxRenderer(context, "warm_fox"));
         event.registerEntityRenderer(NTEntities.SPECTACLED_BEAR.get(), SpectacledBearRenderer::new);
         event.registerEntityRenderer(NTEntities.BROWN_BEAR.get(), BrownBearRenderer::new);
+        event.registerEntityRenderer(NTEntities.SUN_BEAR.get(), net.candyperfumeboy.novamterram.entities.custom.bears.SunBearRenderer::new);
         event.registerEntityRenderer(NTEntities.SEAL.get(), SealRenderer::new);
 
         // This renderer now handles its own OcelotCollarLayer internally!
@@ -187,10 +197,11 @@ public class NovamTerramClient {
         event.registerLayerDefinition(NTModelLayers.DESERT_FOX_LAYER, FoxModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.SONGBIRD_LAYER, SongbirdModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.FAUN_LAYER, FaunModel::createBodyLayer);
-        event.registerLayerDefinition(NTModelLayers.BROWN_BEAR_LAYER, NTBearModel::createBodyLayer);
+        event.registerLayerDefinition(NTModelLayers.BROWN_BEAR_LAYER, NTBearModel::createBrownBodyLayer);
         event.registerLayerDefinition(NTModelLayers.SEAL_LAYER, SealModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.GOAT_BELL_LAYER, net.candyperfumeboy.novamterram.entities.custom.herd.GoatBellLayer::createLayer);
         event.registerLayerDefinition(NTModelLayers.SPECTACLED_BEAR_LAYER, NTBearModel::createBodyLayer);
+        event.registerLayerDefinition(NTModelLayers.SUN_BEAR_LAYER, NTBearModel::createSunBodyLayer);
         event.registerLayerDefinition(NTModelLayers.HYENA_LAYER, HyenaModel::createBodyLayer);
 
         // --- Boats ---

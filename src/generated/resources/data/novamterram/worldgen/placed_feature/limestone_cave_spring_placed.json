@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "novamterram:placement_filter",
-      "group": "water"
+      "group": "water+rock_limestone"
     },
     {
       "type": "minecraft:count",

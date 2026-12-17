@@ -20,11 +20,13 @@ import net.minecraft.world.entity.LivingEntity;
 public class HerdMarkingLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     private final ResourceLocation[] markings;
 
-    /** @param prefix "llama" or "goat": textures/entity/markings/PREFIX_dark.png, _pale.png and _speckle.png */
+    /** @param prefix "llama", "goat" or "camel": textures/entity/markings/PREFIX_dark.png, _pale.png and _speckle.png */
     public HerdMarkingLayer(RenderLayerParent<T, M> parent, String prefix) {
         super(parent);
         String[] names = prefix.equals("llama")
                 ? new String[] {"dark", "pale", "speckle", "socks", "mask"}
+                : prefix.equals("camel")
+                ? new String[] {"socks_dark", "socks_pale"}
                 : new String[] {"dark", "pale", "speckle", "dapple", "frost"};
         this.markings = new ResourceLocation[names.length];
         for (int i = 0; i < names.length; i++) {
@@ -44,7 +46,7 @@ public class HerdMarkingLayer<T extends LivingEntity, M extends EntityModel<T>> 
                        float netHeadYaw, float headPitch) {
         int marking = markingOf(entity);
         if (marking < 0 || entity.isInvisible()) return;
-        VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(this.markings[marking]));
+        VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(this.markings[marking % this.markings.length]));
         this.getParentModel().renderToBuffer(poseStack, consumer, packedLight,
                 LivingEntityRenderer.getOverlayCoords(entity, 0.0F), -1);
     }

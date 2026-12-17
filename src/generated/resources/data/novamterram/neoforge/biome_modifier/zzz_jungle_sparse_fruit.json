@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:sparse_jungle",
+  "features": "novamterram:jungle_fruit_placed",
+  "step": "vegetal_decoration"
+}

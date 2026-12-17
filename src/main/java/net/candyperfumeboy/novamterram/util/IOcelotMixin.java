@@ -20,5 +20,9 @@ public interface IOcelotMixin {
     ItemStack novamterram$getHeldItem();
     void novamterram$setHeldItem(ItemStack stack);
 
+    /** Resting pose shown on top of the sitting one: 0 none, 1 grooming, 2 curled up asleep. */
+    int novamterram$getPose();
+    void novamterram$setPose(int pose);
+
     void novamterram$setTrusting(boolean trusting);
 }

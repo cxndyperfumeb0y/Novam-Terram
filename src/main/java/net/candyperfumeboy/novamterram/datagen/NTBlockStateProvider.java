@@ -131,6 +131,10 @@ public class NTBlockStateProvider extends BlockStateProvider {
         // --- AEGEAN FLORA (Olive & Shrubbery) ---
         leavesBlock(NTBlocks.OLIVE_LEAVES.get());
         hangingFruitBlock(NTBlocks.OLIVE_HANGING.get(), "olive_stage");
+        // --- BANANA TREE ---
+        leavesBlock(NTBlocks.BANANA_LEAVES.get());
+        hangingFruitBlock(NTBlocks.BANANA_HANGING.get(), "banana_stage");
+        logBlock((net.minecraft.world.level.block.RotatedPillarBlock) NTBlocks.BANANA_STEM.get());
 
         // --- HIGHLANDS & STANDALONE FLORA ---
         leavesBlock(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get());

@@ -3,6 +3,14 @@
     {
       "id": "novamterram:saffron_grove",
       "required": false
+    },
+    {
+      "id": "novamterram:miombo_woodland",
+      "required": false
+    },
+    {
+      "id": "novamterram:sahel",
+      "required": false
     }
   ]
 }

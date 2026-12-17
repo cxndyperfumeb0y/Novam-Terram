@@ -42,7 +42,7 @@ public class SpectacledBearRenderer extends MobRenderer<SpectacledBearEntity, NT
         if (bear.isBaby()) {
             poseStack.scale(0.5F, 0.5F, 0.5F);
         } else {
-            poseStack.scale(1.0F, 1.0F, 1.0F);   // was 0.82, which made the bear look tiny
+            poseStack.scale(0.92F, 1.04F, 1.0F);   // a lean, long-limbed bear next to the heavy brown bear and the small sun bear
         }
         super.scale(bear, poseStack, partialTickTime);
     }

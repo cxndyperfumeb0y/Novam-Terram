@@ -20,6 +20,7 @@ public class HorseTrampleEvents {
 
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_HORSE_TRAMPLING.get())) return;
         if (!(event.getEntity() instanceof AbstractHorse horse)) return;
         if (!(horse.level() instanceof ServerLevel level)) return;
         if (horse.tickCount % 10 != 0 || !horse.onGround()) return;

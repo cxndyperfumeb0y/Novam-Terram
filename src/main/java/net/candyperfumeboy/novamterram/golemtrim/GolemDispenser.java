@@ -8,7 +8,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.animal.SnowGolem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -19,7 +18,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 /**
- * Dispensers with shears: they carve our gourds, take trim plating off iron golems and take a mod pumpkin or squash off snow
+ * Dispensers with shears: they carve our gourds, take a mod pumpkin or squash off snow
  * golems. Anything else is left to the vanilla shears behaviour, which is kept and called first-class.
  */
 @EventBusSubscriber(modid = NovamTerram.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
@@ -48,17 +47,10 @@ public class GolemDispenser {
             done = true;
         } else {
             AABB box = new AABB(front);
-            for (IronGolem golem : level.getEntitiesOfClass(IronGolem.class, box, g -> g.hasData(NTGolemTrims.TRIM.get()))) {
-                GolemTrimEvents.removeTrim(golem);
+            for (SnowGolem snow : level.getEntitiesOfClass(SnowGolem.class, box, g -> g.hasData(NTGolemTrims.GOURD_HEAD.get()))) {
+                GolemTrimEvents.removeGourd(snow);
                 done = true;
                 break;
-            }
-            if (!done) {
-                for (SnowGolem snow : level.getEntitiesOfClass(SnowGolem.class, box, g -> g.hasData(NTGolemTrims.GOURD_HEAD.get()))) {
-                    GolemTrimEvents.removeGourd(snow);
-                    done = true;
-                    break;
-                }
             }
         }
         if (done) {

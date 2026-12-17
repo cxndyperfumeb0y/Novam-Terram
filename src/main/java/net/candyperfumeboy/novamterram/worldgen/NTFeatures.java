@@ -159,6 +159,9 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, OliveTree> OLIVE_TREE =
             FEATURES.register("olive_tree", () -> new OliveTree(HandTreeConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.BananaTree> BANANA_TREE =
+            FEATURES.register("banana_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.BananaTree(HandTreeConfiguration.CODEC));
+
     public static final DeferredHolder<Feature<?>, CanopyTree> CANOPY_TREE =
             FEATURES.register("canopy_tree", () -> new CanopyTree(HandTreeConfiguration.CODEC));
 
@@ -261,6 +264,34 @@ public class NTFeatures {
             FEATURES.register("contact_marble", () -> new CaveFeatures.ContactMarble(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, CaveFeatures.Dike> DIKE =
             FEATURES.register("dike", () -> new CaveFeatures.Dike(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
+
+    // Sparse Jungle trees (update 46, see SparseJungleTree)
+    public static final DeferredHolder<Feature<?>, SparseJungleTree> SJ_EMERGENT =
+            FEATURES.register("sparse_jungle_emergent", () -> new SparseJungleTree(HandTreeConfiguration.CODEC, SparseJungleTree.Style.EMERGENT));
+    public static final DeferredHolder<Feature<?>, SparseJungleTree> SJ_BENT =
+            FEATURES.register("sparse_jungle_bent", () -> new SparseJungleTree(HandTreeConfiguration.CODEC, SparseJungleTree.Style.BENT));
+    public static final DeferredHolder<Feature<?>, SparseJungleTree> SJ_THICKET =
+            FEATURES.register("sparse_jungle_thicket", () -> new SparseJungleTree(HandTreeConfiguration.CODEC, SparseJungleTree.Style.THICKET));
+    public static final DeferredHolder<Feature<?>, SparseJungleTree> SJ_TEAK =
+            FEATURES.register("sparse_jungle_teak", () -> new SparseJungleTree(HandTreeConfiguration.CODEC, SparseJungleTree.Style.TEAK));
+    public static final DeferredHolder<Feature<?>, SparseJungleTree> SJ_GIANT =
+            FEATURES.register("sparse_jungle_giant", () -> new SparseJungleTree(HandTreeConfiguration.CODEC, SparseJungleTree.Style.GIANT));
+
+    // Landmarks (update 45, see Landmarks): all read SpireConfiguration
+    public static final DeferredHolder<Feature<?>, Landmarks.StandingStones> STANDING_STONES =
+            FEATURES.register("standing_stones", () -> new Landmarks.StandingStones(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Landmarks.BalancedRock> BALANCED_ROCK =
+            FEATURES.register("balanced_rock", () -> new Landmarks.BalancedRock(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Landmarks.Butte> BUTTE =
+            FEATURES.register("butte", () -> new Landmarks.Butte(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Landmarks.RockFin> ROCK_FIN =
+            FEATURES.register("rock_fin", () -> new Landmarks.RockFin(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Landmarks.Crater> CRATER =
+            FEATURES.register("crater", () -> new Landmarks.Crater(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Landmarks.Cleft> CLEFT =
+            FEATURES.register("cleft", () -> new Landmarks.Cleft(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Landmarks.Playa> PLAYA =
+            FEATURES.register("playa", () -> new Landmarks.Playa(SpireConfiguration.CODEC));
 
     // Placement rules we invented (vanilla ones live in the same registry)
     public static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_TYPES =

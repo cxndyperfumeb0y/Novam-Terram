@@ -50,6 +50,7 @@ public class NTPolarBearEvents {
     /* --- 1. DEFENSE LOGIC (Thick Hide) --- */
     @SubscribeEvent
     public static void onEntityHurt(LivingIncomingDamageEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_POLAR_BEAR_BEHAVIOURS.get())) return;
         if (event.getEntity() instanceof PolarBear bear && event.getSource().is(DamageTypes.ARROW)) {
             // 50% chance to deflect arrows entirely
             if (bear.getRandom().nextFloat() < 0.5F) {
@@ -63,6 +64,7 @@ public class NTPolarBearEvents {
     /* --- 2. INTERACTION LOGIC (Breeding/Healing) --- */
     @SubscribeEvent
     public static void onPolarBearInteract(PlayerInteractEvent.EntityInteract event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_POLAR_BEAR_BEHAVIOURS.get())) return;
         if (!(event.getTarget() instanceof PolarBear bear)) return;
         ItemStack stack = event.getItemStack();
 
@@ -88,6 +90,7 @@ public class NTPolarBearEvents {
     /* --- 3. GOAL INJECTION (Predatory AI) --- */
     @SubscribeEvent
     public static void onEntityJoin(EntityJoinLevelEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_POLAR_BEAR_BEHAVIOURS.get())) return;
         if (event.getEntity() instanceof PolarBear bear && !event.getLevel().isClientSide) {
             // Remove vanilla aggressive goals toward players so breeding/tempting works
             bear.targetSelector.getAvailableGoals().removeIf(wrapped ->
@@ -119,6 +122,7 @@ public class NTPolarBearEvents {
     /* --- 4. TICK UPDATES (Environmental Features) --- */
     @SubscribeEvent
     public static void onPolarBearTick(EntityTickEvent.Post event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_POLAR_BEAR_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof PolarBear bear) || bear.level().isClientSide) return;
 
         handleAlphaRoar(bear);

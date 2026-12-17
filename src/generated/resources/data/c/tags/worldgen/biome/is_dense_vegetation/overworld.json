@@ -47,6 +47,46 @@
     {
       "id": "novamterram:karst_jungle",
       "required": false
+    },
+    {
+      "id": "novamterram:autumnal_taiga",
+      "required": false
+    },
+    {
+      "id": "novamterram:appalachian_highlands",
+      "required": false
+    },
+    {
+      "id": "novamterram:ozark_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:blue_grove",
+      "required": false
+    },
+    {
+      "id": "novamterram:moraine_hills",
+      "required": false
+    },
+    {
+      "id": "novamterram:piedmont",
+      "required": false
+    },
+    {
+      "id": "novamterram:willow_bottomland",
+      "required": false
+    },
+    {
+      "id": "novamterram:alder_carr",
+      "required": false
+    },
+    {
+      "id": "novamterram:fjord_coast",
+      "required": false
+    },
+    {
+      "id": "novamterram:miombo_woodland",
+      "required": false
     }
   ]
 }

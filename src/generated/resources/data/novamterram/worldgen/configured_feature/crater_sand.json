@@ -1,0 +1,33 @@
+{
+  "type": "novamterram:crater",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:smooth_sandstone"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:sand"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:sandstone"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "crown": {
+      "Name": "minecraft:sand"
+    },
+    "max_height": 8,
+    "min_height": 5
+  }
+}

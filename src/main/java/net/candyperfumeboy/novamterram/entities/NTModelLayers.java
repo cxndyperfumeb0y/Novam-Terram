@@ -24,6 +24,9 @@ public class NTModelLayers {
     public static final ModelLayerLocation SPECTACLED_BEAR_LAYER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "spectacled_bear"), "main");
 
+    public static final ModelLayerLocation SUN_BEAR_LAYER = new ModelLayerLocation(
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "sun_bear"), "main");
+
     public static final ModelLayerLocation HYENA_LAYER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "hyena"), "main");
 

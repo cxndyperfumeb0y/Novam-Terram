@@ -71,6 +71,9 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> SEALS_COLD_SHORES = registerKey("seals_cold_shores");
     public static final ResourceKey<BiomeModifier> GOATS_HIGHLANDS = registerKey("goats_highlands");
     public static final ResourceKey<BiomeModifier> LLAMAS_UPLANDS = registerKey("llamas_uplands");
+    public static final ResourceKey<BiomeModifier> CAMELS_DRY_LANDS = registerKey("camels_dry_lands");
+    public static final ResourceKey<BiomeModifier> HORSES_OPEN_LANDS = registerKey("horses_open_lands");
+    public static final ResourceKey<BiomeModifier> DONKEYS_DRY_LANDS = registerKey("donkeys_dry_lands");
     public static final ResourceKey<BiomeModifier> GOATS_PEAKS = registerKey("goats_peaks");
     public static final ResourceKey<BiomeModifier> GOATS_FJORD_KARST = registerKey("goats_fjord_karst");
 
@@ -146,6 +149,9 @@ public class NTBiomeModifiers {
         net.candyperfumeboy.novamterram.worldgen.biome.features.TaigaRevamp.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.GloomRevamp.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.BurrowFeatures.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.modifiers(context);
 
     }
 
@@ -210,6 +216,42 @@ public class NTBiomeModifiers {
                 java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
                         net.minecraft.world.entity.EntityType.LLAMA, 5, 3, 5))));
 
+        // wild camel herds in the vanilla deserts and badlands (our own dry biomes list camels in their own spawns)
+        context.register(CAMELS_DRY_LANDS, new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.CAMEL, 4, 2, 4))));
+
+        // wild cats outside the jungle (coats follow the biome, see NTOcelotEvents.pickVariant); the jungles keep vanilla's ocelots
+        wildCats(context, biomes, "wild_cats_savanna", 3, 1, 2, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA,
+                Biomes.BADLANDS, Biomes.WOODED_BADLANDS, Biomes.ERODED_BADLANDS);
+        wildCats(context, biomes, "wild_cats_desert", 1, 1, 1, Biomes.DESERT);
+        wildCats(context, biomes, "wild_cats_cold", 2, 1, 1, Biomes.SNOWY_TAIGA, Biomes.SNOWY_SLOPES, Biomes.GROVE,
+                Biomes.SNOWY_PLAINS, Biomes.WINDSWEPT_HILLS);
+        wildCats(context, biomes, "wild_cats_woods", 1, 1, 1, Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA,
+                Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST);
+        wildCats(context, biomes, "wild_cats_wet", 2, 1, 1, Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
+
+        // wild horse herds on the prairie scrub and the matorral hills; feral donkeys on those hills and in the badlands
+        context.register(HORSES_OPEN_LANDS, new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.PRAIRIE_SCRUB,
+                        net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MATORRAL_HILLS),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.HORSE, 6, 2, 5))));
+        context.register(DONKEYS_DRY_LANDS, new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MATORRAL_HILLS,
+                        Biomes.BADLANDS, Biomes.ERODED_BADLANDS),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.DONKEY, 3, 1, 3))));
+
+        // Sun bears in the jungles and the rainforest
+        context.register(registerKey("sun_bears_jungles"), new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE,
+                        net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.RAINFOREST,
+                        net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.KARST_JUNGLE),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.candyperfumeboy.novamterram.entities.NTEntities.SUN_BEAR.get(), 5, 1, 2))));
+
         // Seals haul out on cold beaches and rocky shores (they also live in the Fjord Coast and Meltwater Basin)
         context.register(SEALS_COLD_SHORES, new BiomeModifiers.AddSpawnsBiomeModifier(
                 biomeSet(biomes, Biomes.SNOWY_BEACH, Biomes.STONY_SHORE),
@@ -233,6 +275,15 @@ public class NTBiomeModifiers {
                         net.candyperfumeboy.novamterram.entities.NTEntities.BROWN_BEAR.get(), weight, 1, 2))));
     }
 
+
+    @SafeVarargs
+    private static void wildCats(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, String name,
+                                 int weight, int min, int max, ResourceKey<Biome>... where) {
+        context.register(registerKey(name), new BiomeModifiers.AddSpawnsBiomeModifier(
+                HolderSet.direct(java.util.Arrays.stream(where).map(biomes::getOrThrow).toList()),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.OCELOT, weight, min, max))));
+    }
     @SafeVarargs
     private static HolderSet<Biome> biomeSet(HolderGetter<Biome> biomes, ResourceKey<Biome>... keys) {
         return HolderSet.direct(java.util.Arrays.stream(keys).map(biomes::getOrThrow).toList());

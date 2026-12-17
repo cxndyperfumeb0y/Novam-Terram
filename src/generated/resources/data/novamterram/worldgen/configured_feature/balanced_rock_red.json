@@ -1,0 +1,36 @@
+{
+  "type": "novamterram:balanced_rock",
+  "config": {
+    "band": {
+      "Name": "minecraft:terracotta"
+    },
+    "band_period": 5,
+    "band_thickness": 1,
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:red_sandstone"
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "minecraft:terracotta"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:orange_terracotta"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "foundation": 6,
+    "max_height": 7,
+    "min_height": 4
+  }
+}

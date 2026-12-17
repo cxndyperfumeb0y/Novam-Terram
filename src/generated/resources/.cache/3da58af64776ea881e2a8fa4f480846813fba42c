@@ -1,9 +1,9 @@
-// 1.21.1	2026-12-16T16:14:34.8817829	Tags for minecraft:worldgen/biome mod id novamterram
+// 1.21.1	2026-12-17T02:20:07.8911751	Tags for minecraft:worldgen/biome mod id novamterram
 9a235c43a17d6405c08616a900ae67867317678b data/c/tags/worldgen/biome/is_aquatic.json
 c64edff80a07c5c348caeea979784c08eb58abba data/c/tags/worldgen/biome/is_cold/overworld.json
-4fc55e16f7181760e6ed591fec686a0b315898fe data/c/tags/worldgen/biome/is_dense_vegetation/overworld.json
+17e8e1a8ec76f694c6c12cad64a76a0ec57dc382 data/c/tags/worldgen/biome/is_dense_vegetation/overworld.json
 0f5f7b4cb30a6673dfd7182ab6d070c287b1b133 data/c/tags/worldgen/biome/is_desert.json
-398bfee4cc615094ba05bda0772932e11976708a data/c/tags/worldgen/biome/is_dry/overworld.json
+fe08058e12d47b4f833932722b11fdf04d09cc22 data/c/tags/worldgen/biome/is_dry/overworld.json
 ea20923e0f60f9bc801b2437bfafd2fee87de8cf data/c/tags/worldgen/biome/is_floral.json
 f52316b80d20ad9f825f0251d7586840a9656d32 data/c/tags/worldgen/biome/is_hot/overworld.json
 d6bca7feee867fb0a04417e8438db1847c921d5f data/c/tags/worldgen/biome/is_lush.json
@@ -15,14 +15,14 @@ bf45b246c321938229d6cd9a3bb2647ed2521cda data/c/tags/worldgen/biome/is_mountain/
 49f1d6b5203356a255bda97f411d3697b8a01d69 data/c/tags/worldgen/biome/is_rare.json
 4fac0ec73880426e1358252cd3ca22a8af764c1d data/c/tags/worldgen/biome/is_sandy.json
 c0e5ac67f124c8525c4630a54c8aa40ec1bf642b data/c/tags/worldgen/biome/is_snowy.json
-aa5c93f597fa3f568928c6b472b50e33c147a4c3 data/c/tags/worldgen/biome/is_sparse_vegetation/overworld.json
+44a3a41321363958d0112278ab89ebad62aff1a8 data/c/tags/worldgen/biome/is_sparse_vegetation/overworld.json
 26a5e872ea7c06fee65357ca5feebbb81a62805e data/c/tags/worldgen/biome/is_spooky.json
 d2d42ababfb9ffb3c3e9a7b7d5e4b2b66f7f1412 data/c/tags/worldgen/biome/is_swamp.json
-ecd3ada0023f44351d7dedcd280e585b54a3378b data/c/tags/worldgen/biome/is_temperate/overworld.json
+74fb87b92fc367b5a795eace3b931b09ca1d894b data/c/tags/worldgen/biome/is_temperate/overworld.json
 5a5d4b7a3caadc603b1417a3d17c6d77ea9c2a2e data/c/tags/worldgen/biome/is_tree/coniferous.json
-2891a1073f76bcd8cc6dfb1b3926a07553f5b5d9 data/c/tags/worldgen/biome/is_tree/deciduous.json
-66571d44029b6b338066403b7214d784f449fd37 data/c/tags/worldgen/biome/is_tree/jungle.json
-944ce65034eceaf6561a06d74363455520e382ce data/c/tags/worldgen/biome/is_tree/savanna.json
+e17988194628cfd0309c17c67f8b4e6eee24baa1 data/c/tags/worldgen/biome/is_tree/deciduous.json
+9a83d3ab556ba26c8fa689b22866f5e76ee3c4c1 data/c/tags/worldgen/biome/is_tree/jungle.json
+5bd08f2598ff95179369bdb9d67dd290ed50bb30 data/c/tags/worldgen/biome/is_tree/savanna.json
 b055f6a13d3c48fee0f784185816fb44ca12c23c data/c/tags/worldgen/biome/is_wet/overworld.json
 875e2211fb832897c8347882a6aec268245bfdea data/c/tags/worldgen/biome/is_windswept.json
 f0de13e11148a5abaceb3cd5fb711acdbaa7dc4b data/minecraft/tags/worldgen/biome/has_structure/buried_treasure.json

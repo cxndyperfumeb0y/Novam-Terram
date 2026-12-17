@@ -1,6 +1,17 @@
-// 1.21.1	2026-12-16T16:14:34.819632	Tags for minecraft:block mod id novamterram
+// 1.21.1	2026-12-17T16:11:38.202439	Tags for minecraft:block mod id novamterram
 b10d3bedd9697b76c548b58a9d026e0a354435e2 data/c/tags/block/cobblestones.json
 f4f1ef9009c0ba19b6c6975899d5060516531fcc data/c/tags/block/ores.json
+a3b1b3165e054d3d0db50b84f3afd685d93fee98 data/c/tags/block/ores/fluorite.json
+0a5bd9b1af97bd461ebb18394f758a2a6139838b data/c/tags/block/ores/garnet.json
+c0f4d8a3480a2a9063f95df09895c1ff030e9e41 data/c/tags/block/ores/iolite.json
+87f7fbc4b8ab1a4d283b323a439680d9e2fdd6bc data/c/tags/block/ores/jadeite.json
+4cf67ada13f0b2c53535edbde1191e6cab70bdec data/c/tags/block/ores/kyanite.json
+362507d092ec81a3da54ab4852ddac71a065ff78 data/c/tags/block/ores/moonstone.json
+4a5b7ca0f94a4a396356d9e61dce628a30c074e4 data/c/tags/block/ores/opal.json
+55a3a659de8e9a5a66e339fa0e0a3539b9b32484 data/c/tags/block/ores/peridot.json
+9b4766c705605a2a5398eed61c2d21b590c63db1 data/c/tags/block/ores/rhodochrosite.json
+3734795cea9a4e748e65965cfa79568e40f177de data/c/tags/block/ores/tourmaline.json
+ae32d24bc963e704179fae3273cd3e097ef88bc4 data/c/tags/block/ores/turquoise.json
 18bb7770bf70661a8d7923770f71c6e685d19bad data/c/tags/block/ores_in_ground/deepslate.json
 fa2afce89fffac025ea1890723627faf6ab57a2a data/c/tags/block/ores_in_ground/netherrack.json
 69770731a179a848ed8b2ed82d047ca1ae73e572 data/c/tags/block/ores_in_ground/stone.json
@@ -8,6 +19,7 @@ fa2afce89fffac025ea1890723627faf6ab57a2a data/c/tags/block/ores_in_ground/nether
 6b140f4689563a8c802b07aff8383687e65db476 data/c/tags/block/storage_blocks.json
 16013c8ef5f1eca7e532fcf1d01ba7cd98c8d2ba data/minecraft/tags/block/all_hanging_signs.json
 d4643f58a0466e7a4e89729c1e91d14183ead277 data/minecraft/tags/block/all_signs.json
+63f946603696f659ff9851aa08b13f250eab31d1 data/minecraft/tags/block/animals_spawnable_on.json
 0297841b38a5629e47d509a91844f1efdb243316 data/minecraft/tags/block/base_stone_overworld.json
 242e443f2cf0089fa1062d3e534aa79d3e7b3bfb data/minecraft/tags/block/buttons.json
 e90014a35016faccc0efd60464b728f3db41147c data/minecraft/tags/block/camel_sand_step_sound_blocks.json
@@ -16,13 +28,15 @@ e90014a35016faccc0efd60464b728f3db41147c data/minecraft/tags/block/camel_sand_st
 660369b13db43a9d40c40b0f27e0c9d663a2cfa3 data/minecraft/tags/block/doors.json
 b59bcaf74b27a36b45e3c5a738bb7f32d57f6df4 data/minecraft/tags/block/fences.json
 747c26d70bcd7f388705c6f3dcb414ca2866ab11 data/minecraft/tags/block/fence_gates.json
-6215eec9f0a04902583fc1b49a3ab369937acc07 data/minecraft/tags/block/flowers.json
+0c771d26d0d47825d2641171aebaebed29e63cc7 data/minecraft/tags/block/flowers.json
 5d65995697ca7395fcfe071bdc08a688bc5f4e64 data/minecraft/tags/block/flower_pots.json
-728e545d2764b3f0bad892c6bfd2f4ce31a492d4 data/minecraft/tags/block/leaves.json
+63f946603696f659ff9851aa08b13f250eab31d1 data/minecraft/tags/block/foxes_spawnable_on.json
+0297841b38a5629e47d509a91844f1efdb243316 data/minecraft/tags/block/goats_spawnable_on.json
+53cfe4d6be39a48b9f55472cd6471c9df5000cf8 data/minecraft/tags/block/leaves.json
 9f0b0850688fe60e3413e074043249469d079cd7 data/minecraft/tags/block/logs.json
 9f0b0850688fe60e3413e074043249469d079cd7 data/minecraft/tags/block/logs_that_burn.json
-ce10674388f32b898c98182704123f0a45849cfc data/minecraft/tags/block/mineable/axe.json
-c3a984b739cb9af13212c73a300c1fde601a0019 data/minecraft/tags/block/mineable/hoe.json
+c2e9ca2af9266ad912670a13fd501dc5b7d1cd46 data/minecraft/tags/block/mineable/axe.json
+d1af53fdc403c7f8c0796f1ec3896fdde8d63320 data/minecraft/tags/block/mineable/hoe.json
 c09acb9de3688a622863385bf9aef71ec1e1c685 data/minecraft/tags/block/mineable/pickaxe.json
 679ed9e8b314f22b19f98d78c467c35dba9bbb45 data/minecraft/tags/block/mineable/shovel.json
 f46d350e88edcc1bf865402b0df1207b6166cf93 data/minecraft/tags/block/needs_diamond_tool.json
@@ -31,6 +45,7 @@ f46d350e88edcc1bf865402b0df1207b6166cf93 data/minecraft/tags/block/needs_diamond
 9ac2689a905685e8a255a72325ae8a76448bc210 data/minecraft/tags/block/overworld_natural_logs.json
 a073bf5f9be8ebd7e7d61ac39e66d88e5b073f2c data/minecraft/tags/block/planks.json
 adbc12e8d1c4cdfa4c3cd376d0fd3829782b394f data/minecraft/tags/block/pressure_plates.json
+de2a4a89afa29b7887ec3c36086f89bd93fdf282 data/minecraft/tags/block/rabbits_spawnable_on.json
 e90014a35016faccc0efd60464b728f3db41147c data/minecraft/tags/block/sand.json
 726e76db5a763dc0497d05341e002b12ad32b873 data/minecraft/tags/block/saplings.json
 14747373f12c5d73992e42907cb00e4f0083d6cc data/minecraft/tags/block/slabs.json
@@ -45,6 +60,7 @@ e78e57dbcc1f0772468a8f6a6c796b76cf149d7f data/minecraft/tags/block/stone_pressur
 ed3f5acb9e614a5121487f29028fa3bfdc4b6a20 data/minecraft/tags/block/walls.json
 2c089ab4df7384569498b79469f2b2b2b8d49c29 data/minecraft/tags/block/wall_hanging_signs.json
 7a7f780e163ff0a56a2e9a5f7d2e383123355d67 data/minecraft/tags/block/wall_signs.json
+63f946603696f659ff9851aa08b13f250eab31d1 data/minecraft/tags/block/wolves_spawnable_on.json
 f0ff4ffd05e8ea36e4adf1335abb7f1dfd6ee14a data/minecraft/tags/block/wooden_buttons.json
 660369b13db43a9d40c40b0f27e0c9d663a2cfa3 data/minecraft/tags/block/wooden_doors.json
 b59bcaf74b27a36b45e3c5a738bb7f32d57f6df4 data/minecraft/tags/block/wooden_fences.json

@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "novamterram:placement_filter",
-      "group": "ores"
+      "group": "ores+gem_turquoise+rock_travertine"
     },
     {
       "type": "minecraft:count",

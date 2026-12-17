@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:jungle",
+  "features": "novamterram:jungle_boulder_placed",
+  "step": "local_modifications"
+}

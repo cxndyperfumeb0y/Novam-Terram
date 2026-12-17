@@ -158,17 +158,105 @@ public class NTOcelotEvents {
         return stack.is(ItemTags.FISHES) || stack.is(Tags.Items.FOODS_RAW_FISH);
     }
 
+
+    // ------------------------------------------------------------ biome coats
+
+    /** Variant numbers: 0 vanilla, 1 white, 2 grey, 3 golden, 4 black, 5 serval, 6 sand cat, 7 snow leopard, 8 bobcat, 9 jaguar, 10 jaguarundi, 11 caracal. */
+    private static final int[][] COATS = {
+            {0, 40, 9, 25, 10, 15, 4, 10, 3, 10},          // jungle
+            {5, 40, 11, 25, 3, 15, 0, 10, 6, 10},          // savanna and badlands
+            {6, 60, 11, 20, 3, 20},                          // desert
+            {7, 60, 1, 20, 2, 20},                           // snow and ice
+            {8, 40, 7, 30, 2, 30},                           // mountains
+            {8, 50, 2, 15, 0, 15, 4, 10, 7, 10},           // forest and taiga
+            {10, 40, 4, 25, 8, 15, 0, 20},                  // swamp and wetland
+            {0, 60, 1, 10, 2, 10, 3, 10, 4, 10}};          // anywhere else
+
+    private static int pickVariant(Ocelot ocelot) {
+        net.minecraft.core.BlockPos pos = ocelot.blockPosition();
+        net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome = ocelot.level().getBiome(pos);
+        int[] table;
+        if (biome.is(net.minecraft.tags.BiomeTags.IS_JUNGLE)) table = COATS[0];
+        else if (biome.is(Tags.Biomes.IS_DESERT)) table = COATS[2];
+        else if (biome.is(net.minecraft.tags.BiomeTags.IS_SAVANNA) || biome.is(net.minecraft.tags.BiomeTags.IS_BADLANDS)) table = COATS[1];
+        else if (biome.value().coldEnoughToSnow(pos) || biome.is(Tags.Biomes.IS_SNOWY)) table = COATS[3];
+        else if (biome.is(net.minecraft.tags.BiomeTags.IS_MOUNTAIN) || biome.is(net.minecraft.tags.BiomeTags.IS_HILL)) table = COATS[4];
+        else if (biome.is(net.minecraft.tags.BiomeTags.IS_FOREST) || biome.is(net.minecraft.tags.BiomeTags.IS_TAIGA)) table = COATS[5];
+        else if (biome.is(Tags.Biomes.IS_SWAMP) || biome.is(net.minecraft.tags.BiomeTags.IS_RIVER)) table = COATS[6];
+        else table = COATS[7];
+        int total = 0;
+        for (int i = 1; i < table.length; i += 2) total += table[i];
+        int roll = ocelot.getRandom().nextInt(total);
+        for (int i = 0; i < table.length; i += 2) {
+            roll -= table[i + 1];
+            if (roll < 0) return table[i];
+        }
+        return 0;
+    }
+
+
+    // ------------------------------------------------------------ coat traits
+
+    /** Each coat is a different kind of cat, and plays like one. Permanent modifiers, added once and saved with the cat. */
+    private static void trait(Ocelot ocelot, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute, String name, double amount) {
+        AttributeInstance instance = ocelot.getAttribute(attribute);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "ocelot_trait_" + name);
+        if (instance != null && !instance.hasModifier(id)) {
+            instance.addPermanentModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_VALUE));
+        }
+    }
+
+    private static void applyTraits(Ocelot ocelot, int variant) {
+        switch (variant) {
+            case 5, 11 -> trait(ocelot, Attributes.JUMP_STRENGTH, "leap", 0.12D);                   // serval and caracal leap high
+            case 9 -> trait(ocelot, Attributes.WATER_MOVEMENT_EFFICIENCY, "swimmer", 0.6D);         // jaguars are strong swimmers
+            case 10 -> trait(ocelot, Attributes.WATER_MOVEMENT_EFFICIENCY, "swimmer", 0.4D);
+            case 1, 7 -> trait(ocelot, Attributes.KNOCKBACK_RESISTANCE, "cold_hardy", 0.3D);       // snow leopards and white cats are sturdy
+            case 8 -> {
+                trait(ocelot, Attributes.MAX_HEALTH, "bold", 4.0D);                                 // bobcats are tough
+                if (ocelot.getHealth() < ocelot.getMaxHealth() && ocelot.tickCount == 0) ocelot.setHealth(ocelot.getMaxHealth());
+            }
+            default -> { }
+        }
+    }
+
+    /** Snow leopards and white cats do not freeze; sand cats shrug off cacti and berry thorns. */
+    @SubscribeEvent
+    public static void onCoatDamage(LivingIncomingDamageEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
+        if (!(event.getEntity() instanceof Ocelot cat) || cat.level().isClientSide()) return;
+        int variant = data(cat).novamterram$getVariant();
+        if (variant == 6 && (event.getSource().is(net.minecraft.world.damagesource.DamageTypes.CACTUS)
+                || event.getSource().is(net.minecraft.world.damagesource.DamageTypes.SWEET_BERRY_BUSH))) {
+            event.setCanceled(true);
+        } else if ((variant == 7 || variant == 1) && event.getSource().is(net.minecraft.world.damagesource.DamageTypes.FREEZE)) {
+            event.setCanceled(true);
+        }
+    }
+
+    /** What a cat of each coat brings home: the prey and plants of its own country. */
+    private static ItemStack coatGift(int variant, net.minecraft.util.RandomSource rnd) {
+        return switch (variant) {
+            case 5, 11 -> new ItemStack(Items.CHICKEN);
+            case 6 -> new ItemStack(rnd.nextBoolean() ? Items.DEAD_BUSH : Items.CACTUS);
+            case 7 -> new ItemStack(Items.SNOWBALL, 2 + rnd.nextInt(3));
+            case 8 -> new ItemStack(rnd.nextBoolean() ? Items.RABBIT : Items.RABBIT_HIDE);
+            case 9 -> new ItemStack(rnd.nextBoolean() ? Items.TROPICAL_FISH : Items.LILY_PAD);
+            case 10 -> new ItemStack(rnd.nextBoolean() ? Items.LILY_PAD : Items.SALMON);
+            default -> ItemStack.EMPTY;
+        };
+    }
+
     // ------------------------------------------------------------ lifecycle
 
     @SubscribeEvent
     public static void onEntityJoin(EntityJoinLevelEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Ocelot ocelot)) return;
 
         CompoundTag tag = ocelot.getPersistentData();
         if (!tag.contains(NBT_VARIANT)) {
-            // 60% vanilla, 10% each of white, grey, golden and black
-            int roll = Math.abs(ocelot.getUUID().hashCode() % 10);
-            tag.putInt(NBT_VARIANT, roll < 6 ? 0 : roll - 5);
+            tag.putInt(NBT_VARIANT, pickVariant(ocelot));
         }
         data(ocelot).novamterram$setVariant(tag.getInt(NBT_VARIANT));
         data(ocelot).novamterram$setCollar(isTamed(ocelot) ? collarColor(ocelot) : -1);
@@ -180,6 +268,7 @@ public class NTOcelotEvents {
             attack.addPermanentModifier(ATTACK_BOOST);
         }
 
+        applyTraits(ocelot, tag.getInt(NBT_VARIANT));
         NTOcelotGoals.install(ocelot);
     }
 
@@ -207,6 +296,7 @@ public class NTOcelotEvents {
 
     @SubscribeEvent
     public static void onBabySpawn(BabyEntitySpawnEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
         if (!(event.getChild() instanceof Ocelot baby)) return;
         if (!(event.getParentA() instanceof Ocelot first) || !(event.getParentB() instanceof Ocelot second)) return;
 
@@ -222,6 +312,7 @@ public class NTOcelotEvents {
     // LOWEST so nothing is announced if another handler cancels the death
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onOcelotDeath(LivingDeathEvent event) {
+        if (!net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get()) return;
         if (!(event.getEntity() instanceof Ocelot ocelot) || ocelot.level().isClientSide()) return;
 
         // Don't destroy whatever it was carrying
@@ -243,9 +334,13 @@ public class NTOcelotEvents {
 
     @SubscribeEvent
     public static void onOcelotTick(EntityTickEvent.Post event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof Ocelot ocelot) || ocelot.level().isClientSide()) return;
         int tick = ocelot.tickCount;
         if (tick % 10 != 0) return; // everything below runs on a multiple of 10
+
+        int coat = data(ocelot).novamterram$getVariant();
+        if ((coat == 7 || coat == 1) && tick % 20 == 0 && ocelot.getTicksFrozen() > 0) ocelot.setTicksFrozen(0);
 
         if (!isTamed(ocelot)) {
             if (tick % 200 == 0) hissAtHostiles(ocelot);
@@ -264,6 +359,10 @@ public class NTOcelotEvents {
             ocelot.getPersistentData().putBoolean(NBT_OWNER_FAR, far);
         }
         if (far) return;
+        // A snow leopard or white cat close by keeps its owner from freezing
+        if ((coat == 7 || coat == 1) && tick % 20 == 0 && owner.getTicksFrozen() > 0 && ocelot.distanceToSqr(owner) < 36.0D) {
+            owner.setTicksFrozen(0);
+        }
 
         boolean sitting = isSitting(ocelot);
         if (tick % 20 == 0 && !sitting) pickUpItem(ocelot);
@@ -276,6 +375,7 @@ public class NTOcelotEvents {
     /** A tamed ocelot nearby stops creepers from finishing their fuse. */
     @SubscribeEvent
     public static void onCreeperTick(EntityTickEvent.Post event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof Creeper creeper) || creeper.level().isClientSide()) return;
         // Flint and steel still works
         if (creeper.getSwellDir() <= 0 || creeper.isIgnited()) return;
@@ -417,6 +517,7 @@ public class NTOcelotEvents {
 
     @SubscribeEvent
     public static void onOcelotInteract(PlayerInteractEvent.EntityInteract event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
         if (!(event.getTarget() instanceof Ocelot ocelot)) return;
 
         Player player = event.getEntity();
@@ -545,6 +646,7 @@ public class NTOcelotEvents {
 
     @SubscribeEvent
     public static void onOcelotHurt(LivingIncomingDamageEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
         Entity source = event.getSource().getEntity();
 
         if (event.getEntity() instanceof Ocelot victim && !victim.level().isClientSide() && isTamed(victim)) {
@@ -579,6 +681,7 @@ public class NTOcelotEvents {
     /** Standing pets curl up while their owner sleeps. */
     @SubscribeEvent
     public static void onPlayerSleep(CanPlayerSleepEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
         Player player = event.getEntity();
         if (player.level().isClientSide() || event.getProblem() != null) return;
 
@@ -592,6 +695,7 @@ public class NTOcelotEvents {
 
     @SubscribeEvent
     public static void onPlayerWakeUp(PlayerWakeUpEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
         Player player = event.getEntity();
         Level level = player.level();
         if (level.isClientSide()) return;
@@ -622,6 +726,10 @@ public class NTOcelotEvents {
 
     private static ItemStack rollMorningGift(Ocelot cat) {
         var rnd = cat.getRandom();
+        if (rnd.nextFloat() < 0.25F) {
+            ItemStack local = coatGift(data(cat).novamterram$getVariant(), rnd);
+            if (!local.isEmpty()) return local;
+        }
         float roll = rnd.nextFloat();
         if (roll < 0.04F) return new ItemStack(Items.RABBIT_FOOT);
         if (roll < 0.10F) return new ItemStack(Items.TROPICAL_FISH);

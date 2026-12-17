@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "novamterram:placement_filter",
-      "group": "ores"
+      "group": "ores+lignite"
     },
     {
       "type": "minecraft:count",

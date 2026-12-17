@@ -688,5 +688,18 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(NTBiomeTags.HAS_TRAVERTINE).addOptional(NTBiomes.COASTAL_DUNES.location());
         this.tag(NTBiomeTags.HAS_GNEISS).addOptional(fjord).addOptional(melt);
         this.tag(NTBiomeTags.HAS_SLATE).addOptional(fjord).addOptional(melt).addOptional(bog).addOptional(NTBiomes.TIDAL_FLATS.location());
+
+        // ---- climate and tree-type tags that were missing, so other mods and vanilla logic can classify every biome ----
+        this.tag(Tags.Biomes.IS_TEMPERATE_OVERWORLD).addOptional(NTBiomes.PRAIRIE_SCRUB.location()).addOptional(NTBiomes.MATORRAL_HILLS.location());
+        this.tag(Tags.Biomes.IS_DRY_OVERWORLD).addOptional(NTBiomes.MATORRAL_HILLS.location()).addOptional(NTBiomes.PRAIRIE_SCRUB.location());
+        this.tag(Tags.Biomes.IS_JUNGLE_TREE).addOptional(karst).addOptional(monsoon);
+        this.tag(Tags.Biomes.IS_SAVANNA_TREE).addOptional(NTBiomes.MIOMBO_WOODLAND.location()).addOptional(NTBiomes.SAHEL.location());
+        this.tag(Tags.Biomes.IS_DECIDUOUS_TREE).addOptional(NTBiomes.MIOMBO_WOODLAND.location());
+        this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD).addOptional(NTBiomes.AUTUMNAL_TAIGA.location()).addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location())
+                .addOptional(NTBiomes.OZARK_FOREST.location()).addOptional(NTBiomes.BLUE_GROVE.location()).addOptional(NTBiomes.MORAINE_HILLS.location())
+                .addOptional(NTBiomes.PIEDMONT.location()).addOptional(NTBiomes.WILLOW_BOTTOMLAND.location()).addOptional(NTBiomes.ALDER_CARR.location())
+                .addOptional(fjord).addOptional(NTBiomes.MIOMBO_WOODLAND.location());
+        this.tag(Tags.Biomes.IS_SPARSE_VEGETATION_OVERWORLD).addOptional(NTBiomes.COASTAL_DUNES.location()).addOptional(NTBiomes.TIDAL_FLATS.location())
+                .addOptional(NTBiomes.AMBER_SANDS.location()).addOptional(NTBiomes.MYRTLE_FIELDS.location()).addOptional(NTBiomes.LARCH_MUSKEG.location());
     }
 }

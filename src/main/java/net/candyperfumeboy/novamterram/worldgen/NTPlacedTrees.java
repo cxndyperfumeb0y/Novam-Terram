@@ -35,7 +35,7 @@ public final class NTPlacedTrees {
     }
 
     /** Dry ground, with trees kept apart: same as onDryGround plus the spacing rule. */
-    private static List<PlacementModifier> spacedDryGround(PlacementModifier howOften) {
+    public static List<PlacementModifier> spacedDryGround(PlacementModifier howOften) {
         List<PlacementModifier> all = new ArrayList<>(onDryGround(howOften));
         all.add(all.size() - 1, spaced());   // before the biome filter
         return all;

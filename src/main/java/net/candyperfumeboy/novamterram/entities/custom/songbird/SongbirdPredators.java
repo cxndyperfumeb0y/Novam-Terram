@@ -18,6 +18,7 @@ public class SongbirdPredators {
 
     @SubscribeEvent
     public static void onPredatorJoin(EntityJoinLevelEvent event) {
+        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_SONGBIRD_PREDATION.get())) return;
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Mob mob)) return;
         if (!(mob instanceof Fox || mob instanceof Ocelot)) return;
         // The event runs on every load, so don't add the goal twice

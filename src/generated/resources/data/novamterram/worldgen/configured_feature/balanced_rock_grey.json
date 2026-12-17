@@ -1,0 +1,37 @@
+{
+  "type": "novamterram:balanced_rock",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:granite"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:andesite"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:stone"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:mossy_cobblestone"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "foundation": 6,
+    "max_height": 6,
+    "min_height": 3
+  }
+}

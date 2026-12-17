@@ -32,8 +32,6 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.OLIVE.get());
         basicItem(NTItems.SAFFRON_THREADS.get());
         basicItem(NTItems.SAFFRON_STEW.get());
-        NTItems.GOLEM_TRIM_TEMPLATES.values().forEach(t -> basicItem(t.get()));
-        platingModels();
         basicItem(NTItems.WHITE_PUMPKIN_SOUP.get());
         basicItem(NTItems.STRIPED_SQUASH_SOUP.get());
         basicItem(NTItems.ROASTED_SQUASH_SEEDS.get());
@@ -52,6 +50,15 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.SAGE_TEA.get());
 
         basicItem(NTItems.POMEGRANATE.get());
+        basicItem(NTItems.PINEAPPLE.get());
+        basicItem(NTItems.BANANA.get());
+        basicItem(NTItems.PAPAYA.get());
+        basicItem(NTItems.PASSION_FRUIT.get());
+        basicItem(NTItems.CHOCOLATE_BAR.get());
+        basicItem(NTItems.CHOCOLATE_BANANA.get());
+        basicItem(NTItems.TROPICAL_FRUIT_BOWL.get());
+        basicItem(NTItems.HOT_CHOCOLATE.get());
+        basicItem(NTItems.PINEAPPLE_JUICE.get());
         basicItem(NTItems.BLUEBERRY.get());
         basicItem(NTItems.HUCKLEBERRY.get());
         basicItem(NTItems.CRANBERRY.get());
@@ -113,6 +120,8 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.PEAT_TURF.get());
 
         simpleBlockItemModel(NTBlocks.OLIVE_LEAVES);
+        simpleBlockItemModel(NTBlocks.BANANA_LEAVES);
+        simpleBlockItemModel(NTBlocks.BANANA_STEM);
         podzolItem(NTBlocks.BLUE_PODZOL);
         podzolItem(NTBlocks.RED_PODZOL);
 
@@ -162,19 +171,6 @@ public class NTItemModelProvider extends ItemModelProvider {
                         .texture("layer1", modLoc("item/blank"))
                         .texture("layer2", trim);
             }
-        }
-    }
-
-    /** Golem plating: a plain icon, and one two-layer model per pattern (the overlay layer is tinted in GolemTrimClient). */
-    private void platingModels() {
-        var base = getBuilder("golem_plating").parent(new ModelFile.UncheckedModelFile("item/generated"))
-                .texture("layer0", modLoc("item/golem_plating"));
-        int i = 1;
-        for (String pattern : net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.PATTERNS) {
-            var variant = getBuilder("golem_plating_" + pattern).parent(new ModelFile.UncheckedModelFile("item/generated"))
-                    .texture("layer0", modLoc("item/golem_plating"))
-                    .texture("layer1", modLoc("item/golem_plating_overlay_" + pattern));
-            base.override().predicate(modLoc("golem_pattern"), 0.1F * i++).model(variant).end();
         }
     }
 }

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:bamboo_jungle",
+  "features": "novamterram:jungle_jacaranda_placed",
+  "step": "vegetal_decoration"
+}

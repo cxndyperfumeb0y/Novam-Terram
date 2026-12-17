@@ -1,0 +1,23 @@
+{
+  "feature": "novamterram:lone_menhir",
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "trees"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 45
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

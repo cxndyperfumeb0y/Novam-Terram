@@ -1,0 +1,31 @@
+{
+  "type": "novamterram:balanced_rock",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:sandstone"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "minecraft:smooth_sandstone"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:cut_sandstone"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "foundation": 6,
+    "max_height": 7,
+    "min_height": 4
+  }
+}

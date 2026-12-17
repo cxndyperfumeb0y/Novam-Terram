@@ -1,0 +1,37 @@
+{
+  "type": "novamterram:standing_stones",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:stone"
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "minecraft:andesite"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:mossy_cobblestone"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:granite"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "foundation": 3,
+    "max_height": 8,
+    "min_height": 4
+  }
+}

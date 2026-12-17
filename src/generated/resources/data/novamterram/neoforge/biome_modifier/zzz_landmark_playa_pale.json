@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:desert",
+    "minecraft:savanna",
+    "novamterram:sahel",
+    "novamterram:amber_sands",
+    "novamterram:prairie_scrub"
+  ],
+  "features": "novamterram:playa_pale_placed",
+  "step": "local_modifications"
+}

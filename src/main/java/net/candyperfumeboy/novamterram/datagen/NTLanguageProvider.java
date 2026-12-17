@@ -83,23 +83,12 @@ public class NTLanguageProvider extends LanguageProvider {
         addItem(NTItems.SAGE_TEA, "Sage Tea");
 
         addBlock(NTBlocks.OLIVE_HANGING, "Hanging Olives");
+        addBlock(NTBlocks.BANANA_HANGING, "Hanging Bananas");
     }
 
     private void addText() {
         // Creative tab
-        add("creativetab.novam_terram_tab", "Novam Terram: Nature");
-        add("creativetab.novam_terram_geology_tab", "Novam Terram: Geology");
-        add("item.novamterram.smithing_template.golem_trim.applies_to", "Golem Plating");
-        add("item.novamterram.smithing_template.golem_trim.ingredients", "Ingots & Crystals");
-        add("item.novamterram.smithing_template.golem_trim.base_slot_description", "Add golem plating");
-        add("item.novamterram.smithing_template.golem_trim.additions_slot_description", "Add an ingot or crystal");
-        add("item.novamterram.golem_plating.trim", "Golem Trim:");
-        for (String pattern : net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.PATTERNS) {
-            add("trim_pattern.novamterram." + pattern, toTitle(pattern) + " Golem Trim");
-        }
-        for (String material : net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.materialNames()) {
-            add("trim_material.novamterram.golem." + material, toTitle(material) + " Material");
-        }
+        add("creativetab.novam_terram_tab", "Novam Terram");
 
         addConfigText();
 
@@ -124,6 +113,19 @@ public class NTLanguageProvider extends LanguageProvider {
         }
 
         // Ocelot
+        // Coat names: shown instead of "Cat" and "Ocelot" (see CatMixin and OcelotMixin)
+        String[] ocelotCoats = {"", "White Ocelot", "Grey Ocelot", "Golden Ocelot", "Black Ocelot", "Serval", "Sand Cat", "Snow Leopard",
+                "Bobcat", "Jaguar", "Jaguarundi", "Caracal"};
+        for (int i = 1; i < ocelotCoats.length; i++) add("ocelot_coat.novamterram." + i, ocelotCoats[i]);
+        add("cat_coat.novamterram.saleem", "Saleem");
+        add("cat_coat.novamterram.goji", "Goji");
+        add("cat_coat.novamterram.pickles", "Pickles");
+        add("cat_coat.novamterram.bulleit", "Bulleit");
+        for (String coat : NTEntities.MORE_CAT_COATS) {
+            StringBuilder name = new StringBuilder();
+            for (String word : coat.split("_")) name.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1)).append(' ');
+            add("cat_coat.novamterram." + coat, name.toString() + "Cat");
+        }
         add("entity.novamterram.ocelot.tame_success", "This ocelot trusts you completely.");
         add("entity.novamterram.ocelot.trust_gained", "This ocelot seems wary of your presence...");
         add("entity.novamterram.ocelot.play", "The ocelot is ready to play!");
@@ -182,6 +184,9 @@ public class NTLanguageProvider extends LanguageProvider {
         sections.put("region", "Biome Frequency");
         sections.put("features", "Features");
         sections.put("terrain", "Terrain and Rocks");
+        sections.put("mobs", "Mobs");
+        sections.put("rocks", "Rocks");
+        sections.put("ores", "Ores");
         sections.forEach((section, title) -> {
             add(prefix + section, title);
             add(prefix + section + ".title", title);

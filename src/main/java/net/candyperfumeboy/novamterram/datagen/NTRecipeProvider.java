@@ -65,6 +65,19 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .save(recipeOutput);
 
         // HERBAL TEAS
+        // CACAO AND TROPICAL FRUIT
+        teaRecipe(recipeOutput, NTItems.HOT_CHOCOLATE.get(), Items.COCOA_BEANS, 2, "hot_chocolate");
+        teaRecipe(recipeOutput, NTItems.PINEAPPLE_JUICE.get(), NTItems.PINEAPPLE.get(), 2, "pineapple_juice");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.CHOCOLATE_BAR.get(), 3)
+                .requires(Items.COCOA_BEANS, 3).requires(Items.SUGAR).requires(Items.MILK_BUCKET)
+                .unlockedBy("has_cocoa_beans", has(Items.COCOA_BEANS)).save(recipeOutput);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.CHOCOLATE_BANANA.get())
+                .requires(NTItems.BANANA.get()).requires(NTItems.CHOCOLATE_BAR.get())
+                .unlockedBy("has_banana", has(NTItems.BANANA.get())).save(recipeOutput);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.TROPICAL_FRUIT_BOWL.get())
+                .requires(Items.BOWL).requires(NTItems.PINEAPPLE.get()).requires(NTItems.BANANA.get())
+                .requires(NTItems.PAPAYA.get()).requires(NTItems.PASSION_FRUIT.get())
+                .unlockedBy("has_pineapple", has(NTItems.PINEAPPLE.get())).save(recipeOutput);
         teaRecipe(recipeOutput, NTItems.MYRTLE_TEA.get(), NTItems.MYRTLE_BERRY.get(), 2, "myrtle");
         teaRecipe(recipeOutput, NTItems.LAVENDER_TEA.get(), NTBlocks.LAVENDER.get(), 2, "lavender");
         teaRecipe(recipeOutput, NTItems.HEATHER_TEA.get(), NTBlocks.HEATHER.get(), 2, "heather");
@@ -174,19 +187,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .define('N', Items.IRON_NUGGET).define('G', Items.GOLD_NUGGET)
                 .unlockedBy("has_gold_nugget", has(Items.GOLD_NUGGET))
                 .save(recipeOutput);
-        // golem plating: eight iron ingots. Trimming it is a smithing recipe (data/novamterram/recipe/golem_trim_smithing.json).
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, NTItems.GOLEM_PLATING.get())
-                .pattern("III").pattern("I I").pattern("III")
-                .define('I', Items.IRON_INGOT)
-                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
-                .save(recipeOutput);
-        // a golem trim template copies itself: seven diamonds, an iron block and the template, as in vanilla
-        NTItems.GOLEM_TRIM_TEMPLATES.forEach((pattern, template) ->
-                ShapedRecipeBuilder.shaped(RecipeCategory.MISC, template.get(), 2)
-                        .pattern("DTD").pattern("DID").pattern("DDD")
-                        .define('D', Items.DIAMOND).define('T', template.get()).define('I', Items.IRON_BLOCK)
-                        .unlockedBy("has_golem_trim_template_" + pattern, has(template.get()))
-                        .save(recipeOutput, NovamTerram.MOD_ID + ":golem_trim_template_" + pattern + "_duplication"));
         // jack-o'-lanterns: a carved gourd over a torch, as in vanilla
         for (var pair : java.util.List.of(
                 java.util.Map.entry(NTBlocks.CARVED_WHITE_PUMPKIN, NTBlocks.WHITE_JACK_O_LANTERN),

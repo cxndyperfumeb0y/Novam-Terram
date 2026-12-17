@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "novamterram:prairie_scrub",
+    "novamterram:matorral_hills"
+  ],
+  "spawners": {
+    "type": "minecraft:horse",
+    "maxCount": 5,
+    "minCount": 2,
+    "weight": 6
+  }
+}

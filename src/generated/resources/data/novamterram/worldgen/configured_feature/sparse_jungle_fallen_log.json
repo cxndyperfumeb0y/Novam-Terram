@@ -1,0 +1,11 @@
+{
+  "type": "novamterram:dry_fallen_log",
+  "config": {
+    "state": {
+      "Name": "minecraft:jungle_log",
+      "Properties": {
+        "axis": "y"
+      }
+    }
+  }
+}

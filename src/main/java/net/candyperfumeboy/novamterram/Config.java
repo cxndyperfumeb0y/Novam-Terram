@@ -127,14 +127,12 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_ORES = toggle("features.enable_ores",
             "Should our ores and gems generate underground?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_GOLEM_TRIMS = toggle("features.enable_golem_trims",
-            "Can iron golems be trimmed with golem plating (and can the plating be made at a smithing table)?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_GOURD_GOLEMS = toggle("features.enable_gourd_golems",
             "Do carved white pumpkins, striped squashes and their jack-o'-lanterns bring snow golems to life?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_DISPENSER_SHEARS = toggle("features.enable_dispenser_shears",
-            "Can dispensers with shears carve our gourds and take trims and gourd heads off golems?", true);
+            "Can dispensers with shears carve our gourds and take gourd heads off snow golems?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_GOLEM_AND_GOURD_TRADES = toggle("features.enable_golem_and_gourd_trades",
-            "Do villagers and the wandering trader trade gourds, golem plating and golem trim templates?", true);
+            "Do villagers and the wandering trader trade gourds and what is made of them?", true);
 
     // --- TERRAIN SETTINGS ---
 
@@ -144,8 +142,84 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_VANILLA_BIOME_ROCKS = toggle("terrain.enable_vanilla_biome_rocks",
             "Should some vanilla biomes (plains, taiga, jungle, peaks and others) also get our rocks below the surface? This is read when the game starts, so restart after changing it.", true);
 
-    /** True if the named group of features is switched on. Used by the NTPlacementFilter (config mode). */
+    // --- MOBS: natural spawning of each new mob. Spawn eggs and commands still work. ---
+    public static final ModConfigSpec.BooleanValue ENABLE_SILVER_FOX = toggle("mobs.enable_silver_fox", "Should silver foxes spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_DESERT_FOX = toggle("mobs.enable_desert_fox", "Should desert foxes spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_HYENA = toggle("mobs.enable_hyena", "Should hyenas spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_FAUN = toggle("mobs.enable_faun", "Should fauns (the shy forest deer) spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_SONGBIRD = toggle("mobs.enable_songbird", "Should songbirds spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_SPECTACLED_BEAR = toggle("mobs.enable_spectacled_bear", "Should spectacled bears spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_SUN_BEAR = toggle("mobs.enable_sun_bear", "Should sun bears spawn naturally in the jungles?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_BROWN_BEAR = toggle("mobs.enable_brown_bear", "Should brown bears spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_SEAL = toggle("mobs.enable_seal", "Should seals spawn naturally?", true);
+
+    // --- MOB BEHAVIOURS: what Novam Terram adds to the vanilla animals. Each one can be switched off on its own. ---
+    public static final ModConfigSpec.BooleanValue ENABLE_GOAT_BEHAVIOURS = toggle("mobs.enable_goat_behaviours", "Should goats have herd behaviour, the goat bell, feeding, charging and their feud with spectacled bears?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_CAMEL_BEHAVIOURS = toggle("mobs.enable_camel_behaviours", "Should camels herd behind a leader, bolt together when one is hit, rest in the midday heat and drop leather?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_WILD_CAMELS = toggle("mobs.enable_wild_camels", "Do camels spawn naturally in deserts, badlands and the dry biomes of this mod? (Village camels are not affected.)", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_CAMEL_GEAR = toggle("mobs.enable_camel_gear", "Can a saddled camel wear horse armour (right click it with leather, iron, gold or diamond horse armour; sneak with an empty hand to take it off)?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_EQUINE_BEHAVIOURS = toggle("mobs.enable_equine_behaviours", "Should wild horses, donkeys and mules herd behind a leader, bolt together when one is hurt, and should natural horses get biome coats?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_ANIMAL_ROUTINES = toggle("mobs.enable_animal_routines", "Should wild cows, sheep, goats, pigs, horses and camels have a daily routine: sheltering from rain, drinking at water at dusk, and goats climbing high rock at dawn?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_LLAMA_BEHAVIOURS = toggle("mobs.enable_llama_behaviours", "Should llamas have biome coats, herd defence, spitting and forage behaviour?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_RABBIT_BEHAVIOURS = toggle("mobs.enable_rabbit_behaviours", "Should rabbits dig and use burrows?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_WILD_CATS = toggle("mobs.enable_wild_cats", "Do wild cats (ocelots in the coats of servals, sand cats, snow leopards, bobcats, jaguars, jaguarundis and caracals) also live outside the jungle: in savannas, deserts, badlands, cold lands, mountains, forests and wetlands?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_PARROT_BEHAVIOURS = toggle("mobs.enable_parrot_behaviours", "Should parrots have the extra shoulder and feeding behaviour?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_OCELOT_BEHAVIOURS = toggle("mobs.enable_ocelot_behaviours", "Should ocelots have the extra taming, trust and household behaviour?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_PANDA_BEHAVIOURS = toggle("mobs.enable_panda_behaviours", "Should pandas have the extra behaviour?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_POLAR_BEAR_BEHAVIOURS = toggle("mobs.enable_polar_bear_behaviours", "Should polar bears have the extra behaviour (cubs, feeding, fishing)?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_HORSE_TRAMPLING = toggle("mobs.enable_horse_trampling", "Should horses trample the things in front of them?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_MOB_COATS = toggle("mobs.enable_mob_coats", "Should turtles, wolves and wild sheep get biome coats?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_FOX_BEHAVIOURS = toggle("mobs.enable_fox_behaviours", "Should foxes (vanilla and ours) have the sit, follow and trust behaviour?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_SONGBIRD_PREDATION = toggle("mobs.enable_songbird_predation", "Should wild foxes and ocelots hunt songbirds?", true);
+
+    // --- ROCKS: each of our stones. Switching one off stops it forming in the ground, in boulders and rock bodies, and its ores
+    // (the blocks and recipes stay in the game). Read when the game starts and when the world's data is generated: restart, then make a NEW world. ---
+    public static final java.util.List<String> ROCK_NAMES = java.util.List.of("marble", "limestone", "slate", "serpentinite", "rhyolite",
+            "gneiss", "travertine", "chalk", "shale", "soapstone");
+    private static final java.util.Map<String, ModConfigSpec.BooleanValue> ROCKS = new java.util.LinkedHashMap<>();
+    static {
+        for (String rock : ROCK_NAMES) {
+            ROCKS.put(rock, toggle("rocks.enable_" + rock, "Should " + rock + " generate in the world?", true));
+        }
+    }
+
+    /** True if the named rock may generate. */
+    public static boolean rockEnabled(String name) {
+        ModConfigSpec.BooleanValue value = ROCKS.get(name);
+        return value == null || value.get();
+    }
+
+    // --- ORES: each gem's ores, and lignite. ---
+    public static final java.util.List<String> GEM_NAMES = java.util.List.of("opal", "iolite", "kyanite", "jadeite", "rhodochrosite",
+            "peridot", "garnet", "tourmaline", "moonstone", "turquoise", "fluorite");
+    private static final java.util.Map<String, ModConfigSpec.BooleanValue> GEMS = new java.util.LinkedHashMap<>();
+    static {
+        for (String gem : GEM_NAMES) {
+            GEMS.put(gem, toggle("ores.enable_" + gem, "Should " + gem + " ore generate in the world?", true));
+        }
+    }
+    public static final ModConfigSpec.BooleanValue ENABLE_LIGNITE = toggle("ores.enable_lignite", "Should lignite ore generate (in the Overworld, the Nether and the End)?", true);
+
+    /** True if the named gem's ores may generate. */
+    public static boolean gemEnabled(String name) {
+        ModConfigSpec.BooleanValue value = GEMS.get(name);
+        return value == null || value.get();
+    }
+
+    /**
+     * True if the named group of features is switched on. A group can be several names joined with "+", such as
+     * "landforms+rock_marble" or "ores+gem_opal": every one of them must be on. Used by the NTPlacementFilter (config mode).
+     */
     public static boolean featureEnabled(String group) {
+        if (group.indexOf('+') >= 0) {
+            for (String part : group.split("\\+")) {
+                if (!featureEnabled(part)) return false;
+            }
+            return true;
+        }
+        if (group.startsWith("rock_")) return rockEnabled(group.substring(5));
+        if (group.startsWith("gem_")) return gemEnabled(group.substring(4));
+        if (group.equals("lignite")) return ENABLE_LIGNITE.get();
         return switch (group) {
             case "trees" -> ENABLE_CUSTOM_TREES.get();
             case "plants" -> ENABLE_CUSTOM_PLANTS.get();

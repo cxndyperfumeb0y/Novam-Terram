@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands",
+    "novamterram:joshua_tree_mesa"
+  ],
+  "features": "novamterram:balanced_rock_red_placed",
+  "step": "local_modifications"
+}

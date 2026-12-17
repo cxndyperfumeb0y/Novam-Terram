@@ -519,6 +519,9 @@ public class NTPlacedFeatures {
         NTPlacedTerrain.bootstrap(context);
         NTGeologyWorldgen.placed(context);
         NTTransitional.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.TaigaRevamp.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.GloomRevamp.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.NewBiomeFeatures.placed(context);
@@ -538,7 +541,40 @@ public class NTPlacedFeatures {
         gateSource = group;
     }
 
+    private static final String[] ROCK_NAMES = {"marble", "limestone", "slate", "serpentinite", "rhyolite", "gneiss", "travertine", "chalk", "shale", "soapstone"};
+    private static final String[] GEM_NAMES = {"opal", "iolite", "kyanite", "jadeite", "rhodochrosite", "peridot", "garnet", "tourmaline", "moonstone", "turquoise", "fluorite"};
+
     private static String groupFor(ResourceKey<PlacedFeature> key) {
+        String name = key.location().getPath();
+        String base = baseGroup(key);
+        StringBuilder group = new StringBuilder(base);
+        // Per-rock and per-gem switches (see Config): a feature that only exists because of one rock or gem is tied to its switch
+        for (String rock : ROCK_NAMES) {
+            if (name.startsWith(rock + "_rock") || name.startsWith(rock + "_boulder") || name.startsWith(rock + "_dike")
+                    || name.startsWith(rock + "_cave") || name.startsWith(rock + "_terraces")) {
+                group.append("+rock_").append(rock);
+            }
+        }
+        if (name.startsWith("contact_marble") || name.startsWith("calcite_boulder")) group.append("+rock_marble");
+        if (name.startsWith("travertine_terraces")) group.append("+rock_travertine");
+        if (name.startsWith("karst_arch") || name.startsWith("karst_pinnacle")) group.append("+rock_limestone");
+        if (name.startsWith("fjord_stack")) group.append("+rock_gneiss");
+        if (name.endsWith("_ore_placed")) {
+            for (String gem : GEM_NAMES) {
+                if (name.startsWith(gem + "_")) {
+                    group.append("+gem_").append(gem);
+                    // the ore forms inside a rock: no rock, no ore
+                    for (String rock : ROCK_NAMES) {
+                        if (name.startsWith(gem + "_" + rock + "_ore")) group.append("+rock_").append(rock);
+                    }
+                }
+            }
+            if (name.contains("lignite")) group.append("+lignite");
+        }
+        return group.toString();
+    }
+
+    private static String baseGroup(ResourceKey<PlacedFeature> key) {
         if ("trees".equals(gateSource) || "plants".equals(gateSource)) {
             return gateSource;
         }

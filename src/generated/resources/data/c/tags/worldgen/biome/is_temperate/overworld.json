@@ -51,6 +51,14 @@
     {
       "id": "novamterram:cranberry_bog",
       "required": false
+    },
+    {
+      "id": "novamterram:prairie_scrub",
+      "required": false
+    },
+    {
+      "id": "novamterram:matorral_hills",
+      "required": false
     }
   ]
 }

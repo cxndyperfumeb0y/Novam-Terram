@@ -1,6 +1,5 @@
 package net.candyperfumeboy.novamterram.client;
 
-import net.candyperfumeboy.novamterram.golemtrim.GolemTrim;
 import net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims;
 
 import com.mojang.blaze3d.vertex.PoseStack;

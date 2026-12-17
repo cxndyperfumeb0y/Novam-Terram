@@ -42,6 +42,15 @@
     "novamterram:balsa_sapling": {
       "chance": 0.3
     },
+    "novamterram:banana": {
+      "chance": 0.5
+    },
+    "novamterram:banana_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:banana_plant": {
+      "chance": 0.5
+    },
     "novamterram:baobab_leaves": {
       "chance": 0.3
     },
@@ -98,6 +107,9 @@
     },
     "novamterram:chanterelle": {
       "chance": 0.65
+    },
+    "novamterram:chocolate_bar": {
+      "chance": 0.85
     },
     "novamterram:coltsfoot": {
       "chance": 0.65
@@ -258,8 +270,20 @@
     "novamterram:pampas_grass": {
       "chance": 0.5
     },
+    "novamterram:papaya": {
+      "chance": 0.5
+    },
+    "novamterram:papaya_plant": {
+      "chance": 0.5
+    },
     "novamterram:pasqueflower": {
       "chance": 0.65
+    },
+    "novamterram:passion_fruit": {
+      "chance": 0.5
+    },
+    "novamterram:passion_fruit_vine": {
+      "chance": 0.5
     },
     "novamterram:paulownia_leaf_carpet": {
       "chance": 0.3
@@ -269,6 +293,12 @@
     },
     "novamterram:paulownia_sapling": {
       "chance": 0.3
+    },
+    "novamterram:pineapple": {
+      "chance": 0.5
+    },
+    "novamterram:pineapple_plant": {
+      "chance": 0.5
     },
     "novamterram:pistachio": {
       "chance": 0.3

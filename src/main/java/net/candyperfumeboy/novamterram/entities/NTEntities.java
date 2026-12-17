@@ -61,6 +61,10 @@ public class NTEntities {
             creature("spectacled_bear", SpectacledBearEntity::new, builder -> builder
                     .sized(1.4F, 1.4F).clientTrackingRange(10));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.bears.SunBearEntity>> SUN_BEAR =
+            creature("sun_bear", net.candyperfumeboy.novamterram.entities.custom.bears.SunBearEntity::new, builder -> builder
+                    .sized(1.0F, 0.95F).clientTrackingRange(10));
+
     public static final DeferredHolder<EntityType<?>, EntityType<BrownBearEntity>> BROWN_BEAR =
             creature("brown_bear", BrownBearEntity::new, builder -> builder
                     .sized(1.5F, 1.5F).clientTrackingRange(10));
@@ -78,6 +82,34 @@ public class NTEntities {
             CAT_VARIANTS.register("pickles", () -> new CatVariant(ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/cat/pickles.png")));
     public static final DeferredHolder<CatVariant, CatVariant> BULLEIT =
             CAT_VARIANTS.register("bulleit", () -> new CatVariant(ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/cat/bulleit.png")));
+
+    /** More coats (update 51): silver, grey, cream and cinnamon tabbies, bicolours, pointed cats, tuxedos and more. Texture file cat_<name>.png. */
+    public static final java.util.List<String> MORE_CAT_COATS = java.util.List.of(
+            "bicolor_black",
+            "bicolor_grey",
+            "blue_point",
+            "charcoal",
+            "chestnut",
+            "chocolate_persian",
+            "chocolate_point",
+            "cinnamon_tabby",
+            "cream",
+            "cream_tabby",
+            "dilute_calico",
+            "flame_point",
+            "ginger_tuxedo",
+            "grey_tabby",
+            "grey_tuxedo",
+            "lilac",
+            "lilac_point",
+            "silver_tabby",
+            "smoke",
+            "tortie_white");
+    static {
+        for (String coat : MORE_CAT_COATS) {
+            CAT_VARIANTS.register(coat, () -> new CatVariant(ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/cat/cat_" + coat + ".png")));
+        }
+    }
 
     private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> creature(
             String name, EntityType.EntityFactory<T> factory, UnaryOperator<EntityType.Builder<T>> settings) {

@@ -6,6 +6,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
@@ -15,6 +16,10 @@ import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.animal.Ocelot;
+import net.minecraft.world.entity.animal.Rabbit;
+import net.minecraft.world.entity.animal.Wolf;
+import net.candyperfumeboy.novamterram.util.IOcelotMixin;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LevelReader;
@@ -49,6 +54,7 @@ final class NTOcelotGoals {
     static void install(Ocelot ocelot) {
         ocelot.goalSelector.removeAllGoals(goal -> goal instanceof NTGoal);
         ocelot.targetSelector.removeAllGoals(goal -> goal instanceof NTGoal);
+        pose(ocelot, 0);
 
         if (NTOcelotEvents.isTamed(ocelot)) {
             // Drops vanilla's chicken and baby turtle hunting
@@ -64,6 +70,179 @@ final class NTOcelotGoals {
             ocelot.goalSelector.addGoal(3, new FishTemptGoal(ocelot));
             ocelot.targetSelector.addGoal(2, new HuntFishGoal(ocelot));
             ocelot.targetSelector.addGoal(3, new HuntCreeperGoal(ocelot));
+            // The wild life of a cat: rabbits at dusk, keeping clear of wolves, a nap in the shade at midday
+            ocelot.targetSelector.addGoal(4, new HuntRabbitGoal(ocelot, hunter(variantOf(ocelot)) ? 10 : 60));
+            ocelot.goalSelector.addGoal(3, new AvoidWolfGoal(ocelot));
+            ocelot.goalSelector.addGoal(7, new RestGoal(ocelot));
+        }
+        ocelot.goalSelector.addGoal(8, new GroomGoal(ocelot));
+    }
+
+    private static int variantOf(Ocelot ocelot) {
+        return ((IOcelotMixin) ocelot).novamterram$getVariant();
+    }
+
+    private static void pose(Ocelot ocelot, int pose) {
+        ((IOcelotMixin) ocelot).novamterram$setPose(pose);
+    }
+
+    /** Serval, bobcat, caracal and the jaguarundi go after rabbits far more readily than other coats. */
+    private static boolean hunter(int variant) {
+        return variant == 5 || variant == 8 || variant == 10 || variant == 11;
+    }
+
+    // ---------------------------------------------------------------- wild life
+
+    private static final class HuntRabbitGoal extends NearestAttackableTargetGoal<Rabbit> implements NTGoal {
+        HuntRabbitGoal(Ocelot ocelot, int interval) {
+            super(ocelot, Rabbit.class, interval, true, false, null);
+        }
+
+        @Override
+        public boolean canUse() {
+            return !this.mob.isBaby() && super.canUse();
+        }
+    }
+
+    /** Wild cats keep out of a wild wolf's way. Bobcats and jaguars are bold enough to stand their ground. */
+    private static final class AvoidWolfGoal extends AvoidEntityGoal<Wolf> implements NTGoal {
+        private final Ocelot ocelot;
+
+        AvoidWolfGoal(Ocelot ocelot) {
+            super(ocelot, Wolf.class, 8.0F, 0.8D, 1.33D, other -> other instanceof Wolf wolf && !wolf.isTame());
+            this.ocelot = ocelot;
+        }
+
+        @Override
+        public boolean canUse() {
+            int variant = variantOf(ocelot);
+            return variant != 8 && variant != 9 && super.canUse();
+        }
+    }
+
+    /** Where there is shade: leaves or a roof overhead. */
+    private static boolean shaded(Ocelot ocelot, BlockPos pos) {
+        if (!ocelot.level().hasChunkAt(pos)) return false;
+        int roof = ocelot.level().getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
+        int ground = ocelot.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
+        return roof > ground + 1;
+    }
+
+    /** Naps in the shade when the sun is high (sand cats nap through the whole day and hunt at night). */
+    private static final class RestGoal extends Goal implements NTGoal {
+        private final Ocelot ocelot;
+        private BlockPos spot;
+        private boolean resting;
+        private int restTicks;
+        private int travelTicks;
+
+        RestGoal(Ocelot ocelot) {
+            this.ocelot = ocelot;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        private boolean restHour() {
+            long time = ocelot.level().getDayTime() % 24000L;
+            return variantOf(ocelot) == 6 ? time >= 1000L && time < 12000L : time >= 4500L && time < 9500L;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (ocelot.getRandom().nextInt(200) != 0 || !restHour() || ocelot.getTarget() != null
+                    || !ocelot.onGround() || ocelot.isInWater() || ocelot.hurtTime > 0) return false;
+            BlockPos here = ocelot.blockPosition();
+            if (shaded(ocelot, here)) {
+                spot = here;
+                return true;
+            }
+            for (int i = 0; i < 10; i++) {
+                int x = here.getX() + ocelot.getRandom().nextInt(17) - 8;
+                int z = here.getZ() + ocelot.getRandom().nextInt(17) - 8;
+                BlockPos probe = new BlockPos(x, here.getY(), z);
+                if (!ocelot.level().hasChunkAt(probe)) continue;
+                int ground = ocelot.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                BlockPos stand = new BlockPos(x, ground, z);
+                if (Math.abs(ground - here.getY()) <= 3 && shaded(ocelot, stand)) {
+                    spot = stand;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            if (ocelot.getTarget() != null || ocelot.hurtTime > 0 || ocelot.isInWater()) return false;
+            if (resting && ocelot.level().getNearestPlayer(ocelot, 4.0D) != null) return false;   // someone walked up
+            return resting ? restTicks > 0 : travelTicks < 200;
+        }
+
+        @Override
+        public void start() {
+            resting = false;
+            travelTicks = 0;
+            restTicks = 500 + ocelot.getRandom().nextInt(500);
+            ocelot.getNavigation().moveTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D, 0.7D);
+        }
+
+        @Override
+        public void tick() {
+            if (!resting) {
+                travelTicks++;
+                if (ocelot.getNavigation().isDone() || ocelot.distanceToSqr(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D) < 2.5D) {
+                    resting = true;
+                    ocelot.getNavigation().stop();
+                    pose(ocelot, 2);
+                }
+            } else {
+                restTicks--;
+            }
+        }
+
+        @Override
+        public void stop() {
+            resting = false;
+            pose(ocelot, 0);
+            ocelot.getNavigation().stop();
+        }
+    }
+
+    /** Now and then a cat sits down and washes: head nodding, one paw raised. */
+    private static final class GroomGoal extends Goal implements NTGoal {
+        private final Ocelot ocelot;
+        private int ticks;
+
+        GroomGoal(Ocelot ocelot) {
+            this.ocelot = ocelot;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            return ocelot.getRandom().nextInt(500) == 0 && ocelot.getNavigation().isDone() && ocelot.onGround()
+                    && ocelot.getTarget() == null && !NTOcelotEvents.isSitting(ocelot) && !ocelot.isInWater();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return ticks < 100 && ocelot.getTarget() == null && ocelot.hurtTime == 0 && !NTOcelotEvents.isSitting(ocelot);
+        }
+
+        @Override
+        public void start() {
+            ticks = 0;
+            ocelot.getNavigation().stop();
+            pose(ocelot, 1);
+        }
+
+        @Override
+        public void tick() {
+            ticks++;
+        }
+
+        @Override
+        public void stop() {
+            pose(ocelot, 0);
         }
     }
 

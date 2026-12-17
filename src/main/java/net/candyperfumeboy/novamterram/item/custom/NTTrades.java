@@ -79,12 +79,6 @@ public class NTTrades {
                     new ItemStack(pick(cutGems(), random), 2), new ItemStack(Items.EMERALD, 3), 12, 15, 0.05F).getOffer(entity, random));
             trades.get(4).add((entity, random) -> new BasicItemListing(
                     8, new ItemStack(pick(cutGems(), random)), 6, 20, 0.05F).getOffer(entity, random));
-        } else if (event.getType() == VillagerProfession.ARMORER && net.candyperfumeboy.novamterram.Config.ENABLE_GOLEM_AND_GOURD_TRADES.get()) {
-            var trades = event.getTrades();
-            // golem plating at journeyman, and a golem trim template (a random pattern) at expert
-            trades.get(3).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.GOLEM_PLATING.get()), 8, 1, 8, 10, 0.05F));
-            trades.get(4).add((entity, random) -> new BasicItemListing(new ItemStack(Items.EMERALD, 16), new ItemStack(Items.DIAMOND),
-                    new ItemStack(randomTemplate(random)), 2, 20, 0.05F).getOffer(entity, random));
         } else if (event.getType() == VillagerProfession.SHEPHERD) {
             event.getTrades().get(2).add(new VillagerTrades.EmeraldForItems(NTBlocks.HEATHER.get(), 12, 12, 5));
             event.getTrades().get(3).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.GOAT_BELL.get()), 5, 1, 6, 10, 0.05F));
@@ -124,19 +118,11 @@ public class NTTrades {
         }
     }
 
-    private static Item randomTemplate(RandomSource random) {
-        List<Item> templates = new ArrayList<>();
-        NTItems.GOLEM_TRIM_TEMPLATES.values().forEach(t -> templates.add(t.get()));
-        return pick(templates, random);
-    }
-
     @SubscribeEvent
     public static void onWandererTrades(WandererTradesEvent event) {
         if (net.candyperfumeboy.novamterram.Config.ENABLE_GOLEM_AND_GOURD_TRADES.get()) {
             event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.WHITE_PUMPKIN.get()), 2, 1, 8, 1, 0.05F));
             event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.STRIPED_SQUASH.get()), 2, 1, 8, 1, 0.05F));
-            event.getRareTrades().add((entity, random) -> new BasicItemListing(
-                    12, new ItemStack(randomTemplate(random)), 2, 1, 0.05F).getOffer(entity, random));
         }
         // from the newest biomes
         event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.CRANBERRY.get(), 4), 1, 4, 12, 1, 0.05F));

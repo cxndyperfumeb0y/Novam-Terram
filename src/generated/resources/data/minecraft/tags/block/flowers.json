@@ -1,6 +1,10 @@
 {
   "values": [
     "novamterram:pomegranate_shrub",
+    "novamterram:pineapple_plant",
+    "novamterram:banana_plant",
+    "novamterram:papaya_plant",
+    "novamterram:passion_fruit_vine",
     "novamterram:blueberry_bush",
     "novamterram:cranberry_bush",
     "novamterram:huckleberry_bush",
@@ -12,6 +16,9 @@
     "novamterram:rhododendron_leaves",
     "novamterram:white_myrtle_leaves",
     "novamterram:red_myrtle_leaves",
-    "novamterram:purple_myrtle_leaves"
+    "novamterram:purple_myrtle_leaves",
+    "novamterram:aster_petals",
+    "novamterram:heather_petals",
+    "novamterram:lavender_petals"
   ]
 }

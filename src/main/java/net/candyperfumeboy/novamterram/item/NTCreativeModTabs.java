@@ -21,32 +21,26 @@ public class NTCreativeModTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, NovamTerram.MOD_ID);
 
-    /** Geology: gems, ores, every rock family, the sands and sandstones and the soils. */
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> NOVAM_TERRAM_GEOLOGY_TAB =
-            CREATIVE_MODE_TABS.register("novam_terram_geology_tab", () -> CreativeModeTab.builder()
-                    .title(Component.translatable("creativetab.novam_terram_geology_tab"))
-                    .icon(() -> new ItemStack(NTBlocks.GEMS.get(0).cut.get()))
-                    .displayItems((parameters, tabOutput) -> geology(tabOutput))
-                    .build());
-
-    /** The natural world: trees, wood, leaves, plants, foods, mob drops and spawn eggs (and anything not yet sorted). */
+    /**
+     * The one Novam Terram tab, in this order: geology (gems, ores, rocks, sands, soils), wood, leaves and saplings,
+     * flora, foods and drinks, forage and drops, then spawn eggs. Anything not listed lands at the very end on its own.
+     */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> NOVAM_TERRAM_TAB =
             CREATIVE_MODE_TABS.register("novam_terram_tab", () -> CreativeModeTab.builder()
                     .title(Component.translatable("creativetab.novam_terram_tab"))
-                    .icon(() -> new ItemStack(NTItems.OLIVE.get()))
-                    .withTabsBefore(NOVAM_TERRAM_GEOLOGY_TAB.getKey())
+                    .icon(() -> new ItemStack(NTBlocks.GEMS.get(0).cut.get()))
                     .displayItems((parameters, tabOutput) -> {
 
                         // Remember everything that gets added, so the catch-all at the end can find the rest.
-                        // Everything on the geology tab counts as already shown.
                         Set<Item> shown = new HashSet<>();
-                        geology((stack, visibility) -> shown.add(stack.getItem()));
                         CreativeModeTab.Output output = (stack, visibility) -> {
-                            shown.add(stack.getItem());
-                            tabOutput.accept(stack, visibility);
+                            if (shown.add(stack.getItem())) tabOutput.accept(stack, visibility);
                         };
 
-                        // --- WOOD SETS ---
+                        // --- 1. GEOLOGY ---
+                        geology(output);
+
+                        // --- 2. WOOD: log to boat, one tree at a time ---
                         for (NTWoodSet wood : NTBlocks.WOOD_SETS) {
                             output.accept(wood.log);
                             output.accept(wood.wood);
@@ -61,20 +55,88 @@ public class NTCreativeModTabs {
                             output.accept(wood.trapdoor);
                             output.accept(wood.pressurePlate);
                             output.accept(wood.button);
-                            output.accept(wood.leaves);
-                            output.accept(wood.sapling);
                             output.accept(wood.signItem);
                             output.accept(wood.hangingSignItem);
                             output.accept(wood.boat);
                             output.accept(wood.chestBoat);
                         }
 
-                        // --- SPECIAL TREES ---
+                        // --- 3. LEAVES & SAPLINGS ---
+                        for (NTWoodSet wood : NTBlocks.WOOD_SETS) {
+                            output.accept(wood.leaves);
+                            output.accept(wood.sapling);
+                        }
+                        output.accept(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
+                        output.accept(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
+                        output.accept(NTBlocks.FROSTED_SPRUCE_LEAVES.get());
+                        output.accept(NTBlocks.FRASER_FIR_LEAVES.get());
+                        output.accept(NTBlocks.RHODODENDRON_LEAVES.get());
+                        output.accept(NTBlocks.PAULOWNIA_LEAVES.get());
+                        output.accept(NTBlocks.WHITE_PAULOWNIA_LEAVES.get());
+                        output.accept(NTBlocks.VIOLET_PAULOWNIA_LEAVES.get());
+                        output.accept(NTBlocks.WISTERIA_LEAVES.get());
+                        output.accept(NTBlocks.JACARANDA_LEAVES.get());
+                        output.accept(NTBlocks.WHITE_MYRTLE_LEAVES.get());
+                        output.accept(NTBlocks.RED_MYRTLE_LEAVES.get());
+                        output.accept(NTBlocks.PURPLE_MYRTLE_LEAVES.get());
+                        output.accept(NTBlocks.OLIVE_LEAVES.get());
+                        output.accept(NTBlocks.BANANA_STEM.get());
+                        output.accept(NTBlocks.BANANA_LEAVES.get());
+
+                        // --- 4. GROUND COVER & FLORA ---
+                        output.accept(NTBlocks.PEAT.get());
+                        output.accept(NTItems.PEAT_TURF.get());
+                        output.accept(NTBlocks.BLUE_MOSS_BLOCK.get());
+                        output.accept(NTBlocks.HANGING_BLUE_LICHEN.get());
+                        output.accept(NTBlocks.GLOWCAP.get());
                         output.accept(NTBlocks.CHANTERELLE_ITEM.get());
-                        output.accept(NTItems.SAUTEED_CHANTERELLE.get());
+                        // Every plant of NTFlora, in the order it is registered in NTBlocks.
+                        for (NTFlora.Plant plant : NTFlora.all()) {
+                            output.accept(plant.block().get());
+                        }
+                        output.accept(NTBlocks.LAVENDER_WREATH.get());
+                        output.accept(NTBlocks.GOLDENROD_WREATH.get());
+                        output.accept(NTBlocks.HEATHER_WREATH.get());
+
+                        // --- 5. FOOD & DRINK: forage, then cooking, then drinks ---
+                        output.accept(NTItems.OLIVE.get());
+                        output.accept(NTItems.HICKORY_NUT.get());
+                        output.accept(NTItems.ALMOND.get());
+                        output.accept(NTItems.PISTACHIO.get());
+                        output.accept(NTItems.POMEGRANATE.get());
+                        output.accept(NTItems.PINEAPPLE.get());
+                        output.accept(NTItems.BANANA.get());
+                        output.accept(NTItems.PAPAYA.get());
+                        output.accept(NTItems.PASSION_FRUIT.get());
+                        output.accept(NTItems.CHOCOLATE_BAR.get());
+                        output.accept(NTItems.CHOCOLATE_BANANA.get());
+                        output.accept(NTItems.TROPICAL_FRUIT_BOWL.get());
+                        output.accept(NTItems.HOT_CHOCOLATE.get());
+                        output.accept(NTItems.PINEAPPLE_JUICE.get());
+                        output.accept(NTItems.BLUEBERRY.get());
+                        output.accept(NTItems.CRANBERRY.get());
                         output.accept(NTItems.MYRTLE_BERRY.get());
-                        output.accept(NTItems.MYRTLE_HONEY.get());
+                        output.accept(NTItems.SPRUCE_CONE.get());
+                        output.accept(NTItems.SAFFRON_THREADS.get());
+                        output.accept(NTBlocks.WHITE_PUMPKIN.get());
+                        output.accept(NTBlocks.STRIPED_SQUASH.get());
+                        output.accept(NTBlocks.CARVED_WHITE_PUMPKIN.get());
+                        output.accept(NTBlocks.WHITE_JACK_O_LANTERN.get());
+                        output.accept(NTBlocks.CARVED_STRIPED_SQUASH.get());
+                        output.accept(NTBlocks.STRIPED_JACK_O_LANTERN.get());
+                        output.accept(NTItems.ROASTED_SQUASH_SEEDS.get());
+                        output.accept(NTItems.SAUTEED_CHANTERELLE.get());
+                        output.accept(NTItems.HONEYED_BERRIES.get());
+                        output.accept(NTItems.BERRY_PIE.get());
+                        output.accept(NTItems.FORAGERS_STEW.get());
+                        output.accept(NTItems.SAFFRON_STEW.get());
+                        output.accept(NTItems.WHITE_PUMPKIN_SOUP.get());
+                        output.accept(NTItems.STRIPED_SQUASH_SOUP.get());
+                        output.accept(NTItems.LAVENDER_HONEY.get());
                         output.accept(NTItems.HEATHER_HONEY.get());
+                        output.accept(NTItems.GOLDENROD_HONEY.get());
+                        output.accept(NTItems.COLUMBINE_HONEY.get());
+                        output.accept(NTItems.MYRTLE_HONEY.get());
                         output.accept(NTItems.LAVENDER_TEA.get());
                         output.accept(NTItems.HEATHER_TEA.get());
                         output.accept(NTItems.GOLDENROD_TEA.get());
@@ -84,84 +146,27 @@ public class NTCreativeModTabs {
                         output.accept(NTItems.SAFFRON_TEA.get());
                         output.accept(NTItems.SAGE_TEA.get());
                         output.accept(NTItems.MYRTLE_TEA.get());
-                        output.accept(NTItems.HICKORY_NUT.get());
-                        output.accept(NTBlocks.WHITE_PUMPKIN.get());
-                        output.accept(NTBlocks.STRIPED_SQUASH.get());
-                        output.accept(NTBlocks.CARVED_WHITE_PUMPKIN.get());
-                        output.accept(NTBlocks.WHITE_JACK_O_LANTERN.get());
-                        output.accept(NTBlocks.CARVED_STRIPED_SQUASH.get());
-                        output.accept(NTBlocks.STRIPED_JACK_O_LANTERN.get());
-                        output.accept(NTItems.WHITE_PUMPKIN_SOUP.get());
-                        output.accept(NTItems.STRIPED_SQUASH_SOUP.get());
-                        output.accept(NTItems.ROASTED_SQUASH_SEEDS.get());
 
-                        output.accept(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
-                        output.accept(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
-                        output.accept(NTBlocks.FROSTED_SPRUCE_LEAVES.get());
-                        output.accept(NTBlocks.FRASER_FIR_LEAVES.get());
-                        output.accept(NTBlocks.RHODODENDRON_LEAVES.get());
-                        output.accept(NTBlocks.PEAT.get());
-                        output.accept(NTItems.PEAT_TURF.get());
-
-                        output.accept(NTBlocks.PAULOWNIA_LEAVES.get());
-                        output.accept(NTBlocks.WHITE_PAULOWNIA_LEAVES.get());
-                        output.accept(NTBlocks.VIOLET_PAULOWNIA_LEAVES.get());
-                        output.accept(NTBlocks.WISTERIA_LEAVES.get());
-                        output.accept(NTBlocks.JACARANDA_LEAVES.get());
-
-                        output.accept(NTBlocks.WHITE_MYRTLE_LEAVES.get());
-                        output.accept(NTBlocks.RED_MYRTLE_LEAVES.get());
-                        output.accept(NTBlocks.PURPLE_MYRTLE_LEAVES.get());
-
-                        output.accept(NTBlocks.OLIVE_LEAVES.get());
-                        output.accept(NTItems.OLIVE.get());
-
-                        // --- FOLIAGE ---
-                        output.accept(NTBlocks.BLUE_MOSS_BLOCK.get());
-                        output.accept(NTBlocks.HANGING_BLUE_LICHEN.get());
-                        output.accept(NTItems.SPRUCE_CONE.get());
-                        output.accept(NTBlocks.GLOWCAP.get());
-                        output.accept(NTItems.BLUEBERRY.get());
-                        output.accept(NTItems.CRANBERRY.get());
-                        output.accept(NTBlocks.LAVENDER_WREATH.get());
-                        output.accept(NTBlocks.GOLDENROD_WREATH.get());
-                        output.accept(NTBlocks.HEATHER_WREATH.get());
-                        output.accept(NTItems.LAVENDER_HONEY.get());
-                        output.accept(NTItems.GOLDENROD_HONEY.get());
-                        output.accept(NTItems.COLUMBINE_HONEY.get());
-                        output.accept(NTItems.BERRY_PIE.get());
-                        output.accept(NTItems.HONEYED_BERRIES.get());
-                        output.accept(NTItems.FORAGERS_STEW.get());
-                        output.accept(NTItems.SAFFRON_THREADS.get());
-                        output.accept(NTItems.SAFFRON_STEW.get());
-                        output.accept(NTItems.POMEGRANATE.get());
-                        output.accept(NTItems.ALMOND.get());
-                        output.accept(NTItems.PISTACHIO.get());
-
-                        // --- MOB DROPS & SPAWN EGGS ---
+                        // --- 6. MOB DROPS & TOOLS ---
                         output.accept(NTItems.BEAR_CLAW.get());
                         output.accept(NTItems.GOAT_BELL.get());
+
+                        // --- 7. SPAWN EGGS ---
                         output.accept(NTItems.SILVER_FOX_SPAWN_EGG.get());
                         output.accept(NTItems.DESERT_FOX_SPAWN_EGG.get());
-
                         output.accept(NTItems.SPECTACLED_BEAR_SPAWN_EGG.get());
+                        output.accept(NTItems.SUN_BEAR_SPAWN_EGG.get());
                         output.accept(NTItems.BROWN_BEAR_SPAWN_EGG.get());
                         output.accept(NTItems.SEAL_SPAWN_EGG.get());
                         output.accept(NTItems.SONGBIRD_SPAWN_EGG.get());
                         output.accept(NTItems.FAUN_SPAWN_EGG.get());
                         output.accept(NTItems.HYENA_SPAWN_EGG.get());
 
-                        // --- FLORA ---
-                        // Every plant of NTFlora, in the order it is registered in NTBlocks.
-                        for (NTFlora.Plant plant : NTFlora.all()) {
-                            output.accept(plant.block().get());
-                        }
-
                         // --- EVERYTHING ELSE ---
                         // Any item of the mod that is not listed above lands here automatically, so a new block or item
                         // can never be forgotten. Move it up into a proper section whenever you like.
                         for (DeferredHolder<Item, ? extends Item> entry : NTItems.ITEMS.getEntries()) {
-                            if (!shown.contains(entry.get())) output.accept(entry.get());
+                            output.accept(entry.get());
                         }
                     }).build());
 

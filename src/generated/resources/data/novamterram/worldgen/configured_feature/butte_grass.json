@@ -1,0 +1,45 @@
+{
+  "type": "novamterram:butte",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:stone"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:andesite"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:granite"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:diorite"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "crown": {
+      "Name": "minecraft:grass_block",
+      "Properties": {
+        "snowy": "false"
+      }
+    },
+    "crown_plant": {
+      "Name": "minecraft:short_grass"
+    },
+    "max_height": 13,
+    "min_height": 8
+  }
+}

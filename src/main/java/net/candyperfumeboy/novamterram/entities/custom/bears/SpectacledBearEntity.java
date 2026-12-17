@@ -2,6 +2,7 @@ package net.candyperfumeboy.novamterram.entities.custom.bears;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -16,6 +17,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.TimeUtil;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -47,7 +49,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.UUID;
 
-public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
+public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, PlayerRideableJumping {
     private static final Ingredient SCAVENGE_FOODS = Ingredient.of(Items.POTATO, Items.SWEET_BERRIES, Items.HONEYCOMB);
 
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(SpectacledBearEntity.class, EntityDataSerializers.INT);
@@ -64,6 +66,14 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
     @Nullable private UUID persistentAngerTarget;
     private int climbEnergy = 1000;
 
+    // Riding: stamina is synced because the rider's own game moves the bear. Gallop and wall climbing spend it;
+    // running dry puts it below zero, which is a short rest before it can gallop or climb again.
+    private static final EntityDataAccessor<Integer> DATA_STAMINA = SynchedEntityData.defineId(SpectacledBearEntity.class, EntityDataSerializers.INT);
+    private static final int MAX_STAMINA = 300;
+    private static final int EXHAUSTED_STAMINA = -100;
+    private float jumpCharge;      // 0 = none, otherwise 0.4 .. 1.0 (set from the rider's charged jump)
+    private boolean wallClimbing;  // the rider was climbing a wall last tick, so reaching the top should hop onto the ledge
+
     public SpectacledBearEntity(EntityType<? extends SpectacledBearEntity> type, Level level) {
         super(type, level);
     }
@@ -73,6 +83,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
         super.defineSynchedData(builder);
         builder.define(DATA_VARIANT, 0);
         builder.define(DATA_TRUSTED_PLAYER, java.util.Optional.empty());
+        builder.define(DATA_STAMINA, MAX_STAMINA);
 
     }
 
@@ -101,6 +112,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
         // Added to every bear: age is not known yet here, and the goal checks isBaby() itself.
         this.goalSelector.addGoal(3, new BabyScavengerGoal(this, SCAVENGE_FOODS::test));
 
+        this.targetSelector.addGoal(0, new DefendTrustedPlayerGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::isAngryAt));
         this.targetSelector.addGoal(3, new ResetUniversalAngerTargetGoal<>(this, false));
@@ -112,6 +124,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
         if (!this.level().isClientSide) {
             this.updatePersistentAnger((ServerLevel)this.level(), true);
             this.handleClimbing();
+            this.tickStamina();
             // Cubs climb off again after a while (and once they grow up).
             if (this.getVehicle() instanceof SpectacledBearEntity && (!this.isBaby() || this.getRandom().nextInt(600) == 0)) {
                 this.stopRiding();
@@ -129,17 +142,103 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
         }
     }
 
+    /* --- RIDING --- */
+
+    // Lets the rider's sprint key work while mounted (hold sprint to gallop).
+    @Override
+    public boolean canSprint() { return true; }
+
+    public int getStamina() { return this.entityData.get(DATA_STAMINA); }
+    public void setStamina(int value) { this.entityData.set(DATA_STAMINA, Mth.clamp(value, EXHAUSTED_STAMINA, MAX_STAMINA)); }
+
+    private boolean isGalloping(Player player) { return player.isSprinting() && this.getStamina() > 0 && !this.isInWater(); }
+
+    // Server side: gallop and climbing drain stamina, everything else (and the bear alone) refills it.
+    private void tickStamina() {
+        int stamina = this.getStamina();
+        if (this.getControllingPassenger() instanceof Player player) {
+            double dx = this.getX() - this.xo;
+            double dz = this.getZ() - this.zo;
+            boolean moving = dx * dx + dz * dz > 0.002D;
+            int next = stamina;
+            if (this.isClimbing() && stamina > 0) next -= 2;
+            else if (player.isSprinting() && moving && stamina > 0 && !this.isInWater()) next -= 1;
+            else next += this.onGround() ? 1 : 0;
+            if (next <= 0 && stamina > 0) next = EXHAUSTED_STAMINA;
+            if (next != stamina) this.setStamina(next);
+            if (this.tickCount % 10 == 0 && (stamina < MAX_STAMINA || next < MAX_STAMINA)) this.showStamina(player);
+        } else if (stamina < MAX_STAMINA) {
+            this.setStamina(stamina + 2);
+        }
+    }
+
+    private void showStamina(Player player) {
+        int stamina = this.getStamina();
+        int bars = Mth.clamp(Math.round(Math.max(stamina, 0) * 10.0F / MAX_STAMINA), 0, 10);
+        String text = "Stamina " + "|".repeat(bars) + ".".repeat(10 - bars);
+        ChatFormatting colour = stamina < 0 ? ChatFormatting.RED : stamina < MAX_STAMINA / 4 ? ChatFormatting.GOLD : ChatFormatting.GREEN;
+        player.displayClientMessage(Component.literal(stamina < 0 ? text + "  resting" : text).withStyle(colour), true);
+    }
+
+    // The jump bar (hold space, release): a longer charge is a longer, higher leap.
+    @Override public boolean canJump() { return this.getControllingPassenger() instanceof Player && !this.isInWater(); }
+    @Override public void onPlayerJump(int power) { this.chargeJump(power); }
+    @Override public void handleStartJump(int power) {
+        this.chargeJump(power);
+        this.playSound(SoundEvents.POLAR_BEAR_WARNING, 0.5F, 1.5F);
+    }
+    @Override public void handleStopJump() { }
+
+    private void chargeJump(int power) {
+        if (power <= 0) return;
+        this.jumpCharge = power >= 90 ? 1.0F : 0.4F + 0.4F * power / 90.0F;
+    }
+
     @Override
     protected void tickRidden(Player player, Vec3 travelVector) {
         super.tickRidden(player, travelVector);
-        this.setRot(player.getYRot(), player.getXRot() * 0.5F);
+        // Turns with the rider, a little behind so it never snaps round.
+        float yaw = Mth.rotLerp(0.5F, this.getYRot(), player.getYRot());
+        this.setRot(yaw, 0.0F);
         this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
+        if (this.isStanding()) this.setStanding(false);
 
-        // Hold forward into a wall or trunk to climb. Let go to slide down slowly.
-        if (this.isInWater()) return;
         Vec3 motion = this.getDeltaMovement();
-        if (this.horizontalCollision && player.zza > 0.0F) {
+
+        if (this.isInWater()) {
+            // Bears swim: it keeps the rider's head above the surface.
+            if (this.getFluidHeight(FluidTags.WATER) > this.getBbHeight() * 0.55D) {
+                this.setDeltaMovement(motion.x, Math.min(motion.y + 0.05D, 0.12D), motion.z);
+            }
+            this.jumpCharge = 0.0F;
+            return;
+        }
+
+        // Charged jump: a leap forward off the ground.
+        if (this.jumpCharge > 0.0F && this.onGround()) {
+            double up = 0.48D + 0.30D * this.jumpCharge;
+            Vec3 facing = Vec3.directionFromRotation(0.0F, this.getYRot());
+            double push = 0.12D + 0.22D * this.jumpCharge;
+            this.setDeltaMovement(motion.x + facing.x * push, up, motion.z + facing.z * push);
+            this.jumpCharge = 0.0F;
+            this.wallClimbing = false;
+            return;
+        }
+        if (this.onGround()) {
+            this.jumpCharge = 0.0F;
+            this.wallClimbing = false;
+        }
+
+        // Hold forward into a wall or trunk to climb while it has the stamina. Out of breath it only slides.
+        boolean pushing = player.zza > 0.0F;
+        if (this.horizontalCollision && pushing && this.getStamina() > 0) {
             this.setDeltaMovement(motion.x, 0.25D, motion.z);
+            this.wallClimbing = true;
+        } else if (this.wallClimbing && pushing && !this.onGround() && !this.horizontalCollision && this.getStamina() > 0) {
+            // Over the top: hop forward onto the ledge instead of falling back off it.
+            Vec3 facing = Vec3.directionFromRotation(0.0F, this.getYRot());
+            this.setDeltaMovement(facing.x * 0.22D, 0.2D, facing.z * 0.22D);
+            this.wallClimbing = false;
         } else if (!this.onGround() && motion.y < -0.08D && this.isTouchingWall()) {
             this.setDeltaMovement(motion.x, -0.08D, motion.z);
         }
@@ -147,12 +246,16 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
 
     @Override
     protected Vec3 getRiddenInput(Player player, Vec3 travelVector) {
-        return new Vec3(player.xxa * 0.35F, 0.0D, player.zza * 0.65F);
+        float forward = player.zza > 0.0F ? player.zza : player.zza * 0.5F;
+        return new Vec3(player.xxa * 0.5F, 0.0D, forward);
     }
 
+    // Walks quicker than a player sprints; sprint gallops while the stamina lasts.
     @Override
     protected float getRiddenSpeed(Player player) {
-        return (float) (this.getAttributeValue(Attributes.MOVEMENT_SPEED) * 0.6D);
+        double speed = this.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        if (this.isInWater()) return (float) (speed * 0.6D);
+        return (float) (speed * (this.isGalloping(player) ? 1.5D : 0.85D));
     }
 
     private boolean isTouchingWall() {
@@ -189,11 +292,14 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
         }
     }
 
+    // A player sits on the back just behind the shoulders (the model's back is about 1.2 blocks up and a seated
+    // player's hips sit about 0.6 above their feet). A cub rides on the back too.
     @Override
     public void positionRider(Entity passenger, MoveFunction moveFunction) {
         if (!this.hasPassenger(passenger)) return;
-        double vOffset = (passenger instanceof SpectacledBearEntity) ? 0.4D : 1.1D;
-        double bOffset = (passenger instanceof SpectacledBearEntity) ? -0.4D : 0.1D;
+        boolean cub = passenger instanceof SpectacledBearEntity;
+        double vOffset = cub ? 1.1D : 0.6D;
+        double bOffset = cub ? 0.0D : 0.1D;
         float radian = this.yBodyRot * ((float)Math.PI / 180F);
         moveFunction.accept(passenger, this.getX() + (bOffset * Mth.sin(radian)), this.getY() + vOffset, this.getZ() - (bOffset * Mth.cos(radian)));
     }
@@ -227,6 +333,10 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
                 // Right click: ride
                 if (!this.level().isClientSide) {
                     this.ejectPassengers(); // a cub on its back makes room
+                    this.mode = WANDER;
+                    this.setSleepyTime(false);
+                    this.setStanding(false);
+                    this.setTarget(null);
                     player.startRiding(this);
                 }
                 return InteractionResult.sidedSuccess(this.level().isClientSide);
@@ -258,6 +368,11 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
         // The first player to feed it becomes the only one who can earn its trust.
         if (this.getTrustedPlayer() == null) this.setTrustedPlayer(player.getUUID());
         if (this.trustsPlayer(player)) this.setTrustLevel(this.getTrustLevel() + 20);
+        // A bear that already trusts you gets its strength back from a treat.
+        if (trustBefore >= 100 && this.trustsPlayer(player)) {
+            this.heal(6.0F);
+            this.setStamina(MAX_STAMINA);
+        }
         this.showTrustFeedback(player, trustBefore);
         if (this.getAge() == 0 && this.canFallInLove()) this.setInLove(player);
         this.playSound(SoundEvents.PANDA_EAT, 1.0F, 1.0F);
@@ -352,6 +467,40 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob {
                 bear.setDeltaMovement(dir.x, 0.4D, dir.z);
             }
         }
+    }
+
+    /** A trusting bear (not being ridden) fights the monsters that attack its player, or that its player attacks. */
+    static class DefendTrustedPlayerGoal extends Goal {
+        private final SpectacledBearEntity bear;
+        private LivingEntity enemy;
+        private int lastHurtBy;
+        private int lastHurt;
+        public DefendTrustedPlayerGoal(SpectacledBearEntity bear) { this.bear = bear; this.setFlags(EnumSet.of(Flag.TARGET)); }
+
+        @Override public boolean canUse() {
+            if (bear.isBaby() || bear.getTrustLevel() < 100 || bear.getTrustedPlayer() == null || bear.getControllingPassenger() != null) return false;
+            Player player = bear.level().getPlayerByUUID(bear.getTrustedPlayer());
+            if (player == null || bear.distanceToSqr(player) > 256.0D) return false;
+            LivingEntity attacker = player.getLastHurtByMob();
+            if (attacker != null && player.getLastHurtByMobTimestamp() != lastHurtBy && isThreat(attacker)) {
+                lastHurtBy = player.getLastHurtByMobTimestamp();
+                enemy = attacker;
+                return true;
+            }
+            LivingEntity victim = player.getLastHurtMob();
+            if (victim != null && player.getLastHurtMobTimestamp() != lastHurt && isThreat(victim)) {
+                lastHurt = player.getLastHurtMobTimestamp();
+                enemy = victim;
+                return true;
+            }
+            return false;
+        }
+
+        private boolean isThreat(LivingEntity entity) {
+            return entity.isAlive() && entity instanceof net.minecraft.world.entity.monster.Enemy && bear.canAttack(entity);
+        }
+
+        @Override public void start() { bear.setTarget(enemy); }
     }
 
     static class StayGoal extends Goal {

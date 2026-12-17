@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pineapple_juice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:pineapple"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:pineapple_juice"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pineapple_juice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:pineapple_juice"
+    ]
+  }
+}

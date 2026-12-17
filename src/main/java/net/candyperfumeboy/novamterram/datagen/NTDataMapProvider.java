@@ -50,6 +50,7 @@ public class NTDataMapProvider extends DataMapProvider {
         // --- Aegean Flora (Olive) ---
         composters.add(NTItems.OLIVE.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.OLIVE_LEAVES.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.BANANA_LEAVES.getId(), new Compostable(0.3F), false);
 
         // --- Autumnal Pine (Orange & Yellow) ---
         composters.add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.getId(), new Compostable(0.3F), false);
@@ -87,6 +88,10 @@ public class NTDataMapProvider extends DataMapProvider {
         composters.add(NTBlocks.BLUE_MOSS_BLOCK.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.HANGING_BLUE_LICHEN.getId(), new Compostable(0.3F), false);
         composters.add(NTItems.POMEGRANATE.getId(), new Compostable(0.5F), false);
+        for (var fruit : java.util.List.of(NTItems.PINEAPPLE, NTItems.BANANA, NTItems.PAPAYA, NTItems.PASSION_FRUIT)) {
+            composters.add(fruit.getId(), new Compostable(0.5F), false);
+        }
+        composters.add(NTItems.CHOCOLATE_BAR.getId(), new Compostable(0.85F), false);
         composters.add(NTItems.ALMOND.getId(), new Compostable(0.3F), false);
         composters.add(NTItems.PISTACHIO.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.CHANTERELLE.getId(), new Compostable(0.65F), false);

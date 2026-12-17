@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:sparse_jungle",
+    "minecraft:jungle",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:windswept_hills",
+    "novamterram:heath",
+    "novamterram:prairie_scrub",
+    "novamterram:moraine_hills",
+    "novamterram:myrtle_fields",
+    "novamterram:thaw_meadows"
+  ],
+  "features": "novamterram:standing_stones_placed",
+  "step": "local_modifications"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:sparse_jungle",
+  "features": "novamterram:sparse_jungle_emergent_placed",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,34 @@
+{
+  "type": "novamterram:butte",
+  "config": {
+    "band": {
+      "Name": "minecraft:cut_sandstone"
+    },
+    "band_thickness": 1,
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:sandstone"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "minecraft:smooth_sandstone"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "crown": {
+      "Name": "minecraft:sand"
+    },
+    "crown_plant": {
+      "Name": "minecraft:dead_bush"
+    },
+    "max_height": 15,
+    "min_height": 9
+  }
+}
