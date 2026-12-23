@@ -53,14 +53,6 @@ final class NTConfiguredTrees {
         register(context, HIGHLAND_BIRCH_KEY, Feature.TREE, birch(9, 4, List.of()));
         register(context, TALL_BIRCH_KEY, Feature.TREE, birch(10, 4, List.of(
                 new LeaveVineDecorator(0.20F), new TrunkVineDecorator(), new SafeBeehiveDecorator(0.05F))));
-        // Golden birch: the same slim birch, but with yellow autumn leaves (one kind of leaf per tree), for the golden stands
-        register(context, GOLDEN_BIRCH_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.BIRCH_LOG),
-                new StraightTrunkPlacer(8, 4, 0),
-                BlockStateProvider.simple(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()),
-                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
-                new TwoLayersFeatureSize(1, 0, 2))
-                .ignoreVines().build());
 
         // Own versions of the vanilla bee-nest birches (the vanilla decorator can crash; ours cannot)
         register(context, BIRCH_SHORT_KEY, Feature.TREE, birch(5, 2, List.of(new SafeBeehiveDecorator(0.002F))));
@@ -96,7 +88,6 @@ final class NTConfiguredTrees {
                                 .add(Blocks.ROOTED_DIRT.defaultBlockState(), 2)
                                 .add(Blocks.GRASS_BLOCK.defaultBlockState(), 6)))))
                 .forceDirt().build());
-
 
         // Vanilla Forest and Flower Forest: mostly oak and birch like vanilla, with a few more big oaks.
         // (Each chance is tested in order, so these work out to: oak 32%, fancy oak 26%, birch 18%, tall oak 24%.)
@@ -135,16 +126,6 @@ final class NTConfiguredTrees {
                 .decorators(List.of(new TrunkBaseDecorator(), new LeaveVineDecorator(0.4F), new TrunkVineDecorator()))
                 .build());
 
-        // Bayou cypress: taller and broader, draped in heavy hanging vines (standing in for Spanish moss)
-        register(context, BAYOU_CYPRESS_CONFIGURED, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.OAK_LOG),
-                new CypressTrunkPlacer(14, 5, 4),
-                BlockStateProvider.simple(Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true)),
-                new RandomSpreadFoliagePlacer(ConstantInt.of(5), ConstantInt.of(0), ConstantInt.of(2), 90),
-                new TwoLayersFeatureSize(1, 1, 2))
-                .decorators(List.of(new TrunkBaseDecorator(), new LeaveVineDecorator(0.85F), new TrunkVineDecorator()))
-                .build());
-
         // A bare, dead cypress (no leaves) for atmosphere
         register(context, GHOST_CYPRESS_CONFIGURED, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.OAK_LOG),
@@ -165,14 +146,6 @@ final class NTConfiguredTrees {
         // Blue Grove: silver leaves (the aspen leaf texture itself is silver). Saffron Grove: golden-yellow leaves.
         register(context, SILVER_ASPEN_KEY, Feature.TREE, aspen(NTBlocks.ASPEN.leaves.get()));
         register(context, GOLDEN_ASPEN_KEY, Feature.TREE, aspen(NTBlocks.GOLDEN_ASPEN_LEAVES.get()));
-
-        register(context, BLUESPRUCE_TAIGA_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
-                new StraightTrunkPlacer(5, 2, 1),
-                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
-                new SpruceFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), ConstantInt.of(3)),
-                new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new AlterGroundDecorator(blueGround())))
-                .ignoreVines().build());
 
         // Stumps: a few broken, mossy trunk bases
         register(context, BLUE_STUMP_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
@@ -238,7 +211,6 @@ final class NTConfiguredTrees {
                 PlacementUtils.inlinePlaced(configured.getOrThrow(BLUE_FIR_SMALL_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(BLUE_FIR_SMALL_KEY)))));
 
-
         register(context, ORANGE_AUTUMNAL_PINE, Feature.TREE, autumnMega(Blocks.SPRUCE_LOG, NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), 26, 8));
         register(context, YELLOW_AUTUMNAL_PINE, Feature.TREE, autumnMega(Blocks.SPRUCE_LOG, NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), 23, 7));
         register(context, SMALL_ORANGE_PINE, Feature.TREE, smallPine(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get()));
@@ -299,13 +271,6 @@ final class NTConfiguredTrees {
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeOak(0.01F)), 0.5F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeFancyOak(0.01F)), 0.3F)),
                 PlacementUtils.inlinePlaced(Feature.TREE, safeBirch(0.01F))));
-        register(context, PLAINS_GREAT_OAK, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.OAK_LOG),
-                new DarkOakTrunkPlacer(7, 2, 1),
-                BlockStateProvider.simple(Blocks.OAK_LEAVES),
-                new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
-                new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))
-                .decorators(List.of(new TrunkBaseDecorator(), new SafeBeehiveDecorator(0.06F))).ignoreVines().build());
         // Vanilla Dark Forest: a taller dark oak (vanilla's is 6 to 9 tall) that lifts the canopy above the old one
         register(context, DARK_FOREST_TALL_OAK_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
@@ -496,11 +461,6 @@ final class NTConfiguredTrees {
 
         // The cherry keeps the cherry-style shape
 
-        // =====================================================================================
-        //  MEDITERRANEAN: Aegean, Maquis, Coastal Chaparral
-        // =====================================================================================
-        // Matorral: a dense low bush of grey-green olive leaves on a short acacia stem
-        register(context, MATORRAL_SHRUB_KEY, Feature.TREE, shrub(Blocks.ACACIA_LOG, NTBlocks.OLIVE_LEAVES.get()));
         // Miombo woodland: broad flat-crowned trees of miombo wood; Prairie Scrub: low oak thickets
         register(context, MIOMBO_TREE_KEY, NTFeatures.MIOMBO_TREE.get(),
                 hand(NTBlocks.MIOMBO.log.get(), NTBlocks.MIOMBO.leaves.get(), 7, 4.0F, 0F));

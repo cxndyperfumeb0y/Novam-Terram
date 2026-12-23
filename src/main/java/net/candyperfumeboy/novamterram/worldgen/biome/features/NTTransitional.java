@@ -88,13 +88,7 @@ public final class NTTransitional {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MONSOON_LOG_KEY = cfg("monsoon_fallen_log");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MONSOON_MUD_KEY = cfg("monsoon_mud");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MONSOON_ORCHID_KEY = cfg("monsoon_orchids");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DUNE_MOUND_KEY = cfg("dune_mound");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DUNE_SCRUB_KEY = cfg("dune_scrub");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DUNE_GRASS_KEY = cfg("dune_grass");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DRIFTWOOD_KEY = cfg("driftwood");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FLATS_POOL_KEY = cfg("flats_pool");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLATS_REEDS_KEY = cfg("flats_reeds");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FLATS_GRASS_KEY = cfg("flats_grass");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BOTTOM_GROUND_KEY = cfg("bottomland_ground");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BOTTOM_FLOWERS_KEY = cfg("bottomland_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CARR_GROUND_KEY = cfg("carr_ground");
@@ -150,15 +144,6 @@ public final class NTTransitional {
     public static final ResourceKey<PlacedFeature> PIEDMONT_LOG_PLACED = placedKey("piedmont_log_placed");
 
     // Coasts
-    public static final ResourceKey<PlacedFeature> DUNE_MOUND_PLACED = placedKey("dune_mound_placed");
-    public static final ResourceKey<PlacedFeature> DUNE_SCRUB_PLACED = placedKey("dune_scrub_placed");
-    public static final ResourceKey<PlacedFeature> DUNE_GRASS_PLACED = placedKey("dune_grass_placed");
-    public static final ResourceKey<PlacedFeature> DUNE_DRIFTWOOD_PLACED = placedKey("dune_driftwood_placed");
-    public static final ResourceKey<PlacedFeature> DUNE_CANE_PLACED = placedKey("dune_cane_placed");
-    public static final ResourceKey<PlacedFeature> FLATS_POOL_PLACED = placedKey("flats_pool_placed");
-    public static final ResourceKey<PlacedFeature> FLATS_REEDS_PLACED = placedKey("flats_reeds_placed");
-    public static final ResourceKey<PlacedFeature> FLATS_GRASS_PLACED = placedKey("flats_grass_placed");
-    public static final ResourceKey<PlacedFeature> FLATS_DRIFTWOOD_PLACED = placedKey("flats_driftwood_placed");
 
     // River valleys
     public static final ResourceKey<PlacedFeature> BOTTOM_OAK_PLACED = placedKey("bottomland_oak_placed");
@@ -175,7 +160,6 @@ public final class NTTransitional {
     public static final ResourceKey<PlacedFeature> CARR_GROUND_PLACED = placedKey("carr_ground_placed");
     public static final ResourceKey<PlacedFeature> CARR_BERRY_PLACED = placedKey("carr_berry_placed");
     // Silverbirch Taiga extras and the Muskeg's black spruce
-    public static final ResourceKey<PlacedFeature> SB_FROST_PLACED = placedKey("sb_frost_spruce_placed");
     public static final ResourceKey<PlacedFeature> SB_BLACK_PLACED = placedKey("sb_black_spruce_placed");
     public static final ResourceKey<PlacedFeature> SB_SNAG_PLACED = placedKey("sb_snag_placed");
     public static final ResourceKey<PlacedFeature> SB_BERRY_PLACED = placedKey("sb_berry_placed");
@@ -185,7 +169,6 @@ public final class NTTransitional {
     public static final ResourceKey<PlacedFeature> SB_MOSS_PLACED = placedKey("sb_moss_placed");
     public static final ResourceKey<PlacedFeature> SB_STUMP_PLACED = placedKey("sb_stump_placed");
     public static final ResourceKey<PlacedFeature> SB_ERRATIC_PLACED = placedKey("sb_erratic_placed");
-    public static final ResourceKey<PlacedFeature> SB_SNOW_PLACED = placedKey("sb_snow_placed");
     public static final ResourceKey<PlacedFeature> MUSKEG_BLACK_PLACED = placedKey("muskeg_black_spruce_placed");
     public static final ResourceKey<PlacedFeature> CARR_CLUMP_PLACED = placedKey("carr_clump_placed");
     public static final ResourceKey<PlacedFeature> CARR_SALLOW_PLACED = placedKey("carr_sallow_placed");
@@ -196,7 +179,6 @@ public final class NTTransitional {
     public static final ResourceKey<PlacedFeature> CARR_FUNGUS_PLACED = placedKey("carr_fungus_placed");
     public static final ResourceKey<PlacedFeature> CARR_FLOWERS_PLACED = placedKey("carr_flowers_placed");
     public static final ResourceKey<PlacedFeature> CARR_TALL_PLACED = placedKey("carr_tall_placed");
-
 
     // =====================================================================================
     //  Small helpers
@@ -324,24 +306,8 @@ public final class NTTransitional {
         NTConfiguredFeatures.register(context, MONSOON_POOL_KEY, NTFeatures.SEALED_POOL.get(),
                 new DeltaFeatureConfiguration(s(Blocks.WATER), s(Blocks.MUD), UniformInt.of(4, 7), UniformInt.of(1, 2)));
 
-
-        // ---- Coasts ----
-        NTConfiguredFeatures.register(context, DUNE_MOUND_KEY, Feature.FOREST_ROCK, new BlockStateConfiguration(s(Blocks.SAND)));
-        NTConfiguredFeatures.register(context, DUNE_SCRUB_KEY, Feature.RANDOM_PATCH,
-                patch(16, 6, 2, mix().add(s(Blocks.DEAD_BUSH), 1)));
-        NTConfiguredFeatures.register(context, DUNE_GRASS_KEY, Feature.RANDOM_PATCH,
-                patch(40, 6, 2, mix()
-                        .add(s(Blocks.SHORT_GRASS), 12)
-                        .add(s(Blocks.FERN), 1)
-                        .add(s(Blocks.TALL_GRASS), 2)));
-        NTConfiguredFeatures.register(context, DRIFTWOOD_KEY, NTFeatures.DRY_FALLEN_LOG.get(),
-                new BlockStateConfiguration(s(Blocks.OAK_LOG)));
-        NTConfiguredFeatures.register(context, FLATS_POOL_KEY, NTFeatures.SEALED_POOL.get(),
-                new DeltaFeatureConfiguration(s(Blocks.WATER), s(Blocks.MUD), UniformInt.of(3, 7), UniformInt.of(1, 2)));
         NTConfiguredFeatures.register(context, FLATS_REEDS_KEY, Feature.RANDOM_PATCH,
                 patch(30, 5, 2, mix().add(s(NTBlocks.CATTAIL.get()), 1)));
-        NTConfiguredFeatures.register(context, FLATS_GRASS_KEY, Feature.RANDOM_PATCH,
-                patch(30, 6, 2, mix().add(s(Blocks.SHORT_GRASS), 8).add(s(Blocks.FERN), 1)));
 
         // ---- River valleys ----
         NTConfiguredFeatures.register(context, BOTTOM_GROUND_KEY, Feature.RANDOM_PATCH,
@@ -473,28 +439,6 @@ public final class NTTransitional {
         gate("terrain", context, PIEDMONT_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FALLEN_LOG),
                 onGround(RarityFilter.onAverageOnceEvery(9)));
 
-        // ---- Coastal Dunes ----
-        gate("terrain", context, DUNE_MOUND_PLACED, configured.getOrThrow(DUNE_MOUND_KEY),
-                onGround(RarityFilter.onAverageOnceEvery(3)));
-        gate("plants", context, DUNE_SCRUB_PLACED, configured.getOrThrow(DUNE_SCRUB_KEY),
-                onGround(RarityFilter.onAverageOnceEvery(3)));
-        gate("plants", context, DUNE_GRASS_PLACED, configured.getOrThrow(DUNE_GRASS_KEY),
-                onGround(CountPlacement.of(2)));
-        gate("terrain", context, DUNE_DRIFTWOOD_PLACED, configured.getOrThrow(DRIFTWOOD_KEY),
-                onGround(RarityFilter.onAverageOnceEvery(9)));
-        gate("plants", context, DUNE_CANE_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_SUGAR_CANE),
-                onGround(RarityFilter.onAverageOnceEvery(4)));
-
-        // ---- Tidal Flats ----
-        gate("terrain", context, FLATS_POOL_PLACED, configured.getOrThrow(FLATS_POOL_KEY),
-                onSurface(RarityFilter.onAverageOnceEvery(3)));
-        gate("plants", context, FLATS_REEDS_PLACED, configured.getOrThrow(FLATS_REEDS_KEY),
-                onGround(RarityFilter.onAverageOnceEvery(2)));
-        gate("plants", context, FLATS_GRASS_PLACED, configured.getOrThrow(FLATS_GRASS_KEY),
-                onGround(CountPlacement.of(2)));
-        gate("terrain", context, FLATS_DRIFTWOOD_PLACED, configured.getOrThrow(DRIFTWOOD_KEY),
-                onGround(RarityFilter.onAverageOnceEvery(11)));
-
         // ---- Willow Bottomland (temperate river banks) ----
         gate("trees", context, BOTTOM_WILLOW_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.WILLOW_TREE_KEY),
                 spaced(PlacementUtils.countExtra(3, 0.25F, 1)));   // the willow is the signature tree here
@@ -543,9 +487,7 @@ public final class NTTransitional {
         gate("plants", context, CARR_BERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
                 onSurface(RarityFilter.onAverageOnceEvery(7)));
 
-        // ---- Silverbirch Taiga: frosted spruces between the birches, stumps, snags, boulders and a full berry and fungus floor ----
-        gate("trees", context, SB_FROST_PLACED, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY),
-                spaced(RarityFilter.onAverageOnceEvery(4)));
+        // ---- Silverbirch Taiga: black spruce stands, stumps, snags, boulders and a full berry and fungus floor ----
         gate("trees", context, SB_BLACK_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACK_SPRUCE_KEY),
                 spaced(NoiseBasedCountPlacement.of(2, 45.0D, 0.5D)));   // small stands of black spruce among the birches
         gate("trees", context, SB_SNAG_PLACED, configured.getOrThrow(NTConfiguredFeatures.TAIGA_SNAG_KEY),
@@ -564,8 +506,6 @@ public final class NTTransitional {
                 onGround(RarityFilter.onAverageOnceEvery(9)));
         gate("landforms", context, SB_ERRATIC_PLACED, configured.getOrThrow(NTConfiguredFeatures.MOSSY_ERRATIC),
                 onGround(RarityFilter.onAverageOnceEvery(20)));
-        gate("landforms", context, SB_SNOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.MUSKEG_SNOW_PATCH),
-                onGround(CountPlacement.of(2)));
         // Larch Muskeg: a few stunted black spruces among the larches
         gate("trees", context, MUSKEG_BLACK_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACK_SPRUCE_KEY),
                 spaced(RarityFilter.onAverageOnceEvery(12)));

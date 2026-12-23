@@ -49,8 +49,6 @@ final class NTConfiguredPlants {
                         .add(Blocks.LILY_OF_THE_VALLEY.defaultBlockState(), 2)
                         .add(Blocks.WHITE_TULIP.defaultBlockState(), 1)));
 
-
-
         register(context, MYRTLE_GRASS_CONFIG, Feature.RANDOM_PATCH,
                 patch(32, 7, 3, BlockStateProvider.simple(Blocks.SHORT_GRASS)));
 
@@ -61,7 +59,6 @@ final class NTConfiguredPlants {
                 patch(48, 7, 3, mix()
                         .add(Blocks.SHORT_GRASS.defaultBlockState(), 80)
                         .add(Blocks.FERN.defaultBlockState(), 20)));
-
 
         // Revamped savanna: long grass with dry tufts and a scatter of warm flowers
         // Andean Hills: alpine flowers and cushion plants, and the rare tall puya
@@ -458,7 +455,6 @@ final class NTConfiguredPlants {
         register(context, LAVENDER_PATCH, Feature.RANDOM_PATCH,
                 patch(64, 6, 2, BlockStateProvider.simple(NTBlocks.LAVENDER.get())));
 
-
         register(context, LAVENDER_PETALS_PATCH, Feature.FLOWER,
                 patch(64, 6, 2, petals(NTBlocks.LAVENDER_PETALS.get())));
 
@@ -484,10 +480,6 @@ final class NTConfiguredPlants {
                 carpetPatch(24, 4, leafCarpet(NTBlocks.ORANGE_AUTUMNAL_LEAF_CARPET.get(),
                         NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get(),
                         NTBlocks.MAPLE_LEAF_CARPET.get())));
-
-        // Golden birch stands: only yellow carpets under the yellow leaves
-        register(context, GOLDEN_LEAF_PILE_KEY, Feature.RANDOM_PATCH,
-                carpetPatch(24, 4, leafCarpet(NTBlocks.YELLOW_AUTUMNAL_LEAF_CARPET.get())));
 
         // Brambles: low sweet berry thickets among the leaf litter
         register(context, AUTUMNAL_BRAMBLES, Feature.RANDOM_PATCH,
@@ -578,7 +570,6 @@ final class NTConfiguredPlants {
     // ----------------------------------------------------------------------------------------
     // Helpers: patch(tries, sideways spread, up/down spread, what to place)
     // ----------------------------------------------------------------------------------------
-
 
     private static TreeConfiguration myrtleShrub(Block leaves) {
         return new TreeConfiguration.TreeConfigurationBuilder(

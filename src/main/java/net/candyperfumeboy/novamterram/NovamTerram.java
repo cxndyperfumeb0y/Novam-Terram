@@ -61,6 +61,26 @@ public class NovamTerram {
         }
     }
 
+    /** Villagers in our biomes dress for the climate they live in (anything not listed stays plains). */
+    private static void registerVillagerTypes() {
+        mapVillagers(VillagerType.TAIGA, NTBiomes.BLUE_GROVE, NTBiomes.AUTUMNAL_TAIGA, NTBiomes.SILVERBIRCH_TAIGA,
+                NTBiomes.BLACKWOOD_FOREST, NTBiomes.LARCH_MUSKEG, NTBiomes.ADIRONDACK_HIGHLANDS, NTBiomes.FJORD_COAST,
+                NTBiomes.MORAINE_HILLS);
+        mapVillagers(VillagerType.SNOW, NTBiomes.THAW_MEADOWS, NTBiomes.MELTWATER_BASIN);
+        mapVillagers(VillagerType.JUNGLE, NTBiomes.KARST_JUNGLE, NTBiomes.RAINFOREST, NTBiomes.CLOUD_FOREST,
+                NTBiomes.MONSOON_FOREST);
+        mapVillagers(VillagerType.SAVANNA, NTBiomes.MIOMBO_WOODLAND, NTBiomes.SAHEL, NTBiomes.AEGEAN, NTBiomes.MAQUIS,
+                NTBiomes.MATORRAL_HILLS, NTBiomes.COASTAL_CHAPARRAL);
+        mapVillagers(VillagerType.DESERT, NTBiomes.AMBER_SANDS, NTBiomes.JOSHUA_TREE_MESA, NTBiomes.RIVERINE_OASIS);
+        mapVillagers(VillagerType.SWAMP, NTBiomes.CRANBERRY_BOG, NTBiomes.CYPRESS_FEN, NTBiomes.MIRROR_MIRE,
+                NTBiomes.ALDER_CARR, NTBiomes.WILLOW_BOTTOMLAND);
+    }
+
+    @SafeVarargs
+    private static void mapVillagers(VillagerType type, net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>... biomes) {
+        for (var biome : biomes) VillagerType.BY_BIOME.put(biome, type);
+    }
+
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             // 1. TerraBlender Setup
@@ -75,7 +95,7 @@ public class NovamTerram {
             NTBlocks.registerWoodLogic();
 
             // 3. Villagers in the Blue Spruce villages wear taiga clothing (not plains)
-            VillagerType.BY_BIOME.put(NTBiomes.BLUE_GROVE, VillagerType.TAIGA);
+            registerVillagerTypes();
 
             LOGGER.info("Novam Terram common setup complete.");
         });

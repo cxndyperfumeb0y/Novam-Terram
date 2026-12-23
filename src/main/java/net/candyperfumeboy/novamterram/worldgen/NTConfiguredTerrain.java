@@ -110,7 +110,6 @@ final class NTConfiguredTerrain {
         RuleTest stone = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
         RuleTest deepslate = new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
 
-
         register(context, BLUE_GROVE_SNOW_PATCH, Feature.RANDOM_PATCH,
                 new RandomPatchConfiguration(32, 7, 3,
                         PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK,
@@ -144,7 +143,6 @@ final class NTConfiguredTerrain {
 
         register(context, AUTUMNAL_BOULDER_CONFIG,  Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.MOSSY_COBBLESTONE.defaultBlockState()));
 
-
         register(context, MOSSY_COBBLESTONE_BOULDER, Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.MOSSY_COBBLESTONE.defaultBlockState()));
 
         // Both diorite variants use Blocks.DIORITE — DIORITE_ROCK_B is a second scatter variant
@@ -168,14 +166,6 @@ final class NTConfiguredTerrain {
 
         // Cypress Fen / Mirror Mire: a rotting log resting on the bed, half under the water (see CypressFen.SunkenLog)
         register(context, SUNKEN_LOG_CONFIGURED, NTFeatures.SUNKEN_LOG.get(), NoneFeatureConfiguration.INSTANCE);
-
-        // Blue Grove: Fallen aspen log lying on the forest floor
-        register(context, FALLEN_ASPEN_LOG_KEY, Feature.BLOCK_COLUMN,
-                new BlockColumnConfiguration(List.of(
-                        BlockColumnConfiguration.layer(ConstantInt.of(3),
-                                BlockStateProvider.simple(NTBlocks.ASPEN.log.get().defaultBlockState()
-                                        .setValue(RotatedPillarBlock.AXIS, Direction.Axis.X)))),
-                        Direction.EAST, BlockPredicate.replaceable(), true));
 
         // Blue Grove: a fallen blue spruce log, and glacial boulders (erratics) left on the slopes
         register(context, FALLEN_BLUE_LOG_KEY, Feature.BLOCK_COLUMN,
@@ -276,13 +266,6 @@ final class NTConfiguredTerrain {
         register(context, AMBER_OASIS_KEY, NTFeatures.AMBER_OASIS.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, AMBER_DUNES_KEY, NTFeatures.AMBER_DUNES.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, GIANT_BONES_KEY, NTFeatures.GIANT_BONES.get(), NoneFeatureConfiguration.INSTANCE);
-
-        // Cacti, 1 to 3 tall, only where one could really stand
-        register(context, AMBER_CACTUS_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(10, 7, 3,
-                PlacementUtils.filtered(Feature.BLOCK_COLUMN,
-                        BlockColumnConfiguration.simple(BiasedToBottomInt.of(1, 3), BlockStateProvider.simple(Blocks.CACTUS)),
-                        BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
-                                BlockPredicate.wouldSurvive(Blocks.CACTUS.defaultBlockState(), BlockPos.ZERO)))));
 
         // Petrified cacti: stone-grey cacti that stand on the sand just like the green ones
         register(context, PETRIFIED_CACTUS_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(8, 7, 3,

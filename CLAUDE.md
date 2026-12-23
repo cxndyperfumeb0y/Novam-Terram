@@ -365,3 +365,8 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 ## Update 101 (Blue Grove trees, Silverbirch Taiga overhaul)
 - Blue Grove: `MEGA_BLUE_ELDER` is no longer in the mega selector; it has its own `MEGA_BLUE_ELDER_PLACED_KEY` (1 in 60 chunks). Mega blue spruce `countExtra(1, 0.1f, 1)` (was 0.25). New `BLUE_SPRUCE_SHRUB_KEY/PLACED` (rhododendron-thicket shape in blue spruce wood, 1 in 3).
 - Silverbirch Taiga is no longer frozen: temperature 0.35 (rain, no snow, water doesn't freeze), green grass colours, no snow-block surface, `SB_SNOW`/`SB_FROST` removed from the biome, not tagged IS_SNOWY. New placement: `SILVERBIRCH_GROVE_PLACED` (dense noise groves, scale 28) + thin scatter (`SILVERBIRCH_TREES_PLACED`), black spruce in noise stands, `SILVERBIRCH_GLADE_PLACED`/`MEADOW_PLACED` on open ground. Also takes the hillier part of vanilla Taiga (rule listed after Blackwood).
+
+## Update 102 (cleanup + vanilla fit)
+- Removed 76 unreferenced textures (sitka/hemlock/bigleaf maple sets, spout/sap/syrup, old sapling/leaf duplicates, white_suspicious_sand_*, blank, songbird_blue) and 24 orphan placed features + 14 orphan configured features (dunes, tidal flats, golden birch, great plains oaks, teak/balsa/mahogany/cloud-giant placements, amber cactus, fallen aspen, silver aspen, etc.). Nothing in a biome used them.
+- Villager clothing now follows climate for every custom biome (`NovamTerram.registerVillagerTypes`); unlisted biomes stay plains.
+- Dye recipes added: iris (2 blue), red aloe (orange), yucca (white).

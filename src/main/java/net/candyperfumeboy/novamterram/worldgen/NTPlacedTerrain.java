@@ -135,7 +135,6 @@ final class NTPlacedTerrain {
         register(context, HEATH_POND_PLACED, configured.getOrThrow(NTConfiguredFeatures.HEATH_POND_CONFIG),
                 onSurface(RarityFilter.onAverageOnceEvery(8)));
 
-
         register(context, BLUE_GROVE_SNOW_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BLUE_GROVE_SNOW_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(4)));
 
@@ -177,23 +176,9 @@ final class NTPlacedTerrain {
                                 BlockPredicate.replaceable(new Vec3i(0, 0, 3)))),
                         BiomeFilter.biome()));
 
-        register(context, FALLEN_ASPEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FALLEN_ASPEN_LOG_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
-                        // all three blocks of the log need ground under them and room to lie in
-                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
-                                BlockPredicate.matchesTag(new Vec3i(0, -1, 0), BlockTags.DIRT),
-                                BlockPredicate.matchesTag(new Vec3i(1, -1, 0), BlockTags.DIRT),
-                                BlockPredicate.matchesTag(new Vec3i(2, -1, 0), BlockTags.DIRT),
-                                BlockPredicate.replaceable(new Vec3i(0, 0, 0)),
-                                BlockPredicate.replaceable(new Vec3i(1, 0, 0)),
-                                BlockPredicate.replaceable(new Vec3i(2, 0, 0)))),
-                        BiomeFilter.biome()));
-
         register(context, SUNKEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.SUNKEN_LOG_CONFIGURED),
                 List.of(RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG), BiomeFilter.biome()));
-
 
         for (String rock : NTPlacedFeatures.ROCK_BOULDERS.keySet()) {
             register(context, NTPlacedFeatures.ROCK_BOULDERS.get(rock), configured.getOrThrow(NTConfiguredFeatures.ROCK_BOULDERS.get(rock)),
@@ -215,10 +200,8 @@ final class NTPlacedTerrain {
         register(context, SAFFRON_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.TUFF_BOULDER),
                 onSurface(RarityFilter.onAverageOnceEvery(10)));
 
-
         register(context, DIORITE_MAGICAL_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.DIORITE_MAGICAL_ROCK),
                 onSurface(RarityFilter.onAverageOnceEvery(12)));
-
 
         register(context, ANDEAN_SPIRE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_SPIRE_KEY),
                 List.of(RarityFilter.onAverageOnceEvery(15), InSquarePlacement.spread(),
@@ -254,8 +237,6 @@ final class NTPlacedTerrain {
         register(context, GIANT_BONES_PLACED, configured.getOrThrow(NTConfiguredFeatures.GIANT_BONES_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(55)));
 
-        register(context, AMBER_CACTUS_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_CACTUS_KEY),
-                onSurface(CountPlacement.of(2)));
         register(context, PETRIFIED_CACTUS_PLACED, configured.getOrThrow(NTConfiguredFeatures.PETRIFIED_CACTUS_KEY),
                 onSurface(CountPlacement.of(1)));
         register(context, AMBER_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_SCRUB_KEY),

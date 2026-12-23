@@ -31,7 +31,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> TRAVERTINE_ROCK_KEY  = registerKey("travertine_rock");
 
     // --- TREES ---
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BLUESPRUCE_TAIGA_KEY      = registerKey("bluespruce_taiga");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_FIR_TALL_KEY         = registerKey("blue_fir_tall");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_FIR_KEY              = registerKey("blue_fir");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_FIR_SMALL_KEY        = registerKey("blue_fir_small");
@@ -44,7 +43,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVER_ASPEN_KEY          = registerKey("silver_aspen");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GOLDEN_ASPEN_KEY          = registerKey("golden_aspen");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CYPRESS_TREE_CONFIGURED   = registerKey("cypress_tree");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BAYOU_CYPRESS_CONFIGURED  = registerKey("bayou_cypress");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GHOST_CYPRESS_CONFIGURED  = registerKey("ghost_cypress");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MIRROR_MIRE_TREE_SELECTOR = registerKey("mirror_mire_tree_selector");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_AUTUMNAL_PINE      = registerKey("orange_autumnal_pine");
@@ -230,7 +228,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> DESERT_ROCK_KEY = registerKey("desert_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> DESERT_FLOWERS_KEY = registerKey("desert_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SAHEL_GRASS_KEY               = registerKey("sahel_grass");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MATORRAL_SHRUB_KEY             = registerKey("matorral_shrub");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MATORRAL_FLOWERS_KEY            = registerKey("matorral_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MATORRAL_TALL_KEY               = registerKey("matorral_tall");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MATORRAL_TOR_KEY                = registerKey("matorral_tor");
@@ -260,7 +257,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> COVE_WILDFLOWER_PATCH       = registerKey("cove_wildflower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_TREES_SELECTOR        = registerKey("royal_trees_selector");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PLAINS_TREES_SELECTOR       = registerKey("plains_trees_selector");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PLAINS_GREAT_OAK            = registerKey("plains_great_oak");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PLAINS_WILDFLOWERS          = registerKey("plains_wildflowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PAULOWNIA_GRAND_TREE_KEY    = registerKey("paulownia_grand_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_LOG_X_CONFIG          = registerKey("royal_fallen_log_x");
@@ -276,7 +272,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_BLUE_LOG_KEY        = registerKey("fallen_blue_log");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_ERRATIC               = registerKey("blue_erratic");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_GROVE_MEADOW          = registerKey("blue_grove_meadow");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_ASPEN_LOG_KEY      = registerKey("fallen_aspen_log");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FEN_CYPRESS_KEY = registerKey("fen_cypress");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FEN_GHOST_CYPRESS_KEY = registerKey("fen_ghost_cypress");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SUNKEN_LOG_CONFIGURED     = registerKey("sunken_log");
@@ -287,8 +282,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PURPLE_MYRTLE_LEAF_PILE_KEY = registerKey("purple_myrtle_leaf_pile");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PAULOWNIA_LEAF_PILE_KEY = registerKey("paulownia_leaf_pile");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AUTUMNAL_BOULDER_CONFIG   = registerKey("autumnal_boulder");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> GOLDEN_BIRCH_KEY = registerKey("golden_birch");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> GOLDEN_LEAF_PILE_KEY = registerKey("golden_leaf_pile");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FOREST_HOLLOW_LOG = registerKey("forest_hollow_log");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FOREST_STUMP = registerKey("forest_stump");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FOREST_MUSHROOM_RING = registerKey("forest_mushroom_ring");
@@ -343,7 +336,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_ARCH_KEY            = registerKey("amber_arch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_BONES_KEY           = registerKey("giant_bones");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_DUNES_KEY           = registerKey("amber_dunes");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_CACTUS_KEY          = registerKey("amber_cactus");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PETRIFIED_CACTUS_KEY      = registerKey("petrified_cactus");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_SCRUB_KEY           = registerKey("amber_scrub");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUD_ELFIN_KEY           = registerKey("cloud_elfin");

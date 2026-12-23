@@ -82,6 +82,9 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         flowerToDye(recipeOutput, NTBlocks.PROTEA, Items.PINK_DYE, "protea");
         flowerToDye(recipeOutput, NTBlocks.SNOWDROP, Items.WHITE_DYE, "snowdrop");
         flowerToDye(recipeOutput, NTBlocks.GLACIER_LILY, Items.WHITE_DYE, "glacier_lily");
+        flowerToDye(recipeOutput, NTBlocks.IRIS, Items.BLUE_DYE, 2, "iris");
+        flowerToDye(recipeOutput, NTBlocks.RED_ALOE, Items.ORANGE_DYE, "red_aloe");
+        flowerToDye(recipeOutput, NTBlocks.YUCCA, Items.WHITE_DYE, "yucca");
         flowerToDye(recipeOutput, NTBlocks.FROSTBELL, Items.LIGHT_BLUE_DYE, "frostbell");
         flowerToDye(recipeOutput, NTBlocks.ALPINE_GENTIAN, Items.BLUE_DYE, "alpine_gentian");
         flowerToDye(recipeOutput, NTBlocks.FROST_LUPINE, Items.BLUE_DYE, 2, "frost_lupine");

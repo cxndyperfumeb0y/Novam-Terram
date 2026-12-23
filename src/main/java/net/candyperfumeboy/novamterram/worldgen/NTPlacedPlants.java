@@ -136,7 +136,6 @@ final class NTPlacedPlants {
         register(context, SILVER_FOREST_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_FOREST_FLOWERS_KEY),
                 onSurface(RarityFilter.onAverageOnceEvery(4)));
 
-
         register(context, AUTUMNAL_DEAD_BUSH, configured.getOrThrow(VegetationFeatures.PATCH_DEAD_BUSH),
                 onSurface(CountPlacement.of(4)));
 
@@ -185,8 +184,6 @@ final class NTPlacedPlants {
 
         register(context, BLUE_GROVE_LARGE_FERN, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
                 onSurface(RarityFilter.onAverageOnceEvery(8)));
-
-
 
         register(context, HEATH_WATERLILY, configured.getOrThrow(VegetationFeatures.PATCH_WATERLILY),
                 onSurface(CountPlacement.of(4)));
@@ -286,7 +283,6 @@ final class NTPlacedPlants {
         register(context, MIRROR_DEAD_BUSH, configured.getOrThrow(VegetationFeatures.PATCH_DEAD_BUSH),
                 onSurface(CountPlacement.of(1)));
 
-
         register(context, HUGE_MUSHROOM_COMMON_PLACED, configured.getOrThrow(TreeFeatures.HUGE_RED_MUSHROOM),
                 onSurface(RarityFilter.onAverageOnceEvery(2)));
 
@@ -312,7 +308,6 @@ final class NTPlacedPlants {
 
         register(context, FROSTED_REEDS_PLACED, configured.getOrThrow(NTConfiguredFeatures.FROSTED_REEDS_CONFIGURED),
                 onSurface(CountPlacement.of(5)));
-
 
         register(context, ROYAL_FLOWER_PATCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.ROYAL_FLOWER_PATCH_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(2)));
@@ -461,9 +456,6 @@ final class NTPlacedPlants {
         register(context, AUTUMNAL_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_LEAF_PILE_KEY),
                 underLeaves(8, NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), NTBlocks.MAPLE.leaves.get()));
 
-        register(context, GOLDEN_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_LEAF_PILE_KEY),
-                underLeaves(10, NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
-
         // Each carpet only appears under leaves of its own colour
         register(context, MYRTLE_LEAF_PILE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_LEAF_PILE_KEY),
                 underLeaves(48, NTBlocks.WHITE_MYRTLE_LEAVES.get()));
@@ -495,7 +487,6 @@ final class NTPlacedPlants {
                 BlockPredicate.anyOf(waterAt(1, -1, 0), waterAt(-1, -1, 0), waterAt(0, -1, 1), waterAt(0, -1, -1),
                         waterAt(2, -1, 0), waterAt(-2, -1, 0), waterAt(0, -1, 2), waterAt(0, -1, -2))));
     }
-
 
     /** Flat, solid ground in a ring {@code r} blocks out (so a pond placed here has dry, level banks all round). */
     private static PlacementModifier flatGround(int r) {
@@ -649,9 +640,6 @@ final class NTPlacedPlants {
                         wouldSurvive(Blocks.OAK_SAPLING), biome));
         register(context, PLAINS_LONE_TREES, configured.getOrThrow(NTConfiguredFeatures.PLAINS_TREES_SELECTOR),
                 List.of(RarityFilter.onAverageOnceEvery(5), square, SurfaceWaterDepthFilter.forMaxDepth(0),
-                        heightmap(Heightmap.Types.OCEAN_FLOOR), wouldSurvive(Blocks.OAK_SAPLING), biome));
-        register(context, PLAINS_GREAT_OAKS, configured.getOrThrow(NTConfiguredFeatures.PLAINS_GREAT_OAK),
-                List.of(RarityFilter.onAverageOnceEvery(40), square, SurfaceWaterDepthFilter.forMaxDepth(0),
                         heightmap(Heightmap.Types.OCEAN_FLOOR), wouldSurvive(Blocks.OAK_SAPLING), biome));
         register(context, PLAINS_WILDFLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.PLAINS_WILDFLOWERS),
                 List.of(NoiseBasedCountPlacement.of(4, 120.0D, -0.1D), square, surface, biome));

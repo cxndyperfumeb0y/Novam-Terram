@@ -182,12 +182,6 @@ public final class NTPlacedTrees {
         register(context, OLD_BIRCH_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.OLD_BIRCH_SELECTOR),
                 forestTrees(NoiseBasedCountPlacement.of(9, 160.0D, 0.55D)));
 
-        // Golden birch stands (about 50 blocks across): a few in Birch Forest, plenty in Old Growth
-        register(context, GOLDEN_BIRCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_BIRCH_KEY),
-                forestTrees(NoiseBasedCountPlacement.of(5, 110.0D, -0.45D)));
-        register(context, GOLDEN_BIRCH_OLD_PLACED, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_BIRCH_KEY),
-                forestTrees(NoiseBasedCountPlacement.of(8, 110.0D, -0.3D)));
-
         // Birch Shrubs (Understory) - No longer aquatic!
         register(context, BIRCH_SHRUBS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BIRCH_SHRUB_KEY),
                 onDryGround(PlacementUtils.countExtra(1, 0.05f, 1)));
@@ -226,13 +220,6 @@ public final class NTPlacedTrees {
         // Small spruce shrubs, now and then
         register(context, BLUE_SPRUCE_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_SPRUCE_SHRUB_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
-
-        // Aspens grow in their own stands (noise-driven, about 40 blocks across) instead of scattered through the spruces,
-        // and never where another tree's trunk or canopy is in the way.
-        register(context, SILVER_ASPEN_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.SILVER_ASPEN_KEY),
-                List.of(NoiseBasedCountPlacement.of(4, 80.0D, -0.3D), InSquarePlacement.spread(),
-                        SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
-                        spaced(), clearOfCanopy(), BiomeFilter.biome()));
 
         // Saffron Grove's golden aspens use the same stand-style placement.
 
@@ -287,8 +274,6 @@ public final class NTPlacedTrees {
 
         // Sapling survival checks for bonemeal compatibility
 
-
-
         // Maples are the main canopy now; the old pines are thinned out to a minority
         register(context, MAPLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MAPLE_SELECTOR),
                 spacedDryGround(PlacementUtils.countExtra(3, 0.2f, 1)));
@@ -325,8 +310,6 @@ public final class NTPlacedTrees {
 
         // We use a simple 1-count for sapling growth logic
         // Use CountPlacement.of(1) to avoid the "Chance data" exception
-
-
 
         register(context, MYRTLE_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.MYRTLE_TREES_SELECTOR),
                 List.of(
@@ -367,7 +350,6 @@ public final class NTPlacedTrees {
                         spaced(),
                         BiomeFilter.biome()));
 
-
         register(context, OLIVE_TREE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.OLIVE_TREE_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(6)));
 
@@ -380,16 +362,6 @@ public final class NTPlacedTrees {
                 spacedDryGround(PlacementUtils.countExtra(0, 0.1f, 1)));
         register(context, MAQUIS_SHRUB_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MAQUIS_SHRUB_KEY),
                 onDryGround(PlacementUtils.countExtra(6, 0.1f, 1)));
-
-        // Rainforest: a dense canopy of teak and balsa, with a few huge mahogany giants rising out of it
-        register(context, TEAK_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.TEAK_TREE_KEY),
-                spacedDryGround(PlacementUtils.countExtra(1, 0.25f, 1)));
-
-        register(context, BALSA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
-                spacedDryGround(PlacementUtils.countExtra(4, 0.1f, 1)));
-
-        register(context, RAINFOREST_GIANT_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_GIANT_TREE_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
 
         // Ozark Forest: oak and hickory woods with shortleaf pine on the drier ridges
         register(context, OZARK_OAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.POST_OAK_TREE_KEY),
@@ -448,10 +420,6 @@ public final class NTPlacedTrees {
                 withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(4)), NTPlacementFilter.below(ADIRONDACK_TREELINE)));
         register(context, ADIRONDACK_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
                 withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(3)), NTPlacementFilter.below(ADIRONDACK_TREELINE - 15)));
-        register(context, ADIRONDACK_ASPEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_ASPEN_KEY),
-                List.of(NoiseBasedCountPlacement.of(3, 80.0D, -0.3D), InSquarePlacement.spread(),
-                        SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
-                        spaced(), clearOfCanopy(), NTPlacementFilter.below(ADIRONDACK_TREELINE - 25), BiomeFilter.biome()));
 
         // Ozark understory: dogwood and redbud in the gaps between the oaks
 
@@ -475,10 +443,6 @@ public final class NTPlacedTrees {
                 spacedDryGround(PlacementUtils.countExtra(3, 0.1f, 1)));
         register(context, CLOUD_TREE_FERN_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_TREE_FERN_KEY),
                 spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(4, 7))));
-
-        register(context, MAHOGANY_SHRUB_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MAHOGANY_SHRUB_KEY),
-                onDryGround(PlacementUtils.countExtra(4, 0.1f, 2)));   // shrubs: fewer than before, they were very dense
-
 
         register(context, GROTTO_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GROTTO_TREE_KEY),
                 List.of(
