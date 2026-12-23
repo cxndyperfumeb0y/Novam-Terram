@@ -30,7 +30,7 @@ public class CamelGear {
 
     @SubscribeEvent
     public static void onInteract(PlayerInteractEvent.EntityInteract event) {
-        if (!Config.ENABLE_CAMEL_GEAR.get()) return;
+        if (!Config.improved(Config.ENABLE_CAMEL_GEAR)) return;
         if (event.getHand() != InteractionHand.MAIN_HAND || !(event.getTarget() instanceof Camel camel)) return;
         if (!camel.isSaddled() || camel.isBaby()) return;
         Player player = event.getEntity();

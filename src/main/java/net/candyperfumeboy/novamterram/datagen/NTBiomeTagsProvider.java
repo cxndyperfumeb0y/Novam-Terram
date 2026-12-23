@@ -569,7 +569,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         this.tag(BiomeTags.IS_OVERWORLD).addOptional(thaw).addOptional(birch).addOptional(muskeg);
         this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(thaw).addOptional(birch).addOptional(muskeg);
-        this.tag(Tags.Biomes.IS_SNOWY).addOptional(birch).addOptional(muskeg);
+        this.tag(Tags.Biomes.IS_SNOWY).addOptional(muskeg);   // the Silverbirch Taiga is no longer snowy
         this.tag(BiomeTags.IS_OVERWORLD).addOptional(blackwood);
         this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(blackwood);
         this.tag(Tags.Biomes.IS_WET_OVERWORLD).addOptional(blackwood);

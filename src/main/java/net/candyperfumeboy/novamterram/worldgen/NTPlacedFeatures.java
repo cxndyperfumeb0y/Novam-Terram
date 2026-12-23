@@ -78,6 +78,11 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> SILVER_ASPEN_PLACED_KEY      = registerKey("silver_aspen_placed");
     public static final ResourceKey<PlacedFeature> BLUE_ASPEN_PLACED            = registerKey("blue_aspen_placed");
     public static final ResourceKey<PlacedFeature> MEGA_BLUE_SPRUCE_PLACED_KEY  = registerKey("mega_blue_spruce_placed");
+    public static final ResourceKey<PlacedFeature> MEGA_BLUE_ELDER_PLACED_KEY   = registerKey("mega_blue_elder_placed");
+    public static final ResourceKey<PlacedFeature> BLUE_SPRUCE_SHRUB_PLACED     = registerKey("blue_spruce_shrub_placed");
+    public static final ResourceKey<PlacedFeature> SILVERBIRCH_GROVE_PLACED     = registerKey("silverbirch_grove_placed");
+    public static final ResourceKey<PlacedFeature> SILVERBIRCH_GLADE_PLACED     = registerKey("silverbirch_glade_placed");
+    public static final ResourceKey<PlacedFeature> SILVERBIRCH_MEADOW_PLACED    = registerKey("silverbirch_meadow_placed");
     public static final ResourceKey<PlacedFeature> HEATH_SCRUB_PLACED           = registerKey("heath_scrub_placed");
     public static final ResourceKey<PlacedFeature> MANZANITA_PLACED             = registerKey("manzanita_placed");
     public static final ResourceKey<PlacedFeature> CHAPARRAL_POPPY_FIELD_PLACED = registerKey("chaparral_poppy_field_placed");
@@ -513,7 +518,9 @@ public class NTPlacedFeatures {
         NTPlacedTerrain.bootstrap(context);
         NTGeologyWorldgen.placed(context);
         NTTransitional.placed(context);
+        gateSource = "landmarks";
         net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.placed(context);
+        gateSource = "terrain";
         net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.RainforestOverhaul.placed(context);
@@ -563,6 +570,10 @@ public class NTPlacedFeatures {
             return gateSource;
         }
         String name = key.location().getPath();
+        if ("landmarks".equals(gateSource)
+                || name.matches(".*(_arch|_hoodoo|_spire|_butte|_tor|_cairn|_column|_dome|_umbrella|_pinnacle|_stack|giant_bones|cliff_spike)(_[a-z0-9]+)*_placed")) {
+            return "landmarks";
+        }
         if (name.matches(".*(pool|pond|tarn|spring|sinkhole|oasis|stream|lake|bog|waterfall).*")) {
             return "water";
         }
@@ -595,8 +606,9 @@ public class NTPlacedFeatures {
             List<PlacementModifier> modifiers) {
         List<PlacementModifier> gated = modifiers;
         if (gateSource != null) {
-            gated = new java.util.ArrayList<>(modifiers.size() + 1);
+            gated = new java.util.ArrayList<>(modifiers.size() + 2);
             gated.add(NTPlacementFilter.config(groupFor(key)));
+            gated.add(NTPlacementFilter.vanilla());
             gated.addAll(modifiers);
         }
         PlacedFeature built = new PlacedFeature(configuration, gated);

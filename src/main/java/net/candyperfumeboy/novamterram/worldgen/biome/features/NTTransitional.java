@@ -547,7 +547,7 @@ public final class NTTransitional {
         gate("trees", context, SB_FROST_PLACED, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY),
                 spaced(RarityFilter.onAverageOnceEvery(4)));
         gate("trees", context, SB_BLACK_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACK_SPRUCE_KEY),
-                spaced(RarityFilter.onAverageOnceEvery(7)));
+                spaced(NoiseBasedCountPlacement.of(2, 45.0D, 0.5D)));   // small stands of black spruce among the birches
         gate("trees", context, SB_SNAG_PLACED, configured.getOrThrow(NTConfiguredFeatures.TAIGA_SNAG_KEY),
                 spaced(RarityFilter.onAverageOnceEvery(8)));
         gate("plants", context, SB_BERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),

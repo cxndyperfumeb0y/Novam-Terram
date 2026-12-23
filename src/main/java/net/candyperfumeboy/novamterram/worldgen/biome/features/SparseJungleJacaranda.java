@@ -23,10 +23,10 @@ public final class SparseJungleJacaranda {
     public static void modifiers(net.minecraft.data.worldgen.BootstrapContext<BiomeModifier> context,
                           HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
         // the vanilla trees of the Sparse Jungle give way: only jacarandas grow here, and not many
-        context.register(REMOVE_TREES, new BiomeModifiers.RemoveFeaturesBiomeModifier(
+        context.register(REMOVE_TREES, new net.candyperfumeboy.novamterram.worldgen.NTBiomeModifierTypes.GatedRemove(
                 HolderSet.direct(biomes.getOrThrow(Biomes.SPARSE_JUNGLE)),
                 HolderSet.direct(features.getOrThrow(net.minecraft.data.worldgen.placement.VegetationPlacements.TREES_SPARSE_JUNGLE)),
-                java.util.Set.of(GenerationStep.Decoration.VEGETAL_DECORATION)));
+                GenerationStep.Decoration.VEGETAL_DECORATION, "jungle"));
         context.register(JACARANDA, new BiomeModifiers.AddFeaturesBiomeModifier(
                 HolderSet.direct(biomes.getOrThrow(Biomes.SPARSE_JUNGLE)),
                 HolderSet.direct(features.getOrThrow(NTPlacedFeatures.JUNGLE_JACARANDA_PLACED)),

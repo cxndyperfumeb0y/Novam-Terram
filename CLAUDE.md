@@ -353,3 +353,15 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 - Fallen red spruce logs use `BARE_FALLEN_LOG` (no snow).
 - Blue Grove: mega blue spruces are back (`MEGA_BLUE_*`, 1 + 25% extra per chunk), glades removed (fixed `CountPlacement.of(11)` fir stand), own aspen shape (`RiparianTree.Kind.BLUE_ASPEN`, `BLUE_ASPEN_PLACED`), blue moss hollows removed from the surface rule (the pool banks use vanilla moss).
 - Textures: glowcap/chanterelle/porcini redrawn, saffron moss top/side redrawn, red podzol recoloured to the red maple leaf ramp.
+
+## Update 100 (config overhaul)
+- `Config.java` sections: `biomes` (master `enable_new_biomes` + one per biome, applied in `NTSlotRules.give`), `vanilla_biomes` (master + 14 family switches), `rocks` (biome/vanilla rocks + one per rock), `features`, `landmarks`, `new_mobs` (master + per mob), `mob_improvements` (master + per behaviour).
+- Mob checks go through `Config.newMob(x)` / `Config.improved(x)` so the masters apply everywhere; `spawnOn` takes a `BooleanSupplier`.
+- Vanilla-biome additions are gated by `NTPlacementFilter.vanilla()` (added to every gated placed feature in `NTPlacedFeatures.register`), which maps the biome at the position to a family via `Config.additionsEnabledIn`. Vanilla tree removals use `NTBiomeModifierTypes.GatedRemove` (our own modifier type) so turning a family off also restores vanilla trees.
+- `landmarks` placement group: Landmarks.java features plus any placed feature named like arch/hoodoo/spire/butte/tor/column/dome/umbrella/cairn/stack/pinnacle/giant_bones/cliff_spike.
+- Changing config paths resets saved values for moved options (mobs.*, terrain.*), all default true.
+- Delivery rule (user, Update 99): send only files changed since the last update, plus an installer; cleanup script only when files must be deleted. Baseline now = pushed GitHub state (origin/main, update 99).
+
+## Update 101 (Blue Grove trees, Silverbirch Taiga overhaul)
+- Blue Grove: `MEGA_BLUE_ELDER` is no longer in the mega selector; it has its own `MEGA_BLUE_ELDER_PLACED_KEY` (1 in 60 chunks). Mega blue spruce `countExtra(1, 0.1f, 1)` (was 0.25). New `BLUE_SPRUCE_SHRUB_KEY/PLACED` (rhododendron-thicket shape in blue spruce wood, 1 in 3).
+- Silverbirch Taiga is no longer frozen: temperature 0.35 (rain, no snow, water doesn't freeze), green grass colours, no snow-block surface, `SB_SNOW`/`SB_FROST` removed from the biome, not tagged IS_SNOWY. New placement: `SILVERBIRCH_GROVE_PLACED` (dense noise groves, scale 28) + thin scatter (`SILVERBIRCH_TREES_PLACED`), black spruce in noise stands, `SILVERBIRCH_GLADE_PLACED`/`MEADOW_PLACED` on open ground. Also takes the hillier part of vanilla Taiga (rule listed after Blackwood).

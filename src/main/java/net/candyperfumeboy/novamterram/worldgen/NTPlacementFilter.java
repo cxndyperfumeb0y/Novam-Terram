@@ -26,6 +26,7 @@ public class NTPlacementFilter extends PlacementFilter {
     private static final String CONFIG = "config";
     private static final String BELOW = "below";
     private static final String AT_OR_ABOVE = "at_or_above";
+    private static final String VANILLA = "vanilla";
 
     public static final MapCodec<NTPlacementFilter> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.STRING.optionalFieldOf("mode", CONFIG).forGetter(f -> f.mode),
@@ -46,6 +47,9 @@ public class NTPlacementFilter extends PlacementFilter {
     /** Only while this group of features is switched on in the config. */
     public static NTPlacementFilter config(String group) { return new NTPlacementFilter(CONFIG, group, 0); }
 
+    /** Only where this biome's family of additions is switched on (our own biomes always pass). */
+    public static NTPlacementFilter vanilla() { return new NTPlacementFilter(VANILLA, "", 0); }
+
     /** Only where the ground is below y. */
     public static NTPlacementFilter below(int y) { return new NTPlacementFilter(BELOW, "", y); }
 
@@ -57,6 +61,7 @@ public class NTPlacementFilter extends PlacementFilter {
         return switch (this.mode) {
             case BELOW -> pos.getY() < this.y;
             case AT_OR_ABOVE -> pos.getY() >= this.y;
+            case VANILLA -> context.getLevel().getBiome(pos).unwrapKey().map(Config::additionsEnabledIn).orElse(true);
             default -> Config.featureEnabled(this.group);
         };
     }

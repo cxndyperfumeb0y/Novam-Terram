@@ -71,10 +71,10 @@ public final class SavannaRevamp {
     }
 
     public static void modifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
-        context.register(REMOVE_VANILLA_TREES, new BiomeModifiers.RemoveFeaturesBiomeModifier(
+        context.register(REMOVE_VANILLA_TREES, new net.candyperfumeboy.novamterram.worldgen.NTBiomeModifierTypes.GatedRemove(
                 HolderSet.direct(biomes.getOrThrow(Biomes.SAVANNA), biomes.getOrThrow(Biomes.SAVANNA_PLATEAU)),
                 HolderSet.direct(features.getOrThrow(VegetationPlacements.TREES_SAVANNA)),
-                Set.of(GenerationStep.Decoration.VEGETAL_DECORATION)));
+                GenerationStep.Decoration.VEGETAL_DECORATION, "savanna"));
 
         add(context, biomes, features, "savanna", Biomes.SAVANNA, FULL);
         add(context, biomes, features, "plateau", Biomes.SAVANNA_PLATEAU, FULL);

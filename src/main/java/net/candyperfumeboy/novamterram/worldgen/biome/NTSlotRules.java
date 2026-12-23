@@ -24,7 +24,7 @@ public final class NTSlotRules {
     /** Starts a rule: "part of these vanilla biomes becomes this biome". Earlier rules win. */
     @SafeVarargs
     public final Rule give(ResourceKey<Biome> replacement, BooleanSupplier enabled, ResourceKey<Biome>... vanilla) {
-        Rule rule = new Rule(replacement, enabled, Set.of(vanilla));
+        Rule rule = new Rule(replacement, () -> net.candyperfumeboy.novamterram.Config.ENABLE_NEW_BIOMES.get() && enabled.getAsBoolean(), Set.of(vanilla));
         rules.add(rule);
         return rule;
     }

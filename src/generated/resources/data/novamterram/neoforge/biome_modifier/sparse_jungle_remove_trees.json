@@ -1,6 +1,7 @@
 {
-  "type": "neoforge:remove_features",
+  "type": "novamterram:gated_remove_features",
   "biomes": "minecraft:sparse_jungle",
+  "family": "jungle",
   "features": "minecraft:trees_sparse_jungle",
-  "steps": "vegetal_decoration"
+  "step": "vegetal_decoration"
 }

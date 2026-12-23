@@ -48,7 +48,7 @@ public class CamelBehaviours {
 
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
-        if (!Config.ENABLE_CAMEL_BEHAVIOURS.get()) return;
+        if (!Config.improved(Config.ENABLE_CAMEL_BEHAVIOURS)) return;
         if (!(event.getEntity() instanceof Camel camel) || camel.level().isClientSide) return;
         int t = camel.tickCount;
         long now = camel.level().getGameTime();
@@ -108,7 +108,7 @@ public class CamelBehaviours {
     /** A hurt camel alarms the herd. */
     @SubscribeEvent
     public static void onHurt(LivingIncomingDamageEvent event) {
-        if (!Config.ENABLE_CAMEL_BEHAVIOURS.get()) return;
+        if (!Config.improved(Config.ENABLE_CAMEL_BEHAVIOURS)) return;
         if (!(event.getEntity() instanceof Camel hurt) || hurt.level().isClientSide) return;
         Entity attacker = event.getSource().getEntity();
         if (attacker == null) return;   // falls, fire and the like are not an enemy to run from
@@ -124,7 +124,7 @@ public class CamelBehaviours {
     /** Camels leave a little leather behind. */
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent event) {
-        if (!Config.ENABLE_CAMEL_BEHAVIOURS.get()) return;
+        if (!Config.improved(Config.ENABLE_CAMEL_BEHAVIOURS)) return;
         if (!(event.getEntity() instanceof Camel camel) || camel.level().isClientSide || camel.isBaby()) return;
         int count = camel.getRandom().nextInt(3);
         if (count > 0) {

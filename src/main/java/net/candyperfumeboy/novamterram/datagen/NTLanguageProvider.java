@@ -217,12 +217,14 @@ public class NTLanguageProvider extends LanguageProvider {
         add(prefix + "section.novamterram.common.toml.title", "Novam Terram Settings");
 
         Map<String, String> sections = new LinkedHashMap<>();
-        sections.put("biomes", "Biomes");
+        sections.put("biomes", "New Biomes");
         sections.put("region", "Biome Frequency");
+        sections.put("vanilla_biomes", "Vanilla Biome Additions");
+        sections.put("rocks", "Rocks and Stone");
         sections.put("features", "Features");
-        sections.put("terrain", "Terrain and Rocks");
-        sections.put("mobs", "Mobs");
-        sections.put("rocks", "Rocks");
+        sections.put("landmarks", "Landmarks");
+        sections.put("new_mobs", "New Mobs");
+        sections.put("mob_improvements", "Mob Improvements");
         sections.forEach((section, title) -> {
             add(prefix + section, title);
             add(prefix + section + ".title", title);

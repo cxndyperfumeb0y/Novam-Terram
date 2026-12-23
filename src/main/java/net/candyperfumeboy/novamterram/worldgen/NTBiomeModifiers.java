@@ -297,13 +297,13 @@ public class NTBiomeModifiers {
 
     private static void registerForestRevampModifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
         // 1. Remove Vanilla Trees (Cleanup)
-        context.register(FOREST_VISION_CLEANUP, new BiomeModifiers.RemoveFeaturesBiomeModifier(
+        context.register(FOREST_VISION_CLEANUP, new net.candyperfumeboy.novamterram.worldgen.NTBiomeModifierTypes.GatedRemove(
                 HolderSet.direct(biomes.getOrThrow(Biomes.FOREST), biomes.getOrThrow(Biomes.FLOWER_FOREST)),
                 HolderSet.direct(
                         features.getOrThrow(VegetationPlacements.TREES_BIRCH_AND_OAK),
                         features.getOrThrow(VegetationPlacements.TREES_FLOWER_FOREST)
                 ),
-                Set.of(GenerationStep.Decoration.VEGETAL_DECORATION)
+                GenerationStep.Decoration.VEGETAL_DECORATION, "forest"
         ));
 
         // 2. Inject New Tall Oak Vision
@@ -385,7 +385,7 @@ public class NTBiomeModifiers {
     }
     private static void registerBirchRevampModifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
         // 1. Remove Vanilla Birch Trees
-        context.register(BIRCH_VISION_CLEANUP, new BiomeModifiers.RemoveFeaturesBiomeModifier(
+        context.register(BIRCH_VISION_CLEANUP, new net.candyperfumeboy.novamterram.worldgen.NTBiomeModifierTypes.GatedRemove(
                 HolderSet.direct(
                         biomes.getOrThrow(Biomes.BIRCH_FOREST),
                         biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)
@@ -396,7 +396,7 @@ public class NTBiomeModifiers {
                         features.getOrThrow(VegetationPlacements.BIRCH_TALL)
 
                 ),
-                Set.of(GenerationStep.Decoration.VEGETAL_DECORATION)
+                GenerationStep.Decoration.VEGETAL_DECORATION, "birch_forest"
         ));
 
         // 2. Apply Custom Tall Birches

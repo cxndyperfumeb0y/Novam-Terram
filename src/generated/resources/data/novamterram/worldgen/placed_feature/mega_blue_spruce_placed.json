@@ -6,13 +6,17 @@
       "group": "trees"
     },
     {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    },
+    {
       "type": "minecraft:count",
       "count": {
         "type": "minecraft:weighted_list",
         "distribution": [
           {
             "data": 1,
-            "weight": 3
+            "weight": 9
           },
           {
             "data": 2,

@@ -153,6 +153,10 @@ public class NTOverworldRegion extends Region {
         slots.give(NTBiomes.BLACKWOOD_FOREST, Config.ENABLE_BLACKWOOD_FOREST::get, Biomes.TAIGA)
                 .erosion(0.1F, 1.0F)
                 .weirdness(-1.0F, 0.2F);
+        // It is a mild birch wood now, so it also takes the hillier part of the ordinary taiga (listed after the Blackwood, which wins the flat part)
+        slots.give(NTBiomes.SILVERBIRCH_TAIGA, Config.ENABLE_SILVERBIRCH_TAIGA::get, Biomes.TAIGA)
+                .erosion(-1.0F, 0.1F)
+                .weirdness(-1.0F, -0.2F);
         // Snowy plains inland, on the plain (negative weirdness) side only: ice spikes and the coast stay vanilla
         slots.give(NTBiomes.THAW_MEADOWS, Config.ENABLE_THAW_MEADOWS::get, Biomes.SNOWY_PLAINS)
                 .continentalness(0.03F, 1.0F)

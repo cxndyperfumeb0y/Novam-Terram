@@ -53,7 +53,7 @@ public class AnimalRoutines {
     public static void onTick(EntityTickEvent.Post event) {
         Entity entity = event.getEntity();
         if (entity.level().isClientSide || !(entity instanceof Animal animal) || !herdAnimal(entity)) return;
-        if (!Config.ENABLE_ANIMAL_ROUTINES.get()) return;
+        if (!Config.improved(Config.ENABLE_ANIMAL_ROUTINES)) return;
         // Each animal looks up once every five seconds, at a moment of its own, so a herd never moves as one
         if ((animal.tickCount + animal.getId()) % 100 != 0 || !animal.getNavigation().isDone() || !free(animal)) return;
 

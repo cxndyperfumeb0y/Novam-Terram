@@ -3,7 +3,11 @@
   "placement": [
     {
       "type": "novamterram:placement_filter",
-      "group": "trees"
+      "group": "landmarks"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
     },
     {
       "type": "minecraft:rarity_filter",

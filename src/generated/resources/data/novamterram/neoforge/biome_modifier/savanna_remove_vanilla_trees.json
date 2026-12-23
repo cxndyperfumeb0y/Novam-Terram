@@ -1,9 +1,10 @@
 {
-  "type": "neoforge:remove_features",
+  "type": "novamterram:gated_remove_features",
   "biomes": [
     "minecraft:savanna",
     "minecraft:savanna_plateau"
   ],
+  "family": "savanna",
   "features": "minecraft:trees_savanna",
-  "steps": "vegetal_decoration"
+  "step": "vegetal_decoration"
 }

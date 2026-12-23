@@ -382,8 +382,10 @@ public class NTBiomeFactory {
         add(gen, Decoration.LAKES, MiscOverworldPlacements.SPRING_WATER, NTPlacedFeatures.BLUE_POOL_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.SILVER_FOX_DEN_PLACED,   // before the trees, so it gets a clear spot
+                NTPlacedFeatures.MEGA_BLUE_ELDER_PLACED_KEY,    // the super rare elder first of all
                 NTPlacedFeatures.MEGA_BLUE_SPRUCE_PLACED_KEY,   // the giants first, so they get their space
                 NTPlacedFeatures.BLUESPRUCE_TAIGA_PLACED_KEY,
+                NTPlacedFeatures.BLUE_SPRUCE_SHRUB_PLACED,
                 NTPlacedFeatures.BLUE_SNAG_PLACED,
                 NTPlacedFeatures.BLUE_STUMP_PLACED,
                 NTPlacedFeatures.BLUE_BOULDER_FIELD_PLACED,
@@ -1160,17 +1162,17 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
-        // White birches in three outlines, over a snowy floor of ferns, white flowers and frost plants
+        // A cool, rainy boreal birch wood: white birches in thick groves and open flowery glades, stands of black spruce,
+        // a green floor of ferns, berries and fungus. It rains here instead of snowing.
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("soapstone"));
         add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.SILVERBIRCH_GROVE_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_TREES_PLACED,
-                NTTransitional.SB_FROST_PLACED,
                 NTTransitional.SB_BLACK_PLACED,
                 NTTransitional.SB_SNAG_PLACED,
                 NTTransitional.SB_STUMP_PLACED,
                 NTTransitional.SB_ERRATIC_PLACED,
                 NTTransitional.SB_MOSS_PLACED,
-                NTTransitional.SB_SNOW_PLACED,
                 NTTransitional.SB_BERRY_PLACED,
                 NTTransitional.SB_CHANTERELLE_PLACED,
                 NTTransitional.SB_HUCKLEBERRY_PLACED,
@@ -1179,6 +1181,8 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.SILVERBIRCH_SHRUB_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_GRASS_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_FERN_PLACED,
+                NTPlacedFeatures.SILVERBIRCH_GLADE_PLACED,
+                NTPlacedFeatures.SILVERBIRCH_MEADOW_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_FLOWERS_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_RED_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_SNOWBELLS_PLACED);
@@ -1190,10 +1194,10 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 6, 2, 3);
         spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 6, 1, 2);   // the vanilla snowy taiga's bears
 
-        // Snowing, with cold clear air, a pale silver-blue sky and the muted sage of grass under snow
-        return biome(climate(true, 0.0f, 0.6f),
-                colors(0x4466D0, 0x0B2257, 0xC8D8F0, 0x8DB0E8, 0x7FB08C, 0x6BA27C)
-                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_GROVE)),
+        // Cool and rainy (warm enough that water stays liquid and no snow settles), with a pale silver sky and fresh boreal green
+        return biome(climate(true, 0.35f, 0.7f),
+                colors(0x3F6FD0, 0x0B2257, 0xC4D6E8, 0x8DB8EC, 0x86B565, 0x6FA656)
+                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST)),
                 spawns, gen);
     }
 

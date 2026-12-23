@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T21:34:38.0758287	Tags for minecraft:worldgen/biome mod id novamterram
+// 1.21.1	2026-12-23T00:55:23.3228205	Tags for minecraft:worldgen/biome mod id novamterram
 9a235c43a17d6405c08616a900ae67867317678b data/c/tags/worldgen/biome/is_aquatic.json
 c64edff80a07c5c348caeea979784c08eb58abba data/c/tags/worldgen/biome/is_cold/overworld.json
 17e8e1a8ec76f694c6c12cad64a76a0ec57dc382 data/c/tags/worldgen/biome/is_dense_vegetation/overworld.json
@@ -14,7 +14,7 @@ bf45b246c321938229d6cd9a3bb2647ed2521cda data/c/tags/worldgen/biome/is_mountain/
 260bb183c3d4fd685730ecd2e24b72bdf1b6791e data/c/tags/worldgen/biome/is_plains.json
 49f1d6b5203356a255bda97f411d3697b8a01d69 data/c/tags/worldgen/biome/is_rare.json
 d2da52db821f81f8b7b0f1b28c8fe66c8ae68b0b data/c/tags/worldgen/biome/is_sandy.json
-c0e5ac67f124c8525c4630a54c8aa40ec1bf642b data/c/tags/worldgen/biome/is_snowy.json
+058fe0678ab6c202659fd1f731d7cd7403d03fc1 data/c/tags/worldgen/biome/is_snowy.json
 92e2ba38e7441e39186cd12f05d165f44168260b data/c/tags/worldgen/biome/is_sparse_vegetation/overworld.json
 26a5e872ea7c06fee65357ca5feebbb81a62805e data/c/tags/worldgen/biome/is_spooky.json
 d2d42ababfb9ffb3c3e9a7b7d5e4b2b66f7f1412 data/c/tags/worldgen/biome/is_swamp.json

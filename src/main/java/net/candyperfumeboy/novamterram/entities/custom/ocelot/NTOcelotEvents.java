@@ -223,7 +223,7 @@ public class NTOcelotEvents {
     /** Snow leopards and white cats do not freeze; sand cats shrug off cacti and berry thorns. */
     @SubscribeEvent
     public static void onCoatDamage(LivingIncomingDamageEvent event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof Ocelot cat) || cat.level().isClientSide()) return;
         int variant = data(cat).novamterram$getVariant();
         if (variant == 6 && (event.getSource().is(net.minecraft.world.damagesource.DamageTypes.CACTUS)
@@ -251,7 +251,7 @@ public class NTOcelotEvents {
 
     @SubscribeEvent
     public static void onEntityJoin(EntityJoinLevelEvent event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Ocelot ocelot)) return;
 
         CompoundTag tag = ocelot.getPersistentData();
@@ -296,7 +296,7 @@ public class NTOcelotEvents {
 
     @SubscribeEvent
     public static void onBabySpawn(BabyEntitySpawnEvent event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         if (!(event.getChild() instanceof Ocelot baby)) return;
         if (!(event.getParentA() instanceof Ocelot first) || !(event.getParentB() instanceof Ocelot second)) return;
 
@@ -312,7 +312,7 @@ public class NTOcelotEvents {
     // LOWEST so nothing is announced if another handler cancels the death
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onOcelotDeath(LivingDeathEvent event) {
-        if (!net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get()) return;
+        if (!net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS)) return;
         if (!(event.getEntity() instanceof Ocelot ocelot) || ocelot.level().isClientSide()) return;
 
         // Don't destroy whatever it was carrying
@@ -334,7 +334,7 @@ public class NTOcelotEvents {
 
     @SubscribeEvent
     public static void onOcelotTick(EntityTickEvent.Post event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof Ocelot ocelot) || ocelot.level().isClientSide()) return;
         int tick = ocelot.tickCount;
         if (tick % 10 != 0) return; // everything below runs on a multiple of 10
@@ -375,7 +375,7 @@ public class NTOcelotEvents {
     /** A tamed ocelot nearby stops creepers from finishing their fuse. */
     @SubscribeEvent
     public static void onCreeperTick(EntityTickEvent.Post event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof Creeper creeper) || creeper.level().isClientSide()) return;
         // Flint and steel still works
         if (creeper.getSwellDir() <= 0 || creeper.isIgnited()) return;
@@ -517,7 +517,7 @@ public class NTOcelotEvents {
 
     @SubscribeEvent
     public static void onOcelotInteract(PlayerInteractEvent.EntityInteract event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         if (!(event.getTarget() instanceof Ocelot ocelot)) return;
 
         Player player = event.getEntity();
@@ -646,7 +646,7 @@ public class NTOcelotEvents {
 
     @SubscribeEvent
     public static void onOcelotHurt(LivingIncomingDamageEvent event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         Entity source = event.getSource().getEntity();
 
         if (event.getEntity() instanceof Ocelot victim && !victim.level().isClientSide() && isTamed(victim)) {
@@ -681,7 +681,7 @@ public class NTOcelotEvents {
     /** Standing pets curl up while their owner sleeps. */
     @SubscribeEvent
     public static void onPlayerSleep(CanPlayerSleepEvent event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         Player player = event.getEntity();
         if (player.level().isClientSide() || event.getProblem() != null) return;
 
@@ -695,7 +695,7 @@ public class NTOcelotEvents {
 
     @SubscribeEvent
     public static void onPlayerWakeUp(PlayerWakeUpEvent event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         Player player = event.getEntity();
         Level level = player.level();
         if (level.isClientSide()) return;

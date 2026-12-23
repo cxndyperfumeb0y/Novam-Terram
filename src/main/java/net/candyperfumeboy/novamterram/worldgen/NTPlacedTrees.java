@@ -108,7 +108,10 @@ public final class NTPlacedTrees {
 
         // Silverbirch Taiga: a good stand of white birches in three outlines (a rare ghost birch is among them)
         register(context, SILVERBIRCH_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_TREES_SELECTOR),
-                spacedDryGround(NoiseBasedCountPlacement.of(5, 110.0D, 0.1D)));   // stands with open glades
+                spacedDryGround(NoiseBasedCountPlacement.of(3, 90.0D, -0.1D)));   // a thin scatter of birches between the groves
+        // Dense groves: tight stands about 30 blocks across, so the forest is a patchwork of thick birch woods and open glades
+        register(context, SILVERBIRCH_GROVE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_TREES_SELECTOR),
+                spacedDryGround(NoiseBasedCountPlacement.of(9, 28.0D, 0.25D)));
         // Larch Muskeg: lacy larches well apart, with drowned snags between them and low willow-free open bog
         register(context, LARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.LARCH_TREE_KEY),
                 spacedDryGround(NoiseBasedCountPlacement.of(3, 90.0D, 0.0D)));   // loose stands and open bog
@@ -216,7 +219,13 @@ public final class NTPlacedTrees {
                         spaced(), clearOfCanopy(), BiomeFilter.biome()));
         // The old-growth giants, a couple per chunk, never inside another tree
         register(context, MEGA_BLUE_SPRUCE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MEGA_BLUE_SELECTOR_KEY),
-                spacedDryGround(PlacementUtils.countExtra(1, 0.25f, 1)));
+                spacedDryGround(PlacementUtils.countExtra(1, 0.1f, 1)));   // a little thinner than before
+        // The elder: super rare, about one in sixty chunks
+        register(context, MEGA_BLUE_ELDER_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MEGA_BLUE_ELDER_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(60)));
+        // Small spruce shrubs, now and then
+        register(context, BLUE_SPRUCE_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_SPRUCE_SHRUB_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
 
         // Aspens grow in their own stands (noise-driven, about 40 blocks across) instead of scattered through the spruces,
         // and never where another tree's trunk or canopy is in the way.

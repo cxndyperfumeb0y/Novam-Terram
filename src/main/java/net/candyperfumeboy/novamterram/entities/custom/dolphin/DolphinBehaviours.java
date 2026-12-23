@@ -55,7 +55,7 @@ public class DolphinBehaviours {
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
         if (!(event.getEntity() instanceof Dolphin dolphin) || event.getLevel().isClientSide) return;
-        if (!Config.ENABLE_DOLPHIN_BEHAVIOURS.get()) return;
+        if (!Config.improved(Config.ENABLE_DOLPHIN_BEHAVIOURS)) return;
         dolphin.goalSelector.addGoal(1, new RescueSwimmerGoal(dolphin));
         dolphin.goalSelector.addGoal(3, new PodFollowGoal(dolphin));
         dolphin.goalSelector.addGoal(4, new PodLeapGoal(dolphin));
@@ -71,7 +71,7 @@ public class DolphinBehaviours {
     // ---------------------------------------------------------------- gifts
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onFeed(PlayerInteractEvent.EntityInteract event) {
-        if (!Config.ENABLE_DOLPHIN_BEHAVIOURS.get()) return;
+        if (!Config.improved(Config.ENABLE_DOLPHIN_BEHAVIOURS)) return;
         if (!(event.getTarget() instanceof Dolphin dolphin) || event.getLevel().isClientSide) return;
         if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND || !event.getItemStack().is(ItemTags.FISHES)) return;
         var data = dolphin.getPersistentData();
@@ -147,7 +147,7 @@ public class DolphinBehaviours {
     @SubscribeEvent
     public static void onCalfHurt(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
         if (!(event.getEntity() instanceof DolphinCalfEntity calf) || calf.level().isClientSide) return;
-        if (!Config.ENABLE_DOLPHIN_BEHAVIOURS.get()) return;
+        if (!Config.improved(Config.ENABLE_DOLPHIN_BEHAVIOURS)) return;
         if (!(event.getSource().getEntity() instanceof net.minecraft.world.entity.LivingEntity attacker) || attacker instanceof Dolphin) return;
         if (attacker instanceof Player p && (p.isCreative() || p.isSpectator())) return;
         for (Dolphin adult : calf.level().getEntitiesOfClass(Dolphin.class, calf.getBoundingBox().inflate(16.0D), d -> !d.isBaby() && d.isAlive())) {

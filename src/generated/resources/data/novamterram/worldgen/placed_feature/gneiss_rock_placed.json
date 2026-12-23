@@ -6,6 +6,10 @@
       "group": "landforms+rock_gneiss"
     },
     {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    },
+    {
       "type": "minecraft:count",
       "count": 8
     },

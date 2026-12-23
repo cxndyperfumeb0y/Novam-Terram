@@ -28,7 +28,7 @@ public class NTLlamaEvents {
 
     @SubscribeEvent
     public static void onLlamaJoin(EntityJoinLevelEvent event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_LLAMA_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_LLAMA_BEHAVIOURS))) return;
         if (event.getEntity() instanceof Llama llama) {
             // 1. MOUNTAIN AGILITY: Step up full blocks
             var stepHeight = llama.getAttribute(Attributes.STEP_HEIGHT);
@@ -49,7 +49,7 @@ public class NTLlamaEvents {
 
     @SubscribeEvent
     public static void onLlamaTick(EntityTickEvent.Post event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_LLAMA_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_LLAMA_BEHAVIOURS))) return;
         if (event.getEntity() instanceof Llama llama) {
 
             // --- A. RIDING & STEERING ---
@@ -113,7 +113,7 @@ public class NTLlamaEvents {
 
     @SubscribeEvent
     public static void onLlamaCombat(LivingIncomingDamageEvent event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_LLAMA_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_LLAMA_BEHAVIOURS))) return;
         // --- E. CARAVAN DEFENSIVE VOLLEY ---
         if (event.getEntity() instanceof Llama victim && victim.inCaravan() && event.getSource().getEntity() instanceof LivingEntity attacker) {
             Llama head = victim.getCaravanHead();

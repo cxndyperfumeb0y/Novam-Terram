@@ -225,8 +225,10 @@ final class NTConfiguredTrees {
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
-                PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_ELDER_KEY)),
-                PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_STOUT_KEY)))));
+                PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_STOUT_KEY)))));   // the elder is placed on its own, super rare
+        // Low blue spruce shrubs: a spruce thicket of a block or two, now and then among the trees
+        register(context, BLUE_SPRUCE_SHRUB_KEY, NTFeatures.RHODODENDRON_THICKET.get(),
+                hand(NTBlocks.BLUE_SPRUCE.log.get(), NTBlocks.BLUE_SPRUCE.leaves.get(), 1, 1.8F, 0F));
         register(context, BLUE_FIR_SELECTOR_KEY, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
                 PlacementUtils.inlinePlaced(configured.getOrThrow(BLUE_FIR_TALL_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(BLUE_FIR_TALL_KEY)),

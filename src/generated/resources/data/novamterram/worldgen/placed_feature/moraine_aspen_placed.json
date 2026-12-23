@@ -6,6 +6,10 @@
       "group": "trees"
     },
     {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    },
+    {
       "type": "minecraft:noise_threshold_count",
       "above_noise": 4,
       "below_noise": 0,

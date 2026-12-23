@@ -497,12 +497,12 @@ public class NTSurfaceRules {
                 GRASS), DIRT);
     }
 
-    // ---- Silverbirch Taiga: birch-litter podzol and coarse dirt, with drifts of snow block ----
+    // ---- Silverbirch Taiga: green grass with birch-litter podzol, moss in the damp and coarse dirt (no snow) ----
     private static RuleSource silverbirchTaiga() {
         return landSurface(sequence(
-                when(noise(Noises.POWDER_SNOW, 0.5), SNOW_BLOCK),
-                when(noise(Noises.PATCH, 0.5), PODZOL),
-                when(noise(Noises.SURFACE, 0.45), COARSE_DIRT),
+                when(noise(Noises.PATCH, 0.55), PODZOL),
+                when(noise(Noises.GRAVEL, 0.62), MOSS_BLOCK),
+                when(noise(Noises.SURFACE, 0.55), COARSE_DIRT),
                 GRASS), DIRT);
     }
 

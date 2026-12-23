@@ -6,6 +6,10 @@
       "group": "plants"
     },
     {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 22
     },

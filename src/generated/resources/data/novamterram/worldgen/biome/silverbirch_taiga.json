@@ -6,19 +6,19 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 0.6,
+  "downfall": 0.7,
   "effects": {
-    "fog_color": 13162736,
-    "foliage_color": 7053948,
-    "grass_color": 8368268,
+    "fog_color": 12900072,
+    "foliage_color": 7317078,
+    "grass_color": 8828261,
     "music": {
       "max_delay": 24000,
       "min_delay": 12000,
       "replace_current_music": false,
-      "sound": "minecraft:music.overworld.grove"
+      "sound": "minecraft:music.overworld.forest"
     },
-    "sky_color": 9285864,
-    "water_color": 4482768,
+    "sky_color": 9287916,
+    "water_color": 4157392,
     "water_fog_color": 729687
   },
   "features": [
@@ -72,14 +72,13 @@
     ],
     [
       "minecraft:glow_lichen",
+      "novamterram:silverbirch_grove_placed",
       "novamterram:silverbirch_trees_placed",
-      "novamterram:sb_frost_spruce_placed",
       "novamterram:sb_black_spruce_placed",
       "novamterram:sb_snag_placed",
       "novamterram:sb_stump_placed",
       "novamterram:sb_erratic_placed",
       "novamterram:sb_moss_placed",
-      "novamterram:sb_snow_placed",
       "novamterram:sb_berry_placed",
       "novamterram:sb_chanterelle_placed",
       "novamterram:sb_huckleberry_placed",
@@ -88,6 +87,8 @@
       "novamterram:silverbirch_shrub_placed",
       "novamterram:silverbirch_grass_placed",
       "novamterram:silverbirch_fern_placed",
+      "novamterram:silverbirch_glade_placed",
+      "novamterram:silverbirch_meadow_placed",
       "novamterram:silverbirch_flowers_placed",
       "novamterram:silverbirch_red_placed",
       "novamterram:silverbirch_snowbells_placed"
@@ -232,5 +233,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.0
+  "temperature": 0.35
 }

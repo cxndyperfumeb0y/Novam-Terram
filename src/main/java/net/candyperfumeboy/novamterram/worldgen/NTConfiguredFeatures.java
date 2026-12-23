@@ -216,6 +216,7 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> POPLAR_TREE_KEY = registerKey("poplar_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_ASPEN_KEY = registerKey("blue_aspen");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_SPRUCE_KEY = registerKey("mega_blue_spruce");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_SPRUCE_SHRUB_KEY = registerKey("blue_spruce_shrub");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_ELDER_KEY = registerKey("mega_blue_elder");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_STOUT_KEY = registerKey("mega_blue_stout");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_SELECTOR_KEY = registerKey("mega_blue_selector");

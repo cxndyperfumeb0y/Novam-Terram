@@ -28,7 +28,7 @@ public class NTRabbitEvents {
 
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
-        if (!(net.candyperfumeboy.novamterram.Config.ENABLE_RABBIT_BEHAVIOURS.get())) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_RABBIT_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof Rabbit rabbit) || rabbit.level().isClientSide || !rabbit.isAlive()) return;
         if ((rabbit.tickCount + rabbit.getId()) % 40 != 0) return;
         Level level = rabbit.level();

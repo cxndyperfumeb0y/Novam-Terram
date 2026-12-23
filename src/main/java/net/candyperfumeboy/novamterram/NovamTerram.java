@@ -49,6 +49,7 @@ public class NovamTerram {
         // Systems
         NTCreativeModTabs.register(modEventBus);
         NTLootModifiers.register(modEventBus);
+        net.candyperfumeboy.novamterram.worldgen.NTBiomeModifierTypes.register(modEventBus);
 
         // Lifecycle Events
         modEventBus.addListener(this::commonSetup);

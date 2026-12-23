@@ -56,7 +56,14 @@ final class NTPlacedPlants {
         register(context, SILVERBIRCH_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_FLOWERS_KEY),
                 underCanopy(CountPlacement.of(1)));
         register(context, SILVERBIRCH_SNOWBELLS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_SNOWBELLS_KEY),
-                underCanopy(RarityFilter.onAverageOnceEvery(2)));
+                underCanopy(RarityFilter.onAverageOnceEvery(6)));
+        // The glades: open ground away from any canopy gets flower drifts and tall grass
+        register(context, SILVERBIRCH_GLADE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_FLOWERS_KEY),
+                List.of(CountPlacement.of(2), InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(0),
+                        PlacementUtils.HEIGHTMAP_TOP_SOLID, NTPlacedTrees.clearOfCanopy(), BiomeFilter.biome()));
+        register(context, SILVERBIRCH_MEADOW_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
+                List.of(CountPlacement.of(2), InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(0),
+                        PlacementUtils.HEIGHTMAP_TOP_SOLID, NTPlacedTrees.clearOfCanopy(), BiomeFilter.biome()));
 
         // Larch Muskeg: bog plants, bog blueberries and coarse sedge grass
         register(context, MUSKEG_PLANTS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOG_PLANTS_KEY),

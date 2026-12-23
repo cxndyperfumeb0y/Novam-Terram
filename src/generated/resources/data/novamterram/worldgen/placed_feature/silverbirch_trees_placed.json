@@ -6,10 +6,14 @@
       "group": "trees"
     },
     {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    },
+    {
       "type": "minecraft:noise_based_count",
-      "noise_factor": 110.0,
-      "noise_offset": 0.1,
-      "noise_to_count_ratio": 5
+      "noise_factor": 90.0,
+      "noise_offset": -0.1,
+      "noise_to_count_ratio": 3
     },
     {
       "type": "minecraft:in_square"

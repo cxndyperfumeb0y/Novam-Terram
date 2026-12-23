@@ -95,24 +95,24 @@ public class NTEntityEvents {
         // and the game already checks there is enough empty space (ON_GROUND).
         @SubscribeEvent
         public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
-            spawnOn(event, NTEntities.HYENA.get(), Config.ENABLE_HYENA, ground ->
+            spawnOn(event, NTEntities.HYENA.get(), () -> Config.newMob(Config.ENABLE_HYENA), ground ->
                     ground.is(BlockTags.ANIMALS_SPAWNABLE_ON) || ground.is(Blocks.COARSE_DIRT));
 
-            spawnOn(event, NTEntities.SILVER_FOX.get(), Config.ENABLE_SILVER_FOX, ground ->
+            spawnOn(event, NTEntities.SILVER_FOX.get(), () -> Config.newMob(Config.ENABLE_SILVER_FOX), ground ->
                     isForestFloor(ground) || ground.is(BlockTags.FOXES_SPAWNABLE_ON));
 
-            spawnOn(event, NTEntities.DESERT_FOX.get(), Config.ENABLE_DESERT_FOX, ground ->
+            spawnOn(event, NTEntities.DESERT_FOX.get(), () -> Config.newMob(Config.ENABLE_DESERT_FOX), ground ->
                     ground.is(BlockTags.SAND) || ground.is(BlockTags.ANIMALS_SPAWNABLE_ON));
 
-            spawnOn(event, NTEntities.FAUN.get(), Config.ENABLE_FAUN, ModBusEvents::isForestFloor);
+            spawnOn(event, NTEntities.FAUN.get(), () -> Config.newMob(Config.ENABLE_FAUN), ModBusEvents::isForestFloor);
 
             // Leaves only allow ocelots and parrots to spawn on them, so songbirds start on the
             // ground and fly up into the trees
-            spawnOn(event, NTEntities.SONGBIRD.get(), Config.ENABLE_SONGBIRD, ModBusEvents::isForestFloor);
+            spawnOn(event, NTEntities.SONGBIRD.get(), () -> Config.newMob(Config.ENABLE_SONGBIRD), ModBusEvents::isForestFloor);
 
             // Vanilla camels and bees are in our biome spawn lists but have no placement of their own, which NeoForge
             // logs as an error. These give them the same rules they would normally have.
-            spawnOn(event, EntityType.CAMEL, Config.ENABLE_WILD_CAMELS, ground -> ground.is(BlockTags.SAND) || ground.is(BlockTags.ANIMALS_SPAWNABLE_ON));
+            spawnOn(event, EntityType.CAMEL, () -> Config.improved(Config.ENABLE_WILD_CAMELS), ground -> ground.is(BlockTags.SAND) || ground.is(BlockTags.ANIMALS_SPAWNABLE_ON));
             event.register(EntityType.BEE, SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING,
                     (entityType, level, spawnType, pos, random) -> true,
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
@@ -120,7 +120,7 @@ public class NTEntityEvents {
             // Wild cats live outside the jungle too, so ocelots may stand on more than grass and leaves (switch: mobs.enable_wild_cats)
             event.register(EntityType.OCELOT, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     (entityType, level, spawnType, pos, random) -> {
-                        if (!Config.ENABLE_WILD_CATS.get()) {
+                        if (!Config.improved(Config.ENABLE_WILD_CATS)) {
                             return net.minecraft.world.entity.animal.Ocelot.checkOcelotSpawnRules(entityType, level, spawnType, pos, random);
                         }
                         BlockState ground = level.getBlockState(pos.below());
@@ -131,7 +131,7 @@ public class NTEntityEvents {
                     },
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
-            spawnOn(event, NTEntities.SPECTACLED_BEAR.get(), Config.ENABLE_SPECTACLED_BEAR, ground ->
+            spawnOn(event, NTEntities.SPECTACLED_BEAR.get(), () -> Config.newMob(Config.ENABLE_SPECTACLED_BEAR), ground ->
                     ground.is(BlockTags.ANIMALS_SPAWNABLE_ON) || ground.is(Blocks.STONE)
                             || ground.is(Blocks.ANDESITE) || ground.is(Blocks.TUFF));
 
@@ -139,17 +139,17 @@ public class NTEntityEvents {
             event.register(NTEntities.SUN_BEAR.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     (entityType, level, spawnType, pos, random) -> {
                         BlockState ground = level.getBlockState(pos.below());
-                        return Config.ENABLE_SUN_BEAR.get() && (ground.is(BlockTags.ANIMALS_SPAWNABLE_ON) || ground.is(Blocks.PODZOL)
+                        return Config.newMob(Config.ENABLE_SUN_BEAR) && (ground.is(BlockTags.ANIMALS_SPAWNABLE_ON) || ground.is(Blocks.PODZOL)
                                 || ground.is(Blocks.MUD) || ground.is(Blocks.MOSS_BLOCK) || ground.is(Blocks.COARSE_DIRT));
                     },
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
-            spawnOn(event, NTEntities.BROWN_BEAR.get(), Config.ENABLE_BROWN_BEAR, ModBusEvents::isForestFloor);
+            spawnOn(event, NTEntities.BROWN_BEAR.get(), () -> Config.newMob(Config.ENABLE_BROWN_BEAR), ModBusEvents::isForestFloor);
 
             // Seals haul out on shores: sand, gravel, snow, ice or rock with water close by
             event.register(NTEntities.SEAL.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     (entityType, level, spawnType, pos, random) -> {
-                        if (!Config.ENABLE_SEAL.get()) return false;
+                        if (!Config.newMob(Config.ENABLE_SEAL)) return false;
                         BlockState ground = level.getBlockState(pos.below());
                         boolean shore = ground.is(BlockTags.SAND) || ground.is(BlockTags.SNOW) || ground.is(BlockTags.ICE)
                                 || ground.is(Blocks.GRAVEL) || ground.is(Blocks.STONE) || ground.is(Blocks.COBBLESTONE)
@@ -163,7 +163,7 @@ public class NTEntityEvents {
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
             // Pink river dolphins: deep fresh water in the jungles and rainforests (three blocks of water, any height)
             event.register(NTEntities.RIVER_DOLPHIN.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
-                    (entityType, level, spawnType, pos, random) -> Config.ENABLE_RIVER_DOLPHIN.get()
+                    (entityType, level, spawnType, pos, random) -> Config.newMob(Config.ENABLE_RIVER_DOLPHIN)
                             && level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
                             && level.getBlockState(pos.above()).is(Blocks.WATER)
                             && level.getBlockState(pos.above(2)).is(Blocks.WATER)
@@ -188,7 +188,7 @@ public class NTEntityEvents {
                                       EntityType<net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity> type,
                                       java.util.function.BiPredicate<net.minecraft.world.level.LevelAccessor, BlockPos> biomeRule) {
             event.register(type, SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
-                    (entityType, level, spawnType, pos, random) -> Config.ENABLE_NEW_FISH.get()
+                    (entityType, level, spawnType, pos, random) -> Config.newMob(Config.ENABLE_NEW_FISH)
                             && level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
                             && level.getBlockState(pos.above()).is(Blocks.WATER)
                             && pos.getY() > level.getLevel().getSeaLevel() - 45
@@ -218,14 +218,14 @@ public class NTEntityEvents {
         }
 
         private static <T extends Entity> void spawnOn(RegisterSpawnPlacementsEvent event, EntityType<T> type,
-                                                       net.neoforged.neoforge.common.ModConfigSpec.BooleanValue enabled,
+                                                       java.util.function.BooleanSupplier enabled,
                                                        Predicate<BlockState> validGround) {
             event.register(
                     type,
                     SpawnPlacementTypes.ON_GROUND,
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     (entityType, level, spawnType, pos, random) ->
-                            enabled.get() && validGround.test(level.getBlockState(pos.below())) && level.getRawBrightness(pos, 0) > 8,
+                            enabled.getAsBoolean() && validGround.test(level.getBlockState(pos.below())) && level.getRawBrightness(pos, 0) > 8,
                     RegisterSpawnPlacementsEvent.Operation.REPLACE
             );
         }

@@ -50,7 +50,7 @@ public class EquineHerdBehaviours {
 
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
-        if (!Config.ENABLE_EQUINE_BEHAVIOURS.get()) return;
+        if (!Config.improved(Config.ENABLE_EQUINE_BEHAVIOURS)) return;
         Entity entity = event.getEntity();
         if (!isEquine(entity) || entity.level().isClientSide) return;
         AbstractHorse horse = (AbstractHorse) entity;
@@ -80,7 +80,7 @@ public class EquineHerdBehaviours {
 
     @SubscribeEvent
     public static void onHurt(LivingIncomingDamageEvent event) {
-        if (!Config.ENABLE_EQUINE_BEHAVIOURS.get()) return;
+        if (!Config.improved(Config.ENABLE_EQUINE_BEHAVIOURS)) return;
         Entity hurt = event.getEntity();
         if (!isEquine(hurt) || hurt.level().isClientSide) return;
         Entity attacker = event.getSource().getEntity();
@@ -100,7 +100,7 @@ public class EquineHerdBehaviours {
     // carried out when the horse joins the world.
     @SubscribeEvent
     public static void onFinalizeSpawn(FinalizeSpawnEvent event) {
-        if (!Config.ENABLE_EQUINE_BEHAVIOURS.get() || !(event.getEntity() instanceof Horse horse)) return;
+        if (!Config.improved(Config.ENABLE_EQUINE_BEHAVIOURS) || !(event.getEntity() instanceof Horse horse)) return;
         MobSpawnType type = event.getSpawnType();
         if (type == MobSpawnType.NATURAL || type == MobSpawnType.CHUNK_GENERATION) {
             horse.getPersistentData().putBoolean(COAT_PENDING, true);

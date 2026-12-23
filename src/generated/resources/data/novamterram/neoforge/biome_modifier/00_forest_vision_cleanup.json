@@ -1,12 +1,13 @@
 {
-  "type": "neoforge:remove_features",
+  "type": "novamterram:gated_remove_features",
   "biomes": [
     "minecraft:forest",
     "minecraft:flower_forest"
   ],
+  "family": "forest",
   "features": [
     "minecraft:trees_birch_and_oak",
     "minecraft:trees_flower_forest"
   ],
-  "steps": "vegetal_decoration"
+  "step": "vegetal_decoration"
 }

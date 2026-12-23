@@ -6,6 +6,10 @@
       "group": "plants"
     },
     {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    },
+    {
       "type": "minecraft:noise_threshold_count",
       "above_noise": 10,
       "below_noise": 5,
