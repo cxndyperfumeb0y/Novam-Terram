@@ -14,7 +14,7 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 - No handbuilt structures, no new custom mobs, no ambient particles.
 - No petals or leaf carpets for paulownia/wisteria. Do not re-add the maple bookshelf.
 - DROPPED, never mention: Alps, Dry Forest, Cliffs/Steppe.
-- ON HOLD: brewing/tea expansion, jewelry, curios, tools, gem lamps.
+- ON HOLD: jewelry, curios, tools, gem lamps. (Tea brewing was un-held in update 83.)
 - Noise files go in `data/novamterram/worldgen/noise/`. Worldgen features are written in Java, not JSON.
 - Textures: original pixel art in Mojang style. Script `tools/gen.py` (Python/PIL). Shape-heavy Larch assets are palette-remapped from the user's red_cedar textures. Only change the vanilla Forest biome's grass.
 
@@ -184,3 +184,118 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 - Ridden speed 0.85x/1.5x attribute (was ~0.4x, slower than walking). Rider seat y +0.6 (was +1.1, floated), cub y +1.1 (was inside the body). Smooth turning, swims with rider, hops onto the ledge at the top of a climb.
 - `DefendTrustedPlayerGoal`: a fully trusting, un-ridden bear fights `Enemy` mobs that hurt, or are hurt by, its player.
 - Unverified API: `Entity.canSprint()`, `PlayerRideableJumping` method set, `Vec3.directionFromRotation`, `Mth.rotLerp`, `getFluidHeight(FluidTags.WATER)`, `SoundEvents.POLAR_BEAR_WARNING`.
+
+## Update 59 - fixes from play-testing
+- Fjord Coast rarer: biome band (`NTSpecialPlacement` FJORD_T -0.42..-0.27, FJORD_C -0.14..-0.08) and the terrain gate in `density_function/fjord_boost.json` (continents -0.15..-0.07, temperature -0.42..-0.26) were narrowed together; they must stay in step.
+- Landmarks: `RARITY_SCALE = 4` multiplies every `RARITY` entry in `Landmarks`.
+- Bears: sun bear model no longer has the tongue (`createSunBodyLayer` = plain build), eyes redrawn, `sun_bear_spawn_egg.json` item model added (it was missing); brown bear `JUMP_STRENGTH 0.3` and denoised textures; spectacled bears are all black (0 classic spectacles, 1 brow arcs, 2 masked face + big bib, 3 near plain) - script `/home/claude/tex/bears3.py`.
+- Jungle: datapack overrides `configured_feature/jungle_tree.json` (base height 6, was 4) and `trees_jungle.json` (own fancy oak with base 5, no oak shrub); the shrubs return as `JungleOverhaul` placed feature `bush` using `NoiseThresholdCountPlacement.of(0.3, 22, 0)` so broad patches are clearings.
+- Camel coats re-tinted muted (`camels.py`); six wild cat skins painted from scratch (`wildcats3.py`: bobcat, caracal, jaguar, jaguarundi, serval, snow).
+- `NTOcelotModel` now blends sit/groom/rest poses (WeakHashMap of per-cat blend values) and the tail always sways, keeping time with the stride.
+- Unverified API: `NoiseThresholdCountPlacement.of`, `Attributes.JUMP_STRENGTH`.
+
+## Update 60 - EMI tag names
+- `NTLanguageProvider` adds `tag.item.c.gems.<gem>`, `tag.item.c.ores.<gem>` and `tag.item.c.raw_materials.<gem>` for every gem (EMI logged them as untranslated).
+
+## Update 61
+- Crash fix: `GoatBehaviours.bellFollow` called `goat.getData(GOAT_BELL)` on goats without a bell, which stored a null String attachment (NPE in AttachmentSync, "Failed to serialize data attachment"). Now guarded with `hasData`. Never call `getData` on an attachment with a null default without checking `hasData` first.
+- Spectacled bear: stamina/gallop removed entirely. Riding needs a saddle (synced `DATA_SADDLED`, a trusted player right-clicks with a saddle, it drops on death, saved as "Saddled"). Ridden speed is 0.5x the attribute. In water the bear heaves out onto banks when pushed at them (y 0.36). Leaves have no collision for a ridden bear (`mixin/BlockBehaviourMixin`, uses `SpectacledBearEntity.canPassLeaves()`).
+- `SpectacledSaddleLayer` + `NTBearModel.createSaddleLayer()` (inflated torso, `spectacled_saddle.png`), layer `NTModelLayers.SPECTACLED_SADDLE_LAYER`.
+- Spectacled bear messages are translatable (`message.novamterram.spectacled_bear.*`).
+- Bear textures: eyes are 2 pixels (outer white, inner iris) at row 10 of the head front; sun bear iris amber, outer cream. Spectacled variants 1-3 got eyes back and keep distinct face marks (`/tex/bears4.py` was the patch script).
+- Brown bear hump shrunk to a 4x5x2 box.
+- Llama coats: `FinalizeSpawnEvent` only flags the llama, the coat is applied on `EntityJoinLevelEvent` (vanilla picks colour after the finalize event). Same pattern as horses.
+
+## Update 62: Emerald Rainforest rebuilt as an Amazon lowland forest
+- Direction (user): Amazon lowland for the Rainforest; the Karst Jungle will become the Southeast Asian dipterocarp forest (update 63) and a NEW temperate misty rainforest biome comes after (update 64). Do not mix these looks.
+- Colours (`NTBiomeFactory.createRainforest`): water 0x2FA39A, water fog 0x0F4A48, fog 0xBCD6C4 (pale humid mist, was a dark green), sky 0x7FB2F0, grass 0x5FA838, foliage 0x3F8E2C.
+- `worldgen/tree/RainforestTree.java` (Feature, 4 `Style`s registered in `NTFeatures` as `rainforest_giant/canopy/understory/palm`): GIANT (2x2 trunk, buttress fins, several leaf lobes, heavy vines), CANOPY (lumpy roof of limb lobes), UNDERSTORY, PALM (stripped jungle log trunk, 8 drooping fronds).
+- `worldgen/biome/features/RainforestOverhaul.java`: configured (`rf_*`), placed (`rf_*_placed`) and modifiers (`zzz_rainforest_*`) for kapok and mahogany giants, teak/jungle/balsa canopy, understory, palms, ferns, noise-patched azalea shrubs, blooms (bromeliad, orchid, tulips), podzol/moss disks. It also reuses `jungle_boulder/fallen_log/banana/bush/fruit/jacaranda_placed` from JungleOverhaul for the rainforest biome.
+- `createRainforest` now only keeps melon, waterlily, grass patch, stream, sugar cane and vines (old teak/balsa/giant/mahogany-shrub and vanilla FLOWER_MEADOW removed from it; those keys remain for other biomes).
+- Surface (`NTSurfaceRules.rainforest`): podzol leaf mould and rooted-dirt patches on grass, mud/clay river banks kept; the grey tuff layer under the soil is now plain dirt.
+
+## Update 63: Karst Jungle as a dipterocarp forest, new Misty Rainforest biome, saddle layer import fix
+- Fix: `SpectacledSaddleLayer` imported `RenderLayer` from the wrong package; it is `net.minecraft.client.renderer.entity.layers.RenderLayer`.
+- Karst Jungle (Southeast Asian dipterocarp): `worldgen/tree/DipterocarpTree.java` (COLUMN: dead-straight branch-free trunk with thin buttress fins and a small crown only at the top, 2x2 when height >= 26; STRANGLER: hollow lattice of root columns, aerial roots, mangrove wood). `KarstOverhaul` (`kj_*` features, `zzz_karst_*` modifiers) adds columns (jungle, teak, mahogany giant), stranglers, understory and palms (reusing `RainforestTree` styles), ferns, blooms, moss. `createKarstJungle` no longer lists K_JUNGLE/K_TOWER/K_TERRACE/K_LEANER/K_MEGA/K_TEAK (the keys still exist). Towers, sinkholes, pools, boulders, bush, tree fern, vines unchanged.
+- New biome `novamterram:misty_rainforest` (display "Misty Rainforest", config `biomes.enable_misty_rainforest`): cool (0.45), downfall 0.95, pale fog 0xD3DCD9. Placement: `NTOverworldRegion` takes OLD_GROWTH_SPRUCE_TAIGA and DARK_FOREST at humidity >= 0.55, continentalness -0.2..0.3 (before the Autumnal Taiga rules). Surface `mistyRainforest()` (moss, podzol, rooted dirt, muddy banks). Trees: `worldgen/tree/MistyTree.java` (SITKA giant conifer, HEMLOCK, CEDAR with flared foot, MAPLE hung with vine moss); `MistyOverhaul` (`misty_*`, modifiers `zzz_misty_*`) adds trees, ferns, moss carpet, mushrooms, berries, vines, moss/podzol disks, mossy boulders, fallen spruce logs, streams. Tags added at the end of `NTBiomeTagsProvider`. Spawns: wolf, fox, rabbit, brown bear, songbird, squid.
+- Phases of the user's rainforest request are now all done: Amazon (62), dipterocarp Karst (63), Misty (63).
+
+## Update 64
+- Spawn guard `entities/NTDaylightSpawnEvents` (FinalizeSpawnEvent): no natural daytime hostile spawns on the surface of Rainforest, Karst Jungle, Misty Rainforest.
+- Rainforest/Karst: fewer trees, more open lobes, lighter grass/foliage; ponds + lakes (`rf_pond`, `rf_lake`, SEALED_POOL, LAKES step); lowland basins deeper, rivers wider; ground plants moved to LOCAL_MODIFICATIONS with `onGround` (before trees).
+- Misty Rainforest: own flora (`SWORD_FERN`, `SKUNK_CABBAGE`, `WOOD_SORREL`), `NurseLog` feature, trees attached/sparser, moss blocks mostly removed, no generic moss carpet.
+- Matorral Hills: gentler ramp in `andean_boost.json`, MATORRAL_E_MAX -0.02, Andean sky/water colours. Brown bear hump removed. Sun bear pupils black. Spectacled bears: 8 variants (0 = user's original, 1-7 patterns, same eyes).
+
+## Update 65
+- Misty Rainforest has its own woods: `SITKA_SPRUCE`, `HEMLOCK` wood sets (Update 66: bigleaf maple dropped, existing MAPLE used; its textures may linger unused) (NTWoodTypes, NTBoatEntities, NTTreeGrowers -> `misty_sitka/hemlock/maple` configured keys, NTBlocks, WOOD_SETS). Textures generated by recolouring (`/home/claude/tex/woods.py`). Red cedar kept. MistyOverhaul trees and nurse logs use them.
+
+## Update 68
+- Custom door/trapdoor/sapling art for every mod wood that was only a vanilla recolour (generator `/home/claude/tex/woods3.py`: 15 door styles, 15 trapdoor styles, 16 sapling silhouettes; palettes sampled from each wood's own planks/leaves/log). Red cedar and larch keep their doors/trapdoors, baobab keeps its sapling. Door ITEM icons follow the vanilla layout: the door downscaled to 10x14 at (3,2), outer ring darkened.
+
+## Update 69
+- Five new fish (user lifted the no-new-mobs rule for aquatic life/animals): pike, perch, arapaima, sardine, clownfish. One class `entities/custom/fish/NTFishEntity` (AbstractSchoolingFish, WATER_AMBIENT) + `NTFishRenderer` (vanilla CodModel / SalmonModel + own texture `textures/entity/fish/<name>.png`). Buckets (`<name>_bucket`, MobBucketItem), spawn eggs (item model JSONs handwritten), loot tables in `data/novamterram/loot_table/entities/`. Config `mobs.enable_new_fish`.
+- Spawn rules are custom (`NTEntityEvents.fishSpawn`): need 2 blocks of water, any height (our ponds/lakes sit above sea level), biome rule per fish. Spawn lists via `NTBiomeModifiers.fishSpawns` (freshwater fish on #is_overworld, sea fish on #is_ocean, extra vanilla salmon/cod). Frogs in the three rainforests, pandas in Karst Jungle.
+- Textures generated by `/home/claude/tex/fish.py` (recoloured vanilla cod/salmon + stripes/spots).
+- Still to do from the user's "aquatic life + animals" ask: otter and other new land/river mobs, aquatic plants/blocks.
+
+## Update 70
+- Otter (`entities/custom/otter/`): `OtterEntity extends SealEntity` (reuses seal AI, coats 0 river / 1 dark / 2 sea), own `OtterModel` (layer `NTModelLayers.OTTER_LAYER`), `OtterRenderer`, textures `entity/otter/otter_{river,dark,sea}.png` (painted by `/home/claude/tex/otter_dolphin.py` using box-UV layout). Config `mobs.enable_otter`. Spawns along banks (water within 6) in forests/taigas/jungles/swamps/coasts/Rainforest/Misty.
+- Dolphins: `NTDolphinRenderer` replaces the vanilla dolphin renderer (4 skins by UUID: vanilla, slate, silver, spotted); bigger pods in oceans (`dolphin_pods`); rare pink river dolphin `RiverDolphinEntity extends Dolphin` (`river_dolphin`, weight 1, deep fresh water in jungles/Rainforest/Karst; config `mobs.enable_river_dolphin`).
+- `ShoreFlora` (marsh marigold, pickerelweed: placed only beside water in every overworld biome; modifiers `zzz_shore_*`).
+
+## Update 71
+- `entities/custom/dolphin/DolphinBehaviours` (config `mobs.enable_dolphin_behaviours`): goals added to every Dolphin on join (vanilla and river): pod following (lowest id leads; calves stay with an adult), synchronised leaps, rescue of swimmers with air < 60, hunting wild fish/squid (not bucketed fish), and gifts after being fed fish (30% chance, 3-minute cooldown, via persistent data + EntityTickEvent). Vanilla already has FollowBoatGoal, so no bow-riding was added.
+
+## Update 72
+- `MistyTree` rebuilt: conifers grow from real log boughs (face-connected, whorls on the golden angle) and leaves are only placed hugging boughs/trunk, so no crown can float; hemlock has a bent, nodding leader; maple forks into limbs + twigs with leaf clumps centred on log tips (`connectedLine` = 6-connected logs). Old disc-based crowns (the cause of detached leaves) are gone.
+
+## Update 73
+- Misty Rainforest now follows the Olympic (Hoh/Quinault) rainforest: terrain via `density_function/misty_valley_boost.json` (noise `misty_valley`; masked by cool/wet/near-coast climate window; |noise| spline = river channel -> flat floodplain -> terraces -> ridges; hooked into `terrain_boosts.json`), glacial gravel bars on the shore surface rule, moss-carpet epiphytes on maple limbs. Valley depths/heights are guesses and may need tuning.
+
+## Update 75
+- Misty Rainforest trees rebuilt again (`MistyTree`): smooth solid tiered crowns (no random speckle), ring underside, log spokes (4 cardinal + 4 diagonal) through each tier, `TreeBuilder.finish(4)` discards any leaf more than 4 leaves from wood. Maple removed from the biome (feature class kept so the registry stays valid). More trees per chunk. Moss-curtain vines hang only from the crown underside.
+- Otter model rebuilt (`OtterModel`): hierarchical spine (chest -> hips -> 3 tail segments), neck/head with muzzle and ears, webbed feet; textures from `/home/claude/tex/otter2.py`. Animations are a first guess.
+
+## Update 76
+- 22 new regional fish, all driven by the table in `entities/custom/fish/NTFish.java` (entity types, spawn eggs, buckets, attributes, spawn rules, renderers, biome spawns, bucket models all loop over `NTFish.ALL`; registered from `NTEntities.register`/`NTItems.register`). Adding a fish = one `add(...)` row + `/home/claude/tex/fish2.py` entry (texture, bucket, egg model, loot). Fish live only in the biomes listed in their row (tags/keys).
+
+## Update 77
+- Every fish now has its own hand-shaped model instead of recoloured cod/salmon: `entities/custom/fish/NTFishModels.java` is GENERATED by `/home/claude/tex/fishgen.py` (27 species table: body/head/snout/jaw/bill/barbels/fins/finlets/scutes, UV packed automatically, textures painted by the same script). `NTFishModel` animates (sway, tail wave, forked tails, pectoral flaps). Layers registered in `NovamTerramClient.registerLayerDefinitions` from `NTFishModels.NAMES`.
+- Tags: entity types `novamterram:fish, freshwater_fish, saltwater_fish, schooling_fish, big_fish, small_fish, reef_fish, cold_water_fish, rainforest_fish, swamp_fish, seal_prey, otter_prey` (handwritten JSON in `data/novamterram/tags/entity_type`), plus fish added to `minecraft:aquatic, can_breathe_under_water, not_scary_for_pufferfish, axolotl_hunt_targets` and `bear_prey`; item tags `novamterram:fish_buckets, fish_spawn_eggs` and `c:buckets/entity_water` (NTItemTagProvider). Seals/otters hunt by tag (`SealEntity.preyTag()`).
+
+## Update 78
+- The Misty Rainforest is REMOVED (biome key, factory, region slot, surface rule, biome tags, lang, config toggle, biome modifiers, terrain boost). `misty_valley_boost.json` / `misty_valley.json` neutralised (not deleted); `MistyOverhaul` now only registers the `misty_sitka`/`misty_hemlock` configured features so Sitka spruce / hemlock saplings still grow (`MistyTree` kept). Sitka/hemlock wood sets, sword fern, wood sorrel, skunk cabbage remain as plain content.
+- Fish sizes: each fish has a target length in pixels in `/home/claude/tex/fishgen.py` (`TARGET`), turned into `NTFishModels.scale(name)`; hitboxes in `NTFish`/`NTEntities` follow. Fish textures got fur-free noise: low/mid-frequency tone, scale lattice, speckles, fin rays.
+- Otter model regenerated by `/home/claude/tex/ottergen.py` (chest/waist/hips, thicker tapered tail, whisker pad, nose, ears, webbed paws) with fur-noise textures. The Sketchfab reference could not be read (only metadata, NoAI notice), so it is an original design.
+
+## Update 79
+- Sitka spruce and hemlock wood sets REMOVED (blocks, wood types, boats, tree growers, features). `MistyTree.java` is now unused (kept, not deleted); `MistyOverhaul` is an empty stub. Old `sitka_spruce_*` / `hemlock_*` textures may linger on disk and can be deleted by hand.
+- Otter: the second Sketchfab link returned an empty page, so no model could be read; the update-78 otter stays.
+
+## Update 80
+- Otter model now comes from the player-supplied Blockbench glTF (`otter.gltf`, skin `nutria_skin.png`): geometry/UVs extracted by `/home/claude/tex/otter_gltf.py` (head with snout, whisker plane and ears; 5x5x13 body; 4 legs; 10-block tail). The supplied skin is the river coat; dark and sea coats are recolours. Animation (swim ripple, lope, sit-up) is new and a first guess.
+
+## Update 81
+- Otter revamped into an original design on top of the supplied nutria model's proportions and palette (`/home/claude/tex/ottergen2.py`): three-section spine (chest/waist/hips), neck, raised broad head with muzzle, nose, chin, ears, eyes and two angled whisker plates, three-segment tail, webbed paws; own fur-noise textures in the supplied skin's plum-brown palette (river/dark/sea). Replaces the update-80 straight import.
+
+## Update 82-83: fish model fix, named cats, softer otter, creative tab, Labrador tea
+- Update 82: `fishgen.py` had the `scale` and `create` switch bodies swapped in `NTFishModels.java` (compile error); fixed in the generator.
+- Named cats: `mixin/CatRendererMixin` (CLIENT mixin, listed under `"client"` in `novamterram.mixins.json`) swaps the texture of any `Cat` whose custom name is Bulleit, Saleem, Goji or Pickles (case-insensitive) for `textures/entity/cat/<name>.png`. Purely visual; renaming restores the real coat. The four coats were removed from `data/minecraft/tags/cat_variant/default_spawns.json` (they only exist by name now; the variants are still registered).
+- Cat textures: eye row y=6, x=5..9 must be symmetric `outer,inner,centre,inner,outer` (calico-derived coats are deliberately odd-eyed). `/home/claude/tex/catfix.py` fixed broken eyes and softened noise/contrast on every custom cat texture (local 5x5 mean, stripe contrast x0.72, named coats x0.5).
+- Otter (generator `/home/claude/tex/ottergen3.py` + `otter_template.java`): parts body (chest) > rump > tail > tail2, head (skull, muzzle, ears; no neck) with whisker plates, four legs; slightly inflated cubes (`CubeDeformation`) instead of stepped boxes. Animation blends rest/swim/land poses with smoothed values stored on `OtterEntity` (`moveAmount`, `swimBlend`, `restBlend`) so nothing snaps. Seven coats (`SealEntity.setCoat` is floorMod 7): 0 river, 1 dark, 2 sea, 3 giant, 4 small_clawed, 5 ginger, 6 cream; textures `otter_<name>.png`, spawn rolls in `OtterEntity.finalizeSpawn` (coast, jungle/swamp, elsewhere; 2% cream anywhere).
+- Creative tab regrouped: fruit/nuts/berries, gourds, cooking, honey, drinks/teas, mob drops, spawn eggs (land, birds, water), then every fish egg and bucket (`NTFish.ALL`).
+- Labrador tea block texture redrawn (`/home/claude/tex/labrador.py`).
+- Brewing/tea is NO LONGER on hold: the user asked for a kettle block over a fire that brews the mod's teas (update 84).
+
+### Update 83 addendum: tea kettle, fireplace, sphagnum removal
+- **Sphagnum moss carpet removed** (block, patch feature, Cranberry Bog entry). `textures/block/sphagnum.png` may linger; delete by hand.
+- **Tea brewing** lives in `brewing/`: `NTBrewing` (block entity, recipe type/serializer `novamterram:kettle_brewing`, block tag `novamterram:kettle_heat`), `KettleRecipe` (parts = ingredient + count per cup; a stray item that belongs to no part blocks the brew), `KettleBlockEntity` (4 water, 4 ingredient slots of 16, brew progress, finished cups), `NTTeas` (the ONE table of herb tags `novamterram:tea_herbs/NAME` and brews; datagen builds recipes and item tags from it).
+- Blocks: `copper_kettle` (`block/custom/KettleBlock`: water bucket/bottle fill it, ingredients go in one per click, empty hand shows status, sneak+empty hand takes the last ingredient back, glass bottle pours tea; TRIPOD state on campfires) and `fireplace` (`FireplaceBlock`, LIT+FACING, light 14, flint and steel / fire charge / flaming arrow, shovel douses). Heat sources are the tag `kettle_heat` (fireplace, campfires, furnaces, smoker, blast furnace, magma); blocks with LIT only heat while lit.
+- All teas are now brewed ONLY in the kettle (old crafting-table tea recipes removed). New teas: labrador_infusion, wintergreen, rosemary, gentian, poppy, thistle (cleansing), spruce_tip, marsh, berry, meadow_blend, highland_blend. Teas show a description tooltip: lang key = item key + `.desc` (every `ContainerFoodItem.tea(...)` item needs one).
+- Kettle recipe ids: `novamterram:kettle/<name>`; datagen builder `datagen/KettleRecipeBuilder` (saves with a null advancement). EMI has no plugin for the kettle recipe type, so those recipes are not shown in EMI.
+- Textures: `block/kettle_copper.png`, 11 new tea item textures (`/tex/kettle_tex.py`). Kettle/fireplace models are built in `NTBlockStateProvider` (`box(...)` helper with explicit UVs).
+
+## Update 84
+- **EMI plugin** (`compat/emi/NTEmiPlugin` + `KettleEmiRecipe`): optional; EMI is a `compileOnly` API dependency (`dev.emi:emi-neoforge:1.1.23+1.21.1:api` from the Sleeping Town repo in build.gradle). Nothing else references these classes, so the mod runs without EMI. Herb tags have lang keys `tag.item.novamterram.tea_herbs.<name>`.
+- **Named cats** (Saleem, Goji, Pickles, Bulleit) spawn naturally again (added to `cat_variant/default_spawns.json`) AND still get their texture when a cat is named that.
+- **Dolphin breeding** (`entities/custom/dolphin/`): vanilla dolphins have no baby form, so `DolphinCalfEntity` (type `dolphin_calf`, extends Dolphin, `isBaby()` true) is born from two adults; grows up in 12000 ticks into a vanilla or (river parents) a river dolphin. `DolphinBehaviours` adds: feed fish -> love 600 ticks (persistent data `NTLoveUntil`, cooldown `NTBreedCool` 6000), `MateGoal`, pod cap 14 within 48 blocks, fish feed calves (+1200 growth), `JoinHuntGoal` (pod hunts together), calf protection (`LivingDamageEvent.Post`), `BubbleRingGoal`. All under `mobs.enable_dolphin_behaviours`.

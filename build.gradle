@@ -20,6 +20,8 @@ group = mod_group_id
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
     maven { url = 'https://maven.minecraftforge.net/' }
+    // EMI (recipe viewer): only its API is needed to compile the optional kettle plugin
+    maven { name = 'Sleeping Town'; url = 'https://repo.sleeping.town/' }
 }
 
 base {
@@ -137,6 +139,8 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
     implementation "com.github.glitchfiend:TerraBlender-neoforge:${minecraft_version}-${terrablender_version}"
+    // EMI: compile-only API for compat/emi (EMI itself stays optional at runtime)
+    compileOnly "dev.emi:emi-neoforge:1.1.23+1.21.1:api"
 
 }
 
