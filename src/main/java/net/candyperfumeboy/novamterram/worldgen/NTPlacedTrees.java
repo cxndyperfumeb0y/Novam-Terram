@@ -142,7 +142,7 @@ public final class NTPlacedTrees {
         // Miombo Woodland: a real woodland of broad flat-crowned trees with thorn scrub below
         // (a dense stand, but the slow noise thins it out into open clearings: those are the dambos)
         register(context, MIOMBO_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MIOMBO_TREE_KEY),
-                spacedDryGround(NoiseThresholdCountPlacement.of(-0.3D, 0, 3)));   // thinner than before: open glades between the stands
+                spacedDryGround(NoiseThresholdCountPlacement.of(-0.15D, 0, 3)));   // thinner again: open glades between the stands
         register(context, MIOMBO_SCRUB_PLACED, configured.getOrThrow(NTTransitional.MIOMBO_THICKET_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
         // Prairie Scrub: scattered low sage bushes
@@ -171,9 +171,6 @@ public final class NTPlacedTrees {
         // Silverbirch Taiga: low birch thickets and saplings between the trees
         register(context, SILVERBIRCH_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_SHRUB_KEY),
                 onDryGround(RarityFilter.onAverageOnceEvery(2)));
-        // Thaw Meadows: low catkin willows scattered on the open ground
-        register(context, THAW_WILLOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.WILLOW_SHRUB_KEY),
-                onDryGround(RarityFilter.onAverageOnceEvery(2)));
 
         // Birch Forest: lighter stands and open glades. Old Growth Birch: thicker, taller stands.
         // Both use the same slow noise as the Forest, so tree density, ferns and clearings line up.
@@ -200,13 +197,26 @@ public final class NTPlacedTrees {
         register(context, FLOWER_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FLOWER_FOREST_TREE_SELECTOR),
                 forestTrees(NoiseBasedCountPlacement.of(6, 160.0D, 0.25D)));
 
-        register(context, MEGA_BLUE_SPRUCE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MEGA_BLUE_SELECTOR_KEY),
-                spacedDryGround(PlacementUtils.countExtra(2, 0.25f, 1)));   // old-growth giants, a couple per chunk, never inside another tree
+        // The rare frosted-tip spruce, among the blue firs
+        register(context, BLUE_FROST_SPRUCE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(7)));
+        // Flowering thickets for colour
+        register(context, BLUE_RHODODENDRON_PLACED, configured.getOrThrow(NTConfiguredFeatures.RHODODENDRON_KEY),
+                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
 
         List<PlacementModifier> blueTaiga = new ArrayList<>(VegetationPlacements.treePlacement(
-                NoiseBasedCountPlacement.of(14, 100.0D, 0.2D), NTBlocks.BLUE_SPRUCE.sapling.get()));   // stands with clearings
+                CountPlacement.of(11), NTBlocks.BLUE_SPRUCE.sapling.get()));   // a full, even stand: no glades
         blueTaiga.add(blueTaiga.size() - 1, spaced());                                                // no trees inside each other
-        register(context, BLUESPRUCE_TAIGA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BLUESPRUCE_TAIGA_KEY), blueTaiga);
+        register(context, BLUESPRUCE_TAIGA_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BLUE_FIR_SELECTOR_KEY), blueTaiga);
+
+        // The Blue Grove's own aspens, in stands among the firs
+        register(context, BLUE_ASPEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_ASPEN_KEY),
+                List.of(NoiseBasedCountPlacement.of(5, 80.0D, -0.3D), InSquarePlacement.spread(),
+                        SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
+                        spaced(), clearOfCanopy(), BiomeFilter.biome()));
+        // The old-growth giants, a couple per chunk, never inside another tree
+        register(context, MEGA_BLUE_SPRUCE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MEGA_BLUE_SELECTOR_KEY),
+                spacedDryGround(PlacementUtils.countExtra(1, 0.25f, 1)));
 
         // Aspens grow in their own stands (noise-driven, about 40 blocks across) instead of scattered through the spruces,
         // and never where another tree's trunk or canopy is in the way.
@@ -219,7 +229,7 @@ public final class NTPlacedTrees {
 
         // Golden aspens scattered through vanilla birch forests (added by a biome modifier): loose stands, not carpets
         register(context, GOLDEN_ASPEN_BIRCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.GOLDEN_ASPEN_KEY),
-                List.of(NoiseBasedCountPlacement.of(3, 80.0D, 0.0D), InSquarePlacement.spread(),
+                List.of(NoiseBasedCountPlacement.of(2, 80.0D, -0.1D), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID,
                         spaced(), clearOfCanopy(), BiomeFilter.biome()));
 

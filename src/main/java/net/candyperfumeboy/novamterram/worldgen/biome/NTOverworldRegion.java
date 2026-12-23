@@ -68,6 +68,13 @@ public class NTOverworldRegion extends Region {
                     .erosion(-1.0F, 0.55F)
                     .weirdness(band[0], band[1]);
         }
+        // The Piedmont is a biome in its own right: the rolling hardwood countryside that takes the inland, mild-climate part of
+        // ordinary forest (not just a slope below the Appalachians).
+        slots.give(NTBiomes.PIEDMONT, Config.ENABLE_PIEDMONT::get, Biomes.FOREST)
+                .temperature(-0.15F, 0.2F)
+                .continentalness(0.1F, 1.0F)
+                .erosion(-0.4F, 0.5F)
+                .weirdness(-1.0F, 0.35F);
         // The Royal Forest is a grove in the valleys, placed the way the cherry grove is: it takes the mild-climate part of
         // the cherry grove and meadow slots (the low, sheltered ground between the mountains), so it never replaces ordinary forest.
         slots.give(NTBiomes.ROYAL_FOREST, Config.ENABLE_ROYAL_FOREST::get, Biomes.CHERRY_GROVE, Biomes.MEADOW)

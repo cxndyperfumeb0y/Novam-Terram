@@ -10,19 +10,13 @@
             "entries": [
               {
                 "data": {
-                  "Name": "novamterram:wintergreen"
+                  "Name": "minecraft:fern"
                 },
                 "weight": 5
               },
               {
                 "data": {
-                  "Name": "novamterram:bunchberry"
-                },
-                "weight": 2
-              },
-              {
-                "data": {
-                  "Name": "minecraft:fern"
+                  "Name": "minecraft:short_grass"
                 },
                 "weight": 3
               }

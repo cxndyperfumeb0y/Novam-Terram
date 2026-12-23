@@ -32,7 +32,7 @@ public class NTBiomeModifiers {
 
     // --- GEOLOGY ---
     // The names matter: modifiers are applied in alphabetical order, and keeping every biome's feature list in the same
-    // order (rocks first, then the gems inside them, then gems in plain stone) avoids "feature order cycle" errors.
+    // order (every rock body in the same fixed order) avoids "feature order cycle" errors.
     public static final ResourceKey<BiomeModifier> ROCK_PURE_REGIONS = registerKey("rock_09_pure_regions");
     public static final ResourceKey<BiomeModifier> ROCK_MARBLE = registerKey("rock_00_marble");
     public static final ResourceKey<BiomeModifier> ROCK_LIMESTONE = registerKey("rock_01_limestone");
@@ -106,7 +106,6 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_RARE_APIARIES = registerKey("add_rare_apiaries");
     // These three have "zy" and "zz" names on purpose: modifiers run in name order, and the golden trees must be
     // planted after the normal trees, and the leaf litter after the golden trees (it only appears under yellow leaves).
-    public static final ResourceKey<BiomeModifier> GOLDEN_LEAF_LITTER = registerKey("zz_golden_leaf_litter");
     public static final ResourceKey<BiomeModifier> ADD_BIRCH_VARIETY = registerKey("add_birch_variety");
     public static final ResourceKey<BiomeModifier> ADD_OLD_BIRCH_UNDERGROWTH = registerKey("add_old_birch_undergrowth");
     public static final ResourceKey<BiomeModifier> ADD_BIRCH_SHRUBS = registerKey("add_birch_shrubs");
@@ -150,7 +149,6 @@ public class NTBiomeModifiers {
         net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.RainforestOverhaul.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.KarstOverhaul.modifiers(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreFlora.modifiers(context);
 
     }
 
@@ -475,13 +473,6 @@ public class NTBiomeModifiers {
                 GenerationStep.Decoration.VEGETAL_DECORATION
         ));
 
-        // (No yellow autumnal birch stands any more: the golden aspens already supply the yellow, so only the fallen leaves remain.)
-        context.register(GOLDEN_LEAF_LITTER, new BiomeModifiers.AddFeaturesBiomeModifier(
-                HolderSet.direct(biomes.getOrThrow(Biomes.BIRCH_FOREST), biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
-                HolderSet.direct(features.getOrThrow(NTPlacedFeatures.GOLDEN_LEAF_PILE_PLACED)),
-                GenerationStep.Decoration.VEGETAL_DECORATION
-        ));
-
         // Old Growth only: ferns and mushrooms in the deep shade
         context.register(ADD_OLD_BIRCH_UNDERGROWTH, new BiomeModifiers.AddFeaturesBiomeModifier(
                 HolderSet.direct(biomes.getOrThrow(Biomes.OLD_GROWTH_BIRCH_FOREST)),
@@ -556,14 +547,11 @@ public class NTBiomeModifiers {
         undergroundOre(context, features, ROCK_SLATE, slate, NTPlacedFeatures.SLATE_ROCK_PLACED);
         undergroundOre(context, features, ROCK_SERPENTINITE, serpentinite, NTPlacedFeatures.SERPENTINITE_ROCK_PLACED);
 
-        // Gems inside their host rock (same biomes as the rock)
-
-        // Rhyolite, gneiss and travertine, with their gems
+        // Rhyolite, gneiss and travertine
         undergroundOre(context, features, ROCK_RHYOLITE, rhyolite, NTPlacedFeatures.RHYOLITE_ROCK_PLACED);
         undergroundOre(context, features, ROCK_GNEISS, gneiss, NTPlacedFeatures.GNEISS_ROCK_PLACED);
         undergroundOre(context, features, ROCK_TRAVERTINE, travertine, NTPlacedFeatures.TRAVERTINE_ROCK_PLACED);
 
-        // Rarer gems in plain stone
     }
 
     private static void undergroundOre(BootstrapContext<BiomeModifier> context, HolderGetter<PlacedFeature> features,

@@ -163,15 +163,7 @@ final class NTPlacedTerrain {
         register(context, BLUE_BOULDER_FIELD_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_BOULDER_FIELD),
                 onSurface(RarityFilter.onAverageOnceEvery(14)));
         register(context, BLUE_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_POOL),
-                onSurface(RarityFilter.onAverageOnceEvery(12)));
-        register(context, HANGING_BLUE_LICHEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.HANGING_BLUE_LICHEN_COLUMN),
-                List.of(CountPlacement.of(14), InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
-                        EnvironmentScanPlacement.scanningFor(Direction.UP,
-                                BlockPredicate.anyOf(BlockPredicate.matchesTag(BlockTags.LEAVES), BlockPredicate.matchesTag(BlockTags.LOGS)),
-                                BlockPredicate.ONLY_IN_AIR_PREDICATE, 14),
-                        RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
-                        BiomeFilter.biome()));
+                onSurface(RarityFilter.onAverageOnceEvery(9)));
         register(context, BLUE_ERRATIC_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_ERRATIC),
                 onSurface(RarityFilter.onAverageOnceEvery(8)));
         register(context, BLUE_MOSSY_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.AUTUMNAL_BOULDER_CONFIG),
@@ -380,7 +372,7 @@ final class NTPlacedTerrain {
                 List.of(BiomeFilter.biome()));
     }
 
-    /** Placement for rock bodies and gem ores: this many attempts per chunk, anywhere between the two heights. */
+    /** Placement for rock bodies: this many attempts per chunk, anywhere between the two heights. */
     private static List<PlacementModifier> geology(int count, int minY, int maxY) {
         return NTPlacedFeatures.commonOrePlacement(count,
                 HeightRangePlacement.uniform(VerticalAnchor.absolute(minY), VerticalAnchor.absolute(maxY)));

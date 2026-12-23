@@ -67,6 +67,10 @@
     "novamterram:rosewood_log",
     "novamterram:rosewood_wood",
     "novamterram:stripped_rosewood_log",
-    "novamterram:stripped_rosewood_wood"
+    "novamterram:stripped_rosewood_wood",
+    "novamterram:poplar_log",
+    "novamterram:poplar_wood",
+    "novamterram:stripped_poplar_log",
+    "novamterram:stripped_poplar_wood"
   ]
 }

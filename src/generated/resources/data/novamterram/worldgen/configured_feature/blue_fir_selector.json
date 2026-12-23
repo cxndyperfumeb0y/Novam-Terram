@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "novamterram:blue_fir_tall",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:blue_fir_tall",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:blue_fir",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:blue_fir",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:blue_fir",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:blue_fir_small",
+        "placement": []
+      },
+      {
+        "feature": "novamterram:blue_fir_small",
+        "placement": []
+      }
+    ]
+  }
+}

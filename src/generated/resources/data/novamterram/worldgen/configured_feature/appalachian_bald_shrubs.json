@@ -22,12 +22,6 @@
               },
               {
                 "data": {
-                  "Name": "novamterram:flame_azalea"
-                },
-                "weight": 4
-              },
-              {
-                "data": {
                   "Name": "minecraft:rose_bush",
                   "Properties": {
                     "half": "lower"

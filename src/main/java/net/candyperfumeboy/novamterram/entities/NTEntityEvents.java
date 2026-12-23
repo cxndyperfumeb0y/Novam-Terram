@@ -11,7 +11,34 @@ import net.candyperfumeboy.novamterram.entities.custom.foxes.DesertFoxEntity;
 import net.candyperfumeboy.novamterram.entities.custom.foxes.SilverFoxEntity;
 import net.candyperfumeboy.novamterram.entities.custom.hyena.HyenaEntity;
 import net.candyperfumeboy.novamterram.entities.custom.songbird.SongbirdEntity;
+import net.candyperfumeboy.novamterram.block.custom.CarvableGourdBlock;
+import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.animal.SnowGolem;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -28,8 +55,22 @@ import java.util.function.Predicate;
 
 public class NTEntityEvents {
 
-    @EventBusSubscriber(modid = NovamTerram.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber(modid = NovamTerram.MOD_ID)
     public static class ModBusEvents {
+
+        /** Dispensers with shears carve our gourds and take a mod pumpkin or squash off snow golems; everything else stays vanilla. */
+        @SubscribeEvent
+        public static void onCommonSetup(FMLCommonSetupEvent event) {
+            event.enqueueWork(() -> {
+                DispenseItemBehavior vanilla = DispenserBlock.DISPENSER_REGISTRY.get(Items.SHEARS);
+                DispenserBlock.registerBehavior(Items.SHEARS, (source, stack) -> {
+                    if (Config.ENABLE_DISPENSER_SHEARS.get() && GameBusEvents.dispenseShears(source, stack)) {
+                        return stack;
+                    }
+                    return vanilla != null ? vanilla.dispense(source, stack) : stack;
+                });
+            });
+        }
 
         @SubscribeEvent
         public static void registerAttributes(EntityAttributeCreationEvent event) {
@@ -187,6 +228,89 @@ public class NTEntityEvents {
                             enabled.get() && validGround.test(level.getBlockState(pos.below())) && level.getRawBrightness(pos, 0) > 8,
                     RegisterSpawnPlacementsEvent.Operation.REPLACE
             );
+        }
+    }
+
+    /** Game-bus events: daylight spawns in the dense jungles, and shears on a snow golem's gourd head. */
+    @EventBusSubscriber(modid = NovamTerram.MOD_ID)
+    public static class GameBusEvents {
+
+        /**
+         * The dense jungle-type forests (Rainforest, Karst Jungle) keep the floor dim even at noon, so vanilla's light rule lets
+         * zombies, skeletons and the like spawn there in broad daylight. Hostile mobs that would spawn naturally on the surface of
+         * these biomes during the day are stopped; caves and the night are unaffected.
+         */
+        @SubscribeEvent
+        public static void onFinalizeSpawn(FinalizeSpawnEvent event) {
+            if (event.getSpawnType() != MobSpawnType.NATURAL || !(event.getEntity() instanceof Enemy)) return;
+            ServerLevelAccessor level = event.getLevel();
+            if (!level.getLevel().isDay()) return;
+            BlockPos pos = BlockPos.containing(event.getX(), event.getY(), event.getZ());
+            if (pos.getY() < level.getLevel().getSeaLevel() - 6) return;   // caves are still dark and dangerous
+            var biome = level.getBiome(pos);
+            if (biome.is(NTBiomes.RAINFOREST) || biome.is(NTBiomes.KARST_JUNGLE)) {
+                event.setSpawnCancelled(true);
+            }
+        }
+
+        /** Shears take a pumpkin or squash off a snow golem that wears one of this mod's. */
+        @SubscribeEvent
+        public static void onInteract(PlayerInteractEvent.EntityInteract event) {
+            if (event.getHand() != InteractionHand.MAIN_HAND) return;
+            ItemStack held = event.getItemStack();
+            if (event.getTarget() instanceof SnowGolem snow && held.is(Items.SHEARS) && snow.hasData(NTAttachments.GOURD_HEAD.get())) {
+                event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+                event.setCanceled(true);
+                if (!event.getLevel().isClientSide) {
+                    removeGourd(snow);
+                    held.hurtAndBreak(1, event.getEntity(), LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
+                }
+            }
+        }
+
+        /** A snow golem that dies drops the pumpkin or squash it wore. */
+        @SubscribeEvent
+        public static void onDrops(LivingDropsEvent event) {
+            var entity = event.getEntity();
+            if (entity.level().isClientSide) return;
+            if (entity instanceof SnowGolem snow && snow.hasData(NTAttachments.GOURD_HEAD.get())) {
+                event.getDrops().add(new ItemEntity(snow.level(), snow.getX(), snow.getY() + 1.0, snow.getZ(), new ItemStack(gourdOf(snow))));
+            }
+        }
+
+        /** Takes a mod pumpkin or squash off a snow golem's head (it drops as an item). */
+        static void removeGourd(SnowGolem snow) {
+            Block head = gourdOf(snow);
+            snow.removeData(NTAttachments.GOURD_HEAD.get());
+            snow.spawnAtLocation(new ItemStack(head));
+            snow.level().playSound(null, snow.blockPosition(), SoundEvents.SNOW_GOLEM_SHEAR, SoundSource.NEUTRAL, 1.0F, 1.0F);
+        }
+
+        private static Block gourdOf(SnowGolem snow) {
+            return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, snow.getData(NTAttachments.GOURD_HEAD.get())));
+        }
+
+        /** Shears in a dispenser: carve the gourd in front, or take the gourd off a snow golem there. */
+        static boolean dispenseShears(BlockSource source, ItemStack shears) {
+            ServerLevel level = source.level();
+            Direction facing = source.state().getValue(DispenserBlock.FACING);
+            BlockPos front = source.pos().relative(facing);
+            boolean done = false;
+            if (level.getBlockState(front).getBlock() instanceof CarvableGourdBlock gourd) {
+                Direction face = facing.getAxis() == Direction.Axis.Y ? Direction.NORTH : facing.getOpposite();
+                gourd.carve(level, front, face);
+                done = true;
+            } else {
+                for (SnowGolem snow : level.getEntitiesOfClass(SnowGolem.class, new AABB(front), g -> g.hasData(NTAttachments.GOURD_HEAD.get()))) {
+                    removeGourd(snow);
+                    done = true;
+                    break;
+                }
+            }
+            if (done) {
+                shears.hurtAndBreak(1, level, null, item -> { });   // a broken pair removes itself from the stack
+            }
+            return done;
         }
     }
 }

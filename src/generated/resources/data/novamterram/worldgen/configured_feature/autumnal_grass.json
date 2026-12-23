@@ -22,12 +22,6 @@
               },
               {
                 "data": {
-                  "Name": "novamterram:bracken"
-                },
-                "weight": 5
-              },
-              {
-                "data": {
                   "Name": "minecraft:large_fern",
                   "Properties": {
                     "half": "lower"

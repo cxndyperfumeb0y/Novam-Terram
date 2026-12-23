@@ -81,7 +81,7 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_MONSOON_FOREST = toggle("biomes.enable_monsoon_forest", "Should the Monsoon Forest (a hot, very wet forest where vanilla would only place desert) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_MORAINE_HILLS = toggle("biomes.enable_moraine_hills", "Should the Moraine Hills (the glacial foothills below the Adirondack Highlands) generate?", true);
-    public static final ModConfigSpec.BooleanValue ENABLE_PIEDMONT = toggle("biomes.enable_piedmont", "Should the Piedmont (the hardwood foothills below the Appalachian Highlands) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_PIEDMONT = toggle("biomes.enable_piedmont", "Should the Piedmont (rolling hardwood countryside of tall poplars, meadow and red clay) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_WILLOW_BOTTOMLAND = toggle("biomes.enable_willow_bottomland", "Should the Willow Bottomland (a floodplain ribbon along temperate rivers) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_ALDER_CARR = toggle("biomes.enable_alder_carr", "Should the Alder Carr (a wet woodland ribbon along cold rivers) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_RIVERINE_OASIS = toggle("biomes.enable_riverine_oasis", "Should the narrow Riverine Oasis (a green ribbon of groves, reeds and oleander along desert rivers) generate?", true);
@@ -112,19 +112,16 @@ public class Config {
     // change chunks that have not been created yet (use a new world or fresh chunks to see the difference).
 
     public static final ModConfigSpec.BooleanValue ENABLE_CUSTOM_TREES = toggle("features.enable_custom_trees",
-            "Should our hand-built trees generate (frosted spruce, Fraser fir, rhododendron, paulownia, cypress and the rest)? Turning this off leaves the biomes treeless apart from vanilla trees.", true);
+            "Should our hand-built trees generate (Fraser fir, rhododendron, paulownia, cypress and the rest)? Turning this off leaves the biomes treeless apart from vanilla trees.", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_CUSTOM_PLANTS = toggle("features.enable_custom_plants",
             "Should our flowers, shrubs, ferns, berries and ground cover generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_LANDFORMS = toggle("features.enable_landforms",
-            "Should our rock features generate: boulders, arches, hoodoos, spires, cairns, dens, bones, petrified cacti and cliffs?", true);
+            "Should our rock features generate: boulders, arches, hoodoos, spires, cairns, dens, bones and petrified cacti?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_WATER_FEATURES = toggle("features.enable_water_features",
             "Should our ponds, tarns, springs, sinkholes, oases and streams generate?", true);
-
-    public static final ModConfigSpec.BooleanValue ENABLE_ORES = toggle("features.enable_ores",
-            "Should our ores and gems generate underground?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_GOURD_GOLEMS = toggle("features.enable_gourd_golems",
             "Do carved white pumpkins, striped squashes and their jack-o'-lanterns bring snow golems to life?", true);
@@ -152,7 +149,7 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_BROWN_BEAR = toggle("mobs.enable_brown_bear", "Should brown bears spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_DOLPHIN_BEHAVIOURS = toggle("mobs.enable_dolphin_behaviours", "Should dolphins form pods that leap together, rescue drowning swimmers, hunt wild fish and sometimes bring gifts?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_RIVER_DOLPHIN = toggle("mobs.enable_river_dolphin", "Should the rare pink river dolphin spawn naturally?", true);
-    public static final ModConfigSpec.BooleanValue ENABLE_NEW_FISH = toggle("mobs.enable_new_fish", "Should the mod's fish (pike, perch, arapaima, sardine, clownfish and the 22 regional freshwater and sea fish) spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_NEW_FISH = toggle("mobs.enable_new_fish", "Should the mod's regional freshwater and sea fish (trout, bass, catfish, koi, piranha, tuna, blue tang and the rest) spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_SEAL = toggle("mobs.enable_seal", "Should seals spawn naturally?", true);
 
     // --- MOB BEHAVIOURS: what Novam Terram adds to the vanilla animals. Each one can be switched off on its own. ---
@@ -174,7 +171,7 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_FOX_BEHAVIOURS = toggle("mobs.enable_fox_behaviours", "Should foxes (vanilla and ours) have the sit, follow and trust behaviour?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_SONGBIRD_PREDATION = toggle("mobs.enable_songbird_predation", "Should wild foxes and ocelots hunt songbirds?", true);
 
-    // --- ROCKS: each of our stones. Switching one off stops it forming in the ground, in boulders and rock bodies, and its ores
+    // --- ROCKS: each of our stones. Switching one off stops it forming in the ground, in boulders and rock bodies
     // (the blocks and recipes stay in the game). Read when the game starts and when the world's data is generated: restart, then make a NEW world. ---
     public static final java.util.List<String> ROCK_NAMES = java.util.List.of("marble", "limestone", "slate", "serpentinite", "rhyolite",
             "gneiss", "travertine", "chalk", "shale", "soapstone");
@@ -208,7 +205,6 @@ public class Config {
             case "plants" -> ENABLE_CUSTOM_PLANTS.get();
             case "landforms" -> ENABLE_LANDFORMS.get();
             case "water" -> ENABLE_WATER_FEATURES.get();
-            case "ores" -> ENABLE_ORES.get();
             default -> true;
         };
     }

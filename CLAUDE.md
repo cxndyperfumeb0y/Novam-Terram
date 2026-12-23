@@ -34,7 +34,7 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 - Batch feedback; the assistant works best from a fresh GitHub checkout.
 
 ## Golem trims, gourds, vanilla-biome revamps (added later)
-- `golemtrim/`: iron golem trims (patterns rivet/band/chevron/plate; materials in `NTGolemTrims`), plating item, `GolemTrimRecipe` (stateless unit-codec recipe, so it needs `equals`/`hashCode`), events, shears dispenser, trades. Client code (layers, tint, item properties) lives in `NovamTerramClient` and `client/`. Config toggles under "features." in `Config`.
+- `entities/NTAttachments`: the synced entity attachments (GOURD_HEAD, GOAT_BELL, MOB_COAT). The golem trim system is gone; shears/dispenser/gourd-head logic lives in `NTEntityEvents.GameBusEvents` (the dispenser hook is in `ModBusEvents.onCommonSetup`). Client code (layers) lives in `client/`. Config toggles under "features." in `Config`.
 - Gourds: white pumpkin, striped squash, carved/jack-o'-lantern versions; they also make snow golem heads (attachment `GOURD_HEAD`).
 - Vanilla biome revamps live in `worldgen/biome/features/` (`SavannaRevamp`, `DesertRevamp`, `TaigaRevamp`, `GloomRevamp` for Swamp/Dark Forest). Rule: KEEP the vanilla trees and add new shapes and understory on top; do not remove vanilla trees unless asked. Give every placed feature its own registry name per biome.
 - Never mix two leaf types in one tree. Add-only advancements are hand-written JSON in `data/novamterram/advancement/`.
@@ -64,12 +64,12 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 
 ## Goat behaviour, bell, spawns and golem trim art (update 36)
 - `GoatBehaviours` (all timed checks, staggered per goat): dawn/dusk climbing and bedding down on high ground, rank-based herd leader (belled goat outranks), horned-goat duels (non-harmful butts; much more often in the rut = days 18-23 of every 24, when they also break leaves/snow), alarm bleats (horned goats charge monsters except creepers, everyone else runs), wheat trust (3 feedings), shelter from rain/snow, freeze immunity, half fall damage. `GoatCharge.charge(goat, target, harmful)`.
-- Goat bell: item `goat_bell` (gold nuggets + iron nugget), synced attachment `NTGolemTrims.GOAT_BELL` (owner UUID), `GoatBellLayer` draws it (position set by eye, never seen), sneak + empty hand removes it. Shepherd villagers sell it. No handbuilt goat pens (rule: no handbuilt structures).
+- Goat bell: item `goat_bell` (gold nuggets + iron nugget), synced attachment `NTAttachments.GOAT_BELL` (owner UUID), `GoatBellLayer` draws it (position set by eye, never seen), sneak + empty hand removes it. Shepherd villagers sell it. No handbuilt goat pens (rule: no handbuilt structures).
 - Spawns: `goats_peaks` (Andean Hills, weight 12, 3-6) and `goats_fjord_karst` (Fjord Coast, Karst Jungle, weight 5, 2-3).
 - Golem trim templates were redrawn in the vanilla style (tilted chipped tablet, cyan glyph, `/home/claude/tex/trims.py`), the trim overlay icons got lit/shaded edges, and the golem trim masks (`entity/golem_trim/*.png`) got noise.
 
 ## Biome coats, burrows, bees, villagers, terrain (update 37)
-- `entities/custom/coats/`: pig, cow, chicken, turtle and wolf coats are vanilla textures tinted by `VanillaCoatLayer`; the coat number lives in the synced attachment `NTGolemTrims.MOB_COAT` (-1 unset, 0 vanilla), rolled by biome in `MobCoatEvents.onJoin`, inherited from a parent on breeding. Tamed wolves and saddled pigs skip the layer. Natural sheep get biome wool colours.
+- `entities/custom/coats/`: pig, cow, chicken, turtle and wolf coats are vanilla textures tinted by `VanillaCoatLayer`; the coat number lives in the synced attachment `NTAttachments.MOB_COAT` (-1 unset, 0 vanilla), rolled by biome in `MobCoatEvents.onJoin`, inherited from a parent on breeding. Tamed wolves and saddled pigs skip the layer. Natural sheep get biome wool colours.
 - Rabbit burrows: `RabbitBurrow` feature (fixed layout, east tunnel) added to rabbit biomes by `BurrowFeatures`; `NTRabbitEvents` sends hunted or sleepy rabbits into a burrow chamber (no-AI while hidden).
 - Bees now also visit berry bushes (BUSH plants) and the blossoming leaves via `#minecraft:flowers`.
 - Villager trades vary by village type (`NTTrades.biomeFlavour`).
@@ -299,3 +299,57 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 - **EMI plugin** (`compat/emi/NTEmiPlugin` + `KettleEmiRecipe`): optional; EMI is a `compileOnly` API dependency (`dev.emi:emi-neoforge:1.1.23+1.21.1:api` from the Sleeping Town repo in build.gradle). Nothing else references these classes, so the mod runs without EMI. Herb tags have lang keys `tag.item.novamterram.tea_herbs.<name>`.
 - **Named cats** (Saleem, Goji, Pickles, Bulleit) spawn naturally again (added to `cat_variant/default_spawns.json`) AND still get their texture when a cat is named that.
 - **Dolphin breeding** (`entities/custom/dolphin/`): vanilla dolphins have no baby form, so `DolphinCalfEntity` (type `dolphin_calf`, extends Dolphin, `isBaby()` true) is born from two adults; grows up in 12000 ticks into a vanilla or (river parents) a river dolphin. `DolphinBehaviours` adds: feed fish -> love 600 ticks (persistent data `NTLoveUntil`, cooldown `NTBreedCool` 6000), `MateGoal`, pod cap 14 within 48 blocks, fish feed calves (+1200 growth), `JoinHuntGoal` (pod hunts together), calf protection (`LivingDamageEvent.Post`), `BubbleRingGoal`. All under `mobs.enable_dolphin_behaviours`.
+
+## Update 86 (cleanup — removals; untested, sandbox cannot compile)
+- Removed: biome-discovery advancements (kept root, petrified_cactus, geologist); the whole gemstone/trim/ore system (NTGem, gem ores, trim materials, armor trim atlas, gem trades/loot/config toggles) and lignite; rocks and their per-biome generation are kept (chiseled rock = two brick slabs stacked, plus stonecutting); bird feeders; the cat-name coat mixin (CatMixin); otters; Tidal Flats and Coastal Dunes biomes; frosted spruce from vanilla taiga/snowy taiga (TaigaRevamp; custom biomes still use it).
+- Fish: exactly ONE new fish per biome. NTFish.ALL now has disjoint biome lists (16 species: trout, steelhead, arctic_char, bass, catfish, gar, carp, koi, piranha, tilapia, pupfish, tuna, mackerel, herring, grouper, blue_tang). First-gen PIKE/PERCH/ARAPAIMA/SARDINE/CLOWNFISH and sturgeon/snakehead/neon_tetra/angelfish/mahi_mahi/swordfish removed. Keep new fish biome lists disjoint.
+- Stubs left (installer cannot delete): block/NTGem, block/custom/BirdFeederBlock, mixin/CatMixin, worldgen/NTTrimMaterials, client/TrimmedArmorModels, entities/custom/otter/*. Safe to delete by hand, plus orphan textures/loot tables for removed things. Golem trims (golemtrim/) and the PERIDOT_SPRING geothermal feature are kept. DUNE_*/FLATS_* placed/configured features remain defined but unused.
+
+## Update 87 (untested; sandbox cannot compile)
+- Golem trims were already gone (code stubs from update 86's predecessor); NTGolemTrims now only holds attachments (gourd head, goat bell, mob coat). Orphan golem textures/loot_modifier/recipe JSON are neutralised/unused and can be deleted by hand.
+- ALL advancements removed: NTAdvancements is a stub, its provider is gone from DataGenerators, carve_* advancement JSON neutralised. Recipe-unlock advancements (recipes/…) still generate automatically; they are not shown.
+- Named cats (Bulleit, Saleem, Goji, Pickles) keep their coat (CatRendererMixin + cat variants); only the coat-name mixin (CatMixin) is gone.
+- Seal eye pixels redrawn on all 8 seal textures (2x2 dark eye + one dim gloss pixel).
+- Doors/trapdoors: /home/claude/tex/doorgen.py generates a unique pattern per wood (20 kinds), vanilla grain/hinge/handle layout, trapdoor from the door's top half, flat 10x14 vanilla-style door items. Palette comes from <wood>_planks.png.
+- Food: saturation modifiers brought near vanilla (stews/soups 0.6, fruits 0.3, pie 0.3); the most vivid food textures desaturated to ~0.72 mean HSV saturation.
+- Plants removed as redundant: wild_lavender, purple_bluebell, golden_crocus, golden_broom, twinflower, coltsfoot, siberian_squill, blanket_flower, elephant_grass (spawns, dye recipes, tea herb members and tags updated). Their textures/models/loot may remain as orphans.
+
+## Update 88 (untested)
+- More plant pruning: removed lingonberry (+ its placed features), violet crocus, pasqueflower, sword fern, frost fern, wood sorrel, skunk cabbage, marsh marigold, prickly pear, cardinal flower. Thaw Meadows now uses snowdrop + vanilla azure bluet; nurse logs only grow moss and mushrooms.
+- cleanup_update88.ps1 deletes every stub/orphan file left by updates 86-88 (gem/ore/trim/lignite/otter/feeder/golem-trim/advancement files, removed fish and plant textures). It only deletes the listed paths.
+
+## Update 91
+- Merged `golemtrim/GolemDispenser`, `GolemTrimEvents` and `NTDaylightSpawnEvents` into `NTEntityEvents` (`ModBusEvents` + new `GameBusEvents`); `NTGolemTrims` renamed `entities/NTAttachments`. Old files are empty stubs (deletable; see cleanup_update91.ps1).
+- `OliveItem` removed: `OLIVE` is a plain `ItemNameBlockItem` for `OLIVE_HANGING` (same behaviour: right-click the underside of olive leaves).
+- Config: removed dead `features.enable_ores` (+ "ores" gate group and Ores config section); fixed descriptions (trees, landforms, fish).
+- Stale gem/ore comments cleaned. Tag JSONs verified against current fish/mob ids.
+
+## Update 92
+- Willows (tree and willow shrub) now only generate in Willow Bottomland; removed from Thaw Meadows, Meltwater Basin, Alder Carr and vanilla Swamp.
+- Miombo copper-coloured stand used willow leaves; now orange autumnal leaves (gold stand uses yellow).
+- Update 93: willow leaves only on willow trees; orange/yellow autumnal leaves only in the Autumnal Taiga (Miombo stands use miombo leaves, Piedmont/Appalachian maples are red, Piedmont poplars are oak, golden leaf litter removed from birch forests).
+
+## Update 94
+- Reverted maples: Appalachian Highlands and Piedmont use `MAPLE_SELECTOR` again (user decision: orange/yellow maples there are fine).
+- **Poplar** wood set (`NTBlocks.POPLAR`, `RiparianTree.Kind.POPLAR`, tall bare trunk + high oval crown; textures from `/home/claude/tex/poplar_gen.py` + `doorgen_poplar.py`, door pattern "diamond").
+- **Piedmont** is now a standalone biome: a slot on vanilla FOREST in `NTOverworldRegion` (temperate, inland, rolling), the foothill rule in `NTSpecialPlacement` is gone. Signature trees are poplars; hickory, post oak, maple, a little birch, laurel thickets, tall-grass meadow, horses.
+- Blue Grove: surface is now mostly grass with blue podzol and coarse dirt patches; blue lichen (hanging + carpet) fully removed (`HangingBlueLichenBlock` is a stub); denser stands with wider glades, fewer giants, more pools.
+- Birch forests: fewer golden aspens.
+
+## Update 95
+- Poplar log/tops are remapped red spruce textures (`poplar_gen.py`); poplar leaves are the vanilla oak leaves recoloured yellow-green.
+- Royal Forest moss-block surface patches are narrower. Miombo: gold/copper stands removed, fewer trees, rounded canopy mounds (`SavannaTree.miombo`).
+- Blue Grove: no mega spruces (the 2x2 sapling grower now grows a blue fir). Main tree is `BLUE_FIR_SELECTOR_KEY`: `FrostSpruceTree` shape in blue spruce wood and leaves (tall/medium/small), rare frosted-tip spruce, silver aspens, rhododendron thickets, large ferns, less blue podzol.
+
+## Update 97
+- Removed agave (block, Matorral/Chaparral patch entries, texture) and the three wreaths (blocks, tab, shepherd trades, datagen, recipes; `WreathBlock` is an empty stub, textures deleted). Flowers themselves stay.
+- Banana textures redrawn (leaves, stem, plant stages, hanging bunch stages, item, chocolate banana).
+- Seal head textures: front face and snout repainted on all 8 variants (eyes set in, pale muzzle). UVs unchanged.
+
+## Update 98
+- Removed: bunchberry, flame azalea, labrador tea, wintergreen, bracken, pickerelweed (and the ShoreFlora class, now a stub), blue moss block, regular `willow_leaves` (the Thaw Meadows shrub leaves), spruce cone, labrador infusion, wintergreen tea, spruce tip tea. Highland Blend is now heather + gentian + rosemary. Orange autumnal leaves are still used (autumn pines, maples, Autumnal Taiga) so they stay and are now in the creative tab.
+- Mushrooms: `PORCINI` is no longer an `NTFlora` plant (so no longer a "small flower"); it is registered like glowcap/chanterelle. All three are in `c:mushrooms`; a bowl + any two mushrooms makes mushroom stew (`mushroom_stew_from_wild_mushrooms`); Forager's stew is now porcini + chanterelle + berries. Creative tab: porcini, chanterelle, glowcap together; red podzol and peat sit with the soils.
+- Glowcap `mayPlaceOn` = blue podzol only (and `GlowGardenDecorator` checks it). Saffron crocus `mayPlaceOn` = saffron moss only.
+- Fallen red spruce logs use `BARE_FALLEN_LOG` (no snow).
+- Blue Grove: mega blue spruces are back (`MEGA_BLUE_*`, 1 + 25% extra per chunk), glades removed (fixed `CountPlacement.of(11)` fir stand), own aspen shape (`RiparianTree.Kind.BLUE_ASPEN`, `BLUE_ASPEN_PLACED`), blue moss hollows removed from the surface rule (the pool banks use vanilla moss).
+- Textures: glowcap/chanterelle/porcini redrawn, saffron moss top/side redrawn, red podzol recoloured to the red maple leaf ramp.

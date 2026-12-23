@@ -357,12 +357,6 @@ public final class NTSpecialPlacement {
                 && c >= 0.22F && e >= -0.70F && e <= -0.20F && t >= -0.46F && t <= -0.34F) {
             return NTBiomes.MORAINE_HILLS;
         }
-        if (Config.ENABLE_PIEDMONT.get() && lift >= APPALACHIAN_MIN_LIFT - FOOTHILL_DEPTH && lift < APPALACHIAN_MIN_LIFT
-                && w < OZARK_MAX_WEIRDNESS && h >= 0.17F && c >= 0.22F
-                && e >= -0.60F && e <= 0.0F && t >= -0.22F && t <= 0.10F) {
-            return NTBiomes.PIEDMONT;
-        }
-
         if (Config.ENABLE_COASTAL_CHAPARRAL.get() && c >= CHAP_C_MIN && c <= CHAP_C_MAX
                 && t >= CHAP_T_MIN && t <= CHAP_T_MAX && h <= CHAP_H_MAX) {
             return NTBiomes.COASTAL_CHAPARRAL;

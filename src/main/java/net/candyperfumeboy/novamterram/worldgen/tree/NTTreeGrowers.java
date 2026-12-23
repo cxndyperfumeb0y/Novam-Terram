@@ -33,6 +33,7 @@ public final class NTTreeGrowers {
     public static final TreeGrower MIOMBO = single("miombo", NTConfiguredFeatures.MIOMBO_TREE_KEY);
     public static final TreeGrower WILLOW = single("weeping_willow", NTConfiguredFeatures.WILLOW_TREE_KEY);
     public static final TreeGrower ALDER = single("alder", NTConfiguredFeatures.ALDER_TREE_KEY);
+    public static final TreeGrower POPLAR = single("poplar", NTConfiguredFeatures.POPLAR_TREE_KEY);
     public static final TreeGrower ROSEWOOD = single("rosewood", NTConfiguredFeatures.ROSEWOOD_TREE_KEY);
     public static final TreeGrower WISTERIA = single("wisteria", NTConfiguredFeatures.WISTERIA_TREE_KEY);
 
@@ -42,9 +43,8 @@ public final class NTTreeGrowers {
     public static final TreeGrower PURPLE_MYRTLE = single("purple_myrtle", NTConfiguredFeatures.PURPLE_MYRTLE_TREE_KEY);
 
     // ---- Trees with a big 2x2 version ----
-    /** Blue spruce: a regular taiga tree, or a giant one from four saplings in a square. */
-    public static final TreeGrower BLUE_SPRUCE = withMega("blue_spruce",
-            NTConfiguredFeatures.MEGA_BLUE_SPRUCE_KEY, NTConfiguredFeatures.BLUESPRUCE_TAIGA_KEY);
+    /** Blue spruce: grows a blue fir (tiered spire) from one sapling. */
+    public static final TreeGrower BLUE_SPRUCE = single("blue_spruce", NTConfiguredFeatures.BLUE_FIR_KEY);
     /** The autumnal pines grow a tall pine from four saplings, or a small one from one. */
     public static final TreeGrower ORANGE_AUTUMNAL_PINE = withMega("orange_autumnal_pine",
             NTConfiguredFeatures.ORANGE_AUTUMNAL_PINE, NTConfiguredFeatures.SMALL_ORANGE_PINE);

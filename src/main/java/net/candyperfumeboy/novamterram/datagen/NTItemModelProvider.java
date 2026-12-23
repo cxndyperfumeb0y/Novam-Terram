@@ -21,7 +21,7 @@ public class NTItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
-        // --- MINERALS & ORES ---
+        // --- MINERALS ---
         basicItem(NTItems.BEAR_CLAW.get());
         for (net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.Species fish : net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.ALL) {
             basicItem(fish.bucket.get());
@@ -45,13 +45,10 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.FROSTBELL_TEA.get());
         basicItem(NTItems.SAFFRON_TEA.get());
         basicItem(NTItems.SAGE_TEA.get());
-        basicItem(NTItems.LABRADOR_INFUSION.get());
-        basicItem(NTItems.WINTERGREEN_TEA.get());
         basicItem(NTItems.ROSEMARY_TEA.get());
         basicItem(NTItems.GENTIAN_TEA.get());
         basicItem(NTItems.POPPY_TEA.get());
         basicItem(NTItems.THISTLE_TEA.get());
-        basicItem(NTItems.SPRUCE_TIP_TEA.get());
         basicItem(NTItems.MARSH_TEA.get());
         basicItem(NTItems.BERRY_TEA.get());
         basicItem(NTItems.MEADOW_BLEND.get());
@@ -76,12 +73,8 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.BERRY_PIE.get());
         basicItem(NTItems.HONEYED_BERRIES.get());
         basicItem(NTItems.FORAGERS_STEW.get());
-        basicItem(NTItems.SPRUCE_CONE.get());
-        basicBlockItem(NTBlocks.HANGING_BLUE_LICHEN);
-        basicBlockItem(NTBlocks.LAVENDER_WREATH);
-        basicBlockItem(NTBlocks.GOLDENROD_WREATH);
-        basicBlockItem(NTBlocks.HEATHER_WREATH);
         basicBlockItem(NTBlocks.GLOWCAP);
+        basicBlockItem(NTBlocks.PORCINI);
 
         basicItem(NTItems.ALMOND.get());
         basicItem(NTItems.PISTACHIO.get());

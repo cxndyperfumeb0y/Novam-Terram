@@ -75,9 +75,7 @@ final class NTConfiguredPlants {
         register(context, MATORRAL_FLOWERS_KEY, Feature.RANDOM_PATCH,
                 patch(36, 6, 2, mix()
                         .add(NTBlocks.ROSEMARY.get().defaultBlockState(), 6)
-                        .add(NTBlocks.AGAVE.get().defaultBlockState(), 3)
-                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 8)))
-        ;
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 8)));
         register(context, MATORRAL_TALL_KEY, Feature.RANDOM_PATCH,
                 patch(36, 6, 2, mix()
                         .add(NTBlocks.PAMPAS_GRASS.get().defaultBlockState(), 8)
@@ -163,7 +161,6 @@ final class NTConfiguredPlants {
                                         SimpleWeightedRandomList.<BlockState>builder()
                                                 .add(Blocks.SHORT_GRASS.defaultBlockState(), 6)
                                                 .add(Blocks.FERN.defaultBlockState(), 2)
-                                                .add(NTBlocks.BRACKEN.get().defaultBlockState(), 5)
                                                 .add(Blocks.LARGE_FERN.defaultBlockState(), 1)
                                                 .add(Blocks.TALL_GRASS.defaultBlockState(), 2)
                                                 .add(Blocks.SWEET_BERRY_BUSH.defaultBlockState().setValue(SweetBerryBushBlock.AGE, 3), 1))),
@@ -297,11 +294,10 @@ final class NTConfiguredPlants {
                         .add(NTBlocks.SILVER_SAGE.get().defaultBlockState(), 4)
                         .add(NTBlocks.GOLDENROD.get().defaultBlockState(), 3)
                         .add(NTBlocks.THISTLE.get().defaultBlockState(), 2)));
-        // Heath scrub: gorse, bracken and ferns among the grass
+        // Heath scrub: gorse and ferns among the grass
         register(context, HEATH_SCRUB_PATCH, Feature.RANDOM_PATCH,
                 patch(44, 6, 2, new WeightedStateProvider(mix()
                         .add(NTBlocks.GORSE.get().defaultBlockState(), 5)
-                        .add(NTBlocks.BRACKEN.get().defaultBlockState(), 5)
                         .add(Blocks.FERN.defaultBlockState(), 2)
                         .add(NTBlocks.THISTLE.get().defaultBlockState(), 1))));
         register(context, CHAPARRAL_POPPY_FIELD, Feature.RANDOM_PATCH,
@@ -309,8 +305,7 @@ final class NTConfiguredPlants {
         register(context, CHAPARRAL_SCRUB_PATCH, Feature.RANDOM_PATCH,
                 patch(48, 6, 2, new WeightedStateProvider(mix()
                         .add(NTBlocks.SAGEBRUSH.get().defaultBlockState(), 5)
-                        .add(NTBlocks.DRY_GRASS.get().defaultBlockState(), 5)
-                        .add(NTBlocks.AGAVE.get().defaultBlockState(), 1))));
+                        .add(NTBlocks.DRY_GRASS.get().defaultBlockState(), 5))));
         // Plains wildflowers: the bright, common flowers of open grassland, in loose drifts
         register(context, PLAINS_WILDFLOWERS, Feature.FLOWER,
                 patch(48, 7, 2, mix()
@@ -359,11 +354,6 @@ final class NTConfiguredPlants {
                         .add(NTBlocks.COTTON_GRASS.get().defaultBlockState(), 6)
                         .add(NTBlocks.SUNDEW.get().defaultBlockState(), 3)
                         .add(Blocks.FERN.defaultBlockState(), 1)));
-        // ...and Labrador tea, the low evergreen bog shrub with white flower heads
-        register(context, BOG_TEA_KEY, Feature.RANDOM_PATCH,
-                patch(40, 5, 2, mix()
-                        .add(NTBlocks.LABRADOR_TEA.get().defaultBlockState(), 6)
-                        .add(Blocks.FERN.defaultBlockState(), 1)));
         // Silverbirch Taiga floor: white spring flowers, and the frost plants of the shaded snow
         register(context, SILVERBIRCH_FLOWERS_KEY, Feature.FLOWER,
                 patch(30, 6, 2, mix()
@@ -371,7 +361,7 @@ final class NTConfiguredPlants {
                         .add(Blocks.WHITE_TULIP.defaultBlockState(), 2)
                         .add(Blocks.AZURE_BLUET.defaultBlockState(), 2)
                         .add(NTBlocks.SNOWDROP.get().defaultBlockState(), 3)));
-        // The red of the forest floor, against the white trunks: cardinal flowers, poppies, red tulips, baneberry, lingonberry
+        // The red of the forest floor, against the white trunks: poppies, red tulips, baneberry
         register(context, SILVERBIRCH_RED_KEY, Feature.FLOWER,
                 patch(42, 6, 3, mix()
                         .add(Blocks.POPPY.defaultBlockState(), 3)
@@ -386,20 +376,15 @@ final class NTConfiguredPlants {
                 patch(30, 6, 2, mix()
                         .add(Blocks.FLOWERING_AZALEA.defaultBlockState(), 4)
                         .add(Blocks.AZALEA.defaultBlockState(), 2)
-                        .add(NTBlocks.FLAME_AZALEA.get().defaultBlockState(), 4)
                         .add(Blocks.ROSE_BUSH.defaultBlockState(), 1)
                         .add(Blocks.LILAC.defaultBlockState(), 1)));
-        // Adirondack floor: bunchberry carpets and lingonberry mats under the spruce
-        register(context, BUNCHBERRY_PATCH, Feature.FLOWER,
-                patch(40, 5, 2, BlockStateProvider.simple(NTBlocks.BUNCHBERRY.get().defaultBlockState())));
-        // Appalachian coves: trillium, bleeding heart and columbine under flame azalea, with bracken
+        // Appalachian coves: trillium, bleeding heart and columbine with ferns
         register(context, COVE_WILDFLOWER_PATCH, Feature.FLOWER,
                 patch(36, 6, 2, mix()
                         .add(NTBlocks.TRILLIUM.get().defaultBlockState(), 4)
                         .add(NTBlocks.BLEEDING_HEART.get().defaultBlockState(), 2)
                         .add(NTBlocks.WILD_COLUMBINE.get().defaultBlockState(), 2)
-                        .add(NTBlocks.FLAME_AZALEA.get().defaultBlockState(), 3)
-                        .add(NTBlocks.BRACKEN.get().defaultBlockState(), 3)));
+                        .add(Blocks.FERN.defaultBlockState(), 3)));
         register(context, BLUEBERRY_PATCH, Feature.RANDOM_PATCH,
                 patch(8, 3, 1, new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
                         .add(NTBlocks.BLUEBERRY_BUSH.get().defaultBlockState()
@@ -421,12 +406,11 @@ final class NTConfiguredPlants {
                                 .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 3), 3)
                         .add(NTBlocks.HUCKLEBERRY_BUSH.get().defaultBlockState()
                                 .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 2), 2))));
-        // Blackwood Forest floor: twinflower and wintergreen in the needle litter, with lingonberry, bunchberry and ferns
+        // Blackwood Forest floor: ferns and grass in the needle litter
         register(context, BLACKWOOD_FLOOR_KEY, Feature.RANDOM_PATCH,
                 patch(40, 6, 2, mix()
-                        .add(NTBlocks.WINTERGREEN.get().defaultBlockState(), 5)
-                        .add(NTBlocks.BUNCHBERRY.get().defaultBlockState(), 2)
-                        .add(Blocks.FERN.defaultBlockState(), 3)));
+                        .add(Blocks.FERN.defaultBlockState(), 5)
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 3)));
         // ...and the mushrooms of a dark wood: porcini and chanterelle, with the common brown and red caps
         register(context, BLACKWOOD_MUSHROOMS_KEY, Feature.RANDOM_PATCH,
                 patch(26, 5, 2, mix()
@@ -434,8 +418,6 @@ final class NTConfiguredPlants {
                         .add(NTBlocks.CHANTERELLE.get().defaultBlockState(), 3)
                         .add(Blocks.BROWN_MUSHROOM.defaultBlockState(), 3)
                         .add(Blocks.RED_MUSHROOM.defaultBlockState(), 2)));
-        register(context, BLUE_LICHEN_PATCH, Feature.RANDOM_PATCH,
-                carpetPatch(32, 5, leafCarpet(NTBlocks.BLUE_LICHEN.get())));
         // a single snow layer on top of the spruce boughs
         register(context, BLUE_SNOW_BOUGH, Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.SNOW.defaultBlockState())));

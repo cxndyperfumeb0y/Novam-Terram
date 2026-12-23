@@ -19,9 +19,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
  */
 public class NTConfiguredFeatures {
 
-    // --- ORES ---
-
-    // --- GEOLOGY: rock bodies and the gem ores inside them ---
+    // --- GEOLOGY: rock bodies ---
     public static final ResourceKey<ConfiguredFeature<?, ?>> MARBLE_ROCK_KEY       = registerKey("marble_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> LIMESTONE_ROCK_KEY    = registerKey("limestone_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SLATE_ROCK_KEY        = registerKey("slate_rock");
@@ -34,7 +32,10 @@ public class NTConfiguredFeatures {
 
     // --- TREES ---
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUESPRUCE_TAIGA_KEY      = registerKey("bluespruce_taiga");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_SPRUCE_KEY      = registerKey("mega_blue_spruce");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_FIR_TALL_KEY         = registerKey("blue_fir_tall");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_FIR_KEY              = registerKey("blue_fir");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_FIR_SMALL_KEY        = registerKey("blue_fir_small");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_FIR_SELECTOR_KEY     = registerKey("blue_fir_selector");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OLIVE_TREE_KEY            = registerKey("olive_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TEAK_TREE_KEY             = registerKey("teak_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BALSA_TREE_KEY            = registerKey("balsa_tree");
@@ -124,10 +125,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHAPARRAL_ROCK            = registerKey("chaparral_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_BOULDER_FIELD         = registerKey("blue_boulder_field");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_POOL                  = registerKey("blue_pool");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> HANGING_BLUE_LICHEN_COLUMN = registerKey("hanging_blue_lichen_column");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_SELECTOR_KEY     = registerKey("mega_blue_selector");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_ELDER_KEY        = registerKey("mega_blue_elder");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_STOUT_KEY        = registerKey("mega_blue_stout");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_STUMP_KEY             = registerKey("blue_stump");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_MUSHROOM_PATCH        = registerKey("blue_mushroom_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_FROST_MEADOW          = registerKey("blue_frost_meadow");
@@ -172,7 +169,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BOG_SNAG_KEY                = registerKey("bog_snag");
     public static final ResourceKey<ConfiguredFeature<?, ?>> THAW_SQUILL_KEY = registerKey("thaw_squill");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_RED_KEY = registerKey("silverbirch_red");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BOG_TEA_KEY = registerKey("bog_tea");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MUSKEG_POOL_KEY = registerKey("muskeg_pool");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_SHRUB_KEY = registerKey("silverbirch_shrub");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILLOW_SHRUB_KEY            = registerKey("willow_shrub");
@@ -185,7 +181,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BOG_PLANTS_KEY              = registerKey("bog_plants");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_FLOWERS_KEY     = registerKey("silverbirch_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERBIRCH_SNOWBELLS_KEY   = registerKey("silverbirch_snowbells");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BUNCHBERRY_PATCH            = registerKey("bunchberry_patch");
 
     // --- BLACKWOOD FOREST ---
     public static final ResourceKey<ConfiguredFeature<?, ?>> RED_SPRUCE_TREE_KEY         = registerKey("red_spruce_tree");
@@ -218,6 +213,12 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILLOW_TREE_KEY = registerKey("willow_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ALDER_TREE_KEY = registerKey("alder_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROSEWOOD_TREE_KEY = registerKey("rosewood_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> POPLAR_TREE_KEY = registerKey("poplar_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_ASPEN_KEY = registerKey("blue_aspen");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_SPRUCE_KEY = registerKey("mega_blue_spruce");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_ELDER_KEY = registerKey("mega_blue_elder");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_STOUT_KEY = registerKey("mega_blue_stout");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_SELECTOR_KEY = registerKey("mega_blue_selector");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MIOMBO_GROUND_KEY = registerKey("miombo_ground");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MIOMBO_FLOWERS_KEY = registerKey("miombo_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PRAIRIE_BUTTE_KEY = registerKey("prairie_butte");
@@ -269,7 +270,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_ROOTS_CONFIG          = registerKey("royal_hanging_roots");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_POND_CONFIG           = registerKey("royal_pond");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_GLADE_FLOWERS         = registerKey("royal_glade_flowers");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_LICHEN_PATCH          = registerKey("blue_lichen_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_SNOW_BOUGH            = registerKey("blue_snow_bough");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_SNAG_KEY              = registerKey("blue_snag");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_BLUE_LOG_KEY        = registerKey("fallen_blue_log");
@@ -384,7 +384,6 @@ public class NTConfiguredFeatures {
         net.candyperfumeboy.novamterram.worldgen.biome.features.RainforestOverhaul.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.KarstOverhaul.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.MistyOverhaul.configured(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreFlora.configured(context);
     }
 
     /** One boulder of each of our rocks, keyed by rock name ("gneiss" -> gneiss_boulder). */

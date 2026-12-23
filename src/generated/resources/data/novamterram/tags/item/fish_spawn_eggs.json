@@ -8,24 +8,13 @@
     "novamterram:gar_spawn_egg",
     "novamterram:carp_spawn_egg",
     "novamterram:koi_spawn_egg",
-    "novamterram:snakehead_spawn_egg",
     "novamterram:piranha_spawn_egg",
-    "novamterram:neon_tetra_spawn_egg",
     "novamterram:tilapia_spawn_egg",
     "novamterram:pupfish_spawn_egg",
-    "novamterram:sturgeon_spawn_egg",
     "novamterram:tuna_spawn_egg",
     "novamterram:mackerel_spawn_egg",
     "novamterram:herring_spawn_egg",
     "novamterram:grouper_spawn_egg",
-    "novamterram:blue_tang_spawn_egg",
-    "novamterram:angelfish_spawn_egg",
-    "novamterram:mahi_mahi_spawn_egg",
-    "novamterram:swordfish_spawn_egg",
-    "novamterram:pike_spawn_egg",
-    "novamterram:perch_spawn_egg",
-    "novamterram:arapaima_spawn_egg",
-    "novamterram:sardine_spawn_egg",
-    "novamterram:clownfish_spawn_egg"
+    "novamterram:blue_tang_spawn_egg"
   ]
 }

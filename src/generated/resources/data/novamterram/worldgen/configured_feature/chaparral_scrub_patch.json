@@ -19,12 +19,6 @@
                   "Name": "novamterram:dry_grass"
                 },
                 "weight": 5
-              },
-              {
-                "data": {
-                  "Name": "novamterram:agave"
-                },
-                "weight": 1
               }
             ]
           }

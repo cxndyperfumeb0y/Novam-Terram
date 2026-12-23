@@ -50,7 +50,7 @@ final class NTConfiguredTerrain {
                         UniformInt.of(3, 5), UniformInt.of(1, 2)));
         register(context, FALLEN_SPRUCE_KEY, NTFeatures.COLD_FALLEN_LOG.get(),
                 new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(Blocks.SPRUCE_LOG.defaultBlockState()));
-        register(context, FALLEN_RED_SPRUCE_KEY, NTFeatures.COLD_FALLEN_LOG.get(),
+        register(context, FALLEN_RED_SPRUCE_KEY, NTFeatures.BARE_FALLEN_LOG.get(),
                 new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(NTBlocks.RED_SPRUCE.log.get().defaultBlockState()));
         // Matorral tors: weathered granite stacks banded with ochre terracotta
         register(context, MATORRAL_TOR_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
@@ -225,14 +225,8 @@ final class NTConfiguredTerrain {
                         PlacementUtils.inlinePlaced(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.ANDESITE.defaultBlockState())))))));
         // Pools: small clear spring-fed ponds with mossy banks
         register(context, BLUE_POOL, NTFeatures.SEALED_POOL.get(),
-                new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), NTBlocks.BLUE_MOSS_BLOCK.get().defaultBlockState(),
+                new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.MOSS_BLOCK.defaultBlockState(),
                         UniformInt.of(2, 5), UniformInt.of(1, 2)));
-        // Lichen strands, 1 to 4 long, hanging down
-        register(context, HANGING_BLUE_LICHEN_COLUMN, Feature.BLOCK_COLUMN, new BlockColumnConfiguration(
-                List.of(BlockColumnConfiguration.layer(UniformInt.of(0, 3), BlockStateProvider.simple(NTBlocks.HANGING_BLUE_LICHEN.get().defaultBlockState()
-                                .setValue(net.candyperfumeboy.novamterram.block.custom.HangingBlueLichenBlock.TIP, false))),
-                        BlockColumnConfiguration.layer(ConstantInt.of(1), BlockStateProvider.simple(NTBlocks.HANGING_BLUE_LICHEN.get().defaultBlockState()))),
-                Direction.DOWN, BlockPredicate.ONLY_IN_AIR_PREDICATE, false));
 
         // --- Rock formations: one Spire/Arch feature, a different SpireConfiguration for each look ---
         // Andean spires: tall, narrowing, slightly leaning, with smaller spires gathered round and a bromeliad on top
@@ -372,7 +366,7 @@ final class NTConfiguredTerrain {
         register(context, SLATE_ROCK_KEY, Feature.ORE, rockBody(stone, deepslate, NTBlocks.SLATE));
         register(context, SERPENTINITE_ROCK_KEY, Feature.ORE, rockBody(stone, deepslate, NTBlocks.SERPENTINITE));
 
-        // Rhyolite, gneiss and travertine, and the gems that form in them
+        // Rhyolite, gneiss and travertine
         register(context, RHYOLITE_ROCK_KEY, Feature.ORE, rockBody(stone, deepslate, NTBlocks.RHYOLITE));
         register(context, GNEISS_ROCK_KEY, Feature.ORE, rockBody(stone, deepslate, NTBlocks.GNEISS));
         register(context, TRAVERTINE_ROCK_KEY, Feature.ORE, rockBody(stone, deepslate, NTBlocks.TRAVERTINE));

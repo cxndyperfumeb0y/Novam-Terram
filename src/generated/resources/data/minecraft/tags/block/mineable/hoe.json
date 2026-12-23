@@ -18,8 +18,6 @@
     "novamterram:olive_hanging",
     "novamterram:banana_leaves",
     "novamterram:banana_hanging",
-    "novamterram:blue_moss_block",
-    "novamterram:willow_leaves",
     "novamterram:blue_spruce_leaves",
     "novamterram:teak_leaves",
     "novamterram:balsa_leaves",
@@ -36,6 +34,7 @@
     "novamterram:miombo_leaves",
     "novamterram:weeping_willow_leaves",
     "novamterram:alder_leaves",
-    "novamterram:rosewood_leaves"
+    "novamterram:rosewood_leaves",
+    "novamterram:poplar_leaves"
   ]
 }

@@ -7,10 +7,6 @@
     {
       "id": "novamterram:monsoon_forest",
       "required": false
-    },
-    {
-      "id": "novamterram:tidal_flats",
-      "required": false
     }
   ]
 }

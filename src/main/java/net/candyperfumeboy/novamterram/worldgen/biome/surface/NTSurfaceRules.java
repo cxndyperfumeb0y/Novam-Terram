@@ -58,7 +58,6 @@ public class NTSurfaceRules {
     private static final RuleSource TERRACOTTA         = block(Blocks.TERRACOTTA);
 
     private static final RuleSource OLIVINE_SAND     = block(NTBlocks.OLIVINE_SAND.get());
-    private static final RuleSource BLUE_MOSS       = block(NTBlocks.BLUE_MOSS_BLOCK.get());
     private static final RuleSource SAFFRON_MOSS     = block(NTBlocks.SAFFRON_MOSS.get());
     private static final RuleSource AMBER_SAND       = block(NTBlocks.AMBER_SAND.get());
     private static final RuleSource AMBER_SANDSTONE  = block(NTBlocks.AMBER_SANDSTONE.get());
@@ -690,15 +689,16 @@ public class NTSurfaceRules {
                 GRASS), DIRT);
     }
 
-    // ---- Blue Grove: blue podzol and coarse dirt, with a snow cap on the high ground ----------
+    // ---- Blue Grove: mostly grass, with patches of blue podzol and a few of coarse dirt; a snow cap on the high ground ----------
     private static RuleSource blueGrove() {
         return landSurface(sequence(
                 when(atOrAbove(130), sequence(
                         when(atOrAbove(160), SNOW_BLOCK),
                         when(noise(Noises.POWDER_SNOW, 0.35), SNOW_BLOCK),
                         BLUE_PODZOL)),
-                when(noise(Noises.PATCH, 0.55), BLUE_MOSS),          // a few broad mossy hollows
-                BLUE_PODZOL), DIRT);                                   // everything else is calm blue podzol
+                when(noise(Noises.GRAVEL, 0.42), COARSE_DIRT),       // bare trodden patches here and there
+                when(noise(Noises.SURFACE, 0.4), BLUE_PODZOL),       // a little blue podzol under the darker stands
+                GRASS), DIRT);                                         // everything else is grass
     }
 
     // ---- Andean Hills: andesite peaks, patches of rooted dirt on the slopes -------------------
@@ -782,7 +782,7 @@ public class NTSurfaceRules {
         return landSurface(sequence(
                 when(noise(Noises.SURFACE, 0.5), block(Blocks.PODZOL)),
                 when(noise(Noises.PATCH,   0.3), ROOTED_DIRT),
-                when(noise(Noises.POWDER_SNOW, 0.1, 0.3), block(Blocks.MOSS_BLOCK)),
+                when(noise(Noises.POWDER_SNOW, 0.24, 0.3), block(Blocks.MOSS_BLOCK)),
                 GRASS), DIRT);
     }
 

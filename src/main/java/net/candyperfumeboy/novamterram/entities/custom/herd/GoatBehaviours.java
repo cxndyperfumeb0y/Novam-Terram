@@ -2,7 +2,7 @@ package net.candyperfumeboy.novamterram.entities.custom.herd;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.entities.custom.bears.SpectacledBearEntity;
-import net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims;
+import net.candyperfumeboy.novamterram.entities.NTAttachments;
 import net.candyperfumeboy.novamterram.item.NTItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -89,7 +89,7 @@ public class GoatBehaviours {
         if (t % 100 == 0 && !goat.isBaby()) {
             startDuel(goat);
         }
-        if (t % 50 == 0 && goat.hasData(NTGolemTrims.GOAT_BELL.get())
+        if (t % 50 == 0 && goat.hasData(NTAttachments.GOAT_BELL.get())
                 && goat.getDeltaMovement().horizontalDistanceSqr() > 0.0004D) {
             goat.level().playSound(null, goat.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL,
                     0.6F, 1.2F + goat.getRandom().nextFloat() * 0.4F);
@@ -109,7 +109,7 @@ public class GoatBehaviours {
 
     // ---------------------------------------------------------------- climbing, shelter, bedding down
     private static void weatherAndTerrain(Goat goat) {
-        if (goat.hasData(NTGolemTrims.GOAT_BELL.get())) return;   // a belled goat stays with its keeper
+        if (goat.hasData(NTAttachments.GOAT_BELL.get())) return;   // a belled goat stays with its keeper
         Level level = goat.level();
         BlockPos here = goat.blockPosition();
         long day = level.getDayTime() % 24000L;
@@ -161,7 +161,7 @@ public class GoatBehaviours {
         if (!data.contains(RANK)) {
             data.putInt(RANK, goat.getRandom().nextInt(300) + (goat.hasLeftHorn() ? 100 : 0) + (goat.hasRightHorn() ? 100 : 0));
         }
-        return data.getInt(RANK) + (goat.hasData(NTGolemTrims.GOAT_BELL.get()) ? 1000 : 0);
+        return data.getInt(RANK) + (goat.hasData(NTAttachments.GOAT_BELL.get()) ? 1000 : 0);
     }
 
     private static List<Goat> adultsNear(Goat goat, double range) {
@@ -259,8 +259,8 @@ public class GoatBehaviours {
         double b = other.getHealth() / other.getMaxHealth() * 100.0D + rank(other) + goat.getRandom().nextInt(60);
         Goat winner = a >= b ? goat : other;
         Goat loser = winner == goat ? other : goat;
-        winner.getPersistentData().putInt(RANK, rank(winner) - (winner.hasData(NTGolemTrims.GOAT_BELL.get()) ? 1000 : 0) + 60);
-        loser.getPersistentData().putInt(RANK, Math.max(0, rank(loser) - (loser.hasData(NTGolemTrims.GOAT_BELL.get()) ? 1000 : 0) - 250));
+        winner.getPersistentData().putInt(RANK, rank(winner) - (winner.hasData(NTAttachments.GOAT_BELL.get()) ? 1000 : 0) + 60);
+        loser.getPersistentData().putInt(RANK, Math.max(0, rank(loser) - (loser.hasData(NTAttachments.GOAT_BELL.get()) ? 1000 : 0) - 250));
         // the loser backs off, away from the winner
         Vec3 away = DefaultRandomPos.getPosAway(loser, 14, 6, winner.position());
         if (away != null) walkTo(loser, away, 1.2F);
@@ -293,7 +293,7 @@ public class GoatBehaviours {
 
     /** Horned adults charge monsters (not creepers); everyone else, and every goat facing a wolf, runs. */
     private static void react(Goat goat, LivingEntity threat) {
-        if (goat.hasData(NTGolemTrims.GOAT_BELL.get()) && goat.isBaby()) return;
+        if (goat.hasData(NTAttachments.GOAT_BELL.get()) && goat.isBaby()) return;
         if (!goat.isBaby() && horned(goat) && threat instanceof Monster && !(threat instanceof Creeper)) {
             GoatCharge.charge(goat, threat);
             return;
@@ -320,7 +320,7 @@ public class GoatBehaviours {
 
     private static void friendFollow(Goat goat) {
         var data = goat.getPersistentData();
-        if (data.getInt(TRUST) < 3 || busy(goat) || goat.hasData(NTGolemTrims.GOAT_BELL.get())) return;
+        if (data.getInt(TRUST) < 3 || busy(goat) || goat.hasData(NTAttachments.GOAT_BELL.get())) return;
         try {
             Player friend = goat.level().getPlayerByUUID(UUID.fromString(data.getString(FRIEND)));
             if (friend != null && friend.distanceToSqr(goat) < 144.0D && friend.distanceToSqr(goat) > 6.0D
@@ -339,16 +339,16 @@ public class GoatBehaviours {
         if (!(event.getTarget() instanceof Goat goat) || goat.level().isClientSide) return;
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
-        boolean belled = goat.hasData(NTGolemTrims.GOAT_BELL.get());
+        boolean belled = goat.hasData(NTAttachments.GOAT_BELL.get());
         if (!belled && stack.is(NTItems.GOAT_BELL.get()) && !goat.isBaby()) {
-            goat.setData(NTGolemTrims.GOAT_BELL.get(), player.getUUID().toString());
+            goat.setData(NTAttachments.GOAT_BELL.get(), player.getUUID().toString());
             goat.setPersistenceRequired();
             if (!player.getAbilities().instabuild) stack.shrink(1);
             goat.level().playSound(null, goat.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.NEUTRAL, 1.0F, 1.5F);
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
         } else if (belled && stack.isEmpty() && player.isSecondaryUseActive()) {
-            goat.removeData(NTGolemTrims.GOAT_BELL.get());
+            goat.removeData(NTAttachments.GOAT_BELL.get());
             if (!player.getInventory().add(new ItemStack(NTItems.GOAT_BELL.get()))) player.drop(new ItemStack(NTItems.GOAT_BELL.get()), false);
             goat.level().playSound(null, goat.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.NEUTRAL, 0.8F, 1.0F);
             event.setCancellationResult(InteractionResult.SUCCESS);
@@ -358,8 +358,8 @@ public class GoatBehaviours {
 
     private static void bellFollow(Goat goat) {
         // getData would create (and then fail to save) a null value on a goat with no bell, so ask first
-        if (!goat.hasData(NTGolemTrims.GOAT_BELL.get())) return;
-        String owner = goat.getData(NTGolemTrims.GOAT_BELL.get());
+        if (!goat.hasData(NTAttachments.GOAT_BELL.get())) return;
+        String owner = goat.getData(NTAttachments.GOAT_BELL.get());
         if (owner == null) return;
         try {
             Player player = goat.level().getPlayerByUUID(UUID.fromString(owner));

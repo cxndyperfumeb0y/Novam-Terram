@@ -1,6 +1,5 @@
 {
   "values": [
-    "novamterram:willow_leaves",
     "novamterram:orange_autumnal_leaves",
     "novamterram:yellow_autumnal_leaves",
     "novamterram:golden_aspen_leaves",
@@ -33,6 +32,7 @@
     "novamterram:miombo_leaves",
     "novamterram:weeping_willow_leaves",
     "novamterram:alder_leaves",
-    "novamterram:rosewood_leaves"
+    "novamterram:rosewood_leaves",
+    "novamterram:poplar_leaves"
   ]
 }

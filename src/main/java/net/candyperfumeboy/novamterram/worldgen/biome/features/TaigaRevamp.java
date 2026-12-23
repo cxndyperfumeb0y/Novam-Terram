@@ -59,7 +59,6 @@ public final class TaigaRevamp {
     private static final ResourceKey<PlacedFeature> SNOWY_BLACK = key("snowy_black_spruce");
     // understory shared by all four, in this order
     private static final ResourceKey<PlacedFeature> BERRIES = key("berries");
-    private static final ResourceKey<PlacedFeature> BUNCHBERRY = key("bunchberry");
     private static final ResourceKey<PlacedFeature> LOGS = key("fallen_logs");
     private static final ResourceKey<PlacedFeature> STUMPS = key("hollow_stumps");
     private static final ResourceKey<PlacedFeature> SNAGS = key("snags");
@@ -108,7 +107,6 @@ public final class TaigaRevamp {
 
         NTPlacedFeatures.gate("plants");
         plant(context, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH), BERRIES, RarityFilter.onAverageOnceEvery(2));
-        plant(context, configured.getOrThrow(NTConfiguredFeatures.BUNCHBERRY_PATCH), BUNCHBERRY, RarityFilter.onAverageOnceEvery(2));
         plant(context, configured.getOrThrow(NTConfiguredFeatures.CHANTERELLE_PATCH), CHANTERELLES, RarityFilter.onAverageOnceEvery(4));
         plant(context, configured.getOrThrow(NTConfiguredFeatures.HUCKLEBERRY_PATCH), HUCKLEBERRY, RarityFilter.onAverageOnceEvery(3));
         plant(context, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN), FERNS, CountPlacement.of(3));
@@ -167,7 +165,7 @@ public final class TaigaRevamp {
 
         // the understory: the same features, in the same order, in every taiga
         context.register(ADD_UNDERSTORY, new BiomeModifiers.AddFeaturesBiomeModifier(all,
-                HolderSet.direct(features.getOrThrow(BERRIES), features.getOrThrow(BUNCHBERRY), features.getOrThrow(LOGS),
+                HolderSet.direct(features.getOrThrow(BERRIES), features.getOrThrow(LOGS),
                         features.getOrThrow(STUMPS), features.getOrThrow(SNAGS), features.getOrThrow(BOULDERS),
                         features.getOrThrow(FERNS), features.getOrThrow(GRASS), features.getOrThrow(BERRY_BUSHES),
                         features.getOrThrow(MUSHROOMS), features.getOrThrow(LOGS_MORE)),

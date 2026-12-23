@@ -14,7 +14,7 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
  * Our one placement filter. It has three modes, made with the factories below:
  * <ul>
  *   <li>{@link #config(String)}: lets a feature through only while its group is switched on in the config
- *       ("trees", "plants", "landforms", "water" or "ores"). It is put at the front of every placed feature
+ *       ("trees", "plants", "landforms" or "water"). It is put at the front of every placed feature
  *       automatically (see NTPlacedFeatures.register), so the config toggles work without touching each one.</li>
  *   <li>{@link #below(int)}: only where the ground is below a height.</li>
  *   <li>{@link #atOrAbove(int)}: only where the ground is at that height or higher. Put the two height modes

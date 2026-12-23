@@ -1,13 +1,25 @@
 {
-  "feature": "novamterram:yellow_maple_tree",
+  "feature": "novamterram:poplar_tree",
   "placement": [
     {
       "type": "novamterram:placement_filter",
       "group": "trees"
     },
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 4
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "data": 3,
+            "weight": 3
+          },
+          {
+            "data": 4,
+            "weight": 1
+          }
+        ]
+      }
     },
     {
       "type": "minecraft:in_square"

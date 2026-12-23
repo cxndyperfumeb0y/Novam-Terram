@@ -8,24 +8,13 @@
     "novamterram:gar_bucket",
     "novamterram:carp_bucket",
     "novamterram:koi_bucket",
-    "novamterram:snakehead_bucket",
     "novamterram:piranha_bucket",
-    "novamterram:neon_tetra_bucket",
     "novamterram:tilapia_bucket",
     "novamterram:pupfish_bucket",
-    "novamterram:sturgeon_bucket",
     "novamterram:tuna_bucket",
     "novamterram:mackerel_bucket",
     "novamterram:herring_bucket",
     "novamterram:grouper_bucket",
-    "novamterram:blue_tang_bucket",
-    "novamterram:angelfish_bucket",
-    "novamterram:mahi_mahi_bucket",
-    "novamterram:swordfish_bucket",
-    "novamterram:pike_bucket",
-    "novamterram:perch_bucket",
-    "novamterram:arapaima_bucket",
-    "novamterram:sardine_bucket",
-    "novamterram:clownfish_bucket"
+    "novamterram:blue_tang_bucket"
   ]
 }

@@ -71,11 +71,11 @@
     ],
     [
       "minecraft:glow_lichen",
+      "novamterram:piedmont_poplar_placed",
       "novamterram:piedmont_oak_placed",
       "novamterram:piedmont_hickory_placed",
       "novamterram:piedmont_maple_placed",
       "novamterram:piedmont_birch_placed",
-      "novamterram:piedmont_poplar_placed",
       "novamterram:piedmont_rhododendron_placed",
       "novamterram:piedmont_log_placed",
       "novamterram:piedmont_grass_placed",
@@ -146,6 +146,12 @@
         "maxCount": 3,
         "minCount": 2,
         "weight": 8
+      },
+      {
+        "type": "minecraft:horse",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 5
       }
     ],
     "misc": [],

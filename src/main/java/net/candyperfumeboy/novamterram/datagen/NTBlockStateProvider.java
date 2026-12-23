@@ -133,7 +133,6 @@ public class NTBlockStateProvider extends BlockStateProvider {
         leavesBlock(NTBlocks.FRASER_FIR_LEAVES.get());
         leavesBlock(NTBlocks.RHODODENDRON_LEAVES.get());
         // Silverbirch Taiga, Larch Muskeg and Thaw Meadows
-        leavesBlock(NTBlocks.WILLOW_LEAVES.get());
         simpleBlockWithItem(NTBlocks.PEAT.get(), models().cubeAll("peat", modLoc("block/peat")));
 
         leavesBlock(NTBlocks.PAULOWNIA_LEAVES.get());
@@ -155,15 +154,11 @@ public class NTBlockStateProvider extends BlockStateProvider {
 
         floraStates();
         saffronCrocus(NTBlocks.SAFFRON_CROCUS.get());
-        simpleBlockWithItem(NTBlocks.BLUE_MOSS_BLOCK.get(), models().cubeAll("blue_moss_block", modLoc("block/blue_moss_block")));
-        hangingLichenBlock(NTBlocks.HANGING_BLUE_LICHEN.get());
         kettleBlock();
         fireplaceBlock();
-        wreathBlock(NTBlocks.LAVENDER_WREATH.get());
-        wreathBlock(NTBlocks.GOLDENROD_WREATH.get());
-        wreathBlock(NTBlocks.HEATHER_WREATH.get());
         crossBlock(NTBlocks.GLOWCAP.get());
         crossBlock(NTBlocks.CHANTERELLE.get());
+        crossBlock(NTBlocks.PORCINI.get());
         for (var gourd : List.of(NTBlocks.WHITE_PUMPKIN, NTBlocks.STRIPED_SQUASH)) {
             String gn = gourd.getId().getPath();
             simpleBlockWithItem(gourd.get(), models().cubeColumn(gn, modLoc("block/" + gn + "_side"), modLoc("block/" + gn + "_top")));
@@ -407,32 +402,6 @@ public class NTBlockStateProvider extends BlockStateProvider {
             return ConfiguredModel.builder().modelFile(models().cross(name + "_stage" + age,
                     modLoc("block/" + name + "_stage" + age)).renderType("cutout")).build();
         });
-    }
-
-    /** Hanging lichen: a body model whose strands run the full height, and a tip model for the last block of a strand. */
-    private void hangingLichenBlock(Block block) {
-        String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
-        ModelFile body = models().cross(name, modLoc("block/" + name)).renderType("cutout");
-        ModelFile tip = models().cross(name + "_tip", modLoc("block/" + name + "_tip")).renderType("cutout");
-        getVariantBuilder(block)
-                .partialState().with(net.candyperfumeboy.novamterram.block.custom.HangingBlueLichenBlock.TIP, false)
-                .modelForState().modelFile(body).addModel()
-                .partialState().with(net.candyperfumeboy.novamterram.block.custom.HangingBlueLichenBlock.TIP, true)
-                .modelForState().modelFile(tip).addModel();
-    }
-
-    /** A flat ring on the back of its block space, facing the way the block does (a wreath hangs on a wall). */
-    private void wreathBlock(Block block) {
-        String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
-        ModelFile model = models().getBuilder("block/" + name)
-                .texture("particle", modLoc("block/" + name))
-                .texture("wreath", modLoc("block/" + name))
-                .element().from(1, 1, 15).to(15, 15, 16)
-                .face(net.minecraft.core.Direction.NORTH).uvs(0, 0, 16, 16).texture("#wreath").end()
-                .face(net.minecraft.core.Direction.SOUTH).uvs(0, 0, 16, 16).texture("#wreath").end()
-                .end()
-                .renderType("cutout");
-        horizontalBlock(block, model);
     }
 
     // ---------------- Tea kettle and fireplace (update 83) ----------------

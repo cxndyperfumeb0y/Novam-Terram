@@ -156,7 +156,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // 1b. GEOLOGY: where each type of rock forms (see NTBiomeTags)
         // ============================================================
         // Each rock has a few home biomes and nowhere else (see NTSurfaceRules.deepRock, which fills the ground
-        // there with the rock; these tags decide where the underground blobs and the gem ores in it generate).
+        // there with the rock; these tags decide where the underground blobs generate).
         this.tag(NTBiomeTags.HAS_MARBLE)
                 .addOptional(NTBiomes.AEGEAN.location())
                 .addOptional(NTBiomes.MAQUIS.location());
@@ -625,7 +625,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).addOptional(muskeg);
 
         // Geology: the rock bodies under each biome (see NTSurfaceRules.deepRock for the ground itself)
-        // Every biome whose deepRock is one of these rocks is listed, so the gem and bridge features match the ground.
+        // Every biome whose deepRock is one of these rocks is listed, so the bridge features match the ground.
         this.tag(NTBiomeTags.HAS_GNEISS).addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location()).addOptional(NTBiomes.ADIRONDACK_HIGHLANDS.location())
                 .addOptional(NTBiomes.PIEDMONT.location());
         this.tag(NTBiomeTags.HAS_RHYOLITE).addOptional(NTBiomes.COASTAL_CHAPARRAL.location());

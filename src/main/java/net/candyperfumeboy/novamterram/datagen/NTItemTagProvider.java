@@ -46,11 +46,6 @@ public class NTItemTagProvider extends ItemTagsProvider {
         copy(BlockTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_TRAPDOORS);
         copy(BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES);
         copy(BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
-        copy(Tags.Blocks.ORES, Tags.Items.ORES);
-        copy(Tags.Blocks.ORES_IN_GROUND_STONE, Tags.Items.ORES_IN_GROUND_STONE);
-        copy(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, Tags.Items.ORES_IN_GROUND_DEEPSLATE);
-        copy(Tags.Blocks.ORES_IN_GROUND_NETHERRACK, Tags.Items.ORES_IN_GROUND_NETHERRACK);
-        copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
         copy(Tags.Blocks.STONES, Tags.Items.STONES);
         copy(Tags.Blocks.COBBLESTONES, Tags.Items.COBBLESTONES);
 
@@ -88,7 +83,7 @@ public class NTItemTagProvider extends ItemTagsProvider {
         this.tag(net.candyperfumeboy.novamterram.item.NTItemTags.GOAT_FORAGE)
                 .add(NTBlocks.ALPINE_GENTIAN.get().asItem(), NTBlocks.YARETA.get().asItem(), NTBlocks.FROSTBELL.get().asItem(),
                         NTBlocks.GLACIER_LILY.get().asItem(), NTBlocks.THISTLE.get().asItem(),
-                        NTBlocks.WILD_COLUMBINE.get().asItem(), NTBlocks.BRACKEN.get().asItem(), NTBlocks.SAGEBRUSH.get().asItem());
+                        NTBlocks.WILD_COLUMBINE.get().asItem(), NTBlocks.SAGEBRUSH.get().asItem());
         this.tag(net.candyperfumeboy.novamterram.item.NTItemTags.LLAMA_FORAGE)
                 .add(NTBlocks.PUYA.get().asItem(), NTBlocks.YARETA.get().asItem(), NTBlocks.BLUESTEM.get().asItem(),
                         NTBlocks.DRY_GRASS.get().asItem(), NTBlocks.PAMPAS_GRASS.get().asItem(),
@@ -169,6 +164,8 @@ public class NTItemTagProvider extends ItemTagsProvider {
 
         // --- NEW BLOCKS ---
         this.tag(ItemTags.DIRT).add(NTBlocks.SAFFRON_MOSS.get().asItem());
+        // every mushroom, ours and vanilla's, so the soups and stews take any of them
+        this.tag(Tags.Items.MUSHROOMS).add(NTBlocks.PORCINI.get().asItem(), NTBlocks.CHANTERELLE_ITEM.get(), NTBlocks.GLOWCAP.get().asItem());
         this.tag(ItemTags.SAND).add(NTBlocks.AMBER_SAND.get().asItem());
         this.tag(ItemTags.SAND).add(NTBlocks.WHITE_SAND.get().asItem());
         this.tag(ItemTags.SAND).add(NTBlocks.OLIVINE_SAND.get().asItem());

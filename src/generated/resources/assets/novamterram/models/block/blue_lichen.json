@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/carpet",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "particle": "novamterram:block/blue_lichen",
-    "wool": "novamterram:block/blue_lichen"
-  }
-}

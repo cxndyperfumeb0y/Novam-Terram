@@ -1,6 +1,6 @@
 package net.candyperfumeboy.novamterram.entities.custom.coats;
 
-import net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims;
+import net.candyperfumeboy.novamterram.entities.NTAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.BiomeTags;
@@ -99,10 +99,10 @@ public final class MobCoats {
     }
 
     public static int get(Entity entity) {
-        return entity.getData(NTGolemTrims.MOB_COAT.get());
+        return entity.getData(NTAttachments.MOB_COAT.get());
     }
 
     public static void set(Entity entity, int coat) {
-        entity.setData(NTGolemTrims.MOB_COAT.get(), coat);
+        entity.setData(NTAttachments.MOB_COAT.get(), coat);
     }
 }

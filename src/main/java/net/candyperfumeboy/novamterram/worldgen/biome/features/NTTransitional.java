@@ -72,8 +72,6 @@ public final class NTTransitional {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SAHEL_SHRUB_KEY = cfg("sahel_shrub");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SAHEL_FLOWERS_KEY = cfg("sahel_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MIOMBO_YOUNG_KEY = cfg("miombo_young");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MIOMBO_GOLD_KEY = cfg("miombo_gold_tree");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MIOMBO_COPPER_KEY = cfg("miombo_copper_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MIOMBO_ACACIA_KEY = cfg("miombo_acacia");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MIOMBO_THICKET_KEY = cfg("miombo_thicket");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MIOMBO_LOG_KEY = cfg("miombo_fallen_log");
@@ -112,8 +110,6 @@ public final class NTTransitional {
     public static final ResourceKey<PlacedFeature> SAHEL_SHRUB_PLACED = placedKey("sahel_shrub_placed");
     public static final ResourceKey<PlacedFeature> SAHEL_FLOWERS_PLACED = placedKey("sahel_flowers_placed");
     public static final ResourceKey<PlacedFeature> MIOMBO_YOUNG_PLACED = placedKey("miombo_young_placed");
-    public static final ResourceKey<PlacedFeature> MIOMBO_GOLD_PLACED = placedKey("miombo_gold_placed");
-    public static final ResourceKey<PlacedFeature> MIOMBO_COPPER_PLACED = placedKey("miombo_copper_placed");
     public static final ResourceKey<PlacedFeature> MIOMBO_ACACIA_PLACED = placedKey("miombo_acacia_placed");
     public static final ResourceKey<PlacedFeature> PIEDMONT_POPLAR_PLACED = placedKey("piedmont_poplar_placed");
     public static final ResourceKey<PlacedFeature> PIEDMONT_RHODODENDRON_PLACED = placedKey("piedmont_rhododendron_placed");
@@ -144,7 +140,6 @@ public final class NTTransitional {
     public static final ResourceKey<PlacedFeature> MORAINE_ERRATIC_PLACED = placedKey("moraine_erratic_placed");
     public static final ResourceKey<PlacedFeature> MORAINE_GRASS_PLACED = placedKey("moraine_grass_placed");
     public static final ResourceKey<PlacedFeature> MORAINE_BERRY_PLACED = placedKey("moraine_berry_placed");
-    public static final ResourceKey<PlacedFeature> MORAINE_BUNCHBERRY_PLACED = placedKey("moraine_bunchberry_placed");
     public static final ResourceKey<PlacedFeature> PIEDMONT_OAK_PLACED = placedKey("piedmont_oak_placed");
     public static final ResourceKey<PlacedFeature> PIEDMONT_HICKORY_PLACED = placedKey("piedmont_hickory_placed");
     public static final ResourceKey<PlacedFeature> PIEDMONT_MAPLE_PLACED = placedKey("piedmont_maple_placed");
@@ -176,7 +171,6 @@ public final class NTTransitional {
     public static final ResourceKey<PlacedFeature> CARR_ALDER_PLACED = placedKey("carr_alder_placed");
     public static final ResourceKey<PlacedFeature> CARR_SPRUCE_PLACED = placedKey("carr_spruce_placed");
     public static final ResourceKey<PlacedFeature> CARR_BIRCH_PLACED = placedKey("carr_birch_placed");
-    public static final ResourceKey<PlacedFeature> CARR_WILLOW_PLACED = placedKey("carr_willow_placed");
     public static final ResourceKey<PlacedFeature> CARR_REEDS_PLACED = placedKey("carr_reeds_placed");
     public static final ResourceKey<PlacedFeature> CARR_GROUND_PLACED = placedKey("carr_ground_placed");
     public static final ResourceKey<PlacedFeature> CARR_BERRY_PLACED = placedKey("carr_berry_placed");
@@ -270,11 +264,7 @@ public final class NTTransitional {
         // ---- Miombo: own-wood trees, thickets, dambos (damp grassy hollows with pools) and granite inselbergs ----
         NTConfiguredFeatures.register(context, MIOMBO_YOUNG_KEY, NTFeatures.SAVANNA_SCRUB.get(),
                 HandTreeConfiguration.of(NTBlocks.MIOMBO.log.get(), NTBlocks.MIOMBO.leaves.get(), 3, 2.6F, 0F));
-        // Miombo colour: one stand turns gold and one copper in the dry season, and acacias rise among them (one leaf per tree)
-        NTConfiguredFeatures.register(context, MIOMBO_GOLD_KEY, NTFeatures.MIOMBO_TREE.get(),
-                HandTreeConfiguration.of(NTBlocks.MIOMBO.log.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), 7, 4.0F, 0F));
-        NTConfiguredFeatures.register(context, MIOMBO_COPPER_KEY, NTFeatures.MIOMBO_TREE.get(),
-                HandTreeConfiguration.of(NTBlocks.MIOMBO.log.get(), NTBlocks.WILLOW.leaves.get(), 7, 4.0F, 0F));
+        // Miombo stands (own leaves only; coloured autumn leaves belong to the Autumnal Taiga), with acacias among them
         NTConfiguredFeatures.register(context, MIOMBO_ACACIA_KEY, NTFeatures.SAVANNA_UMBRELLA.get(),
                 HandTreeConfiguration.of(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES, 8, 4.0F, 0F));
         NTConfiguredFeatures.register(context, MIOMBO_THICKET_KEY, Feature.TREE,
@@ -405,14 +395,10 @@ public final class NTTransitional {
                 onGround(RarityFilter.onAverageOnceEvery(2)));
 
         // ---- Miombo: trees are thin out where the noise dips (the dambos), and grass, pools and flowers take over there ----
-        gate("trees", context, MIOMBO_GOLD_PLACED, configured.getOrThrow(MIOMBO_GOLD_KEY),
-                spaced(NoiseThresholdCountPlacement.of(0.0D, 0, 1)));
-        gate("trees", context, MIOMBO_COPPER_PLACED, configured.getOrThrow(MIOMBO_COPPER_KEY),
-                spaced(NoiseThresholdCountPlacement.of(0.2D, 1, 0)));
         gate("trees", context, MIOMBO_ACACIA_PLACED, configured.getOrThrow(MIOMBO_ACACIA_KEY),
                 spaced(RarityFilter.onAverageOnceEvery(7)));
         gate("trees", context, MIOMBO_YOUNG_PLACED, configured.getOrThrow(MIOMBO_YOUNG_KEY),
-                spaced(CountPlacement.of(UniformInt.of(1, 2))));
+                spaced(RarityFilter.onAverageOnceEvery(2)));
         gate("plants", context, MIOMBO_DAMBO_PLACED, configured.getOrThrow(MIOMBO_DAMBO_KEY),
                 onSurface(NoiseThresholdCountPlacement.of(-0.3D, 5, 0)));
         gate("terrain", context, MIOMBO_DAMBO_POOL_PLACED, configured.getOrThrow(MIOMBO_DAMBO_POOL_KEY),
@@ -464,31 +450,28 @@ public final class NTTransitional {
                 onSurface(CountPlacement.of(3)));
         gate("plants", context, MORAINE_BERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
                 onSurface(RarityFilter.onAverageOnceEvery(9)));
-        gate("plants", context, MORAINE_BUNCHBERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BUNCHBERRY_PATCH),
-                onGround(RarityFilter.onAverageOnceEvery(3)));
 
-        // ---- Piedmont (Appalachian foothills): oak-hickory-maple woods ----
+        // ---- Piedmont: rolling poplar-hickory countryside of tall straight poplars, open meadow and red clay ----
+        gate("trees", context, PIEDMONT_POPLAR_PLACED, configured.getOrThrow(NTConfiguredFeatures.POPLAR_TREE_KEY),
+                spaced(PlacementUtils.countExtra(3, 0.25F, 1)));
         gate("trees", context, PIEDMONT_OAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.POST_OAK_TREE_KEY),
-                spaced(PlacementUtils.countExtra(2, 0.25F, 1)));
+                spaced(PlacementUtils.countExtra(1, 0.25F, 1)));
         gate("trees", context, PIEDMONT_HICKORY_PLACED, configured.getOrThrow(NTConfiguredFeatures.HICKORY_TREE_KEY),
                 spaced(PlacementUtils.countExtra(0, 0.5F, 1)));
         gate("trees", context, PIEDMONT_MAPLE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MAPLE_SELECTOR),
-                spaced(PlacementUtils.countExtra(1, 0.25F, 1)));
+                spaced(PlacementUtils.countExtra(0, 0.25F, 1)));
         gate("trees", context, PIEDMONT_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
-                spaced(RarityFilter.onAverageOnceEvery(5)));
-        gate("trees", context, PIEDMONT_POPLAR_PLACED, configured.getOrThrow(NTConfiguredFeatures.YELLOW_MAPLE_TREE),
-                spaced(RarityFilter.onAverageOnceEvery(4)));
+                spaced(RarityFilter.onAverageOnceEvery(12)));
         gate("trees", context, PIEDMONT_RHODODENDRON_PLACED, configured.getOrThrow(NTConfiguredFeatures.RHODODENDRON_KEY),
-                spaced(CountPlacement.of(1)));
-        gate("plants", context, PIEDMONT_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
+                spaced(RarityFilter.onAverageOnceEvery(2)));
+        gate("plants", context, PIEDMONT_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
+                onSurface(CountPlacement.of(3)));
+        gate("plants", context, PIEDMONT_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
                 onSurface(CountPlacement.of(4)));
-        gate("plants", context, PIEDMONT_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
-                onSurface(RarityFilter.onAverageOnceEvery(3)));
         gate("plants", context, PIEDMONT_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FLOWER_PATCH),
-                onGround(RarityFilter.onAverageOnceEvery(4)));
+                onGround(RarityFilter.onAverageOnceEvery(3)));
         gate("terrain", context, PIEDMONT_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.OZARK_FALLEN_LOG),
-                onGround(RarityFilter.onAverageOnceEvery(7)));
-
+                onGround(RarityFilter.onAverageOnceEvery(9)));
 
         // ---- Coastal Dunes ----
         gate("terrain", context, DUNE_MOUND_PLACED, configured.getOrThrow(DUNE_MOUND_KEY),
@@ -539,8 +522,6 @@ public final class NTTransitional {
                 spaced(RarityFilter.onAverageOnceEvery(9)));
         gate("trees", context, CARR_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
                 spaced(RarityFilter.onAverageOnceEvery(6)));
-        gate("trees", context, CARR_WILLOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.WILLOW_SHRUB_KEY),
-                spaced(CountPlacement.of(UniformInt.of(1, 3))));
         gate("landforms", context, CARR_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_POOL),
                 onSurface(RarityFilter.onAverageOnceEvery(3)));
         gate("landforms", context, CARR_HUMMOCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOG_HUMMOCK_KEY),

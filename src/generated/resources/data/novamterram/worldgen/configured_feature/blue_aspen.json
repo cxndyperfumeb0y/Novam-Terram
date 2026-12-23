@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:blue_aspen_tree",
+  "config": {
+    "base_height": 17,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:aspen_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:aspen_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 2.5
+  }
+}

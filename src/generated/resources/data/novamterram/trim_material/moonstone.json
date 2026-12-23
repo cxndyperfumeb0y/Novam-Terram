@@ -1,9 +1,0 @@
-{
-  "asset_name": "nt_moonstone",
-  "description": {
-    "color": "#DDE3F5",
-    "translate": "trim_material.novamterram.moonstone"
-  },
-  "ingredient": "novamterram:moonstone",
-  "item_model_index": 0.019000001
-}

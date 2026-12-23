@@ -76,8 +76,7 @@
       "novamterram:moraine_birch_placed",
       "novamterram:moraine_aspen_placed",
       "novamterram:moraine_grass_placed",
-      "novamterram:moraine_berry_placed",
-      "novamterram:moraine_bunchberry_placed"
+      "novamterram:moraine_berry_placed"
     ],
     [
       "minecraft:freeze_top_layer"

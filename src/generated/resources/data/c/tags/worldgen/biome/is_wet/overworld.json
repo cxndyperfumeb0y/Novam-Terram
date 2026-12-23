@@ -45,10 +45,6 @@
       "required": false
     },
     {
-      "id": "novamterram:tidal_flats",
-      "required": false
-    },
-    {
       "id": "novamterram:larch_muskeg",
       "required": false
     },

@@ -67,6 +67,7 @@ public class NTCreativeModTabs {
                             output.accept(wood.leaves);
                             output.accept(wood.sapling);
                         }
+                        output.accept(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get());
                         output.accept(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get());
                         output.accept(NTBlocks.GOLDEN_ASPEN_LEAVES.get());
                         output.accept(NTBlocks.FROSTED_SPRUCE_LEAVES.get());
@@ -85,26 +86,22 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.BANANA_LEAVES.get());
 
                         // --- 4. GROUND COVER & FLORA ---
-                        output.accept(NTBlocks.PEAT.get());
                         output.accept(NTItems.PEAT_TURF.get());
-                        output.accept(NTBlocks.BLUE_MOSS_BLOCK.get());
-                        output.accept(NTBlocks.HANGING_BLUE_LICHEN.get());
-                        output.accept(NTBlocks.GLOWCAP.get());
+                        // the mushrooms, together
+                        output.accept(NTBlocks.PORCINI.get());
                         output.accept(NTBlocks.CHANTERELLE_ITEM.get());
+                        output.accept(NTBlocks.GLOWCAP.get());
                         // Every plant of NTFlora, in the order it is registered in NTBlocks.
                         for (NTFlora.Plant plant : NTFlora.all()) {
                             output.accept(plant.block().get());
                         }
-                        output.accept(NTBlocks.LAVENDER_WREATH.get());
-                        output.accept(NTBlocks.GOLDENROD_WREATH.get());
-                        output.accept(NTBlocks.HEATHER_WREATH.get());
 
                         // --- 5. FRUIT, NUTS & BERRIES ---
                         for (var item : new Item[]{
                                 NTItems.OLIVE.get(), NTItems.HICKORY_NUT.get(), NTItems.ALMOND.get(), NTItems.PISTACHIO.get(),
                                 NTItems.POMEGRANATE.get(), NTItems.PINEAPPLE.get(), NTItems.BANANA.get(), NTItems.PAPAYA.get(),
                                 NTItems.PASSION_FRUIT.get(), NTItems.BLUEBERRY.get(), NTItems.CRANBERRY.get(), NTItems.HUCKLEBERRY.get(),
-                                NTItems.MYRTLE_BERRY.get(), NTItems.SPRUCE_CONE.get(), NTItems.SAFFRON_THREADS.get()}) {
+                                NTItems.MYRTLE_BERRY.get(), NTItems.SAFFRON_THREADS.get()}) {
                             output.accept(item);
                         }
 
@@ -140,9 +137,9 @@ public class NTCreativeModTabs {
                                 NTItems.LAVENDER_TEA.get(), NTItems.HEATHER_TEA.get(), NTItems.GOLDENROD_TEA.get(),
                                 NTItems.CONEFLOWER_TEA.get(), NTItems.COLUMBINE_TEA.get(), NTItems.FROSTBELL_TEA.get(),
                                 NTItems.SAFFRON_TEA.get(), NTItems.SAGE_TEA.get(), NTItems.MYRTLE_TEA.get(),
-                                NTItems.LABRADOR_INFUSION.get(), NTItems.WINTERGREEN_TEA.get(), NTItems.ROSEMARY_TEA.get(),
+                                NTItems.ROSEMARY_TEA.get(),
                                 NTItems.GENTIAN_TEA.get(), NTItems.POPPY_TEA.get(), NTItems.THISTLE_TEA.get(),
-                                NTItems.SPRUCE_TIP_TEA.get(), NTItems.MARSH_TEA.get(), NTItems.BERRY_TEA.get(),
+                                NTItems.MARSH_TEA.get(), NTItems.BERRY_TEA.get(),
                                 NTItems.MEADOW_BLEND.get(), NTItems.HIGHLAND_BLEND.get()}) {
                             output.accept(item);
                         }
@@ -223,7 +220,9 @@ public class NTCreativeModTabs {
 
         // --- SANDS, SOILS & STONE ---
         output.accept(NTBlocks.BLUE_PODZOL.get());
+        output.accept(NTBlocks.RED_PODZOL.get());
         output.accept(NTBlocks.SAFFRON_MOSS.get());
+        output.accept(NTBlocks.PEAT.get());
 
         // Olivine Set
         output.accept(NTBlocks.OLIVINE_SAND.get());

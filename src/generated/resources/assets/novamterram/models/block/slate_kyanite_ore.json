@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "novamterram:block/slate_kyanite_ore"
-  }
-}

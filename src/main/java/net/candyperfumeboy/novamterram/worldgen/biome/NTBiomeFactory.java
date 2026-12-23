@@ -382,19 +382,21 @@ public class NTBiomeFactory {
         add(gen, Decoration.LAKES, MiscOverworldPlacements.SPRING_WATER, NTPlacedFeatures.BLUE_POOL_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.SILVER_FOX_DEN_PLACED,   // before the trees, so it gets a clear spot
+                NTPlacedFeatures.MEGA_BLUE_SPRUCE_PLACED_KEY,   // the giants first, so they get their space
                 NTPlacedFeatures.BLUESPRUCE_TAIGA_PLACED_KEY,
                 NTPlacedFeatures.BLUE_SNAG_PLACED,
                 NTPlacedFeatures.BLUE_STUMP_PLACED,
-                NTPlacedFeatures.HANGING_BLUE_LICHEN_PLACED,
                 NTPlacedFeatures.BLUE_BOULDER_FIELD_PLACED,
                 NTPlacedFeatures.BLUE_MUSHROOM_PLACED,
-                NTPlacedFeatures.MEGA_BLUE_SPRUCE_PLACED_KEY,
+                NTPlacedFeatures.BLUE_FROST_SPRUCE_PLACED,
+                NTPlacedFeatures.BLUE_ASPEN_PLACED,
+                NTPlacedFeatures.BLUE_RHODODENDRON_PLACED,
+                NTPlacedFeatures.BLUE_FERN_PLACED,
                 NTPlacedFeatures.BLUE_GROVE_GRASS_PLACED,
                 NTPlacedFeatures.BLUE_GROVE_FLOWER_PATCH_PLACED,
                 NTPlacedFeatures.BLUE_GROVE_MEADOW_PLACED,
                 NTPlacedFeatures.BLUE_FROST_MEADOW_PLACED,
                 NTPlacedFeatures.BLUE_LUPINE_PLACED,
-                NTPlacedFeatures.BLUE_LICHEN_PLACED,
                 NTPlacedFeatures.BLUE_GROVE_BERRIES_PLACED,
                 NTPlacedFeatures.ASTER_PETALS_PLACED,
                 NTPlacedFeatures.OXEYE_DAISY_PLACED);
@@ -682,7 +684,6 @@ public class NTBiomeFactory {
         add(gen, Decoration.VEGETAL_DECORATION,
                 NewBiomeFeatures.M_SPRUCE_PLACED,
                 NewBiomeFeatures.M_BIRCH_PLACED,
-                NewBiomeFeatures.M_WILLOW_PLACED,
                 NewBiomeFeatures.M_GRASS_PLACED,
                 NewBiomeFeatures.M_FLOWERS_PLACED,
                 NewBiomeFeatures.M_CROCUS_PLACED,
@@ -734,7 +735,6 @@ public class NTBiomeFactory {
                 NewBiomeFeatures.C_CRANBERRY_PLACED,
                 NewBiomeFeatures.C_HUCKLEBERRY_PLACED,
                 NewBiomeFeatures.C_PLANTS_PLACED,
-                NewBiomeFeatures.C_TEA_PLACED,
                 NewBiomeFeatures.C_REEDS_PLACED);
         spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 6, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 6, 2, 3);
@@ -759,8 +759,6 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.MIOMBO_LOG_PLACED, NTPlacedFeatures.MIOMBO_MOUND_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.MIOMBO_TREE_PLACED,
-                NTTransitional.MIOMBO_GOLD_PLACED,
-                NTTransitional.MIOMBO_COPPER_PLACED,
                 NTTransitional.MIOMBO_ACACIA_PLACED,
                 NTTransitional.MIOMBO_YOUNG_PLACED,
                 NTPlacedFeatures.MIOMBO_SCRUB_PLACED,
@@ -1052,7 +1050,6 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.ADIRONDACK_LOG_PLACED,
                 NTPlacedFeatures.ADIRONDACK_GRASS_PLACED,
                 NTPlacedFeatures.ADIRONDACK_FERN_PLACED,
-                NTPlacedFeatures.ADIRONDACK_BUNCHBERRY_PLACED,
                 NTPlacedFeatures.ADIRONDACK_BERRY_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 8, 1, 2);
@@ -1141,7 +1138,6 @@ public class NTBiomeFactory {
         add(gen, Decoration.LAKES, NTPlacedFeatures.THAW_TARN_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.THAW_GRASS_PLACED,
-                NTPlacedFeatures.THAW_WILLOW_PLACED,
                 NTPlacedFeatures.THAW_FLOWERS_PLACED,
                 NTPlacedFeatures.THAW_CROCUS_PLACED,
                 NTPlacedFeatures.THAW_SQUILL_PLACED);
@@ -1185,8 +1181,7 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.SILVERBIRCH_FERN_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_FLOWERS_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_RED_PLACED,
-                NTPlacedFeatures.SILVERBIRCH_SNOWBELLS_PLACED,
-                NTPlacedFeatures.SILVERBIRCH_BUNCHBERRY_PLACED);
+                NTPlacedFeatures.SILVERBIRCH_SNOWBELLS_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 10, 1, 3);
@@ -1216,7 +1211,6 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.MUSKEG_LOG_PLACED,
                 NTPlacedFeatures.MUSKEG_GRASS_PLACED,
                 NTPlacedFeatures.MUSKEG_PLANTS_PLACED,
-                NTPlacedFeatures.MUSKEG_TEA_PLACED,
                 NTPlacedFeatures.MUSKEG_BERRIES_PLACED);
         // A cold bog that snows: patchy snow on the ground and thin ice on part of the water, not a solid freeze
         add(gen, Decoration.TOP_LAYER_MODIFICATION, NTPlacedFeatures.MUSKEG_SNOW_PLACED, NTPlacedFeatures.MUSKEG_ICE_PLACED);
@@ -1318,8 +1312,7 @@ public class NTBiomeFactory {
                 NTTransitional.MORAINE_BIRCH_PLACED,
                 NTTransitional.MORAINE_ASPEN_PLACED,
                 NTTransitional.MORAINE_GRASS_PLACED,
-                NTTransitional.MORAINE_BERRY_PLACED,
-                NTTransitional.MORAINE_BUNCHBERRY_PLACED);
+                NTTransitional.MORAINE_BERRY_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 8, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 6, 2, 4);
@@ -1338,11 +1331,11 @@ public class NTBiomeFactory {
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
+                NTTransitional.PIEDMONT_POPLAR_PLACED,
                 NTTransitional.PIEDMONT_OAK_PLACED,
                 NTTransitional.PIEDMONT_HICKORY_PLACED,
                 NTTransitional.PIEDMONT_MAPLE_PLACED,
                 NTTransitional.PIEDMONT_BIRCH_PLACED,
-                NTTransitional.PIEDMONT_POPLAR_PLACED,
                 NTTransitional.PIEDMONT_RHODODENDRON_PLACED,
                 NTTransitional.PIEDMONT_LOG_PLACED,
                 NTTransitional.PIEDMONT_GRASS_PLACED,
@@ -1353,6 +1346,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 10, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 5, 2, 4);
 
         return biome(climate(true, 0.6f, 0.75f),
                 colors(0x3C8FB0, 0x12384A, 0xC3D0D6, 0x86AEDC, 0x93AE47, 0x7FA03A)   // a warm gold-green, unlike the cool green of the neighbouring forests
@@ -1399,7 +1393,6 @@ public class NTBiomeFactory {
                 NTTransitional.CARR_SALLOW_PLACED,
                 NTTransitional.CARR_SPRUCE_PLACED,
                 NTTransitional.CARR_BIRCH_PLACED,
-                NTTransitional.CARR_WILLOW_PLACED,
                 NTTransitional.CARR_REEDS_PLACED,
                 NTTransitional.CARR_GROUND_PLACED,
                 NTTransitional.CARR_TALL_PLACED,

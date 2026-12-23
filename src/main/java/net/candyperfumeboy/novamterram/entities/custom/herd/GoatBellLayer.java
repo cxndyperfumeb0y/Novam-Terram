@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.entities.NTModelLayers;
-import net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims;
+import net.candyperfumeboy.novamterram.entities.NTAttachments;
 import net.minecraft.client.model.GoatModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelPart;
@@ -49,7 +49,7 @@ public class GoatBellLayer extends RenderLayer<Goat, GoatModel<Goat>> {
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, Goat goat,
                        float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
                        float netHeadYaw, float headPitch) {
-        if (goat.isInvisible() || !goat.hasData(NTGolemTrims.GOAT_BELL.get())) return;
+        if (goat.isInvisible() || !goat.hasData(NTAttachments.GOAT_BELL.get())) return;
         VertexConsumer consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
         this.root.render(poseStack, consumer, packedLight, LivingEntityRenderer.getOverlayCoords(goat, 0.0F));
     }

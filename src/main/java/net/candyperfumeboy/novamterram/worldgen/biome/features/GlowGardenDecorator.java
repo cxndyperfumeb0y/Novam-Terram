@@ -45,7 +45,7 @@ public class GlowGardenDecorator extends TreeDecorator {
             for (int y = base.getY() + 3; y >= base.getY() - 3; y--) {
                 BlockPos pos = new BlockPos(x, y, z);
                 BlockPos below = pos.below();
-                if (context.isAir(pos) && reader.getBlockState(below).is(BlockTags.DIRT)
+                if (context.isAir(pos) && reader.getBlockState(below).is(NTBlocks.BLUE_PODZOL.get())   // glowcaps grow only on blue podzol
                         && reader.getBlockState(below).isFaceSturdy(reader, below, Direction.UP)) {
                     context.setBlock(pos, glowcap);
                     break;

@@ -1,6 +1,6 @@
 package net.candyperfumeboy.novamterram.client;
 
-import net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims;
+import net.candyperfumeboy.novamterram.entities.NTAttachments;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -27,11 +27,11 @@ public class GourdHeadLayer extends RenderLayer<SnowGolem, SnowGolemModel<SnowGo
     @Override
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, SnowGolem golem, float limbSwing,
                        float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (golem.isInvisible() || !golem.hasData(NTGolemTrims.GOURD_HEAD.get())) {
+        if (golem.isInvisible() || !golem.hasData(NTAttachments.GOURD_HEAD.get())) {
             return;
         }
         Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID,
-                golem.getData(NTGolemTrims.GOURD_HEAD.get())));
+                golem.getData(NTAttachments.GOURD_HEAD.get())));
         poseStack.pushPose();
         getParentModel().getHead().translateAndRotate(poseStack);
         poseStack.translate(0.0F, -0.34375F, 0.0F);

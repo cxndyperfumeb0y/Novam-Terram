@@ -15,6 +15,7 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -29,11 +30,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
     @Override
     protected void buildRecipes(RecipeOutput recipeOutput) {
         brewingRecipes(recipeOutput);
-        // Spruce cones: split into sticks
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.STICK, 2)
-                .requires(NTItems.SPRUCE_CONE.get())
-                .unlockedBy("has_spruce_cone", has(NTItems.SPRUCE_CONE.get()))
-                .save(recipeOutput, NovamTerram.MOD_ID + ":stick_from_spruce_cone");
 
 
         // ==========================================
@@ -79,7 +75,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         // every other flower gives a dye of its own colour (tall flowers give two)
         flowerToDye(recipeOutput, NTBlocks.GORSE, Items.YELLOW_DYE, "gorse");
         flowerToDye(recipeOutput, NTBlocks.DESERT_MARIGOLD, Items.YELLOW_DYE, "desert_marigold");
-        flowerToDye(recipeOutput, NTBlocks.FLAME_AZALEA, Items.ORANGE_DYE, "flame_azalea");
         flowerToDye(recipeOutput, NTBlocks.CALIFORNIA_POPPY, Items.ORANGE_DYE, "california_poppy");
         flowerToDye(recipeOutput, NTBlocks.RED_BANEBERRY, Items.RED_DYE, "red_baneberry");
         flowerToDye(recipeOutput, NTBlocks.OLEANDER, Items.PINK_DYE, "oleander");
@@ -109,15 +104,17 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .unlockedBy("has_blueberry", has(NTItems.BLUEBERRY.get()))
                 .save(recipeOutput);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.FORAGERS_STEW.get())
-                .requires(Items.BOWL).requires(NTBlocks.PORCINI.get()).requires(NTBlocks.WINTERGREEN.get())
+                .requires(Items.BOWL).requires(NTBlocks.PORCINI.get()).requires(NTBlocks.CHANTERELLE_ITEM.get())
                 .requires(net.candyperfumeboy.novamterram.item.NTItemTags.FORAGE_BERRIES)
                 .unlockedBy("has_porcini", has(NTBlocks.PORCINI.get()))
                 .save(recipeOutput);
 
-        // ---- Wreaths: eight flowers in a ring ----
-        wreath(recipeOutput, NTBlocks.LAVENDER_WREATH, NTBlocks.LAVENDER, "lavender");
-        wreath(recipeOutput, NTBlocks.GOLDENROD_WREATH, NTBlocks.GOLDENROD, "goldenrod");
-        wreath(recipeOutput, NTBlocks.HEATHER_WREATH, NTBlocks.HEATHER, "heather");
+        // Mushroom soup: a bowl and any two mushrooms (ours or vanilla's) make the ordinary mushroom stew
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.MUSHROOM_STEW)
+                .requires(Items.BOWL).requires(net.minecraft.world.item.crafting.Ingredient.of(Tags.Items.MUSHROOMS), 2)
+                .unlockedBy("has_porcini", has(NTBlocks.PORCINI.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":mushroom_stew_from_wild_mushrooms");
+
         // Gourds: seeds, and a pie, so they are worth picking
         for (var gourd : java.util.List.of(NTBlocks.WHITE_PUMPKIN, NTBlocks.STRIPED_SQUASH)) {
             String gn = gourd.getId().getPath();
@@ -317,7 +314,7 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         }
     }
 
-    // --- ROCK AND GEM HELPERS ---
+    // --- ROCK HELPERS ---
 
     private void rockRecipes(RecipeOutput out, NTRockSet rock) {
         Block raw = rock.rock.get();
@@ -566,14 +563,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                              DeferredHolder<Block, Block> flower, String name) {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, honey.get())
                 .requires(Items.HONEY_BOTTLE).requires(flower.get(), 2)
-                .unlockedBy("has_" + name, has(flower.get()))
-                .save(recipeOutput);
-    }
-
-    private void wreath(RecipeOutput recipeOutput, DeferredHolder<Block, Block> wreath, DeferredHolder<Block, Block> flower, String name) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, wreath.get())
-                .pattern("FFF").pattern("F F").pattern("FFF")
-                .define('F', flower.get())
                 .unlockedBy("has_" + name, has(flower.get()))
                 .save(recipeOutput);
     }

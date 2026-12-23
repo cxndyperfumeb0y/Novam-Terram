@@ -88,10 +88,6 @@ public class NTTrades {
             trades.get(2).add(only(dry, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.OLIVE.get(), 4), 1, 4, 12, 5, 0.05F)));
             trades.get(3).add(only(dry, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.HONEYED_BERRIES.get()), 3, 1, 8, 10, 0.05F)));
             trades.get(3).add(only(wet, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.FORAGERS_STEW.get()), 3, 1, 8, 10, 0.05F)));
-        } else if (event.getType() == VillagerProfession.SHEPHERD) {
-            trades.get(3).add(only(plains, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.LAVENDER_WREATH.get()), 4, 1, 6, 10, 0.05F)));
-            trades.get(3).add(only(dry, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.GOLDENROD_WREATH.get()), 4, 1, 6, 10, 0.05F)));
-            trades.get(3).add(only(cold, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.HEATHER_WREATH.get()), 4, 1, 6, 10, 0.05F)));
         } else if (event.getType() == VillagerProfession.LEATHERWORKER) {
             trades.get(2).add(only(cold, new VillagerTrades.EmeraldForItems(NTItems.BEAR_CLAW.get(), 4, 12, 8)));
         } else if (event.getType() == VillagerProfession.FISHERMAN) {

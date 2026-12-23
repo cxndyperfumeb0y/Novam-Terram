@@ -147,7 +147,6 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         add(NTBlocks.FROSTED_SPRUCE_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.SPRUCE_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.FRASER_FIR_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.SPRUCE_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.RHODODENDRON_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.FLOWERING_AZALEA, NORMAL_LEAVES_SAPLING_CHANCES));
-        add(NTBlocks.WILLOW_LEAVES.get(), block -> createLeavesDrops(block, net.minecraft.world.level.block.Blocks.OAK_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         // Peat gives four peat items; only a silk touch tool gets the block itself
         add(NTBlocks.PEAT.get(), block -> createSingleItemTableWithSilkTouch(block, NTItems.PEAT_TURF.get(), net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(4.0F)));
         add(NTBlocks.PAULOWNIA_LEAVES.get(), block -> createLeavesDrops(block, NTBlocks.PAULOWNIA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
@@ -179,15 +178,11 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
                 default -> dropSelf(plantBlock);
             }
         }
-        dropSelf(NTBlocks.BLUE_MOSS_BLOCK.get());
-        dropSelf(NTBlocks.HANGING_BLUE_LICHEN.get());
         dropSelf(NTBlocks.COPPER_KETTLE.get());
         dropSelf(NTBlocks.FIREPLACE.get());
-        dropSelf(NTBlocks.LAVENDER_WREATH.get());
-        dropSelf(NTBlocks.GOLDENROD_WREATH.get());
-        dropSelf(NTBlocks.HEATHER_WREATH.get());
         dropSelf(NTBlocks.GLOWCAP.get());
         dropSelf(NTBlocks.CHANTERELLE.get());
+        dropSelf(NTBlocks.PORCINI.get());
         dropSelf(NTBlocks.WHITE_PUMPKIN.get());
         dropSelf(NTBlocks.STRIPED_SQUASH.get());
         dropSelf(NTBlocks.STRIPED_JACK_O_LANTERN.get());

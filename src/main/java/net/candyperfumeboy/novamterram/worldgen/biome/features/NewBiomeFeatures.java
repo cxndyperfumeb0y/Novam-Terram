@@ -73,7 +73,6 @@ public final class NewBiomeFeatures {
     public static final ResourceKey<PlacedFeature> F_SNOW_PLACED = NTPlacedFeatures.registerKey("newbiome_f_snow");
     public static final ResourceKey<PlacedFeature> M_SPRUCE_PLACED = NTPlacedFeatures.registerKey("newbiome_m_spruce");
     public static final ResourceKey<PlacedFeature> M_BIRCH_PLACED = NTPlacedFeatures.registerKey("newbiome_m_birch");
-    public static final ResourceKey<PlacedFeature> M_WILLOW_PLACED = NTPlacedFeatures.registerKey("newbiome_m_willow");
     public static final ResourceKey<PlacedFeature> M_GRASS_PLACED = NTPlacedFeatures.registerKey("newbiome_m_grass");
     public static final ResourceKey<PlacedFeature> M_FLOWERS_PLACED = NTPlacedFeatures.registerKey("newbiome_m_flowers");
     public static final ResourceKey<PlacedFeature> M_CROCUS_PLACED = NTPlacedFeatures.registerKey("newbiome_m_crocus");
@@ -110,7 +109,6 @@ public final class NewBiomeFeatures {
     public static final ResourceKey<PlacedFeature> C_CRANBERRY_PLACED = NTPlacedFeatures.registerKey("newbiome_c_cranberry");
     public static final ResourceKey<PlacedFeature> C_HUCKLEBERRY_PLACED = NTPlacedFeatures.registerKey("newbiome_c_huckleberry");
     public static final ResourceKey<PlacedFeature> C_PLANTS_PLACED = NTPlacedFeatures.registerKey("newbiome_c_plants");
-    public static final ResourceKey<PlacedFeature> C_TEA_PLACED = NTPlacedFeatures.registerKey("newbiome_c_tea");
     public static final ResourceKey<PlacedFeature> C_REEDS_PLACED = NTPlacedFeatures.registerKey("newbiome_c_reeds");
     public static final ResourceKey<PlacedFeature> C_MOSS_PLACED = NTPlacedFeatures.registerKey("newbiome_c_moss");
     public static final ResourceKey<PlacedFeature> C_HUMMOCK_PLACED = NTPlacedFeatures.registerKey("newbiome_c_hummock");
@@ -168,7 +166,6 @@ public final class NewBiomeFeatures {
         // ---- Melt ----
         p(context, "trees", M_SPRUCE_PLACED, c.getOrThrow(TreeFeatures.SPRUCE), trees(RarityFilter.onAverageOnceEvery(3)));
         p(context, "trees", M_BIRCH_PLACED, c.getOrThrow(NTConfiguredFeatures.KRUMMHOLZ_BIRCH_KEY), trees(RarityFilter.onAverageOnceEvery(5)));
-        p(context, "trees", M_WILLOW_PLACED, c.getOrThrow(NTConfiguredFeatures.WILLOW_SHRUB_KEY), trees(CountPlacement.of(2)));
         p(context, "plants", M_GRASS_PLACED, c.getOrThrow(VegetationFeatures.PATCH_GRASS), onSurface(CountPlacement.of(2)));
         p(context, "plants", M_FLOWERS_PLACED, c.getOrThrow(NTConfiguredFeatures.THAW_FLOWERS_KEY), onGround(RarityFilter.onAverageOnceEvery(2)));
         p(context, "plants", M_CROCUS_PLACED, c.getOrThrow(NTConfiguredFeatures.THAW_CROCUS_KEY), onGround(RarityFilter.onAverageOnceEvery(3)));
@@ -221,7 +218,6 @@ public final class NewBiomeFeatures {
         p(context, "plants", J_YUCCA_PLACED, c.getOrThrow(NTConfiguredFeatures.YUCCA_PATCH), onSurface(RarityFilter.onAverageOnceEvery(2)));
         p(context, "plants", C_HUCKLEBERRY_PLACED, c.getOrThrow(NTConfiguredFeatures.HUCKLEBERRY_PATCH), onSurface(RarityFilter.onAverageOnceEvery(2)));
         p(context, "plants", C_PLANTS_PLACED, c.getOrThrow(NTConfiguredFeatures.BOG_PLANTS_KEY), onSurface(CountPlacement.of(3)));
-        p(context, "plants", C_TEA_PLACED, c.getOrThrow(NTConfiguredFeatures.BOG_TEA_KEY), onSurface(CountPlacement.of(2)));
         p(context, "plants", C_REEDS_PLACED, c.getOrThrow(NTConfiguredFeatures.SHORE_REEDS_KEY), onSurface(RarityFilter.onAverageOnceEvery(2)));
         p(context, "terrain", C_MOSS_PLACED, c.getOrThrow(NTConfiguredFeatures.FEN_MOSS), onGround(CountPlacement.of(4)));
         p(context, "terrain", C_HUMMOCK_PLACED, c.getOrThrow(NTConfiguredFeatures.BOG_HUMMOCK_KEY), onGround(RarityFilter.onAverageOnceEvery(2)));

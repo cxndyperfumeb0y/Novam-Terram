@@ -53,14 +53,6 @@
       "required": false
     },
     {
-      "id": "novamterram:coastal_dunes",
-      "required": false
-    },
-    {
-      "id": "novamterram:tidal_flats",
-      "required": false
-    },
-    {
       "id": "novamterram:amber_sands",
       "required": false
     },

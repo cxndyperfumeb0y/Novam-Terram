@@ -5,9 +5,6 @@
     },
     "novamterram:peat_turf": {
       "burn_time": 800
-    },
-    "novamterram:spruce_cone": {
-      "burn_time": 300
     }
   }
 }

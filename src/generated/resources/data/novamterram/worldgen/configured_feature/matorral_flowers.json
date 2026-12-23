@@ -16,12 +16,6 @@
               },
               {
                 "data": {
-                  "Name": "novamterram:agave"
-                },
-                "weight": 3
-              },
-              {
-                "data": {
                   "Name": "minecraft:short_grass"
                 },
                 "weight": 8

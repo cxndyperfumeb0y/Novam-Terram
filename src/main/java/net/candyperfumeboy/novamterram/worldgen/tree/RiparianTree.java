@@ -19,12 +19,14 @@ import java.util.List;
  *   <li>WILLOW: a short, thick, leaning trunk that splits into arching boughs under a low dome of leaves, with long
  *       curtains of leaves hanging from the rim almost to the water.</li>
  *   <li>ALDER: a slender upright trunk under a narrow, layered, cone-shaped crown, the tree of the carr.</li>
+ *   <li>BLUE_ASPEN: the Blue Grove's aspen: a slim pale trunk with a slight lean under a narrow, banded spindle of foliage with drooping tips.</li>
+ *   <li>POPLAR: a tall, dead-straight, branch-free trunk under a high, oval, slightly lumpy crown (the tulip poplar of the Piedmont).</li>
  *   <li>ROSEWOOD: a tall, straight, dark trunk on a flared base that opens high up into a few wide flat crowns,
  *       with lianas hanging from the limbs.</li>
  * </ul>
  */
 public class RiparianTree extends Feature<HandTreeConfiguration> {
-    public enum Kind { WILLOW, ALDER, ROSEWOOD }
+    public enum Kind { WILLOW, ALDER, ROSEWOOD, POPLAR, BLUE_ASPEN }
 
     private final Kind kind;
 
@@ -59,6 +61,8 @@ public class RiparianTree extends Feature<HandTreeConfiguration> {
             case WILLOW -> willow(tree, config, origin, height, random, limbTips);
             case ALDER -> alder(tree, config, origin, height, random);
             case ROSEWOOD -> rosewood(tree, config, origin, height, random, limbTips);
+            case POPLAR -> poplar(tree, config, origin, height, random);
+            case BLUE_ASPEN -> blueAspen(tree, config, origin, height, random);
         }
         tree.finish();
 
@@ -150,6 +154,70 @@ public class RiparianTree extends Feature<HandTreeConfiguration> {
             }
         }
         // an unbroken spine of leaf from the log to the tip, so the tip is never floating
+        capTrunk(tree, origin.above(height - 1));
+        tree.leaf(origin.above(height + 1));
+        tree.leaf(origin.above(height + 2));
+    }
+
+    /** Poplar: a straight bare trunk, then a high oval crown that is widest about two thirds of the way up, with a few lumpy limbs. */
+    private void blueAspen(TreeBuilder tree, HandTreeConfiguration config, BlockPos origin, int height, RandomSource random) {
+        Block log = config.logBlock();
+        Direction lean = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+        // the trunk drifts one block toward the lean twice on the way up, so no two stand quite alike
+        int shiftA = height / 3 + random.nextInt(2);
+        int shiftB = (height * 2) / 3 + random.nextInt(2);
+        BlockPos[] spine = new BlockPos[height + 3];
+        BlockPos at = origin;
+        for (int y = 0; y < height + 3; y++) {
+            if (y == shiftA || y == shiftB) at = at.relative(lean);
+            spine[y] = at.above(y);
+            if (y < height) tree.log(spine[y], log, Direction.Axis.Y);
+        }
+        double widest = Math.max(2.0, config.radius());
+        int bottom = Math.max(4, (int) (height * 0.38));
+        int top = height + 2;
+        for (int y = top; y >= bottom; y--) {
+            double t = (double) (y - bottom) / (top - bottom);      // 0 at the lowest ring, 1 at the tip
+            double spindle = Math.sin(Math.PI * Math.pow(t, 0.7));    // a narrow spindle, fullest low-middle
+            double band = 0.78 + 0.32 * Math.cos(y * 1.9);            // soft horizontal tiers
+            double r = widest * spindle * band + (random.nextDouble() - 0.5) * 0.5;
+            if (r > 0.6) tree.disc(spine[y], r, 0.0, 0.88F);
+            // a drooping leaf under the rim of the lower tiers
+            if (t < 0.6 && r > 1.4 && random.nextInt(2) == 0) {
+                Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+                tree.leaf(spine[y].relative(d, (int) Math.round(r)).below());
+            }
+        }
+        tree.leaf(spine[height + 1].above());
+        tree.leaf(spine[height + 2]);
+    }
+
+    private void poplar(TreeBuilder tree, HandTreeConfiguration config, BlockPos origin, int height, RandomSource random) {
+        Block log = config.logBlock();
+        for (int y = 0; y < height; y++) {
+            tree.log(origin.above(y), log, Direction.Axis.Y);
+            if (y == 0) {   // a slight root flare
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    if (random.nextInt(3) == 0) tree.log(origin.relative(d), log, Direction.Axis.Y);
+                }
+            }
+        }
+        double widest = Math.max(2.6, config.radius());
+        int crown = Math.max(7, (int) (height * 0.55));
+        int bottom = height - crown;
+        for (int y = height + 2; y >= bottom; y--) {
+            double t = (double) (y - bottom) / (crown + 2);          // 0 at the lowest ring, 1 at the tip
+            double r = widest * Math.sin(Math.PI * Math.pow(t, 0.8));  // a fat oval, fullest a little above the middle
+            r += (random.nextDouble() - 0.5) * 0.9;                    // lumpy edge
+            if (r > 0.5) {
+                tree.disc(origin.above(y), r, 0.0, 0.9F);
+            }
+            if (y > bottom + 1 && y < height - 1 && random.nextInt(4) == 0) {
+                Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+                tree.log(origin.above(y).relative(d), log, d.getAxis());   // a stubby limb
+                tree.leaf(origin.above(y).relative(d, 2));
+            }
+        }
         capTrunk(tree, origin.above(height - 1));
         tree.leaf(origin.above(height + 1));
         tree.leaf(origin.above(height + 2));

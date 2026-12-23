@@ -70,8 +70,6 @@ public class NTBlocks {
     public static final DeferredBlock<Block> FRASER_FIR_LEAVES = leaves("fraser_fir_leaves", Blocks.SPRUCE_LEAVES, null);
     /** Glossy rhododendron foliage with pink blossom. */
     public static final DeferredBlock<Block> RHODODENDRON_LEAVES = leaves("rhododendron_leaves", Blocks.OAK_LEAVES, null);
-    public static final DeferredBlock<Block> BUNCHBERRY = NTFlora.cross("bunchberry", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> FLAME_AZALEA = NTFlora.cross("flame_azalea", MobEffects.FIRE_RESISTANCE, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> ORANGE_AUTUMNAL_PINE_SAPLING = NTFlora.sapling("orange_autumnal_pine_sapling", NTTreeGrowers.ORANGE_AUTUMNAL_PINE, Blocks.SPRUCE_SAPLING, 0.3F);
     public static final DeferredBlock<Block> YELLOW_AUTUMNAL_PINE_SAPLING = NTFlora.sapling("yellow_autumnal_pine_sapling", NTTreeGrowers.YELLOW_AUTUMNAL_PINE, Blocks.SPRUCE_SAPLING, 0.3F);
     public static final DeferredBlock<Block> ORANGE_AUTUMNAL_LEAF_CARPET = NTFlora.leafCarpet("orange_autumnal_leaf_carpet", MapColor.COLOR_ORANGE, () -> ORANGE_AUTUMNAL_LEAVES.get(), 0.3F);
@@ -135,8 +133,6 @@ public class NTBlocks {
             () -> new net.candyperfumeboy.novamterram.block.custom.BananaHangingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA).noCollission().instabreak().randomTicks()));
     public static final DeferredBlock<Block> GOLDENROD = NTFlora.cross("goldenrod", MobEffects.MOVEMENT_SPEED, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> AUTUMN_CROCUS = NTFlora.cross("autumn_crocus", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
-    /** A russet fern for the Autumnal Taiga floor (a plain no-collision plant; it is not a stew flower). */
-    public static final DeferredBlock<Block> BRACKEN = NTFlora.cross("bracken", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     /** A wild edible mushroom. It has its own item (below) so the item can be food. */
     public static final DeferredBlock<Block> CHANTERELLE = BLOCKS.register("chanterelle",
             () -> new FlowerBlock(MobEffects.SATURATION, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noCollission().instabreak()));
@@ -146,8 +142,6 @@ public class NTBlocks {
     public static final DeferredBlock<Block> THISTLE = NTFlora.cross("thistle", MobEffects.DIG_SPEED, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> BROMELIAD = NTFlora.cross("bromeliad", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     // Misty Rainforest flora (update 64)
-    /** Update 70: bank plants of rivers, ponds and lakes (placed only beside water by ShoreFlora). */
-    public static final DeferredBlock<Block> PICKERELWEED = NTFlora.tall("pickerelweed", 0.65F);
     // No block item: the olive item is what you get from it
     public static final DeferredBlock<Block> OLIVE_HANGING = BLOCKS.register("olive_hanging",
             () -> new OliveHangingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA).noCollission().instabreak().randomTicks()));
@@ -159,13 +153,6 @@ public class NTBlocks {
     public static final DeferredBlock<Block> FIREPLACE = registerBlock("fireplace", () -> new net.candyperfumeboy.novamterram.block.custom.FireplaceBlock(
             BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).strength(2.5F, 6.0F).requiresCorrectToolForDrops()
                     .lightLevel(state -> state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? 14 : 0)));
-    // ---- Wreaths: hung on the side of a block, made from eight flowers ----
-    public static final DeferredBlock<Block> LAVENDER_WREATH = registerBlock("lavender_wreath", () -> new net.candyperfumeboy.novamterram.block.custom.WreathBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollission().instabreak().sound(SoundType.GRASS).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> GOLDENROD_WREATH = registerBlock("goldenrod_wreath", () -> new net.candyperfumeboy.novamterram.block.custom.WreathBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).noCollission().instabreak().sound(SoundType.GRASS).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> HEATHER_WREATH = registerBlock("heather_wreath", () -> new net.candyperfumeboy.novamterram.block.custom.WreathBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().sound(SoundType.GRASS).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
     public static final DeferredBlock<Block> SILVER_SAGE = NTFlora.cross("silver_sage", MobEffects.ABSORPTION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> PURPLE_CONEFLOWER = NTFlora.cross("purple_coneflower", MobEffects.DAMAGE_RESISTANCE, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> WILD_COLUMBINE = NTFlora.cross("wild_columbine", MobEffects.JUMP, Blocks.DANDELION, 0.65F);
@@ -176,21 +163,19 @@ public class NTBlocks {
     public static final DeferredBlock<Block> CALIFORNIA_POPPY = NTFlora.cross("california_poppy", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> OLEANDER = NTFlora.cross("oleander", MobEffects.REGENERATION, Blocks.ALLIUM, 0.65F);
     public static final DeferredBlock<Block> SAGEBRUSH = NTFlora.cross("sagebrush", MobEffects.SATURATION, Blocks.FERN, 0.5F);
-    public static final DeferredBlock<Block> AGAVE = NTFlora.cross("agave", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     public static final DeferredBlock<Block> DRY_GRASS = NTFlora.cross("dry_grass", MobEffects.SATURATION, Blocks.FERN, 0.3F);
     // ---- Blue Grove flora ----
-    public static final DeferredBlock<Block> BLUE_MOSS_BLOCK = registerBlock("blue_moss_block",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).mapColor(MapColor.COLOR_LIGHT_BLUE)));
-    public static final DeferredBlock<Block> HANGING_BLUE_LICHEN = registerBlock("hanging_blue_lichen",
-            () -> new net.candyperfumeboy.novamterram.block.custom.HangingBlueLichenBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.HANGING_ROOTS).mapColor(MapColor.COLOR_LIGHT_BLUE).noCollission().instabreak()));
-    public static final DeferredBlock<Block> BLUE_LICHEN = NTFlora.leafCarpet("blue_lichen", MapColor.COLOR_LIGHT_BLUE, null, 0.3F);
     public static final DeferredBlock<Block> GLACIER_LILY = NTFlora.cross("glacier_lily", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> FROSTBELL = NTFlora.cross("frostbell", MobEffects.WATER_BREATHING, Blocks.CORNFLOWER, 0.65F);
     /** Glowing mushrooms that grow only at the foot of the Blue Grove's giant trees; bright enough to keep mobs from spawning. */
     public static final DeferredBlock<Block> GLOWCAP = registerBlock("glowcap",
             () -> new FlowerBlock(MobEffects.NIGHT_VISION, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM)
-                    .lightLevel(state -> 12).noCollission().instabreak()));
+                    .lightLevel(state -> 12).noCollission().instabreak()) {
+                @Override
+                protected boolean mayPlaceOn(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+                    return state.is(NTBlocks.BLUE_PODZOL.get());   // glowcaps grow only on blue podzol
+                }
+            });
     public static final DeferredBlock<Block> FROST_LUPINE = NTFlora.tall("frost_lupine", 0.65F);
     public static final DeferredBlock<Block> BLUEBERRY_BUSH = NTFlora.bush("blueberry_bush", () -> net.candyperfumeboy.novamterram.item.NTItems.BLUEBERRY.get(), 0.5F);
     public static final DeferredBlock<Block> BLUEBELL = NTFlora.cross("bluebell", MobEffects.NIGHT_VISION, Blocks.CORNFLOWER, 0.65F);
@@ -198,8 +183,6 @@ public class NTBlocks {
 
     // ---- Thaw Meadows flora: the first flowers of spring, coming up as the snow melts ----
     public static final DeferredBlock<Block> SNOWDROP = NTFlora.cross("snowdrop", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
-    /** The dark, catkin-hung leaves of the low willow shrubs of the Thaw Meadows. */
-    public static final DeferredBlock<Block> WILLOW_LEAVES = leaves("willow_leaves", Blocks.OAK_LEAVES, null);
 
     // ---- Silverbirch Taiga: the sapling of its birches (the trunks and leaves are ordinary birch) and its red floor plants ----
     public static final DeferredBlock<Block> RED_BANEBERRY = NTFlora.cross("red_baneberry", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
@@ -208,11 +191,11 @@ public class NTBlocks {
     // ---- Larch Muskeg: peat and the plants of the bog ----
     public static final DeferredBlock<Block> PEAT = registerBlock("peat",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).mapColor(MapColor.TERRACOTTA_BROWN).sound(SoundType.MUD)));
-    public static final DeferredBlock<Block> LABRADOR_TEA = NTFlora.cross("labrador_tea", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> COTTON_GRASS = NTFlora.cross("cotton_grass", MobEffects.SATURATION, Blocks.FERN, 0.65F);
     // ---- Blackwood Forest: the plants of the dark spruce woods and their lakes ----
-    public static final DeferredBlock<Block> PORCINI = NTFlora.cross("porcini", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> WINTERGREEN = NTFlora.cross("wintergreen", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
+    /** A wild edible mushroom, not a flower: it is registered here (not in NTFlora) so it never counts as a small flower. */
+    public static final DeferredBlock<Block> PORCINI = registerBlock("porcini",
+            () -> new FlowerBlock(MobEffects.SATURATION, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noCollission().instabreak()));
     public static final DeferredBlock<Block> ROSEMARY = NTFlora.cross("rosemary", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     public static final DeferredBlock<Block> PRAIRIE_CLOVER = NTFlora.cross("prairie_clover", MobEffects.SATURATION, Blocks.POPPY, 0.65F);
     public static final DeferredBlock<Block> BLUESTEM = NTFlora.tall("bluestem", 0.5F);
@@ -350,7 +333,11 @@ public class NTBlocks {
     public static final NTWoodSet ROSEWOOD = new NTWoodSet("rosewood", NTWoodTypes.ROSEWOOD_SET, NTWoodTypes.ROSEWOOD,
             NTTreeGrowers.ROSEWOOD, Blocks.DARK_OAK_LOG, Blocks.DARK_OAK_PLANKS, null);
 
-    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB, MIOMBO, WILLOW, ALDER, ROSEWOOD);
+    /** Poplar: the pale, straight timber of the Piedmont, with grey furrowed bark and bright yellow-green leaves. */
+    public static final NTWoodSet POPLAR = new NTWoodSet("poplar", NTWoodTypes.POPLAR_SET, NTWoodTypes.POPLAR,
+            NTTreeGrowers.POPLAR, Blocks.BIRCH_LOG, Blocks.BIRCH_PLANKS, null);
+
+    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB, MIOMBO, WILLOW, ALDER, ROSEWOOD, POPLAR);
 
     /** A flower-pot version of every sapling, so they can be potted like the vanilla ones. (No items: the pot is the block.) */
     public static final List<DeferredBlock<FlowerPotBlock>> POTTED_SAPLINGS = pottedSaplings();
@@ -398,7 +385,7 @@ public class NTBlocks {
         for (DeferredBlock<Block> leaves : List.of(ORANGE_AUTUMNAL_LEAVES, YELLOW_AUTUMNAL_LEAVES, GOLDEN_ASPEN_LEAVES, PAULOWNIA_LEAVES,
                 FROSTED_SPRUCE_LEAVES, FRASER_FIR_LEAVES, RHODODENDRON_LEAVES,
                 WHITE_MYRTLE_LEAVES, RED_MYRTLE_LEAVES, PURPLE_MYRTLE_LEAVES, OLIVE_LEAVES,
-                WHITE_PAULOWNIA_LEAVES, VIOLET_PAULOWNIA_LEAVES, WISTERIA_LEAVES, WILLOW_LEAVES, JACARANDA_LEAVES, BANANA_LEAVES)) {
+                WHITE_PAULOWNIA_LEAVES, VIOLET_PAULOWNIA_LEAVES, WISTERIA_LEAVES, JACARANDA_LEAVES, BANANA_LEAVES)) {
             fire.setFlammable(leaves.get(), 30, 60);
         }
     }

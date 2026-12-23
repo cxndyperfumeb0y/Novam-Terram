@@ -40,7 +40,6 @@ public final class GloomRevamp {
     private static final ResourceKey<PlacedFeature> SWAMP_WISTERIA = key("swamp_wisteria");
     private static final ResourceKey<PlacedFeature> SWAMP_RED_SHROOM = key("swamp_giant_red_mushroom");
     private static final ResourceKey<PlacedFeature> SWAMP_BROWN_SHROOM = key("swamp_giant_brown_mushroom");
-    private static final ResourceKey<PlacedFeature> SWAMP_SHRUB = key("swamp_willow_shrub");
     private static final ResourceKey<PlacedFeature> SWAMP_SNAG = key("swamp_snag");
     private static final ResourceKey<PlacedFeature> SWAMP_REEDS = key("swamp_reeds");
     private static final ResourceKey<PlacedFeature> SWAMP_FUNGUS = key("swamp_fungus");
@@ -81,7 +80,6 @@ public final class GloomRevamp {
         NTPlacedFeatures.register(context, DARK_SNAG, c.getOrThrow(NTConfiguredFeatures.DEAD_SNAG_TREE_KEY), trees(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.register(context, DARK_BLACK_SNAG, c.getOrThrow(NTConfiguredFeatures.BLACKWOOD_SNAG_KEY), trees(RarityFilter.onAverageOnceEvery(5)));
         NTPlacedFeatures.gate("plants");
-        surface(context, c.getOrThrow(NTConfiguredFeatures.WILLOW_SHRUB_KEY), SWAMP_SHRUB, CountPlacement.of(2));
         surface(context, c.getOrThrow(NTConfiguredFeatures.SHORE_REEDS_KEY), SWAMP_REEDS, RarityFilter.onAverageOnceEvery(2));
         surface(context, c.getOrThrow(NTConfiguredFeatures.FEN_MUSHROOM_PATCH), SWAMP_FUNGUS, RarityFilter.onAverageOnceEvery(3));
         surface(context, c.getOrThrow(NTConfiguredFeatures.CYPRESS_LILY_PATCH), SWAMP_LILIES, RarityFilter.onAverageOnceEvery(5));
@@ -110,7 +108,7 @@ public final class GloomRevamp {
     }
 
     public static void modifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
-        add(context, biomes, features, ADD_SWAMP, Biomes.SWAMP, SWAMP_WISTERIA, SWAMP_RED_SHROOM, SWAMP_BROWN_SHROOM, SWAMP_SHRUB, SWAMP_SNAG, SWAMP_REEDS,
+        add(context, biomes, features, ADD_SWAMP, Biomes.SWAMP, SWAMP_WISTERIA, SWAMP_RED_SHROOM, SWAMP_BROWN_SHROOM, SWAMP_SNAG, SWAMP_REEDS,
                 SWAMP_FUNGUS, SWAMP_LILIES, SWAMP_MOSS, SWAMP_LOG, SWAMP_STUMP);
         add(context, biomes, features, ADD_DARK, Biomes.DARK_FOREST, DARK_TALL, DARK_SNAG, DARK_BLACK_SNAG, DARK_FUNGUS, DARK_BLUE_FUNGUS,
                 DARK_FERNS, DARK_STUMP, DARK_LOG, DARK_BOULDER, DARK_MOSS);

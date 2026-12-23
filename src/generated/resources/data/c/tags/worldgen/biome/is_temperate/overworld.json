@@ -41,10 +41,6 @@
       "required": false
     },
     {
-      "id": "novamterram:tidal_flats",
-      "required": false
-    },
-    {
       "id": "novamterram:willow_bottomland",
       "required": false
     },

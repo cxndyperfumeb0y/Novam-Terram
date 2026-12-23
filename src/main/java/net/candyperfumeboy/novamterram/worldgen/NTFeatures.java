@@ -130,6 +130,10 @@ public class NTFeatures {
             FEATURES.register("willow_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.WILLOW));
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> ALDER_TREE =
             FEATURES.register("alder_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.ALDER));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> POPLAR_TREE =
+            FEATURES.register("poplar_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.POPLAR));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> BLUE_ASPEN_TREE =
+            FEATURES.register("blue_aspen_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.BLUE_ASPEN));
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> ROSEWOOD_TREE =
             FEATURES.register("rosewood_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.ROSEWOOD));
     public static final DeferredHolder<Feature<?>, CloudTree> CLOUD_ELFIN =
@@ -150,6 +154,9 @@ public class NTFeatures {
             FEATURES.register("shore_reeds", () -> new BlackwoodForest.ShoreReeds(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, SilverbirchTaiga.FallenLog> COLD_FALLEN_LOG =
             FEATURES.register("cold_fallen_log", () -> new SilverbirchTaiga.FallenLog(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
+    /** A fallen log with no snow on it (the red spruce logs of the Blackwood). */
+    public static final DeferredHolder<Feature<?>, SilverbirchTaiga.FallenLog> BARE_FALLEN_LOG =
+            FEATURES.register("bare_fallen_log", () -> new SilverbirchTaiga.FallenLog(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC, false));
     public static final DeferredHolder<Feature<?>, ThawMeadows.Snow> THAW_SNOW =
             FEATURES.register("thaw_snow", () -> new ThawMeadows.Snow(NoneFeatureConfiguration.CODEC));
 

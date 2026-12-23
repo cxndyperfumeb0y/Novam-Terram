@@ -174,22 +174,6 @@ final class NTConfiguredTrees {
                 new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new AlterGroundDecorator(blueGround())))
                 .ignoreVines().build());
 
-        // Elder: a towering, slender giant with a deep layered crown
-        register(context, MEGA_BLUE_ELDER_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
-                new AutumnMegaTrunkPlacer(27, 8, 4),
-                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
-                new AutumnMegaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), ConstantInt.of(3)),
-                 new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround()), new GlowGardenDecorator()))
-                .ignoreVines().build());
-        // Stout: a short, broad, heavy old spruce
-        register(context, MEGA_BLUE_STOUT_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
-                new GiantTrunkPlacer(13, 5, 5),
-                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
-                new MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(7, 10)),
-                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
-                .ignoreVines().build());
         // Stumps: a few broken, mossy trunk bases
         register(context, BLUE_STUMP_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
@@ -197,14 +181,6 @@ final class NTConfiguredTrees {
                 BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
                 new BlobFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), 0),
                 new TwoLayersFeatureSize(1, 0, 1)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
-                .ignoreVines().build());
-
-        register(context, MEGA_BLUE_SPRUCE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
-                new GiantTrunkPlacer(20, 8, 15),
-                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
-                new MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(13, 17)),
-                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
                 .ignoreVines().build());
 
         // Spires: tall, narrow blue spruces that break up the skyline
@@ -216,27 +192,63 @@ final class NTConfiguredTrees {
                 new BlobFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), 0),
                 new TwoLayersFeatureSize(1, 0, 1)).ignoreVines().build());
 
+        // Blue firs: tall tiered spires in the frosted-tip spruce's shape, but of blue spruce wood and leaves (three sizes)
+        register(context, BLUE_FIR_TALL_KEY, NTFeatures.FROST_SPRUCE_TREE.get(),
+                hand(NTBlocks.BLUE_SPRUCE.log.get(), NTBlocks.BLUE_SPRUCE.leaves.get(), 22, 4.2F, 0F));
+        register(context, BLUE_FIR_KEY, NTFeatures.FROST_SPRUCE_TREE.get(),
+                hand(NTBlocks.BLUE_SPRUCE.log.get(), NTBlocks.BLUE_SPRUCE.leaves.get(), 17, 3.5F, 0F));
+        register(context, BLUE_FIR_SMALL_KEY, NTFeatures.FROST_SPRUCE_TREE.get(),
+                hand(NTBlocks.BLUE_SPRUCE.log.get(), NTBlocks.BLUE_SPRUCE.leaves.get(), 13, 2.9F, 0F));
+        // The old-growth giants of the Blue Grove: a vast, round-crowned spruce, a towering slender elder and a short heavy stout
+        register(context, MEGA_BLUE_ELDER_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
+                new AutumnMegaTrunkPlacer(27, 8, 4),
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
+                new AutumnMegaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), ConstantInt.of(3)),
+                new TwoLayersFeatureSize(1, 0, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround()), new GlowGardenDecorator()))
+                .ignoreVines().build());
+        register(context, MEGA_BLUE_STOUT_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
+                new GiantTrunkPlacer(13, 5, 5),
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
+                new net.minecraft.world.level.levelgen.feature.foliageplacers.MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(7, 10)),
+                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
+                .ignoreVines().build());
+        register(context, MEGA_BLUE_SPRUCE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.log.get()),
+                new GiantTrunkPlacer(20, 8, 15),
+                BlockStateProvider.simple(NTBlocks.BLUE_SPRUCE.leaves.get()),
+                new net.minecraft.world.level.levelgen.feature.foliageplacers.MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(13, 17)),
+                new TwoLayersFeatureSize(1, 1, 2)).decorators(List.of(new TrunkBaseDecorator(), new AlterGroundDecorator(blueGround())))
+                .ignoreVines().build());
         register(context, MEGA_BLUE_SELECTOR_KEY, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
-                PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_SPRUCE_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_ELDER_KEY)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(MEGA_BLUE_STOUT_KEY)))));
+        register(context, BLUE_FIR_SELECTOR_KEY, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
+                PlacementUtils.inlinePlaced(configured.getOrThrow(BLUE_FIR_TALL_KEY)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(BLUE_FIR_TALL_KEY)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(BLUE_FIR_KEY)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(BLUE_FIR_KEY)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(BLUE_FIR_KEY)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(BLUE_FIR_SMALL_KEY)),
+                PlacementUtils.inlinePlaced(configured.getOrThrow(BLUE_FIR_SMALL_KEY)))));
 
 
-        register(context, ORANGE_AUTUMNAL_PINE, Feature.TREE, autumnMega(Blocks.SPRUCE_LOG, NTBlocks.WILLOW.leaves.get(), 26, 8));
+        register(context, ORANGE_AUTUMNAL_PINE, Feature.TREE, autumnMega(Blocks.SPRUCE_LOG, NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), 26, 8));
         register(context, YELLOW_AUTUMNAL_PINE, Feature.TREE, autumnMega(Blocks.SPRUCE_LOG, NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), 23, 7));
-        register(context, SMALL_ORANGE_PINE, Feature.TREE, smallPine(NTBlocks.WILLOW.leaves.get()));
+        register(context, SMALL_ORANGE_PINE, Feature.TREE, smallPine(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get()));
         register(context, SMALL_YELLOW_PINE, Feature.TREE, smallPine(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
 
         // Orange, yellow, or a vanilla spruce for variety
 
         // ---- Autumnal Taiga maples: broad, forking, round-crowned trees in orange or yellow ----
-        register(context, ORANGE_MAPLE_TREE, Feature.TREE, maple(NTBlocks.WILLOW.leaves.get()));
+        register(context, ORANGE_MAPLE_TREE, Feature.TREE, maple(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get()));
         register(context, YELLOW_MAPLE_TREE, Feature.TREE, maple(NTBlocks.YELLOW_AUTUMNAL_LEAVES.get()));
         register(context, RED_MAPLE_TREE, Feature.TREE, maple(NTBlocks.MAPLE.leaves.get()));
-        // Every maple is ONE colour all over; the wild mix just picks which colour each tree gets
+        // Orange and yellow maples belong to the Autumnal Taiga only (the wild mix picks which colour each tree gets)
         register(context, MAPLE_SELECTOR, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
                 PlacementUtils.inlinePlaced(configured.getOrThrow(ORANGE_MAPLE_TREE)),
                 PlacementUtils.inlinePlaced(configured.getOrThrow(ORANGE_MAPLE_TREE)),
@@ -495,6 +507,10 @@ final class NTConfiguredTrees {
                 hand(NTBlocks.WILLOW.log.get(), NTBlocks.WILLOW.leaves.get(), 7, 4.5F, 0F));
         register(context, ALDER_TREE_KEY, NTFeatures.ALDER_TREE.get(),
                 hand(NTBlocks.ALDER.log.get(), NTBlocks.ALDER.leaves.get(), 10, 3.4F, 0F));
+        register(context, BLUE_ASPEN_KEY, NTFeatures.BLUE_ASPEN_TREE.get(),
+                hand(NTBlocks.ASPEN.log.get(), NTBlocks.ASPEN.leaves.get(), 17, 2.5F, 0F));
+        register(context, POPLAR_TREE_KEY, NTFeatures.POPLAR_TREE.get(),
+                hand(NTBlocks.POPLAR.log.get(), NTBlocks.POPLAR.leaves.get(), 14, 3.2F, 0F));
         register(context, ROSEWOOD_TREE_KEY, NTFeatures.ROSEWOOD_TREE.get(),
                 hand(NTBlocks.ROSEWOOD.log.get(), NTBlocks.ROSEWOOD.leaves.get(), 14, 4.2F, 0F));
         // Prairie shrubs: low oak thickets whose ordinary leaves take the prairie's own bright foliage colour (no olive, that is Matorral)

@@ -32,6 +32,12 @@ public class SaffronCrocusBlock extends FlowerBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(PICKED, false));
     }
 
+    /** Saffron crocus grows only on saffron moss. */
+    @Override
+    protected boolean mayPlaceOn(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        return state.is(net.candyperfumeboy.novamterram.block.NTBlocks.SAFFRON_MOSS.get());
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(PICKED);

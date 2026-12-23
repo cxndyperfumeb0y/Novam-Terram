@@ -1,5 +1,5 @@
 {
-  "type": "novamterram:cold_fallen_log",
+  "type": "novamterram:bare_fallen_log",
   "config": {
     "state": {
       "Name": "novamterram:red_spruce_log",

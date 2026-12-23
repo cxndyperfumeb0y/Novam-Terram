@@ -72,13 +72,10 @@ public class NTLanguageProvider extends LanguageProvider {
         addItem(NTItems.FROSTBELL_TEA, "Frostbell Tea");
         addItem(NTItems.SAFFRON_TEA, "Saffron Tea");
         addItem(NTItems.SAGE_TEA, "Sage Tea");
-        addItem(NTItems.LABRADOR_INFUSION, "Labrador Infusion");
-        addItem(NTItems.WINTERGREEN_TEA, "Wintergreen Tea");
         addItem(NTItems.ROSEMARY_TEA, "Rosemary Tea");
         addItem(NTItems.GENTIAN_TEA, "Gentian Tea");
         addItem(NTItems.POPPY_TEA, "Poppy Tea");
         addItem(NTItems.THISTLE_TEA, "Thistle Tea");
-        addItem(NTItems.SPRUCE_TIP_TEA, "Spruce Tip Tea");
         addItem(NTItems.MARSH_TEA, "Marsh Tea");
         addItem(NTItems.BERRY_TEA, "Wild Berry Tea");
         addItem(NTItems.MEADOW_BLEND, "Meadow Blend");
@@ -111,17 +108,14 @@ public class NTLanguageProvider extends LanguageProvider {
         add("item.novamterram.myrtle_tea.desc", "Fragrant and fruity. Gives health boost.");
         add("item.novamterram.hot_chocolate.desc", "Thick and sweet. Gives haste.");
         add("item.novamterram.pineapple_juice.desc", "Sharp and fruity. Gives jump boost.");
-        add("item.novamterram.labrador_infusion.desc", "Resinous and strong. Gives night vision.");
-        add("item.novamterram.wintergreen_tea.desc", "Minty and bright. Gives haste.");
         add("item.novamterram.rosemary_tea.desc", "Piney and savoury. Fills your hunger.");
         add("item.novamterram.gentian_tea.desc", "Very bitter. Gives strength.");
         add("item.novamterram.poppy_tea.desc", "Soft and sleepy. Gives slow falling.");
         add("item.novamterram.thistle_tea.desc", "Clears harmful effects and gives a little regeneration.");
-        add("item.novamterram.spruce_tip_tea.desc", "Citrusy and green. Gives absorption.");
         add("item.novamterram.marsh_tea.desc", "Earthy and mild. Gives dolphin's grace.");
         add("item.novamterram.berry_tea.desc", "Tart and sweet. Gives regeneration.");
         add("item.novamterram.meadow_blend.desc", "Lavender, goldenrod and coneflower. Regeneration, speed and resistance.");
-        add("item.novamterram.highland_blend.desc", "Heather, wintergreen and labrador. Fire resistance, night vision and haste.");
+        add("item.novamterram.highland_blend.desc", "Heather, gentian and rosemary. Fire resistance, strength and a full stomach.");
         add("item.novamterram.myrtle_honey.desc", "Sweet and sticky. Gives absorption.");
         add("message.novamterram.kettle.water", "Water %s/%s");
         add("message.novamterram.kettle.ready", "%s cups of %s, ready to pour into glass bottles");
@@ -229,7 +223,6 @@ public class NTLanguageProvider extends LanguageProvider {
         sections.put("terrain", "Terrain and Rocks");
         sections.put("mobs", "Mobs");
         sections.put("rocks", "Rocks");
-        sections.put("ores", "Ores");
         sections.forEach((section, title) -> {
             add(prefix + section, title);
             add(prefix + section + ".title", title);

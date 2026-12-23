@@ -67,14 +67,11 @@ public final class NTTeas {
         Herb saffron = herb("saffron", NTItems.SAFFRON_THREADS);
         Herb sage = herb("sage", NTBlocks.SILVER_SAGE, NTBlocks.SAGEBRUSH);
         Herb myrtle = herb("myrtle", NTItems.MYRTLE_BERRY);
-        Herb labrador = herb("labrador", NTBlocks.LABRADOR_TEA);
-        Herb wintergreen = herb("wintergreen", NTBlocks.WINTERGREEN);
         Herb rosemary = herb("rosemary", NTBlocks.ROSEMARY);
         Herb gentian = herb("gentian", NTBlocks.ALPINE_GENTIAN);
         Herb poppy = herb("poppy", NTBlocks.CALIFORNIA_POPPY);
         Herb thistle = herb("thistle", NTBlocks.THISTLE);
-        Herb spruce = herb("spruce", NTItems.SPRUCE_CONE);
-        Herb marsh = herb("marsh", NTBlocks.PICKERELWEED, NTBlocks.CATTAIL);
+        Herb marsh = herb("marsh", NTBlocks.CATTAIL);
         Herb cocoa = herb("cocoa", () -> Items.COCOA_BEANS);
         Herb pineapple = herb("pineapple", NTItems.PINEAPPLE);
 
@@ -88,13 +85,10 @@ public final class NTTeas {
         brew("saffron_tea", NTItems.SAFFRON_TEA, 240, part(saffron, 2));
         brew("sage_tea", NTItems.SAGE_TEA, 200, part(sage, 2));
         brew("myrtle_tea", NTItems.MYRTLE_TEA, 200, part(myrtle, 2));
-        brew("labrador_infusion", NTItems.LABRADOR_INFUSION, 240, part(labrador, 2));
-        brew("wintergreen_tea", NTItems.WINTERGREEN_TEA, 200, part(wintergreen, 2));
         brew("rosemary_tea", NTItems.ROSEMARY_TEA, 200, part(rosemary, 2));
         brew("gentian_tea", NTItems.GENTIAN_TEA, 240, part(gentian, 2));
         brew("poppy_tea", NTItems.POPPY_TEA, 200, part(poppy, 2));
         brew("thistle_tea", NTItems.THISTLE_TEA, 200, part(thistle, 2));
-        brew("spruce_tip_tea", NTItems.SPRUCE_TIP_TEA, 240, part(spruce, 2));
         brew("marsh_tea", NTItems.MARSH_TEA, 200, part(marsh, 2));
         brew("berry_tea", NTItems.BERRY_TEA, 200, new Part(NTItemTags.FORAGE_BERRIES, 3));
         brew("hot_chocolate", NTItems.HOT_CHOCOLATE, 160, part(cocoa, 2));
@@ -102,7 +96,7 @@ public final class NTTeas {
 
         // Blends: one of each herb per cup, brewed longer, with more than one effect
         brew("meadow_blend", NTItems.MEADOW_BLEND, 300, part(lavender, 1), part(goldenrod, 1), part(coneflower, 1));
-        brew("highland_blend", NTItems.HIGHLAND_BLEND, 300, part(heather, 1), part(wintergreen, 1), part(labrador, 1));
+        brew("highland_blend", NTItems.HIGHLAND_BLEND, 300, part(heather, 1), part(gentian, 1), part(rosemary, 1));
     }
 
     /** Called from the datagen to make sure the table above has been built. */

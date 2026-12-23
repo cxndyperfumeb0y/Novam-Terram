@@ -145,13 +145,21 @@ public class SavannaTree extends Feature<HandTreeConfiguration> {
             BlockPos start = fork0.below(random.nextInt(2));
             BlockPos end = start.relative(d, 3 + random.nextInt(3)).relative(d.getClockWise(), random.nextInt(3) - 1).above(2 + random.nextInt(2));
             tree.line(start, end, log);
-            tree.disc(end.above(), 3.4, 0.0, 0.93F);
-            tree.disc(end, 2.6, 0.0, 0.9F);
+            // each limb carries a rounded mound of leaf rather than a flat plate
+            tree.disc(end.below(), 1.8, 0.0, 0.8F);
+            tree.disc(end, 2.9, 0.0, 0.92F);
+            tree.disc(end.above(), 3.2, 0.0, 0.92F);
+            tree.disc(end.above(2), 2.2, 0.0, 0.9F);
+            tree.disc(end.above(3), 1.0, 0.0, 0.9F);
         }
         tree.log(fork0, log, Direction.Axis.Y);
         double r = Math.max(3.0, config.radius());
+        // the central crown: a low dome, fuller in the middle than at the rim
+        tree.disc(fork0.above(1), r - 1.2, 0.0, 0.85F);
         tree.disc(fork0.above(2), r, 0.0, 0.92F);
-        tree.disc(fork0.above(3), r - 1.5, 0.0, 0.92F);
+        tree.disc(fork0.above(3), r - 0.6, 0.0, 0.92F);
+        tree.disc(fork0.above(4), r - 1.8, 0.0, 0.92F);
+        tree.disc(fork0.above(5), r - 3.0, 0.0, 0.92F);
     }
 
     private void scrub(TreeBuilder tree, HandTreeConfiguration config, BlockPos origin, int height, RandomSource random) {

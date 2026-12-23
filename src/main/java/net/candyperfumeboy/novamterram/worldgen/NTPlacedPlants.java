@@ -48,8 +48,6 @@ final class NTPlacedPlants {
                 onGround(RarityFilter.onAverageOnceEvery(3)));
         register(context, SILVERBIRCH_RED_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_RED_KEY),
                 underCanopy(CountPlacement.of(2)));
-        register(context, MUSKEG_TEA_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOG_TEA_KEY),
-                onGround(CountPlacement.of(1)));
         // Silverbirch Taiga floor: ferns, grass, white flowers, frost plants and bunchberry, all under the canopy
         register(context, SILVERBIRCH_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
                 underCanopy(CountPlacement.of(3)));
@@ -58,8 +56,6 @@ final class NTPlacedPlants {
         register(context, SILVERBIRCH_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_FLOWERS_KEY),
                 underCanopy(CountPlacement.of(1)));
         register(context, SILVERBIRCH_SNOWBELLS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_SNOWBELLS_KEY),
-                underCanopy(RarityFilter.onAverageOnceEvery(2)));
-        register(context, SILVERBIRCH_BUNCHBERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BUNCHBERRY_PATCH),
                 underCanopy(RarityFilter.onAverageOnceEvery(2)));
 
         // Larch Muskeg: bog plants, bog blueberries and coarse sedge grass
@@ -219,8 +215,6 @@ final class NTPlacedPlants {
                 onSurface(CountPlacement.of(1)));
         register(context, ADIRONDACK_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
                 onSurface(RarityFilter.onAverageOnceEvery(3)));
-        register(context, ADIRONDACK_BUNCHBERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BUNCHBERRY_PATCH),
-                onGround(RarityFilter.onAverageOnceEvery(2)));
         register(context, APPALACHIAN_COVE_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.COVE_WILDFLOWER_PATCH),
                 withHeight(onGround(RarityFilter.onAverageOnceEvery(2)), NTPlacementFilter.below(APPALACHIAN_FIR_LINE + 10)));
         register(context, ADIRONDACK_BERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),
@@ -338,7 +332,7 @@ final class NTPlacedPlants {
                 onGround(RarityFilter.onAverageOnceEvery(2)));
 
         register(context, BLUE_GROVE_FLOWER_PATCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_GROVE_FLOWER_PATCH),
-                onGround(RarityFilter.onAverageOnceEvery(4)));
+                onGround(RarityFilter.onAverageOnceEvery(3)));
 
         register(context, BLUE_GROVE_MEADOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_GROVE_MEADOW),
                 onGround(RarityFilter.onAverageOnceEvery(3)));
@@ -350,8 +344,6 @@ final class NTPlacedPlants {
                 onGround(RarityFilter.onAverageOnceEvery(2)));
         register(context, BLUE_LUPINE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_LUPINE_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(5)));
-        register(context, BLUE_LICHEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_LICHEN_PATCH),
-                onGround(RarityFilter.onAverageOnceEvery(2)));
         register(context, BLUE_SNOW_BOUGHS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_SNOW_BOUGH),
                 List.of(NoiseBasedCountPlacement.of(60, 80.0D, 0.3D), InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING),
@@ -366,8 +358,10 @@ final class NTPlacedPlants {
         register(context, ASTER_PETALS_PLACED, configured.getOrThrow(NTConfiguredFeatures.ASTER_PETALS_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(2)));
 
+        register(context, BLUE_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
+                onSurface(RarityFilter.onAverageOnceEvery(2)));
         register(context, BLUE_GROVE_GRASS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_GROVE_GRASS),
-                onSurface(NoiseThresholdCountPlacement.of(-0.8D, 2, 5)));
+                onSurface(NoiseThresholdCountPlacement.of(-0.8D, 4, 7)));   // grass is the ground cover now
 
         register(context, CYPRESS_LILY_PLACED, configured.getOrThrow(NTConfiguredFeatures.CYPRESS_LILY_PATCH),
                 List.of(CountPlacement.of(4), InSquarePlacement.spread(),

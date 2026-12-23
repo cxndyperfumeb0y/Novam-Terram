@@ -47,7 +47,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
 
-@EventBusSubscriber(modid = NovamTerram.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = NovamTerram.MOD_ID, value = Dist.CLIENT)
 public class NovamTerramClient {
 
     /** Adds the "Config" button to this mod in the Mods screen, so the on/off switches can be changed in game. */

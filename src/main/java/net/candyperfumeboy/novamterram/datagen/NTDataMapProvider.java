@@ -25,7 +25,6 @@ public class NTDataMapProvider extends DataMapProvider {
         // FURNACE FUELS
         // ==========================================
         this.builder(NeoForgeDataMaps.FURNACE_FUELS)
-                .add(NTItems.SPRUCE_CONE.getId(), new FurnaceFuel(300), false)
                 // Peat burns slowly, about half as long as coal; the block is four peat
                 .add(NTItems.PEAT_TURF.getId(), new FurnaceFuel(800), false)
                 .add(NTBlocks.PEAT.getId(), new FurnaceFuel(3200), false);
@@ -58,7 +57,6 @@ public class NTDataMapProvider extends DataMapProvider {
         composters.add(NTBlocks.FROSTED_SPRUCE_LEAVES.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.FRASER_FIR_LEAVES.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.RHODODENDRON_LEAVES.getId(), new Compostable(0.3F), false);
-        composters.add(NTBlocks.WILLOW_LEAVES.getId(), new Compostable(0.3F), false);
 
         // --- Paulownia ---
         composters.add(NTBlocks.WHITE_PAULOWNIA_LEAVES.getId(), new Compostable(0.3F), false);
@@ -84,8 +82,6 @@ public class NTDataMapProvider extends DataMapProvider {
         composters.add(NTItems.HUCKLEBERRY.getId(), new Compostable(0.3F), false);
         composters.add(NTItems.CRANBERRY.getId(), new Compostable(0.3F), false);
         composters.add(NTItems.MYRTLE_BERRY.getId(), new Compostable(0.3F), false);
-        composters.add(NTBlocks.BLUE_MOSS_BLOCK.getId(), new Compostable(0.65F), false);
-        composters.add(NTBlocks.HANGING_BLUE_LICHEN.getId(), new Compostable(0.3F), false);
         composters.add(NTItems.POMEGRANATE.getId(), new Compostable(0.5F), false);
         for (var fruit : java.util.List.of(NTItems.PINEAPPLE, NTItems.BANANA, NTItems.PAPAYA, NTItems.PASSION_FRUIT)) {
             composters.add(fruit.getId(), new Compostable(0.5F), false);
@@ -94,6 +90,8 @@ public class NTDataMapProvider extends DataMapProvider {
         composters.add(NTItems.ALMOND.getId(), new Compostable(0.3F), false);
         composters.add(NTItems.PISTACHIO.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.CHANTERELLE.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.PORCINI.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.GLOWCAP.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.WHITE_PUMPKIN.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.STRIPED_SQUASH.getId(), new Compostable(0.65F), false);
         composters.add(NTItems.HICKORY_NUT.getId(), new Compostable(0.3F), false);

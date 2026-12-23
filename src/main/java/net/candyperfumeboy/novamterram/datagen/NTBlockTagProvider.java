@@ -104,7 +104,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         // --- SAND & DIRT ---
         tag(BlockTags.SAND).add(NTBlocks.OLIVINE_SAND.get(), NTBlocks.AMBER_SAND.get(), NTBlocks.WHITE_SAND.get());
         tag(BlockTags.CAMEL_SAND_STEP_SOUND_BLOCKS).add(NTBlocks.OLIVINE_SAND.get(), NTBlocks.AMBER_SAND.get(), NTBlocks.WHITE_SAND.get());
-        tag(BlockTags.DIRT).add(NTBlocks.BLUE_PODZOL.get(), NTBlocks.RED_PODZOL.get(), NTBlocks.SAFFRON_MOSS.get(), NTBlocks.BLUE_MOSS_BLOCK.get());
+        tag(BlockTags.DIRT).add(NTBlocks.BLUE_PODZOL.get(), NTBlocks.RED_PODZOL.get(), NTBlocks.SAFFRON_MOSS.get());
 
         // --- INFRASTRUCTURE ---
         tag(BlockTags.WALLS).add(NTBlocks.OLIVINE_SANDSTONE_WALL.get(), NTBlocks.AMBER_SANDSTONE_WALL.get(), NTBlocks.WHITE_SANDSTONE_WALL.get());
@@ -112,11 +112,9 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.SLABS).add(NTBlocks.SMOOTH_OLIVINE_SANDSTONE_SLAB.get(), NTBlocks.CUT_OLIVINE_SANDSTONE_SLAB.get(), NTBlocks.SMOOTH_AMBER_SANDSTONE_SLAB.get(), NTBlocks.CUT_AMBER_SANDSTONE_SLAB.get(), NTBlocks.SMOOTH_WHITE_SANDSTONE_SLAB.get(), NTBlocks.CUT_WHITE_SANDSTONE_SLAB.get(), NTBlocks.OLIVINE_SANDSTONE_SLAB.get(), NTBlocks.AMBER_SANDSTONE_SLAB.get(), NTBlocks.WHITE_SANDSTONE_SLAB.get());
 
         // --- FLORA ---
-        tag(BlockTags.MINEABLE_WITH_HOE).add(NTBlocks.BLUE_MOSS_BLOCK.get(), NTBlocks.WILLOW_LEAVES.get());
-        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(NTBlocks.PEAT.get());
+                tag(BlockTags.MINEABLE_WITH_SHOVEL).add(NTBlocks.PEAT.get());
         // Peat counts as soil, so saplings, flowers and trees can stand on them
         tag(BlockTags.DIRT).add(NTBlocks.PEAT.get());
-        tag(BlockTags.LEAVES).add(NTBlocks.WILLOW_LEAVES.get());
         for (NTFlora.Plant plant : NTFlora.all()) {
             switch (plant.kind()) {
                 case CROSS, CROSS_CUSTOM -> tag(BlockTags.SMALL_FLOWERS).add(plant.block().get());
@@ -139,7 +137,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
 
         // --- GROUND ANIMALS CAN STAND ON: without these, vanilla and our animals never spawn on our own soils and rocks ---
         var soils = new net.minecraft.world.level.block.Block[]{NTBlocks.BLUE_PODZOL.get(), NTBlocks.RED_PODZOL.get(),
-                NTBlocks.SAFFRON_MOSS.get(), NTBlocks.BLUE_MOSS_BLOCK.get(), NTBlocks.PEAT.get()};
+                NTBlocks.SAFFRON_MOSS.get(), NTBlocks.PEAT.get()};
         tag(vanillaBlockTag("animals_spawnable_on")).add(soils);
         tag(vanillaBlockTag("foxes_spawnable_on")).add(soils);
         tag(vanillaBlockTag("wolves_spawnable_on")).add(soils);

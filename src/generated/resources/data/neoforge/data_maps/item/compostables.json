@@ -1,8 +1,5 @@
 {
   "values": {
-    "novamterram:agave": {
-      "chance": 0.5
-    },
     "novamterram:alder_leaves": {
       "chance": 0.3
     },
@@ -60,12 +57,6 @@
     "novamterram:bleeding_heart": {
       "chance": 0.65
     },
-    "novamterram:blue_lichen": {
-      "chance": 0.3
-    },
-    "novamterram:blue_moss_block": {
-      "chance": 0.65
-    },
     "novamterram:blue_spruce_leaves": {
       "chance": 0.3
     },
@@ -84,13 +75,7 @@
     "novamterram:bluestem": {
       "chance": 0.5
     },
-    "novamterram:bracken": {
-      "chance": 0.5
-    },
     "novamterram:bromeliad": {
-      "chance": 0.65
-    },
-    "novamterram:bunchberry": {
       "chance": 0.65
     },
     "novamterram:california_poppy": {
@@ -120,9 +105,6 @@
     "novamterram:dry_grass": {
       "chance": 0.3
     },
-    "novamterram:flame_azalea": {
-      "chance": 0.65
-    },
     "novamterram:fraser_fir_leaves": {
       "chance": 0.3
     },
@@ -138,6 +120,9 @@
     "novamterram:glacier_lily": {
       "chance": 0.65
     },
+    "novamterram:glowcap": {
+      "chance": 0.65
+    },
     "novamterram:golden_aspen_leaves": {
       "chance": 0.3
     },
@@ -146,9 +131,6 @@
     },
     "novamterram:gorse": {
       "chance": 0.5
-    },
-    "novamterram:hanging_blue_lichen": {
-      "chance": 0.3
     },
     "novamterram:heather": {
       "chance": 0.65
@@ -182,9 +164,6 @@
     },
     "novamterram:joshua_sapling": {
       "chance": 0.3
-    },
-    "novamterram:labrador_tea": {
-      "chance": 0.65
     },
     "novamterram:larch_leaves": {
       "chance": 0.3
@@ -267,9 +246,6 @@
     "novamterram:paulownia_sapling": {
       "chance": 0.3
     },
-    "novamterram:pickerelweed": {
-      "chance": 0.65
-    },
     "novamterram:pineapple": {
       "chance": 0.5
     },
@@ -290,6 +266,12 @@
     },
     "novamterram:pomegranate_shrub": {
       "chance": 0.5
+    },
+    "novamterram:poplar_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:poplar_sapling": {
+      "chance": 0.3
     },
     "novamterram:porcini": {
       "chance": 0.65
@@ -418,12 +400,6 @@
       "chance": 0.65
     },
     "novamterram:wild_columbine": {
-      "chance": 0.65
-    },
-    "novamterram:willow_leaves": {
-      "chance": 0.3
-    },
-    "novamterram:wintergreen": {
       "chance": 0.65
     },
     "novamterram:wisteria_leaves": {

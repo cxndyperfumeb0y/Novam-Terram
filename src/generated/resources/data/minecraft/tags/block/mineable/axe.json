@@ -295,6 +295,23 @@
     "novamterram:rosewood_sign",
     "novamterram:rosewood_wall_sign",
     "novamterram:rosewood_hanging_sign",
-    "novamterram:rosewood_wall_hanging_sign"
+    "novamterram:rosewood_wall_hanging_sign",
+    "novamterram:poplar_log",
+    "novamterram:poplar_wood",
+    "novamterram:stripped_poplar_log",
+    "novamterram:stripped_poplar_wood",
+    "novamterram:poplar_planks",
+    "novamterram:poplar_stairs",
+    "novamterram:poplar_slab",
+    "novamterram:poplar_fence",
+    "novamterram:poplar_fence_gate",
+    "novamterram:poplar_door",
+    "novamterram:poplar_trapdoor",
+    "novamterram:poplar_pressure_plate",
+    "novamterram:poplar_button",
+    "novamterram:poplar_sign",
+    "novamterram:poplar_wall_sign",
+    "novamterram:poplar_hanging_sign",
+    "novamterram:poplar_wall_hanging_sign"
   ]
 }

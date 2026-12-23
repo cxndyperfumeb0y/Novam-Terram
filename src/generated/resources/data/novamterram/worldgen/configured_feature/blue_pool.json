@@ -8,7 +8,7 @@
       }
     },
     "rim": {
-      "Name": "novamterram:blue_moss_block"
+      "Name": "minecraft:moss_block"
     },
     "rim_size": {
       "type": "minecraft:uniform",

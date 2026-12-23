@@ -64,7 +64,7 @@ public class CarvedGourdBlock extends CarvedPumpkinBlock {
         golem.moveTo(spawn.getX() + 0.5, spawn.getY() + 0.05, spawn.getZ() + 0.5, 0.0F, 0.0F);
         // it wears this mod's pumpkin instead of the vanilla one (GourdHeadLayer draws it; shears take it off)
         golem.setPumpkin(false);
-        golem.setData(net.candyperfumeboy.novamterram.golemtrim.NTGolemTrims.GOURD_HEAD.get(),
+        golem.setData(net.candyperfumeboy.novamterram.entities.NTAttachments.GOURD_HEAD.get(),
                 net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(this).getPath());
         level.addFreshEntity(golem);
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, golem.getBoundingBox().inflate(5.0))) {

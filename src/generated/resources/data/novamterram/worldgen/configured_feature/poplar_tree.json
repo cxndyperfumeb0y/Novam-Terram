@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:poplar_tree",
+  "config": {
+    "base_height": 14,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:poplar_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:poplar_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 3.2
+  }
+}

@@ -1,9 +1,9 @@
 package net.candyperfumeboy.novamterram.item;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
+import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.candyperfumeboy.novamterram.item.custom.ContainerFoodItem;
-import net.candyperfumeboy.novamterram.item.custom.OliveItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -37,7 +37,7 @@ public class NTItems {
     public static final DeferredItem<Item> GOAT_BELL = ITEMS.register("goat_bell",
             () -> new Item(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<Item> OLIVE = ITEMS.register("olive",
-            () -> new OliveItem(new Item.Properties()
+            () -> new net.minecraft.world.item.ItemNameBlockItem(NTBlocks.OLIVE_HANGING.get(), new Item.Properties()
                     .food(new FoodProperties.Builder()
                             .nutrition(1)               // Half a drumstick
                             .saturationModifier(0.1f)   // Very low saturation
@@ -64,7 +64,6 @@ public class NTItems {
                             .effect(() -> new MobEffectInstance(MobEffects.SATURATION, 40, 0), 1.0F).build()), Items.BOWL));
 
     // --- BLUE GROVE ---
-    public static final DeferredItem<Item> SPRUCE_CONE = ITEMS.register("spruce_cone", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> BLUEBERRY = ITEMS.register("blueberry",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
     public static final DeferredItem<Item> CRANBERRY = ITEMS.register("cranberry",
@@ -127,22 +126,19 @@ public class NTItems {
 
 
     // --- Teas that only the kettle makes (update 83); every herbal tea is brewed in the copper kettle, see NTTeas ---
-    public static final DeferredItem<Item> LABRADOR_INFUSION = tea("labrador_infusion", MobEffects.NIGHT_VISION, 3600, false);
-    public static final DeferredItem<Item> WINTERGREEN_TEA   = tea("wintergreen_tea",   MobEffects.DIG_SPEED, 1800, false);
     public static final DeferredItem<Item> ROSEMARY_TEA      = tea("rosemary_tea",      MobEffects.SATURATION, 1, false);
     public static final DeferredItem<Item> GENTIAN_TEA       = tea("gentian_tea",       MobEffects.DAMAGE_BOOST, 1200, false);
     public static final DeferredItem<Item> POPPY_TEA         = tea("poppy_tea",         MobEffects.SLOW_FALLING, 1800, false);
     /** Thistle tea clears harmful effects, like sage tea. */
     public static final DeferredItem<Item> THISTLE_TEA       = tea("thistle_tea",       MobEffects.REGENERATION, 100, true);
-    public static final DeferredItem<Item> SPRUCE_TIP_TEA    = tea("spruce_tip_tea",    MobEffects.ABSORPTION, 600, false);
     public static final DeferredItem<Item> MARSH_TEA         = tea("marsh_tea",         MobEffects.DOLPHINS_GRACE, 1800, false);
     public static final DeferredItem<Item> BERRY_TEA         = tea("berry_tea",         MobEffects.REGENERATION, 200, false);
     public static final DeferredItem<Item> MEADOW_BLEND      = blend("meadow_blend", false,
             () -> new MobEffectInstance(MobEffects.REGENERATION, 200, 0), () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 900, 0),
             () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0));
     public static final DeferredItem<Item> HIGHLAND_BLEND    = blend("highland_blend", false,
-            () -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0), () -> new MobEffectInstance(MobEffects.NIGHT_VISION, 1800, 0),
-            () -> new MobEffectInstance(MobEffects.DIG_SPEED, 900, 0));
+            () -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0), () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 900, 0),
+            () -> new MobEffectInstance(MobEffects.SATURATION, 1, 0));
 
     // --- MYRTLE ---
     public static final DeferredItem<Item> MYRTLE_BERRY = ITEMS.register("myrtle_berry",
