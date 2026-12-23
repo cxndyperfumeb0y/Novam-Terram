@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "novamterram:rainforest",
+  "features": "novamterram:rf_canopy_teak_placed",
+  "step": "vegetal_decoration"
+}

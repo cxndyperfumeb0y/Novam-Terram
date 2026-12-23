@@ -1,9 +1,5 @@
 {
   "values": [
-    "novamterram:saleem",
-    "novamterram:goji",
-    "novamterram:pickles",
-    "novamterram:bulleit",
     "novamterram:bicolor_black",
     "novamterram:bicolor_grey",
     "novamterram:blue_point",
@@ -23,6 +19,10 @@
     "novamterram:lilac_point",
     "novamterram:silver_tabby",
     "novamterram:smoke",
-    "novamterram:tortie_white"
+    "novamterram:tortie_white",
+    "novamterram:saleem",
+    "novamterram:goji",
+    "novamterram:pickles",
+    "novamterram:bulleit"
   ]
 }

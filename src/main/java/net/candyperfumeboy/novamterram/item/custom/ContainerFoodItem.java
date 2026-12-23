@@ -21,27 +21,40 @@ public class ContainerFoodItem extends Item {
     private final ItemLike container;
     private final SoundEvent drinkSound;
     private final boolean cleansing;
+    /** Teas show a one-line description (translation key: item key + ".desc"). */
+    private final boolean describe;
 
     /** A food eaten from a container (a bowl of stew). */
     public ContainerFoodItem(Properties properties, ItemLike container) {
-        this(properties, container, null, false);
+        this(properties, container, null, false, false);
     }
 
-    private ContainerFoodItem(Properties properties, ItemLike container, SoundEvent drinkSound, boolean cleansing) {
+    private ContainerFoodItem(Properties properties, ItemLike container, SoundEvent drinkSound, boolean cleansing, boolean describe) {
         super(properties);
         this.container = container;
         this.drinkSound = drinkSound;
         this.cleansing = cleansing;
+        this.describe = describe;
     }
 
     /** A bottle of syrup or honey: drunk like a honey bottle. */
     public static ContainerFoodItem syrup(Properties properties) {
-        return new ContainerFoodItem(properties, Items.GLASS_BOTTLE, SoundEvents.HONEY_DRINK, false);
+        return new ContainerFoodItem(properties, Items.GLASS_BOTTLE, SoundEvents.HONEY_DRINK, false, false);
     }
 
     /** A bottle of tea (or herbal honey): drunk like a potion. Some also clear harmful effects. */
     public static ContainerFoodItem tea(Properties properties, boolean cleansing) {
-        return new ContainerFoodItem(properties, Items.GLASS_BOTTLE, SoundEvents.GENERIC_DRINK, cleansing);
+        return new ContainerFoodItem(properties, Items.GLASS_BOTTLE, SoundEvents.GENERIC_DRINK, cleansing, true);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, java.util.List<net.minecraft.network.chat.Component> tooltip,
+                                net.minecraft.world.item.TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        if (describe) {
+            tooltip.add(net.minecraft.network.chat.Component.translatable(this.getDescriptionId() + ".desc")
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
     }
 
     @Override

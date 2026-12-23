@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "novamterram:fjord_coast",
+  "spawners": {
+    "type": "novamterram:sturgeon",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 3
+  }
+}

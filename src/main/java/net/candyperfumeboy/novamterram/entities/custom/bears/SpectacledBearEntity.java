@@ -2,7 +2,6 @@ package net.candyperfumeboy.novamterram.entities.custom.bears;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -66,11 +65,8 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
     @Nullable private UUID persistentAngerTarget;
     private int climbEnergy = 1000;
 
-    // Riding: stamina is synced because the rider's own game moves the bear. Gallop and wall climbing spend it;
-    // running dry puts it below zero, which is a short rest before it can gallop or climb again.
-    private static final EntityDataAccessor<Integer> DATA_STAMINA = SynchedEntityData.defineId(SpectacledBearEntity.class, EntityDataSerializers.INT);
-    private static final int MAX_STAMINA = 300;
-    private static final int EXHAUSTED_STAMINA = -100;
+    // Riding: it needs a saddle (synced so the client draws it and lets the rider mount), and it climbs as long as the rider pushes.
+    private static final EntityDataAccessor<Boolean> DATA_SADDLED = SynchedEntityData.defineId(SpectacledBearEntity.class, EntityDataSerializers.BOOLEAN);
     private float jumpCharge;      // 0 = none, otherwise 0.4 .. 1.0 (set from the rider's charged jump)
     private boolean wallClimbing;  // the rider was climbing a wall last tick, so reaching the top should hop onto the ledge
 
@@ -83,7 +79,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
         super.defineSynchedData(builder);
         builder.define(DATA_VARIANT, 0);
         builder.define(DATA_TRUSTED_PLAYER, java.util.Optional.empty());
-        builder.define(DATA_STAMINA, MAX_STAMINA);
+        builder.define(DATA_SADDLED, false);
 
     }
 
@@ -124,7 +120,6 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
         if (!this.level().isClientSide) {
             this.updatePersistentAnger((ServerLevel)this.level(), true);
             this.handleClimbing();
-            this.tickStamina();
             // Cubs climb off again after a while (and once they grow up).
             if (this.getVehicle() instanceof SpectacledBearEntity && (!this.isBaby() || this.getRandom().nextInt(600) == 0)) {
                 this.stopRiding();
@@ -144,40 +139,16 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
 
     /* --- RIDING --- */
 
-    // Lets the rider's sprint key work while mounted (hold sprint to gallop).
+    public boolean isSaddled() { return this.entityData.get(DATA_SADDLED); }
+    public void setSaddled(boolean saddled) { this.entityData.set(DATA_SADDLED, saddled); }
+
+    /** While a player rides it, leaves do not block it (see BlockBehaviourMixin): it is a mountain bear, and it climbs through canopies. */
+    public boolean canPassLeaves() { return this.getControllingPassenger() != null; }
+
     @Override
-    public boolean canSprint() { return true; }
-
-    public int getStamina() { return this.entityData.get(DATA_STAMINA); }
-    public void setStamina(int value) { this.entityData.set(DATA_STAMINA, Mth.clamp(value, EXHAUSTED_STAMINA, MAX_STAMINA)); }
-
-    private boolean isGalloping(Player player) { return player.isSprinting() && this.getStamina() > 0 && !this.isInWater(); }
-
-    // Server side: gallop and climbing drain stamina, everything else (and the bear alone) refills it.
-    private void tickStamina() {
-        int stamina = this.getStamina();
-        if (this.getControllingPassenger() instanceof Player player) {
-            double dx = this.getX() - this.xo;
-            double dz = this.getZ() - this.zo;
-            boolean moving = dx * dx + dz * dz > 0.002D;
-            int next = stamina;
-            if (this.isClimbing() && stamina > 0) next -= 2;
-            else if (player.isSprinting() && moving && stamina > 0 && !this.isInWater()) next -= 1;
-            else next += this.onGround() ? 1 : 0;
-            if (next <= 0 && stamina > 0) next = EXHAUSTED_STAMINA;
-            if (next != stamina) this.setStamina(next);
-            if (this.tickCount % 10 == 0 && (stamina < MAX_STAMINA || next < MAX_STAMINA)) this.showStamina(player);
-        } else if (stamina < MAX_STAMINA) {
-            this.setStamina(stamina + 2);
-        }
-    }
-
-    private void showStamina(Player player) {
-        int stamina = this.getStamina();
-        int bars = Mth.clamp(Math.round(Math.max(stamina, 0) * 10.0F / MAX_STAMINA), 0, 10);
-        String text = "Stamina " + "|".repeat(bars) + ".".repeat(10 - bars);
-        ChatFormatting colour = stamina < 0 ? ChatFormatting.RED : stamina < MAX_STAMINA / 4 ? ChatFormatting.GOLD : ChatFormatting.GREEN;
-        player.displayClientMessage(Component.literal(stamina < 0 ? text + "  resting" : text).withStyle(colour), true);
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
+        super.dropCustomDeathLoot(level, source, recentlyHit);
+        if (this.isSaddled()) this.spawnAtLocation(Items.SADDLE);
     }
 
     // The jump bar (hold space, release): a longer charge is a longer, higher leap.
@@ -204,11 +175,15 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
         if (this.isStanding()) this.setStanding(false);
 
         Vec3 motion = this.getDeltaMovement();
+        boolean pushing = player.zza > 0.0F;
 
         if (this.isInWater()) {
-            // Bears swim: it keeps the rider's head above the surface.
+            // Bears swim: it keeps the rider's head above the surface, and heaves itself out over a bank when pushed at it
             if (this.getFluidHeight(FluidTags.WATER) > this.getBbHeight() * 0.55D) {
                 this.setDeltaMovement(motion.x, Math.min(motion.y + 0.05D, 0.12D), motion.z);
+            }
+            if (this.horizontalCollision && pushing) {
+                this.setDeltaMovement(motion.x, 0.36D, motion.z);
             }
             this.jumpCharge = 0.0F;
             return;
@@ -218,7 +193,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
         if (this.jumpCharge > 0.0F && this.onGround()) {
             double up = 0.48D + 0.30D * this.jumpCharge;
             Vec3 facing = Vec3.directionFromRotation(0.0F, this.getYRot());
-            double push = 0.12D + 0.22D * this.jumpCharge;
+            double push = 0.08D + 0.14D * this.jumpCharge;
             this.setDeltaMovement(motion.x + facing.x * push, up, motion.z + facing.z * push);
             this.jumpCharge = 0.0F;
             this.wallClimbing = false;
@@ -229,12 +204,11 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
             this.wallClimbing = false;
         }
 
-        // Hold forward into a wall or trunk to climb while it has the stamina. Out of breath it only slides.
-        boolean pushing = player.zza > 0.0F;
-        if (this.horizontalCollision && pushing && this.getStamina() > 0) {
+        // Hold forward into a wall or trunk to climb it, as high as you like
+        if (this.horizontalCollision && pushing) {
             this.setDeltaMovement(motion.x, 0.25D, motion.z);
             this.wallClimbing = true;
-        } else if (this.wallClimbing && pushing && !this.onGround() && !this.horizontalCollision && this.getStamina() > 0) {
+        } else if (this.wallClimbing && pushing && !this.onGround() && !this.horizontalCollision) {
             // Over the top: hop forward onto the ledge instead of falling back off it.
             Vec3 facing = Vec3.directionFromRotation(0.0F, this.getYRot());
             this.setDeltaMovement(facing.x * 0.22D, 0.2D, facing.z * 0.22D);
@@ -247,15 +221,14 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
     @Override
     protected Vec3 getRiddenInput(Player player, Vec3 travelVector) {
         float forward = player.zza > 0.0F ? player.zza : player.zza * 0.5F;
-        return new Vec3(player.xxa * 0.5F, 0.0D, forward);
+        return new Vec3(player.xxa * 0.4F, 0.0D, forward);
     }
 
-    // Walks quicker than a player sprints; sprint gallops while the stamina lasts.
+    // A steady walk, a little quicker than a player (a player's own walk is 0.1)
     @Override
     protected float getRiddenSpeed(Player player) {
-        double speed = this.getAttributeValue(Attributes.MOVEMENT_SPEED);
-        if (this.isInWater()) return (float) (speed * 0.6D);
-        return (float) (speed * (this.isGalloping(player) ? 1.5D : 0.85D));
+        double speed = this.getAttributeValue(Attributes.MOVEMENT_SPEED) * 0.5D;
+        return (float) (this.isInWater() ? speed * 0.8D : speed);
     }
 
     private boolean isTouchingWall() {
@@ -329,7 +302,23 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
         ItemStack stack = player.getItemInHand(hand);
         if (this.isFood(stack)) return this.handleBromeliadFeeding(player, stack);
         if (this.getTrustLevel() >= 100 && this.trustsPlayer(player) && !this.isBaby()) {
-            if (!player.isSecondaryUseActive()) {
+            if (!this.isSaddled()) {
+                // A saddle goes on first: right click with one, and the bear will take it
+                if (stack.is(Items.SADDLE)) {
+                    if (!this.level().isClientSide) {
+                        this.setSaddled(true);
+                        if (!player.getAbilities().instabuild) stack.shrink(1);
+                        this.level().playSound(null, this, SoundEvents.HORSE_SADDLE, SoundSource.NEUTRAL, 0.8F, 1.0F);
+                        player.displayClientMessage(Component.translatable("message.novamterram.spectacled_bear.saddled"), true);
+                    }
+                    return InteractionResult.sidedSuccess(this.level().isClientSide);
+                }
+                if (!player.isSecondaryUseActive() && stack.isEmpty()) {
+                    if (!this.level().isClientSide) player.displayClientMessage(Component.translatable("message.novamterram.spectacled_bear.needs_saddle"), true);
+                    return InteractionResult.sidedSuccess(this.level().isClientSide);
+                }
+            }
+            if (this.isSaddled() && !player.isSecondaryUseActive()) {
                 // Right click: ride
                 if (!this.level().isClientSide) {
                     this.ejectPassengers(); // a cub on its back makes room
@@ -347,18 +336,21 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
                 return InteractionResult.sidedSuccess(this.level().isClientSide);
             }
         }
+        if (stack.is(Items.SADDLE) && !this.isSaddled() && !this.level().isClientSide) {
+            player.displayClientMessage(Component.translatable("message.novamterram.spectacled_bear.saddle_untrusted"), true);
+        }
         return super.mobInteract(player, hand);
     }
 
     private void cycleMode(Player player) {
         this.mode = (this.mode + 1) % 3;
         this.getNavigation().stop();
-        String message = switch (this.mode) {
-            case FOLLOW -> "The bear will follow you";
-            case STAY -> "The bear will stay here";
-            default -> "The bear is free to wander";
+        String key = switch (this.mode) {
+            case FOLLOW -> "message.novamterram.spectacled_bear.follow";
+            case STAY -> "message.novamterram.spectacled_bear.stay";
+            default -> "message.novamterram.spectacled_bear.wander";
         };
-        player.displayClientMessage(Component.literal(message), true);
+        player.displayClientMessage(Component.translatable(key), true);
     }
 
     private InteractionResult handleBromeliadFeeding(Player player, ItemStack stack) {
@@ -371,7 +363,6 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
         // A bear that already trusts you gets its strength back from a treat.
         if (trustBefore >= 100 && this.trustsPlayer(player)) {
             this.heal(6.0F);
-            this.setStamina(MAX_STAMINA);
         }
         this.showTrustFeedback(player, trustBefore);
         if (this.getAge() == 0 && this.canFallInLove()) this.setInLove(player);
@@ -386,12 +377,15 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
         double y = this.getY() + this.getBbHeight();
         if (!this.trustsPlayer(player)) {
             server.sendParticles(ParticleTypes.SMOKE, this.getX(), y, this.getZ(), 8, 0.4D, 0.2D, 0.4D, 0.01D);
+            player.displayClientMessage(Component.translatable("message.novamterram.spectacled_bear.trust_other"), true);
         } else if (trustBefore < 100 && this.getTrustLevel() >= 100) {
+            player.displayClientMessage(Component.translatable("message.novamterram.spectacled_bear.trust_success"), true);
             server.sendParticles(ParticleTypes.HEART, this.getX(), y, this.getZ(), 12, 0.7D, 0.4D, 0.7D, 0.0D);
             server.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), y - 0.5D, this.getZ(), 20, 0.8D, 0.5D, 0.8D, 0.0D);
             this.playSound(SoundEvents.PLAYER_LEVELUP, 0.6F, 1.2F);
         } else if (this.getTrustLevel() > trustBefore) {
             server.sendParticles(ParticleTypes.HEART, this.getX(), y, this.getZ(), 3, 0.4D, 0.2D, 0.4D, 0.0D);
+            player.displayClientMessage(Component.translatable("message.novamterram.spectacled_bear.trust_gained"), true);
         }
     }
 
@@ -403,6 +397,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
         if (this.getTrustedPlayer() != null) c.putUUID("TrustedPlayer", this.getTrustedPlayer());
         c.putInt("ClimbEnergy", this.climbEnergy);
         c.putInt("BearMode", this.mode);
+        c.putBoolean("Saddled", this.isSaddled());
 
     }
 
@@ -414,6 +409,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
         if (c.hasUUID("TrustedPlayer")) this.setTrustedPlayer(c.getUUID("TrustedPlayer"));
         if (c.contains("ClimbEnergy")) this.climbEnergy = c.getInt("ClimbEnergy");
         this.mode = c.getInt("BearMode");
+        this.setSaddled(c.getBoolean("Saddled"));
         this.setNoGravity(false); // in case the world was saved while it was climbing to a nest
 
     }
@@ -434,7 +430,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
     @Override
     public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.DifficultyInstance difficulty,
                                                                    net.minecraft.world.entity.MobSpawnType spawnType, @Nullable net.minecraft.world.entity.SpawnGroupData data) {
-        if (spawnType != net.minecraft.world.entity.MobSpawnType.BREEDING) this.setVariant(this.random.nextInt(4));
+        if (spawnType != net.minecraft.world.entity.MobSpawnType.BREEDING) this.setVariant(this.random.nextInt(8));
         return super.finalizeSpawn(level, difficulty, spawnType, data);
     }
 

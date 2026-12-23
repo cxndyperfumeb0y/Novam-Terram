@@ -1,0 +1,16 @@
+{
+  "type": "novamterram:kettle_brewing",
+  "brew_time": 240,
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "novamterram:tea_herbs/labrador"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:labrador_infusion"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "novamterram:trout",
+    "novamterram:steelhead",
+    "novamterram:arctic_char",
+    "novamterram:herring",
+    "novamterram:mackerel",
+    "novamterram:pike",
+    "novamterram:sturgeon"
+  ]
+}

@@ -188,7 +188,8 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
                 .add(Attributes.MAX_HEALTH, 40.0D)
                 .add(Attributes.FOLLOW_RANGE, 24.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.28D)
-                .add(Attributes.ATTACK_DAMAGE, 8.0D);
+                .add(Attributes.ATTACK_DAMAGE, 8.0D)
+                .add(Attributes.JUMP_STRENGTH, 0.3D); // a heavy bear hops, it does not leap (default is 0.42)
     }
 
     @Override

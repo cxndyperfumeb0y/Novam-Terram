@@ -152,6 +152,9 @@ public class NTBiomeModifiers {
         net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.RainforestOverhaul.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.KarstOverhaul.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreFlora.modifiers(context);
 
     }
 
@@ -257,6 +260,61 @@ public class NTBiomeModifiers {
                 biomeSet(biomes, Biomes.SNOWY_BEACH, Biomes.STONY_SHORE),
                 java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
                         net.candyperfumeboy.novamterram.entities.NTEntities.SEAL.get(), 4, 2, 5))));
+
+        fishSpawns(context, biomes);
+        net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.registerSpawns(context, biomes);
+    }
+
+    /** Update 69: more fish. Our own fish plus extra weight for the vanilla ones; the spawn rules in NTEntityEvents keep each kind to the right water. */
+    private static void fishSpawns(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes) {
+        var overworld = biomes.getOrThrow(net.minecraft.tags.BiomeTags.IS_OVERWORLD);
+        var ocean = biomes.getOrThrow(net.minecraft.tags.BiomeTags.IS_OCEAN);
+        var river = biomes.getOrThrow(net.minecraft.tags.BiomeTags.IS_RIVER);
+        // freshwater: every overworld biome, so rivers AND the ponds and lakes of every land biome have fish
+        context.register(registerKey("fish_freshwater"), new BiomeModifiers.AddSpawnsBiomeModifier(overworld, java.util.List.of(
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.candyperfumeboy.novamterram.entities.NTEntities.PERCH.get(), 10, 3, 6),
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.candyperfumeboy.novamterram.entities.NTEntities.PIKE.get(), 6, 1, 2),
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.candyperfumeboy.novamterram.entities.NTEntities.ARAPAIMA.get(), 4, 1, 1),
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.SALMON, 6, 1, 4))));
+        context.register(registerKey("fish_ocean"), new BiomeModifiers.AddSpawnsBiomeModifier(ocean, java.util.List.of(
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.candyperfumeboy.novamterram.entities.NTEntities.SARDINE.get(), 14, 6, 12),
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.candyperfumeboy.novamterram.entities.NTEntities.CLOWNFISH.get(), 8, 2, 4),
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.COD, 8, 3, 6))));
+        // Wet forest wildlife: frogs around the ponds of the two rainforests, pandas in the Karst Jungle's bamboo-and-limestone country
+        context.register(registerKey("wet_forest_frogs"), new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.RAINFOREST,
+                        net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.KARST_JUNGLE),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.FROG, 8, 2, 4))));
+        context.register(registerKey("karst_pandas"), new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.KARST_JUNGLE),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.PANDA, 3, 1, 2))));
+        // Otters along the banks, and the coast for sea otters
+        var forest = biomes.getOrThrow(net.minecraft.tags.BiomeTags.IS_FOREST);
+        var taiga = biomes.getOrThrow(net.minecraft.tags.BiomeTags.IS_TAIGA);
+        var jungle = biomes.getOrThrow(net.minecraft.tags.BiomeTags.IS_JUNGLE);
+        for (var entry : java.util.Map.of("otters_forest", forest, "otters_taiga", taiga, "otters_jungle", jungle).entrySet()) {
+            context.register(registerKey(entry.getKey()), new BiomeModifiers.AddSpawnsBiomeModifier(entry.getValue(), java.util.List.of(
+                    new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.candyperfumeboy.novamterram.entities.NTEntities.OTTER.get(), 3, 2, 4))));
+        }
+        context.register(registerKey("otters_wet_lands"), new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.BEACH, Biomes.STONY_SHORE,
+                        net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.RAINFOREST),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.candyperfumeboy.novamterram.entities.NTEntities.OTTER.get(), 5, 2, 4))));
+        // Dolphins: bigger pods in the open and warm oceans (vanilla spawns 1-2), and the rare pink river dolphin
+        context.register(registerKey("dolphin_pods"), new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.DOLPHIN, 6, 3, 6))));
+        context.register(registerKey("river_dolphins"), new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomes.getOrThrow(net.minecraft.tags.BiomeTags.IS_OVERWORLD),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.candyperfumeboy.novamterram.entities.NTEntities.RIVER_DOLPHIN.get(), 1, 1, 3))));
+        context.register(registerKey("fish_rivers_more"), new BiomeModifiers.AddSpawnsBiomeModifier(river, java.util.List.of(
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.candyperfumeboy.novamterram.entities.NTEntities.PERCH.get(), 10, 3, 6),
+                new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.SALMON, 8, 2, 5))));
     }
 
     @SafeVarargs

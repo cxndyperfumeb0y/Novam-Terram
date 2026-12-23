@@ -29,6 +29,13 @@ public class NTItemModelProvider extends ItemModelProvider {
             basicItem(gem.cut.get());
         }
         basicItem(NTItems.BEAR_CLAW.get());
+        for (net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> bucket : java.util.List.of(
+                NTItems.PIKE_BUCKET, NTItems.PERCH_BUCKET, NTItems.ARAPAIMA_BUCKET, NTItems.SARDINE_BUCKET, NTItems.CLOWNFISH_BUCKET)) {
+            basicItem(bucket.get());
+        }
+        for (net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.Species fish : net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.ALL) {
+            basicItem(fish.bucket.get());
+        }
         basicItem(NTItems.OLIVE.get());
         basicItem(NTItems.SAFFRON_THREADS.get());
         basicItem(NTItems.SAFFRON_STEW.get());
@@ -48,6 +55,17 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.FROSTBELL_TEA.get());
         basicItem(NTItems.SAFFRON_TEA.get());
         basicItem(NTItems.SAGE_TEA.get());
+        basicItem(NTItems.LABRADOR_INFUSION.get());
+        basicItem(NTItems.WINTERGREEN_TEA.get());
+        basicItem(NTItems.ROSEMARY_TEA.get());
+        basicItem(NTItems.GENTIAN_TEA.get());
+        basicItem(NTItems.POPPY_TEA.get());
+        basicItem(NTItems.THISTLE_TEA.get());
+        basicItem(NTItems.SPRUCE_TIP_TEA.get());
+        basicItem(NTItems.MARSH_TEA.get());
+        basicItem(NTItems.BERRY_TEA.get());
+        basicItem(NTItems.MEADOW_BLEND.get());
+        basicItem(NTItems.HIGHLAND_BLEND.get());
 
         basicItem(NTItems.POMEGRANATE.get());
         basicItem(NTItems.PINEAPPLE.get());

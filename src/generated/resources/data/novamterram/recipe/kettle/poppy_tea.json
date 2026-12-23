@@ -1,0 +1,15 @@
+{
+  "type": "novamterram:kettle_brewing",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "novamterram:tea_herbs/poppy"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:poppy_tea"
+  }
+}

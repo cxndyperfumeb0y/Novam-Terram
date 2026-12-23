@@ -62,6 +62,7 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_HEATH = toggle("biomes.enable_heath", "Should the Highland Heath generate?", true);
 
+
     // Taigas & Cold Biomes
     public static final ModConfigSpec.BooleanValue ENABLE_AUTUMNAL_TAIGA = toggle("biomes.enable_autumnal_taiga", "Should the Autumnal Taiga (Orange/Yellow Pines) generate?", true);
 
@@ -151,6 +152,10 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_SPECTACLED_BEAR = toggle("mobs.enable_spectacled_bear", "Should spectacled bears spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_SUN_BEAR = toggle("mobs.enable_sun_bear", "Should sun bears spawn naturally in the jungles?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_BROWN_BEAR = toggle("mobs.enable_brown_bear", "Should brown bears spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_DOLPHIN_BEHAVIOURS = toggle("mobs.enable_dolphin_behaviours", "Should dolphins form pods that leap together, rescue drowning swimmers, hunt wild fish and sometimes bring gifts?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_OTTER = toggle("mobs.enable_otter", "Should otters spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_RIVER_DOLPHIN = toggle("mobs.enable_river_dolphin", "Should the rare pink river dolphin spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_NEW_FISH = toggle("mobs.enable_new_fish", "Should the mod's fish (pike, perch, arapaima, sardine, clownfish and the 22 regional freshwater and sea fish) spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_SEAL = toggle("mobs.enable_seal", "Should seals spawn naturally?", true);
 
     // --- MOB BEHAVIOURS: what Novam Terram adds to the vanilla animals. Each one can be switched off on its own. ---

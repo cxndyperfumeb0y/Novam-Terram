@@ -34,11 +34,28 @@ public class NTBearModel<T extends AbstractNTBear> extends HierarchicalModel<T> 
     /** The plain bear (the spectacled bear). */
     public static LayerDefinition createBodyLayer() { return build(false, false); }
 
-    /** The brown bear: the same bear with a muscular shoulder hump (painted at 0,51 on its textures). */
-    public static LayerDefinition createBrownBodyLayer() { return build(true, false); }
+    /** The brown bear: no hump any more (removed in update 64); it is told apart by its size and colour. */
+    public static LayerDefinition createBrownBodyLayer() { return build(false, false); }
 
-    /** The sun bear: the same bear with its long tongue showing (painted at 0,51 on its textures). */
-    public static LayerDefinition createSunBodyLayer() { return build(false, true); }
+    /** The sun bear: the plain bear shape; it is told apart by its small size, tan muzzle and golden chest crescent. */
+    public static LayerDefinition createSunBodyLayer() { return build(false, false); }
+
+    /** The saddle: only the torso, puffed out a little so it sits over the fur (drawn with entity/bear/spectacled_saddle.png). */
+    public static LayerDefinition createSaddleLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        net.minecraft.client.model.geom.builders.CubeDeformation fat = new net.minecraft.client.model.geom.builders.CubeDeformation(0.45F);
+        root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0.0F, 10.0F, -16.0F));
+        root.addOrReplaceChild("body", CubeListBuilder.create()
+                        .texOffs(0, 19).addBox(-5.0F, -13.0F, -7.0F, 14.0F, 14.0F, 11.0F, fat)
+                        .texOffs(39, 0).addBox(-4.0F, -25.0F, -7.0F, 12.0F, 12.0F, 10.0F, fat),
+                PartPose.offsetAndRotation(-2.0F, 9.0F, 12.0F, (float)(Math.PI / 2), 0.0F, 0.0F));
+        root.addOrReplaceChild("right_hind_leg", CubeListBuilder.create(), PartPose.offset(-4.5F, 14.0F, 6.0F));
+        root.addOrReplaceChild("left_hind_leg", CubeListBuilder.create(), PartPose.offset(4.5F, 14.0F, 6.0F));
+        root.addOrReplaceChild("right_front_leg", CubeListBuilder.create(), PartPose.offset(-3.5F, 14.0F, -8.0F));
+        root.addOrReplaceChild("left_front_leg", CubeListBuilder.create(), PartPose.offset(3.5F, 14.0F, -8.0F));
+        return LayerDefinition.create(mesh, 128, 64);
+    }
 
     private static LayerDefinition build(boolean hump, boolean tongue) {
         MeshDefinition mesh = new MeshDefinition();
@@ -58,7 +75,7 @@ public class NTBearModel<T extends AbstractNTBear> extends HierarchicalModel<T> 
                         .texOffs(0, 19).addBox(-5.0F, -13.0F, -7.0F, 14.0F, 14.0F, 11.0F)
                         .texOffs(39, 0).addBox(-4.0F, -25.0F, -7.0F, 12.0F, 12.0F, 10.0F);
         if (hump) {
-            bodyCubes = bodyCubes.texOffs(0, 51).addBox("hump", -2.0F, -24.0F, 3.0F, 8.0F, 9.0F, 4.0F);
+            bodyCubes = bodyCubes.texOffs(0, 51).addBox("hump", 0.0F, -23.0F, 3.0F, 4.0F, 5.0F, 2.0F);
         }
         root.addOrReplaceChild("body", bodyCubes,
                 // Add the rotation directly to the PartPose here

@@ -183,11 +183,24 @@ public class NTBlocks {
                     new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).build())));
     public static final DeferredBlock<Block> THISTLE = NTFlora.cross("thistle", MobEffects.DIG_SPEED, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> BROMELIAD = NTFlora.cross("bromeliad", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
+    // Misty Rainforest flora (update 64)
+    public static final DeferredBlock<Block> SWORD_FERN = NTFlora.cross("sword_fern", MobEffects.SATURATION, Blocks.FERN, 0.5F);
+    /** Update 70: bank plants of rivers, ponds and lakes (placed only beside water by ShoreFlora). */
+    public static final DeferredBlock<Block> MARSH_MARIGOLD = NTFlora.cross("marsh_marigold", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> PICKERELWEED = NTFlora.tall("pickerelweed", 0.65F);
+    public static final DeferredBlock<Block> SKUNK_CABBAGE = NTFlora.cross("skunk_cabbage", MobEffects.SATURATION, Blocks.FERN, 0.5F);
+    public static final DeferredBlock<Block> WOOD_SORREL = NTFlora.cross("wood_sorrel", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     // No block item: the olive item is what you get from it
     public static final DeferredBlock<Block> OLIVE_HANGING = BLOCKS.register("olive_hanging",
             () -> new OliveHangingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA).noCollission().instabreak().randomTicks()));
     public static final DeferredBlock<Block> OLIVE_LEAVES = registerBlock("olive_leaves",
             () -> new OliveLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).randomTicks()));
+    // ---- Tea kettle and the fireplace it can hang over (update 83); see brewing/ ----
+    public static final DeferredBlock<Block> COPPER_KETTLE = registerBlock("copper_kettle", () -> new net.candyperfumeboy.novamterram.block.custom.KettleBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(1.5F, 4.0F).sound(SoundType.COPPER).noOcclusion()));
+    public static final DeferredBlock<Block> FIREPLACE = registerBlock("fireplace", () -> new net.candyperfumeboy.novamterram.block.custom.FireplaceBlock(
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).strength(2.5F, 6.0F).requiresCorrectToolForDrops()
+                    .lightLevel(state -> state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? 14 : 0)));
     // ---- Wreaths: hung on the side of a block, made from eight flowers ----
     public static final DeferredBlock<Block> LAVENDER_WREATH = registerBlock("lavender_wreath", () -> new net.candyperfumeboy.novamterram.block.custom.WreathBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollission().instabreak().sound(SoundType.GRASS).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
@@ -271,7 +284,7 @@ public class NTBlocks {
     public static final DeferredBlock<Block> CATTAIL = NTFlora.tall("cattail", 0.65F);
     public static final DeferredBlock<Block> JOSHUA_SAPLING = NTFlora.sapling("joshua_sapling", NTTreeGrowers.JOSHUA, Blocks.ACACIA_SAPLING, 0.3F);
     public static final DeferredBlock<Block> CRANBERRY_BUSH = NTFlora.bush("cranberry_bush", () -> net.candyperfumeboy.novamterram.item.NTItems.CRANBERRY.get(), 0.5F);
-    public static final DeferredBlock<Block> SPHAGNUM = NTFlora.leafCarpet("sphagnum", MapColor.COLOR_LIGHT_GREEN, null, 0.3F);
+    // sphagnum moss carpet removed in update 83 (its texture file may still sit unused in textures/block)
     public static final DeferredBlock<Block> HUCKLEBERRY_BUSH = NTFlora.bush("huckleberry_bush", () -> net.candyperfumeboy.novamterram.item.NTItems.HUCKLEBERRY.get(), 0.5F);
     public static final DeferredBlock<Block> SUNDEW = NTFlora.cross("sundew", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
 
@@ -393,7 +406,6 @@ public class NTBlocks {
     public static final NTWoodSet ROSEWOOD = new NTWoodSet("rosewood", NTWoodTypes.ROSEWOOD_SET, NTWoodTypes.ROSEWOOD,
             NTTreeGrowers.ROSEWOOD, Blocks.DARK_OAK_LOG, Blocks.DARK_OAK_PLANKS, null);
 
-    /** Loop over this to do something for every wood (models, tags, recipes, creative tab...). */
     public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB, MIOMBO, WILLOW, ALDER, ROSEWOOD);
 
     /** Vanilla woods that get a bird feeder (the mod's own woods are added from WOOD_SETS). */

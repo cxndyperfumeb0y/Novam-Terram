@@ -169,6 +169,8 @@ public class NTBlockStateProvider extends BlockStateProvider {
         saffronCrocus(NTBlocks.SAFFRON_CROCUS.get());
         simpleBlockWithItem(NTBlocks.BLUE_MOSS_BLOCK.get(), models().cubeAll("blue_moss_block", modLoc("block/blue_moss_block")));
         hangingLichenBlock(NTBlocks.HANGING_BLUE_LICHEN.get());
+        kettleBlock();
+        fireplaceBlock();
         wreathBlock(NTBlocks.LAVENDER_WREATH.get());
         wreathBlock(NTBlocks.GOLDENROD_WREATH.get());
         wreathBlock(NTBlocks.HEATHER_WREATH.get());
@@ -481,6 +483,111 @@ public class NTBlockStateProvider extends BlockStateProvider {
                 .end()
                 .renderType("cutout");
         horizontalBlock(block, model);
+    }
+
+    // ---------------- Tea kettle and fireplace (update 83) ----------------
+
+    /** Adds one box to a model, with explicit UVs on every face so boxes that reach outside 0..16 never smear a texture. */
+    private static void box(BlockModelBuilder m, float x1, float y1, float z1, float x2, float y2, float z2, String tex) {
+        var e = m.element().from(x1, y1, z1).to(x2, y2, z2);
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+            float w, h, u, v;
+            switch (d.getAxis()) {
+                case Y -> { w = x2 - x1; h = z2 - z1; u = x1; v = z1; }
+                case X -> { w = z2 - z1; h = y2 - y1; u = z1; v = 16 - y2; }
+                default -> { w = x2 - x1; h = y2 - y1; u = x1; v = 16 - y2; }
+            }
+            u = Math.max(0, Math.min(((u % 16) + 16) % 16, 16 - w));
+            v = Math.max(0, Math.min(((v % 16) + 16) % 16, 16 - h));
+            e.face(d).uvs(u, v, u + w, v + h).texture("#" + tex).end();
+        }
+        e.end();
+    }
+
+    /** The copper kettle, spout to the north: an octagonal pot, shoulder and lid, a stepped spout, and a bail with a wooden grip. */
+    private BlockModelBuilder kettleModel(String name, boolean tripod) {
+        BlockModelBuilder m = models().getBuilder(name)
+                .parent(new ModelFile.UncheckedModelFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/kettle_copper"))
+                .texture("copper", modLoc("block/kettle_copper"))
+                .texture("iron", mcLoc("block/iron_block"))
+                .texture("wood", mcLoc("block/dark_oak_planks"))
+                .renderType("cutout");
+        box(m, 5, 0, 5, 11, 1, 11, "copper");        // foot
+        box(m, 4, 1, 5, 12, 8, 11, "copper");        // the pot: two boxes cross to make an eight-sided body
+        box(m, 5, 1, 4, 11, 8, 12, "copper");
+        box(m, 5, 8, 5, 11, 9, 11, "copper");        // shoulder
+        box(m, 6, 9, 6, 10, 10, 10, "copper");       // lid
+        box(m, 7.5F, 10, 7.5F, 8.5F, 11.5F, 8.5F, "wood"); // lid knob
+        box(m, 7, 2, 3, 9, 6, 4, "copper");          // spout, rising in three steps
+        box(m, 7, 4, 2, 9, 8, 3, "copper");
+        box(m, 7, 6, 1, 9, 9, 2, "copper");
+        box(m, 3, 6, 7.5F, 4, 12, 8.5F, "iron");     // bail posts and bar
+        box(m, 12, 6, 7.5F, 13, 12, 8.5F, "iron");
+        box(m, 3, 12, 7.5F, 13, 13, 8.5F, "iron");
+        box(m, 6, 13, 7, 10, 14, 9, "wood");         // wooden grip
+        if (tripod) {
+            // a ring that carries the pot and four legs that stand on the campfire logs (the campfire top is nine pixels lower)
+            box(m, 4, -1, 4, 12, 0, 5, "iron");
+            box(m, 4, -1, 11, 12, 0, 12, "iron");
+            box(m, 4, -1, 5, 5, 0, 11, "iron");
+            box(m, 11, -1, 5, 12, 0, 11, "iron");
+            box(m, 4, -9, 4, 5, -1, 5, "iron");
+            box(m, 11, -9, 4, 12, -1, 5, "iron");
+            box(m, 4, -9, 11, 5, -1, 12, "iron");
+            box(m, 11, -9, 11, 12, -1, 12, "iron");
+        }
+        return m;
+    }
+
+    private void kettleBlock() {
+        BlockModelBuilder flat = kettleModel("copper_kettle", false);
+        BlockModelBuilder stand = kettleModel("copper_kettle_stand", true);
+        getVariantBuilder(NTBlocks.COPPER_KETTLE.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(net.candyperfumeboy.novamterram.block.custom.KettleBlock.TRIPOD) ? stand : flat)
+                .rotationY((((int) state.getValue(net.candyperfumeboy.novamterram.block.custom.KettleBlock.FACING).toYRot()) + 180) % 360)
+                .build(), net.candyperfumeboy.novamterram.block.custom.KettleBlock.BREWING);
+        simpleBlockItem(NTBlocks.COPPER_KETTLE.get(), flat);
+    }
+
+    /** A brick fireplace open to the north: hearth, side walls, sooty back wall, a full top, and logs (burning when lit). */
+    private BlockModelBuilder fireplaceModel(String name, boolean lit) {
+        BlockModelBuilder m = models().getBuilder(name)
+                .parent(new ModelFile.UncheckedModelFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/stone_bricks"))
+                .texture("bricks", mcLoc("block/stone_bricks"))
+                .texture("soot", mcLoc("block/blackstone"))
+                .texture("log", mcLoc(lit ? "block/campfire_log_lit" : "block/campfire_log"))
+                .texture("fire", mcLoc("block/campfire_fire"))
+                .renderType("cutout");
+        box(m, 0, 0, 0, 16, 2, 16, "bricks");        // hearth
+        box(m, 0, 2, 0, 3, 13, 16, "bricks");        // side walls
+        box(m, 13, 2, 0, 16, 13, 16, "bricks");
+        box(m, 3, 2, 12, 13, 13, 16, "soot");        // back wall, blackened
+        box(m, 3, 2, 2, 13, 2.1F, 12, "soot");       // ash on the hearth
+        box(m, 0, 13, 0, 16, 16, 16, "bricks");      // mantel and flat top (a kettle stands on it)
+        box(m, 4, 2.1F, 4, 12, 4.6F, 7, "log");      // logs
+        box(m, 5, 2.1F, 7, 11, 4.6F, 10, "log");
+        box(m, 4, 4.6F, 5, 12, 6.6F, 8, "log");
+        if (lit) {
+            m.element().from(3, 2, 8).to(13, 12, 8)
+                    .face(net.minecraft.core.Direction.NORTH).uvs(0, 0, 16, 16).texture("#fire").end()
+                    .face(net.minecraft.core.Direction.SOUTH).uvs(0, 0, 16, 16).texture("#fire").end().end();
+            m.element().from(8, 2, 3).to(8, 12, 13)
+                    .face(net.minecraft.core.Direction.EAST).uvs(0, 0, 16, 16).texture("#fire").end()
+                    .face(net.minecraft.core.Direction.WEST).uvs(0, 0, 16, 16).texture("#fire").end().end();
+        }
+        return m;
+    }
+
+    private void fireplaceBlock() {
+        BlockModelBuilder cold = fireplaceModel("fireplace", false);
+        BlockModelBuilder lit = fireplaceModel("fireplace_lit", true);
+        getVariantBuilder(NTBlocks.FIREPLACE.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(net.candyperfumeboy.novamterram.block.custom.FireplaceBlock.LIT) ? lit : cold)
+                .rotationY((((int) state.getValue(net.candyperfumeboy.novamterram.block.custom.FireplaceBlock.FACING).toYRot()) + 180) % 360)
+                .build());
+        simpleBlockItem(NTBlocks.FIREPLACE.get(), cold);
     }
 
     private void crossBlock(Block block) {

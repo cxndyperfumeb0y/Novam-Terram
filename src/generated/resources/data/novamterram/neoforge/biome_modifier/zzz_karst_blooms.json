@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "novamterram:karst_jungle",
+  "features": "novamterram:kj_blooms_placed",
+  "step": "local_modifications"
+}

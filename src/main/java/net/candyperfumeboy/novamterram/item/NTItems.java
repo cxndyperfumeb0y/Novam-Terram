@@ -127,6 +127,24 @@ public class NTItems {
     public static final DeferredItem<Item> SAGE_TEA       = tea("sage_tea",       MobEffects.ABSORPTION, 1200, true);
 
 
+    // --- Teas that only the kettle makes (update 83); every herbal tea is brewed in the copper kettle, see NTTeas ---
+    public static final DeferredItem<Item> LABRADOR_INFUSION = tea("labrador_infusion", MobEffects.NIGHT_VISION, 3600, false);
+    public static final DeferredItem<Item> WINTERGREEN_TEA   = tea("wintergreen_tea",   MobEffects.DIG_SPEED, 1800, false);
+    public static final DeferredItem<Item> ROSEMARY_TEA      = tea("rosemary_tea",      MobEffects.SATURATION, 1, false);
+    public static final DeferredItem<Item> GENTIAN_TEA       = tea("gentian_tea",       MobEffects.DAMAGE_BOOST, 1200, false);
+    public static final DeferredItem<Item> POPPY_TEA         = tea("poppy_tea",         MobEffects.SLOW_FALLING, 1800, false);
+    /** Thistle tea clears harmful effects, like sage tea. */
+    public static final DeferredItem<Item> THISTLE_TEA       = tea("thistle_tea",       MobEffects.REGENERATION, 100, true);
+    public static final DeferredItem<Item> SPRUCE_TIP_TEA    = tea("spruce_tip_tea",    MobEffects.ABSORPTION, 600, false);
+    public static final DeferredItem<Item> MARSH_TEA         = tea("marsh_tea",         MobEffects.DOLPHINS_GRACE, 1800, false);
+    public static final DeferredItem<Item> BERRY_TEA         = tea("berry_tea",         MobEffects.REGENERATION, 200, false);
+    public static final DeferredItem<Item> MEADOW_BLEND      = blend("meadow_blend", false,
+            () -> new MobEffectInstance(MobEffects.REGENERATION, 200, 0), () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 900, 0),
+            () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0));
+    public static final DeferredItem<Item> HIGHLAND_BLEND    = blend("highland_blend", false,
+            () -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0), () -> new MobEffectInstance(MobEffects.NIGHT_VISION, 1800, 0),
+            () -> new MobEffectInstance(MobEffects.DIG_SPEED, 900, 0));
+
     // --- MYRTLE ---
     public static final DeferredItem<Item> MYRTLE_BERRY = ITEMS.register("myrtle_berry",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
@@ -139,10 +157,17 @@ public class NTItems {
 
     private static DeferredItem<Item> tea(String name, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,
                                           int ticks, boolean cleansing) {
-        return ITEMS.register(name, () -> ContainerFoodItem.tea(new Item.Properties().stacksTo(16)
-                .craftRemainder(Items.GLASS_BOTTLE)
-                .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).alwaysEdible()
-                        .effect(() -> new MobEffectInstance(effect, ticks, 0), 1.0F).build()), cleansing));
+        return blend(name, cleansing, () -> new MobEffectInstance(effect, ticks, 0));
+    }
+
+    /** A tea with one or more effects (blends of several herbs have several). Shown with a description line in its tooltip. */
+    @SafeVarargs
+    private static DeferredItem<Item> blend(String name, boolean cleansing, Supplier<MobEffectInstance>... effects) {
+        return ITEMS.register(name, () -> {
+            FoodProperties.Builder food = new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).alwaysEdible();
+            for (Supplier<MobEffectInstance> effect : effects) food.effect(effect, 1.0F);
+            return ContainerFoodItem.tea(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).food(food.build()), cleansing);
+        });
     }
 
     // --- SPAWN EGGS (name, mob, base colour, spot colour) ---
@@ -158,6 +183,26 @@ public class NTItems {
             spawnEgg("brown_bear_spawn_egg", NTEntities.BROWN_BEAR, 0x4B3621, 0xA68B6D);
     public static final DeferredItem<DeferredSpawnEggItem> SEAL_SPAWN_EGG =
             spawnEgg("seal_spawn_egg", NTEntities.SEAL, 0x8E979E, 0x3B4248);
+    public static final DeferredItem<DeferredSpawnEggItem> OTTER_SPAWN_EGG = spawnEgg("otter_spawn_egg", NTEntities.OTTER, 0x6B4A2F, 0xD9C3A0);
+    public static final DeferredItem<DeferredSpawnEggItem> RIVER_DOLPHIN_SPAWN_EGG = spawnEgg("river_dolphin_spawn_egg", NTEntities.RIVER_DOLPHIN, 0xE59AAB, 0xF7D7D5);
+    public static final DeferredItem<DeferredSpawnEggItem> PIKE_SPAWN_EGG = spawnEgg("pike_spawn_egg", NTEntities.PIKE, 0x5E7A3C, 0xC9C27A);
+    public static final DeferredItem<DeferredSpawnEggItem> PERCH_SPAWN_EGG = spawnEgg("perch_spawn_egg", NTEntities.PERCH, 0x6E8B3D, 0xE0832F);
+    public static final DeferredItem<DeferredSpawnEggItem> ARAPAIMA_SPAWN_EGG = spawnEgg("arapaima_spawn_egg", NTEntities.ARAPAIMA, 0x4F5A45, 0xC24A2E);
+    public static final DeferredItem<DeferredSpawnEggItem> SARDINE_SPAWN_EGG = spawnEgg("sardine_spawn_egg", NTEntities.SARDINE, 0x7E94A8, 0xD9DEE2);
+    public static final DeferredItem<DeferredSpawnEggItem> CLOWNFISH_SPAWN_EGG = spawnEgg("clownfish_spawn_egg", NTEntities.CLOWNFISH, 0xF07A1E, 0xF4F1EA);
+
+    public static final DeferredItem<Item> PIKE_BUCKET = fishBucket("pike_bucket", NTEntities.PIKE);
+    public static final DeferredItem<Item> PERCH_BUCKET = fishBucket("perch_bucket", NTEntities.PERCH);
+    public static final DeferredItem<Item> ARAPAIMA_BUCKET = fishBucket("arapaima_bucket", NTEntities.ARAPAIMA);
+    public static final DeferredItem<Item> SARDINE_BUCKET = fishBucket("sardine_bucket", NTEntities.SARDINE);
+    public static final DeferredItem<Item> CLOWNFISH_BUCKET = fishBucket("clownfish_bucket", NTEntities.CLOWNFISH);
+
+    public static DeferredItem<Item> fishBucket(String name, Supplier<? extends EntityType<? extends Mob>> fish) {
+        return ITEMS.register(name, () -> new net.minecraft.world.item.MobBucketItem(fish.get(),
+                net.minecraft.world.level.material.Fluids.WATER, net.minecraft.sounds.SoundEvents.BUCKET_EMPTY_FISH,
+                new Item.Properties().stacksTo(1)));
+    }
+
     public static final DeferredItem<DeferredSpawnEggItem> HYENA_SPAWN_EGG =
             spawnEgg("hyena_spawn_egg", NTEntities.HYENA, 0xBA9F7B, 0x3E2E24);
     public static final DeferredItem<DeferredSpawnEggItem> FAUN_SPAWN_EGG =
@@ -171,12 +216,13 @@ public class NTItems {
                         .effect(() -> new MobEffectInstance(effect, ticks, level), 1.0F).build())));
     }
 
-    private static DeferredItem<DeferredSpawnEggItem> spawnEgg(
+    public static DeferredItem<DeferredSpawnEggItem> spawnEgg(
             String name, Supplier<? extends EntityType<? extends Mob>> mob, int baseColor, int spotColor) {
         return ITEMS.register(name, () -> new DeferredSpawnEggItem(mob, baseColor, spotColor, new Item.Properties()));
     }
 
     public static void register(IEventBus eventBus) {
+        net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.registerItems();
         ITEMS.register(eventBus);
     }
 }

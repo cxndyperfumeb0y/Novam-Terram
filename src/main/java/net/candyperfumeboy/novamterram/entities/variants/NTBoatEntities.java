@@ -115,6 +115,7 @@ public class NTBoatEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<NTChestBoatEntity>> ROSEWOOD_CHEST_BOAT =
             registerChestBoat("rosewood_chest_boat");
 
+
     // ==========================================
     // THE HELPER FOR NTITEMS
     // ==========================================

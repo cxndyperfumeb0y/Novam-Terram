@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "novamterram:karst_jungle",
+    "novamterram:monsoon_forest",
+    "novamterram:royal_forest",
+    "minecraft:cherry_grove",
+    "minecraft:bamboo_jungle"
+  ],
+  "spawners": {
+    "type": "novamterram:koi",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 9
+  }
+}

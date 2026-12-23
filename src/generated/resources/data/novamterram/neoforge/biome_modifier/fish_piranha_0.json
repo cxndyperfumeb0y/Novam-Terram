@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "novamterram:rainforest",
+  "spawners": {
+    "type": "novamterram:piranha",
+    "maxCount": 8,
+    "minCount": 4,
+    "weight": 9
+  }
+}

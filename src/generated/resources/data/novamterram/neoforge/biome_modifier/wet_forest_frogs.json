@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "novamterram:rainforest",
+    "novamterram:karst_jungle"
+  ],
+  "spawners": {
+    "type": "minecraft:frog",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 8
+  }
+}

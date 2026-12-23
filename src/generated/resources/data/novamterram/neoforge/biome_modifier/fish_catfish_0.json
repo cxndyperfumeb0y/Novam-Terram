@@ -1,0 +1,19 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:river",
+    "novamterram:cypress_fen",
+    "novamterram:mirror_mire",
+    "novamterram:willow_bottomland",
+    "novamterram:miombo_woodland",
+    "novamterram:alder_carr"
+  ],
+  "spawners": {
+    "type": "novamterram:catfish",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 8
+  }
+}

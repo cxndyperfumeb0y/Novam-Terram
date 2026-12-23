@@ -1,0 +1,136 @@
+package net.candyperfumeboy.novamterram.worldgen.biome.features;
+
+import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.worldgen.NTBiomeModifiers;
+import net.candyperfumeboy.novamterram.worldgen.NTConfiguredFeatures;
+import net.candyperfumeboy.novamterram.worldgen.NTFeatures;
+import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
+import net.candyperfumeboy.novamterram.worldgen.tree.HandTreeConfiguration;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.worldgen.placement.PlacementUtils;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.DiskConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedBlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
+import net.minecraft.world.level.levelgen.placement.CountPlacement;
+import net.minecraft.world.level.levelgen.placement.NoiseThresholdCountPlacement;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.RarityFilter;
+import net.neoforged.neoforge.common.world.BiomeModifier;
+import net.neoforged.neoforge.common.world.BiomeModifiers;
+
+import java.util.List;
+
+/**
+ * Update 63: the Karst Jungle as a Southeast Asian dipterocarp forest. The limestone towers, sinkholes, pools and boulders stay
+ * (NTBiomeFactory.createKarstJungle); the trees are new: dead-straight branch-free dipterocarp columns with small crowns far
+ * overhead, strangler figs (hollow lattice of roots, hanging aerial roots), an understory, palms, and a floor of ferns,
+ * orchids, bromeliads and moss. Modifiers are named {@code zzz_karst_*}.
+ */
+public final class KarstOverhaul {
+    private KarstOverhaul() {}
+
+    private static ResourceKey<ConfiguredFeature<?, ?>> cKey(String name) {
+        return NTConfiguredFeatures.registerKey("kj_" + name);
+    }
+
+    private static ResourceKey<PlacedFeature> pKey(String name) {
+        return NTPlacedFeatures.registerKey("kj_" + name + "_placed");
+    }
+
+    private static <FC extends net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration, F extends Feature<FC>>
+    void configure(BootstrapContext<ConfiguredFeature<?, ?>> context, String name, F feature, FC config) {
+        context.register(cKey(name), new ConfiguredFeature<>(feature, config));
+    }
+
+    private static RandomPatchConfiguration patch(int tries, int xz, int y, SimpleWeightedRandomList.Builder<BlockState> blocks) {
+        return new RandomPatchConfiguration(tries, xz, y,
+                PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(blocks.build()))));
+    }
+
+    private static void disk(BootstrapContext<ConfiguredFeature<?, ?>> context, String name, net.minecraft.world.level.block.Block block,
+                             List<net.minecraft.world.level.block.Block> on, int min, int max) {
+        configure(context, name, Feature.DISK, new DiskConfiguration(
+                new RuleBasedBlockStateProvider(BlockStateProvider.simple(block.defaultBlockState()), List.of()),
+                BlockPredicate.matchesBlocks(on), UniformInt.of(min, max), 1));
+    }
+
+    private static void add(BootstrapContext<BiomeModifier> context, HolderGetter<PlacedFeature> features, String name,
+                            HolderSet<Biome> where, GenerationStep.Decoration step) {
+        context.register(NTBiomeModifiers.registerKey("zzz_karst_" + name), new BiomeModifiers.AddFeaturesBiomeModifier(
+                where, HolderSet.direct(features.getOrThrow(pKey(name))), step));
+    }
+
+    public static void configured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+        configure(context, "column_jungle", NTFeatures.DIPT_COLUMN.get(), HandTreeConfiguration.of(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 22, 5.5F, 0F));
+        configure(context, "column_teak", NTFeatures.DIPT_COLUMN.get(),
+                HandTreeConfiguration.of(NTBlocks.TEAK.log.get(), NTBlocks.TEAK.leaves.get(), 24, 5.0F, 0F));
+        configure(context, "column_giant", NTFeatures.DIPT_COLUMN.get(),
+                HandTreeConfiguration.of(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get(), 30, 6.5F, 0F));
+        configure(context, "strangler", NTFeatures.DIPT_STRANGLER.get(),
+                HandTreeConfiguration.of(Blocks.MANGROVE_LOG, Blocks.MANGROVE_LEAVES, 14, 5.5F, 0F));
+        configure(context, "understory", NTFeatures.RF_UNDERSTORY.get(), HandTreeConfiguration.of(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 7, 2.6F, 0F));
+        configure(context, "palm", NTFeatures.RF_PALM.get(), HandTreeConfiguration.of(Blocks.STRIPPED_JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 8, 2.0F, 0F));
+
+        SimpleWeightedRandomList.Builder<BlockState> ferns = SimpleWeightedRandomList.builder();
+        ferns.add(Blocks.FERN.defaultBlockState(), 5);
+        ferns.add(Blocks.LARGE_FERN.defaultBlockState(), 5);
+        configure(context, "ferns", Feature.RANDOM_PATCH, patch(44, 7, 3, ferns));
+
+        SimpleWeightedRandomList.Builder<BlockState> blooms = SimpleWeightedRandomList.builder();
+        blooms.add(NTBlocks.BROMELIAD.get().defaultBlockState(), 5);
+        blooms.add(Blocks.BLUE_ORCHID.defaultBlockState(), 5);
+        blooms.add(Blocks.ALLIUM.defaultBlockState(), 1);
+        blooms.add(Blocks.PINK_TULIP.defaultBlockState(), 2);
+        blooms.add(Blocks.AZALEA.defaultBlockState(), 3);
+        configure(context, "blooms", Feature.RANDOM_PATCH, patch(24, 5, 2, blooms));
+
+        disk(context, "moss", Blocks.MOSS_BLOCK, List.of(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.PODZOL), 2, 4);
+    }
+
+    public static void placed(BootstrapContext<PlacedFeature> context) {
+        HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
+        NTPlacedFeatures.gate("trees");
+        NTPlacedFeatures.register(context, pKey("column_jungle"), configured.getOrThrow(cKey("column_jungle")), NTPlacedFeatures.onDryGround(CountPlacement.of(2)));
+        NTPlacedFeatures.register(context, pKey("column_teak"), configured.getOrThrow(cKey("column_teak")), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(2)));
+        NTPlacedFeatures.register(context, pKey("column_giant"), configured.getOrThrow(cKey("column_giant")), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(9)));
+        NTPlacedFeatures.register(context, pKey("strangler"), configured.getOrThrow(cKey("strangler")), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(6)));
+        NTPlacedFeatures.register(context, pKey("understory"), configured.getOrThrow(cKey("understory")), NTPlacedFeatures.onDryGround(CountPlacement.of(2)));
+        NTPlacedFeatures.register(context, pKey("palm"), configured.getOrThrow(cKey("palm")), NTPlacedFeatures.onDryGround(CountPlacement.of(1)));
+        NTPlacedFeatures.gate("plants");
+        NTPlacedFeatures.register(context, pKey("ferns"), configured.getOrThrow(cKey("ferns")), NTPlacedFeatures.onGround(CountPlacement.of(2)));
+        NTPlacedFeatures.register(context, pKey("blooms"), configured.getOrThrow(cKey("blooms")), NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(2)));
+        NTPlacedFeatures.gate("terrain");
+        NTPlacedFeatures.register(context, pKey("moss"), configured.getOrThrow(cKey("moss")), NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(2)));
+    }
+
+    public static void modifiers(BootstrapContext<BiomeModifier> context) {
+        HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
+        HolderGetter<PlacedFeature> f = context.lookup(Registries.PLACED_FEATURE);
+        HolderSet<Biome> karst = HolderSet.direct(biomes.getOrThrow(NTBiomes.KARST_JUNGLE));
+        // ground plants before the trees (LOCAL_MODIFICATIONS), so they sit on the real ground
+        for (String name : new String[]{"moss", "ferns", "blooms"}) {
+            add(context, f, name, karst, GenerationStep.Decoration.LOCAL_MODIFICATIONS);
+        }
+        for (String name : new String[]{"column_jungle", "column_teak", "column_giant", "strangler", "understory", "palm"}) {
+            add(context, f, name, karst, GenerationStep.Decoration.VEGETAL_DECORATION);
+        }
+    }
+}

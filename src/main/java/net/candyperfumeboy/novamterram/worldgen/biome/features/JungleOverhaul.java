@@ -37,6 +37,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedBlockS
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.NoiseThresholdCountPlacement;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
@@ -131,7 +132,10 @@ public final class JungleOverhaul {
         NTPlacedFeatures.register(context, pKey("jacaranda"), configured.getOrThrow(NTConfiguredFeatures.JACARANDA_TREE_KEY),
                 NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(10)));
         NTPlacedFeatures.register(context, pKey("bush"), configured.getOrThrow(TreeFeatures.JUNGLE_BUSH),
-                NTPlacedFeatures.onDryGround(CountPlacement.of(3)));
+                // The vanilla jungle's oak shrubs were taken out of its tree mix (data/minecraft/.../trees_jungle.json) and come back
+                // here, but not everywhere: in the broad patches where the biome noise is high there are none, which leaves a
+                // clearing between the big trees.
+                NTPlacedFeatures.onDryGround(NoiseThresholdCountPlacement.of(0.3D, 22, 0)));
 
         NTPlacedFeatures.gate("plants");
         NTPlacedFeatures.register(context, pKey("blooms"), configured.getOrThrow(cKey("blooms")),

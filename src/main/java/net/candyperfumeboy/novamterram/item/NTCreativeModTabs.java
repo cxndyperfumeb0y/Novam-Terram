@@ -6,6 +6,7 @@ import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.block.NTFlora;
 import net.candyperfumeboy.novamterram.block.NTGem;
+import net.candyperfumeboy.novamterram.entities.custom.fish.NTFish;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -23,7 +24,8 @@ public class NTCreativeModTabs {
 
     /**
      * The one Novam Terram tab, in this order: geology (gems, ores, rocks, sands, soils), wood, leaves and saplings,
-     * flora, foods and drinks, forage and drops, then spawn eggs. Anything not listed lands at the very end on its own.
+     * flora, then food in five groups (fruit/nuts/berries, gourds, cooking, honey, drinks and teas), mob drops, spawn eggs
+     * (land, birds, water) and finally every fish egg and bucket. Anything not listed lands at the very end on its own.
      */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> NOVAM_TERRAM_TAB =
             CREATIVE_MODE_TABS.register("novam_terram_tab", () -> CreativeModeTab.builder()
@@ -98,69 +100,74 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.GOLDENROD_WREATH.get());
                         output.accept(NTBlocks.HEATHER_WREATH.get());
 
-                        // --- 5. FOOD & DRINK: forage, then cooking, then drinks ---
-                        output.accept(NTItems.OLIVE.get());
-                        output.accept(NTItems.HICKORY_NUT.get());
-                        output.accept(NTItems.ALMOND.get());
-                        output.accept(NTItems.PISTACHIO.get());
-                        output.accept(NTItems.POMEGRANATE.get());
-                        output.accept(NTItems.PINEAPPLE.get());
-                        output.accept(NTItems.BANANA.get());
-                        output.accept(NTItems.PAPAYA.get());
-                        output.accept(NTItems.PASSION_FRUIT.get());
-                        output.accept(NTItems.CHOCOLATE_BAR.get());
-                        output.accept(NTItems.CHOCOLATE_BANANA.get());
-                        output.accept(NTItems.TROPICAL_FRUIT_BOWL.get());
-                        output.accept(NTItems.HOT_CHOCOLATE.get());
-                        output.accept(NTItems.PINEAPPLE_JUICE.get());
-                        output.accept(NTItems.BLUEBERRY.get());
-                        output.accept(NTItems.CRANBERRY.get());
-                        output.accept(NTItems.MYRTLE_BERRY.get());
-                        output.accept(NTItems.SPRUCE_CONE.get());
-                        output.accept(NTItems.SAFFRON_THREADS.get());
+                        // --- 5. FRUIT, NUTS & BERRIES ---
+                        for (var item : new Item[]{
+                                NTItems.OLIVE.get(), NTItems.HICKORY_NUT.get(), NTItems.ALMOND.get(), NTItems.PISTACHIO.get(),
+                                NTItems.POMEGRANATE.get(), NTItems.PINEAPPLE.get(), NTItems.BANANA.get(), NTItems.PAPAYA.get(),
+                                NTItems.PASSION_FRUIT.get(), NTItems.BLUEBERRY.get(), NTItems.CRANBERRY.get(), NTItems.HUCKLEBERRY.get(),
+                                NTItems.MYRTLE_BERRY.get(), NTItems.SPRUCE_CONE.get(), NTItems.SAFFRON_THREADS.get()}) {
+                            output.accept(item);
+                        }
+
+                        // --- 6. GOURDS ---
                         output.accept(NTBlocks.WHITE_PUMPKIN.get());
-                        output.accept(NTBlocks.STRIPED_SQUASH.get());
                         output.accept(NTBlocks.CARVED_WHITE_PUMPKIN.get());
                         output.accept(NTBlocks.WHITE_JACK_O_LANTERN.get());
+                        output.accept(NTBlocks.STRIPED_SQUASH.get());
                         output.accept(NTBlocks.CARVED_STRIPED_SQUASH.get());
                         output.accept(NTBlocks.STRIPED_JACK_O_LANTERN.get());
-                        output.accept(NTItems.ROASTED_SQUASH_SEEDS.get());
-                        output.accept(NTItems.SAUTEED_CHANTERELLE.get());
-                        output.accept(NTItems.HONEYED_BERRIES.get());
-                        output.accept(NTItems.BERRY_PIE.get());
-                        output.accept(NTItems.FORAGERS_STEW.get());
-                        output.accept(NTItems.SAFFRON_STEW.get());
-                        output.accept(NTItems.WHITE_PUMPKIN_SOUP.get());
-                        output.accept(NTItems.STRIPED_SQUASH_SOUP.get());
-                        output.accept(NTItems.LAVENDER_HONEY.get());
-                        output.accept(NTItems.HEATHER_HONEY.get());
-                        output.accept(NTItems.GOLDENROD_HONEY.get());
-                        output.accept(NTItems.COLUMBINE_HONEY.get());
-                        output.accept(NTItems.MYRTLE_HONEY.get());
-                        output.accept(NTItems.LAVENDER_TEA.get());
-                        output.accept(NTItems.HEATHER_TEA.get());
-                        output.accept(NTItems.GOLDENROD_TEA.get());
-                        output.accept(NTItems.CONEFLOWER_TEA.get());
-                        output.accept(NTItems.COLUMBINE_TEA.get());
-                        output.accept(NTItems.FROSTBELL_TEA.get());
-                        output.accept(NTItems.SAFFRON_TEA.get());
-                        output.accept(NTItems.SAGE_TEA.get());
-                        output.accept(NTItems.MYRTLE_TEA.get());
 
-                        // --- 6. MOB DROPS & TOOLS ---
+                        // --- 7. COOKING: the kettle and fireplace first ---
+                        output.accept(NTBlocks.COPPER_KETTLE.get());
+                        output.accept(NTBlocks.FIREPLACE.get());
+                        for (var item : new Item[]{
+                                NTItems.CHOCOLATE_BAR.get(), NTItems.CHOCOLATE_BANANA.get(), NTItems.TROPICAL_FRUIT_BOWL.get(),
+                                NTItems.ROASTED_SQUASH_SEEDS.get(), NTItems.SAUTEED_CHANTERELLE.get(), NTItems.HONEYED_BERRIES.get(),
+                                NTItems.BERRY_PIE.get(), NTItems.FORAGERS_STEW.get(), NTItems.SAFFRON_STEW.get(),
+                                NTItems.WHITE_PUMPKIN_SOUP.get(), NTItems.STRIPED_SQUASH_SOUP.get()}) {
+                            output.accept(item);
+                        }
+
+                        // --- 8. HONEY ---
+                        for (var item : new Item[]{
+                                NTItems.LAVENDER_HONEY.get(), NTItems.HEATHER_HONEY.get(), NTItems.GOLDENROD_HONEY.get(),
+                                NTItems.COLUMBINE_HONEY.get(), NTItems.MYRTLE_HONEY.get()}) {
+                            output.accept(item);
+                        }
+
+                        // --- 9. DRINKS: hot chocolate and juice, then the teas ---
+                        for (var item : new Item[]{
+                                NTItems.HOT_CHOCOLATE.get(), NTItems.PINEAPPLE_JUICE.get(),
+                                NTItems.LAVENDER_TEA.get(), NTItems.HEATHER_TEA.get(), NTItems.GOLDENROD_TEA.get(),
+                                NTItems.CONEFLOWER_TEA.get(), NTItems.COLUMBINE_TEA.get(), NTItems.FROSTBELL_TEA.get(),
+                                NTItems.SAFFRON_TEA.get(), NTItems.SAGE_TEA.get(), NTItems.MYRTLE_TEA.get(),
+                                NTItems.LABRADOR_INFUSION.get(), NTItems.WINTERGREEN_TEA.get(), NTItems.ROSEMARY_TEA.get(),
+                                NTItems.GENTIAN_TEA.get(), NTItems.POPPY_TEA.get(), NTItems.THISTLE_TEA.get(),
+                                NTItems.SPRUCE_TIP_TEA.get(), NTItems.MARSH_TEA.get(), NTItems.BERRY_TEA.get(),
+                                NTItems.MEADOW_BLEND.get(), NTItems.HIGHLAND_BLEND.get()}) {
+                            output.accept(item);
+                        }
+
+                        // --- 10. MOB DROPS ---
                         output.accept(NTItems.BEAR_CLAW.get());
                         output.accept(NTItems.GOAT_BELL.get());
 
-                        // --- 7. SPAWN EGGS ---
-                        output.accept(NTItems.SILVER_FOX_SPAWN_EGG.get());
-                        output.accept(NTItems.DESERT_FOX_SPAWN_EGG.get());
-                        output.accept(NTItems.SPECTACLED_BEAR_SPAWN_EGG.get());
-                        output.accept(NTItems.SUN_BEAR_SPAWN_EGG.get());
-                        output.accept(NTItems.BROWN_BEAR_SPAWN_EGG.get());
-                        output.accept(NTItems.SEAL_SPAWN_EGG.get());
-                        output.accept(NTItems.SONGBIRD_SPAWN_EGG.get());
-                        output.accept(NTItems.FAUN_SPAWN_EGG.get());
-                        output.accept(NTItems.HYENA_SPAWN_EGG.get());
+                        // --- 11. SPAWN EGGS: land animals, birds, then the water ---
+                        for (var item : new Item[]{
+                                NTItems.SILVER_FOX_SPAWN_EGG.get(), NTItems.DESERT_FOX_SPAWN_EGG.get(),
+                                NTItems.BROWN_BEAR_SPAWN_EGG.get(), NTItems.SPECTACLED_BEAR_SPAWN_EGG.get(), NTItems.SUN_BEAR_SPAWN_EGG.get(),
+                                NTItems.HYENA_SPAWN_EGG.get(), NTItems.FAUN_SPAWN_EGG.get(), NTItems.SONGBIRD_SPAWN_EGG.get(),
+                                NTItems.OTTER_SPAWN_EGG.get(), NTItems.SEAL_SPAWN_EGG.get(), NTItems.RIVER_DOLPHIN_SPAWN_EGG.get()}) {
+                            output.accept(item);
+                        }
+
+                        // --- 12. FISH: every species' spawn egg, then every fish bucket (order of the NTFish table) ---
+                        for (NTFish.Species fish : NTFish.ALL) {
+                            output.accept(fish.egg.get());
+                        }
+                        for (NTFish.Species fish : NTFish.ALL) {
+                            output.accept(fish.bucket.get());
+                        }
 
                         // --- EVERYTHING ELSE ---
                         // Any item of the mod that is not listed above lands here automatically, so a new block or item

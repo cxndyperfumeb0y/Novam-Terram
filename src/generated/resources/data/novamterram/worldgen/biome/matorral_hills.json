@@ -8,12 +8,12 @@
   },
   "downfall": 0.2,
   "effects": {
-    "fog_color": 15916464,
-    "foliage_color": 8365643,
-    "grass_color": 10007640,
-    "sky_color": 9417970,
-    "water_color": 5218504,
-    "water_fog_color": 1195861
+    "fog_color": 16049862,
+    "foliage_color": 7246154,
+    "grass_color": 10931058,
+    "sky_color": 7387391,
+    "water_color": 4159204,
+    "water_fog_color": 329011
   },
   "features": [
     [],

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "novamterram:arapaima",
+    "novamterram:catfish",
+    "novamterram:gar",
+    "novamterram:carp",
+    "novamterram:sturgeon",
+    "novamterram:tuna",
+    "novamterram:grouper",
+    "novamterram:mahi_mahi",
+    "novamterram:swordfish"
+  ]
+}

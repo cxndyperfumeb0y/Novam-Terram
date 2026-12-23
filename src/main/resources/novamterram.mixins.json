@@ -11,7 +11,11 @@
     "ParrotImitateMixin",
     "FoxMixin",
     "NTBiomePlacementMixin",
-    "SweetBerryBushMixin"
+    "SweetBerryBushMixin",
+    "BlockBehaviourMixin"
+  ],
+  "client": [
+    "CatRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

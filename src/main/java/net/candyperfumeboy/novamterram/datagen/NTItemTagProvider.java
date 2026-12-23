@@ -79,7 +79,30 @@ public class NTItemTagProvider extends ItemTagsProvider {
         // ==========================================
         // AEGEAN ITEMS (Olive)
         // ==========================================
+        // fish buckets and spawn eggs (the table of extra fish lives in NTFish)
+        var fishBuckets = this.tag(net.minecraft.tags.ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("novamterram", "fish_buckets")));
+        var fishEggs = this.tag(net.minecraft.tags.ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("novamterram", "fish_spawn_eggs")));
+        for (net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.Species fish : net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.ALL) {
+            fishBuckets.add(fish.bucket.get());
+            fishEggs.add(fish.egg.get());
+            this.tag(Tags.Items.BUCKETS_ENTITY_WATER).add(fish.bucket.get());
+        }
+        for (var old : java.util.List.of(NTItems.PIKE_BUCKET, NTItems.PERCH_BUCKET, NTItems.ARAPAIMA_BUCKET, NTItems.SARDINE_BUCKET, NTItems.CLOWNFISH_BUCKET)) {
+            fishBuckets.add(old.get());
+            this.tag(Tags.Items.BUCKETS_ENTITY_WATER).add(old.get());
+        }
+        for (var old : java.util.List.of(NTItems.PIKE_SPAWN_EGG, NTItems.PERCH_SPAWN_EGG, NTItems.ARAPAIMA_SPAWN_EGG, NTItems.SARDINE_SPAWN_EGG, NTItems.CLOWNFISH_SPAWN_EGG)) {
+            fishEggs.add(old.get());
+        }
         this.tag(Tags.Items.FOODS).add(NTItems.OLIVE.get());
+
+        // ---- Tea herbs: the plants each kettle tea takes (tags novamterram:tea_herbs/NAME) ----
+        for (net.candyperfumeboy.novamterram.brewing.NTTeas.Herb herb : net.candyperfumeboy.novamterram.brewing.NTTeas.HERBS) {
+            var herbTag = this.tag(herb.tag());
+            for (java.util.function.Supplier<? extends net.minecraft.world.level.ItemLike> member : herb.members()) {
+                herbTag.add(member.get().asItem());
+            }
+        }
 
         // ---- Forage: berries for cooking, and the plants goats and llamas graze ----
         this.tag(net.candyperfumeboy.novamterram.item.NTItemTags.FORAGE_BERRIES)

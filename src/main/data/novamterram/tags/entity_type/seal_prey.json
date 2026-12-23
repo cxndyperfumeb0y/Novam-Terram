@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "novamterram:pike",
+    "novamterram:perch",
+    "novamterram:sardine",
+    "novamterram:clownfish",
+    "novamterram:trout",
+    "novamterram:steelhead",
+    "novamterram:arctic_char",
+    "novamterram:bass",
+    "novamterram:catfish",
+    "novamterram:gar",
+    "novamterram:carp",
+    "novamterram:koi",
+    "novamterram:snakehead",
+    "novamterram:piranha",
+    "novamterram:neon_tetra",
+    "novamterram:tilapia",
+    "novamterram:pupfish",
+    "novamterram:mackerel",
+    "novamterram:herring",
+    "novamterram:grouper",
+    "novamterram:blue_tang",
+    "novamterram:angelfish",
+    "novamterram:mahi_mahi"
+  ]
+}

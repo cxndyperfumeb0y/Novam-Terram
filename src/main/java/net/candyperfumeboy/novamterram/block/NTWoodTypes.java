@@ -50,6 +50,7 @@ public class NTWoodTypes {
     public static final BlockSetType ALDER_SET = BlockSetType.register(new BlockSetType("alder"));
     public static final WoodType ALDER = WoodType.register(new WoodType("novamterram:alder", ALDER_SET));
 
+
     public static final BlockSetType ROSEWOOD_SET = BlockSetType.register(new BlockSetType("rosewood"));
     public static final WoodType ROSEWOOD = WoodType.register(new WoodType("novamterram:rosewood", ROSEWOOD_SET));
 

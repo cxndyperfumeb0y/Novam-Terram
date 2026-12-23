@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "novamterram:rainforest",
+  "spawners": {
+    "type": "novamterram:neon_tetra",
+    "maxCount": 14,
+    "minCount": 8,
+    "weight": 10
+  }
+}

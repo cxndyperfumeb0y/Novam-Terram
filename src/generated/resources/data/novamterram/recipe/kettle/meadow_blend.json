@@ -1,0 +1,25 @@
+{
+  "type": "novamterram:kettle_brewing",
+  "brew_time": 300,
+  "ingredients": [
+    {
+      "ingredient": {
+        "tag": "novamterram:tea_herbs/lavender"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "novamterram:tea_herbs/goldenrod"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "novamterram:tea_herbs/coneflower"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:meadow_blend"
+  }
+}

@@ -256,7 +256,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> JOSHUA_ARCH_KEY             = registerKey("joshua_arch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> JOSHUA_HOODOO_KEY           = registerKey("joshua_hoodoo");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRANBERRY_PATCH             = registerKey("cranberry_patch");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> SPHAGNUM_PATCH              = registerKey("sphagnum_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> YUCCA_PATCH                 = registerKey("yucca_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HUCKLEBERRY_PATCH           = registerKey("huckleberry_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> LINGONBERRY_PATCH           = registerKey("lingonberry_patch");
@@ -386,6 +385,10 @@ public class NTConfiguredFeatures {
         net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.RainforestOverhaul.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.KarstOverhaul.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.MistyOverhaul.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreFlora.configured(context);
     }
 
     /** One boulder of each of our rocks, keyed by rock name ("gneiss" -> gneiss_boulder). */

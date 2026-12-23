@@ -277,6 +277,26 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, SparseJungleTree> SJ_GIANT =
             FEATURES.register("sparse_jungle_giant", () -> new SparseJungleTree(HandTreeConfiguration.CODEC, SparseJungleTree.Style.GIANT));
 
+    // Amazon rainforest trees (update 62, see RainforestTree)
+    public static final DeferredHolder<Feature<?>, RainforestTree> RF_GIANT =
+            FEATURES.register("rainforest_giant", () -> new RainforestTree(HandTreeConfiguration.CODEC, RainforestTree.Style.GIANT));
+    public static final DeferredHolder<Feature<?>, RainforestTree> RF_CANOPY =
+            FEATURES.register("rainforest_canopy", () -> new RainforestTree(HandTreeConfiguration.CODEC, RainforestTree.Style.CANOPY));
+    public static final DeferredHolder<Feature<?>, RainforestTree> RF_UNDERSTORY =
+            FEATURES.register("rainforest_understory", () -> new RainforestTree(HandTreeConfiguration.CODEC, RainforestTree.Style.UNDERSTORY));
+    public static final DeferredHolder<Feature<?>, RainforestTree> RF_PALM =
+            FEATURES.register("rainforest_palm", () -> new RainforestTree(HandTreeConfiguration.CODEC, RainforestTree.Style.PALM));
+
+    // Karst Jungle dipterocarp trees (update 63, see DipterocarpTree) and Misty Rainforest trees (see MistyTree)
+    public static final DeferredHolder<Feature<?>, DipterocarpTree> DIPT_COLUMN =
+            FEATURES.register("dipterocarp_column", () -> new DipterocarpTree(HandTreeConfiguration.CODEC, DipterocarpTree.Style.COLUMN));
+    public static final DeferredHolder<Feature<?>, DipterocarpTree> DIPT_STRANGLER =
+            FEATURES.register("dipterocarp_strangler", () -> new DipterocarpTree(HandTreeConfiguration.CODEC, DipterocarpTree.Style.STRANGLER));
+
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.NurseLog> NURSE_LOG =
+            FEATURES.register("nurse_log", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.NurseLog(
+                    net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
+
     // Landmarks (update 45, see Landmarks): all read SpireConfiguration
     public static final DeferredHolder<Feature<?>, Landmarks.StandingStones> STANDING_STONES =
             FEATURES.register("standing_stones", () -> new Landmarks.StandingStones(SpireConfiguration.CODEC));

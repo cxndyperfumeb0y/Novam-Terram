@@ -560,7 +560,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.DONKEY, 4, 1, 2);
 
         return biome(climate(false, 0.8f, 0.2f),
-                colors(0x4FA0C8, 0x123F55, 0xF2DDB0, 0x8FB4F2, 0x98B458, 0x7FA64B),
+                colors(0x3F76E4, 0x050533, 0xF4E6C6, 0x70B8FF, 0xA6CB72, 0x6E914A),
                 spawns, gen);
     }
 
@@ -628,13 +628,8 @@ public class NTBiomeFactory {
                 NewBiomeFeatures.K_ARCH_PLACED, NewBiomeFeatures.K_PINNACLE_PLACED);
         add(gen, Decoration.UNDERGROUND_DECORATION, NewBiomeFeatures.K_DRIPSTONE_PLACED, NewBiomeFeatures.K_LARGE_DRIPSTONE_PLACED, NewBiomeFeatures.K_LICHEN_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NewBiomeFeatures.K_JUNGLE_PLACED,
-                NewBiomeFeatures.K_TOWER_PLACED,
-                NewBiomeFeatures.K_TERRACE_PLACED,
-                NewBiomeFeatures.K_LEANER_PLACED,
-                NewBiomeFeatures.K_MEGA_PLACED,
+                // (the trees are added by KarstOverhaul: dipterocarp columns, strangler figs, understory and palms)
                 NewBiomeFeatures.K_BUSH_PLACED,
-                NewBiomeFeatures.K_TEAK_PLACED,
                 NewBiomeFeatures.K_TREE_FERN_PLACED,
                 NewBiomeFeatures.K_FERNS_PLACED,
                 NewBiomeFeatures.K_GRASS_PLACED,
@@ -740,7 +735,6 @@ public class NTBiomeFactory {
                 NewBiomeFeatures.C_LARCH_PLACED,
                 NewBiomeFeatures.C_SNAG_PLACED,
                 NewBiomeFeatures.C_CRANBERRY_PLACED,
-                NewBiomeFeatures.C_SPHAGNUM_PLACED,
                 NewBiomeFeatures.C_HUCKLEBERRY_PLACED,
                 NewBiomeFeatures.C_PLANTS_PLACED,
                 NewBiomeFeatures.C_TEA_PLACED,
@@ -795,17 +789,13 @@ public class NTBiomeFactory {
         // No hostile mobs here: the thick canopy keeps the floor dark all day, so they would spawn in daylight
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
 
-        // Giants first, then the canopy, the undergrowth, reeds along the banks and vines hanging over it all
+        // The trees, ferns, shrubs and blooms are added by RainforestOverhaul (biome modifiers); this keeps the water, reeds and vines
+        // Reeds along the banks and vines hanging over it all
         // (vines last, the same as the Cloud Forest and Riverine Oasis, or Minecraft refuses to load: "feature order cycle")
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.RAINFOREST_MELON,
                 NTPlacedFeatures.RAINFOREST_WATERLILY,
-                NTPlacedFeatures.RAINFOREST_GIANT_PLACED,
-                NTPlacedFeatures.TEAK_PLACED_KEY,
-                NTPlacedFeatures.BALSA_PLACED_KEY,
-                NTPlacedFeatures.MAHOGANY_SHRUB_PLACED_KEY,
                 NTPlacedFeatures.RAINFOREST_GRASS_PLACED,
-                VegetationPlacements.FLOWER_MEADOW,
                 NTPlacedFeatures.RAINFOREST_STREAM_PLACED,
                 NTPlacedFeatures.RAINFOREST_SUGAR_CANE,
                 NTPlacedFeatures.RAINFOREST_VINES_PLACED);
@@ -819,7 +809,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 10, 4, 8);
 
         return biome(climate(true, 0.95f, 0.9f),
-                colors(0x1B9E77, 0x0E4D3B, 0x2E4D2E, 0x77ADFF, 0x288028, 0x1E691E)
+                colors(0x2FA39A, 0x0F4A48, 0xBCD6C4, 0x7FB2F0, 0x6CB43E, 0x52A238)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_BAMBOO_JUNGLE)),
                 spawns, gen);
     }

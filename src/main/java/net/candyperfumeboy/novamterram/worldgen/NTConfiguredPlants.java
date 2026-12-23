@@ -423,15 +423,13 @@ final class NTConfiguredPlants {
                                 .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 3), 3)
                         .add(NTBlocks.BLUEBERRY_BUSH.get().defaultBlockState()
                                 .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 2), 2))));
-        // Cranberry Bog: red-berried cranberry mats, sphagnum; Joshua Tree Mesa: yucca clumps
+        // Cranberry Bog: red-berried cranberry mats; Joshua Tree Mesa: yucca clumps
         register(context, CRANBERRY_PATCH, Feature.RANDOM_PATCH,
                 patch(14, 3, 1, new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
                         .add(NTBlocks.CRANBERRY_BUSH.get().defaultBlockState()
                                 .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 3), 3)
                         .add(NTBlocks.CRANBERRY_BUSH.get().defaultBlockState()
                                 .setValue(net.candyperfumeboy.novamterram.block.custom.FruitBushBlock.AGE, 2), 2))));
-        register(context, SPHAGNUM_PATCH, Feature.RANDOM_PATCH,
-                patch(20, 4, 2, BlockStateProvider.simple(NTBlocks.SPHAGNUM.get().defaultBlockState())));
         register(context, YUCCA_PATCH, Feature.FLOWER,
                 patch(8, 4, 2, BlockStateProvider.simple(NTBlocks.YUCCA.get().defaultBlockState())));
         register(context, HUCKLEBERRY_PATCH, Feature.RANDOM_PATCH,

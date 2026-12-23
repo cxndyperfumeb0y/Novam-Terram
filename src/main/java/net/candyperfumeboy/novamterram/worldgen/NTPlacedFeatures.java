@@ -522,6 +522,10 @@ public class NTPlacedFeatures {
         net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.RainforestOverhaul.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.KarstOverhaul.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.MistyOverhaul.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreFlora.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.TaigaRevamp.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.GloomRevamp.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.NewBiomeFeatures.placed(context);

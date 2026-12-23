@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "novamterram:karst_jungle",
+  "spawners": {
+    "type": "minecraft:panda",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+  }
+}

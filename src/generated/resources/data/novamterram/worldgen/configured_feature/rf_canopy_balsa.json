@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:rainforest_canopy",
+  "config": {
+    "base_height": 13,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:balsa_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:balsa_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 3.6
+  }
+}

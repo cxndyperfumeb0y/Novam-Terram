@@ -49,13 +49,25 @@ public class NTHerdEvents {
     private static final long REGROW_TICKS = 12000L;
 
     // ---- coats that suit the biome ----
+    // Vanilla picks the llama's colour while it finishes the spawn, which is AFTER this event, so a coat set here was always
+    // overwritten. The wish is noted on the llama now and carried out when it joins the world (the same way the horses do it).
+    private static final String COAT_PENDING = "NTLlamaCoatPending";
+
     @SubscribeEvent
     public static void onFinalizeSpawn(FinalizeSpawnEvent event) {
         if (!(net.candyperfumeboy.novamterram.Config.ENABLE_LLAMA_BEHAVIOURS.get())) return;
         if (!(event.getEntity() instanceof Llama llama)) return;
         MobSpawnType type = event.getSpawnType();
         if (type != MobSpawnType.NATURAL && type != MobSpawnType.CHUNK_GENERATION) return;
-        BlockPos pos = BlockPos.containing(event.getX(), event.getY(), event.getZ());
+        llama.getPersistentData().putBoolean(COAT_PENDING, true);
+    }
+
+    @SubscribeEvent
+    public static void onLlamaJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide || !(event.getEntity() instanceof Llama llama)) return;
+        if (!llama.getPersistentData().getBoolean(COAT_PENDING)) return;
+        llama.getPersistentData().remove(COAT_PENDING);
+        BlockPos pos = llama.blockPosition();
         Holder<Biome> biome = event.getLevel().getBiome(pos);
         RandomSource random = llama.getRandom();
         Llama.Variant[] choices;

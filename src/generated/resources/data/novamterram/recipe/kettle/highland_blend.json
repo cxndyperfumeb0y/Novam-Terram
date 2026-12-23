@@ -1,0 +1,25 @@
+{
+  "type": "novamterram:kettle_brewing",
+  "brew_time": 300,
+  "ingredients": [
+    {
+      "ingredient": {
+        "tag": "novamterram:tea_herbs/heather"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "novamterram:tea_herbs/wintergreen"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "novamterram:tea_herbs/labrador"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:highland_blend"
+  }
+}

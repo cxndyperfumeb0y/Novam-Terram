@@ -196,6 +196,8 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         }
         dropSelf(NTBlocks.BLUE_MOSS_BLOCK.get());
         dropSelf(NTBlocks.HANGING_BLUE_LICHEN.get());
+        dropSelf(NTBlocks.COPPER_KETTLE.get());
+        dropSelf(NTBlocks.FIREPLACE.get());
         dropSelf(NTBlocks.LAVENDER_WREATH.get());
         dropSelf(NTBlocks.GOLDENROD_WREATH.get());
         dropSelf(NTBlocks.HEATHER_WREATH.get());

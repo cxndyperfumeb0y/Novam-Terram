@@ -1,0 +1,24 @@
+{
+  "type": "novamterram:sealed_pool",
+  "config": {
+    "contents": {
+      "Name": "minecraft:water",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "rim": {
+      "Name": "minecraft:clay"
+    },
+    "rim_size": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 3,
+      "min_inclusive": 2
+    },
+    "size": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 13,
+      "min_inclusive": 8
+    }
+  }
+}

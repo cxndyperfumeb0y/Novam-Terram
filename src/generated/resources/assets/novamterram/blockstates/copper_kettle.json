@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,tripod=false": {
+      "model": "novamterram:block/copper_kettle",
+      "y": 90
+    },
+    "facing=east,tripod=true": {
+      "model": "novamterram:block/copper_kettle_stand",
+      "y": 90
+    },
+    "facing=north,tripod=false": {
+      "model": "novamterram:block/copper_kettle"
+    },
+    "facing=north,tripod=true": {
+      "model": "novamterram:block/copper_kettle_stand"
+    },
+    "facing=south,tripod=false": {
+      "model": "novamterram:block/copper_kettle",
+      "y": 180
+    },
+    "facing=south,tripod=true": {
+      "model": "novamterram:block/copper_kettle_stand",
+      "y": 180
+    },
+    "facing=west,tripod=false": {
+      "model": "novamterram:block/copper_kettle",
+      "y": 270
+    },
+    "facing=west,tripod=true": {
+      "model": "novamterram:block/copper_kettle_stand",
+      "y": 270
+    }
+  }
+}

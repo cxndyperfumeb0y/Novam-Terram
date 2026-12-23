@@ -1,4 +1,5 @@
-// 1.21.1	2026-12-17T16:11:38.1979282	Tags for minecraft:item mod id novamterram
+// 1.21.1	2026-12-18T14:17:42.8233179	Tags for minecraft:item mod id novamterram
+9ce483be331a6b2322ed4fa1af37628be8d63619 data/c/tags/item/buckets/entity_water.json
 b10d3bedd9697b76c548b58a9d026e0a354435e2 data/c/tags/item/cobblestones.json
 e090e80dd4abc0965592818d627c42493983401f data/c/tags/item/dyes/green.json
 99afeea3b7beef0148a1fc0df5507a80dbf8264e data/c/tags/item/dyes/light_blue.json
@@ -73,7 +74,7 @@ a073bf5f9be8ebd7e7d61ac39e66d88e5b073f2c data/minecraft/tags/item/planks.json
 726e76db5a763dc0497d05341e002b12ad32b873 data/minecraft/tags/item/saplings.json
 d4f6e620172593fbc1098ea7675c5e882c5a6e80 data/minecraft/tags/item/signs.json
 14747373f12c5d73992e42907cb00e4f0083d6cc data/minecraft/tags/item/slabs.json
-013a87367205c861a9c2a6d10cdcdee2a3b848e9 data/minecraft/tags/item/small_flowers.json
+e27d597f901dc5899dd457fc5e70d2559ab4c5c8 data/minecraft/tags/item/small_flowers.json
 5d75da13e742f1a980c5e1ae155fa6ceaa60170d data/minecraft/tags/item/stairs.json
 7224109b38a57bdec1c23de81732aeb973532829 data/minecraft/tags/item/stone_crafting_materials.json
 7224109b38a57bdec1c23de81732aeb973532829 data/minecraft/tags/item/stone_tool_materials.json
@@ -88,6 +89,27 @@ b59bcaf74b27a36b45e3c5a738bb7f32d57f6df4 data/minecraft/tags/item/wooden_fences.
 930a71db9524ba4b8c62dc33834edd330e849bf1 data/minecraft/tags/item/wooden_slabs.json
 e83a507a48d5eaf4b9574838d382c8581d09f3e9 data/minecraft/tags/item/wooden_stairs.json
 1111c509c30221dd2e6e619163915f6a50b87af3 data/minecraft/tags/item/wooden_trapdoors.json
+9ce483be331a6b2322ed4fa1af37628be8d63619 data/novamterram/tags/item/fish_buckets.json
+29e16cc262e2b8e6c5381b31ae63021483f8643b data/novamterram/tags/item/fish_spawn_eggs.json
 f5498fa202a1d968b21bdb19e486c48dba9c0cfd data/novamterram/tags/item/forage_berries.json
 0fc91fc8632abf52185effd7be7c0629d22de388 data/novamterram/tags/item/goat_forage.json
 b142e8b676b4336f3d46bb5e824658966fbf8579 data/novamterram/tags/item/llama_forage.json
+459ca9f0ebb9cea63ddb360c3a40876cc05de011 data/novamterram/tags/item/tea_herbs/cocoa.json
+309f9b1000ca7bbfd97ea0e5f472770af2c59981 data/novamterram/tags/item/tea_herbs/columbine.json
+a0bb88246be5e8be8ebaaf8965486365c84419fe data/novamterram/tags/item/tea_herbs/coneflower.json
+cd67f28fe8e0ce65307c29a8e96a088a9c8869ce data/novamterram/tags/item/tea_herbs/frostbell.json
+2363634ea04135e2345b19b897dc945f79e3f9a7 data/novamterram/tags/item/tea_herbs/gentian.json
+0d535fa824929a7d85a18c6f45f32a019c7597e0 data/novamterram/tags/item/tea_herbs/goldenrod.json
+29c7dc8b94caeb5720bb78004dd9c286fc64917d data/novamterram/tags/item/tea_herbs/heather.json
+41a050fb73f4ddd5c3aba4bb6798978a8d424424 data/novamterram/tags/item/tea_herbs/labrador.json
+c06c477ede2218cc30dd49a5535e5dbf7518350a data/novamterram/tags/item/tea_herbs/lavender.json
+e1475a21594fdf48facba8050f2558452aa2455e data/novamterram/tags/item/tea_herbs/marsh.json
+ad0524ed2467da20e540b113bfb76ddc6bfa23a0 data/novamterram/tags/item/tea_herbs/myrtle.json
+19e9c56df417378f6f892dfc4f6fe492d5102f83 data/novamterram/tags/item/tea_herbs/pineapple.json
+88a6ecdb5aed46809fc6424683df0a089ee58f01 data/novamterram/tags/item/tea_herbs/poppy.json
+c0229b3800b1cee17db64b776049d8d6b46126c0 data/novamterram/tags/item/tea_herbs/rosemary.json
+628d4aec6f7e1228abd77245c47652cf623bc92c data/novamterram/tags/item/tea_herbs/saffron.json
+18793dde37ccfee9f261fb820875cce3719537e1 data/novamterram/tags/item/tea_herbs/sage.json
+f6045efc19f967b9f16284856b160448d0456847 data/novamterram/tags/item/tea_herbs/spruce.json
+95713149debdd48670327cf094817b77917379a3 data/novamterram/tags/item/tea_herbs/thistle.json
+293787a9afeda705ce35f0fc821aa2d9414b8352 data/novamterram/tags/item/tea_herbs/wintergreen.json

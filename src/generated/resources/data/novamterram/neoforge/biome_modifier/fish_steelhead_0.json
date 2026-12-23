@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "novamterram:fjord_coast",
+    "novamterram:alder_carr",
+    "novamterram:coastal_chaparral"
+  ],
+  "spawners": {
+    "type": "novamterram:steelhead",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 9
+  }
+}

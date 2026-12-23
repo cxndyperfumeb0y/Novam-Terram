@@ -237,6 +237,9 @@
     "novamterram:maple_sapling": {
       "chance": 0.3
     },
+    "novamterram:marsh_marigold": {
+      "chance": 0.65
+    },
     "novamterram:miombo_leaves": {
       "chance": 0.3
     },
@@ -293,6 +296,9 @@
     },
     "novamterram:paulownia_sapling": {
       "chance": 0.3
+    },
+    "novamterram:pickerelweed": {
+      "chance": 0.65
     },
     "novamterram:pineapple": {
       "chance": 0.5
@@ -399,17 +405,20 @@
     "novamterram:silverbirch_sapling": {
       "chance": 0.3
     },
+    "novamterram:skunk_cabbage": {
+      "chance": 0.5
+    },
     "novamterram:snowdrop": {
       "chance": 0.65
-    },
-    "novamterram:sphagnum": {
-      "chance": 0.3
     },
     "novamterram:striped_squash": {
       "chance": 0.65
     },
     "novamterram:sundew": {
       "chance": 0.65
+    },
+    "novamterram:sword_fern": {
+      "chance": 0.5
     },
     "novamterram:teak_leaves": {
       "chance": 0.3
@@ -476,6 +485,9 @@
     },
     "novamterram:wisteria_sapling": {
       "chance": 0.3
+    },
+    "novamterram:wood_sorrel": {
+      "chance": 0.5
     },
     "novamterram:yareta": {
       "chance": 0.5

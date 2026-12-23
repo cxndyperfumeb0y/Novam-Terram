@@ -8,18 +8,18 @@
   },
   "downfall": 0.9,
   "effects": {
-    "fog_color": 3034414,
-    "foliage_color": 1992990,
-    "grass_color": 2654248,
+    "fog_color": 12375748,
+    "foliage_color": 5415480,
+    "grass_color": 7124030,
     "music": {
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
       "sound": "minecraft:music.overworld.bamboo_jungle"
     },
-    "sky_color": 7843327,
-    "water_color": 1810039,
-    "water_fog_color": 937275
+    "sky_color": 8368880,
+    "water_color": 3122074,
+    "water_fog_color": 1002056
   },
   "features": [
     [],
@@ -77,12 +77,7 @@
       "minecraft:glow_lichen",
       "novamterram:rainforest_melon",
       "novamterram:rainforest_waterlily",
-      "novamterram:rainforest_giant_placed",
-      "novamterram:teak_placed",
-      "novamterram:balsa_placed",
-      "novamterram:mahogany_shrub_placed",
       "novamterram:rainforest_grass_placed",
-      "minecraft:flower_meadow",
       "novamterram:rainforest_stream_placed",
       "novamterram:rainforest_sugar_cane",
       "novamterram:rainforest_vines_placed"

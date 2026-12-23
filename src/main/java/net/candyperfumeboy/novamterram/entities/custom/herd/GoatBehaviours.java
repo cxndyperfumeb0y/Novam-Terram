@@ -357,6 +357,8 @@ public class GoatBehaviours {
     }
 
     private static void bellFollow(Goat goat) {
+        // getData would create (and then fail to save) a null value on a goat with no bell, so ask first
+        if (!goat.hasData(NTGolemTrims.GOAT_BELL.get())) return;
         String owner = goat.getData(NTGolemTrims.GOAT_BELL.get());
         if (owner == null) return;
         try {

@@ -17,16 +17,20 @@ public class SpectacledBearRenderer extends MobRenderer<SpectacledBearEntity, NT
     public SpectacledBearRenderer(EntityRendererProvider.Context context) {
         // We pass the baked model layer here
         super(context, new NTBearModel<>(context.bakeLayer(NTModelLayers.SPECTACLED_BEAR_LAYER)), 0.8F);
+        this.addLayer(new SpectacledSaddleLayer(this, new NTBearModel<>(context.bakeLayer(NTModelLayers.SPECTACLED_SADDLE_LAYER))));
+    }
+
+    private static final ResourceLocation[] VARIANTS = new ResourceLocation[8];
+    static {
+        for (int i = 0; i < VARIANTS.length; i++) {
+            VARIANTS[i] = ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/bear/spectacled_bear_" + i + ".png");
+        }
     }
 
     @Override
     public ResourceLocation getTextureLocation(SpectacledBearEntity bear) {
-        return switch (bear.getVariant()) {
-            case 1 -> VARIANT_1;
-            case 2 -> VARIANT_2;
-            case 3 -> VARIANT_3;
-            default -> VARIANT_0;
-        };
+        int v = bear.getVariant();
+        return VARIANTS[v >= 0 && v < VARIANTS.length ? v : 0];
     }
 
     @Override

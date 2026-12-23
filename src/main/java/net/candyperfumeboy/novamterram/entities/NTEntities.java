@@ -73,6 +73,41 @@ public class NTEntities {
             creature("seal", SealEntity::new, builder -> builder
                     .sized(1.35F, 0.95F).eyeHeight(0.68F).clientTrackingRange(10));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.otter.OtterEntity>> OTTER =
+            creature("otter", net.candyperfumeboy.novamterram.entities.custom.otter.OtterEntity::new, builder -> builder
+                    .sized(0.6F, 0.5F).eyeHeight(0.32F).clientTrackingRange(8));
+
+    /** The rare pink river dolphin (a water creature like the vanilla dolphin). */
+    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.dolphin.RiverDolphinEntity>> RIVER_DOLPHIN =
+            ENTITY_TYPES.register("river_dolphin", () -> EntityType.Builder.of(
+                    net.candyperfumeboy.novamterram.entities.custom.dolphin.RiverDolphinEntity::new, MobCategory.WATER_CREATURE)
+                    .sized(0.9F, 0.6F).eyeHeight(0.3F).clientTrackingRange(10).build("river_dolphin"));
+
+    /** A dolphin calf, born when two dolphins breed; grows into a dolphin (update 84). */
+    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.dolphin.DolphinCalfEntity>> DOLPHIN_CALF =
+            ENTITY_TYPES.register("dolphin_calf", () -> EntityType.Builder.of(
+                    net.candyperfumeboy.novamterram.entities.custom.dolphin.DolphinCalfEntity::new, MobCategory.WATER_CREATURE)
+                    .sized(0.5F, 0.35F).eyeHeight(0.18F).clientTrackingRange(10).build("dolphin_calf"));
+
+    // --- Fish (update 69): drawn with the vanilla cod / salmon models ---
+    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity>> PIKE =
+            fish("pike", builder -> builder.sized(0.42F, 0.3F).eyeHeight(0.15F));
+    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity>> PERCH =
+            fish("perch", builder -> builder.sized(0.25F, 0.18F).eyeHeight(0.09F));
+    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity>> ARAPAIMA =
+            fish("arapaima", builder -> builder.sized(0.56F, 0.4F).eyeHeight(0.2F));
+    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity>> SARDINE =
+            fish("sardine", builder -> builder.sized(0.2F, 0.15F).eyeHeight(0.07F));
+    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity>> CLOWNFISH =
+            fish("clownfish", builder -> builder.sized(0.2F, 0.15F).eyeHeight(0.07F));
+
+    public static DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity>> fish(
+            String name, UnaryOperator<EntityType.Builder<net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity>> settings) {
+        return ENTITY_TYPES.register(name, () -> settings.apply(EntityType.Builder.of(
+                net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity::new, MobCategory.WATER_AMBIENT)
+                .clientTrackingRange(4)).build(name));
+    }
+
     // --- Cat Variants ---
     public static final DeferredHolder<CatVariant, CatVariant> SALEEM =
             CAT_VARIANTS.register("saleem", () -> new CatVariant(ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/cat/saleem.png")));
@@ -118,6 +153,7 @@ public class NTEntities {
     }
 
     public static void register(IEventBus eventBus) {
+        net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.registerEntities();
         ENTITY_TYPES.register(eventBus);
         CAT_VARIANTS.register(eventBus);
     }

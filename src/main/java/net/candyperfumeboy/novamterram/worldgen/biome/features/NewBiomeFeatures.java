@@ -107,7 +107,6 @@ public final class NewBiomeFeatures {
     public static final ResourceKey<PlacedFeature> F_WATERFALL_PLACED = NTPlacedFeatures.registerKey("newbiome_f_waterfall");
     public static final ResourceKey<PlacedFeature> J_ARCH_PLACED = NTPlacedFeatures.registerKey("newbiome_j_arch");
     public static final ResourceKey<PlacedFeature> J_HOODOO_PLACED = NTPlacedFeatures.registerKey("newbiome_j_hoodoo");
-    public static final ResourceKey<PlacedFeature> C_SPHAGNUM_PLACED = NTPlacedFeatures.registerKey("newbiome_c_sphagnum");
     public static final ResourceKey<PlacedFeature> J_YUCCA_PLACED = NTPlacedFeatures.registerKey("newbiome_j_yucca");
     public static final ResourceKey<PlacedFeature> C_CRANBERRY_PLACED = NTPlacedFeatures.registerKey("newbiome_c_cranberry");
     public static final ResourceKey<PlacedFeature> C_HUCKLEBERRY_PLACED = NTPlacedFeatures.registerKey("newbiome_c_huckleberry");
@@ -221,7 +220,6 @@ public final class NewBiomeFeatures {
                         SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, -12, -2), BiomeFilter.biome()));
         p(context, "terrain", J_ARCH_PLACED, c.getOrThrow(NTConfiguredFeatures.JOSHUA_ARCH_KEY), onGround(RarityFilter.onAverageOnceEvery(26)));
         p(context, "terrain", J_HOODOO_PLACED, c.getOrThrow(NTConfiguredFeatures.JOSHUA_HOODOO_KEY), onGround(RarityFilter.onAverageOnceEvery(12)));
-        p(context, "plants", C_SPHAGNUM_PLACED, c.getOrThrow(NTConfiguredFeatures.SPHAGNUM_PATCH), onGround(RarityFilter.onAverageOnceEvery(2)));
         p(context, "plants", J_YUCCA_PLACED, c.getOrThrow(NTConfiguredFeatures.YUCCA_PATCH), onSurface(RarityFilter.onAverageOnceEvery(2)));
         p(context, "plants", C_HUCKLEBERRY_PLACED, c.getOrThrow(NTConfiguredFeatures.HUCKLEBERRY_PATCH), onSurface(RarityFilter.onAverageOnceEvery(2)));
         p(context, "plants", C_PLANTS_PLACED, c.getOrThrow(NTConfiguredFeatures.BOG_PLANTS_KEY), onSurface(CountPlacement.of(3)));

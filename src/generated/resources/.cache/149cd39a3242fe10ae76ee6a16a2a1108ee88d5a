@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T16:11:38.202439	Tags for minecraft:block mod id novamterram
+// 1.21.1	2026-12-18T14:17:42.8283167	Tags for minecraft:block mod id novamterram
 b10d3bedd9697b76c548b58a9d026e0a354435e2 data/c/tags/block/cobblestones.json
 f4f1ef9009c0ba19b6c6975899d5060516531fcc data/c/tags/block/ores.json
 a3b1b3165e054d3d0db50b84f3afd685d93fee98 data/c/tags/block/ores/fluorite.json
@@ -37,7 +37,7 @@ b59bcaf74b27a36b45e3c5a738bb7f32d57f6df4 data/minecraft/tags/block/fences.json
 9f0b0850688fe60e3413e074043249469d079cd7 data/minecraft/tags/block/logs_that_burn.json
 c2e9ca2af9266ad912670a13fd501dc5b7d1cd46 data/minecraft/tags/block/mineable/axe.json
 d1af53fdc403c7f8c0796f1ec3896fdde8d63320 data/minecraft/tags/block/mineable/hoe.json
-c09acb9de3688a622863385bf9aef71ec1e1c685 data/minecraft/tags/block/mineable/pickaxe.json
+660e3a3498a909f5c74e256df214b68dd6f06753 data/minecraft/tags/block/mineable/pickaxe.json
 679ed9e8b314f22b19f98d78c467c35dba9bbb45 data/minecraft/tags/block/mineable/shovel.json
 f46d350e88edcc1bf865402b0df1207b6166cf93 data/minecraft/tags/block/needs_diamond_tool.json
 7452cdf9d2c9a7331202bcf8f59062df3d58166e data/minecraft/tags/block/needs_iron_tool.json
@@ -49,13 +49,13 @@ de2a4a89afa29b7887ec3c36086f89bd93fdf282 data/minecraft/tags/block/rabbits_spawn
 e90014a35016faccc0efd60464b728f3db41147c data/minecraft/tags/block/sand.json
 726e76db5a763dc0497d05341e002b12ad32b873 data/minecraft/tags/block/saplings.json
 14747373f12c5d73992e42907cb00e4f0083d6cc data/minecraft/tags/block/slabs.json
-013a87367205c861a9c2a6d10cdcdee2a3b848e9 data/minecraft/tags/block/small_flowers.json
+e27d597f901dc5899dd457fc5e70d2559ab4c5c8 data/minecraft/tags/block/small_flowers.json
 5d75da13e742f1a980c5e1ae155fa6ceaa60170d data/minecraft/tags/block/stairs.json
 d4f6e620172593fbc1098ea7675c5e882c5a6e80 data/minecraft/tags/block/standing_signs.json
 76628210583ec6aa0e9a92c9bc35713a1cb3625f data/minecraft/tags/block/stone_buttons.json
 0297841b38a5629e47d509a91844f1efdb243316 data/minecraft/tags/block/stone_ore_replaceables.json
 e78e57dbcc1f0772468a8f6a6c796b76cf149d7f data/minecraft/tags/block/stone_pressure_plates.json
-8b4a971b60a8ebcd4e7df81bdae4c8de145caac2 data/minecraft/tags/block/tall_flowers.json
+babbdab155a4222b419df986bd42ec630a9dd8e9 data/minecraft/tags/block/tall_flowers.json
 1111c509c30221dd2e6e619163915f6a50b87af3 data/minecraft/tags/block/trapdoors.json
 ed3f5acb9e614a5121487f29028fa3bfdc4b6a20 data/minecraft/tags/block/walls.json
 2c089ab4df7384569498b79469f2b2b2b8d49c29 data/minecraft/tags/block/wall_hanging_signs.json
@@ -68,3 +68,4 @@ b59bcaf74b27a36b45e3c5a738bb7f32d57f6df4 data/minecraft/tags/block/wooden_fences
 930a71db9524ba4b8c62dc33834edd330e849bf1 data/minecraft/tags/block/wooden_slabs.json
 e83a507a48d5eaf4b9574838d382c8581d09f3e9 data/minecraft/tags/block/wooden_stairs.json
 1111c509c30221dd2e6e619163915f6a50b87af3 data/minecraft/tags/block/wooden_trapdoors.json
+69428d86e3f2157cb362aff03d088fe3478e1f40 data/novamterram/tags/block/kettle_heat.json

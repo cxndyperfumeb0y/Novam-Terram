@@ -1,0 +1,15 @@
+{
+  "type": "novamterram:kettle_brewing",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "novamterram:tea_herbs/sage"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:sage_tea"
+  }
+}

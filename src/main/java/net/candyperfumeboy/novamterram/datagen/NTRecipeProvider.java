@@ -28,6 +28,7 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
 
     @Override
     protected void buildRecipes(RecipeOutput recipeOutput) {
+        brewingRecipes(recipeOutput);
         // Spruce cones: split into sticks
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.STICK, 2)
                 .requires(NTItems.SPRUCE_CONE.get())
@@ -64,10 +65,8 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .unlockedBy("has_myrtle_berry", has(NTItems.MYRTLE_BERRY.get()))
                 .save(recipeOutput);
 
-        // HERBAL TEAS
+        // TEAS: brewed in the copper kettle (see brewingRecipes below)
         // CACAO AND TROPICAL FRUIT
-        teaRecipe(recipeOutput, NTItems.HOT_CHOCOLATE.get(), Items.COCOA_BEANS, 2, "hot_chocolate");
-        teaRecipe(recipeOutput, NTItems.PINEAPPLE_JUICE.get(), NTItems.PINEAPPLE.get(), 2, "pineapple_juice");
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.CHOCOLATE_BAR.get(), 3)
                 .requires(Items.COCOA_BEANS, 3).requires(Items.SUGAR).requires(Items.MILK_BUCKET)
                 .unlockedBy("has_cocoa_beans", has(Items.COCOA_BEANS)).save(recipeOutput);
@@ -78,22 +77,7 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .requires(Items.BOWL).requires(NTItems.PINEAPPLE.get()).requires(NTItems.BANANA.get())
                 .requires(NTItems.PAPAYA.get()).requires(NTItems.PASSION_FRUIT.get())
                 .unlockedBy("has_pineapple", has(NTItems.PINEAPPLE.get())).save(recipeOutput);
-        teaRecipe(recipeOutput, NTItems.MYRTLE_TEA.get(), NTItems.MYRTLE_BERRY.get(), 2, "myrtle");
-        teaRecipe(recipeOutput, NTItems.LAVENDER_TEA.get(), NTBlocks.LAVENDER.get(), 2, "lavender");
-        teaRecipe(recipeOutput, NTItems.HEATHER_TEA.get(), NTBlocks.HEATHER.get(), 2, "heather");
-        teaRecipe(recipeOutput, NTItems.GOLDENROD_TEA.get(), NTBlocks.GOLDENROD.get(), 2, "goldenrod");
-        teaRecipe(recipeOutput, NTItems.CONEFLOWER_TEA.get(), NTBlocks.PURPLE_CONEFLOWER.get(), 2, "purple_coneflower");
-        teaRecipe(recipeOutput, NTItems.COLUMBINE_TEA.get(), NTBlocks.WILD_COLUMBINE.get(), 2, "wild_columbine");
-        teaRecipe(recipeOutput, NTItems.FROSTBELL_TEA.get(), NTBlocks.FROSTBELL.get(), 2, "frostbell");
-        teaRecipe(recipeOutput, NTItems.SAFFRON_TEA.get(), NTItems.SAFFRON_THREADS.get(), 2, "saffron");
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.SAGE_TEA.get())
-                .requires(net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(false,
-                        net.minecraft.core.component.DataComponents.POTION_CONTENTS,
-                        new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.WATER),
-                        Items.POTION))
-                .requires(Items.SUGAR).requires(NTBlocks.SILVER_SAGE.get()).requires(NTBlocks.SAGEBRUSH.get())
-                .unlockedBy("has_silver_sage", has(NTBlocks.SILVER_SAGE.get()))
-                .save(recipeOutput);
+
 
         // DYES & FLORA
         // ==========================================
@@ -610,15 +594,21 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
     }
 
     /** Herbal tea: a bottle of water, a little sugar and the herbs. */
-    private void teaRecipe(RecipeOutput recipeOutput, Item tea, ItemLike herb, int herbCount, String name) {
-        Ingredient water =
-                net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(false,
-                        net.minecraft.core.component.DataComponents.POTION_CONTENTS,
-                        new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.WATER),
-                        Items.POTION);
-        ShapelessRecipeBuilder b = ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, tea)
-                .requires(water).requires(Items.SUGAR).requires(herb, herbCount);
-        b.unlockedBy("has_" + name, has(herb)).save(recipeOutput);
+    /** The kettle, the fireplace and every tea the kettle brews. */
+    private void brewingRecipes(RecipeOutput recipeOutput) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, NTBlocks.COPPER_KETTLE.get())
+                .pattern(" N ").pattern("CCC").pattern("CCC")
+                .define('C', Items.COPPER_INGOT).define('N', Items.IRON_NUGGET)
+                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT)).save(recipeOutput);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, NTBlocks.FIREPLACE.get())
+                .pattern("B B").pattern("BCB").pattern("BBB")
+                .define('B', Items.STONE_BRICKS).define('C', Items.CAMPFIRE)
+                .unlockedBy("has_campfire", has(Items.CAMPFIRE)).save(recipeOutput);
+        for (net.candyperfumeboy.novamterram.brewing.NTTeas.Brew brew : net.candyperfumeboy.novamterram.brewing.NTTeas.BREWS) {
+            KettleRecipeBuilder builder = new KettleRecipeBuilder(brew.tea().get(), brew.brewTime());
+            brew.parts().forEach(builder::part);
+            builder.save(recipeOutput, brew.id());
+        }
     }
 
     private void flowerToDye(RecipeOutput recipeOutput, DeferredHolder<Block, Block> flower, Item dye, String name) {

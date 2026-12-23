@@ -606,6 +606,8 @@ public final class Landmarks {
             "crater_earth", "crater_sand",
             "cleft_mossy", "cleft_dry",
             "playa_pale", "playa_clay"};
+    // Every landmark is this many times rarer than the table below says.
+    private static final int RARITY_SCALE = 4;
     private static final int[] RARITY = {
             70, 45,
             30, 26, 34,
@@ -682,7 +684,7 @@ public final class Landmarks {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
         for (int i = 0; i < NAMES.length; i++) {
             NTPlacedFeatures.register(context, pKey(NAMES[i]), configured.getOrThrow(cKey(NAMES[i])),
-                    NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(RARITY[i])));
+                    NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(RARITY[i] * RARITY_SCALE)));
         }
     }
 

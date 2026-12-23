@@ -81,6 +81,19 @@ public class NTLanguageProvider extends LanguageProvider {
         addItem(NTItems.FROSTBELL_TEA, "Frostbell Tea");
         addItem(NTItems.SAFFRON_TEA, "Saffron Tea");
         addItem(NTItems.SAGE_TEA, "Sage Tea");
+        addItem(NTItems.LABRADOR_INFUSION, "Labrador Infusion");
+        addItem(NTItems.WINTERGREEN_TEA, "Wintergreen Tea");
+        addItem(NTItems.ROSEMARY_TEA, "Rosemary Tea");
+        addItem(NTItems.GENTIAN_TEA, "Gentian Tea");
+        addItem(NTItems.POPPY_TEA, "Poppy Tea");
+        addItem(NTItems.THISTLE_TEA, "Thistle Tea");
+        addItem(NTItems.SPRUCE_TIP_TEA, "Spruce Tip Tea");
+        addItem(NTItems.MARSH_TEA, "Marsh Tea");
+        addItem(NTItems.BERRY_TEA, "Wild Berry Tea");
+        addItem(NTItems.MEADOW_BLEND, "Meadow Blend");
+        addItem(NTItems.HIGHLAND_BLEND, "Highland Blend");
+        addBlock(NTBlocks.COPPER_KETTLE, "Copper Kettle");
+        addBlock(NTBlocks.FIREPLACE, "Fireplace");
 
         addBlock(NTBlocks.OLIVE_HANGING, "Hanging Olives");
         addBlock(NTBlocks.BANANA_HANGING, "Hanging Bananas");
@@ -90,6 +103,46 @@ public class NTLanguageProvider extends LanguageProvider {
         // Creative tab
         add("creativetab.novam_terram_tab", "Novam Terram");
 
+        // Tea kettle: tooltips, action-bar messages, EMI
+        add("emi.category.novamterram.kettle_brewing", "Kettle Brewing");
+        add("emi.novamterram.kettle.time", "%ss over a fire");
+        for (net.candyperfumeboy.novamterram.brewing.NTTeas.Herb herb : net.candyperfumeboy.novamterram.brewing.NTTeas.HERBS) {
+            add("tag.item.novamterram.tea_herbs." + herb.name(), "Tea Herbs: " + Character.toUpperCase(herb.name().charAt(0)) + herb.name().substring(1));
+        }
+        add("item.novamterram.lavender_tea.desc", "Calming. Gives regeneration.");
+        add("item.novamterram.heather_tea.desc", "Warm and bitter. Gives fire resistance.");
+        add("item.novamterram.goldenrod_tea.desc", "Bright and quick. Gives speed.");
+        add("item.novamterram.coneflower_tea.desc", "A hardy tonic. Gives resistance.");
+        add("item.novamterram.columbine_tea.desc", "Light as a petal. Gives jump boost.");
+        add("item.novamterram.frostbell_tea.desc", "Cold and clear. Lets you breathe underwater.");
+        add("item.novamterram.saffron_tea.desc", "Rich and golden. Gives luck.");
+        add("item.novamterram.sage_tea.desc", "Clears harmful effects and gives absorption.");
+        add("item.novamterram.myrtle_tea.desc", "Fragrant and fruity. Gives health boost.");
+        add("item.novamterram.hot_chocolate.desc", "Thick and sweet. Gives haste.");
+        add("item.novamterram.pineapple_juice.desc", "Sharp and fruity. Gives jump boost.");
+        add("item.novamterram.labrador_infusion.desc", "Resinous and strong. Gives night vision.");
+        add("item.novamterram.wintergreen_tea.desc", "Minty and bright. Gives haste.");
+        add("item.novamterram.rosemary_tea.desc", "Piney and savoury. Fills your hunger.");
+        add("item.novamterram.gentian_tea.desc", "Very bitter. Gives strength.");
+        add("item.novamterram.poppy_tea.desc", "Soft and sleepy. Gives slow falling.");
+        add("item.novamterram.thistle_tea.desc", "Clears harmful effects and gives a little regeneration.");
+        add("item.novamterram.spruce_tip_tea.desc", "Citrusy and green. Gives absorption.");
+        add("item.novamterram.marsh_tea.desc", "Earthy and mild. Gives dolphin's grace.");
+        add("item.novamterram.berry_tea.desc", "Tart and sweet. Gives regeneration.");
+        add("item.novamterram.meadow_blend.desc", "Lavender, goldenrod and coneflower. Regeneration, speed and resistance.");
+        add("item.novamterram.highland_blend.desc", "Heather, wintergreen and labrador. Fire resistance, night vision and haste.");
+        add("item.novamterram.myrtle_honey.desc", "Sweet and sticky. Gives absorption.");
+        add("message.novamterram.kettle.water", "Water %s/%s");
+        add("message.novamterram.kettle.ready", "%s cups of %s, ready to pour into glass bottles");
+        add("message.novamterram.kettle.no_recipe", "These ingredients do not make a tea");
+        add("message.novamterram.kettle.empty", "Add herbs, flowers or berries");
+        add("message.novamterram.kettle.no_water", "It needs water");
+        add("message.novamterram.kettle.no_heat", "It needs a fire underneath");
+        add("message.novamterram.kettle.brewing", "Brewing %s: %s%%");
+        add("message.novamterram.kettle.water_full", "The kettle is full");
+        add("message.novamterram.kettle.no_tea", "There is no tea ready");
+        add("message.novamterram.kettle.no_room", "The kettle cannot hold any more");
+
         addConfigText();
 
         // Tags (shown by EMI and JEI)
@@ -97,6 +150,20 @@ public class NTLanguageProvider extends LanguageProvider {
         add("tag.item.novamterram.goat_forage", "Goat Forage");
         add("tag.item.novamterram.llama_forage", "Llama Forage");
         add("tag.entity_type.novamterram.bear_prey", "Bear Prey");
+        add("tag.entity_type.novamterram.fish", "Fish");
+        add("tag.entity_type.novamterram.freshwater_fish", "Freshwater Fish");
+        add("tag.entity_type.novamterram.saltwater_fish", "Saltwater Fish");
+        add("tag.entity_type.novamterram.schooling_fish", "Schooling Fish");
+        add("tag.entity_type.novamterram.big_fish", "Big Fish");
+        add("tag.entity_type.novamterram.small_fish", "Small Fish");
+        add("tag.entity_type.novamterram.reef_fish", "Reef Fish");
+        add("tag.entity_type.novamterram.cold_water_fish", "Cold-water Fish");
+        add("tag.entity_type.novamterram.rainforest_fish", "Rainforest Fish");
+        add("tag.entity_type.novamterram.swamp_fish", "Swamp Fish");
+        add("tag.entity_type.novamterram.seal_prey", "Seal Prey");
+        add("tag.entity_type.novamterram.otter_prey", "Otter Prey");
+        add("tag.item.novamterram.fish_buckets", "Fish Buckets");
+        add("tag.item.novamterram.fish_spawn_eggs", "Fish Spawn Eggs");
 
         // Advancements
         NTAdvancements.TEXT.forEach((id, text) -> {
@@ -110,6 +177,10 @@ public class NTLanguageProvider extends LanguageProvider {
         }
         for (var gem : NTBlocks.GEMS) {
             add("trim_material." + NovamTerram.MOD_ID + "." + gem.name, toTitle(gem.name) + " Material");
+            // names for the per-gem item tags, so EMI does not log them as untranslated
+            add("tag.item.c.gems." + gem.name, toTitle(gem.name) + " Gems");
+            add("tag.item.c.ores." + gem.name, toTitle(gem.name) + " Ores");
+            add("tag.item.c.raw_materials." + gem.name, "Raw " + toTitle(gem.name));
         }
 
         // Ocelot
@@ -137,6 +208,15 @@ public class NTLanguageProvider extends LanguageProvider {
         add("message.novamterram.fox.trust_fail", "This fox seems wary of your presence...");
 
         // Hyena
+        add("message.novamterram.spectacled_bear.trust_success", "This bear trusts you completely.");
+        add("message.novamterram.spectacled_bear.trust_gained", "This bear is slowly warming to you...");
+        add("message.novamterram.spectacled_bear.trust_other", "This bear already trusts someone else.");
+        add("message.novamterram.spectacled_bear.saddled", "The bear lets you put a saddle on it.");
+        add("message.novamterram.spectacled_bear.needs_saddle", "This bear needs a saddle to be ridden.");
+        add("message.novamterram.spectacled_bear.saddle_untrusted", "This bear does not trust you enough to wear a saddle.");
+        add("message.novamterram.spectacled_bear.follow", "The bear will follow you.");
+        add("message.novamterram.spectacled_bear.stay", "The bear will stay here.");
+        add("message.novamterram.spectacled_bear.wander", "The bear is free to wander.");
         add("message.novamterram.hyena.trust_success", "This hyena trusts you completely.");
         add("message.novamterram.hyena.trust_fail", "This hyena seems wary of your presence...");
         add("message.novamterram.hyena.waiting", "Hyena is waiting.");

@@ -1,0 +1,16 @@
+{
+  "type": "novamterram:kettle_brewing",
+  "brew_time": 160,
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "novamterram:tea_herbs/cocoa"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:hot_chocolate"
+  }
+}

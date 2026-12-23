@@ -38,6 +38,7 @@ public class NovamTerram {
         NTBoatEntities.register(modEventBus);
         NTSignBlockEntities.register(modEventBus);
         NTParticles.register(modEventBus);
+        net.candyperfumeboy.novamterram.brewing.NTBrewing.register(modEventBus);
 
         // Worldgen & Biomes
         NTBiomes.register(modEventBus);

@@ -1,0 +1,15 @@
+{
+  "type": "novamterram:kettle_brewing",
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": {
+        "tag": "novamterram:forage_berries"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "novamterram:berry_tea"
+  }
+}

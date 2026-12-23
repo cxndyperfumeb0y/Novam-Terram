@@ -27,6 +27,12 @@ public class NTBlockTagProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        // --- TEA KETTLE: the kettle and the fireplace are picked up with a pickaxe; the kettle sits over any of these heat sources ---
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(NTBlocks.COPPER_KETTLE.get(), NTBlocks.FIREPLACE.get());
+        tag(net.candyperfumeboy.novamterram.brewing.NTBrewing.KETTLE_HEAT)
+                .add(NTBlocks.FIREPLACE.get(), net.minecraft.world.level.block.Blocks.CAMPFIRE, net.minecraft.world.level.block.Blocks.SOUL_CAMPFIRE,
+                        net.minecraft.world.level.block.Blocks.FURNACE, net.minecraft.world.level.block.Blocks.BLAST_FURNACE,
+                        net.minecraft.world.level.block.Blocks.SMOKER, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK);
         // --- PICKAXE MINEABLE ---
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(NTBlocks.LIGNITE_BLOCK.get(),

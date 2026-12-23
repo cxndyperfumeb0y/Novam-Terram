@@ -50,7 +50,8 @@ public final class NTSpecialPlacement {
     // -0.30 and -0.05 (andean_boost.json), so savanna country no longer gets dragged up; the part that still rises
     // (and every lower flank of the Andean Hills) becomes matorral. Lower MATORRAL_MIN_LIFT for wider matorral.
     private static final float MATORRAL_H_MIN = -0.30F;
-    private static final float MATORRAL_E_MAX = -0.12F;
+    // The terrain rises gradually from erosion 0.0 down to -0.30 (andean_boost.json), so the foothills reach this far
+    private static final float MATORRAL_E_MAX = -0.02F;
     private static final float MATORRAL_MIN_LIFT = 0.30F;
     // The Saffron Grove is a rare grove in the very middle of the Andean Hills, like the wooded plateaus of the badlands:
     // only the highest ground of the highlands, so it caps the range instead of climbing its flanks and cliffs.
@@ -146,8 +147,8 @@ public final class NTSpecialPlacement {
     private static final float KARST_W_MIN = 0.20F;
 
     // ---- Fjord Coast: the cold coast (terrain: fjord_boost.json). Checked first of the cold special biomes.
-    private static final float FJORD_T_MIN = -0.45F, FJORD_T_MAX = -0.16F;   // exactly vanilla's COLD ocean band (-0.45..-0.15); frozen ocean (colder) never gets a fjord
-    private static final float FJORD_C_MIN = -0.19F, FJORD_C_MAX = -0.04F;   // a slice of coast only: from the cold ocean edge to just inland of the beach
+    private static final float FJORD_T_MIN = -0.42F, FJORD_T_MAX = -0.27F;   // exactly vanilla's COLD ocean band (-0.45..-0.15); frozen ocean (colder) never gets a fjord
+    private static final float FJORD_C_MIN = -0.14F, FJORD_C_MAX = -0.08F;   // a slice of coast only: from the cold ocean edge to just inland of the beach
 
     // ---- Meltwater Basin: cold, flat, inland ground on one weirdness band, with no terrain change of its own ----
     private static final float MELT_T_MIN = -0.58F, MELT_T_MAX = -0.34F;

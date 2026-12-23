@@ -186,6 +186,14 @@ public final class TreeBuilder {
 
     /** Writes the leaves, working out how far each one is from a log. */
     void finish() {
+        finish(7);
+    }
+
+    /**
+     * As finish(), but any leaf further than {@code maxDistance} steps (through other leaves) from a log is thrown away, so no leaf
+     * can hang loose in the air: every leaf that is written is chained to the wood by at most that many leaves.
+     */
+    void finish(int maxDistance) {
         anchorToGround();
         Map<BlockPos, Integer> distance = new HashMap<>();
         Deque<BlockPos> queue = new ArrayDeque<>();
@@ -209,6 +217,7 @@ public final class TreeBuilder {
         }
         for (Map.Entry<BlockPos, BlockState> e : leaves.entrySet()) {
             int d = distance.getOrDefault(e.getKey(), 7);
+            if (d > maxDistance) continue;
             BlockState s = e.getValue();
             if (s.hasProperty(LeavesBlock.DISTANCE) && s.hasProperty(LeavesBlock.PERSISTENT)) {
                 s = s.setValue(LeavesBlock.DISTANCE, Math.min(d, 7)).setValue(LeavesBlock.PERSISTENT, d > 6);

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "novamterram:angelfish",
+    "novamterram:blue_tang",
+    "novamterram:clownfish",
+    "novamterram:grouper",
+    "novamterram:herring",
+    "novamterram:mackerel",
+    "novamterram:mahi_mahi",
+    "novamterram:sardine",
+    "novamterram:swordfish",
+    "novamterram:tuna"
+  ]
+}

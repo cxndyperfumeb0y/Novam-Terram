@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "novamterram:rainforest",
+  "features": "novamterram:rf_shrubs_placed",
+  "step": "local_modifications"
+}

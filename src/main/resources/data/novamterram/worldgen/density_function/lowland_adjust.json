@@ -228,7 +228,7 @@
           "argument1": "novamterram:vanilla_offset",
           "argument2": {
             "type": "minecraft:add",
-            "argument1": -0.46,
+            "argument1": -0.475,
             "argument2": {
               "type": "minecraft:mul",
               "argument1": {
@@ -239,7 +239,7 @@
               },
               "argument2": {
                 "type": "minecraft:constant",
-                "argument": 0.1
+                "argument": 0.13
               }
             }
           }

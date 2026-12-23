@@ -64,6 +64,14 @@ import java.util.EnumSet;
  * shores to bask, slide on their bellies over ice and snow, and keep clear of bears. Pups are born white.
  */
 public class SealEntity extends Animal {
+    /** The tag of the fish this animal hunts (otters override it with a smaller-fish tag). */
+    protected net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> preyTag() {
+        return SEAL_PREY;
+    }
+
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> SEAL_PREY = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ENTITY_TYPE, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("novamterram", "seal_prey"));
+
     private static final EntityDataAccessor<Integer> DATA_COAT = SynchedEntityData.defineId(SealEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_RESTING = SynchedEntityData.defineId(SealEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DATA_SLIDING = SynchedEntityData.defineId(SealEntity.class, EntityDataSerializers.BOOLEAN);
@@ -390,7 +398,7 @@ public class SealEntity extends Animal {
             }
             AbstractFish nearest = null;
             for (AbstractFish fish : seal.level().getEntitiesOfClass(AbstractFish.class, seal.getBoundingBox().inflate(12.0D, 6.0D, 12.0D),
-                    f -> f.isAlive() && f.isInWater() && (f instanceof Cod || f instanceof Salmon))) {
+                    f -> f.isAlive() && f.isInWater() && !f.fromBucket() && (f instanceof Cod || f instanceof Salmon || f.getType().is(seal.preyTag())))) {
                 if (nearest == null || fish.distanceToSqr(seal) < nearest.distanceToSqr(seal)) nearest = fish;
             }
             this.prey = nearest;

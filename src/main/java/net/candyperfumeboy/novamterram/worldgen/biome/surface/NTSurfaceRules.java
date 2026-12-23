@@ -788,11 +788,12 @@ public class NTSurfaceRules {
                         onShore(sequence(
                                 when(noise(Noises.PATCH, -0.1), MUD),
                                 when(noise(Noises.SWAMP,  0.25), CLAY))),
-                        when(noise(Noises.PATCH,      0.15, 0.5), MUD),
-                        when(noise(Noises.NETHERRACK, 0.40, 0.5), ROOTED_DIRT),
+                        // Leaf mould (podzol) under the trees, a few patches of bare red-brown earth, grass elsewhere
+                        when(noise(Noises.SURFACE,    0.15, 0.6), block(Blocks.PODZOL)),
+                        when(noise(Noises.NETHERRACK, 0.50, 0.5), ROOTED_DIRT),
                         GRASS)),
-                // "true" counts the surface layer, which is what makes this up to 3 blocks thick
-                when(SurfaceRules.stoneDepthCheck(0, true, 3, CaveSurface.FLOOR), TUFF));
+                // ordinary soil below (the old tuff layer showed up as grey rock in every river bank)
+                DIRT);
     }
 
     // ---- Royal Forest: bare soil and exposed roots on the forest floor ------------------------

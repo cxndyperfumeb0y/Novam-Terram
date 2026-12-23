@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "novamterram:rainforest",
+  "features": "novamterram:rf_giant_mahogany_placed",
+  "step": "vegetal_decoration"
+}
