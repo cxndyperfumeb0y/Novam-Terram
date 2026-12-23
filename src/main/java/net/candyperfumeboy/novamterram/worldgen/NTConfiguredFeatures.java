@@ -20,9 +20,6 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 public class NTConfiguredFeatures {
 
     // --- ORES ---
-    public static final ResourceKey<ConfiguredFeature<?, ?>> OVERWORLD_LIGNITE_ORE_KEY = registerKey("lignite_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> NETHER_LIGNITE_ORE_KEY    = registerKey("nether_lignite_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> END_LIGNITE_ORE_KEY       = registerKey("end_lignite_ore");
 
     // --- GEOLOGY: rock bodies and the gem ores inside them ---
     public static final ResourceKey<ConfiguredFeature<?, ?>> MARBLE_ROCK_KEY       = registerKey("marble_rock");
@@ -258,7 +255,6 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRANBERRY_PATCH             = registerKey("cranberry_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> YUCCA_PATCH                 = registerKey("yucca_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HUCKLEBERRY_PATCH           = registerKey("huckleberry_patch");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> LINGONBERRY_PATCH           = registerKey("lingonberry_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> COVE_WILDFLOWER_PATCH       = registerKey("cove_wildflower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROYAL_TREES_SELECTOR        = registerKey("royal_trees_selector");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PLAINS_TREES_SELECTOR       = registerKey("plains_trees_selector");

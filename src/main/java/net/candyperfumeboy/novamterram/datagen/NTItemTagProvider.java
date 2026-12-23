@@ -28,22 +28,6 @@ public class NTItemTagProvider extends ItemTagsProvider {
         // ==========================================
         // COPY FROM BLOCK TAGS
         // ==========================================
-        // Gems that can be used as armor trim material in a smithing table
-        this.tag(ItemTags.TRIM_MATERIALS).add(NTItems.LIGNITE_COAL.get());
-        // Cut gems can pay for a beacon, like emeralds and diamonds
-        var beaconPayment = this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.withDefaultNamespace("beacon_payment_items")));
-        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
-            this.tag(ItemTags.TRIM_MATERIALS).add(gem.cut.get());
-            beaconPayment.add(gem.cut.get());
-            this.tag(Tags.Items.GEMS).add(gem.cut.get());
-            this.tag(Tags.Items.RAW_MATERIALS).add(gem.raw.get());
-            // per-gem tags (c:gems/opal, c:raw_materials/opal, c:ores/opal) for recipes and other mods
-            this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "gems/" + gem.name))).add(gem.cut.get());
-            this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + gem.name))).add(gem.raw.get());
-            var oreItems = this.tag(ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "ores/" + gem.name)));
-            gem.ores.values().forEach(ore -> oreItems.add(ore.get().asItem()));
-        }
-
         copy(BlockTags.STAIRS, ItemTags.STAIRS);
         copy(BlockTags.SLABS, ItemTags.SLABS);
         copy(BlockTags.FENCES, ItemTags.FENCES);
@@ -87,13 +71,6 @@ public class NTItemTagProvider extends ItemTagsProvider {
             fishEggs.add(fish.egg.get());
             this.tag(Tags.Items.BUCKETS_ENTITY_WATER).add(fish.bucket.get());
         }
-        for (var old : java.util.List.of(NTItems.PIKE_BUCKET, NTItems.PERCH_BUCKET, NTItems.ARAPAIMA_BUCKET, NTItems.SARDINE_BUCKET, NTItems.CLOWNFISH_BUCKET)) {
-            fishBuckets.add(old.get());
-            this.tag(Tags.Items.BUCKETS_ENTITY_WATER).add(old.get());
-        }
-        for (var old : java.util.List.of(NTItems.PIKE_SPAWN_EGG, NTItems.PERCH_SPAWN_EGG, NTItems.ARAPAIMA_SPAWN_EGG, NTItems.SARDINE_SPAWN_EGG, NTItems.CLOWNFISH_SPAWN_EGG)) {
-            fishEggs.add(old.get());
-        }
         this.tag(Tags.Items.FOODS).add(NTItems.OLIVE.get());
 
         // ---- Tea herbs: the plants each kettle tea takes (tags novamterram:tea_herbs/NAME) ----
@@ -110,11 +87,11 @@ public class NTItemTagProvider extends ItemTagsProvider {
                         net.minecraft.world.item.Items.SWEET_BERRIES, net.minecraft.world.item.Items.GLOW_BERRIES);
         this.tag(net.candyperfumeboy.novamterram.item.NTItemTags.GOAT_FORAGE)
                 .add(NTBlocks.ALPINE_GENTIAN.get().asItem(), NTBlocks.YARETA.get().asItem(), NTBlocks.FROSTBELL.get().asItem(),
-                        NTBlocks.GLACIER_LILY.get().asItem(), NTBlocks.COLTSFOOT.get().asItem(), NTBlocks.THISTLE.get().asItem(),
+                        NTBlocks.GLACIER_LILY.get().asItem(), NTBlocks.THISTLE.get().asItem(),
                         NTBlocks.WILD_COLUMBINE.get().asItem(), NTBlocks.BRACKEN.get().asItem(), NTBlocks.SAGEBRUSH.get().asItem());
         this.tag(net.candyperfumeboy.novamterram.item.NTItemTags.LLAMA_FORAGE)
                 .add(NTBlocks.PUYA.get().asItem(), NTBlocks.YARETA.get().asItem(), NTBlocks.BLUESTEM.get().asItem(),
-                        NTBlocks.DRY_GRASS.get().asItem(), NTBlocks.ELEPHANT_GRASS.get().asItem(), NTBlocks.PAMPAS_GRASS.get().asItem(),
+                        NTBlocks.DRY_GRASS.get().asItem(), NTBlocks.PAMPAS_GRASS.get().asItem(),
                         NTBlocks.ALPINE_GENTIAN.get().asItem(), NTBlocks.THISTLE.get().asItem());
         this.tag(Tags.Items.SEEDS).add(NTItems.OLIVE.get());
         this.tag(Tags.Items.DYES_GREEN).add(NTItems.OLIVE.get()); // Olives make green dye!
@@ -125,11 +102,6 @@ public class NTItemTagProvider extends ItemTagsProvider {
         this.tag(Tags.Items.DYES_PURPLE).add(NTBlocks.IRIS.get().asItem());
         this.tag(Tags.Items.DYES_PINK).add(NTBlocks.BLEEDING_HEART.get().asItem());
         this.tag(Tags.Items.DYES_LIGHT_GRAY).add(NTBlocks.SILVER_SAGE.get().asItem());
-        // ==========================================
-        // MINERALS & GEMS
-        // ==========================================
-        this.tag(ItemTags.COALS).add(NTItems.LIGNITE_COAL.get());
-
         // ==========================================
         // THE WOOD LOOP
         // ==========================================
@@ -172,7 +144,6 @@ public class NTItemTagProvider extends ItemTagsProvider {
         this.tag(Tags.Items.DYES_LIGHT_BLUE).add(
                 NTBlocks.HEATHER.get().asItem(),
                 NTBlocks.BLUEBELL.get().asItem(),
-                NTBlocks.PURPLE_BLUEBELL.get().asItem(),
 
                 NTBlocks.HEATHER_PETALS.get().asItem()
         );

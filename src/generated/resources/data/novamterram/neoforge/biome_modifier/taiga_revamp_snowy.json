@@ -2,7 +2,6 @@
   "type": "neoforge:add_features",
   "biomes": "minecraft:snowy_taiga",
   "features": [
-    "novamterram:taiga_revamp_snowy_frost_spruce",
     "novamterram:taiga_revamp_snowy_laden_spruce",
     "novamterram:taiga_revamp_snowy_windswept_spruce",
     "novamterram:taiga_revamp_snowy_black_spruce"

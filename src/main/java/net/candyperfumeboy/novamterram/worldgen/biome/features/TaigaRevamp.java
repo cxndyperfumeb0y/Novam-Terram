@@ -42,7 +42,6 @@ public final class TaigaRevamp {
 
     // trees, one set per biome
     private static final ResourceKey<PlacedFeature> TAIGA_FIR = key("taiga_fir");
-    private static final ResourceKey<PlacedFeature> TAIGA_FROST = key("taiga_frost_spruce");
     private static final ResourceKey<PlacedFeature> TAIGA_SPIRE = key("taiga_spire_spruce");
     private static final ResourceKey<PlacedFeature> TAIGA_WIND = key("taiga_windswept_spruce");
     private static final ResourceKey<PlacedFeature> SNOWY_LADEN = key("snowy_laden_spruce");
@@ -56,7 +55,6 @@ public final class TaigaRevamp {
     private static final ResourceKey<PlacedFeature> ERRATIC = key("mossy_erratic");
     private static final ResourceKey<PlacedFeature> GIANT_STUMP = key("giant_stump");
     private static final ResourceKey<PlacedFeature> SNOW_PATCHES = key("snow_patches");
-    private static final ResourceKey<PlacedFeature> SNOWY_FROST = key("snowy_frost_spruce");
     private static final ResourceKey<PlacedFeature> TAIGA_BLACK = key("taiga_black_spruce");
     private static final ResourceKey<PlacedFeature> SNOWY_BLACK = key("snowy_black_spruce");
     // understory shared by all four, in this order
@@ -98,14 +96,12 @@ public final class TaigaRevamp {
         NTPlacedFeatures.gate("trees");
         // New shapes among the vanilla trees, never replacing them
         tree(context, configured.getOrThrow(NTConfiguredFeatures.FRASER_FIR_KEY), TAIGA_FIR, RarityFilter.onAverageOnceEvery(3));
-        tree(context, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY), TAIGA_FROST, RarityFilter.onAverageOnceEvery(4));
         tree(context, configured.getOrThrow(NTConfiguredFeatures.SPIRE_SPRUCE_KEY), TAIGA_SPIRE, RarityFilter.onAverageOnceEvery(5));
         tree(context, configured.getOrThrow(NTConfiguredFeatures.WINDSWEPT_SPRUCE_KEY), TAIGA_WIND, RarityFilter.onAverageOnceEvery(6));
         tree(context, configured.getOrThrow(NTConfiguredFeatures.SNOWY_SPRUCE_KEY), SNOWY_LADEN, RarityFilter.onAverageOnceEvery(2));
         tree(context, configured.getOrThrow(NTConfiguredFeatures.WINDSWEPT_SPRUCE_KEY), SNOWY_WIND, RarityFilter.onAverageOnceEvery(8));
         tree(context, configured.getOrThrow(NTConfiguredFeatures.SPIRE_SPRUCE_KEY), PINE_SPIRE, RarityFilter.onAverageOnceEvery(4));
         tree(context, configured.getOrThrow(NTConfiguredFeatures.SPIRE_SPRUCE_KEY), SPRUCE_SPIRE, RarityFilter.onAverageOnceEvery(4));
-        tree(context, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY), SNOWY_FROST, RarityFilter.onAverageOnceEvery(2));
         // black spruce: variety in the plain and the snowy taiga only (not the old-growth taigas)
         tree(context, configured.getOrThrow(NTConfiguredFeatures.BLACK_SPRUCE_KEY), TAIGA_BLACK, RarityFilter.onAverageOnceEvery(3));
         tree(context, configured.getOrThrow(NTConfiguredFeatures.BLACK_SPRUCE_KEY), SNOWY_BLACK, RarityFilter.onAverageOnceEvery(3));
@@ -154,8 +150,8 @@ public final class TaigaRevamp {
     public static void modifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
         HolderSet<Biome> all = HolderSet.direct(biomes.getOrThrow(Biomes.TAIGA), biomes.getOrThrow(Biomes.SNOWY_TAIGA),
                 biomes.getOrThrow(Biomes.OLD_GROWTH_PINE_TAIGA), biomes.getOrThrow(Biomes.OLD_GROWTH_SPRUCE_TAIGA));
-        add(context, biomes, features, ADD_TAIGA, Biomes.TAIGA, TAIGA_FIR, TAIGA_FROST, TAIGA_SPIRE, TAIGA_WIND, TAIGA_BLACK);
-        add(context, biomes, features, ADD_SNOWY, Biomes.SNOWY_TAIGA, SNOWY_FROST, SNOWY_LADEN, SNOWY_WIND, SNOWY_BLACK);
+        add(context, biomes, features, ADD_TAIGA, Biomes.TAIGA, TAIGA_FIR, TAIGA_SPIRE, TAIGA_WIND, TAIGA_BLACK);
+        add(context, biomes, features, ADD_SNOWY, Biomes.SNOWY_TAIGA, SNOWY_LADEN, SNOWY_WIND, SNOWY_BLACK);
         add(context, biomes, features, ADD_PINE, Biomes.OLD_GROWTH_PINE_TAIGA, PINE_SPIRE);
         add(context, biomes, features, ADD_SPRUCE, Biomes.OLD_GROWTH_SPRUCE_TAIGA, SPRUCE_SPIRE);
 

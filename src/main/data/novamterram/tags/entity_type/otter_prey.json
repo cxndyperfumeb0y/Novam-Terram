@@ -1,18 +1,1 @@
-{
-  "replace": false,
-  "values": [
-    "minecraft:cod",
-    "minecraft:salmon",
-    "novamterram:perch",
-    "novamterram:sardine",
-    "novamterram:trout",
-    "novamterram:steelhead",
-    "novamterram:arctic_char",
-    "novamterram:koi",
-    "novamterram:piranha",
-    "novamterram:neon_tetra",
-    "novamterram:tilapia",
-    "novamterram:pupfish",
-    "novamterram:herring"
-  ]
-}
+{"replace": false, "values": []}

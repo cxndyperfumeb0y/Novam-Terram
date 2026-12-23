@@ -19,7 +19,7 @@ import java.util.List;
 public final class NTFishModels {
     private NTFishModels() {}
 
-    public static final List<String> NAMES = List.of("trout", "steelhead", "arctic_char", "bass", "catfish", "gar", "carp", "koi", "snakehead", "piranha", "neon_tetra", "tilapia", "pupfish", "sturgeon", "tuna", "mackerel", "herring", "grouper", "blue_tang", "angelfish", "mahi_mahi", "swordfish", "pike", "perch", "arapaima", "sardine", "clownfish");
+    public static final List<String> NAMES = List.of("trout", "steelhead", "arctic_char", "bass", "catfish", "gar", "carp", "koi", "piranha", "tilapia", "pupfish", "tuna", "mackerel", "herring", "grouper", "blue_tang");
 
     public static ModelLayerLocation layer(String name) {
         return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "fish_" + name), "main");

@@ -43,14 +43,8 @@ public class NTEntityEvents {
             event.put(NTEntities.SUN_BEAR.get(), net.candyperfumeboy.novamterram.entities.custom.bears.SunBearEntity.createAttributes().build());
             event.put(NTEntities.BROWN_BEAR.get(), BrownBearEntity.createAttributes().build());
             event.put(NTEntities.SEAL.get(), SealEntity.createAttributes().build());
-            event.put(NTEntities.OTTER.get(), net.candyperfumeboy.novamterram.entities.custom.otter.OtterEntity.createOtterAttributes().build());
             event.put(NTEntities.RIVER_DOLPHIN.get(), net.minecraft.world.entity.animal.Dolphin.createAttributes().build());
             event.put(NTEntities.DOLPHIN_CALF.get(), net.minecraft.world.entity.animal.Dolphin.createAttributes().build());
-            event.put(NTEntities.PIKE.get(), net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity.createAttributes(8.0D).build());
-            event.put(NTEntities.PERCH.get(), net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity.createAttributes(3.0D).build());
-            event.put(NTEntities.ARAPAIMA.get(), net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity.createAttributes(16.0D).build());
-            event.put(NTEntities.SARDINE.get(), net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity.createAttributes(2.0D).build());
-            event.put(NTEntities.CLOWNFISH.get(), net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity.createAttributes(3.0D).build());
             for (net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.Species fish : net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.ALL) {
                 event.put(fish.type.get(), net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity.createAttributes(fish.health).build());
             }
@@ -126,22 +120,6 @@ public class NTEntityEvents {
                         return false;
                     },
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
-
-            // Otters live on banks, with water close by
-            event.register(NTEntities.OTTER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    (entityType, level, spawnType, pos, random) -> {
-                        if (!Config.ENABLE_OTTER.get()) return false;
-                        BlockState ground = level.getBlockState(pos.below());
-                        boolean bank = ground.is(BlockTags.ANIMALS_SPAWNABLE_ON) || ground.is(BlockTags.SAND) || ground.is(Blocks.MUD)
-                                || ground.is(Blocks.CLAY) || ground.is(Blocks.GRAVEL) || ground.is(Blocks.PODZOL) || ground.is(Blocks.ROOTED_DIRT);
-                        if (!bank) return false;
-                        for (BlockPos near : BlockPos.betweenClosed(pos.offset(-6, -2, -6), pos.offset(6, 0, 6))) {
-                            if (level.getFluidState(near).is(net.minecraft.tags.FluidTags.WATER)) return true;
-                        }
-                        return false;
-                    },
-                    RegisterSpawnPlacementsEvent.Operation.REPLACE);
-
             // Pink river dolphins: deep fresh water in the jungles and rainforests (three blocks of water, any height)
             event.register(NTEntities.RIVER_DOLPHIN.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
                     (entityType, level, spawnType, pos, random) -> Config.ENABLE_RIVER_DOLPHIN.get()
@@ -154,18 +132,6 @@ public class NTEntityEvents {
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
             // Fish: freshwater ones live in rivers and in ponds and lakes at any height, sea ones only in the ocean
-            fishSpawn(event, NTEntities.PERCH.get(), (level, pos) -> freshwater(level, pos));
-            fishSpawn(event, NTEntities.PIKE.get(), (level, pos) -> freshwater(level, pos)
-                    && level.getBiome(pos).value().getBaseTemperature() < 0.95F);
-            fishSpawn(event, NTEntities.ARAPAIMA.get(), (level, pos) -> freshwater(level, pos)
-                    && (level.getBiome(pos).is(net.minecraft.tags.BiomeTags.IS_JUNGLE)
-                    || level.getBiome(pos).is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.RAINFOREST)
-                    || level.getBiome(pos).is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.KARST_JUNGLE)));
-            fishSpawn(event, NTEntities.SARDINE.get(), (level, pos) -> level.getBiome(pos).is(net.minecraft.tags.BiomeTags.IS_OCEAN)
-                    && !level.getBiome(pos).is(net.minecraft.world.level.biome.Biomes.WARM_OCEAN));
-            fishSpawn(event, NTEntities.CLOWNFISH.get(), (level, pos) -> level.getBiome(pos).is(net.minecraft.world.level.biome.Biomes.WARM_OCEAN)
-                    || level.getBiome(pos).is(net.minecraft.world.level.biome.Biomes.LUKEWARM_OCEAN)
-                    || level.getBiome(pos).is(net.minecraft.world.level.biome.Biomes.DEEP_LUKEWARM_OCEAN));
             // the table of extra fish: where each lives is set by its biome spawns (NTFish), here only the water is checked
             for (net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.Species fish : net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.ALL) {
                 fishSpawn(event, fish.type.get(), (level, pos) -> true);

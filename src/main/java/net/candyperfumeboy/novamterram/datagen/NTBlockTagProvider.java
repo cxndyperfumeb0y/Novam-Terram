@@ -3,7 +3,6 @@ package net.candyperfumeboy.novamterram.datagen;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.block.NTFlora;
-import net.candyperfumeboy.novamterram.block.NTGem;
 import net.candyperfumeboy.novamterram.block.NTRockSet;
 import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.minecraft.core.HolderLookup;
@@ -35,10 +34,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                         net.minecraft.world.level.block.Blocks.SMOKER, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK);
         // --- PICKAXE MINEABLE ---
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(NTBlocks.LIGNITE_BLOCK.get(),
-                        NTBlocks.DEEPSLATE_LIGNITE_ORE.get(), NTBlocks.LIGNITE_ORE.get(),
-                        NTBlocks.LIGNITE_END_ORE.get(), NTBlocks.LIGNITE_NETHER_ORE.get(),
-                        NTBlocks.CUT_OLIVINE_SANDSTONE.get(), NTBlocks.OLIVINE_SANDSTONE.get(),
+                .add(NTBlocks.CUT_OLIVINE_SANDSTONE.get(), NTBlocks.OLIVINE_SANDSTONE.get(),
                         NTBlocks.CHISELED_OLIVINE_SANDSTONE.get(), NTBlocks.OLIVINE_SANDSTONE_STAIRS.get(),
                         NTBlocks.OLIVINE_SANDSTONE_SLAB.get(), NTBlocks.OLIVINE_SANDSTONE_WALL.get(),
                         NTBlocks.SMOOTH_OLIVINE_SANDSTONE.get(), NTBlocks.SMOOTH_OLIVINE_SANDSTONE_STAIRS.get(),
@@ -71,11 +67,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                         NTBlocks.BANANA_LEAVES.get(), NTBlocks.BANANA_HANGING.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.BANANA_STEM.get());
 
-        // --- TOOL LEVELS ---
-        tag(BlockTags.NEEDS_IRON_TOOL).add(NTBlocks.DEEPSLATE_LIGNITE_ORE.get(), NTBlocks.LIGNITE_END_ORE.get(),
-                NTBlocks.LIGNITE_NETHER_ORE.get());
-
-        // --- ROCKS AND GEM ORES IN ROCK ---
+        // --- ROCKS ---
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).add(rock.mossyCobble.get(), rock.mossyStairs.get(), rock.mossySlab.get(), rock.mossyWall.get(),
                     rock.pillar.get(), rock.tiles.get(), rock.tileStairs.get(), rock.tileSlab.get());
@@ -103,23 +95,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
             // Other mods that look for "stone" by the shared tag treat these rocks as stone too
             tag(Tags.Blocks.STONES).add(rock.rock.get());
         }
-        // --- GEM ORES: every ore of every gem (see NTGem) ---
-        for (NTGem gem : NTBlocks.GEMS) {
-            gem.ores.forEach((host, ore) -> {
-                tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ore.get());
-                tag(gem.diamondTier ? BlockTags.NEEDS_DIAMOND_TOOL : BlockTags.NEEDS_IRON_TOOL).add(ore.get());
-                tag(Tags.Blocks.ORES).add(ore.get());
-                tag(host.equals("deepslate") ? Tags.Blocks.ORES_IN_GROUND_DEEPSLATE : Tags.Blocks.ORES_IN_GROUND_STONE).add(ore.get());
-            });
-        }
-
-        // --- COMMON TAGS (so other mods, recipes and tools recognise our ores, storage blocks and stones) ---
-        tag(Tags.Blocks.ORES).add(NTBlocks.LIGNITE_ORE.get(), NTBlocks.DEEPSLATE_LIGNITE_ORE.get());
-        tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(NTBlocks.LIGNITE_ORE.get());
-        tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(NTBlocks.DEEPSLATE_LIGNITE_ORE.get());
-        tag(Tags.Blocks.ORES).add(NTBlocks.LIGNITE_NETHER_ORE.get(), NTBlocks.LIGNITE_END_ORE.get());
-        tag(Tags.Blocks.ORES_IN_GROUND_NETHERRACK).add(NTBlocks.LIGNITE_NETHER_ORE.get());
-        tag(Tags.Blocks.STORAGE_BLOCKS).add(NTBlocks.LIGNITE_BLOCK.get());
+        // --- COMMON TAGS (so other mods, recipes and tools recognise our stones) ---
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
             tag(Tags.Blocks.STONES).add(rock.rock.get());
             tag(Tags.Blocks.COBBLESTONES).add(rock.cobble.get(), rock.mossyCobble.get());
@@ -154,7 +130,6 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.FLOWERS).add(NTBlocks.PAULOWNIA_LEAVES.get(), NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(),
                 NTBlocks.WISTERIA_LEAVES.get(), NTBlocks.JACARANDA_LEAVES.get(), NTBlocks.RHODODENDRON_LEAVES.get(),
                 NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.RED_MYRTLE_LEAVES.get(), NTBlocks.PURPLE_MYRTLE_LEAVES.get());
-        NTBlocks.BIRD_FEEDERS.values().forEach(feeder -> tag(BlockTags.MINEABLE_WITH_AXE).add(feeder.get()));
         tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.WHITE_PUMPKIN.get(), NTBlocks.STRIPED_SQUASH.get(),
                 NTBlocks.CARVED_WHITE_PUMPKIN.get(), NTBlocks.WHITE_JACK_O_LANTERN.get(), NTBlocks.CARVED_STRIPED_SQUASH.get(), NTBlocks.STRIPED_JACK_O_LANTERN.get());
         tag(BlockTags.LEAVES).add(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get(), NTBlocks.YELLOW_AUTUMNAL_LEAVES.get(), NTBlocks.GOLDEN_ASPEN_LEAVES.get(), NTBlocks.FROSTED_SPRUCE_LEAVES.get(), NTBlocks.FRASER_FIR_LEAVES.get(), NTBlocks.RHODODENDRON_LEAVES.get(), NTBlocks.PAULOWNIA_LEAVES.get(), NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), NTBlocks.WISTERIA_LEAVES.get(), NTBlocks.JACARANDA_LEAVES.get(), NTBlocks.WHITE_MYRTLE_LEAVES.get(), NTBlocks.RED_MYRTLE_LEAVES.get(), NTBlocks.PURPLE_MYRTLE_LEAVES.get(), NTBlocks.OLIVE_LEAVES.get(), NTBlocks.BANANA_LEAVES.get());
@@ -172,12 +147,6 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         // goats climb on stone: every rock of ours is a goat's footing too
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
             tag(vanillaBlockTag("goats_spawnable_on")).add(rock.rock.get());
-        }
-
-        // --- per-gem ore tags (c:ores/opal and so on), for recipes and other mods ---
-        for (NTGem gem : NTBlocks.GEMS) {
-            var oreTag = tag(BlockTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "ores/" + gem.name)));
-            gem.ores.values().forEach(ore -> oreTag.add(ore.get()));
         }
 
         for (var pot : NTBlocks.POTTED_SAPLINGS) {

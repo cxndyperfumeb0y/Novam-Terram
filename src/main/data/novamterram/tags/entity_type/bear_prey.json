@@ -5,9 +5,6 @@
     "minecraft:cod",
     "minecraft:tropical_fish",
     "minecraft:pufferfish",
-    "novamterram:pike",
-    "novamterram:perch",
-    "novamterram:arapaima",
     "novamterram:trout",
     "novamterram:steelhead",
     "novamterram:arctic_char",
@@ -16,9 +13,7 @@
     "novamterram:gar",
     "novamterram:carp",
     "novamterram:koi",
-    "novamterram:snakehead",
     "novamterram:piranha",
-    "novamterram:tilapia",
-    "novamterram:sturgeon"
+    "novamterram:tilapia"
   ]
 }

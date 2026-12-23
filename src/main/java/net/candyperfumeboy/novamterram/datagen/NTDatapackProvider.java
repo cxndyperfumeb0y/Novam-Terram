@@ -4,7 +4,6 @@ import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.worldgen.NTBiomeModifiers;
 import net.candyperfumeboy.novamterram.worldgen.NTConfiguredFeatures;
 import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
-import net.candyperfumeboy.novamterram.worldgen.NTTrimMaterials;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomeFactory;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
@@ -19,7 +18,6 @@ import java.util.concurrent.CompletableFuture;
 public class NTDatapackProvider extends DatapackBuiltinEntriesProvider {
     public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
 
-            .add(Registries.TRIM_MATERIAL, NTTrimMaterials::bootstrap)
             .add(Registries.CONFIGURED_FEATURE, NTConfiguredFeatures::bootstrap)
             .add(Registries.PLACED_FEATURE, NTPlacedFeatures::bootstrap)
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, NTBiomeModifiers::bootstrap)

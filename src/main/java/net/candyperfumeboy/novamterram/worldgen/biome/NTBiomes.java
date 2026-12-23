@@ -62,8 +62,6 @@ public class NTBiomes {
         public static final ResourceKey<Biome> MONSOON_FOREST = registerKey("monsoon_forest");
         public static final ResourceKey<Biome> MORAINE_HILLS = registerKey("moraine_hills");
         public static final ResourceKey<Biome> PIEDMONT = registerKey("piedmont");
-        public static final ResourceKey<Biome> COASTAL_DUNES = registerKey("coastal_dunes");
-        public static final ResourceKey<Biome> TIDAL_FLATS = registerKey("tidal_flats");
         public static final ResourceKey<Biome> WILLOW_BOTTOMLAND = registerKey("willow_bottomland");
         public static final ResourceKey<Biome> ALDER_CARR = registerKey("alder_carr");
 

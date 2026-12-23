@@ -221,8 +221,6 @@ final class NTPlacedPlants {
                 onSurface(RarityFilter.onAverageOnceEvery(3)));
         register(context, ADIRONDACK_BUNCHBERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BUNCHBERRY_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(2)));
-        register(context, ADIRONDACK_LINGONBERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.LINGONBERRY_PATCH),
-                onGround(RarityFilter.onAverageOnceEvery(3)));
         register(context, APPALACHIAN_COVE_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.COVE_WILDFLOWER_PATCH),
                 withHeight(onGround(RarityFilter.onAverageOnceEvery(2)), NTPlacementFilter.below(APPALACHIAN_FIR_LINE + 10)));
         register(context, ADIRONDACK_BERRY_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBERRY_PATCH),

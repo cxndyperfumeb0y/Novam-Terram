@@ -3,8 +3,6 @@
   "biomes": [
     "minecraft:cold_ocean",
     "minecraft:deep_cold_ocean",
-    "minecraft:ocean",
-    "minecraft:deep_ocean",
     "novamterram:fjord_coast"
   ],
   "spawners": {

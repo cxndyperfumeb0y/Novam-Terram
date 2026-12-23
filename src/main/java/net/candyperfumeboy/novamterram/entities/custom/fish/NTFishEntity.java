@@ -31,11 +31,7 @@ public class NTFishEntity extends AbstractSchoolingFish {
         EntityType<?> t = this.getType();
         NTFish.Species species = NTFish.of(t);
         if (species != null) return species.school;
-        if (t == NTEntities.SARDINE.get()) return 14;
-        if (t == NTEntities.PERCH.get()) return 8;
-        if (t == NTEntities.CLOWNFISH.get()) return 4;
-        if (t == NTEntities.PIKE.get()) return 2;
-        return 1;   // arapaima live alone
+        return 1;
     }
 
     @Override
@@ -43,11 +39,7 @@ public class NTFishEntity extends AbstractSchoolingFish {
         EntityType<?> t = this.getType();
         NTFish.Species species = NTFish.of(t);
         if (species != null) return new ItemStack(species.bucket.get());
-        if (t == NTEntities.SARDINE.get()) return new ItemStack(NTItems.SARDINE_BUCKET.get());
-        if (t == NTEntities.PERCH.get()) return new ItemStack(NTItems.PERCH_BUCKET.get());
-        if (t == NTEntities.CLOWNFISH.get()) return new ItemStack(NTItems.CLOWNFISH_BUCKET.get());
-        if (t == NTEntities.PIKE.get()) return new ItemStack(NTItems.PIKE_BUCKET.get());
-        return new ItemStack(NTItems.ARAPAIMA_BUCKET.get());
+        return new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET);
     }
 
     @Override

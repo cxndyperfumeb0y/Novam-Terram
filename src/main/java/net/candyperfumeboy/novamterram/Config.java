@@ -82,8 +82,6 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_MONSOON_FOREST = toggle("biomes.enable_monsoon_forest", "Should the Monsoon Forest (a hot, very wet forest where vanilla would only place desert) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_MORAINE_HILLS = toggle("biomes.enable_moraine_hills", "Should the Moraine Hills (the glacial foothills below the Adirondack Highlands) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_PIEDMONT = toggle("biomes.enable_piedmont", "Should the Piedmont (the hardwood foothills below the Appalachian Highlands) generate?", true);
-    public static final ModConfigSpec.BooleanValue ENABLE_COASTAL_DUNES = toggle("biomes.enable_coastal_dunes", "Should the Coastal Dunes (the warm-climate beach) generate?", true);
-    public static final ModConfigSpec.BooleanValue ENABLE_TIDAL_FLATS = toggle("biomes.enable_tidal_flats", "Should the Tidal Flats (the temperate-climate muddy shore) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_WILLOW_BOTTOMLAND = toggle("biomes.enable_willow_bottomland", "Should the Willow Bottomland (a floodplain ribbon along temperate rivers) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_ALDER_CARR = toggle("biomes.enable_alder_carr", "Should the Alder Carr (a wet woodland ribbon along cold rivers) generate?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_RIVERINE_OASIS = toggle("biomes.enable_riverine_oasis", "Should the narrow Riverine Oasis (a green ribbon of groves, reeds and oleander along desert rivers) generate?", true);
@@ -153,7 +151,6 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_SUN_BEAR = toggle("mobs.enable_sun_bear", "Should sun bears spawn naturally in the jungles?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_BROWN_BEAR = toggle("mobs.enable_brown_bear", "Should brown bears spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_DOLPHIN_BEHAVIOURS = toggle("mobs.enable_dolphin_behaviours", "Should dolphins form pods that leap together, rescue drowning swimmers, hunt wild fish and sometimes bring gifts?", true);
-    public static final ModConfigSpec.BooleanValue ENABLE_OTTER = toggle("mobs.enable_otter", "Should otters spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_RIVER_DOLPHIN = toggle("mobs.enable_river_dolphin", "Should the rare pink river dolphin spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_NEW_FISH = toggle("mobs.enable_new_fish", "Should the mod's fish (pike, perch, arapaima, sardine, clownfish and the 22 regional freshwater and sea fish) spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_SEAL = toggle("mobs.enable_seal", "Should seals spawn naturally?", true);
@@ -194,26 +191,9 @@ public class Config {
         return value == null || value.get();
     }
 
-    // --- ORES: each gem's ores, and lignite. ---
-    public static final java.util.List<String> GEM_NAMES = java.util.List.of("opal", "iolite", "kyanite", "jadeite", "rhodochrosite",
-            "peridot", "garnet", "tourmaline", "moonstone", "turquoise", "fluorite");
-    private static final java.util.Map<String, ModConfigSpec.BooleanValue> GEMS = new java.util.LinkedHashMap<>();
-    static {
-        for (String gem : GEM_NAMES) {
-            GEMS.put(gem, toggle("ores.enable_" + gem, "Should " + gem + " ore generate in the world?", true));
-        }
-    }
-    public static final ModConfigSpec.BooleanValue ENABLE_LIGNITE = toggle("ores.enable_lignite", "Should lignite ore generate (in the Overworld, the Nether and the End)?", true);
-
-    /** True if the named gem's ores may generate. */
-    public static boolean gemEnabled(String name) {
-        ModConfigSpec.BooleanValue value = GEMS.get(name);
-        return value == null || value.get();
-    }
-
     /**
      * True if the named group of features is switched on. A group can be several names joined with "+", such as
-     * "landforms+rock_marble" or "ores+gem_opal": every one of them must be on. Used by the NTPlacementFilter (config mode).
+     * "landforms+rock_marble" or "landforms+rock_marble": every one of them must be on. Used by the NTPlacementFilter (config mode).
      */
     public static boolean featureEnabled(String group) {
         if (group.indexOf('+') >= 0) {
@@ -223,8 +203,6 @@ public class Config {
             return true;
         }
         if (group.startsWith("rock_")) return rockEnabled(group.substring(5));
-        if (group.startsWith("gem_")) return gemEnabled(group.substring(4));
-        if (group.equals("lignite")) return ENABLE_LIGNITE.get();
         return switch (group) {
             case "trees" -> ENABLE_CUSTOM_TREES.get();
             case "plants" -> ENABLE_CUSTOM_PLANTS.get();

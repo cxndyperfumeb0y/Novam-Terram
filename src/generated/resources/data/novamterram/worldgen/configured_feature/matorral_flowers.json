@@ -10,18 +10,6 @@
             "entries": [
               {
                 "data": {
-                  "Name": "novamterram:golden_broom"
-                },
-                "weight": 6
-              },
-              {
-                "data": {
-                  "Name": "novamterram:wild_lavender"
-                },
-                "weight": 8
-              },
-              {
-                "data": {
                   "Name": "novamterram:rosemary"
                 },
                 "weight": 6

@@ -6,7 +6,6 @@
   "refmap": "novamterram.refmap.json",
   "mixins": [
     "OcelotMixin",
-    "CatMixin",
     "PlayerShoulderMixin",
     "ParrotImitateMixin",
     "FoxMixin",

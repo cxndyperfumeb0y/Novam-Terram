@@ -10,21 +10,9 @@
             "entries": [
               {
                 "data": {
-                  "Name": "novamterram:twinflower"
-                },
-                "weight": 4
-              },
-              {
-                "data": {
                   "Name": "novamterram:wintergreen"
                 },
                 "weight": 5
-              },
-              {
-                "data": {
-                  "Name": "novamterram:lingonberry"
-                },
-                "weight": 2
               },
               {
                 "data": {

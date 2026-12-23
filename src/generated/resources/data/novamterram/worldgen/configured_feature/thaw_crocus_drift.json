@@ -10,15 +10,9 @@
             "entries": [
               {
                 "data": {
-                  "Name": "novamterram:violet_crocus"
+                  "Name": "minecraft:azure_bluet"
                 },
                 "weight": 3
-              },
-              {
-                "data": {
-                  "Name": "novamterram:golden_crocus"
-                },
-                "weight": 1
               }
             ]
           }

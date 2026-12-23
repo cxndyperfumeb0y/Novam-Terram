@@ -1,7 +1,6 @@
 {
   "type": "neoforge:add_spawns",
   "biomes": [
-    "novamterram:fjord_coast",
     "novamterram:alder_carr",
     "novamterram:coastal_chaparral"
   ],

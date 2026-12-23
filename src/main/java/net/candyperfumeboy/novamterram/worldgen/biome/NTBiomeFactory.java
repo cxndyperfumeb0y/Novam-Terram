@@ -72,8 +72,6 @@ public class NTBiomeFactory {
         context.register(NTBiomes.MONSOON_FOREST,        createMonsoonForest(features, carvers));
         context.register(NTBiomes.MORAINE_HILLS,         createMoraineHills(features, carvers));
         context.register(NTBiomes.PIEDMONT,              createPiedmont(features, carvers));
-        context.register(NTBiomes.COASTAL_DUNES,         createCoastalDunes(features, carvers));
-        context.register(NTBiomes.TIDAL_FLATS,           createTidalFlats(features, carvers));
         context.register(NTBiomes.WILLOW_BOTTOMLAND,     createWillowBottomland(features, carvers));
         context.register(NTBiomes.ALDER_CARR,            createAlderCarr(features, carvers));
     }
@@ -661,7 +659,6 @@ public class NTBiomeFactory {
                 NewBiomeFeatures.F_BIRCH_PLACED,
                 NewBiomeFeatures.F_GRASS_PLACED,
                 NewBiomeFeatures.F_FERNS_PLACED,
-                NewBiomeFeatures.F_LINGONBERRY_PLACED,
                 NewBiomeFeatures.F_REEDS_PLACED,
                 NewBiomeFeatures.F_KELP_PLACED);
         spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 3);
@@ -1056,7 +1053,6 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.ADIRONDACK_GRASS_PLACED,
                 NTPlacedFeatures.ADIRONDACK_FERN_PLACED,
                 NTPlacedFeatures.ADIRONDACK_BUNCHBERRY_PLACED,
-                NTPlacedFeatures.ADIRONDACK_LINGONBERRY_PLACED,
                 NTPlacedFeatures.ADIRONDACK_BERRY_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.BROWN_BEAR.get(), 8, 1, 2);
@@ -1361,49 +1357,6 @@ public class NTBiomeFactory {
         return biome(climate(true, 0.6f, 0.75f),
                 colors(0x3C8FB0, 0x12384A, 0xC3D0D6, 0x86AEDC, 0x93AE47, 0x7FA03A)   // a warm gold-green, unlike the cool green of the neighbouring forests
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST)),
-                spawns, gen);
-    }
-
-    /** Coastal Dunes: the warm beach. Sand mounds, dead scrub, grassy crests, driftwood and cane by the water. */
-    private static Biome createCoastalDunes(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
-        MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
-        BiomeDefaultFeatures.commonSpawns(spawns);
-
-        add(gen, Decoration.LOCAL_MODIFICATIONS, NTTransitional.DUNE_MOUND_PLACED, NTTransitional.DUNE_DRIFTWOOD_PLACED);
-        add(gen, Decoration.VEGETAL_DECORATION,
-                NTTransitional.DUNE_SCRUB_PLACED,
-                NTTransitional.DUNE_GRASS_PLACED,
-                NTTransitional.DUNE_CANE_PLACED);
-
-        spawn(spawns, MobCategory.CREATURE, EntityType.TURTLE, 5, 2, 5);
-        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 4, 1, 3);
-
-        return biome(climate(true, 0.9f, 0.3f),
-                colors(0x43D5EE, 0x045F6E, 0xE8DDB0, 0x8FC0F5, 0xB4B860, 0x9FA650),
-                spawns, gen);
-    }
-
-    /** Tidal Flats: the temperate, muddy shore. Mud and clay flats, shallow pools, cattails and driftwood. */
-    private static Biome createTidalFlats(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
-        MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
-        BiomeDefaultFeatures.commonSpawns(spawns);
-
-        add(gen, Decoration.LAKES, NTTransitional.FLATS_POOL_PLACED);
-        add(gen, Decoration.LOCAL_MODIFICATIONS, NTTransitional.FLATS_DRIFTWOOD_PLACED);
-        add(gen, Decoration.VEGETAL_DECORATION,
-                NTTransitional.FLATS_REEDS_PLACED,
-                NTTransitional.FLATS_GRASS_PLACED);
-
-        spawn(spawns, MobCategory.CREATURE, EntityType.TURTLE, 5, 2, 5);
-        spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 8, 2, 4);
-        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 1, 3);
-
-        return biome(climate(true, 0.6f, 0.7f),
-                colors(0x4A9FA8, 0x1A4A52, 0xBFC8C2, 0x84B4E8, 0x8CAA5A, 0x6C9448),
                 spawns, gen);
     }
 

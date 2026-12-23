@@ -583,32 +583,25 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         var monsoon = NTBiomes.MONSOON_FOREST.location();
         var moraine = NTBiomes.MORAINE_HILLS.location();
         var piedmont = NTBiomes.PIEDMONT.location();
-        var dunes = NTBiomes.COASTAL_DUNES.location();
-        var flats = NTBiomes.TIDAL_FLATS.location();
         var bottom = NTBiomes.WILLOW_BOTTOMLAND.location();
         var carr = NTBiomes.ALDER_CARR.location();
-        for (var id : new net.minecraft.resources.ResourceLocation[]{monsoon, moraine, piedmont, dunes, flats, bottom, carr}) {
+        for (var id : new net.minecraft.resources.ResourceLocation[]{monsoon, moraine, piedmont, bottom, carr}) {
             this.tag(BiomeTags.IS_OVERWORLD).addOptional(id);
             this.tag(BiomeTags.HAS_STRONGHOLD).addOptional(id);
         }
         // Monsoon Forest: hot, wet, dense, jungle-like
-        this.tag(Tags.Biomes.IS_HOT_OVERWORLD).addOptional(monsoon).addOptional(dunes);
-        this.tag(Tags.Biomes.IS_WET_OVERWORLD).addOptional(monsoon).addOptional(bottom).addOptional(carr).addOptional(flats);
+        this.tag(Tags.Biomes.IS_HOT_OVERWORLD).addOptional(monsoon);
+        this.tag(Tags.Biomes.IS_WET_OVERWORLD).addOptional(monsoon).addOptional(bottom).addOptional(carr);
         this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD).addOptional(monsoon);
         this.tag(BiomeTags.IS_FOREST).addOptional(monsoon).addOptional(piedmont).addOptional(moraine).addOptional(bottom).addOptional(carr);
         this.tag(Tags.Biomes.IS_DECIDUOUS_TREE).addOptional(piedmont).addOptional(bottom);
         this.tag(Tags.Biomes.IS_CONIFEROUS_TREE).addOptional(moraine).addOptional(carr);
         this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(moraine).addOptional(carr);
-        this.tag(Tags.Biomes.IS_TEMPERATE_OVERWORLD).addOptional(piedmont).addOptional(flats).addOptional(bottom);
-        this.tag(Tags.Biomes.IS_DRY_OVERWORLD).addOptional(dunes);
-        this.tag(Tags.Biomes.IS_SANDY).addOptional(dunes).addOptional(flats);
+        this.tag(Tags.Biomes.IS_TEMPERATE_OVERWORLD).addOptional(piedmont).addOptional(bottom);
         this.tag(BiomeTags.IS_HILL).addOptional(moraine).addOptional(piedmont);
-        this.tag(BiomeTags.IS_BEACH).addOptional(dunes).addOptional(flats);
         this.tag(BiomeTags.HAS_MINESHAFT).addOptional(moraine).addOptional(piedmont).addOptional(monsoon).addOptional(bottom).addOptional(carr);
         this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(moraine).addOptional(piedmont).addOptional(monsoon).addOptional(bottom).addOptional(carr);
-        this.tag(BiomeTags.HAS_BURIED_TREASURE).addOptional(dunes).addOptional(flats);
-        this.tag(BiomeTags.HAS_SHIPWRECK_BEACHED).addOptional(dunes).addOptional(flats);
-        this.tag(BiomeTags.SPAWNS_WARM_VARIANT_FROGS).addOptional(monsoon).addOptional(flats);
+        this.tag(BiomeTags.SPAWNS_WARM_VARIANT_FROGS).addOptional(monsoon);
         this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(blackwood);
         this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).addOptional(blackwood);
         this.tag(NTBiomeTags.HAS_SLATE).addOptional(blackwood);
@@ -677,7 +670,6 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
             var id = biomeKey.location();
             this.tag(BiomeTags.IS_OVERWORLD).addOptional(id);
             this.tag(BiomeTags.HAS_STRONGHOLD).addOptional(id);
-            if (biomeKey.equals(NTBiomes.COASTAL_DUNES) || biomeKey.equals(NTBiomes.TIDAL_FLATS)) continue;
             this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(id);
             if (biomeKey.equals(NTBiomes.JOSHUA_TREE_MESA)) continue;
             this.tag(BiomeTags.HAS_MINESHAFT).addOptional(id);
@@ -685,9 +677,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // the woods and shores that had no rock home yet (the fjord, meltwater basin and bog are covered above)
         this.tag(NTBiomeTags.HAS_LIMESTONE).addOptional(NTBiomes.BLUEBELL_WOODS.location());
         this.tag(NTBiomeTags.HAS_SLATE).addOptional(NTBiomes.MIRROR_MIRE.location());
-        this.tag(NTBiomeTags.HAS_TRAVERTINE).addOptional(NTBiomes.COASTAL_DUNES.location());
         this.tag(NTBiomeTags.HAS_GNEISS).addOptional(fjord).addOptional(melt);
-        this.tag(NTBiomeTags.HAS_SLATE).addOptional(fjord).addOptional(melt).addOptional(bog).addOptional(NTBiomes.TIDAL_FLATS.location());
+        this.tag(NTBiomeTags.HAS_SLATE).addOptional(fjord).addOptional(melt).addOptional(bog);
 
         // ---- climate and tree-type tags that were missing, so other mods and vanilla logic can classify every biome ----
         this.tag(Tags.Biomes.IS_TEMPERATE_OVERWORLD).addOptional(NTBiomes.PRAIRIE_SCRUB.location()).addOptional(NTBiomes.MATORRAL_HILLS.location());
@@ -699,7 +690,6 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.OZARK_FOREST.location()).addOptional(NTBiomes.BLUE_GROVE.location()).addOptional(NTBiomes.MORAINE_HILLS.location())
                 .addOptional(NTBiomes.PIEDMONT.location()).addOptional(NTBiomes.WILLOW_BOTTOMLAND.location()).addOptional(NTBiomes.ALDER_CARR.location())
                 .addOptional(fjord).addOptional(NTBiomes.MIOMBO_WOODLAND.location());
-        this.tag(Tags.Biomes.IS_SPARSE_VEGETATION_OVERWORLD).addOptional(NTBiomes.COASTAL_DUNES.location()).addOptional(NTBiomes.TIDAL_FLATS.location())
-                .addOptional(NTBiomes.AMBER_SANDS.location()).addOptional(NTBiomes.MYRTLE_FIELDS.location()).addOptional(NTBiomes.LARCH_MUSKEG.location());
+        this.tag(Tags.Biomes.IS_SPARSE_VEGETATION_OVERWORLD).addOptional(NTBiomes.AMBER_SANDS.location()).addOptional(NTBiomes.MYRTLE_FIELDS.location()).addOptional(NTBiomes.LARCH_MUSKEG.location());
     }
 }

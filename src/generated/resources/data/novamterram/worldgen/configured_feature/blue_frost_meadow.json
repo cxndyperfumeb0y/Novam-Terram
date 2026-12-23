@@ -19,12 +19,6 @@
                   "Name": "novamterram:frostbell"
                 },
                 "weight": 4
-              },
-              {
-                "data": {
-                  "Name": "novamterram:frost_fern"
-                },
-                "weight": 3
               }
             ]
           }

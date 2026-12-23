@@ -60,15 +60,6 @@ public class NTLanguageProvider extends LanguageProvider {
         biomeName(NTBiomes.ROYAL_FOREST, "Royal Grove");
         biomeName(NTBiomes.CYPRESS_FEN, "Cypress Swamp");
         biomeName(NTBiomes.AMBER_SANDS, "Amber Badlands");
-        addBlock(NTBlocks.LIGNITE_BLOCK, "Block of Lignite");
-        addBlock(NTBlocks.LIGNITE_NETHER_ORE, "Nether Lignite Ore");
-        addBlock(NTBlocks.LIGNITE_END_ORE, "End Lignite Ore");
-        addItem(NTItems.LIGNITE_COAL, "Lignite");
-        NTBlocks.BIRD_FEEDERS.forEach((wood, feeder) -> {
-            StringBuilder title = new StringBuilder();
-            for (String part : wood.split("_")) title.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1)).append(' ');
-            addBlock(feeder, title + "Bird Feeder");
-        });
         addItem(NTItems.HEATHER_HONEY, "Heather Honey");
         addItem(NTItems.MYRTLE_BERRY, "Myrtle Berry");
         addItem(NTItems.MYRTLE_TEA, "Myrtle Tea");
@@ -161,42 +152,14 @@ public class NTLanguageProvider extends LanguageProvider {
         add("tag.entity_type.novamterram.rainforest_fish", "Rainforest Fish");
         add("tag.entity_type.novamterram.swamp_fish", "Swamp Fish");
         add("tag.entity_type.novamterram.seal_prey", "Seal Prey");
-        add("tag.entity_type.novamterram.otter_prey", "Otter Prey");
         add("tag.item.novamterram.fish_buckets", "Fish Buckets");
         add("tag.item.novamterram.fish_spawn_eggs", "Fish Spawn Eggs");
-
-        // Advancements
-        NTAdvancements.TEXT.forEach((id, text) -> {
-            add("advancements." + NovamTerram.MOD_ID + "." + id + ".title", text[0]);
-            add("advancements." + NovamTerram.MOD_ID + "." + id + ".description", text[1]);
-        });
-
-        // Armor trim materials (gems)
-        for (String gem : new String[]{"lignite"}) {
-            add("trim_material." + NovamTerram.MOD_ID + "." + gem, toTitle(gem) + " Material");
-        }
-        for (var gem : NTBlocks.GEMS) {
-            add("trim_material." + NovamTerram.MOD_ID + "." + gem.name, toTitle(gem.name) + " Material");
-            // names for the per-gem item tags, so EMI does not log them as untranslated
-            add("tag.item.c.gems." + gem.name, toTitle(gem.name) + " Gems");
-            add("tag.item.c.ores." + gem.name, toTitle(gem.name) + " Ores");
-            add("tag.item.c.raw_materials." + gem.name, "Raw " + toTitle(gem.name));
-        }
 
         // Ocelot
         // Coat names: shown instead of "Cat" and "Ocelot" (see CatMixin and OcelotMixin)
         String[] ocelotCoats = {"", "White Ocelot", "Grey Ocelot", "Golden Ocelot", "Black Ocelot", "Serval", "Sand Cat", "Snow Leopard",
                 "Bobcat", "Jaguar", "Jaguarundi", "Caracal"};
         for (int i = 1; i < ocelotCoats.length; i++) add("ocelot_coat.novamterram." + i, ocelotCoats[i]);
-        add("cat_coat.novamterram.saleem", "Saleem");
-        add("cat_coat.novamterram.goji", "Goji");
-        add("cat_coat.novamterram.pickles", "Pickles");
-        add("cat_coat.novamterram.bulleit", "Bulleit");
-        for (String coat : NTEntities.MORE_CAT_COATS) {
-            StringBuilder name = new StringBuilder();
-            for (String word : coat.split("_")) name.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1)).append(' ');
-            add("cat_coat.novamterram." + coat, name.toString() + "Cat");
-        }
         add("entity.novamterram.ocelot.tame_success", "This ocelot trusts you completely.");
         add("entity.novamterram.ocelot.trust_gained", "This ocelot seems wary of your presence...");
         add("entity.novamterram.ocelot.play", "The ocelot is ready to play!");

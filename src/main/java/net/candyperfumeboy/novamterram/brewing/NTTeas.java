@@ -58,9 +58,9 @@ public final class NTTeas {
     }
 
     static {
-        Herb lavender = herb("lavender", NTBlocks.LAVENDER, NTBlocks.WILD_LAVENDER);
+        Herb lavender = herb("lavender", NTBlocks.LAVENDER);
         Herb heather = herb("heather", NTBlocks.HEATHER);
-        Herb goldenrod = herb("goldenrod", NTBlocks.GOLDENROD, NTBlocks.GOLDEN_BROOM);
+        Herb goldenrod = herb("goldenrod", NTBlocks.GOLDENROD);
         Herb coneflower = herb("coneflower", NTBlocks.PURPLE_CONEFLOWER, NTBlocks.PRAIRIE_CLOVER);
         Herb columbine = herb("columbine", NTBlocks.WILD_COLUMBINE);
         Herb frostbell = herb("frostbell", NTBlocks.FROSTBELL, NTBlocks.GLACIER_LILY);

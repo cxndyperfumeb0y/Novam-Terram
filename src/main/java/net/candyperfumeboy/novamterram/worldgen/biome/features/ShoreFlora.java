@@ -59,14 +59,11 @@ public final class ShoreFlora {
     }
 
     public static void configured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-        patch(context, "marsh_marigold", NTBlocks.MARSH_MARIGOLD.get(), 40);
         patch(context, "pickerelweed", NTBlocks.PICKERELWEED.get(), 40);
     }
 
     public static void placed(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
-        NTPlacedFeatures.register(context, pKey("marsh_marigold"), configured.getOrThrow(cKey("marsh_marigold")),
-                NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(2)));
         NTPlacedFeatures.register(context, pKey("pickerelweed"), configured.getOrThrow(cKey("pickerelweed")),
                 NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(3)));
     }
@@ -75,7 +72,7 @@ public final class ShoreFlora {
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         HolderGetter<PlacedFeature> f = context.lookup(Registries.PLACED_FEATURE);
         HolderSet<Biome> where = biomes.getOrThrow(BiomeTags.IS_OVERWORLD);
-        for (String name : new String[]{"marsh_marigold", "pickerelweed"}) {
+        for (String name : new String[]{"pickerelweed"}) {
             context.register(NTBiomeModifiers.registerKey("zzz_shore_" + name), new BiomeModifiers.AddFeaturesBiomeModifier(
                     where, HolderSet.direct(f.getOrThrow(pKey(name))), GenerationStep.Decoration.VEGETAL_DECORATION));
         }

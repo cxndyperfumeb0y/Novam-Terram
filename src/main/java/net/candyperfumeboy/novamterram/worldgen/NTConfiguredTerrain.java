@@ -237,7 +237,7 @@ final class NTConfiguredTerrain {
         // --- Rock formations: one Spire/Arch feature, a different SpireConfiguration for each look ---
         // Andean spires: tall, narrowing, slightly leaning, with smaller spires gathered round and a bromeliad on top
         register(context, ANDEAN_SPIRE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
-                        Blocks.STONE, 450, Blocks.ANDESITE, 350, Blocks.TUFF, 150, NTBlocks.OPAL.ores.get("stone").get(), 3))
+                        Blocks.STONE, 450, Blocks.ANDESITE, 350, Blocks.TUFF, 150, Blocks.CALCITE, 3))
                 .height(15, 29).radius(0.2F).taper(1.0F).lean(3).foundation(8).satellites(2)
                 .crown(Blocks.DIRT.defaultBlockState(), NTBlocks.BROMELIAD.get().defaultBlockState())
                 .build());
@@ -361,19 +361,6 @@ final class NTConfiguredTerrain {
         register(context, SILVER_FOX_DEN_KEY,  NTFeatures.SILVER_FOX_DEN.get(), NoneFeatureConfiguration.INSTANCE);
 
         register(context, ANDEAN_BEAR_DEN_KEY, NTFeatures.BEAR_DEN.get(), NoneFeatureConfiguration.INSTANCE);
-
-        register(context, OVERWORLD_LIGNITE_ORE_KEY, Feature.ORE,
-                new OreConfiguration(List.of(
-                        OreConfiguration.target(stone,     NTBlocks.LIGNITE_ORE.get().defaultBlockState()),
-                        OreConfiguration.target(deepslate, NTBlocks.DEEPSLATE_LIGNITE_ORE.get().defaultBlockState())), 9));
-
-        register(context, NETHER_LIGNITE_ORE_KEY, Feature.ORE,
-                new OreConfiguration(new BlockMatchTest(Blocks.NETHERRACK),
-                        NTBlocks.LIGNITE_NETHER_ORE.get().defaultBlockState(), 9));
-
-        register(context, END_LIGNITE_ORE_KEY, Feature.ORE,
-                new OreConfiguration(new BlockMatchTest(Blocks.END_STONE),
-                        NTBlocks.LIGNITE_END_ORE.get().defaultBlockState(), 9));
 
         // ======================================================================
         //  GEOLOGY

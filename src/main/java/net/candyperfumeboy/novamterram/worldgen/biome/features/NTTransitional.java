@@ -263,7 +263,6 @@ public final class NTTransitional {
         NTConfiguredFeatures.register(context, SAHEL_FLOWERS_KEY, Feature.RANDOM_PATCH,
                 patch(26, 6, 2, mix()
                         .add(s(NTBlocks.DESERT_MARIGOLD.get()), 6)
-                        .add(s(NTBlocks.BLANKET_FLOWER.get()), 5)
                         .add(s(NTBlocks.RED_ALOE.get()), 3)
                         .add(s(NTBlocks.SAGEBRUSH.get()), 3)
                         .add(s(Blocks.DANDELION), 2)));
@@ -287,8 +286,7 @@ public final class NTTransitional {
                         .add(s(Blocks.SHORT_GRASS), 40)
                         .add(s(Blocks.FERN), 14)
                         .add(s(NTBlocks.CATTAIL.get()), 8)
-                        .add(s(Blocks.BLUE_ORCHID), 3)
-                        .add(s(NTBlocks.ELEPHANT_GRASS.get()), 6)));
+                        .add(s(Blocks.BLUE_ORCHID), 3)));
         NTConfiguredFeatures.register(context, MIOMBO_DAMBO_POOL_KEY, NTFeatures.SEALED_POOL.get(),
                 new DeltaFeatureConfiguration(s(Blocks.WATER), s(Blocks.CLAY), UniformInt.of(3, 6), UniformInt.of(1, 2)));
         NTConfiguredFeatures.register(context, MIOMBO_INSELBERG_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(

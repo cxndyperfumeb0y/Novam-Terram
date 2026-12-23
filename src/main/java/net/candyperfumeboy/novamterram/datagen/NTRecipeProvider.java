@@ -38,23 +38,7 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
 
         // ==========================================
 
-        // BIRD FEEDER and HEATHER HONEY
-        NTBlocks.BIRD_FEEDERS.forEach((wood, feeder) -> {
-            ItemLike slab, planks;
-            if (NTBlocks.VANILLA_FEEDER_WOODS.contains(wood)) {
-                slab = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(wood + "_slab"));
-                planks = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(wood + "_planks"));
-            } else {
-                NTWoodSet set = NTBlocks.WOOD_SETS.stream().filter(w -> w.name.equals(wood)).findFirst().orElseThrow();
-                slab = set.slab.get();
-                planks = set.planks.get();
-            }
-            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, feeder.get())
-                    .pattern("SSS").pattern("P P").pattern(" T ")
-                    .define('S', slab).define('P', planks).define('T', Items.STICK)
-                    .unlockedBy("has_stick", has(Items.STICK))
-                    .save(recipeOutput);
-        });
+        // HEATHER HONEY
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.HEATHER_HONEY.get())
                 .requires(Items.HONEY_BOTTLE).requires(NTBlocks.HEATHER.get(), 3)
                 .unlockedBy("has_heather", has(NTBlocks.HEATHER.get()))
@@ -84,7 +68,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         flowerToDye(recipeOutput, NTBlocks.HEATHER, Items.LIGHT_BLUE_DYE, "heather");
         flowerToDye(recipeOutput, NTBlocks.BLUEBELL, Items.LIGHT_BLUE_DYE, "bluebell");
 
-        flowerToDye(recipeOutput, NTBlocks.PURPLE_BLUEBELL, Items.LIGHT_BLUE_DYE, "purple_bluebell");
 
         flowerToDye(recipeOutput, NTBlocks.HEATHER_PETALS, Items.LIGHT_BLUE_DYE, "heather_petals");
         flowerToDye(recipeOutput, NTBlocks.LAVENDER, Items.PURPLE_DYE, "lavender");
@@ -95,25 +78,16 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         flowerToDye(recipeOutput, NTBlocks.THISTLE, Items.PURPLE_DYE, "thistle");
         // every other flower gives a dye of its own colour (tall flowers give two)
         flowerToDye(recipeOutput, NTBlocks.GORSE, Items.YELLOW_DYE, "gorse");
-        flowerToDye(recipeOutput, NTBlocks.GOLDEN_CROCUS, Items.YELLOW_DYE, "golden_crocus");
-        flowerToDye(recipeOutput, NTBlocks.COLTSFOOT, Items.YELLOW_DYE, "coltsfoot");
-        flowerToDye(recipeOutput, NTBlocks.GOLDEN_BROOM, Items.YELLOW_DYE, "golden_broom");
         flowerToDye(recipeOutput, NTBlocks.DESERT_MARIGOLD, Items.YELLOW_DYE, "desert_marigold");
         flowerToDye(recipeOutput, NTBlocks.FLAME_AZALEA, Items.ORANGE_DYE, "flame_azalea");
         flowerToDye(recipeOutput, NTBlocks.CALIFORNIA_POPPY, Items.ORANGE_DYE, "california_poppy");
-        flowerToDye(recipeOutput, NTBlocks.VIOLET_CROCUS, Items.PURPLE_DYE, "violet_crocus");
-        flowerToDye(recipeOutput, NTBlocks.PASQUEFLOWER, Items.PURPLE_DYE, "pasqueflower");
-        flowerToDye(recipeOutput, NTBlocks.WILD_LAVENDER, Items.PURPLE_DYE, "wild_lavender");
         flowerToDye(recipeOutput, NTBlocks.RED_BANEBERRY, Items.RED_DYE, "red_baneberry");
-        flowerToDye(recipeOutput, NTBlocks.BLANKET_FLOWER, Items.RED_DYE, "blanket_flower");
         flowerToDye(recipeOutput, NTBlocks.OLEANDER, Items.PINK_DYE, "oleander");
-        flowerToDye(recipeOutput, NTBlocks.TWINFLOWER, Items.PINK_DYE, "twinflower");
         flowerToDye(recipeOutput, NTBlocks.PRAIRIE_CLOVER, Items.PINK_DYE, "prairie_clover");
         flowerToDye(recipeOutput, NTBlocks.PROTEA, Items.PINK_DYE, "protea");
         flowerToDye(recipeOutput, NTBlocks.SNOWDROP, Items.WHITE_DYE, "snowdrop");
         flowerToDye(recipeOutput, NTBlocks.GLACIER_LILY, Items.WHITE_DYE, "glacier_lily");
         flowerToDye(recipeOutput, NTBlocks.FROSTBELL, Items.LIGHT_BLUE_DYE, "frostbell");
-        flowerToDye(recipeOutput, NTBlocks.SIBERIAN_SQUILL, Items.BLUE_DYE, "siberian_squill");
         flowerToDye(recipeOutput, NTBlocks.ALPINE_GENTIAN, Items.BLUE_DYE, "alpine_gentian");
         flowerToDye(recipeOutput, NTBlocks.FROST_LUPINE, Items.BLUE_DYE, 2, "frost_lupine");
         flowerToDye(recipeOutput, NTBlocks.TORCH_LILY, Items.ORANGE_DYE, 2, "torch_lily");
@@ -226,7 +200,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         flowerToDye(recipeOutput, NTBlocks.BLEEDING_HEART, Items.PINK_DYE, "bleeding_heart");
         flowerToDye(recipeOutput, NTBlocks.PURPLE_CONEFLOWER, Items.MAGENTA_DYE, "purple_coneflower");
         flowerToDye(recipeOutput, NTBlocks.WILD_COLUMBINE, Items.ORANGE_DYE, "wild_columbine");
-        flowerToDye(recipeOutput, NTBlocks.CARDINAL_FLOWER, Items.RED_DYE, "cardinal_flower");
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.GREEN_DYE)
                 .requires(NTItems.OLIVE.get())
@@ -251,23 +224,11 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         leafCarpetRecipe(recipeOutput, NTBlocks.PURPLE_MYRTLE_LEAF_CARPET, NTBlocks.PURPLE_MYRTLE_LEAVES);
 
         // ==========================================
-        // MINERALS & ORES
+        // GLASS
         // ==========================================
-        List<ItemLike> LIGNITE_SMELTABLES = List.of(NTBlocks.LIGNITE_ORE, NTBlocks.DEEPSLATE_LIGNITE_ORE, NTBlocks.LIGNITE_NETHER_ORE, NTBlocks.LIGNITE_END_ORE);
         List<ItemLike> GLASS_SMELTABLES = List.of(NTBlocks.OLIVINE_SAND, NTBlocks.AMBER_SAND, NTBlocks.WHITE_SAND);
 
-        oreSmelting(recipeOutput, LIGNITE_SMELTABLES, RecipeCategory.MISC, NTItems.LIGNITE_COAL.get(), 0.15f, 200, "lignite");
         oreSmelting(recipeOutput, GLASS_SMELTABLES, RecipeCategory.MISC, Blocks.GLASS, 0.1f, 200, "glass");
-
-        oreBlasting(recipeOutput, LIGNITE_SMELTABLES, RecipeCategory.MISC, NTItems.LIGNITE_COAL.get(), 0.15f, 100, "lignite");
-
-        // Raw gems and gem ores are fired in a blast furnace only (no furnace)
-        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
-            List<ItemLike> fired = new java.util.ArrayList<>();
-            fired.add(gem.raw.get());
-            gem.ores.values().forEach(ore -> fired.add(ore.get()));
-            oreBlasting(recipeOutput, fired, RecipeCategory.MISC, gem.cut.get(), 0.7f, 100, gem.name);
-        }
 
         // ==========================================
         // METAMORPHISM: heat and pressure turn one rock into the next.
@@ -279,15 +240,6 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         metamorphism(recipeOutput, NTBlocks.SHALE.rock.get(), NTBlocks.SLATE.rock.get(), false);
         metamorphism(recipeOutput, NTBlocks.SLATE.rock.get(), NTBlocks.GNEISS.rock.get(), true);
         metamorphism(recipeOutput, NTBlocks.SERPENTINITE.rock.get(), NTBlocks.SOAPSTONE.rock.get(), true);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, NTBlocks.LIGNITE_BLOCK.get())
-                .pattern("LLL").pattern("LLL").pattern("LLL")
-                .define('L', NTItems.LIGNITE_COAL.get())
-                .unlockedBy("has_lignite", has(NTItems.LIGNITE_COAL)).save(recipeOutput);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, NTItems.LIGNITE_COAL.get(), 9)
-                .requires(NTBlocks.LIGNITE_BLOCK)
-                .unlockedBy("has_lignite_block", has(NTBlocks.LIGNITE_BLOCK)).save(recipeOutput);
 
         // ==========================================
         // SANDSTONE SETS
@@ -301,27 +253,18 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         registerSmoothSandstoneRecipes(recipeOutput, "white", NTBlocks.WHITE_SANDSTONE, NTBlocks.CUT_WHITE_SANDSTONE, NTBlocks.SMOOTH_WHITE_SANDSTONE, NTBlocks.SMOOTH_WHITE_SANDSTONE_STAIRS, NTBlocks.SMOOTH_WHITE_SANDSTONE_SLAB, NTBlocks.CUT_WHITE_SANDSTONE_SLAB);
 
         // ==========================================
-        // GEM DYES
+        // ROCKS
         // ==========================================
-        gemDye(recipeOutput, NTBlocks.OPAL.cut.get(), Items.CYAN_DYE, "opal");
-        gemDye(recipeOutput, NTBlocks.IOLITE.cut.get(), Items.PURPLE_DYE, "iolite");
-        gemDye(recipeOutput, NTBlocks.KYANITE.cut.get(), Items.BLUE_DYE, "kyanite");
-        gemDye(recipeOutput, NTBlocks.JADEITE.cut.get(), Items.GREEN_DYE, "jadeite");
-        gemDye(recipeOutput, NTBlocks.RHODOCHROSITE.cut.get(), Items.PINK_DYE, "rhodochrosite");
-
-        // ==========================================
-        // ROCKS (each rock has a gem that is set into its chiseled block)
-        // ==========================================
-        rockRecipes(recipeOutput, NTBlocks.MARBLE, NTBlocks.KYANITE.cut.get());
-        rockRecipes(recipeOutput, NTBlocks.LIMESTONE, NTBlocks.OPAL.cut.get());
-        rockRecipes(recipeOutput, NTBlocks.SLATE, NTBlocks.IOLITE.cut.get());
-        rockRecipes(recipeOutput, NTBlocks.SERPENTINITE, NTBlocks.JADEITE.cut.get());
-        rockRecipes(recipeOutput, NTBlocks.RHYOLITE, NTBlocks.OPAL.cut.get());
-        rockRecipes(recipeOutput, NTBlocks.GNEISS, NTBlocks.KYANITE.cut.get());
-        rockRecipes(recipeOutput, NTBlocks.TRAVERTINE, NTBlocks.RHODOCHROSITE.cut.get());
-        rockRecipes(recipeOutput, NTBlocks.CHALK, NTBlocks.RHODOCHROSITE.cut.get());
-        rockRecipes(recipeOutput, NTBlocks.SHALE, NTBlocks.OPAL.cut.get());
-        rockRecipes(recipeOutput, NTBlocks.SOAPSTONE, NTBlocks.JADEITE.cut.get());
+        rockRecipes(recipeOutput, NTBlocks.MARBLE);
+        rockRecipes(recipeOutput, NTBlocks.LIMESTONE);
+        rockRecipes(recipeOutput, NTBlocks.SLATE);
+        rockRecipes(recipeOutput, NTBlocks.SERPENTINITE);
+        rockRecipes(recipeOutput, NTBlocks.RHYOLITE);
+        rockRecipes(recipeOutput, NTBlocks.GNEISS);
+        rockRecipes(recipeOutput, NTBlocks.TRAVERTINE);
+        rockRecipes(recipeOutput, NTBlocks.CHALK);
+        rockRecipes(recipeOutput, NTBlocks.SHALE);
+        rockRecipes(recipeOutput, NTBlocks.SOAPSTONE);
 
         // ==========================================
         // THE WOOD LOOP
@@ -376,14 +319,7 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
 
     // --- ROCK AND GEM HELPERS ---
 
-    private void gemDye(RecipeOutput out, Item gem, Item dye, String name) {
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, dye, 2)
-                .requires(gem)
-                .unlockedBy("has_" + name, has(gem))
-                .save(out, NovamTerram.MOD_ID + ":" + name + "_to_dye");
-    }
-
-    private void rockRecipes(RecipeOutput out, NTRockSet rock, Item gem) {
+    private void rockRecipes(RecipeOutput out, NTRockSet rock) {
         Block raw = rock.rock.get();
         Block polished = rock.polished.get();
         Block bricks = rock.bricks.get();
@@ -445,10 +381,10 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .pattern("PP").pattern("PP")
                 .define('P', polished)
                 .unlockedBy("has_polished", has(polished)).save(out);
-        // A gem set between two brick slabs gives two chiseled blocks
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, rock.chiseled.get(), 2)
-                .pattern("S").pattern("G").pattern("S")
-                .define('S', rock.brickSlab.get()).define('G', gem)
+        // Two brick slabs on top of each other give a chiseled block, like vanilla
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, rock.chiseled.get())
+                .pattern("S").pattern("S")
+                .define('S', rock.brickSlab.get())
                 .unlockedBy("has_brick_slab", has(rock.brickSlab.get())).save(out);
 
         // Stairs, slabs and walls: crafting table and stonecutter

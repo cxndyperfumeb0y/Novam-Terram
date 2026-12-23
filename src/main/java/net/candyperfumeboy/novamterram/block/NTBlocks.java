@@ -1,7 +1,6 @@
 package net.candyperfumeboy.novamterram.block;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
-import net.candyperfumeboy.novamterram.block.NTGem.Ore;
 import net.candyperfumeboy.novamterram.block.custom.OliveHangingBlock;
 import net.candyperfumeboy.novamterram.block.custom.CarvedGourdBlock;
 import net.candyperfumeboy.novamterram.block.custom.CarvableGourdBlock;
@@ -32,15 +31,6 @@ import java.util.function.Supplier;
 public class NTBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(NovamTerram.MOD_ID);
 
-    // ==========================================
-    // GEMS & ORES
-    // ==========================================
-    public static final DeferredBlock<Block> LIGNITE_BLOCK = registerBlock("lignite_block", () -> new Block(BlockBehaviour.Properties.of().strength(4f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> LIGNITE_ORE = ore("lignite_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> LIGNITE_NETHER_ORE = ore("lignite_nether_ore", SoundType.NETHER_ORE);
-    public static final DeferredBlock<Block> LIGNITE_END_ORE = ore("lignite_end_ore", SoundType.STONE);
-    public static final DeferredBlock<Block> DEEPSLATE_LIGNITE_ORE = ore("deepslate_lignite_ore", SoundType.DEEPSLATE);
-
     // ROCKS: each type of rock, with its polished, brick, chiseled, stair, slab and wall forms
     public static final NTRockSet MARBLE = new NTRockSet("marble", MapColor.QUARTZ, 1.5F);
     public static final NTRockSet LIMESTONE = new NTRockSet("limestone", MapColor.SAND, 1.2F);
@@ -55,33 +45,6 @@ public class NTBlocks {
     public static final NTRockSet SOAPSTONE = new NTRockSet("soapstone", MapColor.TERRACOTTA_LIGHT_GRAY, 1.0F);
     public static final List<NTRockSet> ROCK_SETS = List.of(MARBLE, LIMESTONE, SLATE, SERPENTINITE, RHYOLITE, GNEISS, TRAVERTINE,
             CHALK, SHALE, SOAPSTONE);
-
-    // GEMS (see NTGem). Ore.rock(host, vein size, attempts per chunk, lowest y, highest y) forms inside one of our rocks;
-    // Ore.stone(...) forms in plain stone and deepslate, in the named biomes.
-    public static final NTGem OPAL = new NTGem("opal", 0x9FB4F0, false,
-            Ore.stone(12, 12, -64, 120, "opal"), Ore.rock("limestone", 8, 12, -20, 90), Ore.rock("rhyolite", 8, 10, -20, 110));
-    public static final NTGem IOLITE = new NTGem("iolite", 0x7C74E6, false,
-            Ore.stone(5, 3, -64, 0, "slate"), Ore.rock("slate", 7, 10, -40, 60), Ore.rock("gneiss", 7, 7, -40, 40));
-    public static final NTGem KYANITE = new NTGem("kyanite", 0x5079CE, false,
-            Ore.stone(5, 3, 0, 100, "marble"), Ore.rock("slate", 7, 8, -10, 120), Ore.rock("marble", 7, 10, 20, 200),
-            Ore.rock("gneiss", 7, 8, -20, 140));
-    public static final NTGem JADEITE = new NTGem("jadeite", 0x6DCE6B, true,
-            Ore.stone(5, 3, -50, 40, "serpentinite"), Ore.rock("serpentinite", 7, 10, -30, 80));
-    public static final NTGem RHODOCHROSITE = new NTGem("rhodochrosite", 0xD9707A, true,
-            Ore.stone(4, 2, -64, -8, "overworld"), Ore.rock("limestone", 6, 7, -50, 30), Ore.rock("marble", 6, 7, -50, 60),
-            Ore.rock("travertine", 6, 7, -30, 60));
-    public static final NTGem PERIDOT = new NTGem("peridot", 0xB5D84A, false,
-            Ore.rock("serpentinite", 7, 8, -30, 80), Ore.rock("rhyolite", 7, 8, -30, 80));
-    public static final NTGem GARNET = new NTGem("garnet", 0xC0283A, false,
-            Ore.rock("gneiss", 7, 8, -40, 60), Ore.rock("slate", 7, 8, -40, 60));
-    public static final NTGem TOURMALINE = new NTGem("tourmaline", 0xD8508C, false, Ore.rock("rhyolite", 7, 8, -20, 90));
-    public static final NTGem MOONSTONE = new NTGem("moonstone", 0xDDE3F5, false, Ore.rock("marble", 7, 8, -10, 100));
-    public static final NTGem TURQUOISE = new NTGem("turquoise", 0x48D6B8, false,
-            Ore.rock("limestone", 7, 8, -20, 70), Ore.rock("travertine", 7, 8, -20, 70));
-    public static final NTGem FLUORITE = new NTGem("fluorite", 0x86D8AA, false, Ore.rock("travertine", 7, 8, -40, 50));
-    /** In this order: it decides the trim item-model index of each gem. */
-    public static final List<NTGem> GEMS = List.of(OPAL, IOLITE, KYANITE, JADEITE, RHODOCHROSITE,
-            PERIDOT, GARNET, TOURMALINE, MOONSTONE, TURQUOISE, FLUORITE);
 
     /** The rock block a host name stands for ("gneiss", "slate", ...). */
     public static Block hostBlock(String host) {
@@ -108,7 +71,6 @@ public class NTBlocks {
     /** Glossy rhododendron foliage with pink blossom. */
     public static final DeferredBlock<Block> RHODODENDRON_LEAVES = leaves("rhododendron_leaves", Blocks.OAK_LEAVES, null);
     public static final DeferredBlock<Block> BUNCHBERRY = NTFlora.cross("bunchberry", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> LINGONBERRY = NTFlora.cross("lingonberry", MobEffects.SATURATION, Blocks.FERN, 0.65F);
     public static final DeferredBlock<Block> FLAME_AZALEA = NTFlora.cross("flame_azalea", MobEffects.FIRE_RESISTANCE, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> ORANGE_AUTUMNAL_PINE_SAPLING = NTFlora.sapling("orange_autumnal_pine_sapling", NTTreeGrowers.ORANGE_AUTUMNAL_PINE, Blocks.SPRUCE_SAPLING, 0.3F);
     public static final DeferredBlock<Block> YELLOW_AUTUMNAL_PINE_SAPLING = NTFlora.sapling("yellow_autumnal_pine_sapling", NTTreeGrowers.YELLOW_AUTUMNAL_PINE, Blocks.SPRUCE_SAPLING, 0.3F);
@@ -184,12 +146,8 @@ public class NTBlocks {
     public static final DeferredBlock<Block> THISTLE = NTFlora.cross("thistle", MobEffects.DIG_SPEED, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> BROMELIAD = NTFlora.cross("bromeliad", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     // Misty Rainforest flora (update 64)
-    public static final DeferredBlock<Block> SWORD_FERN = NTFlora.cross("sword_fern", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     /** Update 70: bank plants of rivers, ponds and lakes (placed only beside water by ShoreFlora). */
-    public static final DeferredBlock<Block> MARSH_MARIGOLD = NTFlora.cross("marsh_marigold", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> PICKERELWEED = NTFlora.tall("pickerelweed", 0.65F);
-    public static final DeferredBlock<Block> SKUNK_CABBAGE = NTFlora.cross("skunk_cabbage", MobEffects.SATURATION, Blocks.FERN, 0.5F);
-    public static final DeferredBlock<Block> WOOD_SORREL = NTFlora.cross("wood_sorrel", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     // No block item: the olive item is what you get from it
     public static final DeferredBlock<Block> OLIVE_HANGING = BLOCKS.register("olive_hanging",
             () -> new OliveHangingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA).noCollission().instabreak().randomTicks()));
@@ -211,7 +169,6 @@ public class NTBlocks {
     public static final DeferredBlock<Block> SILVER_SAGE = NTFlora.cross("silver_sage", MobEffects.ABSORPTION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> PURPLE_CONEFLOWER = NTFlora.cross("purple_coneflower", MobEffects.DAMAGE_RESISTANCE, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> WILD_COLUMBINE = NTFlora.cross("wild_columbine", MobEffects.JUMP, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> CARDINAL_FLOWER = NTFlora.cross("cardinal_flower", MobEffects.DAMAGE_BOOST, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> BLEEDING_HEART = NTFlora.cross("bleeding_heart", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> IRIS = NTFlora.tall("iris", 0.65F);
     public static final DeferredBlock<Block> GORSE = NTFlora.cross("gorse", MobEffects.SATURATION, Blocks.FERN, 0.5F);
@@ -230,7 +187,6 @@ public class NTBlocks {
     public static final DeferredBlock<Block> BLUE_LICHEN = NTFlora.leafCarpet("blue_lichen", MapColor.COLOR_LIGHT_BLUE, null, 0.3F);
     public static final DeferredBlock<Block> GLACIER_LILY = NTFlora.cross("glacier_lily", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> FROSTBELL = NTFlora.cross("frostbell", MobEffects.WATER_BREATHING, Blocks.CORNFLOWER, 0.65F);
-    public static final DeferredBlock<Block> FROST_FERN = NTFlora.cross("frost_fern", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     /** Glowing mushrooms that grow only at the foot of the Blue Grove's giant trees; bright enough to keep mobs from spawning. */
     public static final DeferredBlock<Block> GLOWCAP = registerBlock("glowcap",
             () -> new FlowerBlock(MobEffects.NIGHT_VISION, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM)
@@ -238,16 +194,10 @@ public class NTBlocks {
     public static final DeferredBlock<Block> FROST_LUPINE = NTFlora.tall("frost_lupine", 0.65F);
     public static final DeferredBlock<Block> BLUEBERRY_BUSH = NTFlora.bush("blueberry_bush", () -> net.candyperfumeboy.novamterram.item.NTItems.BLUEBERRY.get(), 0.5F);
     public static final DeferredBlock<Block> BLUEBELL = NTFlora.cross("bluebell", MobEffects.NIGHT_VISION, Blocks.CORNFLOWER, 0.65F);
-    public static final DeferredBlock<Block> PURPLE_BLUEBELL = NTFlora.cross("purple_bluebell", MobEffects.NIGHT_VISION, Blocks.CORNFLOWER, 0.65F);
 
 
     // ---- Thaw Meadows flora: the first flowers of spring, coming up as the snow melts ----
     public static final DeferredBlock<Block> SNOWDROP = NTFlora.cross("snowdrop", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> VIOLET_CROCUS = NTFlora.cross("violet_crocus", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> GOLDEN_CROCUS = NTFlora.cross("golden_crocus", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> PASQUEFLOWER = NTFlora.cross("pasqueflower", MobEffects.JUMP, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> SIBERIAN_SQUILL = NTFlora.cross("siberian_squill", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> COLTSFOOT = NTFlora.cross("coltsfoot", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
     /** The dark, catkin-hung leaves of the low willow shrubs of the Thaw Meadows. */
     public static final DeferredBlock<Block> WILLOW_LEAVES = leaves("willow_leaves", Blocks.OAK_LEAVES, null);
 
@@ -263,16 +213,11 @@ public class NTBlocks {
     // ---- Blackwood Forest: the plants of the dark spruce woods and their lakes ----
     public static final DeferredBlock<Block> PORCINI = NTFlora.cross("porcini", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> WINTERGREEN = NTFlora.cross("wintergreen", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> TWINFLOWER = NTFlora.cross("twinflower", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> GOLDEN_BROOM = NTFlora.cross("golden_broom", MobEffects.SATURATION, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> WILD_LAVENDER = NTFlora.cross("wild_lavender", MobEffects.REGENERATION, Blocks.ALLIUM, 0.65F);
     public static final DeferredBlock<Block> ROSEMARY = NTFlora.cross("rosemary", MobEffects.SATURATION, Blocks.FERN, 0.5F);
-    public static final DeferredBlock<Block> BLANKET_FLOWER = NTFlora.cross("blanket_flower", MobEffects.REGENERATION, Blocks.POPPY, 0.65F);
     public static final DeferredBlock<Block> PRAIRIE_CLOVER = NTFlora.cross("prairie_clover", MobEffects.SATURATION, Blocks.POPPY, 0.65F);
     public static final DeferredBlock<Block> BLUESTEM = NTFlora.tall("bluestem", 0.5F);
     public static final DeferredBlock<Block> YUCCA = NTFlora.cross("yucca", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     public static final DeferredBlock<Block> DESERT_MARIGOLD = NTFlora.cross("desert_marigold", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
-    public static final DeferredBlock<Block> PRICKLY_PEAR = NTFlora.cross("prickly_pear", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     public static final DeferredBlock<Block> PAMPAS_GRASS = NTFlora.tall("pampas_grass", 0.5F);
     public static final DeferredBlock<Block> ALPINE_GENTIAN = NTFlora.cross("alpine_gentian", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> YARETA = NTFlora.cross("yareta", MobEffects.SATURATION, Blocks.FERN, 0.5F);
@@ -280,7 +225,6 @@ public class NTBlocks {
     public static final DeferredBlock<Block> PROTEA = NTFlora.cross("protea", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> RED_ALOE = NTFlora.cross("red_aloe", MobEffects.FIRE_RESISTANCE, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> TORCH_LILY = NTFlora.tall("torch_lily", 0.65F);
-    public static final DeferredBlock<Block> ELEPHANT_GRASS = NTFlora.tall("elephant_grass", 0.5F);
     public static final DeferredBlock<Block> CATTAIL = NTFlora.tall("cattail", 0.65F);
     public static final DeferredBlock<Block> JOSHUA_SAPLING = NTFlora.sapling("joshua_sapling", NTTreeGrowers.JOSHUA, Blocks.ACACIA_SAPLING, 0.3F);
     public static final DeferredBlock<Block> CRANBERRY_BUSH = NTFlora.bush("cranberry_bush", () -> net.candyperfumeboy.novamterram.item.NTItems.CRANBERRY.get(), 0.5F);
@@ -408,25 +352,6 @@ public class NTBlocks {
 
     public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB, MIOMBO, WILLOW, ALDER, ROSEWOOD);
 
-    /** Vanilla woods that get a bird feeder (the mod's own woods are added from WOOD_SETS). */
-    public static final List<String> VANILLA_FEEDER_WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia",
-            "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped");
-
-    /** One bird feeder per wood, keyed by wood name (e.g. "oak", "teak"). */
-    public static final java.util.Map<String, DeferredBlock<Block>> BIRD_FEEDERS = birdFeeders();
-
-    private static java.util.Map<String, DeferredBlock<Block>> birdFeeders() {
-        java.util.Map<String, DeferredBlock<Block>> map = new java.util.LinkedHashMap<>();
-        List<String> names = new java.util.ArrayList<>(VANILLA_FEEDER_WOODS);
-        for (NTWoodSet set : WOOD_SETS) names.add(set.name);
-        for (String wood : names) {
-            map.put(wood, registerBlock(wood + "_bird_feeder",
-                    () -> new net.candyperfumeboy.novamterram.block.custom.BirdFeederBlock(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.WOOD).strength(0.5F).sound(SoundType.WOOD).noOcclusion())));
-        }
-        return map;
-    }
-
     /** A flower-pot version of every sapling, so they can be potted like the vanilla ones. (No items: the pot is the block.) */
     public static final List<DeferredBlock<FlowerPotBlock>> POTTED_SAPLINGS = pottedSaplings();
 
@@ -486,11 +411,6 @@ public class NTBlocks {
         DeferredBlock<T> registered = BLOCKS.register(name, block);
         NTItems.ITEMS.register(name, () -> new BlockItem(registered.get(), new Item.Properties()));
         return registered;
-    }
-
-    private static DeferredBlock<Block> ore(String name, SoundType sound) {
-        return registerBlock(name, () -> new DropExperienceBlock(UniformInt.of(2, 4),
-                BlockBehaviour.Properties.of().strength(3f).requiresCorrectToolForDrops().sound(sound)));
     }
 
     private static DeferredBlock<Block> leaves(String name, Block copyFrom, Supplier<? extends ParticleOptions> particle) {

@@ -10,15 +10,6 @@
             "entries": [
               {
                 "data": {
-                  "Name": "novamterram:elephant_grass",
-                  "Properties": {
-                    "half": "lower"
-                  }
-                },
-                "weight": 7
-              },
-              {
-                "data": {
                   "Name": "novamterram:torch_lily",
                   "Properties": {
                     "half": "lower"

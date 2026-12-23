@@ -22,9 +22,6 @@ import java.util.List;
 public class NTPlacedFeatures {
 
     // --- GLOBAL / SHARED ---
-    public static final ResourceKey<PlacedFeature> LIGNITE_ORE_PLACED_KEY        = registerKey("lignite_ore_placed");
-    public static final ResourceKey<PlacedFeature> NETHER_LIGNITE_ORE_PLACED_KEY = registerKey("nether_lignite_ore_placed");
-    public static final ResourceKey<PlacedFeature> END_LIGNITE_ORE_PLACED_KEY    = registerKey("end_lignite_ore_placed");
 
     // --- GEOLOGY ---
     public static final ResourceKey<PlacedFeature> MARBLE_ROCK_PLACED       = registerKey("marble_rock_placed");
@@ -259,7 +256,6 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> ADIRONDACK_FROST_SPRUCE_PLACED = registerKey("adirondack_frost_spruce_placed");
     public static final ResourceKey<PlacedFeature> ADIRONDACK_KRUMMHOLZ_PLACED = registerKey("adirondack_krummholz_placed");
     public static final ResourceKey<PlacedFeature> ADIRONDACK_BUNCHBERRY_PLACED = registerKey("adirondack_bunchberry_placed");
-    public static final ResourceKey<PlacedFeature> ADIRONDACK_LINGONBERRY_PLACED = registerKey("adirondack_lingonberry_placed");
     public static final ResourceKey<PlacedFeature> APPALACHIAN_BALD_SHRUBS_PLACED = registerKey("appalachian_bald_shrubs_placed");
     public static final ResourceKey<PlacedFeature> APPALACHIAN_BALD_GRASS_PLACED  = registerKey("appalachian_bald_grass_placed");
     public static final ResourceKey<PlacedFeature> APPALACHIAN_BALD_FLOWERS_PLACED = registerKey("appalachian_bald_flowers_placed");
@@ -546,7 +542,6 @@ public class NTPlacedFeatures {
     }
 
     private static final String[] ROCK_NAMES = {"marble", "limestone", "slate", "serpentinite", "rhyolite", "gneiss", "travertine", "chalk", "shale", "soapstone"};
-    private static final String[] GEM_NAMES = {"opal", "iolite", "kyanite", "jadeite", "rhodochrosite", "peridot", "garnet", "tourmaline", "moonstone", "turquoise", "fluorite"};
 
     private static String groupFor(ResourceKey<PlacedFeature> key) {
         String name = key.location().getPath();
@@ -563,18 +558,6 @@ public class NTPlacedFeatures {
         if (name.startsWith("travertine_terraces")) group.append("+rock_travertine");
         if (name.startsWith("karst_arch") || name.startsWith("karst_pinnacle")) group.append("+rock_limestone");
         if (name.startsWith("fjord_stack")) group.append("+rock_gneiss");
-        if (name.endsWith("_ore_placed")) {
-            for (String gem : GEM_NAMES) {
-                if (name.startsWith(gem + "_")) {
-                    group.append("+gem_").append(gem);
-                    // the ore forms inside a rock: no rock, no ore
-                    for (String rock : ROCK_NAMES) {
-                        if (name.startsWith(gem + "_" + rock + "_ore")) group.append("+rock_").append(rock);
-                    }
-                }
-            }
-            if (name.contains("lignite")) group.append("+lignite");
-        }
         return group.toString();
     }
 

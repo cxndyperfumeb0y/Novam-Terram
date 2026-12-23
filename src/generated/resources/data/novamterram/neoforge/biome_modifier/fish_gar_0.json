@@ -1,12 +1,6 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": [
-    "minecraft:swamp",
-    "minecraft:mangrove_swamp",
-    "novamterram:cypress_fen",
-    "novamterram:mirror_mire",
-    "novamterram:willow_bottomland"
-  ],
+  "biomes": "minecraft:mangrove_swamp",
   "spawners": {
     "type": "novamterram:gar",
     "maxCount": 1,

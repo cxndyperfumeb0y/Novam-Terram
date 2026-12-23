@@ -5,7 +5,6 @@ import net.candyperfumeboy.novamterram.block.NTWoodSet;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.block.NTFlora;
-import net.candyperfumeboy.novamterram.block.NTGem;
 import net.candyperfumeboy.novamterram.entities.custom.fish.NTFish;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -23,14 +22,14 @@ public class NTCreativeModTabs {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, NovamTerram.MOD_ID);
 
     /**
-     * The one Novam Terram tab, in this order: geology (gems, ores, rocks, sands, soils), wood, leaves and saplings,
+     * The one Novam Terram tab, in this order: geology (rocks, sands, soils), wood, leaves and saplings,
      * flora, then food in five groups (fruit/nuts/berries, gourds, cooking, honey, drinks and teas), mob drops, spawn eggs
      * (land, birds, water) and finally every fish egg and bucket. Anything not listed lands at the very end on its own.
      */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> NOVAM_TERRAM_TAB =
             CREATIVE_MODE_TABS.register("novam_terram_tab", () -> CreativeModeTab.builder()
                     .title(Component.translatable("creativetab.novam_terram_tab"))
-                    .icon(() -> new ItemStack(NTBlocks.GEMS.get(0).cut.get()))
+                    .icon(() -> new ItemStack(NTBlocks.MARBLE.polished.get()))
                     .displayItems((parameters, tabOutput) -> {
 
                         // Remember everything that gets added, so the catch-all at the end can find the rest.
@@ -157,7 +156,7 @@ public class NTCreativeModTabs {
                                 NTItems.SILVER_FOX_SPAWN_EGG.get(), NTItems.DESERT_FOX_SPAWN_EGG.get(),
                                 NTItems.BROWN_BEAR_SPAWN_EGG.get(), NTItems.SPECTACLED_BEAR_SPAWN_EGG.get(), NTItems.SUN_BEAR_SPAWN_EGG.get(),
                                 NTItems.HYENA_SPAWN_EGG.get(), NTItems.FAUN_SPAWN_EGG.get(), NTItems.SONGBIRD_SPAWN_EGG.get(),
-                                NTItems.OTTER_SPAWN_EGG.get(), NTItems.SEAL_SPAWN_EGG.get(), NTItems.RIVER_DOLPHIN_SPAWN_EGG.get()}) {
+                                NTItems.SEAL_SPAWN_EGG.get(), NTItems.RIVER_DOLPHIN_SPAWN_EGG.get()}) {
                             output.accept(item);
                         }
 
@@ -182,19 +181,6 @@ public class NTCreativeModTabs {
     }
 
     private static void geology(CreativeModeTab.Output output) {
-        // --- MINERALS & ORES ---
-        // Every gem lists the same way: gem, rough gem, then its ores in stone, deepslate and every rock
-        for (var gem : NTBlocks.GEMS) {
-            gem(output, gem);
-        }
-
-        output.accept(NTItems.LIGNITE_COAL.get());
-        output.accept(NTBlocks.LIGNITE_BLOCK.get());
-        output.accept(NTBlocks.LIGNITE_ORE.get());
-        output.accept(NTBlocks.DEEPSLATE_LIGNITE_ORE.get());
-        output.accept(NTBlocks.LIGNITE_NETHER_ORE.get());
-        output.accept(NTBlocks.LIGNITE_END_ORE.get());
-
         // --- ROCKS ---
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
             output.accept(rock.rock.get());
@@ -279,12 +265,5 @@ public class NTCreativeModTabs {
         output.accept(NTBlocks.SMOOTH_WHITE_SANDSTONE_SLAB.get());
         output.accept(NTBlocks.CUT_WHITE_SANDSTONE_SLAB.get());
 
-    }
-
-    /** One gem's entries: the gem, the rough gem, then every ore of that gem (stone, deepslate and host rocks). */
-    private static void gem(CreativeModeTab.Output output, NTGem gem) {
-        output.accept(gem.cut.get());
-        output.accept(gem.raw.get());
-        gem.ores.values().forEach(ore -> output.accept(ore.get()));
     }
 }

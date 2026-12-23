@@ -68,11 +68,6 @@ public class NTOverworldRegion extends Region {
                     .erosion(-1.0F, 0.55F)
                     .weirdness(band[0], band[1]);
         }
-        // ---- Coasts: warm beaches become dunes, temperate beaches become tidal flats ----
-        slots.give(NTBiomes.COASTAL_DUNES, Config.ENABLE_COASTAL_DUNES::get, Biomes.BEACH)
-                .temperature(0.2F, 1.0F);
-        slots.give(NTBiomes.TIDAL_FLATS, Config.ENABLE_TIDAL_FLATS::get, Biomes.BEACH)
-                .temperature(-0.45F, 0.2F);
         // The Royal Forest is a grove in the valleys, placed the way the cherry grove is: it takes the mild-climate part of
         // the cherry grove and meadow slots (the low, sheltered ground between the mountains), so it never replaces ordinary forest.
         slots.give(NTBiomes.ROYAL_FOREST, Config.ENABLE_ROYAL_FOREST::get, Biomes.CHERRY_GROVE, Biomes.MEADOW)

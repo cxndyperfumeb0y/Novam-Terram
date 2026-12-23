@@ -16,12 +16,6 @@
               },
               {
                 "data": {
-                  "Name": "novamterram:prickly_pear"
-                },
-                "weight": 5
-              },
-              {
-                "data": {
                   "Name": "minecraft:dead_bush"
                 },
                 "weight": 5

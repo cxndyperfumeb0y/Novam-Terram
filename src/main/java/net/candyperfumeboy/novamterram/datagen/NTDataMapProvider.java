@@ -25,7 +25,6 @@ public class NTDataMapProvider extends DataMapProvider {
         // FURNACE FUELS
         // ==========================================
         this.builder(NeoForgeDataMaps.FURNACE_FUELS)
-                .add(NTItems.LIGNITE_COAL.getId(), new FurnaceFuel(1200), false)
                 .add(NTItems.SPRUCE_CONE.getId(), new FurnaceFuel(300), false)
                 // Peat burns slowly, about half as long as coal; the block is four peat
                 .add(NTItems.PEAT_TURF.getId(), new FurnaceFuel(800), false)

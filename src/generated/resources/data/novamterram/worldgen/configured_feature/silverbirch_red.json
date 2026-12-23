@@ -10,12 +10,6 @@
             "entries": [
               {
                 "data": {
-                  "Name": "novamterram:cardinal_flower"
-                },
-                "weight": 4
-              },
-              {
-                "data": {
                   "Name": "minecraft:poppy"
                 },
                 "weight": 3
@@ -31,12 +25,6 @@
                   "Name": "novamterram:red_baneberry"
                 },
                 "weight": 4
-              },
-              {
-                "data": {
-                  "Name": "novamterram:lingonberry"
-                },
-                "weight": 3
               }
             ]
           }

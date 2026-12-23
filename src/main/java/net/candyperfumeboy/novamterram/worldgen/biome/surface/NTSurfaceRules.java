@@ -216,7 +216,6 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.AMBER_SANDS,    when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 forBiome(NTBiomes.RIVERINE_OASIS, when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 forBiome(NTBiomes.MYRTLE_FIELDS,  when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
-                forBiome(NTBiomes.COASTAL_DUNES,  when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
                 // chalk: the pale downland under the bluebell woods
                 forBiome(NTBiomes.BLUEBELL_WOODS, when(aboveDeepslate, sequence(
                         band("nt_downs_limestone_a", 60, 62, rock(NTBlocks.LIMESTONE)),
@@ -248,7 +247,6 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.WILLOW_BOTTOMLAND, when(aboveDeepslate, when(blotch, graded(NTBlocks.SHALE, NTBlocks.LIMESTONE, "nt_bottom_limestone", 30, 38)))),
                 forBiome(NTBiomes.ALDER_CARR,     when(aboveDeepslate, when(blotch, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_carr_slate", 24, 32)))),
                 // mudstone of the flats (shale over slate)
-                forBiome(NTBiomes.TIDAL_FLATS,    when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_flats_slate", 24, 32))),
 
                 // Vanilla biomes get the three rocks of the everyday landscape, in broad patches. These start
                 // below the surface layers, so the grass, dirt and sand on top stay as they are.
@@ -376,8 +374,6 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.LARCH_MUSKEG, larchMuskeg()),
                 forBiome(NTBiomes.BLACKWOOD_FOREST, blackwoodForest()),
 
-                forBiome(NTBiomes.COASTAL_DUNES, coastalDunes()),
-                forBiome(NTBiomes.TIDAL_FLATS, tidalFlats()),
                 forBiome(NTBiomes.WILLOW_BOTTOMLAND, willowBottomland()),
                 forBiome(NTBiomes.ALDER_CARR, alderCarr()),
                 forBiome(NTBiomes.MONSOON_FOREST, monsoonForest()),
@@ -598,21 +594,6 @@ public class NTSurfaceRules {
         return surface(sequence(
                 when(noise(Noises.GRAVEL, 0.62), GRAVEL),                    // desert pavement
                 SAND), SANDSTONE);
-    }
-
-    // ---- Coastal Dunes: sand and sandstone, with grassy crests ----
-    private static RuleSource coastalDunes() {
-        return surface(sequence(
-                when(SurfaceRules.waterBlockCheck(0, 0), when(noise(Noises.PATCH, 0.4), GRASS)),   // grassy crests above the water
-                SAND), SANDSTONE);
-    }
-
-    // ---- Tidal Flats: mud and clay flats with sand between ----
-    private static RuleSource tidalFlats() {
-        return surface(sequence(
-                when(noise(Noises.SWAMP, -0.1), MUD),
-                when(noise(Noises.PATCH, 0.3), CLAY),
-                SAND), DIRT);
     }
 
     // ---- Willow Bottomland: wet river-bank soil, mud and gravel at the water ----

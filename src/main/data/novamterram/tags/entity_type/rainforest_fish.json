@@ -2,9 +2,6 @@
   "replace": false,
   "values": [
     "novamterram:piranha",
-    "novamterram:neon_tetra",
-    "novamterram:arapaima",
-    "novamterram:koi",
-    "novamterram:snakehead"
+    "novamterram:koi"
   ]
 }

@@ -1,7 +1,6 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
-import net.candyperfumeboy.novamterram.block.NTGem;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomeTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
@@ -31,8 +30,7 @@ import net.neoforged.neoforge.common.world.BiomeModifiers;
 import java.util.List;
 
 /**
- * Everything underground that is not a rock body: the ores of every gem (see NTGem, one ore feature per gem
- * per host) and the cave and rock shapes of the geology (see CaveFeatures): stalactites and stalagmites,
+ * Everything underground that is not a rock body: the cave and rock shapes of the geology (see CaveFeatures): stalactites and stalagmites,
  * flowstone, travertine terraces, cave springs, natural bridges, contact marble and dikes.
  * The three bootstrap methods are called from NTConfiguredFeatures, NTPlacedFeatures and NTBiomeModifiers.
  * <p>
@@ -61,29 +59,8 @@ public class NTGeologyWorldgen {
         return NTBiomeModifiers.registerKey(name);
     }
 
-    private static String oreName(NTGem gem, NTGem.Ore spec) {
-        return gem.name + "_" + spec.host() + "_ore";
-    }
-
     // ---------------- configured features ----------------
     public static void configured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-        // Gem ores: plain stone makes both the stone and the deepslate ore, a rock only its own
-        for (NTGem gem : NTBlocks.GEMS) {
-            for (NTGem.Ore spec : gem.specs) {
-                OreConfiguration ore;
-                if (spec.host().equals("stone")) {
-                    ore = new OreConfiguration(List.of(
-                            OreConfiguration.target(new BlockMatchTest(Blocks.STONE), gem.ores.get("stone").get().defaultBlockState()),
-                            OreConfiguration.target(new BlockMatchTest(Blocks.DEEPSLATE), gem.ores.get("deepslate").get().defaultBlockState())),
-                            spec.size());
-                } else {
-                    ore = new OreConfiguration(new BlockMatchTest(NTBlocks.hostBlock(spec.host())),
-                            gem.ores.get(spec.host()).get().defaultBlockState(), spec.size());
-                }
-                context.register(cKey(oreName(gem, spec)), new ConfiguredFeature<>(Feature.ORE, ore));
-            }
-        }
-
         none(context, FORMATIONS, NTFeatures.CAVE_FORMATIONS.get());
         none(context, FLOWSTONE, NTFeatures.FLOWSTONE.get());
         none(context, TERRACES, NTFeatures.TRAVERTINE_TERRACES.get());
@@ -110,13 +87,6 @@ public class NTGeologyWorldgen {
     // ---------------- placed features ----------------
     public static void placed(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
-
-        for (NTGem gem : NTBlocks.GEMS) {
-            for (NTGem.Ore spec : gem.specs) {
-                place(context, configured, oreName(gem, spec), NTPlacedFeatures.commonOrePlacement(spec.count(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(spec.minY()), VerticalAnchor.absolute(spec.maxY()))));
-            }
-        }
 
         // Cave features start at a random point and look for the ceiling or floor themselves, so they only need
         // many tries at random heights; a try that starts in rock is thrown away at once
@@ -155,13 +125,6 @@ public class NTGeologyWorldgen {
         HolderGetter<PlacedFeature> features = context.lookup(Registries.PLACED_FEATURE);
         HolderSet<Biome> overworld = biomes.getOrThrow(BiomeTags.IS_OVERWORLD);
 
-        for (NTGem gem : NTBlocks.GEMS) {
-            for (NTGem.Ore spec : gem.specs) {
-                add(context, "rock_30_" + gem.name + "_" + spec.host(), oreBiomes(biomes, spec.biomes()), features,
-                        oreName(gem, spec), GenerationStep.Decoration.UNDERGROUND_ORES);
-            }
-        }
-
         add(context, "rock_60_cave_formations", overworld, features, FORMATIONS, GenerationStep.Decoration.UNDERGROUND_DECORATION);
         add(context, "rock_61_flowstone", overworld, features, FLOWSTONE, GenerationStep.Decoration.UNDERGROUND_DECORATION);
         add(context, "rock_62_travertine_terraces", overworld, features, TERRACES, GenerationStep.Decoration.UNDERGROUND_DECORATION);
@@ -178,25 +141,6 @@ public class NTGeologyWorldgen {
 
         add(context, "rock_08_basalt_dike", overworld, features, BASALT_DIKE, GenerationStep.Decoration.UNDERGROUND_ORES);
         add(context, "rock_08_serpentinite_dike", overworld, features, SERPENTINITE_DIKE, GenerationStep.Decoration.UNDERGROUND_ORES);
-    }
-
-    /**
-     * Where an ore forms: a rock's name means the biomes that rock is in, "opal" the swamp, taiga and lush caves,
-     * anything else every overworld biome. The ore only replaces its host block, so where there is none, nothing generates.
-     */
-    private static HolderSet<Biome> oreBiomes(HolderGetter<Biome> biomes, String where) {
-        return switch (where) {
-            case "marble" -> biomes.getOrThrow(NTBiomeTags.HAS_MARBLE);
-            case "limestone" -> biomes.getOrThrow(NTBiomeTags.HAS_LIMESTONE);
-            case "slate" -> biomes.getOrThrow(NTBiomeTags.HAS_SLATE);
-            case "serpentinite" -> biomes.getOrThrow(NTBiomeTags.HAS_SERPENTINITE);
-            case "rhyolite" -> biomes.getOrThrow(NTBiomeTags.HAS_RHYOLITE);
-            case "gneiss" -> biomes.getOrThrow(NTBiomeTags.HAS_GNEISS);
-            case "travertine" -> biomes.getOrThrow(NTBiomeTags.HAS_TRAVERTINE);
-            case "opal" -> HolderSet.direct(biomes.getOrThrow(Biomes.SWAMP), biomes.getOrThrow(Biomes.TAIGA),
-                    biomes.getOrThrow(Biomes.LUSH_CAVES));
-            default -> biomes.getOrThrow(BiomeTags.IS_OVERWORLD);
-        };
     }
 
     private static void add(BootstrapContext<BiomeModifier> context, String name, HolderSet<Biome> biomes,

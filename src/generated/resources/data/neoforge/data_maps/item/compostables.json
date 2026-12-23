@@ -57,9 +57,6 @@
     "novamterram:baobab_sapling": {
       "chance": 0.3
     },
-    "novamterram:blanket_flower": {
-      "chance": 0.65
-    },
     "novamterram:bleeding_heart": {
       "chance": 0.65
     },
@@ -99,9 +96,6 @@
     "novamterram:california_poppy": {
       "chance": 0.65
     },
-    "novamterram:cardinal_flower": {
-      "chance": 0.65
-    },
     "novamterram:cattail": {
       "chance": 0.65
     },
@@ -110,9 +104,6 @@
     },
     "novamterram:chocolate_bar": {
       "chance": 0.85
-    },
-    "novamterram:coltsfoot": {
-      "chance": 0.65
     },
     "novamterram:cotton_grass": {
       "chance": 0.65
@@ -129,17 +120,11 @@
     "novamterram:dry_grass": {
       "chance": 0.3
     },
-    "novamterram:elephant_grass": {
-      "chance": 0.5
-    },
     "novamterram:flame_azalea": {
       "chance": 0.65
     },
     "novamterram:fraser_fir_leaves": {
       "chance": 0.3
-    },
-    "novamterram:frost_fern": {
-      "chance": 0.5
     },
     "novamterram:frost_lupine": {
       "chance": 0.65
@@ -155,12 +140,6 @@
     },
     "novamterram:golden_aspen_leaves": {
       "chance": 0.3
-    },
-    "novamterram:golden_broom": {
-      "chance": 0.65
-    },
-    "novamterram:golden_crocus": {
-      "chance": 0.65
     },
     "novamterram:goldenrod": {
       "chance": 0.65
@@ -219,9 +198,6 @@
     "novamterram:lavender_petals": {
       "chance": 0.3
     },
-    "novamterram:lingonberry": {
-      "chance": 0.65
-    },
     "novamterram:mahogany_leaves": {
       "chance": 0.3
     },
@@ -236,9 +212,6 @@
     },
     "novamterram:maple_sapling": {
       "chance": 0.3
-    },
-    "novamterram:marsh_marigold": {
-      "chance": 0.65
     },
     "novamterram:miombo_leaves": {
       "chance": 0.3
@@ -278,9 +251,6 @@
     },
     "novamterram:papaya_plant": {
       "chance": 0.5
-    },
-    "novamterram:pasqueflower": {
-      "chance": 0.65
     },
     "novamterram:passion_fruit": {
       "chance": 0.5
@@ -327,13 +297,7 @@
     "novamterram:prairie_clover": {
       "chance": 0.65
     },
-    "novamterram:prickly_pear": {
-      "chance": 0.5
-    },
     "novamterram:protea": {
-      "chance": 0.65
-    },
-    "novamterram:purple_bluebell": {
       "chance": 0.65
     },
     "novamterram:purple_coneflower": {
@@ -396,17 +360,11 @@
     "novamterram:sagebrush": {
       "chance": 0.5
     },
-    "novamterram:siberian_squill": {
-      "chance": 0.65
-    },
     "novamterram:silver_sage": {
       "chance": 0.65
     },
     "novamterram:silverbirch_sapling": {
       "chance": 0.3
-    },
-    "novamterram:skunk_cabbage": {
-      "chance": 0.5
     },
     "novamterram:snowdrop": {
       "chance": 0.65
@@ -416,9 +374,6 @@
     },
     "novamterram:sundew": {
       "chance": 0.65
-    },
-    "novamterram:sword_fern": {
-      "chance": 0.5
     },
     "novamterram:teak_leaves": {
       "chance": 0.3
@@ -433,12 +388,6 @@
       "chance": 0.65
     },
     "novamterram:trillium": {
-      "chance": 0.65
-    },
-    "novamterram:twinflower": {
-      "chance": 0.65
-    },
-    "novamterram:violet_crocus": {
       "chance": 0.65
     },
     "novamterram:violet_paulownia_leaves": {
@@ -471,9 +420,6 @@
     "novamterram:wild_columbine": {
       "chance": 0.65
     },
-    "novamterram:wild_lavender": {
-      "chance": 0.65
-    },
     "novamterram:willow_leaves": {
       "chance": 0.3
     },
@@ -485,9 +431,6 @@
     },
     "novamterram:wisteria_sapling": {
       "chance": 0.3
-    },
-    "novamterram:wood_sorrel": {
-      "chance": 0.5
     },
     "novamterram:yareta": {
       "chance": 0.5

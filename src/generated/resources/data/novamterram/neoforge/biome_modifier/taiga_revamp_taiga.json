@@ -3,7 +3,6 @@
   "biomes": "minecraft:taiga",
   "features": [
     "novamterram:taiga_revamp_taiga_fir",
-    "novamterram:taiga_revamp_taiga_frost_spruce",
     "novamterram:taiga_revamp_taiga_spire_spruce",
     "novamterram:taiga_revamp_taiga_windswept_spruce",
     "novamterram:taiga_revamp_taiga_black_spruce"

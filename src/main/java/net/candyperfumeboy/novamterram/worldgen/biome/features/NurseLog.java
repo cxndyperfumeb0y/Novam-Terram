@@ -65,16 +65,10 @@ public class NurseLog extends Feature<BlockStateConfiguration> {
             BlockPos top = spots[i].above();
             if (!level.isEmptyBlock(top)) continue;
             float r = random.nextFloat();
-            if (r < 0.40F) {
+            if (r < 0.50F) {
                 level.setBlock(top, Blocks.MOSS_CARPET.defaultBlockState(), 2);
-            } else if (r < 0.58F) {
-                level.setBlock(top, NTBlocks.SWORD_FERN.get().defaultBlockState(), 2);
-            } else if (r < 0.70F) {
-                level.setBlock(top, NTBlocks.WOOD_SORREL.get().defaultBlockState(), 2);
-            } else if (r < 0.80F) {
+            } else if (r < 0.64F) {
                 level.setBlock(top, (random.nextBoolean() ? Blocks.BROWN_MUSHROOM : Blocks.RED_MUSHROOM).defaultBlockState(), 2);
-            } else if (r < 0.84F) {
-                level.setBlock(top, NTBlocks.SKUNK_CABBAGE.get().defaultBlockState(), 2);
             }
         }
         return true;

@@ -16,31 +16,7 @@
               },
               {
                 "data": {
-                  "Name": "novamterram:violet_crocus"
-                },
-                "weight": 5
-              },
-              {
-                "data": {
-                  "Name": "novamterram:golden_crocus"
-                },
-                "weight": 4
-              },
-              {
-                "data": {
-                  "Name": "novamterram:pasqueflower"
-                },
-                "weight": 3
-              },
-              {
-                "data": {
-                  "Name": "novamterram:coltsfoot"
-                },
-                "weight": 3
-              },
-              {
-                "data": {
-                  "Name": "novamterram:siberian_squill"
+                  "Name": "minecraft:azure_bluet"
                 },
                 "weight": 3
               }

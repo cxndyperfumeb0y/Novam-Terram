@@ -113,18 +113,6 @@ final class NTPlacedTerrain {
         register(context, FOREST_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.MOSSY_COBBLESTONE_BOULDER),
                 onGround(RarityFilter.onAverageOnceEvery(24)));
 
-        register(context, LIGNITE_ORE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.OVERWORLD_LIGNITE_ORE_KEY),
-                NTPlacedFeatures.commonOrePlacement(12,
-                        HeightRangePlacement.triangle(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(80))));
-
-        register(context, NETHER_LIGNITE_ORE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.NETHER_LIGNITE_ORE_KEY),
-                NTPlacedFeatures.commonOrePlacement(9,
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(80))));
-
-        register(context, END_LIGNITE_ORE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.END_LIGNITE_ORE_KEY),
-                NTPlacedFeatures.commonOrePlacement(12,
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(80))));
-
         // ======================================================================
         //  GEOLOGY (the numbers are: how many bodies per chunk, and the height range they sit in)
         // ======================================================================

@@ -42,8 +42,6 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         // ==========================================
         // MINERALS & SANDSTONE
         // ==========================================
-        dropSelf(NTBlocks.LIGNITE_BLOCK.get());
-
         // Olivine Set
         dropSelf(NTBlocks.OLIVINE_SAND.get());
         dropSelf(NTBlocks.OLIVINE_SANDSTONE.get());
@@ -86,19 +84,6 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         // New Blocks
         dropSelf(NTBlocks.SAFFRON_MOSS.get());
         dropSelf(NTBlocks.PETRIFIED_CACTUS.get());
-
-        // ==========================================
-        // ORES
-        // ==========================================
-        add(NTBlocks.LIGNITE_ORE.get(), block -> createOreDrop(block, NTItems.LIGNITE_COAL.get()));
-        add(NTBlocks.DEEPSLATE_LIGNITE_ORE.get(), block -> createOreDrop(block, NTItems.LIGNITE_COAL.get()));
-        add(NTBlocks.LIGNITE_NETHER_ORE.get(), block -> createOreDrop(block, NTItems.LIGNITE_COAL.get()));
-        add(NTBlocks.LIGNITE_END_ORE.get(), block -> createOreDrop(block, NTItems.LIGNITE_COAL.get()));
-
-        // Every ore that holds a gem drops that gem's raw form (stone, deepslate and rock hosts alike)
-        for (net.candyperfumeboy.novamterram.block.NTGem gem : NTBlocks.GEMS) {
-            gem.ores.values().forEach(ore -> add(ore.get(), block -> createMultipleOreDrops(block, gem.raw.get(), 1, 3)));
-        }
 
         // Rocks: mining the rock gives cobbled rock (silk touch gives the rock itself), like stone
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
@@ -203,7 +188,6 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.HEATHER_WREATH.get());
         dropSelf(NTBlocks.GLOWCAP.get());
         dropSelf(NTBlocks.CHANTERELLE.get());
-        NTBlocks.BIRD_FEEDERS.values().forEach(feeder -> dropSelf(feeder.get()));
         dropSelf(NTBlocks.WHITE_PUMPKIN.get());
         dropSelf(NTBlocks.STRIPED_SQUASH.get());
         dropSelf(NTBlocks.STRIPED_JACK_O_LANTERN.get());

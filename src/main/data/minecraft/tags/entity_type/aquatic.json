@@ -1,11 +1,6 @@
 {
   "replace": false,
   "values": [
-    "novamterram:pike",
-    "novamterram:perch",
-    "novamterram:arapaima",
-    "novamterram:sardine",
-    "novamterram:clownfish",
     "novamterram:trout",
     "novamterram:steelhead",
     "novamterram:arctic_char",
@@ -14,20 +9,14 @@
     "novamterram:gar",
     "novamterram:carp",
     "novamterram:koi",
-    "novamterram:snakehead",
     "novamterram:piranha",
-    "novamterram:neon_tetra",
     "novamterram:tilapia",
     "novamterram:pupfish",
-    "novamterram:sturgeon",
     "novamterram:tuna",
     "novamterram:mackerel",
     "novamterram:herring",
     "novamterram:grouper",
     "novamterram:blue_tang",
-    "novamterram:angelfish",
-    "novamterram:mahi_mahi",
-    "novamterram:swordfish",
     "novamterram:river_dolphin"
   ]
 }

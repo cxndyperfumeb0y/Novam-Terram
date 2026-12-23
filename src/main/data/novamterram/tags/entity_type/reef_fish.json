@@ -1,10 +1,7 @@
 {
   "replace": false,
   "values": [
-    "novamterram:clownfish",
     "novamterram:blue_tang",
-    "novamterram:angelfish",
-    "novamterram:grouper",
-    "novamterram:mahi_mahi"
+    "novamterram:grouper"
   ]
 }

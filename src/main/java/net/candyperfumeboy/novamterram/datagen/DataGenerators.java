@@ -31,10 +31,6 @@ public class DataGenerators {
             NTDatapackProvider datapack = new NTDatapackProvider(packOutput, lookupProvider);
             generator.addProvider(true, datapack);
 
-            // Advancements need the real biome entries, so they read from the datapack provider's output
-            generator.addProvider(true, new net.neoforged.neoforge.common.data.AdvancementProvider(packOutput,
-                    datapack.getRegistryProvider(), existingFileHelper, List.of(new NTAdvancements())));
-
             // 2. Loot Tables
             generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
                     List.of(new LootTableProvider.SubProviderEntry(NTBlockLootTableProvider::new, LootContextParamSets.BLOCK)), lookupProvider));

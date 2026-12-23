@@ -171,16 +171,10 @@ public class NovamTerramClient {
         event.registerEntityRenderer(NTEntities.BROWN_BEAR.get(), BrownBearRenderer::new);
         event.registerEntityRenderer(NTEntities.SUN_BEAR.get(), net.candyperfumeboy.novamterram.entities.custom.bears.SunBearRenderer::new);
         event.registerEntityRenderer(NTEntities.SEAL.get(), SealRenderer::new);
-        event.registerEntityRenderer(NTEntities.OTTER.get(), net.candyperfumeboy.novamterram.entities.custom.otter.OtterRenderer::new);
         // every dolphin gets the varied skins; the river dolphin its pink one
         event.<net.minecraft.world.entity.animal.Dolphin>registerEntityRenderer(EntityType.DOLPHIN, net.candyperfumeboy.novamterram.entities.custom.dolphin.NTDolphinRenderer::new);
         event.<net.minecraft.world.entity.animal.Dolphin>registerEntityRenderer(NTEntities.RIVER_DOLPHIN.get(), net.candyperfumeboy.novamterram.entities.custom.dolphin.NTDolphinRenderer::new);
         event.<net.minecraft.world.entity.animal.Dolphin>registerEntityRenderer(NTEntities.DOLPHIN_CALF.get(), net.candyperfumeboy.novamterram.entities.custom.dolphin.NTDolphinRenderer::new);
-        event.registerEntityRenderer(NTEntities.PIKE.get(), c -> new net.candyperfumeboy.novamterram.entities.custom.fish.NTFishRenderer(c, "pike", true, 1.2F));
-        event.registerEntityRenderer(NTEntities.PERCH.get(), c -> new net.candyperfumeboy.novamterram.entities.custom.fish.NTFishRenderer(c, "perch", false, 1.0F));
-        event.registerEntityRenderer(NTEntities.ARAPAIMA.get(), c -> new net.candyperfumeboy.novamterram.entities.custom.fish.NTFishRenderer(c, "arapaima", true, 1.7F));
-        event.registerEntityRenderer(NTEntities.SARDINE.get(), c -> new net.candyperfumeboy.novamterram.entities.custom.fish.NTFishRenderer(c, "sardine", false, 0.7F));
-        event.registerEntityRenderer(NTEntities.CLOWNFISH.get(), c -> new net.candyperfumeboy.novamterram.entities.custom.fish.NTFishRenderer(c, "clownfish", false, 0.7F));
         for (net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.Species fish : net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.ALL) {
             event.registerEntityRenderer(fish.type.get(), c -> new net.candyperfumeboy.novamterram.entities.custom.fish.NTFishRenderer(c, fish.name, fish.salmonBody, fish.scale));
         }
@@ -216,7 +210,6 @@ public class NovamTerramClient {
         event.registerLayerDefinition(NTModelLayers.FAUN_LAYER, FaunModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.BROWN_BEAR_LAYER, NTBearModel::createBrownBodyLayer);
         event.registerLayerDefinition(NTModelLayers.SEAL_LAYER, SealModel::createBodyLayer);
-        event.registerLayerDefinition(NTModelLayers.OTTER_LAYER, net.candyperfumeboy.novamterram.entities.custom.otter.OtterModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.GOAT_BELL_LAYER, net.candyperfumeboy.novamterram.entities.custom.herd.GoatBellLayer::createLayer);
         event.registerLayerDefinition(NTModelLayers.SPECTACLED_BEAR_LAYER, NTBearModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.SPECTACLED_SADDLE_LAYER, NTBearModel::createSaddleLayer);

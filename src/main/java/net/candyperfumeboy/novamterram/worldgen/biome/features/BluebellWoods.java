@@ -228,7 +228,7 @@ public final class BluebellWoods {
             float flowerChance = (glade ? (edge ? 0.3F : 0.6F) : (edge ? 0.2F : 0.45F)) + 0.12F;
 
             if (roll < flowerChance) {
-                Block flower = purple ? NTBlocks.PURPLE_BLUEBELL.get() : NTBlocks.BLUEBELL.get();
+                Block flower = NTBlocks.BLUEBELL.get();
                 level.setBlock(pos, flower.defaultBlockState(), 2);
             } else if (roll < flowerChance + 0.05F) {
                 level.setBlock(pos, (glade ? Blocks.LILY_OF_THE_VALLEY : Blocks.SHORT_GRASS).defaultBlockState(), 2);

@@ -74,8 +74,6 @@ final class NTConfiguredPlants {
         // Matorral Hills: golden broom, wild lavender and rosemary between the bushes; pampas grass and puya stand tall above them
         register(context, MATORRAL_FLOWERS_KEY, Feature.RANDOM_PATCH,
                 patch(36, 6, 2, mix()
-                        .add(NTBlocks.GOLDEN_BROOM.get().defaultBlockState(), 6)
-                        .add(NTBlocks.WILD_LAVENDER.get().defaultBlockState(), 8)
                         .add(NTBlocks.ROSEMARY.get().defaultBlockState(), 6)
                         .add(NTBlocks.AGAVE.get().defaultBlockState(), 3)
                         .add(Blocks.SHORT_GRASS.defaultBlockState(), 8)))
@@ -129,7 +127,6 @@ final class NTConfiguredPlants {
                 patch(28, 6, 2, mix()
                         .add(NTBlocks.PURPLE_CONEFLOWER.get().defaultBlockState(), 8)
                         .add(NTBlocks.PRAIRIE_CLOVER.get().defaultBlockState(), 7)
-                        .add(NTBlocks.BLANKET_FLOWER.get().defaultBlockState(), 6)
                         .add(NTBlocks.SAGEBRUSH.get().defaultBlockState(), 3)
                         .add(Blocks.DANDELION.defaultBlockState(), 3)))
         ;
@@ -137,7 +134,6 @@ final class NTConfiguredPlants {
         register(context, DESERT_FLOWERS_KEY, Feature.RANDOM_PATCH,
                 patch(20, 6, 2, mix()
                         .add(NTBlocks.DESERT_MARIGOLD.get().defaultBlockState(), 6)
-                        .add(NTBlocks.PRICKLY_PEAR.get().defaultBlockState(), 5)
                         .add(Blocks.DEAD_BUSH.defaultBlockState(), 5)))
         ;
         register(context, SAHEL_GRASS_KEY, Feature.RANDOM_PATCH,
@@ -147,7 +143,6 @@ final class NTConfiguredPlants {
                         .add(NTBlocks.RED_ALOE.get().defaultBlockState(), 2)));
         register(context, SAVANNA_TALL_KEY, Feature.RANDOM_PATCH,
                 patch(40, 6, 2, mix()
-                        .add(NTBlocks.ELEPHANT_GRASS.get().defaultBlockState(), 7)
                         .add(NTBlocks.TORCH_LILY.get().defaultBlockState(), 2)));
 
         register(context, RAINFOREST_GRASS, Feature.RANDOM_PATCH,
@@ -342,29 +337,22 @@ final class NTConfiguredPlants {
         register(context, BLUE_FROST_MEADOW, Feature.FLOWER,
                 patch(36, 6, 2, mix()
                         .add(NTBlocks.GLACIER_LILY.get().defaultBlockState(), 4)
-                        .add(NTBlocks.FROSTBELL.get().defaultBlockState(), 4)
-                        .add(NTBlocks.FROST_FERN.get().defaultBlockState(), 3)));
+                        .add(NTBlocks.FROSTBELL.get().defaultBlockState(), 4)));
         register(context, BLUE_LUPINE_PATCH, Feature.RANDOM_PATCH,
                 patch(40, 5, 2, BlockStateProvider.simple(NTBlocks.FROST_LUPINE.get().defaultBlockState())));
         // Thaw Meadows: snowdrops, crocuses and pasqueflowers coming up through the melt
         register(context, THAW_FLOWERS_KEY, Feature.FLOWER,
                 patch(48, 7, 2, mix()
                         .add(NTBlocks.SNOWDROP.get().defaultBlockState(), 5)
-                        .add(NTBlocks.VIOLET_CROCUS.get().defaultBlockState(), 5)
-                        .add(NTBlocks.GOLDEN_CROCUS.get().defaultBlockState(), 4)
-                        .add(NTBlocks.PASQUEFLOWER.get().defaultBlockState(), 3)
-                        .add(NTBlocks.COLTSFOOT.get().defaultBlockState(), 3)
-                        .add(NTBlocks.SIBERIAN_SQUILL.get().defaultBlockState(), 3)));
+                        .add(Blocks.AZURE_BLUET.defaultBlockState(), 3)));
         // ...blue squill carpets, the way they cover old meadows...
         register(context, THAW_SQUILL_KEY, Feature.RANDOM_PATCH,
                 patch(90, 4, 1, mix()
-                        .add(NTBlocks.SIBERIAN_SQUILL.get().defaultBlockState(), 5)
                         .add(NTBlocks.SNOWDROP.get().defaultBlockState(), 1)));
         // ...and the crocus drifts: tight clusters of a few dozen, the way they come up in old turf
         register(context, THAW_CROCUS_KEY, Feature.RANDOM_PATCH,
                 patch(64, 3, 1, mix()
-                        .add(NTBlocks.VIOLET_CROCUS.get().defaultBlockState(), 3)
-                        .add(NTBlocks.GOLDEN_CROCUS.get().defaultBlockState(), 1)));
+                        .add(Blocks.AZURE_BLUET.defaultBlockState(), 3)));
         // Larch Muskeg: cotton grass and sundews on the moss and peat
         register(context, BOG_PLANTS_KEY, Feature.RANDOM_PATCH,
                 patch(34, 5, 2, mix()
@@ -386,16 +374,13 @@ final class NTConfiguredPlants {
         // The red of the forest floor, against the white trunks: cardinal flowers, poppies, red tulips, baneberry, lingonberry
         register(context, SILVERBIRCH_RED_KEY, Feature.FLOWER,
                 patch(42, 6, 3, mix()
-                        .add(NTBlocks.CARDINAL_FLOWER.get().defaultBlockState(), 4)
                         .add(Blocks.POPPY.defaultBlockState(), 3)
                         .add(Blocks.RED_TULIP.defaultBlockState(), 2)
-                        .add(NTBlocks.RED_BANEBERRY.get().defaultBlockState(), 4)
-                        .add(NTBlocks.LINGONBERRY.get().defaultBlockState(), 3)));
+                        .add(NTBlocks.RED_BANEBERRY.get().defaultBlockState(), 4)));
         register(context, SILVERBIRCH_SNOWBELLS_KEY, Feature.FLOWER,
                 patch(24, 5, 2, mix()
                         .add(NTBlocks.FROSTBELL.get().defaultBlockState(), 3)
-                        .add(NTBlocks.GLACIER_LILY.get().defaultBlockState(), 3)
-                        .add(NTBlocks.FROST_FERN.get().defaultBlockState(), 3)));
+                        .add(NTBlocks.GLACIER_LILY.get().defaultBlockState(), 3)));
         // Heath balds: scattered azalea shrubs (the mountain laurel and rhododendron of the Appalachian balds)
         register(context, APPALACHIAN_BALD_SHRUBS, Feature.RANDOM_PATCH,
                 patch(30, 6, 2, mix()
@@ -407,8 +392,6 @@ final class NTConfiguredPlants {
         // Adirondack floor: bunchberry carpets and lingonberry mats under the spruce
         register(context, BUNCHBERRY_PATCH, Feature.FLOWER,
                 patch(40, 5, 2, BlockStateProvider.simple(NTBlocks.BUNCHBERRY.get().defaultBlockState())));
-        register(context, LINGONBERRY_PATCH, Feature.RANDOM_PATCH,
-                patch(26, 4, 2, BlockStateProvider.simple(NTBlocks.LINGONBERRY.get().defaultBlockState())));
         // Appalachian coves: trillium, bleeding heart and columbine under flame azalea, with bracken
         register(context, COVE_WILDFLOWER_PATCH, Feature.FLOWER,
                 patch(36, 6, 2, mix()
@@ -441,9 +424,7 @@ final class NTConfiguredPlants {
         // Blackwood Forest floor: twinflower and wintergreen in the needle litter, with lingonberry, bunchberry and ferns
         register(context, BLACKWOOD_FLOOR_KEY, Feature.RANDOM_PATCH,
                 patch(40, 6, 2, mix()
-                        .add(NTBlocks.TWINFLOWER.get().defaultBlockState(), 4)
                         .add(NTBlocks.WINTERGREEN.get().defaultBlockState(), 5)
-                        .add(NTBlocks.LINGONBERRY.get().defaultBlockState(), 2)
                         .add(NTBlocks.BUNCHBERRY.get().defaultBlockState(), 2)
                         .add(Blocks.FERN.defaultBlockState(), 3)));
         // ...and the mushrooms of a dark wood: porcini and chanterelle, with the common brown and red caps
@@ -462,8 +443,7 @@ final class NTConfiguredPlants {
         register(context, OZARK_FLOWER_PATCH, Feature.FLOWER,
                 patch(40, 6, 2, mix()
                         .add(NTBlocks.PURPLE_CONEFLOWER.get().defaultBlockState(), 4)
-                        .add(NTBlocks.WILD_COLUMBINE.get().defaultBlockState(), 3)
-                        .add(NTBlocks.CARDINAL_FLOWER.get().defaultBlockState(), 2)));
+                        .add(NTBlocks.WILD_COLUMBINE.get().defaultBlockState(), 3)));
 
         register(context, SILVER_SAGE_PATCH, Feature.RANDOM_PATCH,
                 FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK,

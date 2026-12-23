@@ -18,8 +18,6 @@ public class NTModelLayers {
     public static final ModelLayerLocation GOAT_BELL_LAYER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "goat_bell"), "main");
 
-    public static final ModelLayerLocation OTTER_LAYER = new ModelLayerLocation(
-            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "otter"), "main");
 
     public static final ModelLayerLocation SEAL_LAYER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "seal"), "main");

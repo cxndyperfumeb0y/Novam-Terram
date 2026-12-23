@@ -65,7 +65,6 @@ public final class NewBiomeFeatures {
     public static final ResourceKey<PlacedFeature> F_BIRCH_PLACED = NTPlacedFeatures.registerKey("newbiome_f_birch");
     public static final ResourceKey<PlacedFeature> F_GRASS_PLACED = NTPlacedFeatures.registerKey("newbiome_f_grass");
     public static final ResourceKey<PlacedFeature> F_FERNS_PLACED = NTPlacedFeatures.registerKey("newbiome_f_ferns");
-    public static final ResourceKey<PlacedFeature> F_LINGONBERRY_PLACED = NTPlacedFeatures.registerKey("newbiome_f_lingonberry");
     public static final ResourceKey<PlacedFeature> F_REEDS_PLACED = NTPlacedFeatures.registerKey("newbiome_f_reeds");
     public static final ResourceKey<PlacedFeature> F_MOSS_PLACED = NTPlacedFeatures.registerKey("newbiome_f_moss");
     public static final ResourceKey<PlacedFeature> F_ERRATIC_PLACED = NTPlacedFeatures.registerKey("newbiome_f_erratic");
@@ -160,7 +159,6 @@ public final class NewBiomeFeatures {
         p(context, "trees", F_BIRCH_PLACED, c.getOrThrow(NTConfiguredFeatures.KRUMMHOLZ_BIRCH_KEY), trees(RarityFilter.onAverageOnceEvery(6)));
         p(context, "plants", F_GRASS_PLACED, c.getOrThrow(VegetationFeatures.PATCH_GRASS), onSurface(CountPlacement.of(2)));
         p(context, "plants", F_FERNS_PLACED, c.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN), onSurface(RarityFilter.onAverageOnceEvery(2)));
-        p(context, "plants", F_LINGONBERRY_PLACED, c.getOrThrow(NTConfiguredFeatures.LINGONBERRY_PATCH), onSurface(RarityFilter.onAverageOnceEvery(6)));
         p(context, "plants", F_REEDS_PLACED, c.getOrThrow(NTConfiguredFeatures.FROSTED_REEDS_CONFIGURED), onSurface(RarityFilter.onAverageOnceEvery(4)));
         p(context, "terrain", F_MOSS_PLACED, c.getOrThrow(NTConfiguredFeatures.SHORE_MOSS_KEY), onGround(CountPlacement.of(3)));
         p(context, "terrain", F_ERRATIC_PLACED, c.getOrThrow(NTConfiguredFeatures.GLACIAL_ERRATIC), onGround(RarityFilter.onAverageOnceEvery(8)));

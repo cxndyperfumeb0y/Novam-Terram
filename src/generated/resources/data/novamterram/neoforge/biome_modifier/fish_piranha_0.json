@@ -1,6 +1,10 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": "novamterram:rainforest",
+  "biomes": [
+    "novamterram:rainforest",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle"
+  ],
   "spawners": {
     "type": "novamterram:piranha",
     "maxCount": 8,

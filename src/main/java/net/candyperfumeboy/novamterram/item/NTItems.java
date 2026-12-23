@@ -26,7 +26,6 @@ public class NTItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(NovamTerram.MOD_ID);
 
     // --- MINERALS ---
-    public static final DeferredItem<Item> LIGNITE_COAL = ITEMS.registerSimpleItem("lignite_coal");
     /** Cut turf from peat blocks; a slow fuel. Four make a peat block. (Not named "peat": the block's own item already is.) */
     public static final DeferredItem<Item> PEAT_TURF = ITEMS.registerSimpleItem("peat_turf");
 
@@ -48,7 +47,7 @@ public class NTItems {
     public static final DeferredItem<Item> HICKORY_NUT = ITEMS.register("hickory_nut",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).fast().build())));
     public static final DeferredItem<Item> SAUTEED_CHANTERELLE = ITEMS.register("sauteed_chanterelle",
-            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build())));
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5f).build())));
 
     // ---- Flower honeys (honey bottle + two flowers) and foraged food ----
     public static final DeferredItem<Item> LAVENDER_HONEY = flowerHoney("lavender_honey", MobEffects.REGENERATION, 160, 0);
@@ -56,12 +55,12 @@ public class NTItems {
     public static final DeferredItem<Item> GOLDENROD_HONEY = flowerHoney("goldenrod_honey", MobEffects.MOVEMENT_SPEED, 900, 0);
     public static final DeferredItem<Item> COLUMBINE_HONEY = flowerHoney("columbine_honey", MobEffects.JUMP, 900, 1);
     public static final DeferredItem<Item> BERRY_PIE = ITEMS.register("berry_pie",
-            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.5f).build())));
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.3f).build())));
     public static final DeferredItem<Item> HONEYED_BERRIES = ITEMS.register("honeyed_berries",
-            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5f).fast().build())));
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).fast().build())));
     public static final DeferredItem<Item> FORAGERS_STEW = ITEMS.register("foragers_stew",
             () -> new ContainerFoodItem(new Item.Properties().stacksTo(1)
-                    .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8f)
+                    .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.6f)
                             .effect(() -> new MobEffectInstance(MobEffects.SATURATION, 40, 0), 1.0F).build()), Items.BOWL));
 
     // --- BLUE GROVE ---
@@ -78,36 +77,36 @@ public class NTItems {
             () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> SAFFRON_STEW = ITEMS.register("saffron_stew",
             () -> new ContainerFoodItem(new Item.Properties().stacksTo(1)
-                    .food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.9f).build()), Items.BOWL));
+                    .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.6f).build()), Items.BOWL));
     // --- AUTUMNAL TAIGA GOURDS ---
     public static final DeferredItem<Item> WHITE_PUMPKIN_SOUP = ITEMS.register("white_pumpkin_soup",
             () -> new ContainerFoodItem(new Item.Properties().stacksTo(1)
-                    .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8f).build()), Items.BOWL));
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build()), Items.BOWL));
     public static final DeferredItem<Item> STRIPED_SQUASH_SOUP = ITEMS.register("striped_squash_soup",
             () -> new ContainerFoodItem(new Item.Properties().stacksTo(1)
-                    .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8f).build()), Items.BOWL));
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build()), Items.BOWL));
     public static final DeferredItem<Item> ROASTED_SQUASH_SEEDS = ITEMS.register("roasted_squash_seeds",
-            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4f).fast().build())));
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).fast().build())));
     public static final DeferredItem<Item> POMEGRANATE = ITEMS.register("pomegranate",
-            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build())));
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).build())));
     // --- TROPICAL FRUIT AND CACAO (update 54) ---
     public static final DeferredItem<Item> PINEAPPLE = ITEMS.register("pineapple",
-            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build())));
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).build())));
     public static final DeferredItem<Item> BANANA = ITEMS.register("banana",
-            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4f).fast().build())));
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).fast().build())));
     public static final DeferredItem<Item> PAPAYA = ITEMS.register("papaya",
-            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build())));
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).build())));
     public static final DeferredItem<Item> PASSION_FRUIT = ITEMS.register("passion_fruit",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
     /** Chocolate: a quick sweet that gives a short burst of speed. */
     public static final DeferredItem<Item> CHOCOLATE_BAR = ITEMS.register("chocolate_bar",
-            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5f).fast()
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).fast()
                     .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F).build())));
     public static final DeferredItem<Item> CHOCOLATE_BANANA = ITEMS.register("chocolate_banana",
-            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.7f).build())));
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).build())));
     public static final DeferredItem<Item> TROPICAL_FRUIT_BOWL = ITEMS.register("tropical_fruit_bowl",
             () -> new ContainerFoodItem(new Item.Properties().stacksTo(1)
-                    .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8f).build()), Items.BOWL));
+                    .food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.6f).build()), Items.BOWL));
     public static final DeferredItem<Item> HOT_CHOCOLATE = tea("hot_chocolate", MobEffects.DIG_SPEED, 1200, false);
     public static final DeferredItem<Item> PINEAPPLE_JUICE = tea("pineapple_juice", MobEffects.JUMP, 1200, false);
     public static final DeferredItem<Item> ALMOND = ITEMS.register("almond",
@@ -152,7 +151,7 @@ public class NTItems {
     /** Myrtle honey: honey steeped with myrtle berries, a sweet drink that gives a short shield of absorption. */
     public static final DeferredItem<Item> MYRTLE_HONEY = ITEMS.register("myrtle_honey",
             () -> ContainerFoodItem.tea(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
-                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).alwaysEdible()
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3f).alwaysEdible()
                             .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 600, 0), 1.0F).build()), false));
 
     private static DeferredItem<Item> tea(String name, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,
@@ -183,19 +182,8 @@ public class NTItems {
             spawnEgg("brown_bear_spawn_egg", NTEntities.BROWN_BEAR, 0x4B3621, 0xA68B6D);
     public static final DeferredItem<DeferredSpawnEggItem> SEAL_SPAWN_EGG =
             spawnEgg("seal_spawn_egg", NTEntities.SEAL, 0x8E979E, 0x3B4248);
-    public static final DeferredItem<DeferredSpawnEggItem> OTTER_SPAWN_EGG = spawnEgg("otter_spawn_egg", NTEntities.OTTER, 0x6B4A2F, 0xD9C3A0);
     public static final DeferredItem<DeferredSpawnEggItem> RIVER_DOLPHIN_SPAWN_EGG = spawnEgg("river_dolphin_spawn_egg", NTEntities.RIVER_DOLPHIN, 0xE59AAB, 0xF7D7D5);
-    public static final DeferredItem<DeferredSpawnEggItem> PIKE_SPAWN_EGG = spawnEgg("pike_spawn_egg", NTEntities.PIKE, 0x5E7A3C, 0xC9C27A);
-    public static final DeferredItem<DeferredSpawnEggItem> PERCH_SPAWN_EGG = spawnEgg("perch_spawn_egg", NTEntities.PERCH, 0x6E8B3D, 0xE0832F);
-    public static final DeferredItem<DeferredSpawnEggItem> ARAPAIMA_SPAWN_EGG = spawnEgg("arapaima_spawn_egg", NTEntities.ARAPAIMA, 0x4F5A45, 0xC24A2E);
-    public static final DeferredItem<DeferredSpawnEggItem> SARDINE_SPAWN_EGG = spawnEgg("sardine_spawn_egg", NTEntities.SARDINE, 0x7E94A8, 0xD9DEE2);
-    public static final DeferredItem<DeferredSpawnEggItem> CLOWNFISH_SPAWN_EGG = spawnEgg("clownfish_spawn_egg", NTEntities.CLOWNFISH, 0xF07A1E, 0xF4F1EA);
 
-    public static final DeferredItem<Item> PIKE_BUCKET = fishBucket("pike_bucket", NTEntities.PIKE);
-    public static final DeferredItem<Item> PERCH_BUCKET = fishBucket("perch_bucket", NTEntities.PERCH);
-    public static final DeferredItem<Item> ARAPAIMA_BUCKET = fishBucket("arapaima_bucket", NTEntities.ARAPAIMA);
-    public static final DeferredItem<Item> SARDINE_BUCKET = fishBucket("sardine_bucket", NTEntities.SARDINE);
-    public static final DeferredItem<Item> CLOWNFISH_BUCKET = fishBucket("clownfish_bucket", NTEntities.CLOWNFISH);
 
     public static DeferredItem<Item> fishBucket(String name, Supplier<? extends EntityType<? extends Mob>> fish) {
         return ITEMS.register(name, () -> new net.minecraft.world.item.MobBucketItem(fish.get(),

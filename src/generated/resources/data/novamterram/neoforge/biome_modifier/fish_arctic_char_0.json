@@ -7,8 +7,7 @@
     "minecraft:grove",
     "minecraft:snowy_slopes",
     "novamterram:meltwater_basin",
-    "novamterram:larch_muskeg",
-    "novamterram:fjord_coast"
+    "novamterram:larch_muskeg"
   ],
   "spawners": {
     "type": "novamterram:arctic_char",
