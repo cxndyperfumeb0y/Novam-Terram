@@ -1,0 +1,17 @@
+{
+  "processors": [
+    {
+      "processor_type": "novamterram:village_wood",
+      "from": [
+        "acacia"
+      ],
+      "to": "miombo",
+      "trim": "baobab",
+      "rock": "serpentinite",
+      "pots": [
+        "novamterram:potted_miombo_sapling",
+        "novamterram:potted_baobab_sapling"
+      ]
+    }
+  ]
+}

@@ -170,7 +170,8 @@ public class NTSurfaceRules {
     /**
      * Each of our rocks has home biomes where it is the ground itself. Below the surface layers, stone becomes
      * that rock down to where the deepslate starts (it fades out between y=8 and y=0, the band vanilla uses).
-     * "whole" biomes are rock everywhere; "patchy" biomes have it in broad blotches, about half of the ground.
+     * Every one of our biomes has one dominant rock that is the ground everywhere (the stone biomes also have layered
+     * bands of a second rock); only the Cypress Fen keeps its rock in broad blotches.
      */
     private static RuleSource deepRock() {
         ConditionSource aboveDeepslate = SurfaceRules.not(SurfaceRules.verticalGradient("novamterram_deep_rock",
@@ -193,28 +194,28 @@ public class NTSurfaceRules {
                         graded(NTBlocks.LIMESTONE, NTBlocks.MARBLE, "nt_fen_marble", 18, 26))))),
                 // slate: cold, dark, shaded ground
                 forBiome(NTBiomes.BLUE_GROVE,     when(aboveDeepslate, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_grove_gneiss", 16, 24))),
-                forBiome(NTBiomes.AUTUMNAL_TAIGA, when(aboveDeepslate, when(blotch, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_taiga_gneiss", 16, 24)))),
-                forBiome(NTBiomes.FUNGAL_REACH,   when(aboveDeepslate, when(blotch, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_reach_gneiss", 16, 24)))),
+                forBiome(NTBiomes.AUTUMNAL_TAIGA, when(aboveDeepslate, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_taiga_gneiss", 16, 24))),
+                forBiome(NTBiomes.FUNGAL_REACH,   when(aboveDeepslate, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_reach_gneiss", 16, 24))),
                 // soapstone over slate under the silver birches; shale over slate under the bog; chalk and limestone under the meltwater meadows
-                forBiome(NTBiomes.SILVERBIRCH_TAIGA, when(aboveDeepslate, when(blotch, graded(NTBlocks.SOAPSTONE, NTBlocks.SLATE, "nt_silverbirch_slate", 28, 36)))),
+                forBiome(NTBiomes.SILVERBIRCH_TAIGA, when(aboveDeepslate, graded(NTBlocks.SOAPSTONE, NTBlocks.SLATE, "nt_silverbirch_slate", 28, 36))),
                 forBiome(NTBiomes.LARCH_MUSKEG,   when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_muskeg_slate", 24, 32))),
-                forBiome(NTBiomes.BLACKWOOD_FOREST, when(aboveDeepslate, when(blotch, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_blackwood_gneiss", 16, 24)))),
-                forBiome(NTBiomes.THAW_MEADOWS,   when(aboveDeepslate, when(blotch, graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_thaw_limestone", 40, 48)))),
+                forBiome(NTBiomes.BLACKWOOD_FOREST, when(aboveDeepslate, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_blackwood_gneiss", 16, 24))),
+                forBiome(NTBiomes.THAW_MEADOWS,   when(aboveDeepslate, graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_thaw_limestone", 40, 48))),
                 // serpentinite: green highland rock
                 forBiome(NTBiomes.CLOUD_FOREST,   when(aboveDeepslate, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_cloud_soapstone", 20, 28))),
-                forBiome(NTBiomes.ROYAL_FOREST,   when(aboveDeepslate, when(blotch, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_royal_soapstone", 20, 28)))),
+                forBiome(NTBiomes.ROYAL_FOREST,   when(aboveDeepslate, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_royal_soapstone", 20, 28))),
                 // rhyolite: pink volcanic and sun-baked rock
                 forBiome(NTBiomes.SAFFRON_GROVE,  when(aboveDeepslate, rock(NTBlocks.RHYOLITE))),
-                forBiome(NTBiomes.CALDERA_GROTTO, when(aboveDeepslate, when(blotch, rock(NTBlocks.RHYOLITE)))),
+                forBiome(NTBiomes.CALDERA_GROTTO, when(aboveDeepslate, rock(NTBlocks.RHYOLITE))),
                 // gneiss: banded grey moor and mountain rock
                 forBiome(NTBiomes.HEATH,          when(aboveDeepslate, rock(NTBlocks.GNEISS))),
-                forBiome(NTBiomes.ANDEAN_HILLS,   when(aboveDeepslate, when(blotch, rock(NTBlocks.GNEISS)))),
-                forBiome(NTBiomes.APPALACHIAN_HIGHLANDS, when(aboveDeepslate, when(blotch, rock(NTBlocks.GNEISS)))),
-                forBiome(NTBiomes.ADIRONDACK_HIGHLANDS, when(aboveDeepslate, when(blotch, rock(NTBlocks.GNEISS)))),
+                forBiome(NTBiomes.ANDEAN_HILLS,   when(aboveDeepslate, rock(NTBlocks.GNEISS))),
+                forBiome(NTBiomes.APPALACHIAN_HIGHLANDS, when(aboveDeepslate, rock(NTBlocks.GNEISS))),
+                forBiome(NTBiomes.ADIRONDACK_HIGHLANDS, when(aboveDeepslate, rock(NTBlocks.GNEISS))),
                 // travertine: pale spring and river-terrace stone
-                forBiome(NTBiomes.AMBER_SANDS,    when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
-                forBiome(NTBiomes.RIVERINE_OASIS, when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
-                forBiome(NTBiomes.MYRTLE_FIELDS,  when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
+                forBiome(NTBiomes.AMBER_SANDS,    when(aboveDeepslate, rock(NTBlocks.TRAVERTINE))),
+                forBiome(NTBiomes.RIVERINE_OASIS, when(aboveDeepslate, rock(NTBlocks.TRAVERTINE))),
+                forBiome(NTBiomes.MYRTLE_FIELDS,  when(aboveDeepslate, rock(NTBlocks.TRAVERTINE))),
                 // chalk: the pale downland under the bluebell woods
                 forBiome(NTBiomes.BLUEBELL_WOODS, when(aboveDeepslate, sequence(
                         band("nt_downs_limestone_a", 60, 62, rock(NTBlocks.LIMESTONE)),
@@ -231,20 +232,20 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.COASTAL_CHAPARRAL, when(aboveDeepslate, rock(NTBlocks.RHYOLITE))),
 
                 // The transitional and newer biomes: each gets the rock of the ground it grows on
-                forBiome(NTBiomes.MATORRAL_HILLS, when(aboveDeepslate, when(blotch, rock(NTBlocks.MARBLE)))),
-                forBiome(NTBiomes.SAHEL,          when(aboveDeepslate, when(blotch, rock(NTBlocks.TRAVERTINE)))),
-                forBiome(NTBiomes.MIOMBO_WOODLAND, when(aboveDeepslate, when(blotch, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_miombo_soapstone", 20, 28)))),
+                forBiome(NTBiomes.MATORRAL_HILLS, when(aboveDeepslate, rock(NTBlocks.MARBLE))),
+                forBiome(NTBiomes.SAHEL,          when(aboveDeepslate, rock(NTBlocks.TRAVERTINE))),
+                forBiome(NTBiomes.MIOMBO_WOODLAND, when(aboveDeepslate, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_miombo_soapstone", 20, 28))),
                 forBiome(NTBiomes.KARST_JUNGLE,   when(aboveDeepslate, graded(NTBlocks.LIMESTONE, NTBlocks.MARBLE, "nt_karst_marble", 18, 26))),
                 forBiome(NTBiomes.FJORD_COAST,    when(aboveDeepslate, graded(NTBlocks.GNEISS, NTBlocks.SLATE, "nt_fjord_slate", 16, 24))),
                 forBiome(NTBiomes.MELTWATER_BASIN, when(aboveDeepslate, graded(NTBlocks.GNEISS, NTBlocks.SLATE, "nt_melt_slate", 16, 24))),
                 forBiome(NTBiomes.JOSHUA_TREE_MESA, when(aboveDeepslate, graded(NTBlocks.TRAVERTINE, NTBlocks.LIMESTONE, "nt_mesa_limestone", 30, 40))),
                 forBiome(NTBiomes.CRANBERRY_BOG,  when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_bog_slate", 24, 32))),
-                forBiome(NTBiomes.PRAIRIE_SCRUB,  when(aboveDeepslate, when(blotch, graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_prairie_limestone", 40, 48)))),
+                forBiome(NTBiomes.PRAIRIE_SCRUB,  when(aboveDeepslate, graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_prairie_limestone", 40, 48))),
                 forBiome(NTBiomes.MONSOON_FOREST, when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_monsoon_slate", 24, 32))),
-                forBiome(NTBiomes.MORAINE_HILLS,  when(aboveDeepslate, when(blotch, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_moraine_gneiss", 16, 24)))),
-                forBiome(NTBiomes.PIEDMONT,       when(aboveDeepslate, when(blotch, rock(NTBlocks.GNEISS)))),
-                forBiome(NTBiomes.WILLOW_BOTTOMLAND, when(aboveDeepslate, when(blotch, graded(NTBlocks.SHALE, NTBlocks.LIMESTONE, "nt_bottom_limestone", 30, 38)))),
-                forBiome(NTBiomes.ALDER_CARR,     when(aboveDeepslate, when(blotch, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_carr_slate", 24, 32)))),
+                forBiome(NTBiomes.MORAINE_HILLS,  when(aboveDeepslate, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_moraine_gneiss", 16, 24))),
+                forBiome(NTBiomes.PIEDMONT,       when(aboveDeepslate, rock(NTBlocks.GNEISS))),
+                forBiome(NTBiomes.WILLOW_BOTTOMLAND, when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.LIMESTONE, "nt_bottom_limestone", 30, 38))),
+                forBiome(NTBiomes.ALDER_CARR,     when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_carr_slate", 24, 32))),
                 // mudstone of the flats (shale over slate)
 
                 // Vanilla biomes get the three rocks of the everyday landscape, in broad patches. These start
@@ -340,61 +341,65 @@ public class NTSurfaceRules {
     }
 
     private static RuleSource biomeRules() {
+        // One biome test per group instead of one per rule: a block in an unlisted biome falls through both tests at once.
         return sequence(
                 cliffs(),
+                when(anyNovamTerramBiome(), sequence(
 
-                // cold -> wet -> forest -> grassland -> mediterranean -> arid / volcanic -> fungal
-                forBiome(NTBiomes.BLUE_GROVE,    blueGrove()),
-                forBiome(NTBiomes.ANDEAN_HILLS,  andeanHills()),
-                forBiome(NTBiomes.MATORRAL_HILLS, matorralHills()),
-                forBiome(NTBiomes.AUTUMNAL_TAIGA, autumnalTaiga()),
-                forBiome(NTBiomes.MIRROR_MIRE,   mirrorMire()),
-                forBiome(NTBiomes.CYPRESS_FEN,   cypressFen()),
-                forBiome(NTBiomes.RAINFOREST,    rainforest()),
-                forBiome(NTBiomes.ROYAL_FOREST,  royalForest()),
-                forBiome(NTBiomes.MYRTLE_FIELDS, myrtleFields()),
-                forBiome(NTBiomes.HEATH,         heath()),
-                forBiome(NTBiomes.AEGEAN,        aegean()),
-                forBiome(NTBiomes.MAQUIS,        maquis()),
-                forBiome(NTBiomes.COASTAL_CHAPARRAL, coastalChaparral()),
-                forBiome(NTBiomes.SAFFRON_GROVE, saffronGrove()),
-                forBiome(NTBiomes.PIEDMONT,      piedmont()),
-                forBiome(NTBiomes.AMBER_SANDS,   amberSands()),
-                forBiome(NTBiomes.CALDERA_GROTTO, calderaGrotto()),
-                forBiome(NTBiomes.FUNGAL_REACH,  fungalReach()),
-                forBiome(NTBiomes.BLUEBELL_WOODS, bluebellWoods()),
-                forBiome(NTBiomes.CLOUD_FOREST,  cloudForest()),
-                forBiome(NTBiomes.RIVERINE_OASIS, riverineOasis()),
-                forBiome(NTBiomes.OZARK_FOREST,  ozarkForest()),
-                forBiome(NTBiomes.APPALACHIAN_HIGHLANDS, appalachianHighlands()),
-                forBiome(NTBiomes.ADIRONDACK_HIGHLANDS, adirondackHighlands()),
-                forBiome(NTBiomes.THAW_MEADOWS, thawMeadows()),
-                forBiome(NTBiomes.SILVERBIRCH_TAIGA, silverbirchTaiga()),
-                forBiome(NTBiomes.LARCH_MUSKEG, larchMuskeg()),
-                forBiome(NTBiomes.BLACKWOOD_FOREST, blackwoodForest()),
+                    // cold -> wet -> forest -> grassland -> mediterranean -> arid / volcanic -> fungal
+                    forBiome(NTBiomes.BLUE_GROVE,    blueGrove()),
+                    forBiome(NTBiomes.ANDEAN_HILLS,  andeanHills()),
+                    forBiome(NTBiomes.MATORRAL_HILLS, matorralHills()),
+                    forBiome(NTBiomes.AUTUMNAL_TAIGA, autumnalTaiga()),
+                    forBiome(NTBiomes.MIRROR_MIRE,   mirrorMire()),
+                    forBiome(NTBiomes.CYPRESS_FEN,   cypressFen()),
+                    forBiome(NTBiomes.RAINFOREST,    rainforest()),
+                    forBiome(NTBiomes.ROYAL_FOREST,  royalForest()),
+                    forBiome(NTBiomes.MYRTLE_FIELDS, myrtleFields()),
+                    forBiome(NTBiomes.HEATH,         heath()),
+                    forBiome(NTBiomes.AEGEAN,        aegean()),
+                    forBiome(NTBiomes.MAQUIS,        maquis()),
+                    forBiome(NTBiomes.COASTAL_CHAPARRAL, coastalChaparral()),
+                    forBiome(NTBiomes.SAFFRON_GROVE, saffronGrove()),
+                    forBiome(NTBiomes.PIEDMONT,      piedmont()),
+                    forBiome(NTBiomes.AMBER_SANDS,   amberSands()),
+                    forBiome(NTBiomes.CALDERA_GROTTO, calderaGrotto()),
+                    forBiome(NTBiomes.FUNGAL_REACH,  fungalReach()),
+                    forBiome(NTBiomes.BLUEBELL_WOODS, bluebellWoods()),
+                    forBiome(NTBiomes.CLOUD_FOREST,  cloudForest()),
+                    forBiome(NTBiomes.RIVERINE_OASIS, riverineOasis()),
+                    forBiome(NTBiomes.OZARK_FOREST,  ozarkForest()),
+                    forBiome(NTBiomes.APPALACHIAN_HIGHLANDS, appalachianHighlands()),
+                    forBiome(NTBiomes.ADIRONDACK_HIGHLANDS, adirondackHighlands()),
+                    forBiome(NTBiomes.THAW_MEADOWS, thawMeadows()),
+                    forBiome(NTBiomes.SILVERBIRCH_TAIGA, silverbirchTaiga()),
+                    forBiome(NTBiomes.LARCH_MUSKEG, larchMuskeg()),
+                    forBiome(NTBiomes.BLACKWOOD_FOREST, blackwoodForest()),
 
-                forBiome(NTBiomes.WILLOW_BOTTOMLAND, willowBottomland()),
-                forBiome(NTBiomes.ALDER_CARR, alderCarr()),
-                forBiome(NTBiomes.MONSOON_FOREST, monsoonForest()),
-                forBiome(NTBiomes.SAHEL, sahel()),
-                forBiome(NTBiomes.PRAIRIE_SCRUB, prairieScrub()),
-                forBiome(NTBiomes.KARST_JUNGLE, karstJungle()),
-                forBiome(NTBiomes.FJORD_COAST, fjordCoast()),
-                forBiome(NTBiomes.MELTWATER_BASIN, meltwaterBasin()),
-                forBiome(NTBiomes.JOSHUA_TREE_MESA, joshuaTreeMesa()),
-                forBiome(NTBiomes.CRANBERRY_BOG, cranberryBog()),
-                forBiome(NTBiomes.MIOMBO_WOODLAND, miombo()),
-                forBiome(Biomes.DESERT, desert()),
-                forBiome(Biomes.TAIGA, taiga()),
-                forBiome(Biomes.RIVER,           riverBed()),
-
-                // Vanilla Forest and Flower Forest keep their grass and dirt, with a little variation
-                forBiome(Biomes.SAVANNA,         savannaFloor()),
-                forBiome(Biomes.SAVANNA_PLATEAU, savannaFloor()),
-                forBiome(Biomes.FOREST,          forestFloor()),
-                forBiome(Biomes.FLOWER_FOREST,   flowerForestFloor()),
-                forBiome(Biomes.BIRCH_FOREST,    birchFloor()),
-                forBiome(Biomes.OLD_GROWTH_BIRCH_FOREST, oldBirchFloor())
+                    forBiome(NTBiomes.WILLOW_BOTTOMLAND, willowBottomland()),
+                    forBiome(NTBiomes.ALDER_CARR, alderCarr()),
+                    forBiome(NTBiomes.MONSOON_FOREST, monsoonForest()),
+                    forBiome(NTBiomes.SAHEL, sahel()),
+                    forBiome(NTBiomes.PRAIRIE_SCRUB, prairieScrub()),
+                    forBiome(NTBiomes.KARST_JUNGLE, karstJungle()),
+                    forBiome(NTBiomes.FJORD_COAST, fjordCoast()),
+                    forBiome(NTBiomes.MELTWATER_BASIN, meltwaterBasin()),
+                    forBiome(NTBiomes.JOSHUA_TREE_MESA, joshuaTreeMesa()),
+                    forBiome(NTBiomes.CRANBERRY_BOG, cranberryBog()),
+                    forBiome(NTBiomes.MIOMBO_WOODLAND, miombo())
+                )),
+                // Vanilla biomes we give a floor of our own
+                when(SurfaceRules.isBiome(Biomes.BIRCH_FOREST, Biomes.DESERT, Biomes.FLOWER_FOREST, Biomes.FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.RIVER, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.TAIGA), sequence(
+                    forBiome(Biomes.DESERT, desert()),
+                    forBiome(Biomes.TAIGA, taiga()),
+                    forBiome(Biomes.RIVER,           riverBed()),
+                    forBiome(Biomes.SAVANNA,         savannaFloor()),
+                    forBiome(Biomes.SAVANNA_PLATEAU, savannaFloor()),
+                    forBiome(Biomes.FOREST,          forestFloor()),
+                    forBiome(Biomes.FLOWER_FOREST,   flowerForestFloor()),
+                    forBiome(Biomes.BIRCH_FOREST,    birchFloor()),
+                    forBiome(Biomes.OLD_GROWTH_BIRCH_FOREST, oldBirchFloor())
+                ))
                 // Biomes with no rule here keep the normal grass and dirt
         );
     }

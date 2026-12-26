@@ -6,11 +6,11 @@
       "group": "landforms+rock_marble"
     },
     {
-      "type": "novamterram:placement_filter",
-      "mode": "vanilla"
+      "type": "minecraft:biome"
     },
     {
-      "type": "minecraft:biome"
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
     }
   ]
 }

@@ -268,15 +268,44 @@ public class RiparianTree extends Feature<HandTreeConfiguration> {
             double a = turn + i * (Math.PI * 2 / limbs) + (random.nextDouble() - 0.5) * 0.5;
             int r = 3 + random.nextInt(3);
             BlockPos start = top.below(random.nextInt(3));
+            BlockPos mid = start.offset((int) Math.round(Math.cos(a) * r * 0.5), 1, (int) Math.round(Math.sin(a) * r * 0.5));
             BlockPos end = start.offset((int) Math.round(Math.cos(a) * r), 2 + random.nextInt(2), (int) Math.round(Math.sin(a) * r));
-            tree.line(start, end, log);
-            tree.disc(end.above(), crown, 0.0, 0.9F);
-            tree.disc(end, crown - 1.4, 0.0, 0.9F);
+            tree.line(start, mid, log);
+            tree.line(mid, end, log);
+            coverBough(tree, start, mid);
+            coverBough(tree, mid, end);
+            crownDome(tree, end, crown * (0.8 + random.nextDouble() * 0.2), random);
             tips.add(end);
         }
+        // two lower limbs partway up the trunk, each with a smaller dome, so the tree is more than a head on a pole
+        double lowTurn = random.nextDouble() * Math.PI * 2;
+        for (int i = 0; i < 2; i++) {
+            double a = lowTurn + i * Math.PI + (random.nextDouble() - 0.5) * 0.6;
+            int r = 2 + random.nextInt(2);
+            BlockPos start = origin.above(Math.max(4, (int) (height * (0.52 + 0.12 * i))));
+            BlockPos end = start.offset((int) Math.round(Math.cos(a) * r), 1 + random.nextInt(2), (int) Math.round(Math.sin(a) * r));
+            tree.line(start, end, log);
+            coverBough(tree, start, end);
+            crownDome(tree, end, crown * 0.62, random);
+            tips.add(end);
+        }
+        // the main crown over the top of the trunk: a deep, rounded canopy in two tiers with a full underside
         capTrunk(tree, top);
-        tree.disc(top.above(2), crown - 0.5, 0.0, 0.92F);
-        tree.disc(top.above(3), crown - 1.8, 0.0, 0.92F);
+        tree.blob(top.above(2), crown, 2.6, crown, 0.94F);
+        tree.blob(top.above(4), crown - 1.6, 1.9, crown - 1.6, 0.92F);
+        tree.blob(top, crown - 1.2, 1.3, crown - 1.2, 0.72F);
         tips.add(top);
+    }
+
+    /** One broad, domed crown: a thick rounded top, a fuller underside, a cap and a few clumps round the rim, so it is never a flat plate. */
+    private static void crownDome(TreeBuilder tree, BlockPos centre, double radius, RandomSource random) {
+        tree.blob(centre.above(1), radius, 2.1, radius, 0.94F);
+        tree.blob(centre.below(1), Math.max(1.5, radius - 1.4), 1.3, Math.max(1.5, radius - 1.4), 0.85F);
+        tree.blob(centre.above(3), Math.max(1.5, radius - 1.9), 1.2, Math.max(1.5, radius - 1.9), 0.9F);
+        for (int i = 0; i < 4; i++) {
+            double a = random.nextDouble() * Math.PI * 2;
+            BlockPos rim = centre.offset((int) Math.round(Math.cos(a) * (radius - 1.0)), random.nextInt(2), (int) Math.round(Math.sin(a) * (radius - 1.0)));
+            tree.blob(rim, 1.8, 1.4, 1.8, 0.88F);
+        }
     }
 }

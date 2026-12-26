@@ -6,10 +6,6 @@
       "group": "water+rock_limestone"
     },
     {
-      "type": "novamterram:placement_filter",
-      "mode": "vanilla"
-    },
-    {
       "type": "minecraft:count",
       "count": 26
     },
@@ -30,6 +26,10 @@
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
     }
   ]
 }

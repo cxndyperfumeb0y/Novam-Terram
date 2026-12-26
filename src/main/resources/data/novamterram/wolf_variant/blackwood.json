@@ -1,0 +1,6 @@
+{
+  "angry_texture": "novamterram:entity/wolf/wolf_blackwood_angry",
+  "tame_texture": "novamterram:entity/wolf/wolf_blackwood_tame",
+  "wild_texture": "novamterram:entity/wolf/wolf_blackwood",
+  "biomes": "novamterram:blackwood_forest"
+}

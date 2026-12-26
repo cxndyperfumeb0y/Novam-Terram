@@ -24,9 +24,38 @@ import java.util.List;
 @EventBusSubscriber(modid = NovamTerram.MOD_ID)
 public class NTTrades {
 
+    /** The villages this mod adds; the cartographer's map points at the nearest of them. */
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.Structure> VILLAGE_MAPS =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.STRUCTURE,
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "on_village_maps"));
+
+    /** Fletchers sell the local wood: logs and saplings of the trees that grow where their village stands. */
+    private static void regionalWood(VillagerTradesEvent event) {
+        if (event.getType() != VillagerProfession.FLETCHER) return;
+        var trades = event.getTrades();
+        var taiga = java.util.Set.of(net.minecraft.world.entity.npc.VillagerType.TAIGA, net.minecraft.world.entity.npc.VillagerType.SNOW);
+        var swamp = java.util.Set.of(net.minecraft.world.entity.npc.VillagerType.SWAMP);
+        var savanna = java.util.Set.of(net.minecraft.world.entity.npc.VillagerType.SAVANNA);
+        var plains = java.util.Set.of(net.minecraft.world.entity.npc.VillagerType.PLAINS);
+        wood(trades, taiga, NTBlocks.RED_SPRUCE, 2);
+        wood(trades, taiga, NTBlocks.MAPLE, 3);
+        wood(trades, swamp, NTBlocks.WILLOW, 2);
+        wood(trades, swamp, NTBlocks.ALDER, 3);
+        wood(trades, savanna, NTBlocks.MIOMBO, 2);
+        wood(trades, plains, NTBlocks.POPLAR, 2);
+        wood(trades, plains, NTBlocks.HICKORY, 3);
+    }
+
+    private static void wood(it.unimi.dsi.fastutil.ints.Int2ObjectMap<List<VillagerTrades.ItemListing>> trades,
+                             java.util.Set<net.minecraft.world.entity.npc.VillagerType> types, net.candyperfumeboy.novamterram.block.NTWoodSet set, int level) {
+        trades.get(level).add(only(types, new VillagerTrades.ItemsForEmeralds(new ItemStack(set.log.get(), 4), 1, 4, 12, level * 5, 0.05F)));
+        trades.get(level).add(only(types, new VillagerTrades.ItemsForEmeralds(new ItemStack(set.sapling.get()), 3, 1, 8, level * 5, 0.05F)));
+    }
+
     @SubscribeEvent
     public static void onVillagerTrades(VillagerTradesEvent event) {
         biomeFlavour(event);
+        regionalWood(event);
         if (event.getType() == VillagerProfession.FARMER) {
             var trades = event.getTrades();
             // farmers buy herbs and sell teas as they level up
@@ -48,8 +77,16 @@ public class NTTrades {
                 trades.get(4).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.WHITE_JACK_O_LANTERN.get()), 2, 1, 8, 15, 0.05F));
                 trades.get(5).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.STRIPED_JACK_O_LANTERN.get()), 2, 1, 8, 30, 0.05F));
             }
+        } else if (event.getType() == VillagerProfession.CARTOGRAPHER) {
+            // reed paper: cartographers already buy paper, and cattail presses into it
+            event.getTrades().get(2).add(new VillagerTrades.EmeraldForItems(NTBlocks.CATTAIL.get(), 16, 12, 5));
+            // a map to the nearest village of ours, the way vanilla cartographers sell maps to its structures
+            event.getTrades().get(3).add(new VillagerTrades.TreasureMapForEmeralds(8, VILLAGE_MAPS, "filled_map.novamterram.village",
+                    net.minecraft.world.level.saveddata.maps.MapDecorationTypes.TARGET_X, 12, 8));
         } else if (event.getType() == VillagerProfession.CLERIC) {
             var trades = event.getTrades();
+            trades.get(1).add(new VillagerTrades.EmeraldForItems(NTBlocks.SUNDEW.get(), 10, 12, 2));
+            trades.get(3).add(new VillagerTrades.EmeraldForItems(NTBlocks.RED_ALOE.get(), 10, 12, 10));
             trades.get(2).add(new VillagerTrades.EmeraldForItems(NTBlocks.SILVER_SAGE.get(), 10, 12, 5));
             trades.get(3).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.SAGE_TEA.get()), 3, 1, 8, 10, 0.05F));
             trades.get(4).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.LAVENDER_TEA.get()), 2, 1, 8, 15, 0.05F));
@@ -61,6 +98,7 @@ public class NTTrades {
             trades.get(4).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.LIMESTONE.polished.get(), 4), 1, 4, 12, 20, 0.05F));
             trades.get(4).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.TRAVERTINE.polished.get(), 4), 1, 4, 12, 20, 0.05F));
         } else if (event.getType() == VillagerProfession.SHEPHERD) {
+            event.getTrades().get(1).add(new VillagerTrades.EmeraldForItems(NTBlocks.COTTON_GRASS.get(), 14, 16, 2));
             event.getTrades().get(2).add(new VillagerTrades.EmeraldForItems(NTBlocks.HEATHER.get(), 12, 12, 5));
             event.getTrades().get(3).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.GOAT_BELL.get()), 5, 1, 6, 10, 0.05F));
             event.getTrades().get(4).add(new VillagerTrades.EmeraldForItems(Items.STRING, 20, 12, 15));
@@ -106,6 +144,14 @@ public class NTTrades {
         event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.CRANBERRY_BUSH.get()), 3, 1, 8, 1, 0.05F));
         event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.JOSHUA_SAPLING.get()), 4, 1, 8, 1, 0.05F));
         event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.YUCCA.get(), 2), 1, 2, 12, 1, 0.05F));
+        event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.SAGEBRUSH.get(), 2), 1, 2, 12, 1, 0.05F));
+        event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.PAMPAS_GRASS.get(), 2), 1, 2, 12, 1, 0.05F));
+        event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.YARETA.get(), 2), 1, 2, 12, 1, 0.05F));
+        event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.PUYA.get()), 2, 1, 8, 1, 0.05F));
+        event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.SUNDEW.get(), 2), 1, 2, 12, 1, 0.05F));
+        // mossy cobbled rock from the mod's own stone
+        event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.SLATE.mossyCobble.get(), 4), 1, 4, 12, 1, 0.05F));
+        event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.LIMESTONE.mossyCobble.get(), 4), 1, 4, 12, 1, 0.05F));
         // rare flowers from far-off biomes
         event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.BLUEBELL.get(), 3), 1, 3, 12, 1, 0.05F));
         event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.FROSTBELL.get(), 2), 1, 2, 12, 1, 0.05F));

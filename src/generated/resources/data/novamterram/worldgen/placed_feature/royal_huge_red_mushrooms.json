@@ -6,10 +6,6 @@
       "group": "plants"
     },
     {
-      "type": "novamterram:placement_filter",
-      "mode": "vanilla"
-    },
-    {
       "type": "minecraft:rarity_filter",
       "chance": 22
     },
@@ -21,6 +17,13 @@
       "heightmap": "MOTION_BLOCKING_NO_LEAVES"
     },
     {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    },
+    {
       "type": "minecraft:block_predicate_filter",
       "predicate": {
         "type": "minecraft:would_survive",
@@ -28,9 +31,6 @@
           "Name": "minecraft:red_mushroom"
         }
       }
-    },
-    {
-      "type": "minecraft:biome"
     }
   ]
 }

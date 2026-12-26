@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sagebrush": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:sagebrush"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:light_gray_dye_from_sagebrush"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sagebrush"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:light_gray_dye_from_sagebrush"
+    ]
+  }
+}

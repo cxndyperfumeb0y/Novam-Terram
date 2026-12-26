@@ -1,0 +1,17 @@
+{
+  "processors": [
+    {
+      "processor_type": "novamterram:village_wood",
+      "from": [
+        "acacia"
+      ],
+      "to": "rosewood",
+      "frame": "teak",
+      "rock": "shale",
+      "pots": [
+        "novamterram:potted_rosewood_sapling",
+        "novamterram:potted_teak_sapling"
+      ]
+    }
+  ]
+}

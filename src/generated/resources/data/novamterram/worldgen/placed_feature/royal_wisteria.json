@@ -6,10 +6,6 @@
       "group": "plants"
     },
     {
-      "type": "novamterram:placement_filter",
-      "mode": "vanilla"
-    },
-    {
       "type": "minecraft:rarity_filter",
       "chance": 5
     },
@@ -25,6 +21,13 @@
       "heightmap": "OCEAN_FLOOR"
     },
     {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    },
+    {
       "type": "minecraft:block_predicate_filter",
       "predicate": {
         "type": "minecraft:would_survive",
@@ -35,9 +38,6 @@
           }
         }
       }
-    },
-    {
-      "type": "minecraft:biome"
     }
   ]
 }

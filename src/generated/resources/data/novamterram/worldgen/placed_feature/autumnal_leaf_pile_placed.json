@@ -6,10 +6,6 @@
       "group": "plants"
     },
     {
-      "type": "novamterram:placement_filter",
-      "mode": "vanilla"
-    },
-    {
       "type": "minecraft:count",
       "count": 8
     },
@@ -41,6 +37,10 @@
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
     }
   ]
 }

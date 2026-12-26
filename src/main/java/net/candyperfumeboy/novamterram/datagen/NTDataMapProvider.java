@@ -24,10 +24,15 @@ public class NTDataMapProvider extends DataMapProvider {
         // ==========================================
         // FURNACE FUELS
         // ==========================================
-        this.builder(NeoForgeDataMaps.FURNACE_FUELS)
+        var fuels = this.builder(NeoForgeDataMaps.FURNACE_FUELS);
+        fuels
                 // Peat burns slowly, about half as long as coal; the block is four peat
                 .add(NTItems.PEAT_TURF.getId(), new FurnaceFuel(800), false)
                 .add(NTBlocks.PEAT.getId(), new FurnaceFuel(3200), false);
+        // Dry plants burn briefly, like a sapling or a stick
+        for (var dry : java.util.List.of(NTBlocks.DRY_GRASS, NTBlocks.BLUESTEM, NTBlocks.PAMPAS_GRASS, NTBlocks.SAGEBRUSH, NTBlocks.CATTAIL)) {
+            fuels.add(dry.getId(), new FurnaceFuel(100), false);
+        }
 
         // ==========================================
         // COMPOSTABLES

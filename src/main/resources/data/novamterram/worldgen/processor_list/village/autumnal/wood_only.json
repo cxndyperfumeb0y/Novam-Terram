@@ -1,0 +1,17 @@
+{
+  "processors": [
+    {
+      "processor_type": "novamterram:village_wood",
+      "from": [
+        "spruce"
+      ],
+      "to": "maple",
+      "frame": "larch",
+      "rock": "slate",
+      "pots": [
+        "novamterram:potted_maple_sapling",
+        "novamterram:potted_larch_sapling"
+      ]
+    }
+  ]
+}

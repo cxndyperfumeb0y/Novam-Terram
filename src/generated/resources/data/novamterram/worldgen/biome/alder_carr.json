@@ -11,6 +11,12 @@
     "fog_color": 12636378,
     "foliage_color": 6065240,
     "grass_color": 7512164,
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000
+    },
     "sky_color": 9417946,
     "water_color": 3834536,
     "water_fog_color": 995912
@@ -32,7 +38,10 @@
       "minecraft:monster_room",
       "minecraft:monster_room_deep"
     ],
-    [],
+    [
+      "novamterram:buried_find_land_placed",
+      "novamterram:buried_find_lake_placed"
+    ],
     [],
     [
       "minecraft:ore_dirt",
@@ -136,6 +145,18 @@
         "maxCount": 2,
         "minCount": 1,
         "weight": 6
+      },
+      {
+        "type": "minecraft:rabbit",
+        "maxCount": 3,
+        "minCount": 2,
+        "weight": 6
+      },
+      {
+        "type": "minecraft:wolf",
+        "maxCount": 3,
+        "minCount": 2,
+        "weight": 4
       }
     ],
     "misc": [],

@@ -115,7 +115,11 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                 tag(BlockTags.MINEABLE_WITH_SHOVEL).add(NTBlocks.PEAT.get());
         // Peat counts as soil, so saplings, flowers and trees can stand on them
         tag(BlockTags.DIRT).add(NTBlocks.PEAT.get());
+        // Grasses, sedges, reeds and cushion plants are not flowers: bees ignore them, as they do vanilla grass
+        java.util.Set<net.minecraft.world.level.block.Block> notFlowers = java.util.Set.of(NTBlocks.DRY_GRASS.get(), NTBlocks.COTTON_GRASS.get(),
+                NTBlocks.BLUESTEM.get(), NTBlocks.PAMPAS_GRASS.get(), NTBlocks.CATTAIL.get(), NTBlocks.YARETA.get());
         for (NTFlora.Plant plant : NTFlora.all()) {
+            if (notFlowers.contains(plant.block().get())) continue;
             switch (plant.kind()) {
                 case CROSS, CROSS_CUSTOM -> tag(BlockTags.SMALL_FLOWERS).add(plant.block().get());
                 case TALL -> tag(BlockTags.TALL_FLOWERS).add(plant.block().get());

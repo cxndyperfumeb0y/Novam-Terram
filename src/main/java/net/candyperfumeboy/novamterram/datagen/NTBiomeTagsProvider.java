@@ -606,6 +606,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).addOptional(blackwood);
         this.tag(NTBiomeTags.HAS_SLATE).addOptional(blackwood);
         this.tag(BiomeTags.IS_TAIGA).addOptional(birch);
+        this.tag(BiomeTags.IS_TAIGA).addOptional(NTBiomes.ALDER_CARR.location());   // cool, wet spruce-and-alder country beside the taiga
+        this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).addOptional(birch).addOptional(NTBiomes.ALDER_CARR.location());
         this.tag(BiomeTags.IS_FOREST).addOptional(birch);
         this.tag(Tags.Biomes.IS_CONIFEROUS_TREE).addOptional(muskeg);
         this.tag(Tags.Biomes.IS_DECIDUOUS_TREE).addOptional(birch);

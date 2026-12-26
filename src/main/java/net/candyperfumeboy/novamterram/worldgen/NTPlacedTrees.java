@@ -46,11 +46,12 @@ public final class NTPlacedTrees {
      * two blocks, or if another tree's leaves hang close above it.
      */
     public static PlacementModifier spaced() {
+        // anyOf stops at the first hit, so the most likely blockers (leaves right overhead) are tested first
         return BlockPredicateFilter.forPredicate(BlockPredicate.not(BlockPredicate.anyOf(
-                nearby(BlockTags.LOGS, 2, 0), nearby(BlockTags.LOGS, -2, 0), nearby(BlockTags.LOGS, 0, 2), nearby(BlockTags.LOGS, 0, -2),
-                nearby(BlockTags.LOGS, 1, 1), nearby(BlockTags.LOGS, -1, -1), nearby(BlockTags.LOGS, 1, -1), nearby(BlockTags.LOGS, -1, 1),
                 nearby(BlockTags.LEAVES, 0, 0, 4), nearby(BlockTags.LEAVES, 2, 0, 4), nearby(BlockTags.LEAVES, -2, 0, 4),
-                nearby(BlockTags.LEAVES, 0, 2, 4), nearby(BlockTags.LEAVES, 0, -2, 4))));
+                nearby(BlockTags.LEAVES, 0, 2, 4), nearby(BlockTags.LEAVES, 0, -2, 4),
+                nearby(BlockTags.LOGS, 2, 0), nearby(BlockTags.LOGS, -2, 0), nearby(BlockTags.LOGS, 0, 2), nearby(BlockTags.LOGS, 0, -2),
+                nearby(BlockTags.LOGS, 1, 1), nearby(BlockTags.LOGS, -1, -1), nearby(BlockTags.LOGS, 1, -1), nearby(BlockTags.LOGS, -1, 1))));
     }
 
     /** For tall trees: also skips a spot if another tree's leaves sit anywhere up the height the new trunk would pass through. */
@@ -67,14 +68,14 @@ public final class NTPlacedTrees {
     /** For broad-crowned trees (almond, pistachio, cypress groves): keeps well clear of other trunks and wide canopies. */
     static PlacementModifier spacedWide() {
         List<BlockPredicate> blocked = new ArrayList<>();
+        blocked.add(nearby(BlockTags.LEAVES, 0, 0, 3));   // straight overhead first: the most likely blocker, and anyOf stops at a hit
+        blocked.add(nearby(BlockTags.LEAVES, 0, 0, 5));
         int[][] ring = {{3,0},{-3,0},{0,3},{0,-3},{3,3},{-3,-3},{3,-3},{-3,3},{2,2},{-2,-2},{2,-2},{-2,2},{4,0},{-4,0},{0,4},{0,-4}};
         for (int[] r : ring) {
             blocked.add(nearby(BlockTags.LOGS, r[0], r[1]));
             blocked.add(nearby(BlockTags.LEAVES, r[0], r[1], 3));
             blocked.add(nearby(BlockTags.LEAVES, r[0], r[1], 5));
         }
-        blocked.add(nearby(BlockTags.LEAVES, 0, 0, 3));
-        blocked.add(nearby(BlockTags.LEAVES, 0, 0, 5));
         return BlockPredicateFilter.forPredicate(BlockPredicate.not(BlockPredicate.anyOf(blocked)));
     }
 
@@ -214,9 +215,9 @@ public final class NTPlacedTrees {
         // The old-growth giants, a couple per chunk, never inside another tree
         register(context, MEGA_BLUE_SPRUCE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MEGA_BLUE_SELECTOR_KEY),
                 spacedDryGround(PlacementUtils.countExtra(1, 0.1f, 1)));   // a little thinner than before
-        // The elder: super rare, about one in sixty chunks
+        // The elder: super rare, about one in two hundred chunks
         register(context, MEGA_BLUE_ELDER_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MEGA_BLUE_ELDER_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(60)));
+                spacedDryGround(RarityFilter.onAverageOnceEvery(200)));
         // Small spruce shrubs, now and then
         register(context, BLUE_SPRUCE_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_SPRUCE_SHRUB_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(3)));

@@ -1,0 +1,17 @@
+{
+  "processors": [
+    {
+      "processor_type": "novamterram:village_wood",
+      "from": [
+        "oak"
+      ],
+      "to": "poplar",
+      "trim": "hickory",
+      "rock": "gneiss",
+      "pots": [
+        "novamterram:potted_poplar_sapling",
+        "novamterram:potted_hickory_sapling"
+      ]
+    }
+  ]
+}

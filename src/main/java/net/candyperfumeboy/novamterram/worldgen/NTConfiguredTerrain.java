@@ -226,6 +226,26 @@ final class NTConfiguredTerrain {
                 .crown(Blocks.DIRT.defaultBlockState(), NTBlocks.BROMELIAD.get().defaultBlockState())
                 .build());
 
+        // A brushable find in the ground (land) or on a shallow lake floor (lake)
+        register(context, BURIED_FIND_LAND_KEY, NTFeatures.BURIED_FIND_LAND.get(), net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE);
+        register(context, BURIED_FIND_LAKE_KEY, NTFeatures.BURIED_FIND_LAKE.get(), net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE);
+
+        // Variations: a needle (very tall, thin, bare), a stub (low and broad with a mossy top) and a twin (two leaning horns)
+        register(context, ANDEAN_NEEDLE_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        Blocks.ANDESITE, 400, Blocks.STONE, 300, Blocks.TUFF, 100, Blocks.DIORITE, 60))
+                .height(26, 40).radius(0.1F).taper(1.0F).lean(4).foundation(10)
+                .build());
+        register(context, ANDEAN_STUB_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        Blocks.TUFF, 300, Blocks.STONE, 300, Blocks.COBBLESTONE, 80, Blocks.MOSSY_COBBLESTONE, 80))
+                .height(8, 14).radius(0.3F).taper(0.6F).lean(1).foundation(6).satellites(3)
+                .crown(Blocks.MOSS_BLOCK.defaultBlockState(), NTBlocks.BROMELIAD.get().defaultBlockState())
+                .build());
+        register(context, ANDEAN_TWIN_KEY, NTFeatures.SPIRE.get(), SpireConfiguration.builder(rockMix(
+                        Blocks.STONE, 350, Blocks.GRANITE, 150, Blocks.ANDESITE, 250, Blocks.CALCITE, 6))
+                .height(14, 22).radius(0.2F).taper(0.9F).lean(5).foundation(8).satellites(1)
+                .crown(Blocks.COARSE_DIRT.defaultBlockState(), null)
+                .build());
+
         // Red peaks (not placed in a biome yet): tall red rock with terracotta
 
         // Amber Sands: striped pillars, hoodoos with a wide cap, and arches

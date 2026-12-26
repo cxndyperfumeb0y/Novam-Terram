@@ -83,8 +83,27 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         flowerToDye(recipeOutput, NTBlocks.SNOWDROP, Items.WHITE_DYE, "snowdrop");
         flowerToDye(recipeOutput, NTBlocks.GLACIER_LILY, Items.WHITE_DYE, "glacier_lily");
         flowerToDye(recipeOutput, NTBlocks.IRIS, Items.BLUE_DYE, 2, "iris");
+        // Fibres: cotton grass spins into string, cattail reeds press into paper
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.STRING)
+                .requires(NTBlocks.COTTON_GRASS.get(), 2)
+                .unlockedBy("has_cotton_grass", has(NTBlocks.COTTON_GRASS.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":string_from_cotton_grass");
+        net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PAPER, 3)
+                .define('#', NTBlocks.CATTAIL.get())
+                .pattern("###")
+                .unlockedBy("has_cattail", has(NTBlocks.CATTAIL.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":paper_from_cattail");
         flowerToDye(recipeOutput, NTBlocks.RED_ALOE, Items.ORANGE_DYE, "red_aloe");
         flowerToDye(recipeOutput, NTBlocks.YUCCA, Items.WHITE_DYE, "yucca");
+        // the last of the plants that were only decoration
+        flowerToDye(recipeOutput, NTBlocks.SAGEBRUSH, Items.LIGHT_GRAY_DYE, "sagebrush");
+        flowerToDye(recipeOutput, NTBlocks.SUNDEW, Items.RED_DYE, "sundew");
+        flowerToDye(recipeOutput, NTBlocks.PUYA, Items.CYAN_DYE, "puya");
+        flowerToDye(recipeOutput, NTBlocks.YARETA, Items.LIME_DYE, "yareta");
+        flowerToDye(recipeOutput, NTBlocks.ROSEMARY, Items.GREEN_DYE, "rosemary");
+        flowerToDye(recipeOutput, NTBlocks.PAMPAS_GRASS, Items.WHITE_DYE, 2, "pampas_grass");
+        flowerToDye(recipeOutput, NTBlocks.BLUESTEM, Items.ORANGE_DYE, 2, "bluestem");
+        flowerToDye(recipeOutput, NTBlocks.CATTAIL, Items.BROWN_DYE, 2, "cattail");
         flowerToDye(recipeOutput, NTBlocks.FROSTBELL, Items.LIGHT_BLUE_DYE, "frostbell");
         flowerToDye(recipeOutput, NTBlocks.ALPINE_GENTIAN, Items.BLUE_DYE, "alpine_gentian");
         flowerToDye(recipeOutput, NTBlocks.FROST_LUPINE, Items.BLUE_DYE, 2, "frost_lupine");

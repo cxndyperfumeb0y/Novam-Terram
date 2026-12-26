@@ -6,12 +6,8 @@
       "group": "landmarks"
     },
     {
-      "type": "novamterram:placement_filter",
-      "mode": "vanilla"
-    },
-    {
       "type": "minecraft:rarity_filter",
-      "chance": 14
+      "chance": 28
     },
     {
       "type": "minecraft:in_square"
@@ -22,6 +18,10 @@
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
     }
   ]
 }

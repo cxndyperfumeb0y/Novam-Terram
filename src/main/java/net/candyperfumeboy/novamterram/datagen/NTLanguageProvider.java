@@ -90,6 +90,7 @@ public class NTLanguageProvider extends LanguageProvider {
     private void addText() {
         // Creative tab
         add("creativetab.novam_terram_tab", "Novam Terram");
+        add("filled_map.novamterram.village", "Village Map");
 
         // Tea kettle: tooltips, action-bar messages, EMI
         add("emi.category.novamterram.kettle_brewing", "Kettle Brewing");

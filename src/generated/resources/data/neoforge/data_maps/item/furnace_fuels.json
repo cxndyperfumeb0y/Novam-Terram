@@ -1,10 +1,25 @@
 {
   "values": {
+    "novamterram:bluestem": {
+      "burn_time": 100
+    },
+    "novamterram:cattail": {
+      "burn_time": 100
+    },
+    "novamterram:dry_grass": {
+      "burn_time": 100
+    },
+    "novamterram:pampas_grass": {
+      "burn_time": 100
+    },
     "novamterram:peat": {
       "burn_time": 3200
     },
     "novamterram:peat_turf": {
       "burn_time": 800
+    },
+    "novamterram:sagebrush": {
+      "burn_time": 100
     }
   }
 }

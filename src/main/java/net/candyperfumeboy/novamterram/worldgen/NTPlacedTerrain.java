@@ -11,6 +11,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -22,6 +23,12 @@ import static net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures.*;
 
 /** Where ores, boulders, logs, water features, spires and dens appear. The keys are listed in NTPlacedFeatures. */
 final class NTPlacedTerrain {
+    private static void villageTree(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configured, String name,
+                                    net.minecraft.resources.ResourceKey<ConfiguredFeature<?, ?>> tree, net.candyperfumeboy.novamterram.block.NTWoodSet wood) {
+        context.register(VILLAGE_TREES.get(name), new PlacedFeature(configured.getOrThrow(tree),
+                List.of(PlacementUtils.filteredByBlockSurvival(wood.sapling.get()))));
+    }
+
     static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
 
@@ -54,7 +61,7 @@ final class NTPlacedTerrain {
         register(context, ANDEAN_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
                 onGround(RarityFilter.onAverageOnceEvery(11)));
         register(context, MATORRAL_TOR_PLACED, configured.getOrThrow(NTConfiguredFeatures.MATORRAL_TOR_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(14), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(28), InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
         register(context, MATORRAL_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_BOULDER_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(9)));
@@ -67,12 +74,12 @@ final class NTPlacedTerrain {
         register(context, MIOMBO_MOUND_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_MOUND_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(9)));
         register(context, PRAIRIE_BUTTE_PLACED, configured.getOrThrow(NTConfiguredFeatures.PRAIRIE_BUTTE_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(18), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(36), InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
         register(context, PRAIRIE_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_BOULDER_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(16)));
         register(context, DESERT_BUTTE_PLACED, configured.getOrThrow(NTConfiguredFeatures.DESERT_BUTTE_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(22), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(44), InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
         register(context, DESERT_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.DESERT_ROCK_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(12)));
@@ -143,12 +150,12 @@ final class NTPlacedTerrain {
                 onSurface(RarityFilter.onAverageOnceEvery(3)));
 
         register(context, GEOTHERMAL_VENT_PLACED, configured.getOrThrow(NTConfiguredFeatures.GEOTHERMAL_VENT_CONFIGURED),
-                onSurface(RarityFilter.onAverageOnceEvery(10)));
+                onSurface(RarityFilter.onAverageOnceEvery(18)));
 
         register(context, CHAPARRAL_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHAPARRAL_ROCK),
                 onSurface(RarityFilter.onAverageOnceEvery(7)));
         register(context, HEATH_TOR_PLACED, configured.getOrThrow(NTConfiguredFeatures.HEATH_TOR),
-                List.of(RarityFilter.onAverageOnceEvery(13), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(26), InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
         register(context, FEN_POOL_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_POOL),
                 onSurface(RarityFilter.onAverageOnceEvery(2)));
@@ -204,11 +211,42 @@ final class NTPlacedTerrain {
                 onSurface(RarityFilter.onAverageOnceEvery(12)));
 
         register(context, ANDEAN_SPIRE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_SPIRE_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(15), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(40), InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
 
+        register(context, ANDEAN_NEEDLE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_NEEDLE_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(65), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
+
+        register(context, ANDEAN_STUB_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_STUB_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(45), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
+
+        register(context, ANDEAN_TWIN_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.ANDEAN_TWIN_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(75), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome()));
+
+        // The trees of the villages (see VillageWoodProcessor and the village template pools)
+        villageTree(context, configured, "teak", NTConfiguredFeatures.TEAK_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.TEAK);
+        villageTree(context, configured, "balsa", NTConfiguredFeatures.BALSA_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.BALSA);
+        villageTree(context, configured, "mahogany", NTConfiguredFeatures.MAHOGANY_SHRUB_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.MAHOGANY);
+        villageTree(context, configured, "miombo", NTConfiguredFeatures.MIOMBO_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.MIOMBO);
+        villageTree(context, configured, "willow", NTConfiguredFeatures.WILLOW_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.WILLOW);
+        villageTree(context, configured, "rosewood", NTConfiguredFeatures.ROSEWOOD_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.ROSEWOOD);
+        villageTree(context, configured, "poplar", NTConfiguredFeatures.POPLAR_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.POPLAR);
+        villageTree(context, configured, "hickory", NTConfiguredFeatures.HICKORY_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.HICKORY);
+        villageTree(context, configured, "red_spruce", NTConfiguredFeatures.RED_SPRUCE_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.RED_SPRUCE);
+        villageTree(context, configured, "maple", NTConfiguredFeatures.RED_MAPLE_TREE, net.candyperfumeboy.novamterram.block.NTBlocks.MAPLE);
+
+        register(context, BURIED_FIND_LAND_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BURIED_FIND_LAND_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(6), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.biome()));
+        register(context, BURIED_FIND_LAKE_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BURIED_FIND_LAKE_KEY),
+                List.of(CountPlacement.of(6), RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR), BiomeFilter.biome()));
+
         register(context, CLIFF_SPIKE_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLIFF_SPIKE_KEY),
-                onSurface(RarityFilter.onAverageOnceEvery(17)));
+                onSurface(RarityFilter.onAverageOnceEvery(34)));
 
         register(context, SILVER_FOX_DEN_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_FOX_DEN_KEY),
                 List.of(RarityFilter.onAverageOnceEvery(45), InSquarePlacement.spread(),   // rare: a den is a find, not a feature of every walk
@@ -220,22 +258,22 @@ final class NTPlacedTerrain {
 
         // --- Rock formations ---
         register(context, CALDERA_SPIKE_PLACED, configured.getOrThrow(NTConfiguredFeatures.CALDERA_SPIKE_KEY),
-                onSurface(RarityFilter.onAverageOnceEvery(10)));
+                onSurface(RarityFilter.onAverageOnceEvery(20)));
 
         register(context, OBSIDIAN_COLUMN_PLACED, configured.getOrThrow(NTConfiguredFeatures.OBSIDIAN_COLUMN_KEY),
-                onSurface(RarityFilter.onAverageOnceEvery(12)));
+                onSurface(RarityFilter.onAverageOnceEvery(24)));
 
         register(context, AMBER_HOODOO_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_HOODOO_KEY),
-                onSurface(RarityFilter.onAverageOnceEvery(13)));
+                onSurface(RarityFilter.onAverageOnceEvery(26)));
 
         register(context, AMBER_ARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_ARCH_KEY),
-                onGround(RarityFilter.onAverageOnceEvery(34)));
+                onGround(RarityFilter.onAverageOnceEvery(70)));
 
         // The dunes walk the whole chunk themselves, so they need no placement rules
         register(context, AMBER_DUNES_PLACED, configured.getOrThrow(NTConfiguredFeatures.AMBER_DUNES_KEY), List.of(BiomeFilter.biome()));
 
         register(context, GIANT_BONES_PLACED, configured.getOrThrow(NTConfiguredFeatures.GIANT_BONES_KEY),
-                onGround(RarityFilter.onAverageOnceEvery(55)));
+                onGround(RarityFilter.onAverageOnceEvery(90)));
 
         register(context, PETRIFIED_CACTUS_PLACED, configured.getOrThrow(NTConfiguredFeatures.PETRIFIED_CACTUS_KEY),
                 onSurface(CountPlacement.of(1)));
@@ -334,9 +372,9 @@ final class NTPlacedTerrain {
         register(context, RAINFOREST_VINES_PLACED, configured.getOrThrow(NTConfiguredFeatures.CANOPY_VINES),
                 List.of(CountPlacement.of(6), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome()));
         register(context, FOREST_ARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ARCH),
-                onGround(RarityFilter.onAverageOnceEvery(16)));
+                onGround(RarityFilter.onAverageOnceEvery(34)));
         register(context, FOREST_ARCH_RARE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ARCH),
-                onGround(RarityFilter.onAverageOnceEvery(70)));
+                onGround(RarityFilter.onAverageOnceEvery(120)));
         register(context, FOREST_APIARY_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_APIARY),
                 onGround(RarityFilter.onAverageOnceEvery(10)));
         register(context, FOREST_APIARY_RARE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_APIARY),

@@ -6,10 +6,6 @@
       "group": "trees"
     },
     {
-      "type": "novamterram:placement_filter",
-      "mode": "vanilla"
-    },
-    {
       "type": "minecraft:noise_threshold_count",
       "above_noise": 0,
       "below_noise": 22,
@@ -28,6 +24,10 @@
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
     }
   ]
 }

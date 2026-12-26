@@ -100,6 +100,7 @@ public class NTBiomeFactory {
         BiomeDefaultFeatures.addDefaultMonsterRoom(gen);
         BiomeDefaultFeatures.addDefaultUndergroundVariety(gen);
         BiomeDefaultFeatures.addDefaultOres(gen);
+        BiomeDefaultFeatures.addDefaultSoftDisks(gen);   // sand, clay and gravel patches under shallow water, as in every vanilla land biome
         BiomeDefaultFeatures.addDefaultSprings(gen);
         if (freeze) {
             BiomeDefaultFeatures.addSurfaceFreezing(gen);
@@ -148,7 +149,8 @@ public class NTBiomeFactory {
                 .fogColor(fog)
                 .skyColor(sky)
                 .grassColorOverride(grass)
-                .foliageColorOverride(foliage);
+                .foliageColorOverride(foliage)
+                .ambientMoodSound(net.minecraft.world.level.biome.AmbientMoodSettings.LEGACY_CAVE_SETTINGS);   // the cave murmurs vanilla biomes have
     }
 
     private static Music calmMusic(Holder<SoundEvent> sound) {
@@ -375,7 +377,6 @@ public class NTBiomeFactory {
     private static Biome createBlueGrove(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("slate"));
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION, NTPlacedFeatures.BLUE_GROVE_LARGE_FERN);
@@ -422,7 +423,6 @@ public class NTBiomeFactory {
     private static Biome createHeath(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("gneiss"));
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Open, windswept moorland: a few lone trees, gorse and bracken scrub, mossy boulders
@@ -457,7 +457,6 @@ public class NTBiomeFactory {
 
     private static Biome createAegean(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
@@ -483,7 +482,6 @@ public class NTBiomeFactory {
 
     private static Biome createMaquis(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
@@ -507,13 +505,13 @@ public class NTBiomeFactory {
     private static Biome createAndeanHills(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("gneiss"));
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Alpine tarns and fans of fallen rock, then the rest
         add(gen, Decoration.LAKES, NTPlacedFeatures.ANDEAN_TARN_PLACED);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ANDEAN_TALUS_PLACED);
-        add(gen, Decoration.SURFACE_STRUCTURES, NTPlacedFeatures.ANDEAN_SPIRE_PLACED_KEY);
+        add(gen, Decoration.SURFACE_STRUCTURES, NTPlacedFeatures.ANDEAN_SPIRE_PLACED_KEY, NTPlacedFeatures.ANDEAN_NEEDLE_PLACED_KEY,
+                NTPlacedFeatures.ANDEAN_STUB_PLACED_KEY, NTPlacedFeatures.ANDEAN_TWIN_PLACED_KEY);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.ANDEAN_BEAR_CAVE_PLACED,
                 NTPlacedFeatures.TUFF_BOULDER_PLACED,
@@ -541,7 +539,6 @@ public class NTBiomeFactory {
     /** Matorral: dry, aromatic shrubland on the lower slopes around the Andean Hills. Dense low bushes, a few stunted olives, broom, lavender and rosemary, granite tors and banded scarps. */
     private static Biome createMatorralHills(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.MATORRAL_TOR_PLACED, NTPlacedFeatures.MATORRAL_BOULDER_PLACED);
@@ -569,7 +566,6 @@ public class NTBiomeFactory {
     /** Sahel: the semi-arid belt between savanna and desert. Thin dry grass, drifted sand, scattered umbrella acacias and thorn scrub, rare baobabs. */
     private static Biome createSahel(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.SAHEL_BOULDER_PLACED, NTPlacedFeatures.SAHEL_MOUND_PLACED,
@@ -597,7 +593,6 @@ public class NTBiomeFactory {
     /** Prairie Scrub: the dry fringe of the plains. Bright tallgrass and bluestem, coneflowers and prairie clover, low oak thickets, a lone broad oak, potholes and sandstone buttes. */
     private static Biome createPrairieScrub(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.LAKES, NTTransitional.PRAIRIE_POTHOLE_PLACED);
@@ -623,7 +618,6 @@ public class NTBiomeFactory {
     /** Karst Jungle: limestone towers standing out of wet jungle, with sinkholes, mossy boulders and hanging vines. */
     private static Biome createKarstJungle(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
         add(gen, Decoration.LAKES, NewBiomeFeatures.K_POOL_PLACED);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.K_SINKHOLE_PLACED, NewBiomeFeatures.K_BOULDER_PLACED, NewBiomeFeatures.K_MOSSY_PLACED,
@@ -650,7 +644,6 @@ public class NTBiomeFactory {
     /** Fjord Coast: spruce and pine on steep cold cliffs above long flooded channels; mossy rock, tarns and snow patches. */
     private static Biome createFjordCoast(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
         add(gen, Decoration.LAKES, NewBiomeFeatures.F_TARN_PLACED);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.F_ERRATIC_PLACED, NewBiomeFeatures.F_ROCK_PLACED,
@@ -679,7 +672,6 @@ public class NTBiomeFactory {
     /** Meltwater Basin: a flat, cold outwash plain of glacial tarns, gravel bars, erratics and the first thaw flowers. */
     private static Biome createMeltwaterBasin(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers, false);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
         add(gen, Decoration.LAKES, NewBiomeFeatures.M_POOL_PLACED, NewBiomeFeatures.M_TARN_PLACED);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.M_ERRATIC_PLACED, NewBiomeFeatures.M_ICE_PLACED, NewBiomeFeatures.M_SNOW_PLACED);
@@ -703,7 +695,6 @@ public class NTBiomeFactory {
     /** Joshua Tree Mesa: flat-topped desert mesas with joshua trees, yucca-like scrub, buttes and a few cacti. */
     private static Biome createJoshuaTreeMesa(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
         add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.J_BUTTE_PLACED, NewBiomeFeatures.J_ROCK_PLACED, NewBiomeFeatures.J_BOULDER_PLACED,
                 NewBiomeFeatures.J_ARCH_PLACED, NewBiomeFeatures.J_HOODOO_PLACED);
@@ -727,7 +718,6 @@ public class NTBiomeFactory {
     /** Cranberry Bog: a cool, flat peat bog of cranberry mats, bog tea and hummocks, with a few stunted larches and snags. */
     private static Biome createCranberryBog(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
         add(gen, Decoration.LAKES, NewBiomeFeatures.C_BOG_POOL_PLACED, NewBiomeFeatures.C_FEN_POOL_PLACED);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.C_LOG_PLACED, NewBiomeFeatures.C_MOSS_PLACED, NewBiomeFeatures.C_HUMMOCK_PLACED);
@@ -752,7 +742,6 @@ public class NTBiomeFactory {
     /** Miombo Woodland: a dense, closed-canopy woodland of broad flat-crowned miombo trees, with granite inselbergs, termite mounds and grassy dambos. */
     private static Biome createMiomboWoodland(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Granite inselbergs and termite mounds stand out of the woodland; dambos (grassy, damp hollows) open up in it
@@ -782,7 +771,6 @@ public class NTBiomeFactory {
     private static Biome createRainforest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("shale"));
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         // No hostile mobs here: the thick canopy keeps the floor dark all day, so they would spawn in daylight
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
 
@@ -813,7 +801,6 @@ public class NTBiomeFactory {
 
     private static Biome createCypressFen(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.LAKES, MiscOverworldPlacements.SPRING_WATER, NTPlacedFeatures.FEN_POOL_PLACED);
@@ -853,7 +840,6 @@ public class NTBiomeFactory {
     private static Biome createMirrorMire(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("soapstone"));
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
@@ -884,7 +870,6 @@ public class NTBiomeFactory {
     private static Biome createBluebellWoods(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("chalk"));
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.LOCAL_MODIFICATIONS,
@@ -1237,6 +1222,7 @@ public class NTBiomeFactory {
 
         // Lakes and pools first, then boulders; then a dense wood of red spruce and black pine over a floor of mushrooms, berries and ferns
         add(gen, Decoration.LAKES, NTPlacedFeatures.BLACKWOOD_LAKE_PLACED, NTPlacedFeatures.BLACKWOOD_POOL_PLACED);
+        add(gen, Decoration.SURFACE_STRUCTURES, NTPlacedFeatures.BURIED_FIND_LAND_PLACED_KEY, NTPlacedFeatures.BURIED_FIND_LAKE_PLACED_KEY);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("slate"));
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.BLACKWOOD_GREAT_PLACED,
@@ -1279,7 +1265,6 @@ public class NTBiomeFactory {
     /** Monsoon Forest: the hot, wet end of the climate map, where vanilla only has desert. Teak and bamboo, ferns, muddy wallows. */
     private static Biome createMonsoonForest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.LAKES, NTTransitional.MONSOON_POOL_PLACED);
@@ -1361,7 +1346,6 @@ public class NTBiomeFactory {
     /** Willow Bottomland: the lush floodplain along temperate rivers. Oaks, birches, willows, reeds and damp meadow. */
     private static Biome createWillowBottomland(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
@@ -1386,10 +1370,10 @@ public class NTBiomeFactory {
     /** Alder Carr: wet, mossy woodland along cold rivers. Spruce, birch and willow thickets over ferns, berries and reeds. */
     private static Biome createAlderCarr(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        BiomeDefaultFeatures.addDefaultSoftDisks(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.LAKES, NTTransitional.CARR_POOL_PLACED);
+        add(gen, Decoration.SURFACE_STRUCTURES, NTPlacedFeatures.BURIED_FIND_LAND_PLACED_KEY, NTPlacedFeatures.BURIED_FIND_LAKE_PLACED_KEY);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTTransitional.CARR_HUMMOCK_PLACED, NTTransitional.CARR_MOSS_PLACED, NTTransitional.CARR_LOG_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTTransitional.CARR_ALDER_PLACED,
@@ -1406,6 +1390,8 @@ public class NTBiomeFactory {
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 6, 2, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 4, 2, 3);
         spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.SALMON, 12, 1, 3);
 
         return biome(climate(true, 0.2f, 0.7f),

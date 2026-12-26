@@ -304,6 +304,13 @@ public class NTFeatures {
             FEATURES.register("nurse_log", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.NurseLog(
                     net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.BuriedFind> BURIED_FIND_LAND =
+            FEATURES.register("buried_find_land", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.BuriedFind(
+                    net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC, false));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.BuriedFind> BURIED_FIND_LAKE =
+            FEATURES.register("buried_find_lake", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.BuriedFind(
+                    net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC, true));
+
     // Landmarks (update 45, see Landmarks): all read SpireConfiguration
     public static final DeferredHolder<Feature<?>, Landmarks.StandingStones> STANDING_STONES =
             FEATURES.register("standing_stones", () -> new Landmarks.StandingStones(SpireConfiguration.CODEC));

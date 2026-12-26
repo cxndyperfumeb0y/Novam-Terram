@@ -1,0 +1,40 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:andesite"
+          },
+          "weight": 400
+        },
+        {
+          "data": {
+            "Name": "minecraft:stone"
+          },
+          "weight": 300
+        },
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 100
+        },
+        {
+          "data": {
+            "Name": "minecraft:diorite"
+          },
+          "weight": 60
+        }
+      ]
+    },
+    "foundation": 10,
+    "lean": 4,
+    "max_height": 40,
+    "min_height": 26,
+    "radius_ratio": 0.1,
+    "taper": 1.0
+  }
+}

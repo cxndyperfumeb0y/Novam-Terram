@@ -72,6 +72,9 @@ public class NaturalArch extends Feature<SpireConfiguration> {
                 }
             }
         }
+        if (random.nextFloat() < 0.4F) {
+            Landmarks.buriedFind(level, random, middle);   // a find on the ground between the legs, if it allows
+        }
         return true;
     }
 

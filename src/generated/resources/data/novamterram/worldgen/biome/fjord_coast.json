@@ -11,6 +11,12 @@
     "fog_color": 13623530,
     "foliage_color": 6196309,
     "grass_color": 8366176,
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000
+    },
     "sky_color": 10273766,
     "water_color": 2916264,
     "water_fog_color": 1194842

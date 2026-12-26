@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-23T00:55:23.3228205	Tags for minecraft:worldgen/biome mod id novamterram
+// 1.21.1	2026-12-23T01:45:39.2006008	Tags for minecraft:worldgen/biome mod id novamterram
 9a235c43a17d6405c08616a900ae67867317678b data/c/tags/worldgen/biome/is_aquatic.json
 c64edff80a07c5c348caeea979784c08eb58abba data/c/tags/worldgen/biome/is_cold/overworld.json
 17e8e1a8ec76f694c6c12cad64a76a0ec57dc382 data/c/tags/worldgen/biome/is_dense_vegetation/overworld.json
@@ -48,8 +48,8 @@ fb7e4e3927d8c581e4b3f5a238c8d2b50aeb2920 data/minecraft/tags/worldgen/biome/is_f
 82ea541d6b09efd8a5fe0d8c34b1a209143824fb data/minecraft/tags/worldgen/biome/is_mountain.json
 d00368727c574b8aac142ad9f72abf3c5ac56775 data/minecraft/tags/worldgen/biome/is_overworld.json
 6d39781d8442adaa5185093a688464567a2dfa89 data/minecraft/tags/worldgen/biome/is_savanna.json
-5dcd4070e5ed19096bb2931539afb0761bdad695 data/minecraft/tags/worldgen/biome/is_taiga.json
-8334e34561f83174f856a352209ebcf754fb9bcc data/minecraft/tags/worldgen/biome/spawns_cold_variant_frogs.json
+82e76dbb4c887a8acc387c8f59578fb491406d6a data/minecraft/tags/worldgen/biome/is_taiga.json
+08c1ba2e6aec3535b93c548a05d821b21d1e339d data/minecraft/tags/worldgen/biome/spawns_cold_variant_frogs.json
 14c3047c4b2142e2ad4595bd48c9e9c950d49c1a data/minecraft/tags/worldgen/biome/spawns_warm_variant_frogs.json
 18f89222c003da27ea49192d12fa461089f48529 data/novamterram/tags/worldgen/biome/has_gneiss.json
 fbb6f7227493d996781526552e5990be4c63fcd2 data/novamterram/tags/worldgen/biome/has_limestone.json

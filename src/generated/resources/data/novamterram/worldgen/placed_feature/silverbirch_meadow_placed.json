@@ -6,10 +6,6 @@
       "group": "plants"
     },
     {
-      "type": "novamterram:placement_filter",
-      "mode": "vanilla"
-    },
-    {
       "type": "minecraft:count",
       "count": 2
     },
@@ -23,6 +19,13 @@
     {
       "type": "minecraft:heightmap",
       "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
     },
     {
       "type": "minecraft:block_predicate_filter",
@@ -151,9 +154,6 @@
           ]
         }
       }
-    },
-    {
-      "type": "minecraft:biome"
     }
   ]
 }

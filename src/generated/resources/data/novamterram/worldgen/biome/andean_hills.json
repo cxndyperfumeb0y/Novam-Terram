@@ -11,6 +11,12 @@
     "fog_color": 16770229,
     "foliage_color": 7246154,
     "grass_color": 11392379,
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000
+    },
     "music": {
       "max_delay": 12000,
       "min_delay": 6000,
@@ -38,7 +44,10 @@
       "minecraft:monster_room_deep"
     ],
     [
-      "novamterram:andean_spire_placed"
+      "novamterram:andean_spire_placed",
+      "novamterram:andean_needle_placed",
+      "novamterram:andean_stub_placed",
+      "novamterram:andean_twin_placed"
     ],
     [],
     [

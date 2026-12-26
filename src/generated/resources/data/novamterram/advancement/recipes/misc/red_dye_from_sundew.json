@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sundew": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:sundew"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:red_dye_from_sundew"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sundew"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:red_dye_from_sundew"
+    ]
+  }
+}

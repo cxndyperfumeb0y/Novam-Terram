@@ -2,6 +2,15 @@
   "processors": [
     {
       "processor_type": "novamterram:blue_spruce_village"
+    },
+    {
+      "processor_type": "novamterram:village_wood",
+      "from": [],
+      "to": "",
+      "rock": "slate",
+      "pots": [
+        "novamterram:potted_blue_spruce_sapling"
+      ]
     }
   ]
 }

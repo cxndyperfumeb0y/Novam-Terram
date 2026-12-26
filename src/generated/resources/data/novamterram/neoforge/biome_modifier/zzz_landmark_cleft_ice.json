@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:grove",
+    "novamterram:blue_grove",
+    "novamterram:thaw_meadows"
+  ],
+  "features": "novamterram:cleft_ice_placed",
+  "step": "local_modifications"
+}

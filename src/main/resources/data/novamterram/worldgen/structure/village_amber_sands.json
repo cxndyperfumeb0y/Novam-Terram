@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": [
+    "novamterram:amber_sands"
+  ],
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 6,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "novamterram:village/amber_sands/town_centers",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "use_expansion_hack": true,
+  "pool_aliases": [
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/desert/town_centers",
+      "target": "novamterram:village/amber_sands/town_centers"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/desert/streets",
+      "target": "novamterram:village/amber_sands/streets"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/desert/houses",
+      "target": "novamterram:village/amber_sands/houses"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/desert/terminators",
+      "target": "novamterram:village/amber_sands/terminators"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/desert/decor",
+      "target": "novamterram:village/amber_sands/decor"
+    }
+  ]
+}

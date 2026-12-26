@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": [
+    "novamterram:blackwood_forest"
+  ],
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 6,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "novamterram:village/blackwood/town_centers",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "use_expansion_hack": true,
+  "pool_aliases": [
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/taiga/town_centers",
+      "target": "novamterram:village/blackwood/town_centers"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/taiga/streets",
+      "target": "novamterram:village/blackwood/streets"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/taiga/houses",
+      "target": "novamterram:village/blackwood/houses"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/taiga/terminators",
+      "target": "novamterram:village/blackwood/terminators"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/taiga/decor",
+      "target": "novamterram:village/blackwood/decor"
+    }
+  ]
+}

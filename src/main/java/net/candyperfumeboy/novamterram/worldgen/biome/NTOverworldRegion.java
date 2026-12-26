@@ -62,8 +62,8 @@ public class NTOverworldRegion extends Region {
                     .erosion(-1.0F, 0.55F)
                     .weirdness(band[0], band[1]);
             slots.give(NTBiomes.ALDER_CARR, Config.ENABLE_ALDER_CARR::get,
-                            Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.SNOWY_PLAINS)
-                    .temperature(-1.0F, -0.3F)
+                            Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA)
+                    .temperature(-0.45F, -0.1F)   // the cool band only: its rivers are ordinary rivers, never frozen ones
                     .continentalness(-0.11F, 1.0F)
                     .erosion(-1.0F, 0.55F)
                     .weirdness(band[0], band[1]);
@@ -146,9 +146,8 @@ public class NTOverworldRegion extends Region {
                 .continentalness(-0.11F, 0.30F)   // low, near-coast ground: never the high inland country
                 .erosion(0.72F, 1.0F)             // only the very flattest of it
                 .weirdness(-0.5F, 0.5F);          // and a middle band, so it is a rare, restrained biome (it used to flood whole regions)
-        // About two thirds of the rest of the snowy taiga; the remainder stays vanilla so the two can meet
-        slots.give(NTBiomes.SILVERBIRCH_TAIGA, Config.ENABLE_SILVERBIRCH_TAIGA::get, Biomes.SNOWY_TAIGA)
-                .weirdness(-1.0F, 0.3F);
+        // Climate ladder: snowy tier (below -0.45: snowy taiga, Larch Muskeg, Blue Grove, Thaw Meadows, frozen rivers) and the cool
+        // tier (-0.45 to -0.15: taiga, Blackwood, Silverbirch, Alder Carr, ordinary rivers). The rainy biomes never take the snowy tier.
         // The Blackwood Forest takes the flatter, calmer side of the ordinary taiga (lakes need level ground); the rest stays vanilla
         slots.give(NTBiomes.BLACKWOOD_FOREST, Config.ENABLE_BLACKWOOD_FOREST::get, Biomes.TAIGA)
                 .erosion(0.1F, 1.0F)
@@ -156,7 +155,7 @@ public class NTOverworldRegion extends Region {
         // It is a mild birch wood now, so it also takes the hillier part of the ordinary taiga (listed after the Blackwood, which wins the flat part)
         slots.give(NTBiomes.SILVERBIRCH_TAIGA, Config.ENABLE_SILVERBIRCH_TAIGA::get, Biomes.TAIGA)
                 .erosion(-1.0F, 0.1F)
-                .weirdness(-1.0F, -0.2F);
+                .weirdness(-1.0F, 0.3F);
         // Snowy plains inland, on the plain (negative weirdness) side only: ice spikes and the coast stay vanilla
         slots.give(NTBiomes.THAW_MEADOWS, Config.ENABLE_THAW_MEADOWS::get, Biomes.SNOWY_PLAINS)
                 .continentalness(0.03F, 1.0F)

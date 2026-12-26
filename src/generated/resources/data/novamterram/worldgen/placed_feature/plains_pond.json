@@ -6,10 +6,6 @@
       "group": "plants"
     },
     {
-      "type": "novamterram:placement_filter",
-      "mode": "vanilla"
-    },
-    {
       "type": "minecraft:rarity_filter",
       "chance": 10
     },
@@ -19,6 +15,13 @@
     {
       "type": "minecraft:heightmap",
       "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
     },
     {
       "type": "minecraft:block_predicate_filter",
@@ -160,9 +163,6 @@
       "type": "minecraft:random_offset",
       "xz_spread": 0,
       "y_spread": -1
-    },
-    {
-      "type": "minecraft:biome"
     }
   ]
 }

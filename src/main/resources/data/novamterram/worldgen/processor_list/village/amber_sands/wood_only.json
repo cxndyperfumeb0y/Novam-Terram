@@ -1,0 +1,10 @@
+{
+  "processors": [
+    {
+      "processor_type": "novamterram:village_wood",
+      "from": [],
+      "to": "",
+      "sandstone": "amber"
+    }
+  ]
+}

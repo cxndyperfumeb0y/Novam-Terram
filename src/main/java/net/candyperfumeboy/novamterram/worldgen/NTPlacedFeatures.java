@@ -208,6 +208,21 @@ public class NTPlacedFeatures {
     // Note: ANDEAN_VEGETATION height clamp (Y 80-180) is intentional — andesite surface rules
     // only apply at high altitude, so vegetation is restricted to match that zone.
     public static final ResourceKey<PlacedFeature> ANDEAN_SPIRE_PLACED_KEY = registerKey("andean_spire_placed");
+    /** One tree of each wood, placed as the village decor and tree pools expect: no spread, only a check that it can grow there. */
+    public static final java.util.Map<String, ResourceKey<PlacedFeature>> VILLAGE_TREES = villageTrees();
+
+    private static java.util.Map<String, ResourceKey<PlacedFeature>> villageTrees() {
+        java.util.Map<String, ResourceKey<PlacedFeature>> map = new java.util.LinkedHashMap<>();
+        for (String name : new String[]{"teak", "balsa", "mahogany", "miombo", "willow", "rosewood", "poplar", "hickory", "red_spruce", "maple"}) {
+            map.put(name, registerKey("village_tree_" + name));
+        }
+        return java.util.Collections.unmodifiableMap(map);
+    }
+    public static final ResourceKey<PlacedFeature> BURIED_FIND_LAND_PLACED_KEY = registerKey("buried_find_land_placed");
+    public static final ResourceKey<PlacedFeature> BURIED_FIND_LAKE_PLACED_KEY = registerKey("buried_find_lake_placed");
+    public static final ResourceKey<PlacedFeature> ANDEAN_NEEDLE_PLACED_KEY = registerKey("andean_needle_placed");
+    public static final ResourceKey<PlacedFeature> ANDEAN_STUB_PLACED_KEY = registerKey("andean_stub_placed");
+    public static final ResourceKey<PlacedFeature> ANDEAN_TWIN_PLACED_KEY = registerKey("andean_twin_placed");
     public static final ResourceKey<PlacedFeature> ANDEAN_BEAR_CAVE_PLACED = registerKey("andean_bear_den_placed");
     public static final ResourceKey<PlacedFeature> TUFF_BOULDER_PLACED     = registerKey("tuff_boulder_placed");
     public static final ResourceKey<PlacedFeature> ANDEAN_GRASS_PLACED     = registerKey("andean_grass_placed");
@@ -558,7 +573,7 @@ public class NTPlacedFeatures {
         }
         String name = key.location().getPath();
         if ("landmarks".equals(gateSource)
-                || name.matches(".*(_arch|_hoodoo|_spire|_butte|_tor|_cairn|_column|_dome|_umbrella|_pinnacle|_stack|giant_bones|cliff_spike)(_[a-z0-9]+)*_placed")) {
+                || name.matches(".*(_arch|_hoodoo|_spire|_butte|_tor|_cairn|_column|_dome|_umbrella|_pinnacle|_stack|_needle|_stub|_twin|giant_bones|cliff_spike)(_[a-z0-9]+)*_placed")) {
             return "landmarks";
         }
         if (name.matches(".*(pool|pond|tarn|spring|sinkhole|oasis|stream|lake|bog|waterfall).*")) {
@@ -594,13 +609,40 @@ public class NTPlacedFeatures {
         List<PlacementModifier> gated = modifiers;
         if (gateSource != null) {
             gated = new java.util.ArrayList<>(modifiers.size() + 2);
-            gated.add(NTPlacementFilter.config(groupFor(key)));
-            gated.add(NTPlacementFilter.vanilla());
+            gated.add(NTPlacementFilter.config(groupFor(key)));   // a plain config read: first, so a switched-off group costs nothing
             gated.addAll(modifiers);
+            cheapestFirst(gated);
         }
         PlacedFeature built = new PlacedFeature(configuration, gated);
         BUILT.put(key, built);
         context.register(key, built);
+    }
+
+    /**
+     * Orders a gated feature's modifiers so the cheap tests run before the expensive ones: once the position is
+     * spread and on the surface, the biome test (and our vanilla-family test, which needs the final position)
+     * goes before the first block-predicate test, so attempts outside the biome stop early.
+     */
+    private static void cheapestFirst(List<PlacementModifier> list) {
+        int biome = -1, block = -1, spread = -1, height = -1;
+        for (int i = 0; i < list.size(); i++) {
+            PlacementModifier m = list.get(i);
+            if (m instanceof net.minecraft.world.level.levelgen.placement.BiomeFilter) biome = i;
+            else if (m instanceof net.minecraft.world.level.levelgen.placement.BlockPredicateFilter && block < 0) block = i;
+            else if (m instanceof InSquarePlacement && spread < 0) spread = i;
+            else if (m instanceof net.minecraft.world.level.levelgen.placement.HeightmapPlacement && height < 0) height = i;
+        }
+        if (biome < 0) {
+            list.add(NTPlacementFilter.vanilla());
+            return;
+        }
+        if (block >= 0 && block < biome && spread >= 0 && spread < block && height >= 0 && height < block) {
+            PlacementModifier biomeFilter = list.remove(biome);
+            list.add(block, biomeFilter);
+            list.add(block + 1, NTPlacementFilter.vanilla());
+        } else {
+            list.add(biome + 1, NTPlacementFilter.vanilla());
+        }
     }
 
     // ----------------------------------------------------------------------------------------

@@ -6,10 +6,6 @@
       "group": "trees"
     },
     {
-      "type": "novamterram:placement_filter",
-      "mode": "vanilla"
-    },
-    {
       "type": "minecraft:count",
       "count": 11
     },
@@ -28,6 +24,10 @@
       "type": "minecraft:biome"
     },
     {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    },
+    {
       "type": "minecraft:block_predicate_filter",
       "predicate": {
         "type": "minecraft:not",
@@ -37,6 +37,51 @@
             {
               "type": "minecraft:matching_block_tag",
               "offset": [
+                0,
+                4,
+                0
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                2,
+                4,
+                0
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -2,
+                4,
+                0
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                4,
+                2
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                4,
+                -2
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
                 2,
                 1,
                 0
@@ -105,51 +150,6 @@
                 1
               ],
               "tag": "minecraft:logs"
-            },
-            {
-              "type": "minecraft:matching_block_tag",
-              "offset": [
-                0,
-                4,
-                0
-              ],
-              "tag": "minecraft:leaves"
-            },
-            {
-              "type": "minecraft:matching_block_tag",
-              "offset": [
-                2,
-                4,
-                0
-              ],
-              "tag": "minecraft:leaves"
-            },
-            {
-              "type": "minecraft:matching_block_tag",
-              "offset": [
-                -2,
-                4,
-                0
-              ],
-              "tag": "minecraft:leaves"
-            },
-            {
-              "type": "minecraft:matching_block_tag",
-              "offset": [
-                0,
-                4,
-                2
-              ],
-              "tag": "minecraft:leaves"
-            },
-            {
-              "type": "minecraft:matching_block_tag",
-              "offset": [
-                0,
-                4,
-                -2
-              ],
-              "tag": "minecraft:leaves"
             }
           ]
         }

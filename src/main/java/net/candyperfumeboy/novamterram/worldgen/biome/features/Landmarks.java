@@ -20,6 +20,11 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.entity.BrushableBlockEntity;
+import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -97,6 +102,37 @@ public final class Landmarks {
     //  Standing stones
     // =====================================================================================
 
+    private static final ResourceKey<LootTable> STONES_LOOT =
+            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("novamterram", "archaeology/landmark_stones"));
+    private static final ResourceKey<LootTable> ROCK_LOOT =
+            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("novamterram", "chests/landmark_rock"));
+
+    private static final ResourceKey<LootTable> SAND_LOOT =
+            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace("archaeology/desert_well"));
+
+    /** A suspicious sand or gravel block in the ground at the foot of a landmark, with archaeology loot to brush out. */
+    public static void buriedFind(WorldGenLevel level, RandomSource random, BlockPos pos) {
+        BlockState ground = level.getBlockState(pos);
+        if (!FeatureUtil.isTerrain(ground) || !level.getBlockState(pos.above()).isAir()) {
+            return;
+        }
+        boolean sandy = ground.is(net.minecraft.tags.BlockTags.SAND) || ground.is(Blocks.SANDSTONE) || ground.is(Blocks.RED_SANDSTONE);
+        level.setBlock(pos, (sandy ? Blocks.SUSPICIOUS_SAND : Blocks.SUSPICIOUS_GRAVEL).defaultBlockState(), 2);
+        if (level.getBlockEntity(pos) instanceof BrushableBlockEntity brushable) {
+            brushable.setLootTable(sandy ? SAND_LOOT : STONES_LOOT, random.nextLong());
+        }
+    }
+
+    /** A chest buried in the ground beneath a landmark, a few blocks down, with a loot table. */
+    private static void buriedChest(WorldGenLevel level, RandomSource random, BlockPos pos) {
+        if (!FeatureUtil.isTerrain(level.getBlockState(pos))) {
+            return;
+        }
+        Direction facing = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+        level.setBlock(pos, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing), 2);
+        RandomizableContainer.setBlockEntityLootTable(level, random, pos, ROCK_LOOT);
+    }
+
     /**
      * With satellites > 0 this is a ring of 5 to (5 + satellites) stones around the start; with 0 it is one
      * lone menhir. Stones lean a little, a few are broken short, and each is wider at the foot than the top.
@@ -137,6 +173,9 @@ public final class Landmarks {
                 }
                 stone(level, random, config, x, y, z, height);
                 standing++;
+            }
+            if (standing >= (ring ? 3 : 1) && random.nextFloat() < (ring ? 0.45F : 0.2F)) {
+                buriedFind(level, random, new BlockPos(origin.getX(), baseY - 1, origin.getZ()));   // the middle of the ring
             }
             return standing >= (ring ? 3 : 1);
         }
@@ -188,6 +227,10 @@ public final class Landmarks {
                         rock(level, random, config, new BlockPos(x, y + k, z).relative(d));
                     }
                 }
+            }
+
+            if (random.nextFloat() < 0.5F) {
+                buriedChest(level, random, new BlockPos(x, y - 3, z));    // under the neck, a few blocks down
             }
 
             int r = 3 + random.nextInt(2);
@@ -280,6 +323,13 @@ public final class Landmarks {
                         }
                     }
                     placed++;
+                }
+            }
+            if (placed > 30 && random.nextFloat() < 0.4F) {
+                int fx = origin.getX() + radius + SKIRT - 1;
+                int fy = surface(level, fx, origin.getZ());
+                if (fy != Integer.MIN_VALUE) {
+                    buriedFind(level, random, new BlockPos(fx, fy - 1, origin.getZ()));   // at the foot, past the rubble
                 }
             }
             return placed > 30;
@@ -605,9 +655,10 @@ public final class Landmarks {
             "rock_fin_grey", "rock_fin_ice",
             "crater_earth", "crater_sand",
             "cleft_mossy", "cleft_dry",
-            "playa_pale", "playa_clay"};
+            "playa_pale", "playa_clay",
+            "standing_stones_dark", "lone_menhir_mossy", "balanced_rock_pale", "butte_banded", "rock_fin_slate", "cleft_ice"};
     // Every landmark is this many times rarer than the table below says.
-    private static final int RARITY_SCALE = 4;
+    private static final int RARITY_SCALE = 7;
     private static final int[] RARITY = {
             70, 45,
             30, 26, 34,
@@ -615,7 +666,8 @@ public final class Landmarks {
             36, 30,
             85, 70,
             28, 32,
-            40, 38};
+            40, 38,
+            55, 48, 60, 50, 42, 56};
 
     public static void configured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         BlockStateProvider gray = mix(Blocks.STONE, 5, Blocks.ANDESITE, 2, Blocks.MOSSY_COBBLESTONE, 1, Blocks.GRANITE, 1);
@@ -674,6 +726,27 @@ public final class Landmarks {
         configure(context, "playa_clay", NTFeatures.PLAYA.get(),
                 SpireConfiguration.builder(mix(Blocks.TERRACOTTA, 3, Blocks.WHITE_TERRACOTTA, 3, Blocks.PACKED_MUD, 2))
                         .height(7, 11).crown(Blocks.RED_SAND.defaultBlockState(), null).build());
+
+        // Variations on the same shapes
+        configure(context, "standing_stones_dark", NTFeatures.STANDING_STONES.get(),
+                SpireConfiguration.builder(mix(Blocks.TUFF, 4, Blocks.DEEPSLATE, 3, Blocks.COBBLED_DEEPSLATE, 2, Blocks.CALCITE, 1))
+                        .height(3, 7).satellites(5).foundation(3).build());
+        configure(context, "lone_menhir_mossy", NTFeatures.STANDING_STONES.get(),
+                SpireConfiguration.builder(mix(Blocks.MOSSY_COBBLESTONE, 4, Blocks.COBBLESTONE, 3, Blocks.STONE, 2, Blocks.MOSS_BLOCK, 1))
+                        .height(5, 9).foundation(3).build());
+        configure(context, "balanced_rock_pale", NTFeatures.BALANCED_ROCK.get(),
+                SpireConfiguration.builder(mix(Blocks.DIORITE, 4, Blocks.CALCITE, 2, Blocks.STONE, 2, Blocks.ANDESITE, 1))
+                        .height(3, 6).foundation(6).build());
+        configure(context, "butte_banded", NTFeatures.BUTTE.get(),
+                SpireConfiguration.builder(mix(Blocks.BROWN_TERRACOTTA, 3, Blocks.TERRACOTTA, 3, Blocks.WHITE_TERRACOTTA, 2, Blocks.RED_SANDSTONE, 1))
+                        .band(Blocks.WHITE_TERRACOTTA.defaultBlockState(), 5, 1).height(10, 17)
+                        .crown(Blocks.RED_SAND.defaultBlockState(), Blocks.DEAD_BUSH.defaultBlockState()).build());
+        configure(context, "rock_fin_slate", NTFeatures.ROCK_FIN.get(),
+                SpireConfiguration.builder(mix(Blocks.DEEPSLATE, 4, Blocks.TUFF, 3, Blocks.COBBLED_DEEPSLATE, 2, Blocks.STONE, 1))
+                        .height(5, 10).build());
+        configure(context, "cleft_ice", NTFeatures.CLEFT.get(),
+                SpireConfiguration.builder(mix(Blocks.SNOW_BLOCK, 3, Blocks.PACKED_ICE, 2, Blocks.STONE, 2, Blocks.GRAVEL, 1))
+                        .height(6, 10).build());
     }
 
     // =====================================================================================
@@ -741,5 +814,16 @@ public final class Landmarks {
 
         add(context, f, "playa_pale", set(b, Biomes.DESERT, Biomes.SAVANNA, NTBiomes.SAHEL, NTBiomes.AMBER_SANDS, NTBiomes.PRAIRIE_SCRUB));
         add(context, f, "playa_clay", set(b, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, NTBiomes.JOSHUA_TREE_MESA));
+
+        add(context, f, "standing_stones_dark", set(b, Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.WINDSWEPT_FOREST,
+                NTBiomes.BLACKWOOD_FOREST, NTBiomes.BLUE_GROVE, NTBiomes.LARCH_MUSKEG, NTBiomes.ADIRONDACK_HIGHLANDS));
+        add(context, f, "lone_menhir_mossy", set(b, Biomes.FOREST, Biomes.DARK_FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST,
+                NTBiomes.SILVERBIRCH_TAIGA, NTBiomes.BLUEBELL_WOODS, NTBiomes.OZARK_FOREST, NTBiomes.ALDER_CARR));
+        add(context, f, "balanced_rock_pale", set(b, Biomes.PLAINS, Biomes.MEADOW, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_SAVANNA,
+                NTBiomes.HEATH, NTBiomes.ANDEAN_HILLS, NTBiomes.PRAIRIE_SCRUB));
+        add(context, f, "butte_banded", set(b, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS));
+        add(context, f, "rock_fin_slate", set(b, Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.WINDSWEPT_HILLS, Biomes.STONY_SHORE,
+                NTBiomes.BLACKWOOD_FOREST, NTBiomes.ADIRONDACK_HIGHLANDS, NTBiomes.FJORD_COAST));
+        add(context, f, "cleft_ice", set(b, Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.GROVE, NTBiomes.BLUE_GROVE, NTBiomes.THAW_MEADOWS));
     }
 }

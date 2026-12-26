@@ -108,6 +108,11 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> DIORITE_MAGICAL_ROCK      = registerKey("diorite_magical_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> DIORITE_ROCK_B            = registerKey("diorite_rock_b");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ANDEAN_SPIRE_KEY          = registerKey("andean_spire");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BURIED_FIND_LAND_KEY = registerKey("buried_find_land");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BURIED_FIND_LAKE_KEY = registerKey("buried_find_lake");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ANDEAN_NEEDLE_KEY = registerKey("andean_needle");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ANDEAN_STUB_KEY = registerKey("andean_stub");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ANDEAN_TWIN_KEY = registerKey("andean_twin");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HEATH_SCRUB_PATCH          = registerKey("heath_scrub_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MANZANITA_TREE_KEY         = registerKey("manzanita_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHAPARRAL_POPPY_FIELD      = registerKey("chaparral_poppy_field");
