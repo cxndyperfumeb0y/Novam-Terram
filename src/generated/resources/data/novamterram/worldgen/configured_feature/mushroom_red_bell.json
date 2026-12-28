@@ -1,0 +1,11 @@
+{
+  "type": "novamterram:giant_mushroom",
+  "config": {
+    "cap": "minecraft:red_mushroom_block",
+    "max_height": 9,
+    "max_radius": 5,
+    "min_height": 6,
+    "min_radius": 4,
+    "shape": "bell"
+  }
+}

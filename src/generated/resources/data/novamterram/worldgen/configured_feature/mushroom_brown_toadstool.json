@@ -1,0 +1,11 @@
+{
+  "type": "novamterram:giant_mushroom",
+  "config": {
+    "cap": "minecraft:brown_mushroom_block",
+    "max_height": 3,
+    "max_radius": 6,
+    "min_height": 2,
+    "min_radius": 5,
+    "shape": "toadstool"
+  }
+}
