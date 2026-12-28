@@ -77,6 +77,11 @@ public class NTEntities {
             creature("seal", SealEntity::new, builder -> builder
                     .sized(1.35F, 0.95F).eyeHeight(0.68F).clientTrackingRange(10));
 
+    /** The mooshrooms of the mushroom islands: four kinds, one for each of the mod's mushrooms (update 140). */
+    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.mooshroom.DappledMooshroom>> DAPPLED_MOOSHROOM =
+            creature("dappled_mooshroom", net.candyperfumeboy.novamterram.entities.custom.mooshroom.DappledMooshroom::new, builder -> builder
+                    .sized(0.9F, 1.4F).eyeHeight(1.3F).clientTrackingRange(10));
+
     /** The rare pink river dolphin (a water creature like the vanilla dolphin). */
     public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.dolphin.RiverDolphinEntity>> RIVER_DOLPHIN =
             ENTITY_TYPES.register("river_dolphin", () -> EntityType.Builder.of(

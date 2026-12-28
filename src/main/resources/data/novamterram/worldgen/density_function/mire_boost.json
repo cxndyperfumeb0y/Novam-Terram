@@ -17,34 +17,6 @@
         "argument1": {
          "type": "minecraft:mul",
          "argument1": {
-          "type": "minecraft:spline",
-          "spline": {
-           "coordinate": {
-            "type": "minecraft:noise",
-            "noise": "novamterram:meltwater_kettles",
-            "xz_scale": 1.0,
-            "y_scale": 0.0
-           },
-           "points": [
-            {
-             "location": 0.2,
-             "value": 0.0,
-             "derivative": 0.0
-            },
-            {
-             "location": 0.4,
-             "value": -0.14,
-             "derivative": 0.0
-            },
-            {
-             "location": 1.0,
-             "value": -0.18,
-             "derivative": 0.0
-            }
-           ]
-          }
-         },
-         "argument2": {
           "type": "minecraft:clamp",
           "input": {
            "type": "minecraft:mul",
@@ -59,9 +31,35 @@
              "shift_y": 0.0,
              "shift_z": "minecraft:shift_z"
             },
-            "argument2": 0.64
+            "argument2": 0.79
            },
-           "argument2": 20.0
+           "argument2": 50.0
+          },
+          "min": 0.0,
+          "max": 1.0
+         },
+         "argument2": {
+          "type": "minecraft:clamp",
+          "input": {
+           "type": "minecraft:mul",
+           "argument1": {
+            "type": "minecraft:add",
+            "argument1": {
+             "type": "minecraft:mul",
+             "argument1": {
+              "type": "minecraft:shifted_noise",
+              "noise": "minecraft:temperature",
+              "xz_scale": 0.25,
+              "y_scale": 0.0,
+              "shift_x": "minecraft:shift_x",
+              "shift_y": 0.0,
+              "shift_z": "minecraft:shift_z"
+             },
+             "argument2": -1
+            },
+            "argument2": -0.56
+           },
+           "argument2": 50.0
           },
           "min": 0.0,
           "max": 1.0
@@ -74,21 +72,17 @@
           "argument1": {
            "type": "minecraft:add",
            "argument1": {
-            "type": "minecraft:mul",
-            "argument1": {
-             "type": "minecraft:shifted_noise",
-             "noise": "minecraft:temperature",
-             "xz_scale": 0.25,
-             "y_scale": 0.0,
-             "shift_x": "minecraft:shift_x",
-             "shift_y": 0.0,
-             "shift_z": "minecraft:shift_z"
-            },
-            "argument2": -1.0
+            "type": "minecraft:shifted_noise",
+            "noise": "minecraft:vegetation",
+            "xz_scale": 0.25,
+            "y_scale": 0.0,
+            "shift_x": "minecraft:shift_x",
+            "shift_y": 0.0,
+            "shift_z": "minecraft:shift_z"
            },
-           "argument2": -0.3
+           "argument2": -0.11
           },
-          "argument2": 20.0
+          "argument2": 40.0
          },
          "min": 0.0,
          "max": 1.0
@@ -100,10 +94,22 @@
          "type": "minecraft:mul",
          "argument1": {
           "type": "minecraft:add",
-          "argument1": "minecraft:overworld/continents",
-          "argument2": -0.2
+          "argument1": {
+           "type": "minecraft:mul",
+           "argument1": {
+            "type": "minecraft:shifted_noise",
+            "noise": "minecraft:vegetation",
+            "xz_scale": 0.25,
+            "y_scale": 0.0,
+            "shift_x": "minecraft:shift_x",
+            "shift_y": 0.0,
+            "shift_z": "minecraft:shift_z"
+           },
+           "argument2": -1
+          },
+          "argument2": 0.23
          },
-         "argument2": 10.0
+         "argument2": 40.0
         },
         "min": 0.0,
         "max": 1.0
@@ -115,10 +121,10 @@
         "type": "minecraft:mul",
         "argument1": {
          "type": "minecraft:add",
-         "argument1": "minecraft:overworld/erosion",
-         "argument2": -0.3
+         "argument1": "minecraft:overworld/continents",
+         "argument2": 0.0
         },
-        "argument2": 10.0
+        "argument2": 40.0
        },
        "min": 0.0,
        "max": 1.0
@@ -130,18 +136,10 @@
        "type": "minecraft:mul",
        "argument1": {
         "type": "minecraft:add",
-        "argument1": {
-         "type": "minecraft:shifted_noise",
-         "noise": "minecraft:vegetation",
-         "xz_scale": 0.25,
-         "y_scale": 0.0,
-         "shift_x": "minecraft:shift_x",
-         "shift_y": 0.0,
-         "shift_z": "minecraft:shift_z"
-        },
-        "argument2": 0.15
+        "argument1": "minecraft:overworld/erosion",
+        "argument2": -0.01
        },
-       "argument2": 10.0
+       "argument2": 30.0
       },
       "min": 0.0,
       "max": 1.0
@@ -153,32 +151,30 @@
       "type": "minecraft:mul",
       "argument1": {
        "type": "minecraft:add",
-       "argument1": "minecraft:overworld/ridges",
-       "argument2": 0.0
+       "argument1": {
+        "type": "minecraft:abs",
+        "argument": "minecraft:overworld/ridges"
+       },
+       "argument2": -0.23
       },
-      "argument2": 20.0
+      "argument2": 30.0
      },
      "min": 0.0,
      "max": 1.0
     }
    },
    "argument2": {
-    "type": "minecraft:clamp",
-    "input": {
+    "type": "minecraft:add",
+    "argument1": -0.522,
+    "argument2": {
      "type": "minecraft:mul",
-     "argument1": {
+     "argument1": -1.0,
+     "argument2": {
       "type": "minecraft:add",
-      "argument1": {
-       "type": "minecraft:mul",
-       "argument1": "minecraft:overworld/ridges",
-       "argument2": -1.0
-      },
-      "argument2": 0.5
-     },
-     "argument2": 20.0
-    },
-    "min": 0.0,
-    "max": 1.0
+      "argument1": "novamterram:vanilla_offset",
+      "argument2": "novamterram:lowland_adjust"
+     }
+    }
    }
   }
  }

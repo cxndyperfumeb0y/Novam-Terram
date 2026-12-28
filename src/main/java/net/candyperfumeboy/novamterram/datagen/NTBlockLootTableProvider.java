@@ -186,9 +186,17 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.PORCINI.get());
         dropSelf(NTBlocks.INKCAP.get());
         dropSelf(NTBlocks.DEATHCAP.get());
+        dropSelf(NTBlocks.AMBER_CAP.get());
+        dropSelf(NTBlocks.VIOLET_CAP.get());
+        dropSelf(NTBlocks.PEARL_CAP.get());
+        dropSelf(NTBlocks.WISP_CAP.get());
         dropSelf(NTBlocks.SPANISH_MOSS.get());
         add(NTBlocks.INKCAP_BLOCK.get(), block -> createMushroomBlockDrop(block, NTBlocks.INKCAP.get()));
         add(NTBlocks.DEATHCAP_BLOCK.get(), block -> createMushroomBlockDrop(block, NTBlocks.DEATHCAP.get()));
+        add(NTBlocks.AMBER_CAP_BLOCK.get(), block -> createMushroomBlockDrop(block, NTBlocks.AMBER_CAP.get()));
+        add(NTBlocks.VIOLET_CAP_BLOCK.get(), block -> createMushroomBlockDrop(block, NTBlocks.VIOLET_CAP.get()));
+        add(NTBlocks.PEARL_CAP_BLOCK.get(), block -> createMushroomBlockDrop(block, NTBlocks.PEARL_CAP.get()));
+        add(NTBlocks.WISP_CAP_BLOCK.get(), block -> createMushroomBlockDrop(block, NTBlocks.WISP_CAP.get()));
         dropSelf(NTBlocks.WHITE_PUMPKIN.get());
         dropSelf(NTBlocks.STRIPED_SQUASH.get());
         dropSelf(NTBlocks.STRIPED_JACK_O_LANTERN.get());

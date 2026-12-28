@@ -190,6 +190,73 @@ public final class TreeBuilder {
     }
 
     /**
+     * Joins every separate clump of planned leaves to the mass that is connected to the wood, with a short run of leaves,
+     * so a crown made of plates or clouds never has a floating piece.
+     */
+    void bridge() {
+        Set<BlockPos> reached = new HashSet<>();
+        Deque<BlockPos> queue = new ArrayDeque<>(logs);
+        reached.addAll(logs);
+        flood(reached, queue);
+        for (BlockPos start : new ArrayList<>(leaves.keySet())) {
+            if (reached.contains(start)) {
+                continue;
+            }
+            Set<BlockPos> clump = new HashSet<>();
+            clump.add(start);
+            Deque<BlockPos> q = new ArrayDeque<>();
+            q.add(start);
+            while (!q.isEmpty()) {
+                BlockPos p = q.poll();
+                for (Direction dir : Direction.values()) {
+                    BlockPos n = p.relative(dir);
+                    if (leaves.containsKey(n) && !reached.contains(n) && clump.add(n)) {
+                        q.add(n);
+                    }
+                }
+            }
+            BlockPos bestFrom = null, bestTo = null;
+            int best = Integer.MAX_VALUE;
+            for (BlockPos u : clump) {
+                for (BlockPos r : reached) {
+                    int d = Math.abs(u.getX() - r.getX()) + Math.abs(u.getY() - r.getY()) + Math.abs(u.getZ() - r.getZ());
+                    if (d < best) {
+                        best = d;
+                        bestFrom = u;
+                        bestTo = r;
+                    }
+                }
+            }
+            reached.addAll(clump);
+            if (bestFrom == null || best > 12) {
+                continue;
+            }
+            BlockPos at = bestFrom;
+            while (!at.equals(bestTo)) {
+                int dx = Integer.signum(bestTo.getX() - at.getX());
+                int dy = Integer.signum(bestTo.getY() - at.getY());
+                int dz = Integer.signum(bestTo.getZ() - at.getZ());
+                at = dy != 0 ? at.offset(0, dy, 0) : dx != 0 ? at.offset(dx, 0, 0) : at.offset(0, 0, dz);
+                if (!at.equals(bestTo)) {
+                    leaf(at);
+                }
+            }
+        }
+    }
+
+    private void flood(Set<BlockPos> reached, Deque<BlockPos> queue) {
+        while (!queue.isEmpty()) {
+            BlockPos p = queue.poll();
+            for (Direction dir : Direction.values()) {
+                BlockPos n = p.relative(dir);
+                if (leaves.containsKey(n) && reached.add(n)) {
+                    queue.add(n);
+                }
+            }
+        }
+    }
+
+    /**
      * As finish(), but any leaf further than {@code maxDistance} steps (through other leaves) from a log is thrown away, so no leaf
      * can hang loose in the air: every leaf that is written is chained to the wood by at most that many leaves.
      */

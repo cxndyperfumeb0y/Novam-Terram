@@ -11,7 +11,6 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -225,6 +224,54 @@ public class NTBlocks {
             () -> new net.minecraft.world.level.block.HugeMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM_BLOCK).mapColor(MapColor.COLOR_LIGHT_GRAY)));
     public static final DeferredBlock<Block> DEATHCAP_BLOCK = registerBlock("deathcap_block",
             () -> new net.minecraft.world.level.block.HugeMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM_BLOCK).mapColor(MapColor.COLOR_LIGHT_GREEN)));
+    // ---- Mushroom Fields overhaul (update 140): four new mushrooms, each with a giant form and a mooshroom to match ----
+    /** Amber: a warm, round-capped mushroom (the amber dome). Safe to eat. */
+    public static final DeferredBlock<Block> AMBER_CAP = BLOCKS.register("amber_cap",
+            () -> new net.minecraft.world.level.block.MushroomBlock(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.AMBER_GIANT,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM).mapColor(MapColor.COLOR_ORANGE)));
+    public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> AMBER_CAP_ITEM = NTItems.ITEMS.register("amber_cap",
+            () -> new BlockItem(AMBER_CAP.get(), new Item.Properties().food(
+                    new net.minecraft.world.food.FoodProperties.Builder().nutrition(3).saturationModifier(0.4f).build())));
+    /** Violet: a flat, wide parasol on a thin stalk; eating it sharpens the eyes for a moment. */
+    public static final DeferredBlock<Block> VIOLET_CAP = BLOCKS.register("violet_cap",
+            () -> new net.minecraft.world.level.block.MushroomBlock(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.VIOLET_GIANT,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM).mapColor(MapColor.COLOR_PURPLE)));
+    public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> VIOLET_CAP_ITEM = NTItems.ITEMS.register("violet_cap",
+            () -> new BlockItem(VIOLET_CAP.get(), new Item.Properties().food(
+                    new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.3f)
+                            .effect(() -> new net.minecraft.world.effect.MobEffectInstance(MobEffects.NIGHT_VISION, 200, 0), 1.0F).build())));
+    /** Pearl: pale puffballs and tiered pagoda stacks; light as air, so it slows a fall. */
+    public static final DeferredBlock<Block> PEARL_CAP = BLOCKS.register("pearl_cap",
+            () -> new net.minecraft.world.level.block.MushroomBlock(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.PEARL_GIANT,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM).mapColor(MapColor.TERRACOTTA_WHITE)));
+    public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> PEARL_CAP_ITEM = NTItems.ITEMS.register("pearl_cap",
+            () -> new BlockItem(PEARL_CAP.get(), new Item.Properties().food(
+                    new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.3f)
+                            .effect(() -> new net.minecraft.world.effect.MobEffectInstance(MobEffects.SLOW_FALLING, 160, 0), 1.0F).build())));
+    /** Wisp: a teal mushroom that glows in the dark; eating it makes you glow too. */
+    public static final DeferredBlock<Block> WISP_CAP = BLOCKS.register("wisp_cap",
+            () -> new net.minecraft.world.level.block.MushroomBlock(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.WISP_GIANT,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM).mapColor(MapColor.WARPED_NYLIUM).lightLevel(state -> 8)));
+    public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> WISP_CAP_ITEM = NTItems.ITEMS.register("wisp_cap",
+            () -> new BlockItem(WISP_CAP.get(), new Item.Properties().food(
+                    new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.2f)
+                            .effect(() -> new net.minecraft.world.effect.MobEffectInstance(MobEffects.GLOWING, 300, 0), 1.0F).build())));
+    /** Caps of the giant versions (the stems are the ordinary mushroom stem). */
+    public static final DeferredBlock<Block> AMBER_CAP_BLOCK = registerBlock("amber_cap_block",
+            () -> new net.minecraft.world.level.block.HugeMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM_BLOCK).mapColor(MapColor.COLOR_ORANGE)));
+    public static final DeferredBlock<Block> VIOLET_CAP_BLOCK = registerBlock("violet_cap_block",
+            () -> new net.minecraft.world.level.block.HugeMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM_BLOCK).mapColor(MapColor.COLOR_PURPLE)));
+    public static final DeferredBlock<Block> PEARL_CAP_BLOCK = registerBlock("pearl_cap_block",
+            () -> new net.minecraft.world.level.block.HugeMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM_BLOCK).mapColor(MapColor.TERRACOTTA_WHITE)));
+    public static final DeferredBlock<Block> WISP_CAP_BLOCK = registerBlock("wisp_cap_block",
+            () -> new net.minecraft.world.level.block.HugeMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM_BLOCK).mapColor(MapColor.WARPED_NYLIUM).lightLevel(state -> 11)));
+    /** Ground plants of the mushroom fields: a short tuft of sprouts, and a tall stand of pale stalks. */
+    public static final DeferredBlock<Block> SPORE_SPROUT = NTFlora.cross("spore_sprout", MobEffects.SATURATION, Blocks.FERN, 0.5F);
+    public static final DeferredBlock<Block> PALE_STALKS = NTFlora.tall("pale_stalks", 0.5F);
     public static final DeferredBlock<Block> ROSEMARY = NTFlora.cross("rosemary", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     public static final DeferredBlock<Block> PRAIRIE_CLOVER = NTFlora.cross("prairie_clover", MobEffects.SATURATION, Blocks.POPPY, 0.65F);
     public static final DeferredBlock<Block> BLUESTEM = NTFlora.tall("bluestem", 0.5F);

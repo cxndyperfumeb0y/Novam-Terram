@@ -54,7 +54,7 @@ public class NTOverworldRegion extends Region {
                 .erosion(-1.0F, 0.55F)
                 .weirdness(0.05F, 0.12F);
         // ---- River valleys: the banks of temperate and cold rivers (the same narrow band beside the river as the Riverine Oasis) ----
-        for (float[] band : new float[][]{{-0.12F, -0.05F}, {0.05F, 0.12F}}) {
+        for (float[] band : new float[][]{{-0.095F, -0.05F}, {0.05F, 0.095F}}) {
             slots.give(NTBiomes.WILLOW_BOTTOMLAND, Config.ENABLE_WILLOW_BOTTOMLAND::get,
                             Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST)
                     .temperature(-0.3F, 0.2F)
@@ -170,9 +170,12 @@ public class NTOverworldRegion extends Region {
                 .temperature(-0.15F, 1.0F);
 
 
-        // Cold mushroom islands become Fungal Reach
-        slots.give(NTBiomes.FUNGAL_REACH, Config.ENABLE_FUNGAL_REACH::get, Biomes.MUSHROOM_FIELDS)
-                .temperature(-1.0F, -0.15F);
+        // Mushroom islands (update 140): a little more common than vanilla. Vanilla's band is continentalness -1.2 to -1.05; the
+        // part of the deep ocean right beside it (-1.05 to -1.025) becomes mushroom fields too, and vanilla_offset.json lifts the
+        // island's land to match, so the islands are slightly wider. The Fungal Reach is the cave under them (added below).
+        slots.give(Biomes.MUSHROOM_FIELDS, Config.ENABLE_MUSHROOM_OVERHAUL::get,
+                        Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_FROZEN_OCEAN, Biomes.WARM_OCEAN)
+                .continentalness(-1.05F, -1.025F);
 
         // Start from the full vanilla layout and hand over only the parts named above.
         this.addModifiedVanillaOverworldBiomes(
@@ -184,6 +187,12 @@ public class NTOverworldRegion extends Region {
         Climate.Parameter any = Climate.Parameter.span(-1.0F, 1.0F);
         Climate.ParameterPoint never = Climate.parameters(any, any, any, any,
                 Climate.Parameter.point(0.0F), any, 1.0F);
+        // The Fungal Reach: the cave biome under the mushroom islands only. Vanilla's underground biomes cover continentalness -1 to 1,
+        // so below -1 (the islands) this point is the nearest on every axis and wins wherever the depth is that of a cave.
+        if (Config.ENABLE_FUNGAL_REACH.get() && Config.ENABLE_NEW_BIOMES.get()) {
+            mapper.accept(Pair.of(Climate.parameters(any, any, Climate.Parameter.span(-1.2F, -1.0F), any,
+                    Climate.Parameter.span(0.2F, 0.9F), any, 0.0F), NTBiomes.FUNGAL_REACH));
+        }
         if (Config.ENABLE_AEGEAN.get()) mapper.accept(Pair.of(never, NTBiomes.AEGEAN));
         if (Config.ENABLE_MAQUIS.get()) mapper.accept(Pair.of(never, NTBiomes.MAQUIS));
         if (Config.ENABLE_CALDERA_GROTTO.get()) mapper.accept(Pair.of(never, NTBiomes.CALDERA_GROTTO));

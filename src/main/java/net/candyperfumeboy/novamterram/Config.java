@@ -99,7 +99,8 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_MYRTLE_FIELDS = toggle("biomes.enable_myrtle_fields", "Should the flowering Myrtle Fields generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_FUNGAL_REACH = toggle("biomes.enable_fungal_reach", "Should the vertical, misty Fungal Reach generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_MUSHROOM_OVERHAUL = toggle("biomes.enable_mushroom_overhaul", "Should mushroom islands be a little larger and more common, with the mod's own mushrooms, plants and dappled mooshrooms?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_FUNGAL_REACH = toggle("biomes.enable_fungal_reach", "Should the Fungal Reach, the glowing mushroom cave under the mushroom islands, generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_AMBER_SANDS = toggle("biomes.enable_amber_sands", "Should the rare, crystalline Amber Sands generate?", true);
 
@@ -274,6 +275,7 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_DOLPHIN_BEHAVIOURS = toggle("mob_improvements.enable_dolphin_behaviours", "Should dolphins form pods that leap together, rescue drowning swimmers, hunt wild fish and sometimes bring gifts?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_RIVER_DOLPHIN = toggle("new_mobs.enable_river_dolphin", "Should the rare pink river dolphin spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_NEW_FISH = toggle("new_mobs.enable_new_fish", "Should the mod's regional freshwater and sea fish (trout, bass, catfish, koi, piranha, tuna, blue tang and the rest) spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_DAPPLED_MOOSHROOM = toggle("new_mobs.enable_dappled_mooshroom", "Should the dappled mooshrooms (amber, violet, pearl and wisp) spawn on the mushroom islands?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_SEAL = toggle("new_mobs.enable_seal", "Should seals spawn naturally?", true);
 
     // =====================================================================================
@@ -381,6 +383,7 @@ public class Config {
             case "landforms" -> ENABLE_LANDFORMS.get();
             case "water" -> ENABLE_WATER_FEATURES.get();
             case "landmarks" -> ENABLE_LANDMARKS.get();
+            case "mushroom" -> ENABLE_MUSHROOM_OVERHAUL.get();
             default -> true;
         };
     }

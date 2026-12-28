@@ -134,6 +134,8 @@ public final class SwampOverhaul {
     public static final ResourceKey<PlacedFeature> MIRE_BLUE_SHROOMS = pkey("mirror_mire_blue_mushrooms");
     public static final ResourceKey<PlacedFeature> MIRE_BLOOMS = pkey("mirror_mire_blooms");
     public static final ResourceKey<PlacedFeature> MIRE_HUMMOCKS = pkey("mirror_mire_hummocks");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MIRE_FROST_CONFIGURED = ckey("mirror_mire_frost");
+    public static final ResourceKey<PlacedFeature> MIRE_FROST = pkey("mirror_mire_frost");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MANGROVE_STILT_CONFIGURED = ckey("mangrove_stilt");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MANGROVE_LEANER_CONFIGURED = ckey("mangrove_leaner");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MANGROVE_THICKET_CONFIGURED = ckey("mangrove_thicket");
@@ -217,10 +219,10 @@ public final class SwampOverhaul {
                                 .add(Blocks.BLUE_ORCHID.defaultBlockState(), 3).add(NTBlocks.NIGHTSHADE.get().defaultBlockState(), 2)
                                 .add(Blocks.ALLIUM.defaultBlockState(), 1).add(Blocks.BROWN_MUSHROOM.defaultBlockState(), 1))));
         // shallow dark pools, so the swamps sit wetter and lower
-        NTConfiguredFeatures.register(context, SWAMP_POOL, Feature.LAKE, new net.minecraft.world.level.levelgen.feature.LakeFeature.Configuration(
-                BlockStateProvider.simple(Blocks.WATER), BlockStateProvider.simple(Blocks.MUD)));
-        NTConfiguredFeatures.register(context, KARST_POOL, Feature.LAKE, new net.minecraft.world.level.levelgen.feature.LakeFeature.Configuration(
-                BlockStateProvider.simple(Blocks.WATER), BlockStateProvider.simple(Blocks.MOSS_BLOCK)));
+        NTConfiguredFeatures.register(context, SWAMP_POOL, NTFeatures.SURFACE_POOL.get(),
+                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.MUD)));
+        NTConfiguredFeatures.register(context, KARST_POOL, NTFeatures.SURFACE_POOL.get(),
+                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.MOSS_BLOCK)));
         // the Mirror Mire: a few pale, drowned aspen snags, frost-flowers and humps of old snow among the pools
         NTConfiguredFeatures.register(context, MIRE_SNAG_CONFIGURED, NTFeatures.BOG_SNAG.get(),
                 net.candyperfumeboy.novamterram.worldgen.tree.HandTreeConfiguration.of(NTBlocks.ASPEN.log.get(), NTBlocks.ASPEN.leaves.get(), 6, 1.8F, 0F));
@@ -229,10 +231,13 @@ public final class SwampOverhaul {
                         net.minecraft.util.random.SimpleWeightedRandomList.<BlockState>builder()
                                 .add(NTBlocks.FROSTBELL.get().defaultBlockState(), 4).add(NTBlocks.GLACIER_LILY.get().defaultBlockState(), 3)
                                 .add(Blocks.BLUE_ORCHID.defaultBlockState(), 2).add(Blocks.LILY_OF_THE_VALLEY.defaultBlockState(), 2))));
+        // the mire is flooded flat ground, so its dry spots are low humps of mud that just break the surface (trees and flowers root there)
         NTConfiguredFeatures.register(context, MIRE_HUMMOCK, Feature.DISK, new DiskConfiguration(
-                new RuleBasedBlockStateProvider(BlockStateProvider.simple(Blocks.SNOW_BLOCK.defaultBlockState()), List.of()),
-                BlockPredicate.matchesBlocks(List.of(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.MUD, Blocks.COARSE_DIRT)),
-                UniformInt.of(1, 3), 1));
+                new RuleBasedBlockStateProvider(BlockStateProvider.simple(Blocks.MUD.defaultBlockState()), List.of()),
+                BlockPredicate.matchesBlocks(List.of(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.MUD, Blocks.COARSE_DIRT, Blocks.WATER, Blocks.GRAVEL, Blocks.CLAY)),
+                UniformInt.of(2, 4), 1));
+        NTConfiguredFeatures.register(context, MIRE_FROST_CONFIGURED, NTFeatures.MIRE_FROST.get(),
+                net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE);
         // the mangrove swamp's own tree shapes, in vanilla's mangrove wood
         NTConfiguredFeatures.register(context, MANGROVE_STILT_CONFIGURED, NTFeatures.MANGROVE_STILT_TREE.get(),
                 net.candyperfumeboy.novamterram.worldgen.tree.HandTreeConfiguration.of(Blocks.MANGROVE_LOG, Blocks.MANGROVE_LEAVES, 7, 3.2F, 0F));
@@ -320,9 +325,9 @@ public final class SwampOverhaul {
         NTPlacedFeatures.register(context, SWAMP_DEATHCAPS, c.getOrThrow(DEATHCAP_PATCH), NTPlacedFeatures.onSurface(RarityFilter.onAverageOnceEvery(8)));
         NTPlacedFeatures.gate("terrain");
         NTPlacedFeatures.register(context, MIRE_POOLS, c.getOrThrow(SWAMP_POOL),
-                List.of(RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
+                List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
         NTPlacedFeatures.register(context, KARST_POOLS, c.getOrThrow(KARST_POOL),
-                List.of(RarityFilter.onAverageOnceEvery(4), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
+                List.of(RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
         NTPlacedFeatures.gate("plants");
         NTPlacedFeatures.register(context, MIRE_BLUE_SHROOMS, c.getOrThrow(NTConfiguredFeatures.BLUE_MUSHROOM_PATCH), NTPlacedFeatures.onSurface(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.register(context, MIRE_BLOOMS, c.getOrThrow(MIRE_BLOOM_PATCH), NTPlacedFeatures.onSurface(RarityFilter.onAverageOnceEvery(2)));
@@ -334,14 +339,16 @@ public final class SwampOverhaul {
         NTPlacedFeatures.register(context, MIRE_SPRUCE, c.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY), trees(RarityFilter.onAverageOnceEvery(8)));
         NTPlacedFeatures.gate("terrain");
         NTPlacedFeatures.register(context, MIRE_HUMMOCKS, c.getOrThrow(MIRE_HUMMOCK),
-                List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, RandomOffsetPlacement.vertical(ConstantInt.of(-1)), BiomeFilter.biome()));
+                List.of(CountPlacement.of(4), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, RandomOffsetPlacement.vertical(ConstantInt.of(-1)), BiomeFilter.biome()));
+        NTPlacedFeatures.register(context, MIRE_FROST, c.getOrThrow(MIRE_FROST_CONFIGURED),
+                List.of(CountPlacement.of(3), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
         registerNest(context, c, SWAMP_NESTS, 14);
         registerNest(context, c, MANGROVE_NESTS, 10);
         registerNest(context, c, FEN_NESTS, 14);
         NTPlacedFeatures.register(context, SWAMP_POOLS, c.getOrThrow(SWAMP_POOL),
-                List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
+                List.of(CountPlacement.of(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
         NTPlacedFeatures.register(context, FEN_POOLS, c.getOrThrow(SWAMP_POOL),
-                List.of(RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
+                List.of(CountPlacement.of(1), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
         NTPlacedFeatures.register(context, MANGROVE_SHOAL, c.getOrThrow(MANGROVE_SHOAL_CONFIGURED),
                 List.of(CountPlacement.of(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome()));
         NTPlacedFeatures.register(context, MANGROVE_CLAY, c.getOrThrow(MANGROVE_CLAY_DISK),
@@ -359,10 +366,10 @@ public final class SwampOverhaul {
         // The mud goes down first (local modifications), the rest with the plants; the moss is last so the trees are there to hold it
         context.register(ADD_MIRE, new BiomeModifiers.AddFeaturesBiomeModifier(
                 HolderSet.direct(biomes.getOrThrow(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MIRROR_MIRE)),
-                HolderSet.direct(List.of(features.getOrThrow(MIRE_POOLS))), GenerationStep.Decoration.LAKES));
+                HolderSet.direct(List.of(features.getOrThrow(MIRE_HUMMOCKS), features.getOrThrow(MIRE_FROST))), GenerationStep.Decoration.LAKES));
         context.register(NTBiomeModifiers.registerKey("mirror_mire_mushrooms"), new BiomeModifiers.AddFeaturesBiomeModifier(
                 HolderSet.direct(biomes.getOrThrow(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MIRROR_MIRE)),
-                HolderSet.direct(List.of(features.getOrThrow(MIRE_HUMMOCKS), features.getOrThrow(MIRE_BLOOMS), features.getOrThrow(MIRE_ASPEN), features.getOrThrow(MIRE_SNAG),
+                HolderSet.direct(List.of(features.getOrThrow(MIRE_BLOOMS), features.getOrThrow(MIRE_ASPEN), features.getOrThrow(MIRE_SNAG),
                         features.getOrThrow(MIRE_SPRUCE), features.getOrThrow(MIRE_BLUE_SHROOMS), features.getOrThrow(MIRE_INKCAPS), features.getOrThrow(MIRE_GLOWCAPS))),
                 GenerationStep.Decoration.VEGETAL_DECORATION));
         context.register(ADD_KARST, new BiomeModifiers.AddFeaturesBiomeModifier(

@@ -20,6 +20,16 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 public final class ThawMeadows {
     private ThawMeadows() {}
 
+    /** Below this the ground is still frozen (snow, spruce); above OPEN_ABOVE it has thawed (birch, bloom); between is the melting edge. */
+    public static final double FROZEN_BELOW = -0.55;
+    public static final double OPEN_ABOVE = -0.15;
+
+    /** The slow map of frozen and thawed ground, smooth over world coordinates so it lines up across chunks. */
+    public static double wave(int x, int z) {
+        return Math.sin(x * 0.105 + 1.3) + Math.sin(z * 0.087 + 0.4) + Math.sin((x + z) * 0.063)
+                + 0.7 * Math.sin((x - 2 * z) * 0.121);
+    }
+
     /**
      * Drifts of old snow lying in the hollows of the Thaw Meadows while the rest of the ground has melted out.
      * It is made from smooth waves over the world coordinates, so the patches line up across chunk borders,
@@ -41,21 +51,15 @@ public final class ThawMeadows {
                 for (int dz = 0; dz < 16; dz++) {
                     int x = chunk.getMinBlockX() + dx;
                     int z = chunk.getMinBlockZ() + dz;
-                    double wave = Math.sin(x * 0.105 + 1.3) + Math.sin(z * 0.087 + 0.4) + Math.sin((x + z) * 0.063)
-                            + 0.7 * Math.sin((x - 2 * z) * 0.121);
+                    double wave = wave(x, z);
                     if (wave > -0.55) {
                         continue;   // melted out: most of the meadow is bare turf
                     }
-                    int layers;
-                    if (wave < -1.6) {
-                        layers = 2 + random.nextInt(2);   // the deep middle of a drift
-                    } else if (wave < -0.95) {
-                        layers = 1 + random.nextInt(2);
-                    } else if (random.nextFloat() < 0.7F) {
-                        layers = 1;                       // a thin, broken fringe
-                    } else {
+                    // old snow lies one layer deep, never stacked; the fringe of a drift is broken up
+                    if (wave > -0.95 && random.nextFloat() > 0.7F) {
                         continue;
                     }
+                    int layers = 1;
                     BlockPos ground = new BlockPos(x, FeatureUtil.groundY(level, x, z) - 1, z);
                     BlockPos at = ground.above();
                     if (!level.getBiome(at).is(NTBiomes.THAW_MEADOWS)) {

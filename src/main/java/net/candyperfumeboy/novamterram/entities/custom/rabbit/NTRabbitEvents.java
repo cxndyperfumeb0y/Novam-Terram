@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.entities.custom.rabbit;
 
+import net.candyperfumeboy.novamterram.util.Ground;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.worldgen.tree.RabbitBurrow;
 import net.minecraft.core.BlockPos;
@@ -28,8 +29,8 @@ public class NTRabbitEvents {
 
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
-        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_RABBIT_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof Rabbit rabbit) || rabbit.level().isClientSide || !rabbit.isAlive()) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_RABBIT_BEHAVIOURS))) return;
         if ((rabbit.tickCount + rabbit.getId()) % 40 != 0) return;
         Level level = rabbit.level();
         long now = level.getGameTime();
@@ -37,7 +38,7 @@ public class NTRabbitEvents {
 
         if (data.getLong(HIDE_UNTIL) > 0L) {
             BlockPos hole = BlockPos.of(data.getLong(HOLE));
-            boolean broken = !level.getBlockState(RabbitBurrow.chamber(hole)).isAir() || !level.getBlockState(hole.east()).blocksMotion();
+            boolean broken = !level.getBlockState(RabbitBurrow.chamber(hole)).isAir() || !Ground.solid(level, hole.east());
             if (broken || rabbit.hurtTime > 0 || (now >= data.getLong(HIDE_UNTIL) && !dangerNear(rabbit, hole, 7.0D))) {
                 emerge(rabbit, hole);
             }

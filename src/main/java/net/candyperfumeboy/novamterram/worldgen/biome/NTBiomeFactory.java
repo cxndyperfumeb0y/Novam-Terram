@@ -269,27 +269,25 @@ public class NTBiomeFactory {
                 spawns, gen);
     }
 
+    /**
+     * The Fungal Reach is the cave that lies under the mushroom islands (update 140), and only there: mycelium and podzol
+     * floors, a ceiling of mycelium and shroomlight hung with roots, and the island mushrooms grown smaller and closer together.
+     * Nothing here is placed by sky, so no particles and no surface trees.
+     */
     private static Biome createFungalReach(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
-        MobSpawnSettings.Builder spawns = baseSpawns();
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers, false);
+        MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
+        BiomeDefaultFeatures.commonSpawns(spawns);
 
-        add(gen, Decoration.VEGETAL_DECORATION,
-                NTPlacedFeatures.FUNGAL_REACH_VEGETATION_PLACED,
-                NTPlacedFeatures.FUNGAL_CANOPY_TREE_PLACED,
-                NTPlacedFeatures.FEN_MUSHROOM_PLACED,
-                NTPlacedFeatures.HUGE_MUSHROOM_COMMON_PLACED,
-                NTPlacedFeatures.RAINFOREST_MELON,
-                NTPlacedFeatures.HEATH_WATERLILY,
-                NTPlacedFeatures.BLEEDING_HEART_PLACED,
-                NTPlacedFeatures.MUSHROOM_PATCH_PLACED,
-                NTPlacedFeatures.RARE_ANCIENT_OAK_PLACED);
+        for (ResourceKey<PlacedFeature> key : net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.CAVE_FEATURES) {
+            gen.addFeature(Decoration.VEGETAL_DECORATION, key);
+        }
 
-        spawn(spawns, MobCategory.CREATURE, EntityType.MOOSHROOM, 8, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.DAPPLED_MOOSHROOM.get(), 8, 2, 3);
 
-        return biome(climate(true, 0.3f, 0.9f),
-                colors(0x2F346F, 0x0C0514, 0x7878D9, 0x69A5BF, 0x436B54, 0x14662D)
-                        .ambientParticle(new AmbientParticleSettings(ParticleTypes.SPORE_BLOSSOM_AIR, 0.01f))
-                        .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_SWAMP)),
+        return biome(climate(false, 0.9f, 1.0f),
+                colors(0x5B4BA8, 0x1B1236, 0x2A1E4A, 0x7D6FB8, 0x6E5BA0, 0x5B7F5B)
+                        .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_LUSH_CAVES)),
                 spawns, gen);
     }
 
@@ -819,7 +817,8 @@ public class NTBiomeFactory {
     }
 
     private static Biome createMirrorMire(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        // no blanket freeze: part of the mire stays open black water, the rest is frozen in patches by MireFrost
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers, false);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("soapstone"));
         MobSpawnSettings.Builder spawns = baseSpawns();
 
@@ -1103,7 +1102,18 @@ public class NTBiomeFactory {
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("chalk"));
         add(gen, Decoration.LAKES, NTPlacedFeatures.THAW_TARN_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.THAW_BIRCH_PLACED,
+                NTPlacedFeatures.THAW_SPRUCE_PLACED,
+                NTPlacedFeatures.THAW_FROST_SPRUCE_PLACED,
+                NTPlacedFeatures.THAW_LARCH_PLACED,
+                NTPlacedFeatures.THAW_KRUMMHOLZ_PLACED,
+                NTPlacedFeatures.THAW_BIRCH_SHRUB_PLACED,
+                NTPlacedFeatures.THAW_FROST_BLOOM_PLACED,
+                NTPlacedFeatures.THAW_SHRUB_PLACED,
                 NTPlacedFeatures.THAW_GRASS_PLACED,
+                NTPlacedFeatures.THAW_TALL_GRASS_PLACED,
+                NTPlacedFeatures.THAW_FERN_PLACED,
+                NTPlacedFeatures.THAW_BLOOMS_PLACED,
                 NTPlacedFeatures.THAW_FLOWERS_PLACED,
                 NTPlacedFeatures.THAW_CROCUS_PLACED,
                 NTPlacedFeatures.THAW_SQUILL_PLACED);
@@ -1116,8 +1126,7 @@ public class NTBiomeFactory {
 
         // Mild enough that the snow is only left in patches (no freezing here), with a pale spring sky and fresh green grass
         return biome(climate(true, 0.2f, 0.5f),
-                colors(0x4A93D6, 0x123F73, 0xDCE6F0, 0x9CC4F0, 0x6FB47A, 0x5FA66A)
-                        .grassColorModifier(BiomeSpecialEffects.GrassColorModifier.SWAMP)   // patchy two-tone grass, like a swamp
+                colors(0x4A93D6, 0x123F73, 0xDCE6F0, 0x9CC4F0, 0x8FC155, 0x7DB048)   // fresh spring yellow-green turf and young leaves
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_MEADOW)),
                 spawns, gen);
     }

@@ -1,19 +1,10 @@
 {
-  "type": "minecraft:lake",
+  "type": "novamterram:surface_pool",
   "config": {
-    "barrier": {
+    "to_place": {
       "type": "minecraft:simple_state_provider",
       "state": {
         "Name": "minecraft:moss_block"
-      }
-    },
-    "fluid": {
-      "type": "minecraft:simple_state_provider",
-      "state": {
-        "Name": "minecraft:water",
-        "Properties": {
-          "level": "0"
-        }
       }
     }
   }

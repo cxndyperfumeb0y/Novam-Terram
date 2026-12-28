@@ -223,8 +223,8 @@ public class NTOcelotEvents {
     /** Snow leopards and white cats do not freeze; sand cats shrug off cacti and berry thorns. */
     @SubscribeEvent
     public static void onCoatDamage(LivingIncomingDamageEvent event) {
-        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof Ocelot cat) || cat.level().isClientSide()) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         int variant = data(cat).novamterram$getVariant();
         if (variant == 6 && (event.getSource().is(net.minecraft.world.damagesource.DamageTypes.CACTUS)
                 || event.getSource().is(net.minecraft.world.damagesource.DamageTypes.SWEET_BERRY_BUSH))) {
@@ -312,8 +312,8 @@ public class NTOcelotEvents {
     // LOWEST so nothing is announced if another handler cancels the death
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onOcelotDeath(LivingDeathEvent event) {
-        if (!net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS)) return;
         if (!(event.getEntity() instanceof Ocelot ocelot) || ocelot.level().isClientSide()) return;
+        if (!net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS)) return;
 
         // Don't destroy whatever it was carrying
         dropCarriedItem(ocelot);
@@ -334,8 +334,8 @@ public class NTOcelotEvents {
 
     @SubscribeEvent
     public static void onOcelotTick(EntityTickEvent.Post event) {
-        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof Ocelot ocelot) || ocelot.level().isClientSide()) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         int tick = ocelot.tickCount;
         if (tick % 10 != 0) return; // everything below runs on a multiple of 10
 
@@ -375,8 +375,8 @@ public class NTOcelotEvents {
     /** A tamed ocelot nearby stops creepers from finishing their fuse. */
     @SubscribeEvent
     public static void onCreeperTick(EntityTickEvent.Post event) {
-        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof Creeper creeper) || creeper.level().isClientSide()) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_OCELOT_BEHAVIOURS))) return;
         // Flint and steel still works
         if (creeper.getSwellDir() <= 0 || creeper.isIgnited()) return;
 

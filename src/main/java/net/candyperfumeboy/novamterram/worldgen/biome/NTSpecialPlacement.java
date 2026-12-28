@@ -168,13 +168,15 @@ public final class NTSpecialPlacement {
 
     private static final Map<BiomeSource, Map<ResourceKey<Biome>, Holder<Biome>>> CACHE = new ConcurrentHashMap<>();
 
+    /** Rivers and cave biomes are always kept as they are (checked before the climate is even sampled). */
+    public static boolean keeps(Holder<Biome> chosen) {
+        return chosen.is(Biomes.RIVER) || chosen.is(Biomes.FROZEN_RIVER) || chosen.is(Biomes.LUSH_CAVES)
+                || chosen.is(Biomes.DRIPSTONE_CAVES) || chosen.is(Biomes.DEEP_DARK);
+    }
+
     public static Holder<Biome> apply(BiomeSource source, Holder<Biome> chosen,
                                       Climate.TargetPoint target, int blockY) {
-        // Keep rivers and cave biomes as they are.
-        if (chosen.is(Biomes.RIVER) || chosen.is(Biomes.FROZEN_RIVER) || chosen.is(Biomes.LUSH_CAVES)
-                || chosen.is(Biomes.DRIPSTONE_CAVES) || chosen.is(Biomes.DEEP_DARK)) {
-            return chosen;
-        }
+        if (keeps(chosen)) return chosen;
 
         // depth = height gradient + terrain offset, so the offset tells us how far the floor was lifted.
         float offset = target.depth() / 10000.0F - (1.5F - (blockY + 64) * 3.0F / 384.0F);

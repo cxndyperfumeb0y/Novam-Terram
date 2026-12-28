@@ -8,7 +8,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
@@ -36,7 +35,7 @@ final class NTPlacedTerrain {
         register(context, THAW_TARN_PLACED, configured.getOrThrow(NTConfiguredFeatures.BOREAL_TARN),
                 onGround(RarityFilter.onAverageOnceEvery(4)));
         register(context, THAW_SNOW_PLACED, configured.getOrThrow(NTConfiguredFeatures.THAW_SNOW_KEY),
-                List.of(CountPlacement.of(4), InSquarePlacement.spread(), BiomeFilter.biome()));
+                List.of(CountPlacement.of(1), InSquarePlacement.spread(), BiomeFilter.biome()));
         // Silverbirch Taiga: fallen white birch logs
         register(context, SILVERBIRCH_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FALLEN_SILVERBIRCH_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(2)));

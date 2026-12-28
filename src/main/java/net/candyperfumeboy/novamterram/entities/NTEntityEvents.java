@@ -85,6 +85,7 @@ public class NTEntityEvents {
             event.put(NTEntities.SUN_BEAR.get(), net.candyperfumeboy.novamterram.entities.custom.bears.SunBearEntity.createAttributes().build());
             event.put(NTEntities.BROWN_BEAR.get(), BrownBearEntity.createAttributes().build());
             event.put(NTEntities.SEAL.get(), SealEntity.createAttributes().build());
+            event.put(NTEntities.DAPPLED_MOOSHROOM.get(), net.minecraft.world.entity.animal.Cow.createAttributes().build());
             event.put(NTEntities.RIVER_DOLPHIN.get(), net.minecraft.world.entity.animal.Dolphin.createAttributes().build());
             event.put(NTEntities.DOLPHIN_CALF.get(), net.minecraft.world.entity.animal.Dolphin.createAttributes().build());
             for (net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.Species fish : net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.ALL) {
@@ -156,6 +157,12 @@ public class NTEntityEvents {
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
             spawnOn(event, NTEntities.BROWN_BEAR.get(), () -> Config.newMob(Config.ENABLE_BROWN_BEAR), ModBusEvents::isForestFloor);
+
+            // Dappled mooshrooms graze on mycelium (any light: they are as happy in the mushroom caves)
+            event.register(NTEntities.DAPPLED_MOOSHROOM.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    (entityType, level, spawnType, pos, random) -> Config.newMob(Config.ENABLE_DAPPLED_MOOSHROOM)
+                            && level.getBlockState(pos.below()).is(Blocks.MYCELIUM),
+                    RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
             // Seals haul out on shores: sand, gravel, snow, ice or rock with water close by
             event.register(NTEntities.SEAL.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

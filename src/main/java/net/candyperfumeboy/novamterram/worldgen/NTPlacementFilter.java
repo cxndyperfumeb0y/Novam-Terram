@@ -27,6 +27,8 @@ public class NTPlacementFilter extends PlacementFilter {
     private static final String BELOW = "below";
     private static final String AT_OR_ABOVE = "at_or_above";
     private static final String VANILLA = "vanilla";
+    private static final String THAW_FROZEN = "thaw_frozen";
+    private static final String THAW_OPEN = "thaw_open";
 
     public static final MapCodec<NTPlacementFilter> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.STRING.optionalFieldOf("mode", CONFIG).forGetter(f -> f.mode),
@@ -50,6 +52,12 @@ public class NTPlacementFilter extends PlacementFilter {
     /** Only where this biome's family of additions is switched on (our own biomes always pass). */
     public static NTPlacementFilter vanilla() { return new NTPlacementFilter(VANILLA, "", 0); }
 
+    /** Only in the Thaw Meadows\' still-frozen drifts (the same map the old snow uses). */
+    public static NTPlacementFilter thawFrozen() { return new NTPlacementFilter(THAW_FROZEN, "", 0); }
+
+    /** Only in the Thaw Meadows\' thawed, open stretches. */
+    public static NTPlacementFilter thawOpen() { return new NTPlacementFilter(THAW_OPEN, "", 0); }
+
     /** Only where the ground is below y. */
     public static NTPlacementFilter below(int y) { return new NTPlacementFilter(BELOW, "", y); }
 
@@ -59,6 +67,8 @@ public class NTPlacementFilter extends PlacementFilter {
     @Override
     protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
         return switch (this.mode) {
+            case THAW_FROZEN -> net.candyperfumeboy.novamterram.worldgen.biome.features.ThawMeadows.wave(pos.getX(), pos.getZ()) <= net.candyperfumeboy.novamterram.worldgen.biome.features.ThawMeadows.FROZEN_BELOW;
+            case THAW_OPEN -> net.candyperfumeboy.novamterram.worldgen.biome.features.ThawMeadows.wave(pos.getX(), pos.getZ()) > net.candyperfumeboy.novamterram.worldgen.biome.features.ThawMeadows.OPEN_ABOVE;
             case BELOW -> pos.getY() < this.y;
             case AT_OR_ABOVE -> pos.getY() >= this.y;
             case VANILLA -> context.getLevel().getBiome(pos).unwrapKey().map(Config::additionsEnabledIn).orElse(true);

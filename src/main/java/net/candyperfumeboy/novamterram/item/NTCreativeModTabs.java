@@ -95,6 +95,15 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.DEATHCAP_ITEM.get());
                         output.accept(NTBlocks.INKCAP_BLOCK.get());
                         output.accept(NTBlocks.DEATHCAP_BLOCK.get());
+                        // the mushroom fields' own mushrooms (update 140), small and giant
+                        output.accept(NTBlocks.AMBER_CAP_ITEM.get());
+                        output.accept(NTBlocks.VIOLET_CAP_ITEM.get());
+                        output.accept(NTBlocks.PEARL_CAP_ITEM.get());
+                        output.accept(NTBlocks.WISP_CAP_ITEM.get());
+                        output.accept(NTBlocks.AMBER_CAP_BLOCK.get());
+                        output.accept(NTBlocks.VIOLET_CAP_BLOCK.get());
+                        output.accept(NTBlocks.PEARL_CAP_BLOCK.get());
+                        output.accept(NTBlocks.WISP_CAP_BLOCK.get());
                         output.accept(NTBlocks.SPANISH_MOSS.get());
                         // Every plant of NTFlora, in the order it is registered in NTBlocks.
                         for (NTFlora.Plant plant : NTFlora.all()) {
@@ -164,7 +173,7 @@ public class NTCreativeModTabs {
                                 NTItems.SILVER_FOX_SPAWN_EGG.get(), NTItems.DESERT_FOX_SPAWN_EGG.get(),
                                 NTItems.BROWN_BEAR_SPAWN_EGG.get(), NTItems.SPECTACLED_BEAR_SPAWN_EGG.get(), NTItems.SUN_BEAR_SPAWN_EGG.get(),
                                 NTItems.HYENA_SPAWN_EGG.get(), NTItems.FAUN_SPAWN_EGG.get(), NTItems.SONGBIRD_SPAWN_EGG.get(), NTItems.OWL_SPAWN_EGG.get(),
-                                NTItems.SEAL_SPAWN_EGG.get(), NTItems.RIVER_DOLPHIN_SPAWN_EGG.get()}) {
+                                NTItems.SEAL_SPAWN_EGG.get(), NTItems.DAPPLED_MOOSHROOM_SPAWN_EGG.get(), NTItems.RIVER_DOLPHIN_SPAWN_EGG.get()}) {
                             output.accept(item);
                         }
 

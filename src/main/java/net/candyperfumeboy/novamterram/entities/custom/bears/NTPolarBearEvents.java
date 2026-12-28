@@ -122,8 +122,8 @@ public class NTPolarBearEvents {
     /* --- 4. TICK UPDATES (Environmental Features) --- */
     @SubscribeEvent
     public static void onPolarBearTick(EntityTickEvent.Post event) {
-        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_POLAR_BEAR_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof PolarBear bear) || bear.level().isClientSide) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_POLAR_BEAR_BEHAVIOURS))) return;
 
         handleAlphaRoar(bear);
         handleHeavySwimmer(bear);

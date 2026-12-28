@@ -1,44 +1,58 @@
 {
   "type": "minecraft:add",
-  "argument1": {
-    "type": "minecraft:add",
-    "argument1": "novamterram:vanilla_offset",
-    "argument2": "novamterram:lowland_adjust"
-  },
+  "argument1": "novamterram:offset_raw",
   "argument2": {
-    "type": "minecraft:add",
+    "type": "minecraft:mul",
     "argument1": {
       "type": "minecraft:mul",
-      "argument1": "novamterram:island_mask",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:clamp",
+          "input": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:abs",
+                "argument": "minecraft:overworld/ridges"
+              },
+              "argument2": -25.0
+            },
+            "argument2": 2.25
+          },
+          "min": 0.0,
+          "max": 1.0
+        },
+        "argument2": {
+          "type": "minecraft:clamp",
+          "input": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:mul",
+                "argument1": "novamterram:offset_raw",
+                "argument2": -1.0
+              },
+              "argument2": -0.22
+            },
+            "argument2": 8.0
+          },
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
       "argument2": {
-        "type": "minecraft:spline",
-        "spline": {
-          "coordinate": "novamterram:island_noise",
-          "points": [
-            {
-              "location": 0.2,
-              "value": 0.0,
-              "derivative": 0.0
-            },
-            {
-              "location": 0.32,
-              "value": 0.22,
-              "derivative": 0.0
-            },
-            {
-              "location": 0.42,
-              "value": 0.33,
-              "derivative": 0.0
-            },
-            {
-              "location": 0.6,
-              "value": 0.42,
-              "derivative": 0.0
-            }
-          ]
+        "type": "minecraft:max",
+        "argument1": 0.0,
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": "novamterram:offset_raw",
+          "argument2": 0.545
         }
       }
     },
-    "argument2": "novamterram:terrain_boosts"
+    "argument2": -1.0
   }
 }

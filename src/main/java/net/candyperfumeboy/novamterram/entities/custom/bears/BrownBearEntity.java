@@ -40,7 +40,6 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
-import java.util.List;
 import java.util.UUID;
 
 public class BrownBearEntity extends AbstractNTBear implements NeutralMob {

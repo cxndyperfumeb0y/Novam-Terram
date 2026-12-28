@@ -316,6 +316,30 @@ public class NTFeatures {
             FEATURES.register("nurse_log", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.NurseLog(
                     net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
 
+    /** A shallow pond dug into flat ground (see SurfacePool); replaces the deprecated vanilla lake. */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.SurfacePool> SURFACE_POOL =
+            FEATURES.register("surface_pool", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.SurfacePool(
+                    net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration.CODEC));
+    /** A frozen patch of ice and single-layer snow for the Mirror Mire (see MireFrost). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.MireFrost> MIRE_FROST =
+            FEATURES.register("mire_frost", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.MireFrost(
+                    net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
+    /** A winding crack in the ice field (see IceCrevasse). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.IceCrevasse> ICE_CREVASSE =
+            FEATURES.register("ice_crevasse", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.IceCrevasse(
+                    net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
+    /** A flooded shaft in the rock of a stony shore (see ShoreBlowhole). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreBlowhole> SHORE_BLOWHOLE =
+            FEATURES.register("shore_blowhole", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreBlowhole(
+                    net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
+    /** The mushroom islands' giant mushrooms: dome, parasol, pagoda, crook, cluster and puffball (see GiantMushroom). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroom> GIANT_MUSHROOM =
+            FEATURES.register("giant_mushroom", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroom(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroomConfiguration.CODEC));
+    /** A ring of small mushrooms on mushroom ground (see FairyRing). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.FairyRing> FAIRY_RING =
+            FEATURES.register("fairy_ring", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.FairyRing(
+                    net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
     /** A mud shoal for the mangrove swamp (see MangroveShoal). */
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.MangroveShoal> MANGROVE_SHOAL =
             FEATURES.register("mangrove_shoal", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.MangroveShoal(NoneFeatureConfiguration.CODEC));

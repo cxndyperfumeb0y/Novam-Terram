@@ -40,8 +40,8 @@ public class MobCoatEvents {
     /** Wild sheep: dark wool in the dark and wet places, grey and brown in the hills, white in the cold. */
     @SubscribeEvent
     public static void onSheep(FinalizeSpawnEvent event) {
-        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_MOB_COATS))) return;
         if (!(event.getEntity() instanceof Sheep sheep)) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_MOB_COATS))) return;
         MobSpawnType type = event.getSpawnType();
         if (type != MobSpawnType.NATURAL && type != MobSpawnType.CHUNK_GENERATION) return;
         BlockPos pos = BlockPos.containing(event.getX(), event.getY(), event.getZ());

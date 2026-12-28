@@ -36,7 +36,7 @@ import java.util.concurrent.CompletableFuture;
  *   ROYAL_FOREST     0.7    temperate
  *   SAFFRON_GROVE    0.9    hot
  *   AMBER_SANDS      1.5    hot (extreme)
- *   FUNGAL_REACH     0.3    cold (dark, shaded)
+ *   FUNGAL_REACH     0.3    cave under the mushroom islands
  *   CALDERA_GROTTO   0.95   hot
  *
  * IS_HOT  = temp > 0.8   | IS_TEMPERATE = 0.5–0.8 incl. | IS_COLD = temp < 0.5
@@ -105,8 +105,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.MIRROR_MIRE.location());
 
         this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS)
-                .addOptional(NTBiomes.MIRROR_MIRE.location())
-                .addOptional(NTBiomes.FUNGAL_REACH.location());
+                .addOptional(NTBiomes.MIRROR_MIRE.location());
 
         this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD)
                 .addOptional(NTBiomes.CYPRESS_FEN.location())
@@ -264,8 +263,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.SPAWNS_WARM_VARIANT_FROGS)
                 .addOptional(NTBiomes.CYPRESS_FEN.location());
         this.tag(Tags.Biomes.IS_SWAMP).addOptional(NTBiomes.CYPRESS_FEN.location())
-                .addOptional(NTBiomes.MIRROR_MIRE.location())
-                .addOptional(NTBiomes.FUNGAL_REACH.location());
+                .addOptional(NTBiomes.MIRROR_MIRE.location());
 
         // ============================================================
         // 3. NEOFORGE TAGS.BIOMES — TEMPERATURE, HUMIDITY, VEGETATION
@@ -312,8 +310,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.ADIRONDACK_HIGHLANDS.location())
                 .addOptional(NTBiomes.ANDEAN_HILLS.location())
                 .addOptional(NTBiomes.MIRROR_MIRE.location())
-                .addOptional(NTBiomes.AUTUMNAL_TAIGA.location())
-                .addOptional(NTBiomes.FUNGAL_REACH.location());
+                .addOptional(NTBiomes.AUTUMNAL_TAIGA.location());
 
         // --- HUMIDITY ---
 
@@ -322,7 +319,6 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.RAINFOREST.location())
                 .addOptional(NTBiomes.CYPRESS_FEN.location())
                 .addOptional(NTBiomes.MIRROR_MIRE.location())
-                .addOptional(NTBiomes.FUNGAL_REACH.location())
                 .addOptional(NTBiomes.CALDERA_GROTTO.location()); // geothermal moisture
 
         // Dry (low downfall, arid or mediterranean)
@@ -345,7 +341,6 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD)
                 .addOptional(NTBiomes.RAINFOREST.location())
                 .addOptional(NTBiomes.ROYAL_FOREST.location())
-                .addOptional(NTBiomes.FUNGAL_REACH.location())
                 .addOptional(NTBiomes.CALDERA_GROTTO.location());
 
         // Sparse vegetation (trees present but infrequent)
@@ -425,8 +420,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // Lush (vibrant, wet, pool-heavy — think lush caves above ground)
         this.tag(Tags.Biomes.IS_LUSH)
                 .addOptional(NTBiomes.RAINFOREST.location())
-                .addOptional(NTBiomes.CALDERA_GROTTO.location())
-                .addOptional(NTBiomes.FUNGAL_REACH.location());
+                .addOptional(NTBiomes.CALDERA_GROTTO.location());
 
         // Floral (high flower density)
         this.tag(Tags.Biomes.IS_FLORAL)
@@ -437,10 +431,14 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // Magical (otherworldly theme)
         this.tag(Tags.Biomes.IS_MAGICAL)
                 .addOptional(NTBiomes.BLUE_GROVE.location())      // ethereal blue-lit grove
-                .addOptional(NTBiomes.FUNGAL_REACH.location());   // giant mushroom forest
+                .addOptional(NTBiomes.FUNGAL_REACH.location());   // fungal cave under the mushroom islands
 
         // Mushroom biomes
         this.tag(Tags.Biomes.IS_MUSHROOM)
+                .addOptional(NTBiomes.FUNGAL_REACH.location());
+        // The Fungal Reach is the cave under the mushroom islands, not a surface biome
+        this.tag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "is_cave")))
                 .addOptional(NTBiomes.FUNGAL_REACH.location());
 
         // Rare biomes (hard to find, unusual)

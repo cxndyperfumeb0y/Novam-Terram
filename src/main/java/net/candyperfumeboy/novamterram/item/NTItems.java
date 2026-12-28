@@ -197,6 +197,8 @@ public class NTItems {
             spawnEgg("brown_bear_spawn_egg", NTEntities.BROWN_BEAR, 0x4B3621, 0xA68B6D);
     public static final DeferredItem<DeferredSpawnEggItem> SEAL_SPAWN_EGG =
             spawnEgg("seal_spawn_egg", NTEntities.SEAL, 0x8E979E, 0x3B4248);
+    public static final DeferredItem<DeferredSpawnEggItem> DAPPLED_MOOSHROOM_SPAWN_EGG =
+            spawnEgg("dappled_mooshroom_spawn_egg", NTEntities.DAPPLED_MOOSHROOM, 0xC98A3B, 0x8E5FB5);
     public static final DeferredItem<DeferredSpawnEggItem> RIVER_DOLPHIN_SPAWN_EGG = spawnEgg("river_dolphin_spawn_egg", NTEntities.RIVER_DOLPHIN, 0xE59AAB, 0xF7D7D5);
 
 

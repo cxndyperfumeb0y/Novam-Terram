@@ -18,6 +18,7 @@ public abstract class NTBiomePlacementMixin {
     private Holder<Biome> novamterram$placeSpecialBiomes(int x, int y, int z, Climate.Sampler sampler,
                                                          Operation<Holder<Biome>> original) {
         Holder<Biome> chosen = original.call(x, y, z, sampler);
+        if (NTSpecialPlacement.keeps(chosen)) return chosen; // no need to sample the climate again for these
         return NTSpecialPlacement.apply((BiomeSource) (Object) this, chosen, sampler.sample(x, y, z), y * 4);
     }
 }

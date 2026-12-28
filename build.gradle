@@ -188,6 +188,8 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+    // Name the exact file and line of any deprecated or unchecked call (instead of one vague note per file)
+    options.compilerArgs += ['-Xlint:deprecation', '-Xlint:unchecked']
 }
 
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.

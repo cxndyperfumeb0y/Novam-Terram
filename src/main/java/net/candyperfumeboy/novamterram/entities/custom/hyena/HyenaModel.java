@@ -12,8 +12,8 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
 /**
- * Hyena: a chunky little body, stubby legs, a big round head with big ears and eyes,
- * and a fluffy tail.
+ * Hyena: a chunky little body, stubby legs, a broad head with big round ears,
+ * and a bushy tail.
  * Model space: y points down (ground = 24), the head points toward -z.
  */
 public class HyenaModel<T extends HyenaEntity> extends HierarchicalModel<T> {
@@ -83,26 +83,26 @@ public class HyenaModel<T extends HyenaEntity> extends HierarchicalModel<T> {
 
         PartDefinition head = neck.addOrReplaceChild("head",
                 CubeListBuilder.create()
-                        .texOffs(32, 17).addBox(-4.0F, -3.5F, -4.0F, 8.0F, 7.0F, 6.0F)
-                        .texOffs(0, 53).addBox(-2.0F, 0.0F, -8.0F, 4.0F, 3.0F, 4.0F),
+                        .texOffs(32, 17).addBox(-3.5F, -3.0F, -3.5F, 7.0F, 6.0F, 5.0F)
+                        .texOffs(0, 53).addBox(-1.5F, 0.0F, -7.5F, 3.0F, 3.0F, 4.0F),
                 PartPose.offsetAndRotation(0.0F, -1.0F, -4.0F, 0.4F, 0.0F, 0.0F));
 
         head.addOrReplaceChild("jaw",
                 CubeListBuilder.create()
                         .texOffs(16, 53).addBox(-1.5F, 0.0F, -3.5F, 3.0F, 1.0F, 4.0F),
-                PartPose.offset(0.0F, 2.9F, -4.0F));
+                PartPose.offset(0.0F, 2.5F, -3.5F));
 
         head.addOrReplaceChild("right_ear",
                 CubeListBuilder.create()
                         .texOffs(30, 53).addBox(-2.0F, -3.0F, -0.5F, 4.0F, 3.0F, 1.0F)
                         .texOffs(58, 0).addBox(-1.0F, -4.0F, -0.5F, 2.0F, 1.0F, 1.0F),
-                PartPose.offsetAndRotation(-3.0F, -3.3F, -1.0F, 0.0F, 0.0F, -0.3F));
+                PartPose.offsetAndRotation(-2.7F, -2.8F, -1.0F, 0.0F, 0.0F, -0.3F));
 
         head.addOrReplaceChild("left_ear",
                 CubeListBuilder.create()
                         .texOffs(40, 53).addBox(-2.0F, -3.0F, -0.5F, 4.0F, 3.0F, 1.0F)
                         .texOffs(50, 53).addBox(-1.0F, -4.0F, -0.5F, 2.0F, 1.0F, 1.0F),
-                PartPose.offsetAndRotation(3.0F, -3.3F, -1.0F, 0.0F, 0.0F, 0.3F));
+                PartPose.offsetAndRotation(2.7F, -2.8F, -1.0F, 0.0F, 0.0F, 0.3F));
 
         body.addOrReplaceChild("tail",
                 CubeListBuilder.create()
@@ -150,9 +150,11 @@ public class HyenaModel<T extends HyenaEntity> extends HierarchicalModel<T> {
         boolean frenzied = entity.isFrenzied() && !entity.isTame();
 
         // Looking around: mostly the head, a little from the neck
-        this.neck.yRot = netHeadYaw * Mth.DEG_TO_RAD * 0.2F;
-        this.head.yRot = netHeadYaw * Mth.DEG_TO_RAD * 0.5F;
-        this.head.xRot += headPitch * Mth.DEG_TO_RAD * 0.5F;
+        // (the neck and head turn together by exactly the angle to the target, so the hyena really faces what it looks at)
+        this.neck.yRot = netHeadYaw * Mth.DEG_TO_RAD * 0.4F;
+        this.head.yRot = netHeadYaw * Mth.DEG_TO_RAD * 0.6F;
+        this.neck.xRot += headPitch * Mth.DEG_TO_RAD * 0.3F;
+        this.head.xRot += headPitch * Mth.DEG_TO_RAD * 0.7F;
 
         // Gentle tail swish; tamed hyenas wag happily
         this.tail.yRot = entity.isTame()

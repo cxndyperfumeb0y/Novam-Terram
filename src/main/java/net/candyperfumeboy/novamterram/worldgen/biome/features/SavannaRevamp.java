@@ -19,7 +19,6 @@ import net.neoforged.neoforge.common.world.BiomeModifiers;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 /**
  * Revamps the vanilla savannas in place: the acacia trees give way to rare giant baobabs, tall umbrella trees and

@@ -377,6 +377,8 @@ public class NTConfiguredFeatures {
         NTConfiguredTrees.bootstrap(context);
         NTConfiguredPlants.bootstrap(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.SwampOverhaul.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.ColdCoastRevamp.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.configured(context);
         NTConfiguredTerrain.bootstrap(context);
         NTGeologyWorldgen.configured(context);
         NTTransitional.configured(context);

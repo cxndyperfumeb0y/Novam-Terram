@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.entities.custom.faun;
 
+import net.candyperfumeboy.novamterram.util.Ground;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -322,7 +323,7 @@ public final class FaunGoals {
         @Override
         protected boolean isValidTarget(LevelReader level, BlockPos pos) {
             // Solid ground with room to stand and a roof overhead
-            return level.getBlockState(pos).blocksMotion() && level.isEmptyBlock(pos.above())
+            return Ground.solid(level, pos) && level.isEmptyBlock(pos.above())
                     && level.isEmptyBlock(pos.above(2)) && !level.canSeeSky(pos.above());
         }
     }

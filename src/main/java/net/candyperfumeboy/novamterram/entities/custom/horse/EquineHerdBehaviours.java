@@ -5,7 +5,6 @@ import net.candyperfumeboy.novamterram.NovamTerram;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
@@ -50,9 +49,9 @@ public class EquineHerdBehaviours {
 
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
-        if (!Config.improved(Config.ENABLE_EQUINE_BEHAVIOURS)) return;
         Entity entity = event.getEntity();
         if (!isEquine(entity) || entity.level().isClientSide) return;
+        if (!Config.improved(Config.ENABLE_EQUINE_BEHAVIOURS)) return;
         AbstractHorse horse = (AbstractHorse) entity;
         int t = horse.tickCount;
         long now = horse.level().getGameTime();

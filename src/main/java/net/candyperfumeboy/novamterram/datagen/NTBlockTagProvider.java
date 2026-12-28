@@ -79,7 +79,8 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                         NTBlocks.OLIVE_LEAVES.get(), NTBlocks.OLIVE_HANGING.get(),
                         NTBlocks.BANANA_LEAVES.get(), NTBlocks.BANANA_HANGING.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(NTBlocks.OWL_NEST.get());
-        tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.BANANA_STEM.get(), NTBlocks.INKCAP_BLOCK.get(), NTBlocks.DEATHCAP_BLOCK.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.BANANA_STEM.get(), NTBlocks.INKCAP_BLOCK.get(), NTBlocks.DEATHCAP_BLOCK.get(),
+                NTBlocks.AMBER_CAP_BLOCK.get(), NTBlocks.VIOLET_CAP_BLOCK.get(), NTBlocks.PEARL_CAP_BLOCK.get(), NTBlocks.WISP_CAP_BLOCK.get());
         // Spanish moss hangs and climbs like a vine
         tag(BlockTags.CLIMBABLE).add(NTBlocks.SPANISH_MOSS.get());
         tag(BlockTags.FALL_DAMAGE_RESETTING).add(NTBlocks.SPANISH_MOSS.get());

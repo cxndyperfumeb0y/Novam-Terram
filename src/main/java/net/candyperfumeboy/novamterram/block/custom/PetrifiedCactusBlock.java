@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.block.custom;
 
+import net.candyperfumeboy.novamterram.util.Ground;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -25,7 +26,7 @@ public class PetrifiedCactusBlock extends CactusBlock {
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             BlockPos side = pos.relative(direction);
-            if (level.getBlockState(side).blocksMotion() || level.getFluidState(side).is(FluidTags.LAVA)) {
+            if (Ground.solid(level, side) || level.getFluidState(side).is(FluidTags.LAVA)) {
                 return false;
             }
         }

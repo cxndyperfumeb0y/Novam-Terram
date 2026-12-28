@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.entities.custom.routine;
 
+import net.candyperfumeboy.novamterram.util.Ground;
 import net.candyperfumeboy.novamterram.Config;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.minecraft.core.BlockPos;
@@ -122,8 +123,7 @@ public class AnimalRoutines {
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 BlockPos bank = water.relative(d).above();
                 BlockState air = level.getBlockState(bank);
-                BlockState floor = level.getBlockState(bank.below());
-                if (air.isAir() && floor.blocksMotion() && level.getFluidState(bank.below()).isEmpty()) {
+                if (air.isAir() && Ground.solid(level, bank.below()) && level.getFluidState(bank.below()).isEmpty()) {
                     double dist = bank.distSqr(from);
                     if (dist < bestDist) {
                         bestDist = dist;

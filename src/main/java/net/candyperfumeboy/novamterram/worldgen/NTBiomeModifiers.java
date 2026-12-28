@@ -144,6 +144,8 @@ public class NTBiomeModifiers {
         net.candyperfumeboy.novamterram.worldgen.biome.features.TaigaRevamp.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.GloomRevamp.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.SwampOverhaul.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.ColdCoastRevamp.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.BurrowFeatures.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.modifiers(context);

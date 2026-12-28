@@ -84,8 +84,13 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicBlockItem(NTBlocks.PORCINI);
         basicBlockItem(NTBlocks.INKCAP);
         basicBlockItem(NTBlocks.DEATHCAP);
+        basicBlockItem(NTBlocks.AMBER_CAP);
+        basicBlockItem(NTBlocks.VIOLET_CAP);
+        basicBlockItem(NTBlocks.PEARL_CAP);
+        basicBlockItem(NTBlocks.WISP_CAP);
         basicBlockItem(NTBlocks.SPANISH_MOSS);
-        for (var cap : java.util.List.of(NTBlocks.INKCAP_BLOCK, NTBlocks.DEATHCAP_BLOCK)) {
+        for (var cap : java.util.List.of(NTBlocks.INKCAP_BLOCK, NTBlocks.DEATHCAP_BLOCK,
+                NTBlocks.AMBER_CAP_BLOCK, NTBlocks.VIOLET_CAP_BLOCK, NTBlocks.PEARL_CAP_BLOCK, NTBlocks.WISP_CAP_BLOCK)) {
             String capName = cap.getId().getPath();
             withExistingParent(capName, mcLoc("block/cube_all")).texture("all", modLoc("block/" + capName));
         }

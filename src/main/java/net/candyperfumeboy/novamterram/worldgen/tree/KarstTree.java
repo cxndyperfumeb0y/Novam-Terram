@@ -58,6 +58,7 @@ public class KarstTree extends Feature<HandTreeConfiguration> {
             case CLOUD -> top = cloud(tree, origin, height, radius, log, random);
             default -> top = leaner(tree, origin, height, radius, log, random);
         }
+        tree.bridge();
         tree.finish();
         // vines trailing off the crown
         List<BlockPos> leafList = new ArrayList<>(tree.leafPositions());

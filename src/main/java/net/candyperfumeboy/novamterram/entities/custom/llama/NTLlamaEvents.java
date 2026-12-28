@@ -49,6 +49,7 @@ public class NTLlamaEvents {
 
     @SubscribeEvent
     public static void onLlamaTick(EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof Llama)) return;
         if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_LLAMA_BEHAVIOURS))) return;
         if (event.getEntity() instanceof Llama llama) {
 

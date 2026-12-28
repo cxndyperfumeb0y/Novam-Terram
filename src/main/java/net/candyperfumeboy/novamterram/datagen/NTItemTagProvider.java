@@ -201,7 +201,8 @@ public class NTItemTagProvider extends ItemTagsProvider {
         this.tag(ItemTags.DIRT).add(NTBlocks.SAFFRON_MOSS.get().asItem());
         // every mushroom, ours and vanilla's, so the soups and stews take any of them
         this.tag(Tags.Items.MUSHROOMS).add(NTBlocks.PORCINI.get().asItem(), NTBlocks.CHANTERELLE_ITEM.get(), NTBlocks.GLOWCAP.get().asItem(),
-                NTBlocks.INKCAP.get().asItem());   // the deathcap is left out on purpose: it must not make safe mushroom stew
+                NTBlocks.INKCAP.get().asItem(), NTBlocks.AMBER_CAP.get().asItem(), NTBlocks.VIOLET_CAP.get().asItem(),
+                NTBlocks.PEARL_CAP.get().asItem(), NTBlocks.WISP_CAP.get().asItem());   // the deathcap is left out on purpose: it must not make safe mushroom stew
         // the witch's herbs of the swamps (update 128): every plant a brewer or a swamp cleric cares for
         this.tag(WITCH_HERBS).add(NTBlocks.NIGHTSHADE.get().asItem(), NTBlocks.BELLADONNA.get().asItem(), NTBlocks.DEATHCAP.get().asItem(),
                 NTBlocks.INKCAP.get().asItem(), NTBlocks.GLOWCAP.get().asItem());

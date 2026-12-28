@@ -9,13 +9,10 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -45,7 +42,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import java.util.UUID;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 
@@ -251,14 +247,31 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
         return super.hurt(source, amount);
     }
 
+    /** The kind is chosen the moment the owl exists, so it never shows one coat and then swaps to the other. */
+    @Override
+    @Nullable
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level,
+                                                                   net.minecraft.world.DifficultyInstance difficulty,
+                                                                   net.minecraft.world.entity.MobSpawnType spawnType,
+                                                                   @Nullable net.minecraft.world.entity.SpawnGroupData data) {
+        if (this.entityData.get(DATA_KIND) == UNSET) {
+            pickKind();
+        }
+        return super.finalizeSpawn(level, difficulty, spawnType, data);
+    }
+
+    private void pickKind() {
+        // a new owl picks its kind from where it lives: mostly barred owls in the bayou, mostly screech owls elsewhere
+        boolean bayou = this.level().getBiome(this.blockPosition()).is(NTBiomes.CYPRESS_FEN);
+        setKind(this.random.nextFloat() < (bayou ? 0.8F : 0.3F) ? BARRED : SCREECH);
+    }
+
     @Override
     public void tick() {
         super.tick();
         this.airTicks = this.onGround() ? 0 : this.airTicks + 1;
         if (!this.level().isClientSide && this.entityData.get(DATA_KIND) == UNSET) {
-            // a new owl picks its kind from where it lives: mostly barred owls in the bayou, mostly screech owls elsewhere
-            boolean bayou = this.level().getBiome(this.blockPosition()).is(NTBiomes.CYPRESS_FEN);
-            setKind(this.random.nextFloat() < (bayou ? 0.8F : 0.3F) ? BARRED : SCREECH);
+            pickKind();
         }
         if (!this.level().isClientSide && isFlying() && this.tickCount % 12 == 0) {
             this.playSound(net.candyperfumeboy.novamterram.entities.NTSounds.OWL_FLAP.get(), 0.3F, 0.9F + this.random.nextFloat() * 0.2F);

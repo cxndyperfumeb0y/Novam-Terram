@@ -1,0 +1,85 @@
+{
+  "values": {
+    "novamterram:adirondack_highlands": {
+      "villager_type": "minecraft:taiga"
+    },
+    "novamterram:aegean": {
+      "villager_type": "minecraft:savanna"
+    },
+    "novamterram:alder_carr": {
+      "villager_type": "minecraft:swamp"
+    },
+    "novamterram:amber_sands": {
+      "villager_type": "minecraft:desert"
+    },
+    "novamterram:autumnal_taiga": {
+      "villager_type": "minecraft:taiga"
+    },
+    "novamterram:blackwood_forest": {
+      "villager_type": "minecraft:taiga"
+    },
+    "novamterram:blue_grove": {
+      "villager_type": "minecraft:taiga"
+    },
+    "novamterram:cloud_forest": {
+      "villager_type": "minecraft:jungle"
+    },
+    "novamterram:coastal_chaparral": {
+      "villager_type": "minecraft:savanna"
+    },
+    "novamterram:cranberry_bog": {
+      "villager_type": "minecraft:swamp"
+    },
+    "novamterram:cypress_fen": {
+      "villager_type": "minecraft:swamp"
+    },
+    "novamterram:fjord_coast": {
+      "villager_type": "minecraft:taiga"
+    },
+    "novamterram:joshua_tree_mesa": {
+      "villager_type": "minecraft:desert"
+    },
+    "novamterram:karst_jungle": {
+      "villager_type": "minecraft:jungle"
+    },
+    "novamterram:larch_muskeg": {
+      "villager_type": "minecraft:taiga"
+    },
+    "novamterram:maquis": {
+      "villager_type": "minecraft:savanna"
+    },
+    "novamterram:matorral_hills": {
+      "villager_type": "minecraft:savanna"
+    },
+    "novamterram:miombo_woodland": {
+      "villager_type": "minecraft:savanna"
+    },
+    "novamterram:mirror_mire": {
+      "villager_type": "minecraft:swamp"
+    },
+    "novamterram:monsoon_forest": {
+      "villager_type": "minecraft:jungle"
+    },
+    "novamterram:moraine_hills": {
+      "villager_type": "minecraft:taiga"
+    },
+    "novamterram:rainforest": {
+      "villager_type": "minecraft:jungle"
+    },
+    "novamterram:riverine_oasis": {
+      "villager_type": "minecraft:desert"
+    },
+    "novamterram:sahel": {
+      "villager_type": "minecraft:savanna"
+    },
+    "novamterram:silverbirch_taiga": {
+      "villager_type": "minecraft:taiga"
+    },
+    "novamterram:thaw_meadows": {
+      "villager_type": "minecraft:snow"
+    },
+    "novamterram:willow_bottomland": {
+      "villager_type": "minecraft:swamp"
+    }
+  }
+}

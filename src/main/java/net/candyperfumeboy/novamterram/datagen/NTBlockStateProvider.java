@@ -162,9 +162,16 @@ public class NTBlockStateProvider extends BlockStateProvider {
         crossBlock(NTBlocks.PORCINI.get());
         crossBlock(NTBlocks.INKCAP.get());
         crossBlock(NTBlocks.DEATHCAP.get());
+        for (var small : List.of(NTBlocks.AMBER_CAP, NTBlocks.VIOLET_CAP, NTBlocks.PEARL_CAP, NTBlocks.WISP_CAP)) {
+            crossBlock(small.get());
+        }
         spanishMoss(NTBlocks.SPANISH_MOSS.get());
         hugeMushroom(NTBlocks.INKCAP_BLOCK);
         hugeMushroom(NTBlocks.DEATHCAP_BLOCK);
+        hugeMushroom(NTBlocks.AMBER_CAP_BLOCK);
+        hugeMushroom(NTBlocks.VIOLET_CAP_BLOCK);
+        hugeMushroom(NTBlocks.PEARL_CAP_BLOCK);
+        hugeMushroom(NTBlocks.WISP_CAP_BLOCK);
         for (var gourd : List.of(NTBlocks.WHITE_PUMPKIN, NTBlocks.STRIPED_SQUASH)) {
             String gn = gourd.getId().getPath();
             simpleBlockWithItem(gourd.get(), models().cubeColumn(gn, modLoc("block/" + gn + "_side"), modLoc("block/" + gn + "_top")));

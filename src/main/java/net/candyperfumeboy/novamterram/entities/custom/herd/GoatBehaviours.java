@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.entities.custom.herd;
 
+import net.candyperfumeboy.novamterram.util.Ground;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.entities.custom.bears.SpectacledBearEntity;
 import net.candyperfumeboy.novamterram.entities.NTAttachments;
@@ -36,7 +37,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -67,8 +67,8 @@ public class GoatBehaviours {
     // ---------------------------------------------------------------- tick
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
-        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof Goat goat) || goat.level().isClientSide || !goat.isAlive()) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS))) return;
         long t = goat.tickCount + goat.getId();
         if (goat.isLeashed()) return;
 
@@ -121,7 +121,7 @@ public class GoatBehaviours {
             for (int i = 0; i < 10; i++) {
                 BlockPos p = here.offset(goat.getRandom().nextInt(25) - 12, goat.getRandom().nextInt(5) - 2, goat.getRandom().nextInt(25) - 12);
                 if (level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir() && !level.canSeeSky(p)
-                        && level.getBlockState(p.below()).blocksMotion() && goat.getNavigation().createPath(p, 1) != null) {
+                        && Ground.solid(level, p.below()) && goat.getNavigation().createPath(p, 1) != null) {
                     walkTo(goat, Vec3.atBottomCenterOf(p), 1.1F);
                     return;
                 }
@@ -147,7 +147,7 @@ public class GoatBehaviours {
             int z = goat.getBlockZ() + goat.getRandom().nextInt(radius * 2 + 1) - radius;
             int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             BlockPos p = new BlockPos(x, y, z);
-            if (y > goat.getBlockY() + 1 && level.getBlockState(p.below()).blocksMotion() && level.getBlockState(p).isAir()
+            if (y > goat.getBlockY() + 1 && Ground.solid(level, p.below()) && level.getBlockState(p).isAir()
                     && (best == null || y > best.getY()) && goat.getNavigation().createPath(p, 1) != null) {
                 best = p;
             }
@@ -383,8 +383,8 @@ public class GoatBehaviours {
 
     @SubscribeEvent
     public static void onHurt(LivingIncomingDamageEvent event) {
-        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof Goat goat)) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_GOAT_BEHAVIOURS))) return;
         if (event.getSource().is(DamageTypes.FREEZE)) {
             event.setCanceled(true);
         } else if (goat.level().getBiome(goat.blockPosition()).value().coldEnoughToSnow(goat.blockPosition())) {

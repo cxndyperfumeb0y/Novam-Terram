@@ -171,6 +171,7 @@ public class NovamTerramClient {
         event.registerEntityRenderer(NTEntities.BROWN_BEAR.get(), BrownBearRenderer::new);
         event.registerEntityRenderer(NTEntities.SUN_BEAR.get(), net.candyperfumeboy.novamterram.entities.custom.bears.SunBearRenderer::new);
         event.registerEntityRenderer(NTEntities.SEAL.get(), SealRenderer::new);
+        event.registerEntityRenderer(NTEntities.DAPPLED_MOOSHROOM.get(), net.candyperfumeboy.novamterram.entities.custom.mooshroom.DappledMooshroomRenderer::new);
         // every dolphin gets the varied skins; the river dolphin its pink one
         event.<net.minecraft.world.entity.animal.Dolphin>registerEntityRenderer(EntityType.DOLPHIN, net.candyperfumeboy.novamterram.entities.custom.dolphin.NTDolphinRenderer::new);
         event.<net.minecraft.world.entity.animal.Dolphin>registerEntityRenderer(NTEntities.RIVER_DOLPHIN.get(), net.candyperfumeboy.novamterram.entities.custom.dolphin.NTDolphinRenderer::new);

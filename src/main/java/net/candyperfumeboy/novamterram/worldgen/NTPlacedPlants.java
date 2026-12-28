@@ -38,9 +38,17 @@ final class NTPlacedPlants {
 
         // Thaw Meadows: short fresh grass, wide flower drifts and tight crocus drifts
         register(context, THAW_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
-                onSurface(CountPlacement.of(4)));
+                onSurface(CountPlacement.of(8)));
+        register(context, THAW_TALL_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
+                onSurface(RarityFilter.onAverageOnceEvery(2)));
+        register(context, THAW_FERN_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
+                onSurface(RarityFilter.onAverageOnceEvery(5)));
+        register(context, THAW_FROST_BLOOM_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUE_FROST_MEADOW),
+                withHeight(onGround(CountPlacement.of(2)), NTPlacementFilter.thawFrozen()));
+        register(context, THAW_BLOOMS_PLACED, configured.getOrThrow(VegetationFeatures.FLOWER_PLAIN),
+                onSurface(CountPlacement.of(2)));
         register(context, THAW_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.THAW_FLOWERS_KEY),
-                onGround(CountPlacement.of(2)));
+                onGround(CountPlacement.of(4)));
         register(context, THAW_CROCUS_PLACED, configured.getOrThrow(NTConfiguredFeatures.THAW_CROCUS_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(2)));
 

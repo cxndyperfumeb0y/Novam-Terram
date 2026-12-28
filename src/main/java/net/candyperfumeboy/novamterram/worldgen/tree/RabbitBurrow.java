@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.worldgen.tree;
 
+import net.candyperfumeboy.novamterram.util.Ground;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
@@ -36,7 +37,7 @@ public class RabbitBurrow extends Feature<NoneFeatureConfiguration> {
                 g.below().west(), g.below().north(), g.below().south(), g.below().east().north(), g.below().east().south(),
                 g.below().east(2).north(), g.below().east(2).south()};
         for (BlockPos p : solid) {
-            if (!level.getBlockState(p).blocksMotion() || !level.getFluidState(p).isEmpty()) return false;
+            if (!Ground.solid(level, p) || !level.getFluidState(p).isEmpty()) return false;
         }
         BlockPos[] ring = {g.north(), g.south(), g.west(), g.east()};
         for (BlockPos p : ring) {

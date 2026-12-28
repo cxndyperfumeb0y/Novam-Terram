@@ -6,7 +6,6 @@ import net.candyperfumeboy.novamterram.worldgen.NTBiomeModifiers;
 import net.candyperfumeboy.novamterram.worldgen.NTConfiguredFeatures;
 import net.candyperfumeboy.novamterram.worldgen.NTFeatures;
 import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
-import net.candyperfumeboy.novamterram.worldgen.NTPlacedTrees;
 import net.candyperfumeboy.novamterram.worldgen.tree.HandTreeConfiguration;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;

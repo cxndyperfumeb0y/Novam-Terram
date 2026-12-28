@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;

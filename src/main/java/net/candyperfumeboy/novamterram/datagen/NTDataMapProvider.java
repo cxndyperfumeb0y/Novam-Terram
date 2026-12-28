@@ -116,6 +116,12 @@ public class NTDataMapProvider extends DataMapProvider {
         composters.add(NTBlocks.SPANISH_MOSS.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.INKCAP_BLOCK.getId(), new Compostable(0.85F), false);
         composters.add(NTBlocks.DEATHCAP_BLOCK.getId(), new Compostable(0.85F), false);
+        for (var small : java.util.List.of(NTBlocks.AMBER_CAP, NTBlocks.VIOLET_CAP, NTBlocks.PEARL_CAP, NTBlocks.WISP_CAP)) {
+            composters.add(small.getId(), new Compostable(0.65F), false);
+        }
+        for (var cap : java.util.List.of(NTBlocks.AMBER_CAP_BLOCK, NTBlocks.VIOLET_CAP_BLOCK, NTBlocks.PEARL_CAP_BLOCK, NTBlocks.WISP_CAP_BLOCK)) {
+            composters.add(cap.getId(), new Compostable(0.85F), false);
+        }
         composters.add(NTBlocks.WHITE_PUMPKIN.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.STRIPED_SQUASH.getId(), new Compostable(0.65F), false);
         composters.add(NTItems.HICKORY_NUT.getId(), new Compostable(0.3F), false);

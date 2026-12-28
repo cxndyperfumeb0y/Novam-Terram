@@ -24,8 +24,10 @@ public abstract class BlockBehaviourMixin {
     @Inject(method = "getCollisionShape", at = @At("HEAD"), cancellable = true)
     private void novamterram$leavesLetBearsThrough(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context,
                                                    CallbackInfoReturnable<VoxelShape> cir) {
-        if (state.is(BlockTags.LEAVES) && context instanceof EntityCollisionContext entityContext
-                && entityContext.getEntity() instanceof SpectacledBearEntity bear && bear.canPassLeaves()) {
+        // this runs for every collision shape of every block: the cheap type checks go first, the tag lookup last
+        if (context instanceof EntityCollisionContext entityContext
+                && entityContext.getEntity() instanceof SpectacledBearEntity bear && bear.canPassLeaves()
+                && state.is(BlockTags.LEAVES)) {
             cir.setReturnValue(Shapes.empty());
         }
     }

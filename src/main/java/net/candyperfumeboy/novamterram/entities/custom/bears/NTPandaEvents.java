@@ -70,8 +70,8 @@ public class NTPandaEvents {
 
     @SubscribeEvent
     public static void onPandaTick(EntityTickEvent.Post event) {
-        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_PANDA_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof Panda panda) || panda.level().isClientSide) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_PANDA_BEHAVIOURS))) return;
 
         // I. FAMILY DYNAMICS: Cub Hitchhiking, and getting riders off again
         if (panda.tickCount % 20 == 0) {

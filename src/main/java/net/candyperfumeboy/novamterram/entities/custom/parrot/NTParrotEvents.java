@@ -73,8 +73,8 @@ public class NTParrotEvents {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_PARROT_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 0) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_PARROT_BEHAVIOURS))) return;
         if (player.isSpectator() || !hasShoulderParrot(player)) return;
 
         if (player.tickCount % 40 == 0) {
@@ -143,8 +143,8 @@ public class NTParrotEvents {
 
     @SubscribeEvent
     public static void onParrotTick(EntityTickEvent.Post event) {
-        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_PARROT_BEHAVIOURS))) return;
         if (!(event.getEntity() instanceof Parrot parrot) || !(parrot.level() instanceof ServerLevel level)) return;
+        if (!(net.candyperfumeboy.novamterram.Config.improved(net.candyperfumeboy.novamterram.Config.ENABLE_PARROT_BEHAVIOURS))) return;
         if (parrot.tickCount % 20 != 0) return;
         if (parrot.isPassenger() || parrot.isOrderedToSit() || !parrot.onGround()) return;
 

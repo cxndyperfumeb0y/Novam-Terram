@@ -1,7 +1,6 @@
 package net.candyperfumeboy.novamterram.worldgen.biome.features;
 
 import com.mojang.serialization.Codec;
-import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;

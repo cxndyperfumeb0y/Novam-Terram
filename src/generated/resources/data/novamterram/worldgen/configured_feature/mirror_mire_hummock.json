@@ -4,14 +4,14 @@
     "half_height": 1,
     "radius": {
       "type": "minecraft:uniform",
-      "max_inclusive": 3,
-      "min_inclusive": 1
+      "max_inclusive": 4,
+      "min_inclusive": 2
     },
     "state_provider": {
       "fallback": {
         "type": "minecraft:simple_state_provider",
         "state": {
-          "Name": "minecraft:snow_block"
+          "Name": "minecraft:mud"
         }
       },
       "rules": []
@@ -22,7 +22,10 @@
         "minecraft:grass_block",
         "minecraft:dirt",
         "minecraft:mud",
-        "minecraft:coarse_dirt"
+        "minecraft:coarse_dirt",
+        "minecraft:water",
+        "minecraft:gravel",
+        "minecraft:clay"
       ]
     }
   }

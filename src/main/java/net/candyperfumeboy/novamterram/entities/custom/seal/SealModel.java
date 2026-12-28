@@ -13,7 +13,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 /**
  * A seal: a tapered torso lying low to the ground, a round head with a short muzzle and no ears, two front flippers and
- * two hind flippers trailing behind. Texture sheet 64x64 (see tools in the repo's texture scripts).
+ * two hind flippers trailing behind. Texture sheet 64x64.
  */
 @OnlyIn(Dist.CLIENT)
 public class SealModel extends HierarchicalModel<SealEntity> {
@@ -40,24 +40,24 @@ public class SealModel extends HierarchicalModel<SealEntity> {
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-        root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -3.5F, -7.0F, 8.0F, 7.0F, 11.0F),
-                PartPose.offset(0.0F, 20.5F, 0.0F));
-        root.addOrReplaceChild("rump", CubeListBuilder.create().texOffs(0, 18).addBox(-3.0F, -2.5F, 0.0F, 6.0F, 5.0F, 7.0F),
-                PartPose.offset(0.0F, 21.0F, 4.0F));
+        root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-3.5F, -3.0F, -6.0F, 7.0F, 6.0F, 9.0F),
+                PartPose.offset(0.0F, 21.0F, 0.0F));
+        root.addOrReplaceChild("rump", CubeListBuilder.create().texOffs(0, 18).addBox(-2.5F, -2.5F, 0.0F, 5.0F, 5.0F, 7.0F),
+                PartPose.offset(0.0F, 21.5F, 3.0F));
         root.addOrReplaceChild("head", CubeListBuilder.create()
-                        .texOffs(0, 30).addBox(-3.0F, -2.5F, -5.0F, 6.0F, 5.0F, 5.0F)
+                        .texOffs(0, 30).addBox(-2.5F, -2.5F, -5.0F, 5.0F, 5.0F, 5.0F)
                         .texOffs(24, 30).addBox(-1.5F, 0.0F, -7.0F, 3.0F, 2.0F, 2.0F)
                         // whisker bar across the muzzle (a flat plane, texture row y=50)
                         .texOffs(0, 50).addBox(-3.5F, 0.6F, -6.4F, 7.0F, 1.0F, 0.0F),
-                PartPose.offset(0.0F, 19.5F, -7.0F));
+                PartPose.offset(0.0F, 19.5F, -6.0F));
         root.addOrReplaceChild("front_left", CubeListBuilder.create().texOffs(0, 40).addBox(0.0F, -0.5F, -1.5F, 5.0F, 1.0F, 3.0F),
-                PartPose.offsetAndRotation(4.0F, 22.5F, -4.0F, 0.0F, 0.0F, 0.45F));
+                PartPose.offsetAndRotation(3.5F, 22.5F, -3.5F, 0.0F, 0.0F, 0.45F));
         root.addOrReplaceChild("front_right", CubeListBuilder.create().texOffs(0, 40).mirror().addBox(-5.0F, -0.5F, -1.5F, 5.0F, 1.0F, 3.0F),
-                PartPose.offsetAndRotation(-4.0F, 22.5F, -4.0F, 0.0F, 0.0F, -0.45F));
+                PartPose.offsetAndRotation(-3.5F, 22.5F, -3.5F, 0.0F, 0.0F, -0.45F));
         root.addOrReplaceChild("hind_left", CubeListBuilder.create().texOffs(18, 40).addBox(0.0F, -0.5F, 0.0F, 4.0F, 1.0F, 5.0F),
-                PartPose.offsetAndRotation(0.5F, 22.0F, 10.5F, 0.0F, 0.3F, 0.0F));
+                PartPose.offsetAndRotation(0.5F, 22.0F, 9.5F, 0.0F, 0.3F, 0.0F));
         root.addOrReplaceChild("hind_right", CubeListBuilder.create().texOffs(18, 40).mirror().addBox(-4.0F, -0.5F, 0.0F, 4.0F, 1.0F, 5.0F),
-                PartPose.offsetAndRotation(-0.5F, 22.0F, 10.5F, 0.0F, -0.3F, 0.0F));
+                PartPose.offsetAndRotation(-0.5F, 22.0F, 9.5F, 0.0F, -0.3F, 0.0F));
         return LayerDefinition.create(mesh, 64, 64);
     }
 
@@ -103,27 +103,36 @@ public class SealModel extends HierarchicalModel<SealEntity> {
             return;
         }
         if (seal.isInWater()) {
-            // swimming: the hind flippers sweep together, the front flippers trail
-            float sweep = Mth.cos(limbSwing * 0.5F) * 0.5F * amount;
+            // swimming: the hind flippers sweep together and the whole body ripples behind the head; the front flippers
+            // are held back against the sides and only scull a little
+            float beat = ageInTicks * 0.32F;
+            float sweep = Mth.sin(beat) * (0.18F + 0.32F * amount);
             this.hindLeft.yRot += sweep;
             this.hindRight.yRot += sweep;
-            this.rump.yRot = sweep * 0.4F;
-            this.frontLeft.zRot = 0.9F;
-            this.frontRight.zRot = -0.9F;
+            this.rump.yRot = -sweep * 0.7F;
+            this.body.yRot = sweep * 0.2F;
+            this.head.yRot -= sweep * 0.2F;
+            float scull = Mth.sin(ageInTicks * 0.15F) * 0.12F;
+            this.frontLeft.zRot = 0.9F + scull;
+            this.frontRight.zRot = -0.9F - scull;
+            this.frontLeft.yRot = 0.5F;
+            this.frontRight.yRot = -0.5F;
         } else {
-            // waddling: a soft, rolling hop forward on the front flippers
+            // on land a seal "caterpillars" along: both front flippers push down together, the chest rises and slides
+            // forward, then the rump is pulled up after it
             float phase = limbSwing * 0.55F;
-            float hop = Mth.sin(phase) * Mth.sin(phase) * 1.0F * amount;
-            this.body.y -= hop;
-            this.head.y -= hop * 1.1F;
-            this.head.xRot -= Mth.sin(phase) * 0.08F * amount;
-            this.rump.y -= hop * 0.5F;
-            this.rump.yRot = Mth.sin(phase) * 0.12F * amount;
-            this.body.zRot = Mth.sin(phase) * 0.06F * amount;
-            this.frontLeft.xRot = Mth.cos(phase) * 0.8F * amount;
-            this.frontRight.xRot = -Mth.cos(phase) * 0.8F * amount;
-            this.hindLeft.yRot += Mth.sin(phase) * 0.15F * amount;
-            this.hindRight.yRot += Mth.sin(phase) * 0.15F * amount;
+            float push = Math.max(0.0F, Mth.sin(phase)) * amount;
+            float follow = Math.max(0.0F, Mth.sin(phase - 1.3F)) * amount;
+            this.body.y -= push * 0.9F;
+            this.head.y -= push * 1.1F;
+            this.head.xRot -= push * 0.15F;
+            this.body.xRot = -push * 0.1F;
+            this.rump.y -= follow * 0.8F;
+            this.rump.xRot = follow * 0.08F;
+            this.frontLeft.xRot = -push * 0.9F;
+            this.frontRight.xRot = -push * 0.9F;
+            this.hindLeft.yRot += follow * 0.2F;
+            this.hindRight.yRot -= follow * 0.2F;
         }
     }
 }

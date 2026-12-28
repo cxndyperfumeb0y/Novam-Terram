@@ -1,7 +1,5 @@
 package net.candyperfumeboy.novamterram.entities.custom.fish;
 
-import net.candyperfumeboy.novamterram.entities.NTEntities;
-import net.candyperfumeboy.novamterram.item.NTItems;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
