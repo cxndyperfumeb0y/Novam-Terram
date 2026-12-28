@@ -3,6 +3,46 @@
     {
       "id": "novamterram:fungal_reach",
       "required": false
+    },
+    {
+      "id": "novamterram:crystal_hollows",
+      "required": false
+    },
+    {
+      "id": "novamterram:ember_caverns",
+      "required": false
+    },
+    {
+      "id": "novamterram:dustvault",
+      "required": false
+    },
+    {
+      "id": "novamterram:ossuary",
+      "required": false
+    },
+    {
+      "id": "novamterram:flooded_grotto",
+      "required": false
+    },
+    {
+      "id": "novamterram:glacial_cavern",
+      "required": false
+    },
+    {
+      "id": "novamterram:slate_galleries",
+      "required": false
+    },
+    {
+      "id": "novamterram:rootmire",
+      "required": false
+    },
+    {
+      "id": "novamterram:honeycomb_hollow",
+      "required": false
+    },
+    {
+      "id": "novamterram:salt_cavern",
+      "required": false
     }
   ]
 }

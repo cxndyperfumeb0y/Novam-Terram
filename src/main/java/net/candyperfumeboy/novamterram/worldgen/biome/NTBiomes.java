@@ -56,11 +56,25 @@ public class NTBiomes {
         public static final ResourceKey<Biome> SILVERBIRCH_TAIGA = registerKey("silverbirch_taiga");
         public static final ResourceKey<Biome> LARCH_MUSKEG = registerKey("larch_muskeg");
         public static final ResourceKey<Biome> BLACKWOOD_FOREST = registerKey("blackwood_forest");
+
+        // Transitional biomes (update 16)
         public static final ResourceKey<Biome> MONSOON_FOREST = registerKey("monsoon_forest");
         public static final ResourceKey<Biome> MORAINE_HILLS = registerKey("moraine_hills");
         public static final ResourceKey<Biome> PIEDMONT = registerKey("piedmont");
         public static final ResourceKey<Biome> WILLOW_BOTTOMLAND = registerKey("willow_bottomland");
         public static final ResourceKey<Biome> ALDER_CARR = registerKey("alder_carr");
+
+        // Cave biomes (update 143)
+        public static final ResourceKey<Biome> CRYSTAL_HOLLOWS = registerKey("crystal_hollows");
+        public static final ResourceKey<Biome> EMBER_CAVERNS = registerKey("ember_caverns");
+        public static final ResourceKey<Biome> DUSTVAULT = registerKey("dustvault");
+        public static final ResourceKey<Biome> OSSUARY = registerKey("ossuary");
+        public static final ResourceKey<Biome> FLOODED_GROTTO = registerKey("flooded_grotto");
+        public static final ResourceKey<Biome> GLACIAL_CAVERN = registerKey("glacial_cavern");
+        public static final ResourceKey<Biome> SLATE_GALLERIES = registerKey("slate_galleries");
+        public static final ResourceKey<Biome> ROOTMIRE = registerKey("rootmire");
+        public static final ResourceKey<Biome> HONEYCOMB_HOLLOW = registerKey("honeycomb_hollow");
+        public static final ResourceKey<Biome> SALT_CAVERN = registerKey("salt_cavern");
 
         // Helper method to create keys
         private static ResourceKey<Biome> registerKey(String name) {

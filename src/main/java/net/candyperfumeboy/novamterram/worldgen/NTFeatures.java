@@ -336,6 +336,10 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroom> GIANT_MUSHROOM =
             FEATURES.register("giant_mushroom", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroom(
                     net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroomConfiguration.CODEC));
+    /** Rock formations for the cave biomes: spikes, leaning spires, columns, curtains, hoodoos and clusters (see CaveFormation). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.CaveFormation> CAVE_FORMATION =
+            FEATURES.register("cave_formation", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.CaveFormation(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.CaveFormationConfiguration.CODEC));
     /** A ring of small mushrooms on mushroom ground (see FairyRing). */
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.FairyRing> FAIRY_RING =
             FEATURES.register("fairy_ring", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.FairyRing(

@@ -295,6 +295,11 @@ public class NTBlocks {
     // SANDS, SOILS & STONE
     // ==========================================
     public static final DeferredBlock<Block> OLIVINE_SAND = sand("olivine_sand", -8356741);
+    /** Cave rocks (update 144): the salt of the Salt Cavern, the glowing veined stone of the Ember Caverns, the bone-ribbed stone of the Ossuary. */
+    public static final DeferredBlock<Block> ROCK_SALT = stoneBlock("rock_salt", Blocks.CALCITE);
+    public static final DeferredBlock<Block> EMBERSTONE = registerBlock("emberstone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BASALT).lightLevel(state -> 7).sound(SoundType.BASALT)));
+    public static final DeferredBlock<Block> FOSSIL_STONE = stoneBlock("fossil_stone", Blocks.STONE);
     public static final DeferredBlock<Block> OLIVINE_SANDSTONE = stoneBlock("olivine_sandstone", Blocks.SANDSTONE);
     public static final DeferredBlock<Block> CUT_OLIVINE_SANDSTONE = stoneBlock("cut_olivine_sandstone", Blocks.CUT_SANDSTONE);
     public static final DeferredBlock<Block> CHISELED_OLIVINE_SANDSTONE = stoneBlock("chiseled_olivine_sandstone", Blocks.CHISELED_SANDSTONE);

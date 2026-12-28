@@ -1,0 +1,28 @@
+{
+  "type": "novamterram:cave_formation",
+  "config": {
+    "blocks": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:honeycomb_block"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "minecraft:honey_block"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "hanging": false,
+    "max_length": 7,
+    "max_radius": 2,
+    "min_length": 3,
+    "min_radius": 2,
+    "shape": "spike"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "novamterram:cave_formation",
+  "config": {
+    "blocks": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:stone"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:andesite"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "hanging": false,
+    "max_length": 7,
+    "max_radius": 2,
+    "min_length": 4,
+    "min_radius": 1,
+    "shape": "hoodoo"
+  }
+}

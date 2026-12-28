@@ -1,0 +1,28 @@
+{
+  "type": "novamterram:cave_formation",
+  "config": {
+    "blocks": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:red_sandstone"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:orange_terracotta"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "hanging": false,
+    "max_length": 8,
+    "max_radius": 3,
+    "min_length": 5,
+    "min_radius": 2,
+    "shape": "hoodoo"
+  }
+}

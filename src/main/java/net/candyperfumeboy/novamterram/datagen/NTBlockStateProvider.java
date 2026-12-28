@@ -34,6 +34,9 @@ public class NTBlockStateProvider extends BlockStateProvider {
         sandstoneFamily("olivine", NTBlocks.OLIVINE_SANDSTONE, NTBlocks.CUT_OLIVINE_SANDSTONE, NTBlocks.CHISELED_OLIVINE_SANDSTONE, NTBlocks.OLIVINE_SANDSTONE_STAIRS, NTBlocks.OLIVINE_SANDSTONE_SLAB, NTBlocks.OLIVINE_SANDSTONE_WALL);
         smoothSandstone("olivine", NTBlocks.SMOOTH_OLIVINE_SANDSTONE, NTBlocks.SMOOTH_OLIVINE_SANDSTONE_STAIRS, NTBlocks.SMOOTH_OLIVINE_SANDSTONE_SLAB, NTBlocks.CUT_OLIVINE_SANDSTONE_SLAB);
         blockWithItem(NTBlocks.OLIVINE_SAND);
+        blockWithItem(NTBlocks.ROCK_SALT);
+        blockWithItem(NTBlocks.EMBERSTONE);
+        blockWithItem(NTBlocks.FOSSIL_STONE);
         blockWithItem(NTBlocks.WHITE_SAND);
 
         blockItem(NTBlocks.WHITE_SANDSTONE_STAIRS);

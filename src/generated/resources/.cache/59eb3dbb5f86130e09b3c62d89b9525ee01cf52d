@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-28T00:28:29.0184836	Loot Tables
+// 1.21.1	2026-12-28T01:00:33.0498399	Loot Tables
 8b174051b5154d382b91235a7df9d54434733240 data/novamterram/loot_table/blocks/alder_button.json
 c627e11f726430f899dd7ef8cf3401b9900f011c data/novamterram/loot_table/blocks/alder_door.json
 60c9bf0c876873f02a95e6763ef2942e01151766 data/novamterram/loot_table/blocks/alder_fence.json
@@ -246,7 +246,9 @@ f06e8ba61138ebde5fa849a58ee14c25f8c70f21 data/novamterram/loot_table/blocks/cypr
 4194daf50d318098ac4dac4b5f0fa93087dd4bf0 data/novamterram/loot_table/blocks/deathcap_block.json
 5d0c6e0f554b5ba89f79acccab143c48896e1f34 data/novamterram/loot_table/blocks/desert_marigold.json
 1125eddb89df7531467edc18085c83f6f74b9ad2 data/novamterram/loot_table/blocks/dry_grass.json
+8b9288f6ffb4d7ac8e9889d53d8de4c4e2e9d243 data/novamterram/loot_table/blocks/emberstone.json
 7a0282100f72e4a4fc240440554b33a39269270e data/novamterram/loot_table/blocks/fireplace.json
+8e30faacf1d3941f53558ea42d11f19d85dd78f4 data/novamterram/loot_table/blocks/fossil_stone.json
 ebf8d45faccfd9e6bf4a30efb5116af974df20e8 data/novamterram/loot_table/blocks/fraser_fir_leaves.json
 f925465bc66a51cf4a8c7620d9ec9fad22b5f3bf data/novamterram/loot_table/blocks/frostbell.json
 ba0a9cde61245ec84802a43dce25da3cbd5cfa59 data/novamterram/loot_table/blocks/frosted_spruce_leaves.json
@@ -694,6 +696,7 @@ b64a4cf0d66f7b00a219b686fc2e0062b835e012 data/novamterram/loot_table/blocks/rhyo
 192088b7aff176f38cc14b2eb99ebcdbcbf1cce5 data/novamterram/loot_table/blocks/rhyolite_tile_stairs.json
 77d8f40e6daafb002a36821f1df26a87a7614385 data/novamterram/loot_table/blocks/rhyolite_tile_wall.json
 31ce37a46101175a3505cedc5e59b42863742519 data/novamterram/loot_table/blocks/rhyolite_wall.json
+f1e43b6d522c551ff3a418b5311446cfef6f9bde data/novamterram/loot_table/blocks/rock_salt.json
 ee6fa092826ec603d17a1b93e9dab56b3b389f5c data/novamterram/loot_table/blocks/rosemary.json
 a7dad92702eac3b278a72750f228e22b1d1b8e3a data/novamterram/loot_table/blocks/rosewood_button.json
 73c5f2a4e42c8c650eb1a84cca98df7b21747056 data/novamterram/loot_table/blocks/rosewood_door.json

@@ -193,6 +193,10 @@ public class NTOverworldRegion extends Region {
             mapper.accept(Pair.of(Climate.parameters(any, any, Climate.Parameter.span(-1.2F, -0.99F), any,
                     Climate.Parameter.span(0.2F, 0.9F), any, 0.0F), NTBiomes.FUNGAL_REACH));
         }
+        // The ten cave biomes (update 143): see CaveBiomes for where each one sits.
+        if (Config.ENABLE_CAVE_BIOMES.get() && Config.ENABLE_NEW_BIOMES.get()) {
+            net.candyperfumeboy.novamterram.worldgen.biome.features.CaveBiomes.addPoints(mapper);
+        }
         if (Config.ENABLE_AEGEAN.get()) mapper.accept(Pair.of(never, NTBiomes.AEGEAN));
         if (Config.ENABLE_MAQUIS.get()) mapper.accept(Pair.of(never, NTBiomes.MAQUIS));
         if (Config.ENABLE_CALDERA_GROTTO.get()) mapper.accept(Pair.of(never, NTBiomes.CALDERA_GROTTO));

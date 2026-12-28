@@ -364,6 +364,7 @@ public class NTSurfaceRules {
                     forBiome(NTBiomes.AMBER_SANDS,   amberSands()),
                     forBiome(NTBiomes.CALDERA_GROTTO, calderaGrotto()),
                     forBiome(NTBiomes.FUNGAL_REACH,  fungalReach()),
+                    caveBiomes(),
                     forBiome(NTBiomes.BLUEBELL_WOODS, bluebellWoods()),
                     forBiome(NTBiomes.CLOUD_FOREST,  cloudForest()),
                     forBiome(NTBiomes.RIVERINE_OASIS, riverineOasis()),
@@ -1004,5 +1005,42 @@ public class NTSurfaceRules {
                 when(ceiling, sequence(
                         when(noise(Noises.PATCH, 0.35, 1.0), MOSS_BLOCK),
                         when(noise(Noises.GRAVEL, 0.55, 1.0), MYCELIUM))));
+    }
+
+    // ---- the ten cave biomes (update 143): what their floors and ceilings are made of. Nothing that falls is ever put on a ceiling. ----
+    private static RuleSource caveBiomes() {
+        ConditionSource floor = SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR);
+        ConditionSource ceiling = SurfaceRules.stoneDepthCheck(0, false, CaveSurface.CEILING);
+        return sequence(
+                forBiome(NTBiomes.CRYSTAL_HOLLOWS, sequence(
+                        when(floor, sequence(when(noise(Noises.PATCH, 0.3, 1.0), block(Blocks.CALCITE)), when(noise(Noises.GRAVEL, 0.45, 1.0), TUFF), block(Blocks.SMOOTH_BASALT))),
+                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.3, 1.0), block(Blocks.CALCITE)), when(noise(Noises.GRAVEL, 0.5, 1.0), block(Blocks.AMETHYST_BLOCK)))))),
+                forBiome(NTBiomes.EMBER_CAVERNS, sequence(
+                        when(floor, sequence(when(noise(Noises.PATCH, 0.6, 1.0), block(NTBlocks.EMBERSTONE.get())), when(noise(Noises.PATCH, 0.4, 0.6), block(Blocks.MAGMA_BLOCK)), when(noise(Noises.GRAVEL, 0.1, 1.0), block(Blocks.BLACKSTONE)), BASALT)),
+                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.65, 1.0), block(NTBlocks.EMBERSTONE.get())), when(noise(Noises.GRAVEL, 0.5, 1.0), block(Blocks.BLACKSTONE)), block(Blocks.SMOOTH_BASALT))))),
+                forBiome(NTBiomes.DUSTVAULT, sequence(
+                        when(floor, sequence(when(noise(Noises.PATCH, 0.5, 1.0), block(Blocks.CUT_SANDSTONE)), when(noise(Noises.GRAVEL, 0.4, 1.0), RED_SAND), SAND)),
+                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.4, 1.0), ORANGE_TERRACOTTA), SANDSTONE)))),
+                forBiome(NTBiomes.OSSUARY, sequence(
+                        when(floor, sequence(when(noise(Noises.PATCH, 0.6, 1.0), block(Blocks.BONE_BLOCK)), when(noise(Noises.PATCH, 0.3, 0.6), block(NTBlocks.FOSSIL_STONE.get())), when(noise(Noises.GRAVEL, 0.3, 1.0), GRAVEL), COARSE_DIRT)),
+                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.3, 1.0), block(NTBlocks.FOSSIL_STONE.get())), when(noise(Noises.GRAVEL, 0.4, 1.0), COARSE_DIRT))))),
+                forBiome(NTBiomes.FLOODED_GROTTO, sequence(
+                        when(floor, sequence(when(noise(Noises.SWAMP, 0.2, 1.0), CLAY), when(noise(Noises.PATCH, 0.3, 1.0), GRAVEL), MOSS_BLOCK)),
+                        when(ceiling, when(noise(Noises.PATCH, 0.3, 1.0), MOSS_BLOCK)))),
+                forBiome(NTBiomes.GLACIAL_CAVERN, sequence(
+                        when(floor, sequence(when(noise(Noises.PATCH, 0.35, 1.0), PACKED_ICE), when(noise(Noises.GRAVEL, 0.5, 1.0), block(Blocks.BLUE_ICE)), SNOW_BLOCK)),
+                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.2, 1.0), PACKED_ICE), when(noise(Noises.GRAVEL, 0.55, 1.0), block(Blocks.BLUE_ICE)))))),
+                forBiome(NTBiomes.SLATE_GALLERIES, sequence(
+                        when(floor, sequence(when(noise(Noises.GRAVEL, 0.3, 1.0), rock(NTBlocks.GNEISS)), rock(NTBlocks.SLATE))),
+                        when(ceiling, sequence(when(noise(Noises.GRAVEL, 0.3, 1.0), rock(NTBlocks.GNEISS)), rock(NTBlocks.SLATE))))),
+                forBiome(NTBiomes.ROOTMIRE, sequence(
+                        when(floor, sequence(when(noise(Noises.SWAMP, 0.1, 1.0), MUD), when(noise(Noises.PATCH, 0.3, 1.0), ROOTED_DIRT), when(noise(Noises.GRAVEL, 0.4, 1.0), PODZOL), MUD)),
+                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.2, 1.0), ROOTED_DIRT), MUD)))),
+                forBiome(NTBiomes.HONEYCOMB_HOLLOW, sequence(
+                        when(floor, sequence(when(noise(Noises.PATCH, 0.5, 1.0), block(Blocks.HONEYCOMB_BLOCK)), when(noise(Noises.GRAVEL, 0.3, 1.0), MOSS_BLOCK), GRASS)),
+                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.1, 1.0), block(Blocks.HONEYCOMB_BLOCK)), MOSS_BLOCK)))),
+                forBiome(NTBiomes.SALT_CAVERN, sequence(
+                        when(floor, sequence(when(noise(Noises.PATCH, 0.45, 1.0), block(NTBlocks.ROCK_SALT.get())), when(noise(Noises.GRAVEL, 0.35, 1.0), WHITE_SAND), when(noise(Noises.GRAVEL, 0.0, 0.35), block(Blocks.CALCITE)), block(Blocks.DIORITE))),
+                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.2, 1.0), block(NTBlocks.ROCK_SALT.get())), block(Blocks.CALCITE))))));
     }
 }

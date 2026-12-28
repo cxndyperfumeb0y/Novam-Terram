@@ -53,6 +53,7 @@ public class NTBiomeFactory {
         context.register(NTBiomes.SAFFRON_GROVE,    createSaffronGrove(features, carvers));
         context.register(NTBiomes.AMBER_SANDS,      createAmberSands(features, carvers));
         context.register(NTBiomes.FUNGAL_REACH,     createFungalReach(features, carvers));
+        net.candyperfumeboy.novamterram.worldgen.biome.features.CaveBiomes.registerBiomes(context, features, carvers);
         context.register(NTBiomes.CALDERA_GROTTO,   createCalderaGrotto(features, carvers));
         context.register(NTBiomes.BLUEBELL_WOODS,        createBluebellWoods(features, carvers));
 

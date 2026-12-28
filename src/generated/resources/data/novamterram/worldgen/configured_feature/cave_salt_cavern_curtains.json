@@ -1,0 +1,28 @@
+{
+  "type": "novamterram:cave_formation",
+  "config": {
+    "blocks": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "novamterram:rock_salt"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:calcite"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "hanging": true,
+    "max_length": 9,
+    "max_radius": 1,
+    "min_length": 5,
+    "min_radius": 1,
+    "shape": "curtain"
+  }
+}

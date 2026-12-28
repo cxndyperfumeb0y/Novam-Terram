@@ -565,3 +565,16 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 - Thaw Meadows trees thinned (rarity filters instead of countExtra).
 - Owl: kind picked in onAddedToLevel (before the first sync) so no wrong-coat flash.
 - Cap dyes (orange/purple/white/cyan) and enderman-holdable tag for the four small caps; compost and mushroom tag were already in 140.
+
+## Update 143: ten cave biomes (`worldgen/biome/features/CaveBiomes.java`)
+- Biomes (keys in NTBiomes): crystal_hollows, ember_caverns, dustvault, ossuary, flooded_grotto, glacial_cavern, slate_galleries, rootmire, honeycomb_hollow, salt_cavern. One config switch `biomes.enable_cave_biomes`.
+- Data-driven: the `FEATS` list (static block) builds configured features, placed features (own keys `cave_<biome>_<name>[_placed]`, never shared between biomes) and each biome's decoration (`featuresOf`). Add a feature = one `own(...)`/`vanilla(...)` line.
+- Climate boxes in `addPoints` never overlap each other, keep humidity < 0.7 (vanilla lush) and continentalness < 0.8 (vanilla dripstone) and start above -0.98 (Fungal Reach ends at -0.99). Shallow layer depth 0.2-0.55 split by temperature/humidity; deep layer 0.55-0.9 split by temperature/continentalness.
+- Surface rules: `NTSurfaceRules.caveBiomes()` (floor/ceiling blocks; never put falling blocks on a ceiling).
+- Placement order: BiomeFilter before EnvironmentScan so attempts outside the biome stop early.
+- All are in IS_OVERWORLD etc. via the NTBiomes.ALL loop in NTBiomeTagsProvider; also `c:is_cave` and some climate tags.
+
+## Update 144: rock formations and richer cave biomes
+- New feature `worldgen/biome/features/CaveFormation` + `CaveFormationConfiguration` (registered as `NTFeatures.CAVE_FORMATION`): shapes SPIKE, LEAN, COLUMN (floor to ceiling, flared ends), CLUSTER, CURTAIN (wavy hanging wall) and HOODOO (stem + wide cap); `hanging` picks ceiling or floor. Origin = free block next to the floor/ceiling (use `floorAir`/`ceilingAir`); it checks it is anchored on a sturdy face and drops itself if more than a quarter is blocked.
+- New blocks `rock_salt`, `emberstone` (light 7), `fossil_stone` (textures hand-drawn, full datagen wiring, pickaxe + needs-stone-tool); used in surface rules and formations.
+- `CaveBiomes` feature list is now built lazily in `build()` (needs NTBlocks); every biome has its own formations. A `GENERAL` set (plain stone spires, hangers, pillars, hoodoos) is added to every overworld biome by `CaveBiomes.modifiers` (biome modifier `cave_formations_everywhere`).

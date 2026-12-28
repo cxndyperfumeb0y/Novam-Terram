@@ -1,0 +1,28 @@
+{
+  "type": "novamterram:cave_formation",
+  "config": {
+    "blocks": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "novamterram:gneiss"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "novamterram:slate"
+          },
+          "weight": 3
+        }
+      ]
+    },
+    "hanging": false,
+    "max_length": 10,
+    "max_radius": 3,
+    "min_length": 6,
+    "min_radius": 2,
+    "shape": "hoodoo"
+  }
+}

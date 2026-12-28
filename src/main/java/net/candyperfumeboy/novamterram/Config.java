@@ -102,6 +102,8 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_MUSHROOM_OVERHAUL = toggle("biomes.enable_mushroom_overhaul", "Should mushroom islands be a little larger and more common, with the mod's own mushrooms, plants and dappled mooshrooms?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_FUNGAL_REACH = toggle("biomes.enable_fungal_reach", "Should the Fungal Reach, the glowing mushroom cave under the mushroom islands, generate?", true);
 
+    public static final ModConfigSpec.BooleanValue ENABLE_CAVE_BIOMES = toggle("biomes.enable_cave_biomes", "Should the ten new cave biomes (Crystal Hollows, Ember Caverns, Dustvault, Ossuary, Flooded Grotto, Glacial Cavern, Slate Galleries, Rootmire, Honeycomb Hollow and Salt Cavern) generate underground?", true);
+
     public static final ModConfigSpec.BooleanValue ENABLE_AMBER_SANDS = toggle("biomes.enable_amber_sands", "Should the rare, crystalline Amber Sands generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_CALDERA_GROTTO = toggle("biomes.enable_caldera_grotto", "Should the Caldera Grotto generate?", true);

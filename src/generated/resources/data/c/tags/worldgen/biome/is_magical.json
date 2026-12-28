@@ -7,6 +7,10 @@
     {
       "id": "novamterram:fungal_reach",
       "required": false
+    },
+    {
+      "id": "novamterram:crystal_hollows",
+      "required": false
     }
   ]
 }
