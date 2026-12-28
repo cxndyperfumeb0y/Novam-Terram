@@ -131,6 +131,10 @@ public class NTBlocks {
     // No block item: the banana item is what you get from it
     public static final DeferredBlock<Block> BANANA_HANGING = BLOCKS.register("banana_hanging",
             () -> new net.candyperfumeboy.novamterram.block.custom.BananaHangingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA).noCollission().instabreak().randomTicks()));
+    /** A woven twig nest for owls to roost on (update 128). */
+    public static final DeferredBlock<Block> OWL_NEST = registerBlock("owl_nest",
+            () -> new net.candyperfumeboy.novamterram.block.custom.OwlNestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
+                    .mapColor(MapColor.WOOD).strength(0.4F).sound(SoundType.GRASS).noOcclusion()));
     public static final DeferredBlock<Block> GOLDENROD = NTFlora.cross("goldenrod", MobEffects.MOVEMENT_SPEED, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> AUTUMN_CROCUS = NTFlora.cross("autumn_crocus", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     /** A wild edible mushroom. It has its own item (below) so the item can be food. */
@@ -156,6 +160,9 @@ public class NTBlocks {
     public static final DeferredBlock<Block> SILVER_SAGE = NTFlora.cross("silver_sage", MobEffects.ABSORPTION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> PURPLE_CONEFLOWER = NTFlora.cross("purple_coneflower", MobEffects.DAMAGE_RESISTANCE, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> WILD_COLUMBINE = NTFlora.cross("wild_columbine", MobEffects.JUMP, Blocks.DANDELION, 0.65F);
+    /** The witch's flowers of the Swamp (update 124): purple bittersweet with red berries, and the tall dark belladonna. */
+    public static final DeferredBlock<Block> NIGHTSHADE = NTFlora.cross("nightshade", MobEffects.POISON, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> BELLADONNA = NTFlora.tall("belladonna", 0.65F);
     public static final DeferredBlock<Block> BLEEDING_HEART = NTFlora.cross("bleeding_heart", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> IRIS = NTFlora.tall("iris", 0.65F);
     public static final DeferredBlock<Block> GORSE = NTFlora.cross("gorse", MobEffects.SATURATION, Blocks.FERN, 0.5F);
@@ -212,7 +219,7 @@ public class NTBlocks {
     public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> DEATHCAP_ITEM = NTItems.ITEMS.register("deathcap",
             () -> new BlockItem(DEATHCAP.get(), new Item.Properties().food(
                     new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.2f)
-                            .effect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.POISON, 300, 1), 1.0F).build())));
+                            .effect(() -> new net.minecraft.world.effect.MobEffectInstance(MobEffects.POISON, 300, 1), 1.0F).build())));
     /** Caps of the giant versions (the stems are the ordinary mushroom stem). */
     public static final DeferredBlock<Block> INKCAP_BLOCK = registerBlock("inkcap_block",
             () -> new net.minecraft.world.level.block.HugeMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM_BLOCK).mapColor(MapColor.COLOR_LIGHT_GRAY)));

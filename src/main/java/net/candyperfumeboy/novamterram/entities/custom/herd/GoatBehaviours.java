@@ -121,7 +121,7 @@ public class GoatBehaviours {
             for (int i = 0; i < 10; i++) {
                 BlockPos p = here.offset(goat.getRandom().nextInt(25) - 12, goat.getRandom().nextInt(5) - 2, goat.getRandom().nextInt(25) - 12);
                 if (level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir() && !level.canSeeSky(p)
-                        && level.getBlockState(p.below()).isSolid() && goat.getNavigation().createPath(p, 1) != null) {
+                        && level.getBlockState(p.below()).blocksMotion() && goat.getNavigation().createPath(p, 1) != null) {
                     walkTo(goat, Vec3.atBottomCenterOf(p), 1.1F);
                     return;
                 }
@@ -147,7 +147,7 @@ public class GoatBehaviours {
             int z = goat.getBlockZ() + goat.getRandom().nextInt(radius * 2 + 1) - radius;
             int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             BlockPos p = new BlockPos(x, y, z);
-            if (y > goat.getBlockY() + 1 && level.getBlockState(p.below()).isSolid() && level.getBlockState(p).isAir()
+            if (y > goat.getBlockY() + 1 && level.getBlockState(p.below()).blocksMotion() && level.getBlockState(p).isAir()
                     && (best == null || y > best.getY()) && goat.getNavigation().createPath(p, 1) != null) {
                 best = p;
             }

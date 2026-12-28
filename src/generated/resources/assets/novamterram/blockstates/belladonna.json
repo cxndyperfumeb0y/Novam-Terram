@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "novamterram:block/belladonna_bottom"
+    },
+    "half=upper": {
+      "model": "novamterram:block/belladonna_top"
+    }
+  }
+}

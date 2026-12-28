@@ -60,10 +60,11 @@ public class BlueSpruceVillageProcessor extends StructureProcessor {
 
     @Nullable
     @Override
-    public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos pos, BlockPos pivot,
+    public StructureTemplate.StructureBlockInfo process(LevelReader level, BlockPos pos, BlockPos pivot,
                                                              StructureTemplate.StructureBlockInfo originalBlockInfo,
                                                              StructureTemplate.StructureBlockInfo nextBlockInfo,
-                                                             StructurePlaceSettings settings) {
+                                                             StructurePlaceSettings settings,
+                                                             @Nullable StructureTemplate template) {
         BlockState state = nextBlockInfo.state();
         BlockPos blockPos = nextBlockInfo.pos();
 

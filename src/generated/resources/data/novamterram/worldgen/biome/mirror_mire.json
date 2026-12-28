@@ -85,12 +85,10 @@
     [
       "minecraft:glow_lichen",
       "novamterram:mirror_waterlily",
-      "novamterram:mirror_dead_bush",
       "novamterram:blue_grove_grass_placed",
       "novamterram:blue_grove_flower_patch_placed",
       "novamterram:mirror_ice_placed",
-      "novamterram:frosted_reeds_placed",
-      "novamterram:mirror_mire_trees"
+      "novamterram:frosted_reeds_placed"
     ],
     [
       "minecraft:freeze_top_layer"

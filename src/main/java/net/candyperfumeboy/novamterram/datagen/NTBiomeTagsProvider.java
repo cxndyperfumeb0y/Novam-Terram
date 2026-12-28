@@ -646,22 +646,21 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // ---- Karst Jungle, Fjord Coast, Meltwater Basin, Joshua Tree Mesa, Cranberry Bog ----
         var karst = NTBiomes.KARST_JUNGLE.location();
         var fjord = NTBiomes.FJORD_COAST.location();
-        var melt = NTBiomes.MELTWATER_BASIN.location();
         var joshua = NTBiomes.JOSHUA_TREE_MESA.location();
         var bog = NTBiomes.CRANBERRY_BOG.location();
-        this.tag(BiomeTags.IS_OVERWORLD).addOptional(karst).addOptional(fjord).addOptional(melt).addOptional(joshua).addOptional(bog);
+        this.tag(BiomeTags.IS_OVERWORLD).addOptional(karst).addOptional(fjord).addOptional(joshua).addOptional(bog);
         this.tag(BiomeTags.IS_JUNGLE).addOptional(karst);
         this.tag(BiomeTags.IS_BADLANDS).addOptional(joshua);          // it now grows on the mesa climate, so it counts as badlands
         this.tag(BiomeTags.HAS_MINESHAFT_MESA).addOptional(joshua);
         this.tag(BiomeTags.IS_TAIGA).addOptional(fjord);
         this.tag(Tags.Biomes.IS_HOT_OVERWORLD).addOptional(karst).addOptional(joshua);
-        this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(fjord).addOptional(melt);
+        this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(fjord);
         this.tag(Tags.Biomes.IS_TEMPERATE_OVERWORLD).addOptional(bog);
         this.tag(Tags.Biomes.IS_WET_OVERWORLD).addOptional(karst).addOptional(bog);
         this.tag(Tags.Biomes.IS_DRY_OVERWORLD).addOptional(joshua);
         this.tag(Tags.Biomes.IS_SANDY).addOptional(joshua);
         this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD).addOptional(karst);
-        this.tag(Tags.Biomes.IS_SPARSE_VEGETATION_OVERWORLD).addOptional(joshua).addOptional(melt);
+        this.tag(Tags.Biomes.IS_SPARSE_VEGETATION_OVERWORLD).addOptional(joshua);
         this.tag(Tags.Biomes.IS_CONIFEROUS_TREE).addOptional(fjord);
         this.tag(Tags.Biomes.IS_SWAMP).addOptional(bog);
         this.tag(BiomeTags.HAS_RUINED_PORTAL_SWAMP).addOptional(bog);
@@ -681,8 +680,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // the woods and shores that had no rock home yet (the fjord, meltwater basin and bog are covered above)
         this.tag(NTBiomeTags.HAS_LIMESTONE).addOptional(NTBiomes.BLUEBELL_WOODS.location());
         this.tag(NTBiomeTags.HAS_SLATE).addOptional(NTBiomes.MIRROR_MIRE.location());
-        this.tag(NTBiomeTags.HAS_GNEISS).addOptional(fjord).addOptional(melt);
-        this.tag(NTBiomeTags.HAS_SLATE).addOptional(fjord).addOptional(melt).addOptional(bog);
+        this.tag(NTBiomeTags.HAS_GNEISS).addOptional(fjord);
+        this.tag(NTBiomeTags.HAS_SLATE).addOptional(fjord).addOptional(bog);
 
         // ---- climate and tree-type tags that were missing, so other mods and vanilla logic can classify every biome ----
         this.tag(Tags.Biomes.IS_TEMPERATE_OVERWORLD).addOptional(NTBiomes.PRAIRIE_SCRUB.location()).addOptional(NTBiomes.MATORRAL_HILLS.location());

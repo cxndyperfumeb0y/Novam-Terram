@@ -23,10 +23,6 @@
     {
       "id": "novamterram:fjord_coast",
       "required": false
-    },
-    {
-      "id": "novamterram:meltwater_basin",
-      "required": false
     }
   ]
 }

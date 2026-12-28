@@ -18,6 +18,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.concurrent.CompletableFuture;
 
 public class NTItemTagProvider extends ItemTagsProvider {
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> WITCH_HERBS = ItemTags.create(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("novamterram", "witch_herbs"));
+
     public NTItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
                              CompletableFuture<TagLookup<Block>> blockTags, @Nullable ExistingFileHelper existingFileHelper) {
         super(output, lookupProvider, blockTags, NovamTerram.MOD_ID, existingFileHelper);
@@ -199,6 +202,9 @@ public class NTItemTagProvider extends ItemTagsProvider {
         // every mushroom, ours and vanilla's, so the soups and stews take any of them
         this.tag(Tags.Items.MUSHROOMS).add(NTBlocks.PORCINI.get().asItem(), NTBlocks.CHANTERELLE_ITEM.get(), NTBlocks.GLOWCAP.get().asItem(),
                 NTBlocks.INKCAP.get().asItem());   // the deathcap is left out on purpose: it must not make safe mushroom stew
+        // the witch's herbs of the swamps (update 128): every plant a brewer or a swamp cleric cares for
+        this.tag(WITCH_HERBS).add(NTBlocks.NIGHTSHADE.get().asItem(), NTBlocks.BELLADONNA.get().asItem(), NTBlocks.DEATHCAP.get().asItem(),
+                NTBlocks.INKCAP.get().asItem(), NTBlocks.GLOWCAP.get().asItem());
         this.tag(ItemTags.SAND).add(NTBlocks.AMBER_SAND.get().asItem());
         this.tag(ItemTags.SAND).add(NTBlocks.WHITE_SAND.get().asItem());
         this.tag(ItemTags.SAND).add(NTBlocks.OLIVINE_SAND.get().asItem());

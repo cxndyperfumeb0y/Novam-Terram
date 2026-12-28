@@ -44,7 +44,7 @@ public class NTBoatRenderer extends BoatRenderer {
 
         this.boatModel.setupAnim(entity, partialTicks, 0.0F, -0.1F, 0.0F, 0.0F);
 
-        VertexConsumer vertexconsumer = buffer.getBuffer(this.boatModel.renderType(this.getTextureLocation(entity)));
+        VertexConsumer vertexconsumer = buffer.getBuffer(this.boatModel.renderType(this.boatTexture(entity)));
         this.boatModel.renderToBuffer(poseStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
 
         if (!entity.isUnderWater()) {
@@ -55,8 +55,7 @@ public class NTBoatRenderer extends BoatRenderer {
         poseStack.popPose();
     }
 
-    @Override
-    public ResourceLocation getTextureLocation(Boat entity) {
+    private ResourceLocation boatTexture(Boat entity) {
         // We check if the entity is one of our custom ones and ask it for its specific texture
         if (entity instanceof NTBoatEntity ntBoat) {
             return ntBoat.getBoatTexture();

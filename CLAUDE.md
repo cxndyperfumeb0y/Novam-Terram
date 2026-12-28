@@ -472,3 +472,36 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 - Lang: `tag.item.c.*` for crops/banana, nuts, foods/{jam,berry,fruit,pie,bread,soup,candy} and `tag.item.novamterram.village_banner_patterns` (EMI replaces the slash of a tag path with a dot).
 - All vanilla textures (1.21.1) are mirrored for reference with `git clone --depth 1 --branch 1.21.1 --filter=blob:none --sparse https://github.com/InventivetalentDev/minecraft-assets.git` + `git sparse-checkout set assets/minecraft/textures` (3070 PNGs). Vanilla leaf textures are ~30-45% see-through (77-112 of 256 pixels) with 4-6 colours; ours must be too (never solid). Our leaves are baked-colour (only baobab/myrtle are tinted), so bake colours to the biome foliage: Swamp foliage is olive (0x6A7039), Cypress Bayou foliage 0x4F6A2C.
 - Update 123b: `alder_leaves` (olive ramp for the Swamp) and `cypress_leaves` (yellow-olive for the Bayou) regenerated with vanilla-like holes (about 36% transparent).
+
+## Update 124
+- Owl: new model (8x6x6 head, broad ear tufts on both kinds, folded wings, fanned tail, feet) and four redrawn textures (`/tmp/w/owl3.py`); `isFlying()` now needs >6 ticks airborne (no fly pose on egg spawn); own sounds (`NTSounds`, `sounds.json`, synthesised ogg in `sounds/entity/owl`), subtitles in `NTLanguageProvider.addText`.
+- Vanilla Swamp: `SwampLook` biome modifier (`NTBiomeModifierTypes`) sets water/fog/foliage/grass colours; nightshade + belladonna (`NTFlora`), witch garden, glowcaps, rare wisteria (1 in 70), alder snag replaces the larch `SWAMP_SNAG` (removed from `GloomRevamp` ADD_SWAMP). No red spruce source found in the Swamp.
+- Mangrove swamp: vanilla `trees_mangrove` removed (RemoveFeaturesBiomeModifier), sparse mangroves, `MangroveShoal` mud banks, clay beds, mud banks, reeds, lilies, glowcaps, nightshade, inkcaps, Spanish moss, owl spawns, own colours.
+
+## Update 125
+- Vanilla Swamp foliage/grass now a mix of old and new (`0x638036` / `0x6A8639`). Swamp, Cypress Fen (bayou) and Mirror Mire get `LAKE` pools (`SwampOverhaul.SWAMP_POOL`, rarity 2/3/3), Karst Jungle moss-edged pools.
+- Mangrove: shoals stay submerged (top = water surface − 1, crown flush), vanilla-like density (3 mangroves + 17 tall, vs vanilla 25), grass, tall grass, ferns, flowers added. Hand-built new tree shapes NOT done yet.
+- Meltwater Basin removed everywhere (config toggle, placement, biome, surface rules, tags, mobs). `cleanup_update125.ps1` deletes the stale generated biome json.
+- Mirror Mire: pools, inkcaps, glowcaps; Karst Jungle: pools (first steps only).
+
+## Update 126
+- Mirror Mire (still only inside the Blue Grove): cypress/ghost-cypress trees and dead bush removed from the biome factory; now silver aspens, drowned aspen snags, frost spruce, frost-flower beds (frostbell, glacier lily), blue mushrooms, glowcaps, inkcaps, snow hummocks and pools (`SwampOverhaul` mire keys).
+- Karst Jungle: tree density cut (~5.8 -> ~2.8 per chunk) and five own shapes in `KarstTree` (tower, terrace, leaner, new UMBRELLA and CLOUD) using existing woods (jungle, teak, mahogany).
+
+## Update 127
+- Mangrove swamp: own tree shapes in `tree/MangroveTree` (STILT on prop roots, LEANER, THICKET), vanilla mangrove wood, hanging propagules; counts 5/4/3 plus 2 vanilla + 6 tall vanilla (20 total). Extra frog spawns.
+
+## Update 128
+- Owl nests: `OwlNestBlock` (half-height twig nest, slab model), crafted from 5 sticks + feather, generated atop tree crowns in Swamp/Mangrove/Cypress Fen (TOP_LAYER_MODIFICATION, `SwampOverhaul` *_NESTS). Owls prefer to roost on a nest (`PerchGoal.findPerch`) and shed feathers 3x as often there.
+- Brewing (`NTPotionMixes`, `RegisterBrewingRecipesEvent`): nightshade->poison, belladonna->weakness, deathcap->harming, glowcap->night vision, feather->slow falling (all from awkward).
+- Item tag `novamterram:witch_herbs`; trades: swamp-biome clerics buy nightshade/belladonna, sell glowcap/deathcap; fletchers sell nests, leatherworkers buy feathers; wandering trader sells herbs and (rare) nests.
+
+## Update 129
+- Fix: owl nest recipe used a save name equal to the default (datagen crash) -> `.save(recipeOutput)`. `SwampOverhaul` nest registration moved into a typed helper (`registerNest`) so there is no unchecked cast.
+
+## Update 132
+- `LakeFeature` is deprecated in 1.21.1 (found with lint_deprecation.gradle): swamp/fen/mire/karst pools now use own `SurfacePool` feature (config = rim block; digs flat dirt/sand only). Other deprecation notes in the build (isSolid, hasChunkAt, getSeaLevel, ...) are in older files, not SwampOverhaul.
+
+## Update 133
+- Every deprecation warning of the build removed (verified against NeoForge 1.21.1 sources on GitHub): isSolid -> blocksMotion; hasChunkAt -> Level.isLoaded; getSeaLevel -> chunk generator (`NTEntityEvents.seaLevel`); getFluidHeight -> getFluidTypeHeight(WATER_TYPE); canBreatheUnderwater -> !canDrownInFluidType(WATER_TYPE); growCrop -> applyBonemeal(..., null); builtInRegistryHolder -> BLOCK::wrapAsHolder; FoodProperties effect supplier; getCloneItemStack(state, hit, level, pos, player); StructureProcessor.process(..., template); BoatRenderer no longer overrides getTextureLocation; Kettle mirror without BlockState.rotate; PetrifiedCactus liquid() -> fluid state.
+- Owl kind chosen on its first tick (no deprecated finalizeSpawn override). Villager types now a NeoForge data map (`NovamTerram.villagerTypes()` -> `NTDataMapProvider`), BY_BIOME no longer touched.

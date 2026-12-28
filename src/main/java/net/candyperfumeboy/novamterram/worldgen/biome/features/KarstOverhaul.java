@@ -84,6 +84,12 @@ public final class KarstOverhaul {
                 HandTreeConfiguration.of(NTBlocks.TEAK.log.get(), NTBlocks.TEAK.leaves.get(), 24, 5.0F, 0F));
         configure(context, "column_giant", NTFeatures.DIPT_COLUMN.get(),
                 HandTreeConfiguration.of(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get(), 30, 6.5F, 0F));
+        // the karst's own shapes (update 126): slim towers, pagoda terraces, leaners, flat umbrellas and cloud-pruned trees, in existing woods
+        configure(context, "tower", NTFeatures.KARST_TOWER_TREE.get(), HandTreeConfiguration.of(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 16, 3.5F, 0F));
+        configure(context, "terrace", NTFeatures.KARST_TERRACE_TREE.get(), HandTreeConfiguration.of(NTBlocks.TEAK.log.get(), NTBlocks.TEAK.leaves.get(), 14, 4.5F, 0F));
+        configure(context, "leaner", NTFeatures.KARST_LEANER_TREE.get(), HandTreeConfiguration.of(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 11, 3.5F, 0F));
+        configure(context, "umbrella", NTFeatures.KARST_UMBRELLA_TREE.get(), HandTreeConfiguration.of(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get(), 13, 5.0F, 0F));
+        configure(context, "cloud", NTFeatures.KARST_CLOUD_TREE.get(), HandTreeConfiguration.of(NTBlocks.TEAK.log.get(), Blocks.JUNGLE_LEAVES, 12, 3.8F, 0F));
         configure(context, "strangler", NTFeatures.DIPT_STRANGLER.get(),
                 HandTreeConfiguration.of(Blocks.MANGROVE_LOG, Blocks.MANGROVE_LEAVES, 14, 5.5F, 0F));
         configure(context, "understory", NTFeatures.RF_UNDERSTORY.get(), HandTreeConfiguration.of(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 7, 2.6F, 0F));
@@ -108,12 +114,15 @@ public final class KarstOverhaul {
     public static void placed(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
         NTPlacedFeatures.gate("trees");
-        NTPlacedFeatures.register(context, pKey("column_jungle"), configured.getOrThrow(cKey("column_jungle")), NTPlacedFeatures.onDryGround(CountPlacement.of(2)));
-        NTPlacedFeatures.register(context, pKey("column_teak"), configured.getOrThrow(cKey("column_teak")), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(2)));
-        NTPlacedFeatures.register(context, pKey("column_giant"), configured.getOrThrow(cKey("column_giant")), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(9)));
-        NTPlacedFeatures.register(context, pKey("strangler"), configured.getOrThrow(cKey("strangler")), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(6)));
-        NTPlacedFeatures.register(context, pKey("understory"), configured.getOrThrow(cKey("understory")), NTPlacedFeatures.onDryGround(CountPlacement.of(2)));
-        NTPlacedFeatures.register(context, pKey("palm"), configured.getOrThrow(cKey("palm")), NTPlacedFeatures.onDryGround(CountPlacement.of(1)));
+        NTPlacedFeatures.register(context, pKey("column_jungle"), configured.getOrThrow(cKey("column_jungle")), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(2)));
+        NTPlacedFeatures.register(context, pKey("column_teak"), configured.getOrThrow(cKey("column_teak")), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(5)));
+        NTPlacedFeatures.register(context, pKey("column_giant"), configured.getOrThrow(cKey("column_giant")), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(14)));
+        NTPlacedFeatures.register(context, pKey("strangler"), configured.getOrThrow(cKey("strangler")), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(9)));
+        NTPlacedFeatures.register(context, pKey("understory"), configured.getOrThrow(cKey("understory")), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(2)));
+        NTPlacedFeatures.register(context, pKey("palm"), configured.getOrThrow(cKey("palm")), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(3)));
+        for (String[] t : new String[][]{{"tower", "3"}, {"terrace", "6"}, {"leaner", "5"}, {"umbrella", "6"}, {"cloud", "5"}}) {
+            NTPlacedFeatures.register(context, pKey(t[0]), configured.getOrThrow(cKey(t[0])), NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(Integer.parseInt(t[1]))));
+        }
         NTPlacedFeatures.gate("plants");
         NTPlacedFeatures.register(context, pKey("ferns"), configured.getOrThrow(cKey("ferns")), NTPlacedFeatures.onGround(CountPlacement.of(2)));
         NTPlacedFeatures.register(context, pKey("blooms"), configured.getOrThrow(cKey("blooms")), NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(2)));
@@ -129,7 +138,7 @@ public final class KarstOverhaul {
         for (String name : new String[]{"moss", "ferns", "blooms"}) {
             add(context, f, name, karst, GenerationStep.Decoration.LOCAL_MODIFICATIONS);
         }
-        for (String name : new String[]{"column_jungle", "column_teak", "column_giant", "strangler", "understory", "palm"}) {
+        for (String name : new String[]{"column_jungle", "column_teak", "column_giant", "strangler", "understory", "palm", "tower", "terrace", "leaner", "umbrella", "cloud"}) {
             add(context, f, name, karst, GenerationStep.Decoration.VEGETAL_DECORATION);
         }
     }

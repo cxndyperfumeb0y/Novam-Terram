@@ -57,6 +57,9 @@
     "novamterram:baobab_sapling": {
       "chance": 0.3
     },
+    "novamterram:belladonna": {
+      "chance": 0.65
+    },
     "novamterram:berry_jam": {
       "chance": 0.65
     },
@@ -236,6 +239,9 @@
     },
     "novamterram:myrtle_leaf_carpet": {
       "chance": 0.3
+    },
+    "novamterram:nightshade": {
+      "chance": 0.65
     },
     "novamterram:oleander": {
       "chance": 0.65

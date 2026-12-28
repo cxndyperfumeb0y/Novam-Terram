@@ -42,37 +42,42 @@ public class OwlModel extends HierarchicalModel<OwlEntity> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot().addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
 
+        // Body 6x7x5, an oversized 8x6x6 head with a short hooked beak, broad horn-like ear tufts, folded wings and a fanned tail
         PartDefinition body = root.addOrReplaceChild("body",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-3.0F, -8.0F, -2.5F, 6.0F, 8.0F, 5.0F),
-                PartPose.offset(0.0F, -3.0F, 0.0F));
+                CubeListBuilder.create().texOffs(0, 0).addBox(-3.0F, -7.0F, -2.5F, 6.0F, 7.0F, 5.0F),
+                PartPose.offset(0.0F, -2.0F, 0.0F));
 
         PartDefinition head = body.addOrReplaceChild("head",
-                CubeListBuilder.create().texOffs(22, 0).addBox(-3.0F, -5.0F, -2.5F, 6.0F, 5.0F, 5.0F)
-                        .texOffs(44, 0).addBox(-0.5F, -2.5F, -3.5F, 1.0F, 2.0F, 1.0F),
-                PartPose.offset(0.0F, -8.0F, 0.0F));
+                CubeListBuilder.create().texOffs(22, 0).addBox(-4.0F, -6.0F, -3.0F, 8.0F, 6.0F, 6.0F)
+                        .texOffs(0, 13).addBox(-1.0F, -3.0F, -4.0F, 2.0F, 2.0F, 1.0F),
+                PartPose.offset(0.0F, -6.5F, -0.2F));
         head.addOrReplaceChild("tuft_left",
-                CubeListBuilder.create().texOffs(48, 0).addBox(-1.0F, -2.0F, -0.5F, 1.0F, 2.0F, 1.0F),
-                PartPose.offsetAndRotation(-2.0F, -5.0F, -1.0F, 0.0F, 0.0F, -0.2F));
+                CubeListBuilder.create().texOffs(8, 13).addBox(-2.0F, -3.0F, -0.5F, 2.0F, 3.0F, 1.0F),
+                PartPose.offsetAndRotation(-2.5F, -5.6F, -1.2F, 0.0F, 0.0F, -0.55F));
         head.addOrReplaceChild("tuft_right",
-                CubeListBuilder.create().texOffs(52, 0).addBox(0.0F, -2.0F, -0.5F, 1.0F, 2.0F, 1.0F),
-                PartPose.offsetAndRotation(2.0F, -5.0F, -1.0F, 0.0F, 0.0F, 0.2F));
+                CubeListBuilder.create().texOffs(16, 13).addBox(0.0F, -3.0F, -0.5F, 2.0F, 3.0F, 1.0F),
+                PartPose.offsetAndRotation(2.5F, -5.6F, -1.2F, 0.0F, 0.0F, 0.55F));
 
         body.addOrReplaceChild("wing_left",
-                CubeListBuilder.create().texOffs(0, 14).addBox(-1.0F, 0.0F, -2.0F, 1.0F, 7.0F, 4.0F),
-                PartPose.offset(-3.0F, -7.5F, 0.5F));
+                CubeListBuilder.create().texOffs(0, 18).addBox(-1.0F, 0.0F, -2.0F, 1.0F, 6.0F, 4.0F),
+                PartPose.offset(-3.0F, -6.5F, 0.5F));
         body.addOrReplaceChild("wing_right",
-                CubeListBuilder.create().texOffs(10, 14).addBox(0.0F, 0.0F, -2.0F, 1.0F, 7.0F, 4.0F),
-                PartPose.offset(3.0F, -7.5F, 0.5F));
+                CubeListBuilder.create().texOffs(10, 18).addBox(0.0F, 0.0F, -2.0F, 1.0F, 6.0F, 4.0F),
+                PartPose.offset(3.0F, -6.5F, 0.5F));
         body.addOrReplaceChild("tail",
-                CubeListBuilder.create().texOffs(20, 14).addBox(-2.0F, 0.0F, 0.0F, 4.0F, 5.0F, 1.0F),
-                PartPose.offsetAndRotation(0.0F, -2.5F, 2.5F, 0.45F, 0.0F, 0.0F));
+                CubeListBuilder.create().texOffs(20, 18).addBox(-2.0F, 0.0F, 0.0F, 4.0F, 4.0F, 1.0F),
+                PartPose.offsetAndRotation(0.0F, -2.0F, 2.5F, 0.5F, 0.0F, 0.0F));
 
-        root.addOrReplaceChild("leg_left",
-                CubeListBuilder.create().texOffs(30, 14).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F),
-                PartPose.offset(-1.5F, -3.0F, 0.0F));
-        root.addOrReplaceChild("leg_right",
-                CubeListBuilder.create().texOffs(34, 14).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F),
-                PartPose.offset(1.5F, -3.0F, 0.0F));
+        PartDefinition legL = root.addOrReplaceChild("leg_left",
+                CubeListBuilder.create().texOffs(30, 18).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 2.0F, 1.0F),
+                PartPose.offset(-1.5F, -2.0F, 0.0F));
+        legL.addOrReplaceChild("foot", CubeListBuilder.create().texOffs(38, 18).addBox(-1.5F, -1.0F, -1.5F, 3.0F, 1.0F, 2.0F),
+                PartPose.offset(0.0F, 2.0F, 0.0F));
+        PartDefinition legR = root.addOrReplaceChild("leg_right",
+                CubeListBuilder.create().texOffs(34, 18).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 2.0F, 1.0F),
+                PartPose.offset(1.5F, -2.0F, 0.0F));
+        legR.addOrReplaceChild("foot", CubeListBuilder.create().texOffs(48, 18).addBox(-1.5F, -1.0F, -1.5F, 3.0F, 1.0F, 2.0F),
+                PartPose.offset(0.0F, 2.0F, 0.0F));
         return LayerDefinition.create(mesh, 64, 32);
     }
 
@@ -84,7 +89,7 @@ public class OwlModel extends HierarchicalModel<OwlEntity> {
     @Override
     public void setupAnim(OwlEntity owl, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         this.root().getAllParts().forEach(ModelPart::resetPose);
-        tuftLeft.visible = tuftRight.visible = owl.getKind() == OwlEntity.SCREECH;
+        tuftLeft.visible = tuftRight.visible = true;
 
         // an owl turns its head a long way round
         this.head.yRot = Mth.clamp(netHeadYaw, -120.0F, 120.0F) * Mth.DEG_TO_RAD;
@@ -104,7 +109,7 @@ public class OwlModel extends HierarchicalModel<OwlEntity> {
         } else {
             // upright and still, with a slow breath; a small waddle when walking
             float breath = Mth.sin(time * 0.08F) * 0.02F;
-            this.body.xRot = 0.15F + breath;
+            this.body.xRot = 0.08F + breath;
             this.wingLeft.zRot = 0.05F;
             this.wingRight.zRot = -0.05F;
             this.legLeft.xRot = Mth.cos(limbSwing * 0.8F) * 0.8F * limbSwingAmount;

@@ -70,7 +70,7 @@ public class NTGeologyWorldgen {
         // Springs of water trickling out of the cave walls, in the same rock the caves are made of
         context.register(cKey(SPRING), new ConfiguredFeature<>(Feature.SPRING, new SpringConfiguration(
                 Fluids.WATER.defaultFluidState(), true, 4, 1, HolderSet.direct(
-                Block::builtInRegistryHolder,
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK::wrapAsHolder,
                 NTBlocks.LIMESTONE.rock.get(), NTBlocks.TRAVERTINE.rock.get(), NTBlocks.CHALK.rock.get(), Blocks.CALCITE))));
 
         context.register(cKey(BASALT_DIKE), new ConfiguredFeature<>(NTFeatures.DIKE.get(),

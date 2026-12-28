@@ -22,7 +22,7 @@ import java.util.List;
  * </ul>
  */
 public class KarstTree extends Feature<HandTreeConfiguration> {
-    public enum Style { TOWER, TERRACE, LEANER }
+    public enum Style { TOWER, TERRACE, LEANER, UMBRELLA, CLOUD }
 
     private final Style style;
 
@@ -54,6 +54,8 @@ public class KarstTree extends Feature<HandTreeConfiguration> {
         switch (this.style) {
             case TOWER -> top = tower(tree, origin, height, radius, log, random);
             case TERRACE -> top = terrace(tree, origin, height, radius, log, random);
+            case UMBRELLA -> top = umbrella(tree, origin, height, radius, log, random);
+            case CLOUD -> top = cloud(tree, origin, height, radius, log, random);
             default -> top = leaner(tree, origin, height, radius, log, random);
         }
         tree.finish();
@@ -129,6 +131,56 @@ public class KarstTree extends Feature<HandTreeConfiguration> {
         BlockPos bough = at.above(height / 2).relative(lean.getOpposite(), 2);
         tree.line(at.above(height / 2), bough, log);
         tree.blob(bough.above(), radius * 0.55, radius * 0.4, radius * 0.55, 0.85F);
+        return top;
+    }
+
+    /** A slim, slightly bowed trunk that spreads at the top into a flat, layered umbrella of leaf plates on radiating arms. */
+    private static BlockPos umbrella(TreeBuilder tree, BlockPos origin, int height, double radius, Block log, RandomSource random) {
+        Direction lean = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+        BlockPos at = origin;
+        for (int y = 0; y < height; y++) {
+            if (y > height / 2 && y % 4 == 0) {
+                at = at.relative(lean);
+            }
+            tree.log(at.above(y), log, Direction.Axis.Y);
+        }
+        BlockPos top = at.above(height);
+        tree.log(top, log, Direction.Axis.Y);
+        int arms = 4 + random.nextInt(3);
+        for (int i = 0; i < arms; i++) {
+            double angle = (Math.PI * 2 * i / arms) + random.nextDouble() * 0.4;
+            int reach = (int) Math.round(radius * 0.55 + random.nextInt(2));
+            BlockPos end = top.offset((int) Math.round(Math.cos(angle) * reach), 1 + random.nextInt(2), (int) Math.round(Math.sin(angle) * reach));
+            tree.line(top, end, log);
+            tree.disc(end, radius * 0.5, 0.0, 0.92F);
+            tree.disc(end.above(), radius * 0.3, 0.0, 0.85F);
+            tree.disc(end.below(), radius * 0.35, radius * 0.15, 0.5F);
+        }
+        tree.disc(top.above(), radius * 0.5, 0.0, 0.92F);
+        return top;
+    }
+
+    /** A cloud-pruned tree: a zigzagging trunk whose side boughs each end in a rounded, flat-bottomed cloud of leaves. */
+    private static BlockPos cloud(TreeBuilder tree, BlockPos origin, int height, double radius, Block log, RandomSource random) {
+        Direction a = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+        Direction b = a.getClockWise();
+        BlockPos at = origin;
+        for (int y = 0; y < height; y++) {
+            if (y > 1 && y % 3 == 0) {
+                at = at.relative((y / 3) % 2 == 0 ? a : b);
+            }
+            tree.log(at.above(y), log, Direction.Axis.Y);
+            if (y >= 4 && y < height - 2 && y % 4 == 0) {
+                Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+                BlockPos from = at.above(y);
+                BlockPos end = from.relative(side, 3).above();
+                tree.line(from, end, log);
+                tree.blob(end.above(), radius * 0.6, radius * 0.3, radius * 0.6, 0.92F);
+            }
+        }
+        BlockPos top = at.above(height);
+        tree.log(top, log, Direction.Axis.Y);
+        tree.blob(top.above(), radius, radius * 0.45, radius, 0.92F);
         return top;
     }
 }

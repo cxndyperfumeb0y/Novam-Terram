@@ -1,0 +1,27 @@
+{
+  "feature": "novamterram:karst_pool",
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "water"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 4
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    }
+  ]
+}

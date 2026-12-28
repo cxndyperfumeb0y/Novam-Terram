@@ -179,7 +179,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
 
         if (this.isInWater()) {
             // Bears swim: it keeps the rider's head above the surface, and heaves itself out over a bank when pushed at it
-            if (this.getFluidHeight(FluidTags.WATER) > this.getBbHeight() * 0.55D) {
+            if (this.getFluidTypeHeight(net.neoforged.neoforge.common.NeoForgeMod.WATER_TYPE.value()) > this.getBbHeight() * 0.55D) {
                 this.setDeltaMovement(motion.x, Math.min(motion.y + 0.05D, 0.12D), motion.z);
             }
             if (this.horizontalCollision && pushing) {

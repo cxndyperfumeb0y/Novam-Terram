@@ -1,0 +1,22 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:mangrove_swamp",
+  "features": [
+    "novamterram:mangrove_sparse_trees",
+    "novamterram:mangrove_sparse_tall",
+    "novamterram:mangrove_stilt_trees",
+    "novamterram:mangrove_leaner_trees",
+    "novamterram:mangrove_thicket_trees",
+    "novamterram:mangrove_inkcaps",
+    "novamterram:mangrove_spanish_moss",
+    "novamterram:mangrove_reeds",
+    "novamterram:mangrove_lilies",
+    "novamterram:mangrove_glowcaps",
+    "novamterram:mangrove_nightshade",
+    "novamterram:mangrove_grass",
+    "novamterram:mangrove_tall_grass",
+    "novamterram:mangrove_ferns",
+    "novamterram:mangrove_flowers"
+  ],
+  "step": "vegetal_decoration"
+}

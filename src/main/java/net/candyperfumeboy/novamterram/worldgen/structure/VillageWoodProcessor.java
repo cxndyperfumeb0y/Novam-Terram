@@ -179,10 +179,11 @@ public class VillageWoodProcessor extends StructureProcessor {
 
     @Nullable
     @Override
-    public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos pos, BlockPos pivot,
+    public StructureTemplate.StructureBlockInfo process(LevelReader level, BlockPos pos, BlockPos pivot,
                                                              StructureTemplate.StructureBlockInfo originalBlockInfo,
                                                              StructureTemplate.StructureBlockInfo nextBlockInfo,
-                                                             StructurePlaceSettings settings) {
+                                                             StructurePlaceSettings settings,
+                                                             @Nullable StructureTemplate template) {
         BlockState state = nextBlockInfo.state();
         if (!this.pots.isEmpty() && VANILLA_POTS.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath())
                 && BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals("minecraft")) {

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-27T21:25:04.2230062	Loot Tables
+// 1.21.1	2026-12-27T22:27:44.0073105	Loot Tables
 8b174051b5154d382b91235a7df9d54434733240 data/novamterram/loot_table/blocks/alder_button.json
 c627e11f726430f899dd7ef8cf3401b9900f011c data/novamterram/loot_table/blocks/alder_door.json
 60c9bf0c876873f02a95e6763ef2942e01151766 data/novamterram/loot_table/blocks/alder_fence.json
@@ -97,6 +97,7 @@ a69628809a86a467396aeff50b7407e5126713db data/novamterram/loot_table/blocks/baob
 dbb9bb4b14363a0f419e0ffed35e3da13f0b652d data/novamterram/loot_table/blocks/baobab_wall_hanging_sign.json
 1eb658495e97a85bded30f9438fa2371b2188ab6 data/novamterram/loot_table/blocks/baobab_wall_sign.json
 a89676c059bf92607f75cd6e8c24447e7a8084ff data/novamterram/loot_table/blocks/baobab_wood.json
+c9623eaefc7755b314b6705f09b434e41c8767f2 data/novamterram/loot_table/blocks/belladonna.json
 9fb8b178cbfc457e73ca5dc4b64291b386a84230 data/novamterram/loot_table/blocks/bleeding_heart.json
 a451af9a07535169da0132494d017ed6b1088ce9 data/novamterram/loot_table/blocks/bluebell.json
 3d06ad5a84cd0bbb88bff4603c509cf2405b31cb data/novamterram/loot_table/blocks/blueberry_bush.json
@@ -476,6 +477,7 @@ d0340131e74c4e09d6d22ae2ca0083efc955bfb1 data/novamterram/loot_table/blocks/moss
 2d822a0abe856cab5dfe7b994369c29813b2a609 data/novamterram/loot_table/blocks/mossy_travertine_brick_stairs.json
 91fa81fcb20150c502ff177d19b58a30e90ef01d data/novamterram/loot_table/blocks/mossy_travertine_brick_wall.json
 15438935352366088d9c547f585707658132de72 data/novamterram/loot_table/blocks/myrtle_leaf_carpet.json
+d8f5b18d613b8e6d241b144d02188c83023844e0 data/novamterram/loot_table/blocks/nightshade.json
 8236321bb1c6e3f26a6018577ec56cc2d4aaad83 data/novamterram/loot_table/blocks/oleander.json
 b1f4f5c7f0d67d825118d07f10b24f29f57661b2 data/novamterram/loot_table/blocks/olive_hanging.json
 bb0a73d21c4b6f9d6c146e21771ffdb509d81b5c data/novamterram/loot_table/blocks/olive_leaves.json
@@ -487,6 +489,7 @@ bd2455850ec335c643c4454101bdca11bdf51432 data/novamterram/loot_table/blocks/oliv
 fd40d65d7527fc5eb919009725a2dc64d08ba6f8 data/novamterram/loot_table/blocks/orange_autumnal_leaf_carpet.json
 98736e55cf5ea7f05fd5281541094ca05d16d740 data/novamterram/loot_table/blocks/orange_autumnal_leaves.json
 a91bb2602ae832b7b9717cd9eed46755f0dc6742 data/novamterram/loot_table/blocks/orange_autumnal_pine_sapling.json
+70527fce94837925635c96e7ec90c00be95e4bd7 data/novamterram/loot_table/blocks/owl_nest.json
 67373605d9f142e288ad003aa0c29f69a8636b72 data/novamterram/loot_table/blocks/pampas_grass.json
 14e82d05db711bb39b03fc1c64acbe184df2a49f data/novamterram/loot_table/blocks/papaya_plant.json
 b15524fdd3b798266c058a5affc03c6df156c0dd data/novamterram/loot_table/blocks/passion_fruit_vine.json

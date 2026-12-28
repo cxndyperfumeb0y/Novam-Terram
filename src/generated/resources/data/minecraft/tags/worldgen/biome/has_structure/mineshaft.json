@@ -74,10 +74,6 @@
       "required": false
     },
     {
-      "id": "novamterram:meltwater_basin",
-      "required": false
-    },
-    {
       "id": "novamterram:cranberry_bog",
       "required": false
     },

@@ -69,7 +69,7 @@ public class BananaHangingBlock extends Block implements BonemealableBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(BlockState state, net.minecraft.world.phys.HitResult target, LevelReader level, BlockPos pos, net.minecraft.world.entity.player.Player player) {
         return new ItemStack(NTItems.BANANA.get());
     }
 

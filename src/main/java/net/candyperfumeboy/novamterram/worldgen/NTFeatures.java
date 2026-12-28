@@ -74,6 +74,16 @@ public class NTFeatures {
             FEATURES.register("karst_tower_tree", () -> new KarstTree(HandTreeConfiguration.CODEC, KarstTree.Style.TOWER));
     public static final DeferredHolder<Feature<?>, KarstTree> KARST_TERRACE_TREE =
             FEATURES.register("karst_terrace_tree", () -> new KarstTree(HandTreeConfiguration.CODEC, KarstTree.Style.TERRACE));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.MangroveTree> MANGROVE_STILT_TREE =
+            FEATURES.register("mangrove_stilt_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.MangroveTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.MangroveTree.Kind.STILT));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.MangroveTree> MANGROVE_LEANER_TREE =
+            FEATURES.register("mangrove_leaner_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.MangroveTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.MangroveTree.Kind.LEANER));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.MangroveTree> MANGROVE_THICKET_TREE =
+            FEATURES.register("mangrove_thicket_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.MangroveTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.MangroveTree.Kind.THICKET));
+    public static final DeferredHolder<Feature<?>, KarstTree> KARST_UMBRELLA_TREE =
+            FEATURES.register("karst_umbrella_tree", () -> new KarstTree(HandTreeConfiguration.CODEC, KarstTree.Style.UMBRELLA));
+    public static final DeferredHolder<Feature<?>, KarstTree> KARST_CLOUD_TREE =
+            FEATURES.register("karst_cloud_tree", () -> new KarstTree(HandTreeConfiguration.CODEC, KarstTree.Style.CLOUD));
     public static final DeferredHolder<Feature<?>, KarstTree> KARST_LEANER_TREE =
             FEATURES.register("karst_leaner_tree", () -> new KarstTree(HandTreeConfiguration.CODEC, KarstTree.Style.LEANER));
     public static final DeferredHolder<Feature<?>, RabbitBurrow> RABBIT_BURROW =
@@ -305,6 +315,10 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.NurseLog> NURSE_LOG =
             FEATURES.register("nurse_log", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.NurseLog(
                     net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
+
+    /** A mud shoal for the mangrove swamp (see MangroveShoal). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.MangroveShoal> MANGROVE_SHOAL =
+            FEATURES.register("mangrove_shoal", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.MangroveShoal(NoneFeatureConfiguration.CODEC));
 
     /** Spanish moss let down from the trees that already stand around (see SpanishMossFeature). */
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.SpanishMossFeature> SPANISH_MOSS =

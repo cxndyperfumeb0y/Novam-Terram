@@ -41,7 +41,6 @@ public class NTBiomeFactory {
         context.register(NTBiomes.PRAIRIE_SCRUB, createPrairieScrub(features, carvers));
         context.register(NTBiomes.KARST_JUNGLE, createKarstJungle(features, carvers));
         context.register(NTBiomes.FJORD_COAST, createFjordCoast(features, carvers));
-        context.register(NTBiomes.MELTWATER_BASIN, createMeltwaterBasin(features, carvers));
         context.register(NTBiomes.JOSHUA_TREE_MESA, createJoshuaTreeMesa(features, carvers));
         context.register(NTBiomes.CRANBERRY_BOG, createCranberryBog(features, carvers));
         context.register(NTBiomes.MIOMBO_WOODLAND, createMiomboWoodland(features, carvers));
@@ -670,29 +669,6 @@ public class NTBiomeFactory {
                 spawns, gen);
     }
 
-    /** Meltwater Basin: a flat, cold outwash plain of glacial tarns, gravel bars, erratics and the first thaw flowers. */
-    private static Biome createMeltwaterBasin(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
-        BiomeGenerationSettings.Builder gen = baseGen(features, carvers, false);
-        MobSpawnSettings.Builder spawns = baseSpawns();
-        add(gen, Decoration.LAKES, NewBiomeFeatures.M_POOL_PLACED, NewBiomeFeatures.M_TARN_PLACED);
-        add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.M_ERRATIC_PLACED, NewBiomeFeatures.M_ICE_PLACED, NewBiomeFeatures.M_SNOW_PLACED);
-        add(gen, Decoration.VEGETAL_DECORATION,
-                NewBiomeFeatures.M_SPRUCE_PLACED,
-                NewBiomeFeatures.M_BIRCH_PLACED,
-                NewBiomeFeatures.M_GRASS_PLACED,
-                NewBiomeFeatures.M_FLOWERS_PLACED,
-                NewBiomeFeatures.M_CROCUS_PLACED,
-                NewBiomeFeatures.M_REEDS_PLACED);
-        spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
-        spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 4, 1, 2);
-        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.SALMON, 10, 1, 4);
-        spawn(spawns, MobCategory.CREATURE, NTEntities.SEAL.get(), 3, 1, 3);
-        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 5, 1, 3);
-        return biome(climate(true, 0.2f, 0.6f),
-                colors(0x4BB8D4, 0x1E6A80, 0xDCEAF0, 0xA8CCF0, 0x8DB86A, 0x6FA060),
-                spawns, gen);
-    }
-
     /** Joshua Tree Mesa: flat-topped desert mesas with joshua trees, yucca-like scrub, buttes and a few cacti. */
     private static Biome createJoshuaTreeMesa(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
@@ -848,8 +824,7 @@ public class NTBiomeFactory {
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTPlacedFeatures.MIRROR_WATERLILY,
-                NTPlacedFeatures.MIRROR_DEAD_BUSH);
+                NTPlacedFeatures.MIRROR_WATERLILY);
         add(gen, Decoration.LAKES,
                 MiscOverworldPlacements.SPRING_WATER,
                 NTPlacedFeatures.HEATH_POND_PLACED);
@@ -858,8 +833,7 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.BLUE_GROVE_GRASS_PLACED,
                 NTPlacedFeatures.BLUE_GROVE_FLOWER_PATCH_PLACED,
                 NTPlacedFeatures.MIRROR_ICE_PLACED,
-                NTPlacedFeatures.FROSTED_REEDS_PLACED,
-                NTPlacedFeatures.MIRROR_MIRE_TREES);
+                NTPlacedFeatures.FROSTED_REEDS_PLACED);   // (the trees are now the silver aspens, snags and frost spruce of SwampOverhaul's mire modifiers)
 
         spawn(spawns, MobCategory.MONSTER, EntityType.STRAY, 40, 4, 4);
         spawn(spawns, MobCategory.UNDERGROUND_WATER_CREATURE, EntityType.GLOW_SQUID, 10, 4, 6);

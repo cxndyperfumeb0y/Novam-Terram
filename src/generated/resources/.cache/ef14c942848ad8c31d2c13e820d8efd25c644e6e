@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-27T21:25:04.265005	Item Models: novamterram
+// 1.21.1	2026-12-27T22:27:44.0474943	Item Models: novamterram
 b67e7bf72ee679ed9fd8cb4a6a40cbd93ff975ca assets/novamterram/models/item/alder_boat.json
 9daa525cc8352c22d59210e2f1bead5ad09baa66 assets/novamterram/models/item/alder_button.json
 1e28121cf73cf383df3ad271d4b4dccbd6de212b assets/novamterram/models/item/alder_chest_boat.json
@@ -230,12 +230,14 @@ f2c2ba46c5a221e5b9c446a1af1affcbfddc631a assets/novamterram/models/item/mossy_sh
 4d0e0cacdfcd9656b494196f384e514c725967a0 assets/novamterram/models/item/myrtle_honey.json
 2990e44a47430e8a41fba16bf61e5b251bfeb04c assets/novamterram/models/item/myrtle_leaf_carpet.json
 9565d84238078efb10cc9adc6d5f4e6ed8cd002c assets/novamterram/models/item/myrtle_tea.json
+58f4c8e2aef871e16e709c220ba965b32d4fe678 assets/novamterram/models/item/nightshade.json
 822af45214eff598d454be21b8cd80c0496a1aad assets/novamterram/models/item/oleander.json
 e148c5f643385d87b4b82bf22c955f8b39cb7ec5 assets/novamterram/models/item/olive.json
 f06e4193ae0a61d71b55d3ca7f630b9923118626 assets/novamterram/models/item/olive_leaves.json
 e8324c9c8ab095c655130ea1be506ac7723db592 assets/novamterram/models/item/olivine_sandstone_wall.json
 adb80ecb7e205489d1576d750bae9f1bd618e2db assets/novamterram/models/item/orange_autumnal_leaf_carpet.json
 86c41e1d439511cc3bf3372c3ff04774e9895a2b assets/novamterram/models/item/orange_autumnal_pine_sapling.json
+ef1b0e92369611b67942510c5889d791987a42bd assets/novamterram/models/item/owl_nest.json
 b9bff91cdadfa3d7f83aff6c63b2fbadeb67962f assets/novamterram/models/item/ozark_banner_pattern.json
 b62ecdc8eacc5eace2950632fc3e3086ed08546c assets/novamterram/models/item/papaya.json
 94489fd1adb4a8fdd175086508490c6d844752be assets/novamterram/models/item/papaya_plant.json

@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:mangrove_swamp",
+  "features": [
+    "novamterram:mangrove_clay_beds",
+    "novamterram:mangrove_mud_banks"
+  ],
+  "step": "underground_ores"
+}

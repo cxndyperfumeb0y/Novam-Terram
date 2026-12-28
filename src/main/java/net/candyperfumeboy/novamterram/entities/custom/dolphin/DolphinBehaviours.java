@@ -417,7 +417,7 @@ public class DolphinBehaviours {
             }
             if (this.dolphin.tickCount % 10 != this.dolphin.getId() % 10 || !this.dolphin.isInWater()) return false;
             Player p = this.dolphin.level().getNearestPlayer(this.dolphin, 14.0D);
-            if (p == null || p.isCreative() || p.isSpectator() || !p.isUnderWater() || p.canBreatheUnderwater() || p.getAirSupply() > 60) return false;
+            if (p == null || p.isCreative() || p.isSpectator() || !p.isUnderWater() || !p.canDrownInFluidType(net.neoforged.neoforge.common.NeoForgeMod.WATER_TYPE.value()) || p.getAirSupply() > 60) return false;
             this.swimmer = p;
             return true;
         }

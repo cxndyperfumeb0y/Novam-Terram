@@ -122,7 +122,7 @@ final class NTOcelotGoals {
 
     /** Where there is shade: leaves or a roof overhead. */
     private static boolean shaded(Ocelot ocelot, BlockPos pos) {
-        if (!ocelot.level().hasChunkAt(pos)) return false;
+        if (!ocelot.level().isLoaded(pos)) return false;
         int roof = ocelot.level().getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
         int ground = ocelot.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
         return roof > ground + 1;
@@ -159,7 +159,7 @@ final class NTOcelotGoals {
                 int x = here.getX() + ocelot.getRandom().nextInt(17) - 8;
                 int z = here.getZ() + ocelot.getRandom().nextInt(17) - 8;
                 BlockPos probe = new BlockPos(x, here.getY(), z);
-                if (!ocelot.level().hasChunkAt(probe)) continue;
+                if (!ocelot.level().isLoaded(probe)) continue;
                 int ground = ocelot.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
                 BlockPos stand = new BlockPos(x, ground, z);
                 if (Math.abs(ground - here.getY()) <= 3 && shaded(ocelot, stand)) {

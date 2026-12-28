@@ -90,6 +90,10 @@ public class NTLanguageProvider extends LanguageProvider {
     private void addText() {
         // Creative tab
         add("creativetab.novam_terram_tab", "Novam Terram");
+        add("subtitles.novamterram.entity.owl.ambient", "Owl hoots");
+        add("subtitles.novamterram.entity.owl.hurt", "Owl hurts");
+        add("subtitles.novamterram.entity.owl.death", "Owl dies");
+        add("subtitles.novamterram.entity.owl.flap", "Owl flaps");
         add("filled_map.novamterram.village", "Village Map");
 
         // Village crests: the loom names a banner "<colour> <village> Crest", and the pattern item says which crest it is
@@ -163,6 +167,7 @@ public class NTLanguageProvider extends LanguageProvider {
         // Common ("c:") item tags this mod defines or fills; EMI turns the slash of the tag path into a dot
         add("tag.item.c.crops.banana", "Bananas");
         add("tag.item.c.nuts", "Nuts");
+        add("tag.item.novamterram.witch_herbs", "Witch's Herbs");
         add("tag.item.c.foods.jam", "Jams");
         add("tag.item.c.foods.berry", "Berries");
         add("tag.item.c.foods.fruit", "Fruits");

@@ -72,7 +72,7 @@ public class OliveHangingBlock extends Block implements BonemealableBlock {
 
     /** Middle-click (pick block) gives an olive, since this block has no item of its own. */
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(BlockState state, net.minecraft.world.phys.HitResult target, LevelReader level, BlockPos pos, net.minecraft.world.entity.player.Player player) {
         return new ItemStack(NTItems.OLIVE.get());
     }
 

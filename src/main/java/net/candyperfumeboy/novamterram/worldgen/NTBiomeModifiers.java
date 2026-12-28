@@ -263,6 +263,13 @@ public class NTBiomeModifiers {
         context.register(registerKey("owls_swamp"), new BiomeModifiers.AddSpawnsBiomeModifier(biomeSet(biomes, Biomes.SWAMP),
                 java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
                         net.candyperfumeboy.novamterram.entities.NTEntities.OWL.get(), 10, 1, 2))));
+        // The mangrove swamp gets owls and more frogs too
+        context.register(registerKey("owls_mangrove"), new BiomeModifiers.AddSpawnsBiomeModifier(biomeSet(biomes, Biomes.MANGROVE_SWAMP),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.candyperfumeboy.novamterram.entities.NTEntities.OWL.get(), 8, 1, 2))));
+        context.register(registerKey("frogs_mangrove"), new BiomeModifiers.AddSpawnsBiomeModifier(biomeSet(biomes, Biomes.MANGROVE_SWAMP),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.FROG, 10, 2, 4))));
         // Dolphins: bigger pods in the open and warm oceans (vanilla spawns 1-2), and the rare pink river dolphin
         context.register(registerKey("dolphin_pods"), new BiomeModifiers.AddSpawnsBiomeModifier(
                 biomeSet(biomes, Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN),

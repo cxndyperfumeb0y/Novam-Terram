@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "novamterram:mirror_mire",
+  "features": [
+    "novamterram:mirror_mire_hummocks",
+    "novamterram:mirror_mire_blooms",
+    "novamterram:mirror_mire_aspen",
+    "novamterram:mirror_mire_snag",
+    "novamterram:mirror_mire_frost_spruce",
+    "novamterram:mirror_mire_blue_mushrooms",
+    "novamterram:mirror_mire_inkcaps",
+    "novamterram:mirror_mire_glowcaps"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -102,7 +102,7 @@ public final class GloomRevamp {
     }
 
     public static void modifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
-        add(context, biomes, features, ADD_SWAMP, Biomes.SWAMP, SWAMP_SNAG, SWAMP_REEDS,
+        add(context, biomes, features, ADD_SWAMP, Biomes.SWAMP, SWAMP_REEDS,
                 SWAMP_FUNGUS, SWAMP_LILIES, SWAMP_MOSS, SWAMP_LOG, SWAMP_STUMP);
         add(context, biomes, features, ADD_DARK, Biomes.DARK_FOREST, DARK_TALL, DARK_SNAG, DARK_BLACK_SNAG, DARK_FUNGUS, DARK_BLUE_FUNGUS,
                 DARK_FERNS, DARK_STUMP, DARK_LOG, DARK_BOULDER, DARK_MOSS);

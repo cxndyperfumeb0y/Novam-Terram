@@ -150,14 +150,6 @@ public final class NTSpecialPlacement {
     private static final float FJORD_T_MIN = -0.42F, FJORD_T_MAX = -0.27F;   // exactly vanilla's COLD ocean band (-0.45..-0.15); frozen ocean (colder) never gets a fjord
     private static final float FJORD_C_MIN = -0.14F, FJORD_C_MAX = -0.08F;   // a slice of coast only: from the cold ocean edge to just inland of the beach
 
-    // ---- Meltwater Basin: cold, flat, inland ground on one weirdness band, with no terrain change of its own ----
-    private static final float MELT_T_MIN = -0.58F, MELT_T_MAX = -0.34F;
-    private static final float MELT_H_MIN = -0.10F;
-    private static final float MELT_C_MIN = 0.25F;
-    private static final float MELT_E_MIN = 0.38F;
-    private static final float MELT_W_MIN = 0.05F, MELT_W_MAX = 0.45F;
-    private static final float MELT_MAX_LIFT = 0.35F;
-
     // ---- Joshua Tree Mesa: hot, dry, inland; only the flat tops of the mesas (terrain: joshua_boost.json), which the Sahel
     // (low ground, lift at most 0.30) never reaches. Checked before the Sahel.
     // Joshua Tree Mesa: the climate of vanilla's plain badlands (hot, arid, inland), hotter than the Andean band (which ends at 0.55)
@@ -248,7 +240,7 @@ public final class NTSpecialPlacement {
             return vanilla && !chosen.is(net.minecraft.tags.BiomeTags.IS_OCEAN) && !chosen.is(net.minecraft.tags.BiomeTags.IS_DEEP_OCEAN)
                     && !chosen.is(Biomes.MUSHROOM_FIELDS);
         }
-        if (wanted.equals(NTBiomes.MELTWATER_BASIN) || wanted.equals(NTBiomes.CRANBERRY_BOG)) {
+        if (wanted.equals(NTBiomes.CRANBERRY_BOG)) {
             // vanilla land (and the cold beaches and shores of the fjord): never our own biomes, rivers or deep water
             boolean vanilla = chosen.unwrapKey().map(k -> k.location().getNamespace().equals("minecraft")).orElse(false);
             return vanilla && !chosen.is(net.minecraft.tags.BiomeTags.IS_OCEAN) && !chosen.is(net.minecraft.tags.BiomeTags.IS_DEEP_OCEAN)
@@ -291,10 +283,6 @@ public final class NTSpecialPlacement {
         }
         if (joshua && Config.ENABLE_JOSHUA_TREE_MESA.get() && c >= JOSHUA_C_MIN && t >= JOSHUA_T_MIN && h <= JOSHUA_H_MAX) {
             return NTBiomes.JOSHUA_TREE_MESA;
-        }
-        if (Config.ENABLE_MELTWATER_BASIN.get() && lift <= MELT_MAX_LIFT && c >= MELT_C_MIN && e >= MELT_E_MIN
-                && t >= MELT_T_MIN && t <= MELT_T_MAX && h >= MELT_H_MIN && w >= MELT_W_MIN && w <= MELT_W_MAX) {
-            return NTBiomes.MELTWATER_BASIN;
         }
         if (Config.ENABLE_CRANBERRY_BOG.get() && lift <= BOG_MAX_LIFT && c >= BOG_C_MIN && c <= BOG_C_MAX && e >= BOG_E_MIN
                 && t >= BOG_T_MIN && t <= BOG_T_MAX && h >= BOG_H_MIN && w <= BOG_W_MAX) {

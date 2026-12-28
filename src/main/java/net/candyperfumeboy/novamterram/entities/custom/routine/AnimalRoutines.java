@@ -85,7 +85,7 @@ public class AnimalRoutines {
 
     /** True when something other than open sky is overhead: leaves, a roof, rock. */
     private static boolean covered(Level level, BlockPos pos) {
-        if (!level.hasChunkAt(pos)) return true;
+        if (!level.isLoaded(pos)) return true;
         int roof = level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
         int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
         return roof > ground + 1 && roof > pos.getY() + 1;
@@ -96,7 +96,7 @@ public class AnimalRoutines {
             int x = from.getX() + random.nextInt(2 * SEARCH + 1) - SEARCH;
             int z = from.getZ() + random.nextInt(2 * SEARCH + 1) - SEARCH;
             BlockPos probe = new BlockPos(x, from.getY(), z);
-            if (!level.hasChunkAt(probe)) continue;
+            if (!level.isLoaded(probe)) continue;
             int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             BlockPos stand = new BlockPos(x, ground, z);
             if (covered(level, stand) && level.getFluidState(stand.below()).isEmpty()
@@ -115,7 +115,7 @@ public class AnimalRoutines {
         for (int i = 0; i < 40; i++) {
             int x = from.getX() + random.nextInt(2 * range + 1) - range;
             int z = from.getZ() + random.nextInt(2 * range + 1) - range;
-            if (!level.hasChunkAt(new BlockPos(x, from.getY(), z))) continue;
+            if (!level.isLoaded(new BlockPos(x, from.getY(), z))) continue;
             int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             BlockPos water = new BlockPos(x, surface - 1, z);
             if (!level.getFluidState(water).is(FluidTags.WATER) || Math.abs(surface - from.getY()) > 6) continue;
@@ -123,7 +123,7 @@ public class AnimalRoutines {
                 BlockPos bank = water.relative(d).above();
                 BlockState air = level.getBlockState(bank);
                 BlockState floor = level.getBlockState(bank.below());
-                if (air.isAir() && floor.isSolid() && level.getFluidState(bank.below()).isEmpty()) {
+                if (air.isAir() && floor.blocksMotion() && level.getFluidState(bank.below()).isEmpty()) {
                     double dist = bank.distSqr(from);
                     if (dist < bestDist) {
                         bestDist = dist;
@@ -142,7 +142,7 @@ public class AnimalRoutines {
         for (int i = 0; i < 16; i++) {
             int x = from.getX() + random.nextInt(2 * SEARCH + 1) - SEARCH;
             int z = from.getZ() + random.nextInt(2 * SEARCH + 1) - SEARCH;
-            if (!level.hasChunkAt(new BlockPos(x, from.getY(), z))) continue;
+            if (!level.isLoaded(new BlockPos(x, from.getY(), z))) continue;
             int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             if (ground < from.getY() + 3 || ground > from.getY() + 16) continue;
             BlockPos stand = new BlockPos(x, ground, z);

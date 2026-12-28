@@ -60,6 +60,7 @@ import java.util.EnumSet;
 public class OwlEntity extends PathfinderMob implements FlyingAnimal {
     public static final int BARRED = 0;
     public static final int SCREECH = 1;
+    private static final int UNSET = -1;
 
     private static final EntityDataAccessor<Integer> DATA_KIND = SynchedEntityData.defineId(OwlEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_ROOSTING = SynchedEntityData.defineId(OwlEntity.class, EntityDataSerializers.BOOLEAN);
@@ -101,11 +102,11 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(DATA_KIND, BARRED);
+        builder.define(DATA_KIND, UNSET);
         builder.define(DATA_ROOSTING, false);
     }
 
-    public int getKind() { return this.entityData.get(DATA_KIND); }
+    public int getKind() { return Math.max(BARRED, this.entityData.get(DATA_KIND)); }
     public void setKind(int kind) { this.entityData.set(DATA_KIND, kind); }
     public boolean isRoosting() { return this.entityData.get(DATA_ROOSTING); }
     public void setRoosting(boolean roosting) { this.entityData.set(DATA_ROOSTING, roosting); }
@@ -130,15 +131,6 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
             trusted = tag.getUUID("Trusted");
             trustTicks = tag.getInt("TrustTicks");
         }
-    }
-
-    @Nullable
-    @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType,
-                                        @Nullable SpawnGroupData data) {
-        boolean bayou = level.getBiome(this.blockPosition()).is(NTBiomes.CYPRESS_FEN);
-        setKind(this.random.nextFloat() < (bayou ? 0.8F : 0.3F) ? BARRED : SCREECH);
-        return super.finalizeSpawn(level, difficulty, spawnType, data);
     }
 
     // --- behaviour ---
@@ -209,7 +201,8 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
                 setRoosting(false);
                 this.getJumpControl().jump();
             }
-            if (this.random.nextInt(900) == 0) {
+            boolean nesting = this.level().getBlockState(this.blockPosition()).is(net.candyperfumeboy.novamterram.block.NTBlocks.OWL_NEST.get());
+            if (this.random.nextInt(nesting ? 300 : 900) == 0) {
                 this.spawnAtLocation(Items.FEATHER);   // a feather drifts down from its perch
             }
         }
@@ -235,8 +228,11 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
 
     @Override
     public boolean isFlying() {
-        return !this.onGround();
+        // airborne for a good moment, not just the instant after it spawns or steps off a block
+        return this.airTicks > 6 && !this.isInWater();
     }
+
+    private int airTicks;
 
     @Override
     public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
@@ -258,6 +254,15 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
     @Override
     public void tick() {
         super.tick();
+        this.airTicks = this.onGround() ? 0 : this.airTicks + 1;
+        if (!this.level().isClientSide && this.entityData.get(DATA_KIND) == UNSET) {
+            // a new owl picks its kind from where it lives: mostly barred owls in the bayou, mostly screech owls elsewhere
+            boolean bayou = this.level().getBiome(this.blockPosition()).is(NTBiomes.CYPRESS_FEN);
+            setKind(this.random.nextFloat() < (bayou ? 0.8F : 0.3F) ? BARRED : SCREECH);
+        }
+        if (!this.level().isClientSide && isFlying() && this.tickCount % 12 == 0) {
+            this.playSound(net.candyperfumeboy.novamterram.entities.NTSounds.OWL_FLAP.get(), 0.3F, 0.9F + this.random.nextFloat() * 0.2F);
+        }
         if (!this.level().isClientSide && this.tickCount % 20 == 0) {
             slowTick();
         }
@@ -275,30 +280,32 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return isRoosting() ? null : SoundEvents.NOTE_BLOCK_FLUTE.value();
+        if (isRoosting()) return null;
+        return getKind() == SCREECH ? net.candyperfumeboy.novamterram.entities.NTSounds.OWL_TRILL.get()
+                : net.candyperfumeboy.novamterram.entities.NTSounds.OWL_AMBIENT.get();
     }
 
     @Override
     public void playAmbientSound() {
         SoundEvent sound = getAmbientSound();
         if (sound != null) {
-            this.playSound(sound, 0.9F, 0.5F + this.random.nextFloat() * 0.1F);
+            this.playSound(sound, 0.8F, 0.95F + this.random.nextFloat() * 0.1F);
         }
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.PARROT_HURT;
+        return net.candyperfumeboy.novamterram.entities.NTSounds.OWL_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.PARROT_DEATH;
+        return net.candyperfumeboy.novamterram.entities.NTSounds.OWL_DEATH.get();
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        this.playSound(SoundEvents.PARROT_STEP, 0.15F, 0.8F);
+        this.playSound(SoundEvents.CHICKEN_STEP, 0.15F, 0.7F);
     }
 
     @Override
@@ -358,9 +365,20 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
             return perch != null;
         }
 
+        private boolean onNest;
+
         private BlockPos findPerch() {
             LevelReader level = owl.level();
             BlockPos center = owl.blockPosition();
+            // an owl would rather roost on a twig nest, if one is within reach
+            onNest = false;
+            for (int i = 0; i < 30; i++) {
+                BlockPos nest = center.offset(owl.getRandom().nextInt(25) - 12, owl.getRandom().nextInt(15) - 7, owl.getRandom().nextInt(25) - 12);
+                if (level.getBlockState(nest).is(net.candyperfumeboy.novamterram.block.NTBlocks.OWL_NEST.get()) && level.isEmptyBlock(nest.above())) {
+                    onNest = true;
+                    return nest.above();
+                }
+            }
             for (int i = 0; i < 24; i++) {
                 BlockPos base = center.offset(owl.getRandom().nextInt(21) - 10, owl.getRandom().nextInt(13) - 6, owl.getRandom().nextInt(21) - 10);
                 BlockState state = level.getBlockState(base);
@@ -389,7 +407,7 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
             double dx = owl.getX() - (perch.getX() + 0.5D);
             double dz = owl.getZ() - (perch.getZ() + 0.5D);
             if (dx * dx + dz * dz < 0.6D && Math.abs(owl.getY() - perch.getY()) < 1.2D) {
-                owl.setPos(perch.getX() + 0.5D, perch.getY(), perch.getZ() + 0.5D);
+                owl.setPos(perch.getX() + 0.5D, perch.getY() - (onNest ? 0.5D : 0.0D), perch.getZ() + 0.5D);
                 owl.getNavigation().stop();
                 owl.setRoosting(true);
             } else if (owl.getNavigation().isDone()) {

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:swamp",
+  "features": "novamterram:swamp_pools",
+  "step": "lakes"
+}

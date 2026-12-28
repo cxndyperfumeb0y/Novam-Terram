@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "novamterram:cypress_fen",
+  "features": "novamterram:fen_pools",
+  "step": "lakes"
+}

@@ -83,7 +83,7 @@ public final class NTFish {
                 keys(NTBiomes.ALDER_CARR, NTBiomes.COASTAL_CHAPARRAL));
         add("arctic_char", true, 0.31F, 0.22F, 0.9F, 5, 4, 0x4E6272, 0xF0894A, 8, 2, 4,
                 keys(Biomes.SNOWY_TAIGA, Biomes.SNOWY_PLAINS, Biomes.FROZEN_RIVER, Biomes.GROVE, Biomes.SNOWY_SLOPES,
-                        NTBiomes.MELTWATER_BASIN, NTBiomes.LARCH_MUSKEG));
+                        NTBiomes.LARCH_MUSKEG));
         add("bass", false, 0.31F, 0.22F, 1.25F, 6, 2, 0x5B6E3A, 0xCFC98A, 8, 1, 3,
                 keys(Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST,
                         NTBiomes.OZARK_FOREST, NTBiomes.PIEDMONT, NTBiomes.BLUEBELL_WOODS, NTBiomes.BLACKWOOD_FOREST,

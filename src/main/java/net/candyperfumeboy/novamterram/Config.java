@@ -57,7 +57,6 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_FJORD_COAST = toggle("biomes.enable_fjord_coast", "Should the Fjord Coast (cold coast of steep cliffs cut by long flooded channels) generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_MELTWATER_BASIN = toggle("biomes.enable_meltwater_basin", "Should the Meltwater Basin (a flat cold outwash basin of glacial pools and gravel) generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_JOSHUA_TREE_MESA = toggle("biomes.enable_joshua_tree_mesa", "Should the Joshua Tree Mesa (flat-topped desert mesas with joshua trees) generate?", true);
 

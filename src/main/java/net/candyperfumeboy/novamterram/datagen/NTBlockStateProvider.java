@@ -157,6 +157,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
         kettleBlock();
         fireplaceBlock();
         crossBlock(NTBlocks.GLOWCAP.get());
+        simpleBlock(NTBlocks.OWL_NEST.get(), models().slab("owl_nest", modLoc("block/owl_nest_side"), modLoc("block/owl_nest_side"), modLoc("block/owl_nest_top")));
         crossBlock(NTBlocks.CHANTERELLE.get());
         crossBlock(NTBlocks.PORCINI.get());
         crossBlock(NTBlocks.INKCAP.get());

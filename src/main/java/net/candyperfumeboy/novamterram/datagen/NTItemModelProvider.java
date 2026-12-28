@@ -79,6 +79,8 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.HONEYED_BERRIES.get());
         basicItem(NTItems.FORAGERS_STEW.get());
         basicBlockItem(NTBlocks.GLOWCAP);
+        withExistingParent("owl_nest", mcLoc("block/slab")).texture("bottom", modLoc("block/owl_nest_side"))
+                .texture("top", modLoc("block/owl_nest_top")).texture("side", modLoc("block/owl_nest_side"));
         basicBlockItem(NTBlocks.PORCINI);
         basicBlockItem(NTBlocks.INKCAP);
         basicBlockItem(NTBlocks.DEATHCAP);

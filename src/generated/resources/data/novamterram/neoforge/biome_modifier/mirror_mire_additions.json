@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "novamterram:mirror_mire",
+  "features": "novamterram:mirror_mire_pools",
+  "step": "lakes"
+}

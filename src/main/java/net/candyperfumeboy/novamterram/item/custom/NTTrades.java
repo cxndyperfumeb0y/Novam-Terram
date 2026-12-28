@@ -230,6 +230,21 @@ public class NTTrades {
                         new ItemStack(NTItems.VILLAGE_PATTERNS.get(family.id()).get()), 8, 1, 3, 30, 0.05F)));
             }
         }
+        if (job == VillagerProfession.CLERIC || job == VillagerProfession.LEATHERWORKER || job == VillagerProfession.FLETCHER) {
+            // the swamp folk (update 128): herbs for the cleric, feathers and nests for the rest
+            var wet = java.util.List.of(net.minecraft.world.level.biome.Biomes.SWAMP, net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP,
+                    net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.CYPRESS_FEN);
+            if (job == VillagerProfession.CLERIC) {
+                trades.get(1).add(inBiomes(wet, new VillagerTrades.EmeraldForItems(NTBlocks.NIGHTSHADE.get(), 12, 16, 2)));
+                trades.get(2).add(inBiomes(wet, new VillagerTrades.EmeraldForItems(NTBlocks.BELLADONNA.get(), 10, 16, 5)));
+                trades.get(3).add(inBiomes(wet, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.GLOWCAP.get(), 3), 2, 3, 12, 10, 0.05F)));
+                trades.get(4).add(inBiomes(wet, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.DEATHCAP.get(), 2), 3, 2, 8, 15, 0.05F)));
+            } else if (job == VillagerProfession.FLETCHER) {
+                trades.get(2).add(inBiomes(wet, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.OWL_NEST.get()), 3, 1, 8, 5, 0.05F)));
+            } else {
+                trades.get(2).add(inBiomes(wet, new VillagerTrades.EmeraldForItems(Items.FEATHER, 24, 16, 2)));
+            }
+        }
         if (job == VillagerProfession.FARMER) {
             var berryBiomes = java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLUE_GROVE);
             var huckleBiomes = java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLACKWOOD_FOREST,
@@ -294,6 +309,10 @@ public class NTTrades {
             event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.WHITE_PUMPKIN.get()), 2, 1, 8, 1, 0.05F));
             event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.STRIPED_SQUASH.get()), 2, 1, 8, 1, 0.05F));
         }
+        // the swamps' witch herbs and an owl's nest
+        event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.NIGHTSHADE.get(), 2), 1, 2, 12, 1, 0.05F));
+        event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.BELLADONNA.get(), 2), 2, 2, 12, 1, 0.05F));
+        event.getRareTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.OWL_NEST.get()), 3, 1, 6, 1, 0.05F));
         // from the newest biomes
         event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.CRANBERRY.get(), 4), 1, 4, 12, 1, 0.05F));
         event.getGenericTrades().add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTBlocks.CRANBERRY_BUSH.get()), 3, 1, 8, 1, 0.05F));

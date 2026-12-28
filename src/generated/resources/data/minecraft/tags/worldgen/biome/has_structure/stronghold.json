@@ -58,10 +58,6 @@
       "required": false
     },
     {
-      "id": "novamterram:meltwater_basin",
-      "required": false
-    },
-    {
       "id": "novamterram:joshua_tree_mesa",
       "required": false
     },

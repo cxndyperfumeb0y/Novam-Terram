@@ -35,6 +35,7 @@ public class NovamTerram {
         NTItems.register(modEventBus);
         net.candyperfumeboy.novamterram.entities.NTAttachments.register(modEventBus);
         NTEntities.register(modEventBus);
+        net.candyperfumeboy.novamterram.entities.NTSounds.register(modEventBus);
         NTBoatEntities.register(modEventBus);
         NTSignBlockEntities.register(modEventBus);
         NTParticles.register(modEventBus);
@@ -63,24 +64,24 @@ public class NovamTerram {
         }
     }
 
-    /** Villagers in our biomes dress for the climate they live in (anything not listed stays plains). */
-    private static void registerVillagerTypes() {
-        mapVillagers(VillagerType.TAIGA, NTBiomes.BLUE_GROVE, NTBiomes.AUTUMNAL_TAIGA, NTBiomes.SILVERBIRCH_TAIGA,
+    /**
+     * Villagers in our biomes dress for the climate they live in (anything not listed stays plains). Written into the
+     * neoforge villager_types data map by NTDataMapProvider, which replaces the deprecated VillagerType.BY_BIOME table.
+     */
+    public static java.util.Map<VillagerType, java.util.List<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>>> villagerTypes() {
+        var map = new java.util.LinkedHashMap<VillagerType, java.util.List<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>>>();
+        map.put(VillagerType.TAIGA, java.util.List.of(NTBiomes.BLUE_GROVE, NTBiomes.AUTUMNAL_TAIGA, NTBiomes.SILVERBIRCH_TAIGA,
                 NTBiomes.BLACKWOOD_FOREST, NTBiomes.LARCH_MUSKEG, NTBiomes.ADIRONDACK_HIGHLANDS, NTBiomes.FJORD_COAST,
-                NTBiomes.MORAINE_HILLS);
-        mapVillagers(VillagerType.SNOW, NTBiomes.THAW_MEADOWS, NTBiomes.MELTWATER_BASIN);
-        mapVillagers(VillagerType.JUNGLE, NTBiomes.KARST_JUNGLE, NTBiomes.RAINFOREST, NTBiomes.CLOUD_FOREST,
-                NTBiomes.MONSOON_FOREST);
-        mapVillagers(VillagerType.SAVANNA, NTBiomes.MIOMBO_WOODLAND, NTBiomes.SAHEL, NTBiomes.AEGEAN, NTBiomes.MAQUIS,
-                NTBiomes.MATORRAL_HILLS, NTBiomes.COASTAL_CHAPARRAL);
-        mapVillagers(VillagerType.DESERT, NTBiomes.AMBER_SANDS, NTBiomes.JOSHUA_TREE_MESA, NTBiomes.RIVERINE_OASIS);
-        mapVillagers(VillagerType.SWAMP, NTBiomes.CRANBERRY_BOG, NTBiomes.CYPRESS_FEN, NTBiomes.MIRROR_MIRE,
-                NTBiomes.ALDER_CARR, NTBiomes.WILLOW_BOTTOMLAND);
-    }
-
-    @SafeVarargs
-    private static void mapVillagers(VillagerType type, net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>... biomes) {
-        for (var biome : biomes) VillagerType.BY_BIOME.put(biome, type);
+                NTBiomes.MORAINE_HILLS));
+        map.put(VillagerType.SNOW, java.util.List.of(NTBiomes.THAW_MEADOWS));
+        map.put(VillagerType.JUNGLE, java.util.List.of(NTBiomes.KARST_JUNGLE, NTBiomes.RAINFOREST, NTBiomes.CLOUD_FOREST,
+                NTBiomes.MONSOON_FOREST));
+        map.put(VillagerType.SAVANNA, java.util.List.of(NTBiomes.MIOMBO_WOODLAND, NTBiomes.SAHEL, NTBiomes.AEGEAN, NTBiomes.MAQUIS,
+                NTBiomes.MATORRAL_HILLS, NTBiomes.COASTAL_CHAPARRAL));
+        map.put(VillagerType.DESERT, java.util.List.of(NTBiomes.AMBER_SANDS, NTBiomes.JOSHUA_TREE_MESA, NTBiomes.RIVERINE_OASIS));
+        map.put(VillagerType.SWAMP, java.util.List.of(NTBiomes.CRANBERRY_BOG, NTBiomes.CYPRESS_FEN, NTBiomes.MIRROR_MIRE,
+                NTBiomes.ALDER_CARR, NTBiomes.WILLOW_BOTTOMLAND));
+        return map;
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -97,7 +98,6 @@ public class NovamTerram {
             NTBlocks.registerWoodLogic();
 
             // 3. Villagers in the Blue Spruce villages wear taiga clothing (not plains)
-            registerVillagerTypes();
 
             LOGGER.info("Novam Terram common setup complete.");
         });

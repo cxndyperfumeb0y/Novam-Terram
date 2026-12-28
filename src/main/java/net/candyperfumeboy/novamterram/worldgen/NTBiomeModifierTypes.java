@@ -31,6 +31,9 @@ public final class NTBiomeModifierTypes {
     public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<GatedRemove>> GATED_REMOVE =
             TYPES.register("gated_remove_features", () -> GatedRemove.CODEC);
 
+    public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<SwampLook>> SWAMP_LOOK =
+            TYPES.register("swamp_look", () -> SwampLook.CODEC);
+
     public static void register(IEventBus bus) {
         TYPES.register(bus);
     }
@@ -54,6 +57,34 @@ public final class NTBiomeModifierTypes {
         @Override
         public MapCodec<? extends BiomeModifier> codec() {
             return GATED_REMOVE.get();
+        }
+    }
+
+    /** Gives the vanilla Swamp its own water, foliage and grass colours (update 124). */
+    public record SwampLook(HolderSet<Biome> biomes, int water, int waterFog, int foliage, int grass) implements BiomeModifier {
+        public static final MapCodec<SwampLook> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                Biome.LIST_CODEC.fieldOf("biomes").forGetter(SwampLook::biomes),
+                Codec.INT.fieldOf("water").forGetter(SwampLook::water),
+                Codec.INT.fieldOf("water_fog").forGetter(SwampLook::waterFog),
+                Codec.INT.fieldOf("foliage").forGetter(SwampLook::foliage),
+                Codec.INT.fieldOf("grass").forGetter(SwampLook::grass)
+        ).apply(instance, SwampLook::new));
+
+        @Override
+        public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
+            if (phase == Phase.MODIFY && this.biomes.contains(biome)) {
+                var effects = builder.getSpecialEffects();
+                effects.waterColor(this.water);
+                effects.waterFogColor(this.waterFog);
+                effects.foliageColorOverride(this.foliage);
+                effects.grassColorOverride(this.grass);
+                effects.grassColorModifier(net.minecraft.world.level.biome.BiomeSpecialEffects.GrassColorModifier.NONE);   // the swamp's own muddy noise is replaced by one livelier green
+            }
+        }
+
+        @Override
+        public MapCodec<? extends BiomeModifier> codec() {
+            return SWAMP_LOOK.get();
         }
     }
 }

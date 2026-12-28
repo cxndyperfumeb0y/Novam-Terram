@@ -22,6 +22,15 @@ public class NTDataMapProvider extends DataMapProvider {
     @Override
     protected void gather(HolderLookup.Provider provider) {
         // ==========================================
+        // VILLAGER TYPES (what villagers of each biome wear)
+        // ==========================================
+        var villagerTypes = this.builder(NeoForgeDataMaps.VILLAGER_TYPES);
+        net.candyperfumeboy.novamterram.NovamTerram.villagerTypes().forEach((type, biomes) -> {
+            for (var biome : biomes) {
+                villagerTypes.add(biome.location(), new net.neoforged.neoforge.registries.datamaps.builtin.BiomeVillagerType(type), false);
+            }
+        });
+        // ==========================================
         // FURNACE FUELS
         // ==========================================
         var fuels = this.builder(NeoForgeDataMaps.FURNACE_FUELS);

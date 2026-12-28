@@ -37,7 +37,7 @@ public class NTRabbitEvents {
 
         if (data.getLong(HIDE_UNTIL) > 0L) {
             BlockPos hole = BlockPos.of(data.getLong(HOLE));
-            boolean broken = !level.getBlockState(RabbitBurrow.chamber(hole)).isAir() || !level.getBlockState(hole.east()).isSolid();
+            boolean broken = !level.getBlockState(RabbitBurrow.chamber(hole)).isAir() || !level.getBlockState(hole.east()).blocksMotion();
             if (broken || rabbit.hurtTime > 0 || (now >= data.getLong(HIDE_UNTIL) && !dangerNear(rabbit, hole, 7.0D))) {
                 emerge(rabbit, hole);
             }

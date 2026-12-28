@@ -25,13 +25,13 @@ public class PetrifiedCactusBlock extends CactusBlock {
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             BlockPos side = pos.relative(direction);
-            if (level.getBlockState(side).isSolid() || level.getFluidState(side).is(FluidTags.LAVA)) {
+            if (level.getBlockState(side).blocksMotion() || level.getFluidState(side).is(FluidTags.LAVA)) {
                 return false;
             }
         }
         BlockState below = level.getBlockState(pos.below());
         boolean ground = below.is(this) || below.is(Blocks.CACTUS) || below.is(BlockTags.SAND);
-        return ground && !level.getBlockState(pos.above()).liquid();
+        return ground && level.getFluidState(pos.above()).isEmpty();
     }
 
     @Override

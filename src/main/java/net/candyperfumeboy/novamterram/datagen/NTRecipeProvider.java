@@ -234,6 +234,13 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
         flowerToDye(recipeOutput, NTBlocks.MAPLE_LEAF_CARPET, Items.RED_DYE, "maple_carpet");
         flowerToDye(recipeOutput, NTBlocks.BROMELIAD, Items.RED_DYE, "bromeliad");
         flowerToDye(recipeOutput, NTBlocks.SILVER_SAGE, Items.LIGHT_GRAY_DYE, "silver_sage");
+        net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, NTBlocks.OWL_NEST.get())
+                .define('S', Items.STICK).define('F', Items.FEATHER)
+                .pattern("SSS").pattern("SFS")
+                .unlockedBy("has_feather", has(Items.FEATHER))
+                .save(recipeOutput);
+        flowerToDye(recipeOutput, NTBlocks.NIGHTSHADE, Items.PURPLE_DYE, "nightshade");
+        flowerToDye(recipeOutput, NTBlocks.BELLADONNA, Items.BLACK_DYE, "belladonna");
         flowerToDye(recipeOutput, NTBlocks.BLEEDING_HEART, Items.PINK_DYE, "bleeding_heart");
         flowerToDye(recipeOutput, NTBlocks.PURPLE_CONEFLOWER, Items.MAGENTA_DYE, "purple_coneflower");
         flowerToDye(recipeOutput, NTBlocks.WILD_COLUMBINE, Items.ORANGE_DYE, "wild_columbine");

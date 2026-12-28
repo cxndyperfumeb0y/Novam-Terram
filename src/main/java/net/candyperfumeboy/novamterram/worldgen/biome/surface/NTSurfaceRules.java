@@ -237,7 +237,6 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.MIOMBO_WOODLAND, when(aboveDeepslate, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_miombo_soapstone", 20, 28))),
                 forBiome(NTBiomes.KARST_JUNGLE,   when(aboveDeepslate, graded(NTBlocks.LIMESTONE, NTBlocks.MARBLE, "nt_karst_marble", 18, 26))),
                 forBiome(NTBiomes.FJORD_COAST,    when(aboveDeepslate, graded(NTBlocks.GNEISS, NTBlocks.SLATE, "nt_fjord_slate", 16, 24))),
-                forBiome(NTBiomes.MELTWATER_BASIN, when(aboveDeepslate, graded(NTBlocks.GNEISS, NTBlocks.SLATE, "nt_melt_slate", 16, 24))),
                 forBiome(NTBiomes.JOSHUA_TREE_MESA, when(aboveDeepslate, graded(NTBlocks.TRAVERTINE, NTBlocks.LIMESTONE, "nt_mesa_limestone", 30, 40))),
                 forBiome(NTBiomes.CRANBERRY_BOG,  when(aboveDeepslate, graded(NTBlocks.SHALE, NTBlocks.SLATE, "nt_bog_slate", 24, 32))),
                 forBiome(NTBiomes.PRAIRIE_SCRUB,  when(aboveDeepslate, graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_prairie_limestone", 40, 48))),
@@ -383,7 +382,6 @@ public class NTSurfaceRules {
                     forBiome(NTBiomes.PRAIRIE_SCRUB, prairieScrub()),
                     forBiome(NTBiomes.KARST_JUNGLE, karstJungle()),
                     forBiome(NTBiomes.FJORD_COAST, fjordCoast()),
-                    forBiome(NTBiomes.MELTWATER_BASIN, meltwaterBasin()),
                     forBiome(NTBiomes.JOSHUA_TREE_MESA, joshuaTreeMesa()),
                     forBiome(NTBiomes.CRANBERRY_BOG, cranberryBog()),
                     forBiome(NTBiomes.MIOMBO_WOODLAND, miombo())
@@ -548,15 +546,6 @@ public class NTSurfaceRules {
                 when(noise(Noises.GRAVEL, 0.45), GRAVEL),
                 when(noise(Noises.PATCH, 0.5), MOSS_BLOCK),
                 when(noise(Noises.SURFACE, 0.55), COARSE_DIRT),
-                GRASS), DIRT);
-    }
-
-    // ---- Meltwater Basin: mostly gravel outwash, with sand bars, clay and thin grass ----
-    private static RuleSource meltwaterBasin() {
-        return landSurface(sequence(
-                when(noise(Noises.GRAVEL, 0.1), GRAVEL),
-                when(noise(Noises.PATCH, 0.3), SAND),
-                when(noise(Noises.SURFACE, 0.55), CLAY),
                 GRASS), DIRT);
     }
 

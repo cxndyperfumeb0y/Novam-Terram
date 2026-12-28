@@ -78,6 +78,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                         NTBlocks.RED_MYRTLE_LEAVES.get(),NTBlocks.PURPLE_MYRTLE_LEAVES.get(),
                         NTBlocks.OLIVE_LEAVES.get(), NTBlocks.OLIVE_HANGING.get(),
                         NTBlocks.BANANA_LEAVES.get(), NTBlocks.BANANA_HANGING.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(NTBlocks.OWL_NEST.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.BANANA_STEM.get(), NTBlocks.INKCAP_BLOCK.get(), NTBlocks.DEATHCAP_BLOCK.get());
         // Spanish moss hangs and climbs like a vine
         tag(BlockTags.CLIMBABLE).add(NTBlocks.SPANISH_MOSS.get());

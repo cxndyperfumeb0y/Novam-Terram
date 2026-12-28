@@ -1,0 +1,7 @@
+{
+  "entity.owl.ambient": {"subtitle": "subtitles.novamterram.entity.owl.ambient", "sounds": ["novamterram:entity/owl/hoot1", "novamterram:entity/owl/hoot2"]},
+  "entity.owl.trill": {"subtitle": "subtitles.novamterram.entity.owl.ambient", "sounds": ["novamterram:entity/owl/trill"]},
+  "entity.owl.hurt": {"subtitle": "subtitles.novamterram.entity.owl.hurt", "sounds": ["novamterram:entity/owl/hurt"]},
+  "entity.owl.death": {"subtitle": "subtitles.novamterram.entity.owl.death", "sounds": ["novamterram:entity/owl/death"]},
+  "entity.owl.flap": {"subtitle": "subtitles.novamterram.entity.owl.flap", "sounds": ["novamterram:entity/owl/flap"]}
+}

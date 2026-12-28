@@ -158,7 +158,7 @@ public class SilverFoxEntity extends AbstractNTFox {
 
     private void applyBonemealEffect() {
         if (this.level() instanceof ServerLevel sl) {
-            boolean grew = BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), sl, this.blockPosition());
+            boolean grew = BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), sl, this.blockPosition(), null);
             if (grew) {
                 sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY(), getZ(), 5, 0.5, 0.5, 0.5, 0.05);
                 this.playSound(SoundEvents.BONE_MEAL_USE, 1.0F, 1.0F);

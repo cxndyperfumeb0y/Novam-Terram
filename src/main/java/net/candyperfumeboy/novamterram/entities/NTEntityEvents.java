@@ -138,7 +138,7 @@ public class NTEntityEvents {
                         boolean fine = ground.is(BlockTags.ANIMALS_SPAWNABLE_ON) || ground.is(BlockTags.LEAVES) || ground.is(BlockTags.SAND)
                                 || ground.is(BlockTags.TERRACOTTA) || ground.is(Blocks.PODZOL) || ground.is(Blocks.COARSE_DIRT)
                                 || ground.is(Blocks.SNOW_BLOCK) || ground.is(Blocks.STONE) || ground.is(Blocks.GRAVEL);
-                        return fine && random.nextInt(3) != 0 && pos.getY() >= level.getSeaLevel();
+                        return fine && random.nextInt(3) != 0 && pos.getY() >= seaLevel(level);
                     },
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
@@ -202,7 +202,7 @@ public class NTEntityEvents {
                     (entityType, level, spawnType, pos, random) -> Config.newMob(Config.ENABLE_NEW_FISH)
                             && level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
                             && level.getBlockState(pos.above()).is(Blocks.WATER)
-                            && pos.getY() > level.getLevel().getSeaLevel() - 45
+                            && pos.getY() > seaLevel(level) - 45
                             && biomeRule.test(level, pos),
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
         }
@@ -257,7 +257,7 @@ public class NTEntityEvents {
             ServerLevelAccessor level = event.getLevel();
             if (!level.getLevel().isDay()) return;
             BlockPos pos = BlockPos.containing(event.getX(), event.getY(), event.getZ());
-            if (pos.getY() < level.getLevel().getSeaLevel() - 6) return;   // caves are still dark and dangerous
+            if (pos.getY() < seaLevel(level) - 6) return;   // caves are still dark and dangerous
             var biome = level.getBiome(pos);
             if (biome.is(NTBiomes.RAINFOREST) || biome.is(NTBiomes.KARST_JUNGLE)) {
                 event.setSpawnCancelled(true);
@@ -323,5 +323,10 @@ public class NTEntityEvents {
             }
             return done;
         }
+    }
+
+    /** The world's sea level, from the chunk generator (the level's own getSeaLevel is deprecated). */
+    private static int seaLevel(net.minecraft.world.level.ServerLevelAccessor level) {
+        return level.getLevel().getChunkSource().getGenerator().getSeaLevel();
     }
 }
