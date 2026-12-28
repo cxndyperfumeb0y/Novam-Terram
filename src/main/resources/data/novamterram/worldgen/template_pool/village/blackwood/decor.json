@@ -108,6 +108,14 @@
         "element_type": "minecraft:empty_pool_element"
       },
       "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "minecraft:feature_pool_element",
+        "feature": "novamterram:village_banner_blackwood",
+        "projection": "rigid"
+      },
+      "weight": 3
     }
   ],
   "fallback": "minecraft:empty"

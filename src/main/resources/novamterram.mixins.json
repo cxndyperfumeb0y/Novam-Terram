@@ -11,7 +11,8 @@
     "FoxMixin",
     "NTBiomePlacementMixin",
     "SweetBerryBushMixin",
-    "BlockBehaviourMixin"
+    "BlockBehaviourMixin",
+    "FrogMixin"
   ],
   "client": [
     "CatRendererMixin"

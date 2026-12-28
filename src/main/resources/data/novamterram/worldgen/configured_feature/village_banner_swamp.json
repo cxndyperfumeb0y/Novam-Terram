@@ -1,0 +1,9 @@
+{
+  "type": "novamterram:village_banner",
+  "config": {
+    "pattern": "novamterram:swamp",
+    "base": "brown",
+    "color": "lime",
+    "post": "novamterram:stripped_alder_log"
+  }
+}

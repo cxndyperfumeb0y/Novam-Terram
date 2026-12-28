@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:swamp",
+  "spawners": {
+    "type": "minecraft:frog",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 12
+  }
+}

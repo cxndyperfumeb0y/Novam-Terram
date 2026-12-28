@@ -9,6 +9,9 @@ public class NTModelLayers {
     public static final ModelLayerLocation SONGBIRD_LAYER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "songbird"), "main");
 
+    public static final ModelLayerLocation OWL_LAYER = new ModelLayerLocation(
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "owl"), "main");
+
     public static final ModelLayerLocation FAUN_LAYER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "faun"), "main");
 

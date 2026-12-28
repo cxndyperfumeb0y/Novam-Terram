@@ -184,6 +184,7 @@ public class NovamTerramClient {
         event.registerEntityRenderer(NTEntities.HYENA.get(), HyenaRenderer::new);
 
         event.registerEntityRenderer(NTEntities.SONGBIRD.get(), SongbirdRenderer::new);
+        event.registerEntityRenderer(NTEntities.OWL.get(), net.candyperfumeboy.novamterram.entities.custom.owl.OwlRenderer::new);
         event.registerEntityRenderer(NTEntities.FAUN.get(), FaunRenderer::new);
         // --- Boats ---
         for (NTWoodSet wood : NTBlocks.WOOD_SETS) {
@@ -207,6 +208,7 @@ public class NovamTerramClient {
         event.registerLayerDefinition(NTModelLayers.SILVER_FOX_LAYER, FoxModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.DESERT_FOX_LAYER, FoxModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.SONGBIRD_LAYER, SongbirdModel::createBodyLayer);
+        event.registerLayerDefinition(NTModelLayers.OWL_LAYER, net.candyperfumeboy.novamterram.entities.custom.owl.OwlModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.FAUN_LAYER, FaunModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.BROWN_BEAR_LAYER, NTBearModel::createBrownBodyLayer);
         event.registerLayerDefinition(NTModelLayers.SEAL_LAYER, SealModel::createBodyLayer);

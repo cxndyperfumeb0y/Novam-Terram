@@ -196,6 +196,28 @@ public class NTBlocks {
     /** A wild edible mushroom, not a flower: it is registered here (not in NTFlora) so it never counts as a small flower. */
     public static final DeferredBlock<Block> PORCINI = registerBlock("porcini",
             () -> new FlowerBlock(MobEffects.SATURATION, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noCollission().instabreak()));
+    // ---- Swamps and bayou (update 116): Spanish moss, and the mushrooms of the dark water ----
+    /** Hangs from branches or any ceiling; climbable like a vine (see SpanishMossBlock). */
+    public static final DeferredBlock<Block> SPANISH_MOSS = registerBlock("spanish_moss",
+            () -> new net.candyperfumeboy.novamterram.block.custom.SpanishMossBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.VINE)));
+    /** A tall, shaggy grey mushroom of the cool swamp: edible, and it dyes black. */
+    public static final DeferredBlock<Block> INKCAP = BLOCKS.register("inkcap",
+            () -> new FlowerBlock(MobEffects.BLINDNESS, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noCollission().instabreak()));
+    public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> INKCAP_ITEM = NTItems.ITEMS.register("inkcap",
+            () -> new BlockItem(INKCAP.get(), new Item.Properties().food(
+                    new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).build())));
+    /** A pale green mushroom of the bayou: eating it poisons you (witches like it). */
+    public static final DeferredBlock<Block> DEATHCAP = BLOCKS.register("deathcap",
+            () -> new FlowerBlock(MobEffects.POISON, 8, BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noCollission().instabreak()));
+    public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> DEATHCAP_ITEM = NTItems.ITEMS.register("deathcap",
+            () -> new BlockItem(DEATHCAP.get(), new Item.Properties().food(
+                    new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.2f)
+                            .effect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.POISON, 300, 1), 1.0F).build())));
+    /** Caps of the giant versions (the stems are the ordinary mushroom stem). */
+    public static final DeferredBlock<Block> INKCAP_BLOCK = registerBlock("inkcap_block",
+            () -> new net.minecraft.world.level.block.HugeMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM_BLOCK).mapColor(MapColor.COLOR_LIGHT_GRAY)));
+    public static final DeferredBlock<Block> DEATHCAP_BLOCK = registerBlock("deathcap_block",
+            () -> new net.minecraft.world.level.block.HugeMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM_BLOCK).mapColor(MapColor.COLOR_LIGHT_GREEN)));
     public static final DeferredBlock<Block> ROSEMARY = NTFlora.cross("rosemary", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     public static final DeferredBlock<Block> PRAIRIE_CLOVER = NTFlora.cross("prairie_clover", MobEffects.SATURATION, Blocks.POPPY, 0.65F);
     public static final DeferredBlock<Block> BLUESTEM = NTFlora.tall("bluestem", 0.5F);
@@ -337,7 +359,11 @@ public class NTBlocks {
     public static final NTWoodSet POPLAR = new NTWoodSet("poplar", NTWoodTypes.POPLAR_SET, NTWoodTypes.POPLAR,
             NTTreeGrowers.POPLAR, Blocks.BIRCH_LOG, Blocks.BIRCH_PLANKS, null);
 
-    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB, MIOMBO, WILLOW, ALDER, ROSEWOOD, POPLAR);
+    /** Cypress: the rot-proof, warm tan-red timber of the bayou, with a fluted grey-russet bark and soft feathery needles. */
+    public static final NTWoodSet CYPRESS = new NTWoodSet("cypress", NTWoodTypes.CYPRESS_SET, NTWoodTypes.CYPRESS,
+            NTTreeGrowers.CYPRESS, Blocks.MANGROVE_LOG, Blocks.MANGROVE_PLANKS, null);
+
+    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB, MIOMBO, WILLOW, ALDER, ROSEWOOD, POPLAR, CYPRESS);
 
     /** A flower-pot version of every sapling, so they can be potted like the vanilla ones. (No items: the pot is the block.) */
     public static final List<DeferredBlock<FlowerPotBlock>> POTTED_SAPLINGS = pottedSaplings();

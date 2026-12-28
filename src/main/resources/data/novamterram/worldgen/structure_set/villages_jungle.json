@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "novamterram:config",
+      "key": "jungle"
+    }
+  ],
   "structures": [
     {
       "structure": "novamterram:village_jungle",

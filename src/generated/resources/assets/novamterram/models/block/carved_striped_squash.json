@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "novamterram:block/carved_striped_squash",
-    "side": "novamterram:block/striped_squash_side",
-    "top": "novamterram:block/striped_squash_top"
-  }
-}

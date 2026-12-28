@@ -80,6 +80,7 @@ public class NTEntityEvents {
             event.put(NTEntities.HYENA.get(), HyenaEntity.createAttributes().build());
             event.put(NTEntities.FAUN.get(), FaunEntity.createAttributes().build());
             event.put(NTEntities.SONGBIRD.get(), SongbirdEntity.createAttributes().build());
+            event.put(NTEntities.OWL.get(), net.candyperfumeboy.novamterram.entities.custom.owl.OwlEntity.createAttributes().build());
             event.put(NTEntities.SPECTACLED_BEAR.get(), SpectacledBearEntity.createAttributes().build());
             event.put(NTEntities.SUN_BEAR.get(), net.candyperfumeboy.novamterram.entities.custom.bears.SunBearEntity.createAttributes().build());
             event.put(NTEntities.BROWN_BEAR.get(), BrownBearEntity.createAttributes().build());
@@ -109,6 +110,16 @@ public class NTEntityEvents {
             // Leaves only allow ocelots and parrots to spawn on them, so songbirds start on the
             // ground and fly up into the trees
             spawnOn(event, NTEntities.SONGBIRD.get(), () -> Config.newMob(Config.ENABLE_SONGBIRD), ModBusEvents::isForestFloor);
+
+            // Owls spawn after dark as well as by day, on the ground, in the canopy or on mud, so they use their own rule
+            event.register(NTEntities.OWL.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING,
+                    (entityType, level, spawnType, pos, random) -> {
+                        if (!Config.newMob(Config.ENABLE_OWL)) return false;
+                        BlockState ground = level.getBlockState(pos.below());
+                        return ground.is(BlockTags.ANIMALS_SPAWNABLE_ON) || ground.is(BlockTags.LEAVES) || ground.is(BlockTags.LOGS)
+                                || ground.is(Blocks.MUD) || ground.is(Blocks.MOSS_BLOCK);
+                    },
+                    RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
             // Vanilla camels and bees are in our biome spawn lists but have no placement of their own, which NeoForge
             // logs as an error. These give them the same rules they would normally have.

@@ -1,0 +1,9 @@
+{
+  "type": "novamterram:village_banner",
+  "config": {
+    "pattern": "novamterram:autumnal",
+    "base": "brown",
+    "color": "orange",
+    "post": "novamterram:stripped_maple_log"
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "novamterram:block/balsa_planks",
-    "side": "novamterram:block/balsa_planks",
-    "top": "novamterram:block/balsa_planks"
-  }
-}

@@ -1,0 +1,9 @@
+{
+  "type": "novamterram:village_banner",
+  "config": {
+    "pattern": "novamterram:monsoon",
+    "base": "gray",
+    "color": "cyan",
+    "post": "novamterram:stripped_rosewood_log"
+  }
+}

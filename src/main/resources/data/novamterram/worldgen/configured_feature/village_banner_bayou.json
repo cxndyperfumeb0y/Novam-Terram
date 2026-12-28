@@ -1,0 +1,9 @@
+{
+  "type": "novamterram:village_banner",
+  "config": {
+    "pattern": "novamterram:bayou",
+    "base": "gray",
+    "color": "green",
+    "post": "novamterram:stripped_cypress_log"
+  }
+}

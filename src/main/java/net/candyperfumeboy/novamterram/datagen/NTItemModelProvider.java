@@ -71,10 +71,22 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.GOLDENROD_HONEY.get());
         basicItem(NTItems.COLUMBINE_HONEY.get());
         basicItem(NTItems.BERRY_PIE.get());
+        basicItem(NTItems.BANANA_BREAD.get());
+        basicItem(NTItems.BERRY_JAM.get());
+        for (var pattern : NTItems.VILLAGE_PATTERNS.values()) {
+            basicItem(pattern.get());
+        }
         basicItem(NTItems.HONEYED_BERRIES.get());
         basicItem(NTItems.FORAGERS_STEW.get());
         basicBlockItem(NTBlocks.GLOWCAP);
         basicBlockItem(NTBlocks.PORCINI);
+        basicBlockItem(NTBlocks.INKCAP);
+        basicBlockItem(NTBlocks.DEATHCAP);
+        basicBlockItem(NTBlocks.SPANISH_MOSS);
+        for (var cap : java.util.List.of(NTBlocks.INKCAP_BLOCK, NTBlocks.DEATHCAP_BLOCK)) {
+            String capName = cap.getId().getPath();
+            withExistingParent(capName, modLoc("block/" + capName + "_inventory"));
+        }
 
         basicItem(NTItems.ALMOND.get());
         basicItem(NTItems.PISTACHIO.get());

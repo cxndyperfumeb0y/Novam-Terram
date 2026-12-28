@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "novamterram:config",
+      "key": "piedmont"
+    }
+  ],
   "structures": [
     {
       "structure": "novamterram:village_piedmont",

@@ -109,6 +109,14 @@
       "element": {
         "element_type": "minecraft:empty_pool_element"
       }
+    },
+    {
+      "element": {
+        "element_type": "minecraft:feature_pool_element",
+        "feature": "novamterram:village_banner_blue_spruce",
+        "projection": "rigid"
+      },
+      "weight": 3
     }
   ]
 }

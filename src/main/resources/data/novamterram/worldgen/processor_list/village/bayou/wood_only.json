@@ -1,0 +1,17 @@
+{
+  "processors": [
+    {
+      "processor_type": "novamterram:village_wood",
+      "from": [
+        "oak"
+      ],
+      "to": "cypress",
+      "frame": "cypress",
+      "rock": "travertine",
+      "pots": [
+        "novamterram:potted_cypress_sapling",
+        "novamterram:potted_alder_sapling"
+      ]
+    }
+  ]
+}

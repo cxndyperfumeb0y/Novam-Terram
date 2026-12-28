@@ -1,9 +1,7 @@
 {
+  "replace": true,
   "values": [
-    {
-      "id": "novamterram:cypress_fen",
-      "required": false
-    },
+    "minecraft:mangrove_swamp",
     {
       "id": "novamterram:mirror_mire",
       "required": false

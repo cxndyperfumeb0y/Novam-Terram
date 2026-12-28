@@ -23,6 +23,10 @@ public class NTItemTagProvider extends ItemTagsProvider {
         super(output, lookupProvider, blockTags, NovamTerram.MOD_ID, existingFileHelper);
     }
 
+    private static net.minecraft.tags.TagKey<net.minecraft.world.item.Item> common(String path) {
+        return ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", path));
+    }
+
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         // ==========================================
@@ -48,6 +52,34 @@ public class NTItemTagProvider extends ItemTagsProvider {
         copy(BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
         copy(Tags.Blocks.STONES, Tags.Items.STONES);
         copy(Tags.Blocks.COBBLESTONES, Tags.Items.COBBLESTONES);
+
+        // ---- common ("c:") tags: copied from the block tags we define for them ----
+        for (String path : java.util.List.of("stripped_logs", "stripped_woods", "fences", "fences/wooden", "fence_gates", "fence_gates/wooden",
+                "cobblestones/normal", "cobblestones/mossy", "sands", "sandstone/blocks", "sandstone/slabs", "sandstone/stairs")) {
+            copy(NTBlockTagProvider.commonBlock(path), common(path));
+        }
+
+        // ---- food tags: every edible item of ours is a food, and the kinds below let other mods' recipes take them ----
+        for (var entry : NTItems.ITEMS.getEntries()) {
+            if (entry.get().components().has(net.minecraft.core.component.DataComponents.FOOD)) {
+                this.tag(Tags.Items.FOODS).add(entry.get());
+            }
+        }
+        this.tag(common("foods/berry")).add(NTItems.BLUEBERRY.get(), NTItems.CRANBERRY.get(), NTItems.HUCKLEBERRY.get(), NTItems.MYRTLE_BERRY.get());
+        this.tag(common("foods/fruit")).add(NTItems.BANANA.get(), NTItems.PINEAPPLE.get(), NTItems.PAPAYA.get(), NTItems.PASSION_FRUIT.get(),
+                NTItems.POMEGRANATE.get(), NTItems.BLUEBERRY.get(), NTItems.CRANBERRY.get(), NTItems.HUCKLEBERRY.get());
+        this.tag(common("foods/pie")).add(NTItems.BERRY_PIE.get());
+        this.tag(common("foods/bread")).add(NTItems.BANANA_BREAD.get());
+        this.tag(common("foods/soup")).add(NTItems.FORAGERS_STEW.get(), NTItems.SAFFRON_STEW.get(), NTItems.WHITE_PUMPKIN_SOUP.get(),
+                NTItems.STRIPED_SQUASH_SOUP.get(), NTItems.TROPICAL_FRUIT_BOWL.get());
+        this.tag(common("foods/candy")).add(NTItems.CHOCOLATE_BAR.get(), NTItems.CHOCOLATE_BANANA.get());
+        this.tag(common("foods/jam")).add(NTItems.BERRY_JAM.get());
+        this.tag(common("nuts")).add(NTItems.ALMOND.get(), NTItems.PISTACHIO.get());
+        this.tag(common("crops/banana")).add(NTItems.BANANA.get());
+        var patterns = this.tag(net.candyperfumeboy.novamterram.item.NTItemTags.VILLAGE_BANNER_PATTERNS);
+        for (var pattern : NTItems.VILLAGE_PATTERNS.values()) {
+            patterns.add(pattern.get());
+        }
 
         // Cobbled rock works for stone tools and stone-style crafting, like cobblestone
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
@@ -165,7 +197,8 @@ public class NTItemTagProvider extends ItemTagsProvider {
         // --- NEW BLOCKS ---
         this.tag(ItemTags.DIRT).add(NTBlocks.SAFFRON_MOSS.get().asItem());
         // every mushroom, ours and vanilla's, so the soups and stews take any of them
-        this.tag(Tags.Items.MUSHROOMS).add(NTBlocks.PORCINI.get().asItem(), NTBlocks.CHANTERELLE_ITEM.get(), NTBlocks.GLOWCAP.get().asItem());
+        this.tag(Tags.Items.MUSHROOMS).add(NTBlocks.PORCINI.get().asItem(), NTBlocks.CHANTERELLE_ITEM.get(), NTBlocks.GLOWCAP.get().asItem(),
+                NTBlocks.INKCAP.get().asItem());   // the deathcap is left out on purpose: it must not make safe mushroom stew
         this.tag(ItemTags.SAND).add(NTBlocks.AMBER_SAND.get().asItem());
         this.tag(ItemTags.SAND).add(NTBlocks.WHITE_SAND.get().asItem());
         this.tag(ItemTags.SAND).add(NTBlocks.OLIVINE_SAND.get().asItem());

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "novamterram:config",
+      "key": "autumnal"
+    }
+  ],
   "structures": [
     {
       "structure": "novamterram:village_autumnal",

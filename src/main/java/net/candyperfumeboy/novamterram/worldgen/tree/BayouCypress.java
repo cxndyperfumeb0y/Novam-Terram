@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * The bald cypress of the Cypress Fen. It stands in the shallows with a flared, fluted foot, a tall straight trunk,
  * and a flat-topped crown of wide horizontal boughs, each carrying a thin plate of feathery foliage and curtains of
- * hanging moss (vines). The ghost kind is the same tree long dead: a grey spar with a snapped top and a few broken limbs.
+ * hanging Spanish moss. The ghost kind is the same tree long dead: a grey spar with a snapped top and a few broken limbs.
  */
 public class BayouCypress extends Feature<HandTreeConfiguration> {
     public enum Kind { LIVE, GHOST }
@@ -115,11 +115,11 @@ public class BayouCypress extends Feature<HandTreeConfiguration> {
         tree.leaf(base.above(height + 1));
         tree.finish();
 
-        // Hanging moss (vines) from the rim of the crown
+        // Spanish moss hanging in curtains from the rim of the crown
         List<BlockPos> rim = new ArrayList<>(tree.leafPositions());
         for (BlockPos leaf : rim) {
-            if (random.nextFloat() < 0.14F) {
-                tree.hangVine(leaf, Direction.Plane.HORIZONTAL.getRandomDirection(random), 2 + random.nextInt(4));
+            if (random.nextFloat() < 0.22F) {
+                tree.hangMoss(leaf, 2 + random.nextInt(5));
             }
         }
         return true;

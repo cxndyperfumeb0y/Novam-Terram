@@ -57,6 +57,10 @@ public class NTEntities {
             creature("songbird", SongbirdEntity::new, builder -> builder
                     .sized(0.4F, 0.5F).eyeHeight(0.35F).clientTrackingRange(8));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.owl.OwlEntity>> OWL =
+            creature("owl", net.candyperfumeboy.novamterram.entities.custom.owl.OwlEntity::new, builder -> builder
+                    .sized(0.5F, 0.95F).eyeHeight(0.8F).clientTrackingRange(8));
+
     public static final DeferredHolder<EntityType<?>, EntityType<SpectacledBearEntity>> SPECTACLED_BEAR =
             creature("spectacled_bear", SpectacledBearEntity::new, builder -> builder
                     .sized(1.4F, 1.4F).clientTrackingRange(10));
@@ -92,6 +96,19 @@ public class NTEntities {
         return ENTITY_TYPES.register(name, () -> settings.apply(EntityType.Builder.of(
                 net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity::new, MobCategory.WATER_AMBIENT)
                 .clientTrackingRange(4)).build(name));
+    }
+
+    // --- Frog variants (update 116): the Cypress Bayou's bullfrogs and tree frogs, the cool Swamp's bog and leopard frogs ---
+    public static final DeferredRegister<net.minecraft.world.entity.animal.FrogVariant> FROG_VARIANTS =
+            DeferredRegister.create(Registries.FROG_VARIANT, NovamTerram.MOD_ID);
+    public static final DeferredHolder<net.minecraft.world.entity.animal.FrogVariant, net.minecraft.world.entity.animal.FrogVariant> BULLFROG = frogVariant("bullfrog");
+    public static final DeferredHolder<net.minecraft.world.entity.animal.FrogVariant, net.minecraft.world.entity.animal.FrogVariant> TREEFROG = frogVariant("treefrog");
+    public static final DeferredHolder<net.minecraft.world.entity.animal.FrogVariant, net.minecraft.world.entity.animal.FrogVariant> BOG_FROG = frogVariant("bog_frog");
+    public static final DeferredHolder<net.minecraft.world.entity.animal.FrogVariant, net.minecraft.world.entity.animal.FrogVariant> LEOPARD_FROG = frogVariant("leopard_frog");
+
+    private static DeferredHolder<net.minecraft.world.entity.animal.FrogVariant, net.minecraft.world.entity.animal.FrogVariant> frogVariant(String name) {
+        return FROG_VARIANTS.register(name, () -> new net.minecraft.world.entity.animal.FrogVariant(
+                ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/frog/" + name + ".png")));
     }
 
     // --- Cat Variants ---
@@ -142,5 +159,6 @@ public class NTEntities {
         net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.registerEntities();
         ENTITY_TYPES.register(eventBus);
         CAT_VARIANTS.register(eventBus);
+        FROG_VARIANTS.register(eventBus);
     }
 }

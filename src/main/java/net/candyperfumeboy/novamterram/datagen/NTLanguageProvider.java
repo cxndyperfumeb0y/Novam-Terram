@@ -58,7 +58,7 @@ public class NTLanguageProvider extends LanguageProvider {
         biomeName(NTBiomes.HEATH, "Highland Heath");
         biomeName(NTBiomes.BLACKWOOD_FOREST, "The Blackwoods");
         biomeName(NTBiomes.ROYAL_FOREST, "Royal Grove");
-        biomeName(NTBiomes.CYPRESS_FEN, "Cypress Swamp");
+        biomeName(NTBiomes.CYPRESS_FEN, "Cypress Bayou");
         biomeName(NTBiomes.AMBER_SANDS, "Amber Badlands");
         addItem(NTItems.HEATHER_HONEY, "Heather Honey");
         addItem(NTItems.MYRTLE_BERRY, "Myrtle Berry");
@@ -91,6 +91,16 @@ public class NTLanguageProvider extends LanguageProvider {
         // Creative tab
         add("creativetab.novam_terram_tab", "Novam Terram");
         add("filled_map.novamterram.village", "Village Map");
+
+        // Village crests: the loom names a banner "<colour> <village> Crest", and the pattern item says which crest it is
+        var crestIds = net.candyperfumeboy.novamterram.item.custom.VillageBanners.IDS;
+        var crestNames = net.candyperfumeboy.novamterram.item.custom.VillageBanners.NAMES;
+        for (int i = 0; i < crestIds.size(); i++) {
+            add("item.novamterram." + crestIds.get(i) + "_banner_pattern.desc", crestNames.get(i) + " Crest");
+            for (net.minecraft.world.item.DyeColor dye : net.minecraft.world.item.DyeColor.values()) {
+                add("block.novamterram.banner." + crestIds.get(i) + "." + dye.getName(), toTitle(dye.getName()) + " " + crestNames.get(i) + " Crest");
+            }
+        }
 
         // Tea kettle: tooltips, action-bar messages, EMI
         add("emi.category.novamterram.kettle_brewing", "Kettle Brewing");
@@ -224,6 +234,7 @@ public class NTLanguageProvider extends LanguageProvider {
         sections.put("rocks", "Rocks and Stone");
         sections.put("features", "Features");
         sections.put("landmarks", "Landmarks");
+        sections.put("villages", "Villages");
         sections.put("new_mobs", "New Mobs");
         sections.put("mob_improvements", "Mob Improvements");
         sections.forEach((section, title) -> {

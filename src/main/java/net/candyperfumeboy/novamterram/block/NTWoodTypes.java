@@ -54,6 +54,9 @@ public class NTWoodTypes {
     public static final BlockSetType POPLAR_SET = BlockSetType.register(new BlockSetType("poplar"));
     public static final WoodType POPLAR = WoodType.register(new WoodType("novamterram:poplar", POPLAR_SET));
 
+    public static final BlockSetType CYPRESS_SET = BlockSetType.register(new BlockSetType("cypress"));
+    public static final WoodType CYPRESS = WoodType.register(new WoodType("novamterram:cypress", CYPRESS_SET));
+
     public static final BlockSetType ROSEWOOD_SET = BlockSetType.register(new BlockSetType("rosewood"));
     public static final WoodType ROSEWOOD = WoodType.register(new WoodType("novamterram:rosewood", ROSEWOOD_SET));
 

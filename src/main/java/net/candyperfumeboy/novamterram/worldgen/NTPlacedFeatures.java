@@ -213,7 +213,7 @@ public class NTPlacedFeatures {
 
     private static java.util.Map<String, ResourceKey<PlacedFeature>> villageTrees() {
         java.util.Map<String, ResourceKey<PlacedFeature>> map = new java.util.LinkedHashMap<>();
-        for (String name : new String[]{"teak", "balsa", "mahogany", "miombo", "willow", "rosewood", "poplar", "hickory", "red_spruce", "maple"}) {
+        for (String name : new String[]{"teak", "balsa", "mahogany", "miombo", "willow", "rosewood", "poplar", "hickory", "red_spruce", "maple", "cypress", "alder"}) {
             map.put(name, registerKey("village_tree_" + name));
         }
         return java.util.Collections.unmodifiableMap(map);
@@ -530,6 +530,7 @@ public class NTPlacedFeatures {
         net.candyperfumeboy.novamterram.worldgen.biome.features.MistyOverhaul.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.TaigaRevamp.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.GloomRevamp.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.SwampOverhaul.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.NewBiomeFeatures.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.BurrowFeatures.placed(context);
         gateSource = null;

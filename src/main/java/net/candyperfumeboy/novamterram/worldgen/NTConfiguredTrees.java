@@ -337,11 +337,13 @@ final class NTConfiguredTrees {
                 PlacementUtils.inlinePlaced(configured.getOrThrow(SILVERBIRCH_WEEPING_KEY))));
         // Cypress Fen: the bald cypress (see BayouCypress) and its dead grey cousin
         register(context, FEN_CYPRESS_KEY, NTFeatures.BAYOU_CYPRESS.get(),
-                hand(Blocks.OAK_LOG, Blocks.OAK_LEAVES, 14, 5.0F, 0F));
+                hand(NTBlocks.CYPRESS.log.get(), NTBlocks.CYPRESS.leaves.get(), 14, 5.0F, 0F));
+        register(context, CYPRESS_TREE_KEY, NTFeatures.BAYOU_CYPRESS.get(),
+                hand(NTBlocks.CYPRESS.log.get(), NTBlocks.CYPRESS.leaves.get(), 10, 3.4F, 0F));
         register(context, FEN_TUPELO_KEY, NTFeatures.FEN_TUPELO_TREE.get(),
                 hand(Blocks.MANGROVE_LOG, Blocks.JUNGLE_LEAVES, 8, 3.0F, 0F));
         register(context, FEN_POND_CYPRESS_KEY, NTFeatures.FEN_POND_CYPRESS_TREE.get(),
-                hand(Blocks.OAK_LOG, Blocks.OAK_LEAVES, 11, 2.0F, 0F));
+                hand(NTBlocks.CYPRESS.log.get(), NTBlocks.CYPRESS.leaves.get(), 11, 2.0F, 0F));
         register(context, FEN_BUTTONBUSH_KEY, NTFeatures.FEN_BUTTONBUSH.get(),
                 hand(Blocks.OAK_LOG, Blocks.FLOWERING_AZALEA_LEAVES, 2, 2.0F, 0F));
         register(context, CARR_CLUMP_KEY, NTFeatures.CARR_ALDER_CLUMP.get(),
@@ -349,7 +351,7 @@ final class NTConfiguredTrees {
         register(context, CARR_SALLOW_KEY, NTFeatures.FEN_BUTTONBUSH.get(),
                 hand(NTBlocks.ALDER.log.get(), NTBlocks.ALDER.leaves.get(), 2, 2.0F, 0F));
         register(context, FEN_GHOST_CYPRESS_KEY, NTFeatures.BAYOU_GHOST_CYPRESS.get(),
-                hand(Blocks.OAK_LOG, Blocks.OAK_LEAVES, 9, 2.0F, 0F));
+                hand(NTBlocks.CYPRESS.log.get(), NTBlocks.CYPRESS.leaves.get(), 9, 2.0F, 0F));
         // Larch Muskeg: lacy gold larches and drowned grey snags (see LarchTree); willow shrubs are low catkin thickets
         register(context, LARCH_TREE_KEY, NTFeatures.LARCH_TREE.get(),
                 hand(NTBlocks.LARCH.log.get(), NTBlocks.LARCH.leaves.get(), 13, 3.4F, 0F));

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "novamterram:config",
+      "key": "willow"
+    }
+  ],
   "structures": [
     {
       "structure": "novamterram:village_willow",

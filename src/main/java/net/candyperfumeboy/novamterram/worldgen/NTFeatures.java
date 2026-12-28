@@ -304,6 +304,16 @@ public class NTFeatures {
             FEATURES.register("nurse_log", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.NurseLog(
                     net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
 
+    /** Spanish moss let down from the trees that already stand around (see SpanishMossFeature). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.SpanishMossFeature> SPANISH_MOSS =
+            FEATURES.register("spanish_moss", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.SpanishMossFeature(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.SpanishMossFeature.Config.CODEC));
+
+    /** A village's own banner on a post (see VillageBanner); the village template pools place it. */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.structure.VillageBanner> VILLAGE_BANNER =
+            FEATURES.register("village_banner", () -> new net.candyperfumeboy.novamterram.worldgen.structure.VillageBanner(
+                    net.candyperfumeboy.novamterram.worldgen.structure.VillageBanner.Config.CODEC));
+
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.BuriedFind> BURIED_FIND_LAND =
             FEATURES.register("buried_find_land", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.BuriedFind(
                     net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC, false));

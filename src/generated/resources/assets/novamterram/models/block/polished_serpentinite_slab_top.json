@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "novamterram:block/polished_serpentinite",
-    "side": "novamterram:block/polished_serpentinite",
-    "top": "novamterram:block/polished_serpentinite"
-  }
-}

@@ -92,11 +92,21 @@ public class NTDataMapProvider extends DataMapProvider {
             composters.add(fruit.getId(), new Compostable(0.5F), false);
         }
         composters.add(NTItems.CHOCOLATE_BAR.getId(), new Compostable(0.85F), false);
+        composters.add(NTItems.BERRY_PIE.getId(), new Compostable(1.0F), false);
+        composters.add(NTItems.BANANA_BREAD.getId(), new Compostable(0.85F), false);
+        composters.add(NTItems.BERRY_JAM.getId(), new Compostable(0.65F), false);
+        composters.add(NTItems.CHOCOLATE_BANANA.getId(), new Compostable(0.85F), false);
+        composters.add(NTItems.HONEYED_BERRIES.getId(), new Compostable(0.5F), false);
         composters.add(NTItems.ALMOND.getId(), new Compostable(0.3F), false);
         composters.add(NTItems.PISTACHIO.getId(), new Compostable(0.3F), false);
         composters.add(NTBlocks.CHANTERELLE.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.PORCINI.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.GLOWCAP.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.INKCAP.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.DEATHCAP.getId(), new Compostable(0.65F), false);
+        composters.add(NTBlocks.SPANISH_MOSS.getId(), new Compostable(0.3F), false);
+        composters.add(NTBlocks.INKCAP_BLOCK.getId(), new Compostable(0.85F), false);
+        composters.add(NTBlocks.DEATHCAP_BLOCK.getId(), new Compostable(0.85F), false);
         composters.add(NTBlocks.WHITE_PUMPKIN.getId(), new Compostable(0.65F), false);
         composters.add(NTBlocks.STRIPED_SQUASH.getId(), new Compostable(0.65F), false);
         composters.add(NTItems.HICKORY_NUT.getId(), new Compostable(0.3F), false);

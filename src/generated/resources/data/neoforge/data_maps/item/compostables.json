@@ -42,6 +42,9 @@
     "novamterram:banana": {
       "chance": 0.5
     },
+    "novamterram:banana_bread": {
+      "chance": 0.85
+    },
     "novamterram:banana_leaves": {
       "chance": 0.3
     },
@@ -53,6 +56,12 @@
     },
     "novamterram:baobab_sapling": {
       "chance": 0.3
+    },
+    "novamterram:berry_jam": {
+      "chance": 0.65
+    },
+    "novamterram:berry_pie": {
+      "chance": 1.0
     },
     "novamterram:bleeding_heart": {
       "chance": 0.65
@@ -87,6 +96,9 @@
     "novamterram:chanterelle": {
       "chance": 0.65
     },
+    "novamterram:chocolate_banana": {
+      "chance": 0.85
+    },
     "novamterram:chocolate_bar": {
       "chance": 0.85
     },
@@ -98,6 +110,18 @@
     },
     "novamterram:cranberry_bush": {
       "chance": 0.5
+    },
+    "novamterram:cypress_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:cypress_sapling": {
+      "chance": 0.3
+    },
+    "novamterram:deathcap": {
+      "chance": 0.65
+    },
+    "novamterram:deathcap_block": {
+      "chance": 0.85
     },
     "novamterram:desert_marigold": {
       "chance": 0.65
@@ -147,11 +171,20 @@
     "novamterram:hickory_sapling": {
       "chance": 0.3
     },
+    "novamterram:honeyed_berries": {
+      "chance": 0.5
+    },
     "novamterram:huckleberry": {
       "chance": 0.3
     },
     "novamterram:huckleberry_bush": {
       "chance": 0.5
+    },
+    "novamterram:inkcap": {
+      "chance": 0.65
+    },
+    "novamterram:inkcap_block": {
+      "chance": 0.85
     },
     "novamterram:iris": {
       "chance": 0.65
@@ -350,6 +383,9 @@
     },
     "novamterram:snowdrop": {
       "chance": 0.65
+    },
+    "novamterram:spanish_moss": {
+      "chance": 0.3
     },
     "novamterram:striped_squash": {
       "chance": 0.65

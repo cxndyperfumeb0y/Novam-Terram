@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:swamp",
+  "features": [
+    "novamterram:swamp_alder",
+    "novamterram:swamp_big_inkcap",
+    "novamterram:swamp_big_deathcap",
+    "novamterram:swamp_big_red_mushroom",
+    "novamterram:swamp_big_brown_mushroom",
+    "novamterram:swamp_inkcaps",
+    "novamterram:swamp_deathcaps",
+    "novamterram:swamp_spanish_moss"
+  ],
+  "step": "vegetal_decoration"
+}

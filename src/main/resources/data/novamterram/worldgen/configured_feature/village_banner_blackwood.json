@@ -1,0 +1,9 @@
+{
+  "type": "novamterram:village_banner",
+  "config": {
+    "pattern": "novamterram:blackwood",
+    "base": "black",
+    "color": "red",
+    "post": "novamterram:stripped_red_spruce_log"
+  }
+}

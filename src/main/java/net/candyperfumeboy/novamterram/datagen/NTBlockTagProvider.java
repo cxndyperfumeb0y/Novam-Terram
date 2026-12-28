@@ -24,6 +24,19 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         return BlockTags.create(net.minecraft.resources.ResourceLocation.withDefaultNamespace(name));
     }
 
+    static net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> commonBlock(String path) {
+        return BlockTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", path));
+    }
+
+    /** Puts one of our sandstone blocks (found by its name) into a common sandstone tag; names that do not exist are skipped. */
+    private void commonSandstone(String tagPath, String blockName) {
+        var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, blockName));
+        if (block != net.minecraft.world.level.block.Blocks.AIR) {
+            tag(commonBlock(tagPath)).add(block);
+        }
+    }
+
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         // --- TEA KETTLE: the kettle and the fireplace are picked up with a pickaxe; the kettle sits over any of these heat sources ---
@@ -65,7 +78,12 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                         NTBlocks.RED_MYRTLE_LEAVES.get(),NTBlocks.PURPLE_MYRTLE_LEAVES.get(),
                         NTBlocks.OLIVE_LEAVES.get(), NTBlocks.OLIVE_HANGING.get(),
                         NTBlocks.BANANA_LEAVES.get(), NTBlocks.BANANA_HANGING.get());
-        tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.BANANA_STEM.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.BANANA_STEM.get(), NTBlocks.INKCAP_BLOCK.get(), NTBlocks.DEATHCAP_BLOCK.get());
+        // Spanish moss hangs and climbs like a vine
+        tag(BlockTags.CLIMBABLE).add(NTBlocks.SPANISH_MOSS.get());
+        tag(BlockTags.FALL_DAMAGE_RESETTING).add(NTBlocks.SPANISH_MOSS.get());
+        tag(BlockTags.SWORD_EFFICIENT).add(NTBlocks.SPANISH_MOSS.get());
+        tag(BlockTags.REPLACEABLE).add(NTBlocks.SPANISH_MOSS.get());
 
         // --- ROCKS ---
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
@@ -149,6 +167,32 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         // goats climb on stone: every rock of ours is a goat's footing too
         for (NTRockSet rock : NTBlocks.ROCK_SETS) {
             tag(vanillaBlockTag("goats_spawnable_on")).add(rock.rock.get());
+        }
+
+        // --- COMMON ("c:") TAGS, so other mods and datapacks recognise our woods, stones and sands ---
+        for (NTWoodSet set : NTBlocks.WOOD_SETS) {
+            tag(commonBlock("stripped_logs")).add(set.strippedLog.get());
+            tag(commonBlock("stripped_woods")).add(set.strippedWood.get());
+            tag(commonBlock("fences")).add(set.fence.get());
+            tag(commonBlock("fences/wooden")).add(set.fence.get());
+            tag(commonBlock("fence_gates")).add(set.fenceGate.get());
+            tag(commonBlock("fence_gates/wooden")).add(set.fenceGate.get());
+        }
+        for (NTRockSet rock : NTBlocks.ROCK_SETS) {
+            tag(commonBlock("cobblestones/normal")).add(rock.cobble.get());
+            tag(commonBlock("cobblestones/mossy")).add(rock.mossyCobble.get());
+        }
+        tag(commonBlock("sands")).add(NTBlocks.OLIVINE_SAND.get(), NTBlocks.AMBER_SAND.get(), NTBlocks.WHITE_SAND.get());
+        for (String sand : java.util.List.of("olivine", "amber", "white")) {
+            for (String name : java.util.List.of(sand + "_sandstone", "cut_" + sand + "_sandstone", "chiseled_" + sand + "_sandstone", "smooth_" + sand + "_sandstone")) {
+                commonSandstone("sandstone/blocks", name);
+            }
+            for (String name : java.util.List.of(sand + "_sandstone_slab", "cut_" + sand + "_sandstone_slab", "smooth_" + sand + "_sandstone_slab")) {
+                commonSandstone("sandstone/slabs", name);
+            }
+            for (String name : java.util.List.of(sand + "_sandstone_stairs", "smooth_" + sand + "_sandstone_stairs")) {
+                commonSandstone("sandstone/stairs", name);
+            }
         }
 
         for (var pot : NTBlocks.POTTED_SAPLINGS) {

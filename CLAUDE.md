@@ -406,4 +406,56 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 - Villages now: blackwood (red spruce, slate), autumnal (maple/larch, slate), miombo (miombo/baobab, serpentinite), piedmont (poplar/hickory, gneiss), ozark (hickory, limestone), willow (willow/alder, shale), jungle (teak/mahogany/balsa, limestone; jungle, bamboo jungle, karst jungle), rainforest (mahogany/teak/balsa, shale), sparse_jungle (teak/balsa, limestone), monsoon (rosewood/teak, shale), amber_sands (desert base, amber sandstone), blue spruce (slate). Salts 71230011-21. Village trees are placed features `village_tree_<wood>` (NTPlacedFeatures.VILLAGE_TREES), registered unmodified by the gate.
 - Every one of our biomes has a dominant rock that covers the ground everywhere (the `when(blotch, ...)` wrappers were removed, except Cypress Fen).
 - Landmark gate regex now includes andean needle/stub/twin.
-- Villages cannot be switched off in the config (structure sets are data, not features).
+- Villages have config switches (`villages.*`): a `novamterram:config` data condition (`ConfigCondition`, registered under CONDITION_CODECS) in each village structure_set JSON via `neoforge:conditions`. Master `villages.enable_villages` plus one per village.
+
+## Update 111 (reverted in 112)
+- A bad duplicate check (Pillow `getbbox` on RGBA looks at alpha only) wrongly reported the stripped logs identical to the logs, and they were redrawn. They were already distinct; update 112 restores the originals.
+
+## Update 113
+- Village config toggles (see Update 110 note): `Config.villageEnabled(id)`, `ConfigCondition`, `neoforge:conditions` on the 12 village structure sets. Lang section "Villages".
+- Wood texture audit (correct RGB comparison): no wood part is a copy of a vanilla texture, no duplicate parts within a wood, every wood has door, trapdoor, sign, hanging sign, boat, chest boat and sapling textures. Close to vanilla (mean difference under 12): teak planks (oak), pistachio/hickory/almond/maple logs (acacia), mahogany logs and planks (dark oak, mangrove), balsa log (dark oak), red cedar planks (jungle), red spruce planks (spruce), alder planks (oak). Orphan sign textures from removed woods: bigleaf_maple, sitka_spruce, hemlock (signs and hanging).
+
+## Update 114 (bundles 110-114 for the user)
+- Redrawn: `item/banana`, `item/chocolate_banana`, `block/banana_leaves` (procedural, pixel art; leaf has a midrib, slanting veins and torn slits).
+- Huckleberry bush stages 0-2 now differ from blueberry (same bush; stage 0-1 bronze new growth, stage 2 pink flowers). Stage 3 berries already differed.
+- Wood identity pass (colour only, shape and grain kept): planks family recoloured for teak, alder, mahogany, red cedar, red spruce (planks, doors, trapdoors, stripped logs, signs, hanging signs, boats, chest boats, item icons, gui hanging sign). Logs of almond, hickory, pistachio, maple, red cedar, teak, mahogany, balsa re-ramped to their own palette and flipped/offset so they no longer share a pattern with acacia/dark oak. Mahogany log top too.
+- Per user review: pistachio and maple logs reverted to the originals; balsa log, and all teak and mahogany textures, are a 50% blend of old and new.
+- Removed (user-approved cleanup script): stale sign textures for bigleaf_maple, sitka_spruce, hemlock (plain and hanging). Only comments still mention those names.
+
+## Update 115
+- Village banners: 12 data banner patterns (`data/novamterram/banner_pattern/<id>.json`, one per village family, ids = `VillageBanners.IDS`), pattern items `<id>_banner_pattern` (component `provides_banner_patterns` -> tag `novamterram:pattern_item/<id>`), textures `entity/banner/<id>.png` + `entity/shield/<id>.png` (64x64, white mask; front at (1,1), back at (22,1)), item icons. Lang: `block.novamterram.banner.<id>.<color>` and `item.novamterram.<id>_banner_pattern.desc` (generated in NTLanguageProvider.addText).
+- `VillageBanner` feature (`novamterram:village_banner`, config pattern/base/color/post) places a 2-block post with the banner; hand-written configured+placed features `village_banner_<id>` are listed as `feature_pool_element` (weight 3) in each village's `decor.json`.
+- Trades (NTTrades.villageTrades): villagers are matched by the BIOME they stand in (`inBiomes`) since families share vanilla villager types. Masons: local cobble/polished/bricks/chiseled (amber sandstone for Amber Sands); shepherds: two regional dyes, the village banner (3 emeralds) and the crest pattern item (8); farmers: blueberry/huckleberry buy, berry jam, berry pie, banana buy and banana bread/chocolate banana/tropical bowl.
+- New foods: `banana_bread` (shaped), `berry_jam` (bowl food). Composter values added for berry pie, bread, jam, chocolate banana, honeyed berries.
+- Tags: all edible items of ours go in `c:foods`; plus `c:foods/{berry,fruit,pie,bread,soup,candy,jam}`, `c:nuts`, `c:crops/banana`, `novamterram:village_banner_patterns`; blocks and items `c:stripped_logs`, `c:stripped_woods`, `c:fences(/wooden)`, `c:fence_gates(/wooden)`, `c:cobblestones/{normal,mossy}`, `c:sands`, `c:sandstone/{blocks,slabs,stairs}` (block tags defined in NTBlockTagProvider.commonBlock, copied to items).
+- Textures redrawn to sit beside vanilla (loaf, bowl seen from above, banner cloth item).
+
+## Update 116 (swamps overhaul; includes update 115)
+- Climate split: Cypress Fen ("Cypress Bayou" in lang) takes the warm half of the vanilla Swamp slot (`NTOverworldRegion`: `.temperature(-0.15, 1.0)`), the cool half stays vanilla Swamp. `density_function/bayou_channel_boost.json` temperature spline moved to match (-0.2/-0.15).
+- New wood: cypress (`NTBlocks.CYPRESS`, `NTWoodTypes.CYPRESS`, tree grower, boats, trades, all textures). Fen trees (`NTConfiguredTrees` FEN_*, bayou cypress) use it; `CYPRESS_TREE_KEY` is also the sapling tree and the `village_tree_cypress` feature. The Cypress Fen's sunken log is cypress (Mirror Mire keeps stripped oak).
+- Spanish moss: `SpanishMossBlock` (vine-like, climbable, random-tick growth, TIP property), `SpanishMossFeature` (hangs from leaves/logs), `TreeBuilder.hangMoss` used by `BayouCypress`.
+- Mushrooms: `INKCAP`, `DEATHCAP` (small; deathcap poisons, deliberately NOT in `c:mushrooms`), `INKCAP_BLOCK`, `DEATHCAP_BLOCK` (huge, `HugeMushroomBlock`, multipart blockstate generated in `NTBlockStateProvider.hugeMushroom`). Inkcap crafts black dye.
+- `SwampOverhaul` (worldgen/biome/features): configured + placed features for bayou and vanilla Swamp (alder, big/small mushrooms, moss, mud). Two biome modifiers on `Biomes.SWAMP`. GloomRevamp no longer adds wisteria or red/brown shrooms to the Swamp.
+- Owl (`OwlEntity`, barred/screech, night hunter, perches by day, `Config.ENABLE_OWL`), spawns in the bayou (biome factory) and the Swamp (`owls_swamp` modifier). No custom sounds: vanilla flute pitched down.
+- Frogs: variants `bullfrog`, `treefrog` (bayou), `bog_frog`, `leopard_frog` (Swamp) in `NTEntities.FROG_VARIANTS`; assigned by `FrogMixin` (`Frog.finalizeSpawn`) through `FrogVariants`, switch `mob_improvements.enable_swamp_frogs`; frogs also spawn more often (`frogs_swamp`).
+- Witch huts: custom structure `novamterram:witch_hut` (`WoodenWitchHut`, wrapper piece `WoodenWitchHutPiece` holding a vanilla `SwampHutPiece` and re-skinning spruce/oak to cypress (bayou, with hanging moss) or alder (Swamp)). Structure sets spacing 26/8, salts 71230031/32, switch `villages.enable_swamp_witch_huts` (condition key `witch_huts`). `minecraft:worldgen/biome/has_structure/swamp_hut` is replaced so only the mangrove swamp keeps the vanilla hut.
+- Villages: `bayou` (cypress, travertine, biome cypress_fen) and `swamp` (alder, soapstone, biome minecraft:swamp), cloned from the willow village JSON; salts 71230022/23; ids added to `Config.VILLAGE_IDS`, `VillageBanners`, `NTTrades.families`, village tags; banner crests drawn (`entity/banner/{bayou,swamp}.png`, item icons).
+- Update 115 (banners, trades, berry/banana uses, common tags) is merged into this package.
+
+## Update 117
+- Fix: `FrogVariant` lives in `net.minecraft.world.entity.animal` (not `.frog`).
+- Vanilla huge red/brown mushrooms are back in the Swamp (`SWAMP_BIG_RED/BROWN`, vanilla `TreeFeatures.HUGE_*`).
+- Frog mechanics: variants have a temperature class (bullfrog warm -> pearlescent froglight, tree/leopard frog temperate -> ochre, bog frog cold -> verdant); `FrogVariants.onFroglightDropped` recolours a froglight item dropped next to our frog. `minecraft:frog_food` also holds silverfish and endermites; owls hunt frogs and tadpoles.
+
+## Update 118
+- Fix: `FlyingAnimal` is `net.minecraft.world.entity.animal.FlyingAnimal`.
+- Owl mechanics: feed raw rabbit/chicken (heals, trust for 10 min); trusted owl drops feathers and gives its player night vision at night within 8 blocks; roosting owls shed feathers and wake when a non-sneaking player comes within 3 blocks; owls roost in thunderstorms too. Slow work runs once a second (`slowTick`).
+
+## Update 119
+- Fix: 1.21.1 has no `PROVIDES_BANNER_PATTERNS` component; village pattern items are `BannerPatternItem(TagKey, props)` (tag `novamterram:pattern_item/<id>`, desc key `item.novamterram.<id>_banner_pattern.desc`).
+
+## Update 120
+- Fix: duplicate `swamp_hut.json` (hand-written vs generated). The vanilla `has_structure/swamp_hut` tag is now replaced in `NTBiomeTagsProvider` (mangrove swamp, Mirror Mire, muskeg); the hand-written file was deleted.
+
+## Update 121
+- Fix: configured feature key `cypress_tree` already existed; the new bayou cypress (sapling tree, village tree) is `bayou_cypress_tree` (`CYPRESS_TREE_KEY`).

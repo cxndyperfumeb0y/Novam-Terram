@@ -1,0 +1,9 @@
+{
+  "type": "novamterram:village_banner",
+  "config": {
+    "pattern": "novamterram:blue_spruce",
+    "base": "light_blue",
+    "color": "blue",
+    "post": "novamterram:stripped_blue_spruce_log"
+  }
+}

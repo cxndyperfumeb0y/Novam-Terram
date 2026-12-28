@@ -1,0 +1,17 @@
+{
+  "processors": [
+    {
+      "processor_type": "novamterram:village_wood",
+      "from": [
+        "oak"
+      ],
+      "to": "alder",
+      "frame": "alder",
+      "rock": "soapstone",
+      "pots": [
+        "novamterram:potted_alder_sapling",
+        "novamterram:potted_weeping_willow_sapling"
+      ]
+    }
+  ]
+}

@@ -120,6 +120,18 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .requires(Items.SUGAR).requires(Items.EGG)
                 .unlockedBy("has_blueberry", has(NTItems.BLUEBERRY.get()))
                 .save(recipeOutput);
+        // Banana bread: wheat either side of a banana, with sugar, like a loaf of bread
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, NTItems.BANANA_BREAD.get())
+                .define('W', Items.WHEAT).define('B', NTItems.BANANA.get()).define('S', Items.SUGAR)
+                .pattern("WBW").pattern("BSB")
+                .unlockedBy("has_banana", has(NTItems.BANANA.get()))
+                .save(recipeOutput);
+        // Berry jam: berries boiled down with sugar in a bowl
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.BERRY_JAM.get())
+                .requires(Items.BOWL).requires(Items.SUGAR)
+                .requires(net.minecraft.world.item.crafting.Ingredient.of(net.candyperfumeboy.novamterram.item.NTItemTags.FORAGE_BERRIES), 3)
+                .unlockedBy("has_blueberry", has(NTItems.BLUEBERRY.get()))
+                .save(recipeOutput);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.HONEYED_BERRIES.get(), 3)
                 .requires(net.minecraft.world.item.crafting.Ingredient.of(net.candyperfumeboy.novamterram.item.NTItemTags.FORAGE_BERRIES), 3)
                 .requires(Items.HONEY_BOTTLE)
@@ -130,6 +142,12 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .requires(net.candyperfumeboy.novamterram.item.NTItemTags.FORAGE_BERRIES)
                 .unlockedBy("has_porcini", has(NTBlocks.PORCINI.get()))
                 .save(recipeOutput);
+
+        // Two inkcaps boil down to black dye
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BLACK_DYE)
+                .requires(NTBlocks.INKCAP.get(), 2)
+                .unlockedBy("has_inkcap", has(NTBlocks.INKCAP.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":black_dye_from_inkcap");
 
         // Mushroom soup: a bowl and any two mushrooms (ours or vanilla's) make the ordinary mushroom stew
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.MUSHROOM_STEW)

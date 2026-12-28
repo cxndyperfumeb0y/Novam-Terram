@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "novamterram:block/weeping_willow_planks",
-    "side": "novamterram:block/weeping_willow_planks",
-    "top": "novamterram:block/weeping_willow_planks"
-  }
-}

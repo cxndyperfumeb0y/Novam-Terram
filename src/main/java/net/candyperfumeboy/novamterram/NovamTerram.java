@@ -44,6 +44,8 @@ public class NovamTerram {
         NTBiomes.register(modEventBus);
         NTFeatures.register(modEventBus);
         NTProcessors.PROCESSORS.register(modEventBus);
+        net.candyperfumeboy.novamterram.worldgen.structure.ConfigCondition.CONDITIONS.register(modEventBus);
+        net.candyperfumeboy.novamterram.worldgen.structure.NTStructureTypes.register(modEventBus);
         NTTreePlacers.register(modEventBus);
 
         // Systems

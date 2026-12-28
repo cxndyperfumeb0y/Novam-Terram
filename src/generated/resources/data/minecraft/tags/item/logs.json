@@ -71,6 +71,10 @@
     "novamterram:poplar_log",
     "novamterram:poplar_wood",
     "novamterram:stripped_poplar_log",
-    "novamterram:stripped_poplar_wood"
+    "novamterram:stripped_poplar_wood",
+    "novamterram:cypress_log",
+    "novamterram:cypress_wood",
+    "novamterram:stripped_cypress_log",
+    "novamterram:stripped_cypress_wood"
   ]
 }

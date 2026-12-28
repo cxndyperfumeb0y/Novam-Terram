@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/carpet",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "particle": "novamterram:block/paulownia_leaves",
-    "wool": "novamterram:block/paulownia_leaves"
-  }
-}

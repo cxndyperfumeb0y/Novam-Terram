@@ -1,6 +1,8 @@
 {
   "values": [
     "novamterram:banana_stem",
+    "novamterram:inkcap_block",
+    "novamterram:deathcap_block",
     "novamterram:white_pumpkin",
     "novamterram:striped_squash",
     "novamterram:carved_white_pumpkin",
@@ -312,6 +314,23 @@
     "novamterram:poplar_sign",
     "novamterram:poplar_wall_sign",
     "novamterram:poplar_hanging_sign",
-    "novamterram:poplar_wall_hanging_sign"
+    "novamterram:poplar_wall_hanging_sign",
+    "novamterram:cypress_log",
+    "novamterram:cypress_wood",
+    "novamterram:stripped_cypress_log",
+    "novamterram:stripped_cypress_wood",
+    "novamterram:cypress_planks",
+    "novamterram:cypress_stairs",
+    "novamterram:cypress_slab",
+    "novamterram:cypress_fence",
+    "novamterram:cypress_fence_gate",
+    "novamterram:cypress_door",
+    "novamterram:cypress_trapdoor",
+    "novamterram:cypress_pressure_plate",
+    "novamterram:cypress_button",
+    "novamterram:cypress_sign",
+    "novamterram:cypress_wall_sign",
+    "novamterram:cypress_hanging_sign",
+    "novamterram:cypress_wall_hanging_sign"
   ]
 }

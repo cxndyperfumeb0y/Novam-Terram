@@ -93,13 +93,16 @@
       "novamterram:fen_moss_placed",
       "novamterram:cypress_waterlily",
       "novamterram:cypress_lily_placed",
-      "novamterram:fen_mushroom_placed",
+      "novamterram:bayou_deathcaps",
+      "novamterram:bayou_inkcaps",
+      "novamterram:bayou_big_deathcap",
       "novamterram:cypress_grass_placed",
       "novamterram:fen_reeds_placed",
       "novamterram:fen_tall_grass_placed",
       "novamterram:fen_fern_placed",
       "novamterram:fen_flowers_placed",
-      "novamterram:fen_cane_placed"
+      "novamterram:fen_cane_placed",
+      "novamterram:bayou_spanish_moss"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -147,6 +150,12 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 8
+      },
+      {
+        "type": "novamterram:owl",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 12
       },
       {
         "type": "minecraft:frog",

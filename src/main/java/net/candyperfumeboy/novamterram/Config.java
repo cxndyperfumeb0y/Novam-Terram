@@ -267,6 +267,7 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_DESERT_FOX = toggle("new_mobs.enable_desert_fox", "Should desert foxes spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_HYENA = toggle("new_mobs.enable_hyena", "Should hyenas spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_FAUN = toggle("new_mobs.enable_faun", "Should fauns (the shy forest deer) spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_OWL = toggle("new_mobs.enable_owl", "Should owls spawn naturally in the swamps and the bayou?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_SONGBIRD = toggle("new_mobs.enable_songbird", "Should songbirds spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_SPECTACLED_BEAR = toggle("new_mobs.enable_spectacled_bear", "Should spectacled bears spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_SUN_BEAR = toggle("new_mobs.enable_sun_bear", "Should sun bears spawn naturally in the jungles?", true);
@@ -283,6 +284,7 @@ public class Config {
             "Master switch for every change to vanilla animals (herds, routines, coats, extra behaviours, wild cats and camels). Off leaves the vanilla animals as vanilla made them.", true);
     public static final ModConfigSpec.BooleanValue ENABLE_GOAT_BEHAVIOURS = toggle("mob_improvements.enable_goat_behaviours", "Should goats have herd behaviour, the goat bell, feeding, charging and their feud with spectacled bears?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_CAMEL_BEHAVIOURS = toggle("mob_improvements.enable_camel_behaviours", "Should camels herd behind a leader, bolt together when one is hit, rest in the midday heat and drop leather?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_SWAMP_FROGS = toggle("mob_improvements.enable_swamp_frogs", "Do frogs of the Cypress Bayou and the cool Swamp have their own variants (bullfrogs, tree frogs, bog frogs, leopard frogs)?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_WILD_CAMELS = toggle("mob_improvements.enable_wild_camels", "Do camels spawn naturally in deserts, badlands and the dry biomes of this mod? (Village camels are not affected.)", true);
     public static final ModConfigSpec.BooleanValue ENABLE_CAMEL_GEAR = toggle("mob_improvements.enable_camel_gear", "Can a saddled camel wear horse armour (right click it with leather, iron, gold or diamond horse armour; sneak with an empty hand to take it off)?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_EQUINE_BEHAVIOURS = toggle("mob_improvements.enable_equine_behaviours", "Should wild horses, donkeys and mules herd behind a leader, bolt together when one is hurt, and should natural horses get biome coats?", true);
@@ -307,6 +309,42 @@ public class Config {
     static {
         for (String rock : ROCK_NAMES) {
             ROCKS.put(rock, toggle("rocks.enable_" + rock, "Should " + rock + " generate in the world?", true));
+        }
+    }
+
+    // --- our villages: one master switch and one per village. Read when a world's data loads: restart, then make a NEW world
+    // (villages that already generated stay). ---
+    public static final ModConfigSpec.BooleanValue ENABLE_VILLAGES = toggle("villages.enable_villages",
+            "Master switch for all of our villages. Off means none of them generate, whatever their own switches say.", true);
+    public static final java.util.List<String> VILLAGE_IDS = java.util.List.of("blue_spruce", "blackwood", "autumnal", "miombo", "piedmont",
+            "ozark", "willow", "jungle", "rainforest", "sparse_jungle", "monsoon", "amber_sands", "bayou", "swamp");
+    private static final java.util.Map<String, ModConfigSpec.BooleanValue> VILLAGES = new java.util.LinkedHashMap<>();
+    static {
+        java.util.Map<String, String> where = java.util.Map.ofEntries(
+                java.util.Map.entry("blue_spruce", "the Blue Grove"), java.util.Map.entry("blackwood", "the Blackwood Forest"),
+                java.util.Map.entry("autumnal", "the Autumnal Taiga"), java.util.Map.entry("miombo", "the Miombo Woodland"),
+                java.util.Map.entry("piedmont", "the Piedmont"), java.util.Map.entry("ozark", "the Ozark Forest"),
+                java.util.Map.entry("willow", "the Willow Bottomland"), java.util.Map.entry("jungle", "jungles, bamboo jungles and karst jungles"),
+                java.util.Map.entry("rainforest", "the Rainforest"), java.util.Map.entry("sparse_jungle", "sparse jungles"),
+                java.util.Map.entry("monsoon", "the Monsoon Forest"), java.util.Map.entry("amber_sands", "Amber Sands"),
+                java.util.Map.entry("bayou", "the Cypress Bayou"), java.util.Map.entry("swamp", "the cool Swamp"));
+        for (String id : VILLAGE_IDS) {
+            VILLAGES.put(id, toggle("villages.enable_" + id + "_village", "Should the " + id.replace('_', ' ') + " village generate in " + where.get(id) + "?", true));
+        }
+    }
+
+    public static final ModConfigSpec.BooleanValue ENABLE_WITCH_HUTS = toggle("villages.enable_swamp_witch_huts", "Should the cypress and alder witch huts generate in the Cypress Bayou and the cool Swamp? (They replace the vanilla swamp hut there; the mangrove swamp keeps the vanilla one.)", true);
+
+    /** True if the named village may generate (its own switch and the master switch). Safe to call before the config has loaded. "witch_huts" is the swamp witch huts' own switch. */
+    public static boolean villageEnabled(String id) {
+        try {
+            if ("witch_huts".equals(id)) {
+                return ENABLE_WITCH_HUTS.get();
+            }
+            ModConfigSpec.BooleanValue own = VILLAGES.get(id);
+            return ENABLE_VILLAGES.get() && (own == null || own.get());
+        } catch (IllegalStateException notLoadedYet) {
+            return true;
         }
     }
 

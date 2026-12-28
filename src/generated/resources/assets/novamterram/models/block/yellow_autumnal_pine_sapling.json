@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "cross": "novamterram:block/yellow_autumnal_pine_sapling"
-  }
-}

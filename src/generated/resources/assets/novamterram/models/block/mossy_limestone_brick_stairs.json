@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "novamterram:block/mossy_limestone_bricks",
-    "side": "novamterram:block/mossy_limestone_bricks",
-    "top": "novamterram:block/mossy_limestone_bricks"
-  }
-}

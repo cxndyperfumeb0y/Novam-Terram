@@ -91,6 +91,11 @@ public class NTCreativeModTabs {
                         output.accept(NTBlocks.PORCINI.get());
                         output.accept(NTBlocks.CHANTERELLE_ITEM.get());
                         output.accept(NTBlocks.GLOWCAP.get());
+                        output.accept(NTBlocks.INKCAP_ITEM.get());
+                        output.accept(NTBlocks.DEATHCAP_ITEM.get());
+                        output.accept(NTBlocks.INKCAP_BLOCK.get());
+                        output.accept(NTBlocks.DEATHCAP_BLOCK.get());
+                        output.accept(NTBlocks.SPANISH_MOSS.get());
                         // Every plant of NTFlora, in the order it is registered in NTBlocks.
                         for (NTFlora.Plant plant : NTFlora.all()) {
                             output.accept(plant.block().get());
@@ -124,6 +129,12 @@ public class NTCreativeModTabs {
                             output.accept(item);
                         }
 
+                        output.accept(NTItems.BANANA_BREAD.get());
+                        output.accept(NTItems.BERRY_JAM.get());
+                        for (var pattern : NTItems.VILLAGE_PATTERNS.values()) {
+                            output.accept(pattern.get());
+                        }
+
                         // --- 8. HONEY ---
                         for (var item : new Item[]{
                                 NTItems.LAVENDER_HONEY.get(), NTItems.HEATHER_HONEY.get(), NTItems.GOLDENROD_HONEY.get(),
@@ -152,7 +163,7 @@ public class NTCreativeModTabs {
                         for (var item : new Item[]{
                                 NTItems.SILVER_FOX_SPAWN_EGG.get(), NTItems.DESERT_FOX_SPAWN_EGG.get(),
                                 NTItems.BROWN_BEAR_SPAWN_EGG.get(), NTItems.SPECTACLED_BEAR_SPAWN_EGG.get(), NTItems.SUN_BEAR_SPAWN_EGG.get(),
-                                NTItems.HYENA_SPAWN_EGG.get(), NTItems.FAUN_SPAWN_EGG.get(), NTItems.SONGBIRD_SPAWN_EGG.get(),
+                                NTItems.HYENA_SPAWN_EGG.get(), NTItems.FAUN_SPAWN_EGG.get(), NTItems.SONGBIRD_SPAWN_EGG.get(), NTItems.OWL_SPAWN_EGG.get(),
                                 NTItems.SEAL_SPAWN_EGG.get(), NTItems.RIVER_DOLPHIN_SPAWN_EGG.get()}) {
                             output.accept(item);
                         }

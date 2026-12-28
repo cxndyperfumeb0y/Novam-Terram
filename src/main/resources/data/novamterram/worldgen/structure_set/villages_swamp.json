@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "novamterram:config",
+      "key": "swamp"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "novamterram:village_swamp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 20,
+    "salt": 71230023,
+    "spread_type": "linear",
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 10
+    }
+  }
+}

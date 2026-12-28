@@ -159,6 +159,11 @@ public class NTBlockStateProvider extends BlockStateProvider {
         crossBlock(NTBlocks.GLOWCAP.get());
         crossBlock(NTBlocks.CHANTERELLE.get());
         crossBlock(NTBlocks.PORCINI.get());
+        crossBlock(NTBlocks.INKCAP.get());
+        crossBlock(NTBlocks.DEATHCAP.get());
+        spanishMoss(NTBlocks.SPANISH_MOSS.get());
+        hugeMushroom(NTBlocks.INKCAP_BLOCK);
+        hugeMushroom(NTBlocks.DEATHCAP_BLOCK);
         for (var gourd : List.of(NTBlocks.WHITE_PUMPKIN, NTBlocks.STRIPED_SQUASH)) {
             String gn = gourd.getId().getPath();
             simpleBlockWithItem(gourd.get(), models().cubeColumn(gn, modLoc("block/" + gn + "_side"), modLoc("block/" + gn + "_top")));
@@ -507,6 +512,39 @@ public class NTBlockStateProvider extends BlockStateProvider {
                 .rotationY((((int) state.getValue(net.candyperfumeboy.novamterram.block.custom.FireplaceBlock.FACING).toYRot()) + 180) % 360)
                 .build());
         simpleBlockItem(NTBlocks.FIREPLACE.get(), cold);
+    }
+
+    /** Hanging Spanish moss: a plain strand, and a shorter frayed one for the lowest block of a strand. */
+    private void spanishMoss(Block block) {
+        String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
+        ModelFile strand = models().cross(name, modLoc("block/" + name)).renderType("cutout");
+        ModelFile tip = models().cross(name + "_tip", modLoc("block/" + name + "_tip")).renderType("cutout");
+        getVariantBuilder(block)
+                .partialState().with(net.candyperfumeboy.novamterram.block.custom.SpanishMossBlock.TIP, false).modelForState().modelFile(strand).addModel()
+                .partialState().with(net.candyperfumeboy.novamterram.block.custom.SpanishMossBlock.TIP, true).modelForState().modelFile(tip).addModel();
+    }
+
+    /** A giant-mushroom cap, drawn like the vanilla ones: the cap skin on every face that is outside, the pale inside on the rest. */
+    private void hugeMushroom(DeferredBlock<Block> cap) {
+        String name = cap.getId().getPath();
+        ModelFile outside = models().withExistingParent(name, mcLoc("block/template_single_face")).texture("texture", modLoc("block/" + name));
+        ModelFile inside = models().withExistingParent(name + "_inside", mcLoc("block/template_single_face"))
+                .texture("texture", mcLoc("block/mushroom_block_inside"));
+        models().cubeAll(name + "_inventory", modLoc("block/" + name));
+        var builder = getMultipartBuilder(cap.get());
+        Object[][] faces = {
+                {net.minecraft.world.level.block.HugeMushroomBlock.NORTH, 0, 0},
+                {net.minecraft.world.level.block.HugeMushroomBlock.EAST, 0, 90},
+                {net.minecraft.world.level.block.HugeMushroomBlock.SOUTH, 0, 180},
+                {net.minecraft.world.level.block.HugeMushroomBlock.WEST, 0, 270},
+                {net.minecraft.world.level.block.HugeMushroomBlock.UP, 270, 0},
+                {net.minecraft.world.level.block.HugeMushroomBlock.DOWN, 90, 0}};
+        for (Object[] face : faces) {
+            var property = (net.minecraft.world.level.block.state.properties.BooleanProperty) face[0];
+            int x = (Integer) face[1], y = (Integer) face[2];
+            builder.part().modelFile(outside).rotationX(x).rotationY(y).uvLock(false).addModel().condition(property, true).end();
+            builder.part().modelFile(inside).rotationX(x).rotationY(y).uvLock(false).addModel().condition(property, false).end();
+        }
     }
 
     private void crossBlock(Block block) {

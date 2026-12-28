@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "novamterram:block/mahogany_planks",
-    "side": "novamterram:block/mahogany_planks",
-    "top": "novamterram:block/mahogany_planks"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "novamterram:block/mossy_cobbled_slate",
-    "side": "novamterram:block/mossy_cobbled_slate",
-    "top": "novamterram:block/mossy_cobbled_slate"
-  }
-}

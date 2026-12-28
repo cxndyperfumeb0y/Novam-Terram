@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": [
+    "novamterram:cypress_fen"
+  ],
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 6,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "novamterram:village/bayou/town_centers",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "use_expansion_hack": true,
+  "pool_aliases": [
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/plains/town_centers",
+      "target": "novamterram:village/bayou/town_centers"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/plains/streets",
+      "target": "novamterram:village/bayou/streets"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/plains/houses",
+      "target": "novamterram:village/bayou/houses"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/plains/terminators",
+      "target": "novamterram:village/bayou/terminators"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/plains/decor",
+      "target": "novamterram:village/bayou/decor"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/plains/trees",
+      "target": "novamterram:village/bayou/trees"
+    }
+  ]
+}

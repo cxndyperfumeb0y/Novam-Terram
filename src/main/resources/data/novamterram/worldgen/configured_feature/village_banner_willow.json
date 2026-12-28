@@ -1,0 +1,9 @@
+{
+  "type": "novamterram:village_banner",
+  "config": {
+    "pattern": "novamterram:willow",
+    "base": "lime",
+    "color": "green",
+    "post": "novamterram:stripped_weeping_willow_log"
+  }
+}

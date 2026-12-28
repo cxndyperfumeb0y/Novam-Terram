@@ -242,6 +242,19 @@ public final class TreeBuilder {
         }
     }
 
+    /** Spanish moss let down from under a leaf (the bayou cypress). */
+    void hangMoss(BlockPos leaf, int length) {
+        int open = 0;
+        while (open < length && level.isEmptyBlock(leaf.below(open + 1))) {
+            open++;
+        }
+        BlockState moss = net.candyperfumeboy.novamterram.block.NTBlocks.SPANISH_MOSS.get().defaultBlockState();
+        for (int i = 0; i < open; i++) {
+            level.setBlock(leaf.below(i + 1),
+                    moss.setValue(net.candyperfumeboy.novamterram.block.custom.SpanishMossBlock.TIP, i == open - 1), 2);
+        }
+    }
+
     /** Glow berry vines hanging from a leaf. */
     void hangGlowVine(BlockPos leaf, int length) {
         for (int i = 0; i < length; i++) {

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "novamterram:config",
+      "key": "amber_sands"
+    }
+  ],
   "structures": [
     {
       "structure": "novamterram:village_amber_sands",

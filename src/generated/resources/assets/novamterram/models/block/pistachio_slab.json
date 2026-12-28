@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "novamterram:block/pistachio_planks",
-    "side": "novamterram:block/pistachio_planks",
-    "top": "novamterram:block/pistachio_planks"
-  }
-}

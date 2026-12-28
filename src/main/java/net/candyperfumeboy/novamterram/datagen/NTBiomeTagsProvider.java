@@ -524,8 +524,10 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         // Swamp hut — only genuine wetland biomes.
         // FUNGAL_REACH excluded: it is a mushroom forest, not a swamp.
-        this.tag(BiomeTags.HAS_SWAMP_HUT)
-                .addOptional(NTBiomes.CYPRESS_FEN.location())
+        // The Cypress Bayou and the cool Swamp have their own wooden huts (novamterram:witch_hut), so the vanilla hut tag is
+        // replaced: only the mangrove swamp, the Mirror Mire and the muskeg keep the vanilla hut.
+        this.tag(BiomeTags.HAS_SWAMP_HUT).replace()
+                .add(net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP)
                 .addOptional(NTBiomes.MIRROR_MIRE.location());
 
         // Desert pyramid

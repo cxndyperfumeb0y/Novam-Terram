@@ -216,6 +216,8 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILLOW_TREE_KEY = registerKey("willow_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ALDER_TREE_KEY = registerKey("alder_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROSEWOOD_TREE_KEY = registerKey("rosewood_tree");
+    /** The cypress a sapling grows into: a modest bayou cypress (the big ones of the bayou are FEN_CYPRESS_KEY). */
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CYPRESS_TREE_KEY = registerKey("bayou_cypress_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> POPLAR_TREE_KEY = registerKey("poplar_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_ASPEN_KEY = registerKey("blue_aspen");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLUE_SPRUCE_KEY = registerKey("mega_blue_spruce");
@@ -373,6 +375,7 @@ public class NTConfiguredFeatures {
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         NTConfiguredTrees.bootstrap(context);
         NTConfiguredPlants.bootstrap(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.SwampOverhaul.configured(context);
         NTConfiguredTerrain.bootstrap(context);
         NTGeologyWorldgen.configured(context);
         NTTransitional.configured(context);

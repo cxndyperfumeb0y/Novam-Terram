@@ -1,0 +1,9 @@
+{
+  "type": "novamterram:village_banner",
+  "config": {
+    "pattern": "novamterram:jungle",
+    "base": "green",
+    "color": "lime",
+    "post": "novamterram:stripped_teak_log"
+  }
+}

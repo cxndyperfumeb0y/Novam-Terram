@@ -1,0 +1,9 @@
+{
+  "type": "novamterram:village_banner",
+  "config": {
+    "pattern": "novamterram:piedmont",
+    "base": "green",
+    "color": "white",
+    "post": "novamterram:stripped_poplar_log"
+  }
+}

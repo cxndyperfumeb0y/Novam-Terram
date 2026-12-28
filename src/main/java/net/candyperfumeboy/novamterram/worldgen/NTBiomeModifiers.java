@@ -143,6 +143,7 @@ public class NTBiomeModifiers {
         net.candyperfumeboy.novamterram.worldgen.biome.features.DesertRevamp.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.TaigaRevamp.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.GloomRevamp.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.SwampOverhaul.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.BurrowFeatures.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.modifiers(context);
@@ -254,6 +255,14 @@ public class NTBiomeModifiers {
                 biomeSet(biomes, net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.KARST_JUNGLE),
                 java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
                         net.minecraft.world.entity.EntityType.PANDA, 3, 1, 2))));
+        // More frogs in the cool Swamp (vanilla has a few); their variants come from FrogVariants
+        context.register(registerKey("frogs_swamp"), new BiomeModifiers.AddSpawnsBiomeModifier(biomeSet(biomes, Biomes.SWAMP),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.FROG, 12, 2, 4))));
+        // Owls roost in the trees of the cool vanilla Swamp (the Cypress Bayou lists them in its own biome)
+        context.register(registerKey("owls_swamp"), new BiomeModifiers.AddSpawnsBiomeModifier(biomeSet(biomes, Biomes.SWAMP),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.candyperfumeboy.novamterram.entities.NTEntities.OWL.get(), 10, 1, 2))));
         // Dolphins: bigger pods in the open and warm oceans (vanilla spawns 1-2), and the rare pink river dolphin
         context.register(registerKey("dolphin_pods"), new BiomeModifiers.AddSpawnsBiomeModifier(
                 biomeSet(biomes, Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN),

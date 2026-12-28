@@ -103,6 +103,25 @@ public class NTItems {
                     .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F).build())));
     public static final DeferredItem<Item> CHOCOLATE_BANANA = ITEMS.register("chocolate_banana",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).build())));
+    /** Bread baked with bananas: a hearty loaf. */
+    public static final DeferredItem<Item> BANANA_BREAD = ITEMS.register("banana_bread",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build())));
+    /** Berries boiled down with sugar, eaten from the bowl. */
+    public static final DeferredItem<Item> BERRY_JAM = ITEMS.register("berry_jam",
+            () -> new ContainerFoodItem(new Item.Properties().stacksTo(1)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).build()), Items.BOWL));
+    /** One banner pattern per village family (see VillageBanners); each is used in a loom for that village's crest. */
+    public static final java.util.Map<String, DeferredItem<Item>> VILLAGE_PATTERNS = villagePatterns();
+    private static java.util.Map<String, DeferredItem<Item>> villagePatterns() {
+        java.util.Map<String, DeferredItem<Item>> map = new java.util.LinkedHashMap<>();
+        for (String id : net.candyperfumeboy.novamterram.item.custom.VillageBanners.IDS) {
+            map.put(id, ITEMS.register(id + "_banner_pattern", () -> new net.minecraft.world.item.BannerPatternItem(
+                    net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BANNER_PATTERN,
+                            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "pattern_item/" + id)),
+                    new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON))));
+        }
+        return map;
+    }
     public static final DeferredItem<Item> TROPICAL_FRUIT_BOWL = ITEMS.register("tropical_fruit_bowl",
             () -> new ContainerFoodItem(new Item.Properties().stacksTo(1)
                     .food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.6f).build()), Items.BOWL));
@@ -191,6 +210,8 @@ public class NTItems {
             spawnEgg("hyena_spawn_egg", NTEntities.HYENA, 0xBA9F7B, 0x3E2E24);
     public static final DeferredItem<DeferredSpawnEggItem> FAUN_SPAWN_EGG =
             spawnEgg("faun_spawn_egg", NTEntities.FAUN, 0x5D4037, 0xD7CCC8);
+    public static final DeferredItem<DeferredSpawnEggItem> OWL_SPAWN_EGG =
+            spawnEgg("owl_spawn_egg", NTEntities.OWL, 0x6B5338, 0xE6D8B8);
     public static final DeferredItem<DeferredSpawnEggItem> SONGBIRD_SPAWN_EGG =
             spawnEgg("songbird_spawn_egg", NTEntities.SONGBIRD, 0x3498DB, 0xECF0F1);
 

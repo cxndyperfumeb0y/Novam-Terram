@@ -3,6 +3,7 @@ package net.candyperfumeboy.novamterram.worldgen.biome;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.NTTransitional;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.SwampOverhaul;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.particles.ParticleTypes;
@@ -816,15 +817,19 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.FEN_MOSS_PLACED,
                 NTPlacedFeatures.CYPRESS_WATERLILY,
                 NTPlacedFeatures.CYPRESS_LILY_PLACED,
-                NTPlacedFeatures.FEN_MUSHROOM_PLACED,
+                SwampOverhaul.BAYOU_DEATHCAPS,
+                SwampOverhaul.BAYOU_INKCAPS,
+                SwampOverhaul.BAYOU_BIG_DEATHCAP,
                 NTPlacedFeatures.CYPRESS_GRASS_PLACED,
                 NTPlacedFeatures.FEN_REEDS_PLACED,
                 NTPlacedFeatures.FEN_TALL_GRASS_PLACED,
                 NTPlacedFeatures.FEN_FERN_PLACED,
                 NTPlacedFeatures.FEN_FLOWERS_PLACED,
-                NTPlacedFeatures.FEN_CANE_PLACED);
+                NTPlacedFeatures.FEN_CANE_PLACED,
+                SwampOverhaul.BAYOU_MOSS);   // last: the moss hangs from trees that must already stand
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.OWL.get(), 12, 1, 2);
         spawn(spawns, MobCategory.MONSTER, EntityType.BOGGED, 20, 4, 4);
         spawn(spawns, MobCategory.MONSTER, EntityType.SLIME, 15, 1, 1);
         spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 50, 3, 5);

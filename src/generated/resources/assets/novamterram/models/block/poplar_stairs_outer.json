@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "novamterram:block/poplar_planks",
-    "side": "novamterram:block/poplar_planks",
-    "top": "novamterram:block/poplar_planks"
-  }
-}

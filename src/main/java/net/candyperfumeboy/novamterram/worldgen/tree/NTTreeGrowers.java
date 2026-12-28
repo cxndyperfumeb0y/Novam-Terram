@@ -34,6 +34,7 @@ public final class NTTreeGrowers {
     public static final TreeGrower WILLOW = single("weeping_willow", NTConfiguredFeatures.WILLOW_TREE_KEY);
     public static final TreeGrower ALDER = single("alder", NTConfiguredFeatures.ALDER_TREE_KEY);
     public static final TreeGrower POPLAR = single("poplar", NTConfiguredFeatures.POPLAR_TREE_KEY);
+    public static final TreeGrower CYPRESS = single("cypress", NTConfiguredFeatures.CYPRESS_TREE_KEY);
     public static final TreeGrower ROSEWOOD = single("rosewood", NTConfiguredFeatures.ROSEWOOD_TREE_KEY);
     public static final TreeGrower WISTERIA = single("wisteria", NTConfiguredFeatures.WISTERIA_TREE_KEY);
 

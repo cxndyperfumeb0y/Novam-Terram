@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "minecraft:block/dirt",
-    "side": "novamterram:block/saffron_side",
-    "top": "novamterram:block/saffron_top"
-  }
-}

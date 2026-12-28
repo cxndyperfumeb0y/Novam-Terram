@@ -236,6 +236,8 @@ final class NTPlacedTerrain {
         villageTree(context, configured, "poplar", NTConfiguredFeatures.POPLAR_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.POPLAR);
         villageTree(context, configured, "hickory", NTConfiguredFeatures.HICKORY_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.HICKORY);
         villageTree(context, configured, "red_spruce", NTConfiguredFeatures.RED_SPRUCE_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.RED_SPRUCE);
+        villageTree(context, configured, "cypress", NTConfiguredFeatures.CYPRESS_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.CYPRESS);
+        villageTree(context, configured, "alder", NTConfiguredFeatures.ALDER_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.ALDER);
         villageTree(context, configured, "maple", NTConfiguredFeatures.RED_MAPLE_TREE, net.candyperfumeboy.novamterram.block.NTBlocks.MAPLE);
 
         register(context, BURIED_FIND_LAND_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.BURIED_FIND_LAND_KEY),

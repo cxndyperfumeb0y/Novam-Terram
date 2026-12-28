@@ -41,6 +41,7 @@ public class NTTrades {
         wood(trades, taiga, NTBlocks.MAPLE, 3);
         wood(trades, swamp, NTBlocks.WILLOW, 2);
         wood(trades, swamp, NTBlocks.ALDER, 3);
+        wood(trades, swamp, NTBlocks.CYPRESS, 4);
         wood(trades, savanna, NTBlocks.MIOMBO, 2);
         wood(trades, plains, NTBlocks.POPLAR, 2);
         wood(trades, plains, NTBlocks.HICKORY, 3);
@@ -56,6 +57,7 @@ public class NTTrades {
     public static void onVillagerTrades(VillagerTradesEvent event) {
         biomeFlavour(event);
         regionalWood(event);
+        villageTrades(event);
         if (event.getType() == VillagerProfession.FARMER) {
             var trades = event.getTrades();
             // farmers buy herbs and sell teas as they level up
@@ -103,6 +105,159 @@ public class NTTrades {
             event.getTrades().get(3).add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.GOAT_BELL.get()), 5, 1, 6, 10, 0.05F));
             event.getTrades().get(4).add(new VillagerTrades.EmeraldForItems(Items.STRING, 20, 12, 15));
         }
+    }
+
+    // ---------------------------------------------------------------------------------------------------
+    //  Village trades (update 115). Every village family has its own identity: its masons sell the stone it
+    //  is built of, its shepherds sell its dyes, banner and crest pattern, and its farmers trade its fruit.
+    //  Villagers are matched by the biome they stand in when their trades are generated (inside the village),
+    //  because several families share one vanilla villager type.
+    // ---------------------------------------------------------------------------------------------------
+    private record Family(String id, java.util.List<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>> biomes,
+                          net.minecraft.world.item.DyeColor base, net.minecraft.world.item.DyeColor crest,
+                          net.minecraft.world.item.DyeColor dyeA, net.minecraft.world.item.DyeColor dyeB,
+                          java.util.function.Supplier<net.minecraft.world.level.block.Block[]> stone) {
+    }
+
+    private static net.minecraft.world.level.block.Block[] stoneOf(net.candyperfumeboy.novamterram.block.NTRockSet rock) {
+        return new net.minecraft.world.level.block.Block[]{rock.cobble.get(), rock.polished.get(), rock.bricks.get(), rock.chiseled.get()};
+    }
+
+    private static java.util.List<Family> families;
+
+    private static java.util.List<Family> families() {
+        if (families == null) {
+            families = java.util.List.of(
+                    new Family("blue_spruce", java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLUE_GROVE),
+                            net.minecraft.world.item.DyeColor.LIGHT_BLUE, net.minecraft.world.item.DyeColor.BLUE,
+                            net.minecraft.world.item.DyeColor.LIGHT_BLUE, net.minecraft.world.item.DyeColor.BLUE, () -> stoneOf(NTBlocks.SLATE)),
+                    new Family("blackwood", java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLACKWOOD_FOREST),
+                            net.minecraft.world.item.DyeColor.BLACK, net.minecraft.world.item.DyeColor.RED,
+                            net.minecraft.world.item.DyeColor.BLACK, net.minecraft.world.item.DyeColor.GRAY, () -> stoneOf(NTBlocks.SLATE)),
+                    new Family("autumnal", java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.AUTUMNAL_TAIGA),
+                            net.minecraft.world.item.DyeColor.BROWN, net.minecraft.world.item.DyeColor.ORANGE,
+                            net.minecraft.world.item.DyeColor.ORANGE, net.minecraft.world.item.DyeColor.BROWN, () -> stoneOf(NTBlocks.SLATE)),
+                    new Family("miombo", java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MIOMBO_WOODLAND),
+                            net.minecraft.world.item.DyeColor.YELLOW, net.minecraft.world.item.DyeColor.BROWN,
+                            net.minecraft.world.item.DyeColor.YELLOW, net.minecraft.world.item.DyeColor.ORANGE, () -> stoneOf(NTBlocks.SERPENTINITE)),
+                    new Family("piedmont", java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.PIEDMONT),
+                            net.minecraft.world.item.DyeColor.GREEN, net.minecraft.world.item.DyeColor.WHITE,
+                            net.minecraft.world.item.DyeColor.GREEN, net.minecraft.world.item.DyeColor.WHITE, () -> stoneOf(NTBlocks.GNEISS)),
+                    new Family("ozark", java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.OZARK_FOREST),
+                            net.minecraft.world.item.DyeColor.LIGHT_GRAY, net.minecraft.world.item.DyeColor.GREEN,
+                            net.minecraft.world.item.DyeColor.LIGHT_GRAY, net.minecraft.world.item.DyeColor.GREEN, () -> stoneOf(NTBlocks.LIMESTONE)),
+                    new Family("willow", java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.WILLOW_BOTTOMLAND),
+                            net.minecraft.world.item.DyeColor.LIME, net.minecraft.world.item.DyeColor.GREEN,
+                            net.minecraft.world.item.DyeColor.LIME, net.minecraft.world.item.DyeColor.GREEN, () -> stoneOf(NTBlocks.SHALE)),
+                    new Family("jungle", java.util.List.of(net.minecraft.world.level.biome.Biomes.JUNGLE, net.minecraft.world.level.biome.Biomes.BAMBOO_JUNGLE,
+                            net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.KARST_JUNGLE),
+                            net.minecraft.world.item.DyeColor.GREEN, net.minecraft.world.item.DyeColor.LIME,
+                            net.minecraft.world.item.DyeColor.LIME, net.minecraft.world.item.DyeColor.CYAN, () -> stoneOf(NTBlocks.LIMESTONE)),
+                    new Family("rainforest", java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.RAINFOREST),
+                            net.minecraft.world.item.DyeColor.CYAN, net.minecraft.world.item.DyeColor.GREEN,
+                            net.minecraft.world.item.DyeColor.CYAN, net.minecraft.world.item.DyeColor.GREEN, () -> stoneOf(NTBlocks.SHALE)),
+                    new Family("sparse_jungle", java.util.List.of(net.minecraft.world.level.biome.Biomes.SPARSE_JUNGLE),
+                            net.minecraft.world.item.DyeColor.LIME, net.minecraft.world.item.DyeColor.ORANGE,
+                            net.minecraft.world.item.DyeColor.LIME, net.minecraft.world.item.DyeColor.ORANGE, () -> stoneOf(NTBlocks.LIMESTONE)),
+                    new Family("monsoon", java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MONSOON_FOREST),
+                            net.minecraft.world.item.DyeColor.GRAY, net.minecraft.world.item.DyeColor.CYAN,
+                            net.minecraft.world.item.DyeColor.PINK, net.minecraft.world.item.DyeColor.MAGENTA, () -> stoneOf(NTBlocks.SHALE)),
+                    new Family("bayou", java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.CYPRESS_FEN),
+                            net.minecraft.world.item.DyeColor.GRAY, net.minecraft.world.item.DyeColor.GREEN,
+                            net.minecraft.world.item.DyeColor.GREEN, net.minecraft.world.item.DyeColor.BROWN, () -> stoneOf(NTBlocks.TRAVERTINE)),
+                    new Family("swamp", java.util.List.of(net.minecraft.world.level.biome.Biomes.SWAMP),
+                            net.minecraft.world.item.DyeColor.BROWN, net.minecraft.world.item.DyeColor.LIME,
+                            net.minecraft.world.item.DyeColor.BROWN, net.minecraft.world.item.DyeColor.GREEN, () -> stoneOf(NTBlocks.SOAPSTONE)),
+                    new Family("amber_sands", java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.AMBER_SANDS),
+                            net.minecraft.world.item.DyeColor.ORANGE, net.minecraft.world.item.DyeColor.YELLOW,
+                            net.minecraft.world.item.DyeColor.ORANGE, net.minecraft.world.item.DyeColor.YELLOW,
+                            () -> new net.minecraft.world.level.block.Block[]{NTBlocks.AMBER_SANDSTONE.get(), NTBlocks.CUT_AMBER_SANDSTONE.get(),
+                                    NTBlocks.SMOOTH_AMBER_SANDSTONE.get(), NTBlocks.CHISELED_AMBER_SANDSTONE.get()}));
+        }
+        return families;
+    }
+
+    /** A trade only villagers standing in one of these biomes offer. */
+    private static VillagerTrades.ItemListing inBiomes(java.util.List<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>> biomes,
+                                                      VillagerTrades.ItemListing listing) {
+        return (entity, random) -> {
+            var here = entity.level().getBiome(entity.blockPosition());
+            for (var key : biomes) {
+                if (here.is(key)) return listing.getOffer(entity, random);
+            }
+            return null;
+        };
+    }
+
+    /** The village's own banner (its base colour with its crest on top), sold for emeralds. */
+    private static VillagerTrades.ItemListing crestBanner(Family family) {
+        return (entity, random) -> {
+            var patterns = entity.level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BANNER_PATTERN);
+            var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BANNER_PATTERN,
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, family.id()));
+            var holder = patterns.getHolder(key);
+            Item bannerItem = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace(family.base().getName() + "_banner"));
+            if (holder.isEmpty()) return null;
+            ItemStack banner = new ItemStack(bannerItem);
+            banner.set(net.minecraft.core.component.DataComponents.BANNER_PATTERNS,
+                    new net.minecraft.world.level.block.entity.BannerPatternLayers(java.util.List.of(
+                            new net.minecraft.world.level.block.entity.BannerPatternLayers.Layer(holder.get(), family.crest()))));
+            return new net.minecraft.world.item.trading.MerchantOffer(
+                    new net.minecraft.world.item.trading.ItemCost(Items.EMERALD, 3), banner, 12, 15, 0.05F);
+        };
+    }
+
+    private static void villageTrades(VillagerTradesEvent event) {
+        var trades = event.getTrades();
+        VillagerProfession job = event.getType();
+        for (Family family : families()) {
+            var here = family.biomes();
+            if (job == VillagerProfession.MASON) {
+                // the stone the village is built of: cobble, polished, bricks, chiselled
+                trades.get(2).add(inBiomes(here, (entity, random) -> offer(family.stone().get()[0], 8, 1, 16, 5)));
+                trades.get(3).add(inBiomes(here, (entity, random) -> offer(family.stone().get()[1], 4, 1, 12, 10)));
+                trades.get(4).add(inBiomes(here, (entity, random) -> offer(family.stone().get()[2], 4, 1, 12, 15)));
+                trades.get(5).add(inBiomes(here, (entity, random) -> offer(family.stone().get()[3], 2, 1, 12, 30)));
+            } else if (job == VillagerProfession.SHEPHERD) {
+                // regional dyes, the village's own banner and, late on, its crest pattern for the loom
+                trades.get(2).add(inBiomes(here, new VillagerTrades.ItemsForEmeralds(
+                        new ItemStack(net.minecraft.world.item.DyeItem.byColor(family.dyeA()), 4), 1, 4, 16, 5, 0.05F)));
+                trades.get(3).add(inBiomes(here, new VillagerTrades.ItemsForEmeralds(
+                        new ItemStack(net.minecraft.world.item.DyeItem.byColor(family.dyeB()), 4), 1, 4, 16, 10, 0.05F)));
+                trades.get(4).add(inBiomes(here, crestBanner(family)));
+                trades.get(5).add(inBiomes(here, new VillagerTrades.ItemsForEmeralds(
+                        new ItemStack(NTItems.VILLAGE_PATTERNS.get(family.id()).get()), 8, 1, 3, 30, 0.05F)));
+            }
+        }
+        if (job == VillagerProfession.FARMER) {
+            var berryBiomes = java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLUE_GROVE);
+            var huckleBiomes = java.util.List.of(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLACKWOOD_FOREST,
+                    net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.OZARK_FOREST,
+                    net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.PIEDMONT,
+                    net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.AUTUMNAL_TAIGA);
+            var tropics = java.util.List.of(net.minecraft.world.level.biome.Biomes.JUNGLE, net.minecraft.world.level.biome.Biomes.BAMBOO_JUNGLE,
+                    net.minecraft.world.level.biome.Biomes.SPARSE_JUNGLE, net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.KARST_JUNGLE,
+                    net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.RAINFOREST, net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MONSOON_FOREST);
+            // blueberry country: buy the berries, sell jam and pie
+            trades.get(1).add(inBiomes(berryBiomes, new VillagerTrades.EmeraldForItems(NTItems.BLUEBERRY.get(), 14, 16, 2)));
+            trades.get(2).add(inBiomes(berryBiomes, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.BERRY_JAM.get()), 2, 1, 8, 5, 0.05F)));
+            // huckleberry country
+            trades.get(1).add(inBiomes(huckleBiomes, new VillagerTrades.EmeraldForItems(NTItems.HUCKLEBERRY.get(), 14, 16, 2)));
+            trades.get(2).add(inBiomes(huckleBiomes, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.BERRY_JAM.get()), 2, 1, 8, 5, 0.05F)));
+            trades.get(3).add(inBiomes(huckleBiomes, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.BERRY_PIE.get()), 3, 1, 8, 10, 0.05F)));
+            // the tropics: buy bananas, sell what is baked or dipped from them
+            trades.get(1).add(inBiomes(tropics, new VillagerTrades.EmeraldForItems(NTItems.BANANA.get(), 12, 16, 2)));
+            trades.get(2).add(inBiomes(tropics, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.BANANA_BREAD.get()), 2, 1, 8, 5, 0.05F)));
+            trades.get(3).add(inBiomes(tropics, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.CHOCOLATE_BANANA.get()), 2, 1, 8, 10, 0.05F)));
+            trades.get(4).add(inBiomes(tropics, new VillagerTrades.ItemsForEmeralds(new ItemStack(NTItems.TROPICAL_FRUIT_BOWL.get()), 3, 1, 6, 15, 0.05F)));
+        }
+    }
+
+    /** emeralds for a number of the block */
+    private static net.minecraft.world.item.trading.MerchantOffer offer(net.minecraft.world.level.block.Block block, int count, int emeralds, int uses, int xp) {
+        return new net.minecraft.world.item.trading.MerchantOffer(
+                new net.minecraft.world.item.trading.ItemCost(Items.EMERALD, emeralds), new ItemStack(block, count), uses, xp, 0.05F);
     }
 
     /** A trade only this kind of villager (by home biome) offers: the rest get nothing in that slot. */

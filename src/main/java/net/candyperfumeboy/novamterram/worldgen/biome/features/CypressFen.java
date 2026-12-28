@@ -58,7 +58,10 @@ public final class CypressFen {
             if (cells.size() < 3) {
                 return false;
             }
-            BlockState log = Blocks.STRIPPED_OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, dir.getAxis());
+            // the bayou's sunken logs are cypress; the Mirror Mire keeps its stripped oak
+            boolean bayou = level.getBiome(context.origin()).is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.CYPRESS_FEN);
+            BlockState log = (bayou ? net.candyperfumeboy.novamterram.block.NTBlocks.CYPRESS.strippedLog.get() : Blocks.STRIPPED_OAK_LOG)
+                    .defaultBlockState().setValue(RotatedPillarBlock.AXIS, dir.getAxis());
             for (BlockPos pos : cells) {
                 level.setBlock(pos, log, 2);
                 BlockPos above = pos.above();

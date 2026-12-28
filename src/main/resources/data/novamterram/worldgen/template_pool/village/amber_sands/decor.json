@@ -30,6 +30,14 @@
         "element_type": "minecraft:empty_pool_element"
       },
       "weight": 10
+    },
+    {
+      "element": {
+        "element_type": "minecraft:feature_pool_element",
+        "feature": "novamterram:village_banner_amber_sands",
+        "projection": "rigid"
+      },
+      "weight": 3
     }
   ],
   "fallback": "minecraft:empty"

@@ -14,6 +14,9 @@ public final class NTItemTags {
     /** Plants llamas graze: feeding one heals an adult llama and speeds up a cria. */
     public static final TagKey<Item> LLAMA_FORAGE = tag("llama_forage");
 
+    /** The twelve village banner pattern items. */
+    public static final TagKey<Item> VILLAGE_BANNER_PATTERNS = tag("village_banner_patterns");
+
     private NTItemTags() {}
 
     private static TagKey<Item> tag(String name) {
