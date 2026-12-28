@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "novamterram:block/striped_squash_top",
+    "side": "novamterram:block/striped_squash_side"
+  }
+}

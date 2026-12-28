@@ -257,17 +257,17 @@ public final class NTPlacedTrees {
         // The fen is open and varied rather than a wall of cypress: fewer bald cypresses, with tupelos, slim pond cypresses
         // and flowering buttonbush thickets between them
         register(context, FEN_GHOST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_GHOST_CYPRESS_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(9), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
 
         register(context, CYPRESS_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_CYPRESS_KEY),
-                List.of(PlacementUtils.countExtra(2, 0.2f, 1), InSquarePlacement.spread(),
+                List.of(PlacementUtils.countExtra(1, 0.25f, 1), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
         register(context, FEN_TUPELO_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_TUPELO_KEY),
                 List.of(PlacementUtils.countExtra(1, 0.25f, 1), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
         register(context, FEN_POND_CYPRESS_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_POND_CYPRESS_KEY),
-                List.of(PlacementUtils.countExtra(1, 0.25f, 1), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, spaced(), BiomeFilter.biome()));
         register(context, FEN_BUTTONBUSH_PLACED, configured.getOrThrow(NTConfiguredFeatures.FEN_BUTTONBUSH_KEY),
                 List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),

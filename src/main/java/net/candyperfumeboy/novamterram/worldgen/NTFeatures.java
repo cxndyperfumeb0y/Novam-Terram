@@ -130,6 +130,8 @@ public class NTFeatures {
             FEATURES.register("willow_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.WILLOW));
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> ALDER_TREE =
             FEATURES.register("alder_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.ALDER));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.SwampAlder> SWAMP_ALDER_TREE =
+            FEATURES.register("swamp_alder_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.SwampAlder(HandTreeConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> POPLAR_TREE =
             FEATURES.register("poplar_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.POPLAR));
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> BLUE_ASPEN_TREE =

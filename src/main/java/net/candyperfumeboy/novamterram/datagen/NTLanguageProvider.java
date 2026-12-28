@@ -159,6 +159,17 @@ public class NTLanguageProvider extends LanguageProvider {
         add("tag.entity_type.novamterram.seal_prey", "Seal Prey");
         add("tag.item.novamterram.fish_buckets", "Fish Buckets");
         add("tag.item.novamterram.fish_spawn_eggs", "Fish Spawn Eggs");
+        add("tag.item.novamterram.village_banner_patterns", "Village Banner Patterns");
+        // Common ("c:") item tags this mod defines or fills; EMI turns the slash of the tag path into a dot
+        add("tag.item.c.crops.banana", "Bananas");
+        add("tag.item.c.nuts", "Nuts");
+        add("tag.item.c.foods.jam", "Jams");
+        add("tag.item.c.foods.berry", "Berries");
+        add("tag.item.c.foods.fruit", "Fruits");
+        add("tag.item.c.foods.pie", "Pies");
+        add("tag.item.c.foods.bread", "Breads");
+        add("tag.item.c.foods.soup", "Soups");
+        add("tag.item.c.foods.candy", "Candies");
 
         // Ocelot
         // Coat names: shown instead of "Cat" and "Ocelot" (see CatMixin and OcelotMixin)

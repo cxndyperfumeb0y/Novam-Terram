@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/travertine_tile_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/travertine_tiles"
+    },
+    "type=top": {
+      "model": "novamterram:block/travertine_tile_slab_top"
+    }
+  }
+}

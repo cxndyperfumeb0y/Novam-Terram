@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/chalk_brick_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/chalk_bricks"
+    },
+    "type=top": {
+      "model": "novamterram:block/chalk_brick_slab_top"
+    }
+  }
+}

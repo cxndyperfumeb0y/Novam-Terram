@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "novamterram:block/bluestem_bottom"
+    },
+    "half=upper": {
+      "model": "novamterram:block/bluestem_top"
+    }
+  }
+}

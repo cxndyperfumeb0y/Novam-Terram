@@ -217,6 +217,7 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ALDER_TREE_KEY = registerKey("alder_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROSEWOOD_TREE_KEY = registerKey("rosewood_tree");
     /** The cypress a sapling grows into: a modest bayou cypress (the big ones of the bayou are FEN_CYPRESS_KEY). */
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SWAMP_ALDER_KEY = registerKey("swamp_alder_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CYPRESS_TREE_KEY = registerKey("bayou_cypress_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> POPLAR_TREE_KEY = registerKey("poplar_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_ASPEN_KEY = registerKey("blue_aspen");

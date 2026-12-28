@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "novamterram:block/pampas_grass_bottom"
+    },
+    "half=upper": {
+      "model": "novamterram:block/pampas_grass_top"
+    }
+  }
+}

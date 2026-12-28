@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/pistachio_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/pistachio_planks"
+    },
+    "type=top": {
+      "model": "novamterram:block/pistachio_slab_top"
+    }
+  }
+}

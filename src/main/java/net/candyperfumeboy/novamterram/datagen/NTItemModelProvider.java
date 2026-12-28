@@ -85,7 +85,7 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicBlockItem(NTBlocks.SPANISH_MOSS);
         for (var cap : java.util.List.of(NTBlocks.INKCAP_BLOCK, NTBlocks.DEATHCAP_BLOCK)) {
             String capName = cap.getId().getPath();
-            withExistingParent(capName, modLoc("block/" + capName + "_inventory"));
+            withExistingParent(capName, mcLoc("block/cube_all")).texture("all", modLoc("block/" + capName));
         }
 
         basicItem(NTItems.ALMOND.get());

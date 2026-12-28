@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "novamterram:block/weeping_willow_log",
+    "side": "novamterram:block/weeping_willow_log"
+  }
+}

@@ -469,6 +469,8 @@ final class NTConfiguredTrees {
         // The wet-lowland and monsoon trees: each its own wood, its own single leaf
         register(context, WILLOW_TREE_KEY, NTFeatures.WILLOW_TREE.get(),
                 hand(NTBlocks.WILLOW.log.get(), NTBlocks.WILLOW.leaves.get(), 7, 4.5F, 0F));
+        register(context, SWAMP_ALDER_KEY, NTFeatures.SWAMP_ALDER_TREE.get(),
+                hand(NTBlocks.ALDER.log.get(), NTBlocks.ALDER.leaves.get(), 6, 3.0F, 0F));
         register(context, ALDER_TREE_KEY, NTFeatures.ALDER_TREE.get(),
                 hand(NTBlocks.ALDER.log.get(), NTBlocks.ALDER.leaves.get(), 10, 3.4F, 0F));
         register(context, BLUE_ASPEN_KEY, NTFeatures.BLUE_ASPEN_TREE.get(),

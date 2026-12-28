@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/red_cedar_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/red_cedar_planks"
+    },
+    "type=top": {
+      "model": "novamterram:block/red_cedar_slab_top"
+    }
+  }
+}

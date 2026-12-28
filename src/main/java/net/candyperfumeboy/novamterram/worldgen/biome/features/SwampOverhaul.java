@@ -101,8 +101,8 @@ public final class SwampOverhaul {
 
     public static void configured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         // Spanish moss: a lot of it in the bayou, a little in the swamp
-        NTConfiguredFeatures.register(context, MOSS_HEAVY, NTFeatures.SPANISH_MOSS.get(), new SpanishMossFeature.Config(40, 7, 2, 7, 0.4F));
-        NTConfiguredFeatures.register(context, MOSS_LIGHT, NTFeatures.SPANISH_MOSS.get(), new SpanishMossFeature.Config(28, 6, 1, 4, 0.18F));
+        NTConfiguredFeatures.register(context, MOSS_HEAVY, NTFeatures.SPANISH_MOSS.get(), new SpanishMossFeature.Config(12, 6, 2, 4, 0.12F));
+        NTConfiguredFeatures.register(context, MOSS_LIGHT, NTFeatures.SPANISH_MOSS.get(), new SpanishMossFeature.Config(6, 5, 1, 3, 0.08F));
         NTConfiguredFeatures.register(context, INKCAP_PATCH, Feature.RANDOM_PATCH, patch(16, 4, 2, BlockStateProvider.simple(NTBlocks.INKCAP.get())));
         NTConfiguredFeatures.register(context, DEATHCAP_PATCH, Feature.RANDOM_PATCH, patch(14, 4, 2, BlockStateProvider.simple(NTBlocks.DEATHCAP.get())));
         // The giant ones use the vanilla huge-mushroom shapes: a flat spreading cap (inkcap) and a dome (deathcap)
@@ -133,14 +133,14 @@ public final class SwampOverhaul {
         HolderGetter<ConfiguredFeature<?, ?>> c = context.lookup(Registries.CONFIGURED_FEATURE);
         NTPlacedFeatures.gate("trees");
         NTPlacedFeatures.register(context, BAYOU_BIG_DEATHCAP, c.getOrThrow(BIG_DEATHCAP), trees(RarityFilter.onAverageOnceEvery(9)));
-        NTPlacedFeatures.register(context, SWAMP_ALDER, c.getOrThrow(NTConfiguredFeatures.ALDER_TREE_KEY), trees(PlacementUtils.countExtra(1, 0.25F, 1)));
+        NTPlacedFeatures.register(context, SWAMP_ALDER, c.getOrThrow(NTConfiguredFeatures.SWAMP_ALDER_KEY), trees(PlacementUtils.countExtra(1, 0.25F, 1)));
         NTPlacedFeatures.register(context, SWAMP_BIG_INKCAP, c.getOrThrow(BIG_INKCAP), trees(RarityFilter.onAverageOnceEvery(9)));
         NTPlacedFeatures.register(context, SWAMP_BIG_DEATHCAP, c.getOrThrow(BIG_DEATHCAP), trees(RarityFilter.onAverageOnceEvery(34)));
         // the vanilla huge red and brown mushrooms, back in the Swamp
         NTPlacedFeatures.register(context, SWAMP_BIG_RED, c.getOrThrow(net.minecraft.data.worldgen.features.TreeFeatures.HUGE_RED_MUSHROOM), trees(RarityFilter.onAverageOnceEvery(14)));
         NTPlacedFeatures.register(context, SWAMP_BIG_BROWN, c.getOrThrow(net.minecraft.data.worldgen.features.TreeFeatures.HUGE_BROWN_MUSHROOM), trees(RarityFilter.onAverageOnceEvery(10)));
         NTPlacedFeatures.gate("plants");
-        NTPlacedFeatures.register(context, BAYOU_MOSS, c.getOrThrow(MOSS_HEAVY), mossAt(3));
+        NTPlacedFeatures.register(context, BAYOU_MOSS, c.getOrThrow(MOSS_HEAVY), mossAt(2));
         NTPlacedFeatures.register(context, SWAMP_SPANISH_MOSS, c.getOrThrow(MOSS_LIGHT), mossAt(1));
         NTPlacedFeatures.register(context, BAYOU_DEATHCAPS, c.getOrThrow(DEATHCAP_PATCH), NTPlacedFeatures.onSurface(RarityFilter.onAverageOnceEvery(2)));
         NTPlacedFeatures.register(context, BAYOU_INKCAPS, c.getOrThrow(INKCAP_PATCH), NTPlacedFeatures.onSurface(RarityFilter.onAverageOnceEvery(7)));

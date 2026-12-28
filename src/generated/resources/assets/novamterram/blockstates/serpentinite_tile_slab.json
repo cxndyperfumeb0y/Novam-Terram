@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/serpentinite_tile_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/serpentinite_tiles"
+    },
+    "type=top": {
+      "model": "novamterram:block/serpentinite_tile_slab_top"
+    }
+  }
+}

@@ -459,3 +459,16 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 
 ## Update 121
 - Fix: configured feature key `cypress_tree` already existed; the new bayou cypress (sapling tree, village tree) is `bayou_cypress_tree` (`CYPRESS_TREE_KEY`).
+
+## Update 122
+- Fix: the huge mushroom item models now use `block/cube_all` directly (datagen could not find the `<name>_inventory` block model while generating item models).
+
+## Update 123
+- Owl textures redrawn by hand (palette per kind, belly streaks, facial disc); owl spawn egg model added (`models/item/owl_spawn_egg.json`).
+- New `SwampAlder` tree feature (`swamp_alder_tree`, leaning forked trunk, broad lumpy crown) replaces the conical carr alder in the vanilla Swamp (`SwampOverhaul.SWAMP_ALDER`). The old alder tree (`RiparianTree.ALDER`) is narrow and conical and looked like a larch or spruce.
+- `alder_leaves` and `cypress_leaves` are now drawn from scratch (alder: rounded leaf clusters; cypress: calm feathery fronds), not recolours of spruce leaves.
+- Spanish moss: redrawn (3 wavy sage strands that tile vertically; tip tapers), far sparser (feature config, bayou tree chance 0.05, max length 5).
+- Fewer bayou cypresses (bald cypress countExtra 1/0.25, pond cypress 1 in 2, ghost cypress 1 in 9).
+- Lang: `tag.item.c.*` for crops/banana, nuts, foods/{jam,berry,fruit,pie,bread,soup,candy} and `tag.item.novamterram.village_banner_patterns` (EMI replaces the slash of a tag path with a dot).
+- All vanilla textures (1.21.1) are mirrored for reference with `git clone --depth 1 --branch 1.21.1 --filter=blob:none --sparse https://github.com/InventivetalentDev/minecraft-assets.git` + `git sparse-checkout set assets/minecraft/textures` (3070 PNGs). Vanilla leaf textures are ~30-45% see-through (77-112 of 256 pixels) with 4-6 colours; ours must be too (never solid). Our leaves are baked-colour (only baobab/myrtle are tinted), so bake colours to the biome foliage: Swamp foliage is olive (0x6A7039), Cypress Bayou foliage 0x4F6A2C.
+- Update 123b: `alder_leaves` (olive ramp for the Swamp) and `cypress_leaves` (yellow-olive for the Bayou) regenerated with vanilla-like holes (about 36% transparent).

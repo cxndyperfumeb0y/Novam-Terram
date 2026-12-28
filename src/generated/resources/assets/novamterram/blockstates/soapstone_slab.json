@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/soapstone_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/soapstone"
+    },
+    "type=top": {
+      "model": "novamterram:block/soapstone_slab_top"
+    }
+  }
+}

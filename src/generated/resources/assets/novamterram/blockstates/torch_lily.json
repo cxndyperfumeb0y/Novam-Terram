@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "novamterram:block/torch_lily_bottom"
+    },
+    "half=upper": {
+      "model": "novamterram:block/torch_lily_top"
+    }
+  }
+}

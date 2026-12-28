@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "novamterram:block/maple_wood_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "novamterram:block/maple_wood"
+    },
+    "axis=z": {
+      "model": "novamterram:block/maple_wood_horizontal",
+      "x": 90
+    }
+  }
+}

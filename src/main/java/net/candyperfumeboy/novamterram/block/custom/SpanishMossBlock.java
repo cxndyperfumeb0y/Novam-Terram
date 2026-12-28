@@ -27,7 +27,7 @@ public class SpanishMossBlock extends Block {
     public static final BooleanProperty TIP = BooleanProperty.create("tip");
     private static final VoxelShape SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 16.0D, 15.0D);
     /** A strand never grows longer than this by itself. */
-    private static final int MAX_LENGTH = 9;
+    private static final int MAX_LENGTH = 5;
 
     public SpanishMossBlock(Properties properties) {
         super(properties);

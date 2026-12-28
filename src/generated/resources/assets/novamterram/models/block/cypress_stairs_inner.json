@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "novamterram:block/cypress_planks",
+    "side": "novamterram:block/cypress_planks",
+    "top": "novamterram:block/cypress_planks"
+  }
+}

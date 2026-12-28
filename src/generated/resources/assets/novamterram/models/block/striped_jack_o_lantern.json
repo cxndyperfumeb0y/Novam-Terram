@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "novamterram:block/striped_jack_o_lantern",
+    "side": "novamterram:block/striped_squash_side",
+    "top": "novamterram:block/striped_squash_top"
+  }
+}

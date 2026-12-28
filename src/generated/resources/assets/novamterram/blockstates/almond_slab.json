@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/almond_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/almond_planks"
+    },
+    "type=top": {
+      "model": "novamterram:block/almond_slab_top"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "novamterram:block/spanish_moss"
+    },
+    "tip=true": {
+      "model": "novamterram:block/spanish_moss_tip"
+    }
+  }
+}

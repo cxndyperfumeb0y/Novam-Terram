@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "novamterram:block/mossy_soapstone_bricks",
+    "side": "novamterram:block/mossy_soapstone_bricks",
+    "top": "novamterram:block/mossy_soapstone_bricks"
+  }
+}

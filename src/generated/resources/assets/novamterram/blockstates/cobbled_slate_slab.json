@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/cobbled_slate_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/cobbled_slate"
+    },
+    "type=top": {
+      "model": "novamterram:block/cobbled_slate_slab_top"
+    }
+  }
+}

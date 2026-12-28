@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "novamterram:block/polished_serpentinite",
+    "side": "novamterram:block/polished_serpentinite",
+    "top": "novamterram:block/polished_serpentinite"
+  }
+}

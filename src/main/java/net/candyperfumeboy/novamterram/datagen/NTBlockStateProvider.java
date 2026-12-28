@@ -530,7 +530,6 @@ public class NTBlockStateProvider extends BlockStateProvider {
         ModelFile outside = models().withExistingParent(name, mcLoc("block/template_single_face")).texture("texture", modLoc("block/" + name));
         ModelFile inside = models().withExistingParent(name + "_inside", mcLoc("block/template_single_face"))
                 .texture("texture", mcLoc("block/mushroom_block_inside"));
-        models().cubeAll(name + "_inventory", modLoc("block/" + name));
         var builder = getMultipartBuilder(cap.get());
         Object[][] faces = {
                 {net.minecraft.world.level.block.HugeMushroomBlock.NORTH, 0, 0},

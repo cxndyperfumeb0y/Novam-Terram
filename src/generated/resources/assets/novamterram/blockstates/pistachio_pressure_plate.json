@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "novamterram:block/pistachio_pressure_plate"
+    },
+    "powered=true": {
+      "model": "novamterram:block/pistachio_pressure_plate_down"
+    }
+  }
+}

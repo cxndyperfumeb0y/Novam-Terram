@@ -118,8 +118,8 @@ public class BayouCypress extends Feature<HandTreeConfiguration> {
         // Spanish moss hanging in curtains from the rim of the crown
         List<BlockPos> rim = new ArrayList<>(tree.leafPositions());
         for (BlockPos leaf : rim) {
-            if (random.nextFloat() < 0.22F) {
-                tree.hangMoss(leaf, 2 + random.nextInt(5));
+            if (random.nextFloat() < 0.05F) {
+                tree.hangMoss(leaf, 2 + random.nextInt(3));
             }
         }
         return true;

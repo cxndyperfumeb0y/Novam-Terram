@@ -1,10 +1,10 @@
 {
   "type": "novamterram:spanish_moss",
   "config": {
-    "chance": 0.18,
-    "max_length": 4,
+    "chance": 0.08,
+    "max_length": 3,
     "min_length": 1,
-    "spread": 6,
-    "tries": 28
+    "spread": 5,
+    "tries": 6
   }
 }

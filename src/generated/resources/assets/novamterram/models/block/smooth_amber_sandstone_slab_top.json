@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "novamterram:block/amber_sandstone_top",
+    "side": "novamterram:block/amber_sandstone_top",
+    "top": "novamterram:block/amber_sandstone_top"
+  }
+}
