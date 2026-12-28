@@ -1,0 +1,51 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "band": {
+      "Name": "minecraft:calcite"
+    },
+    "band_period": 5,
+    "band_thickness": 1,
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:stone"
+          },
+          "weight": 45
+        },
+        {
+          "data": {
+            "Name": "minecraft:andesite"
+          },
+          "weight": 25
+        },
+        {
+          "data": {
+            "Name": "minecraft:cobblestone"
+          },
+          "weight": 10
+        },
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 12
+        },
+        {
+          "data": {
+            "Name": "minecraft:mossy_cobblestone"
+          },
+          "weight": 8
+        }
+      ]
+    },
+    "cap": 2,
+    "foundation": 5,
+    "max_height": 10,
+    "min_height": 6,
+    "neck": 0.3,
+    "radius_ratio": 0.25
+  }
+}

@@ -174,20 +174,20 @@ public final class NTPlacedTrees {
                 spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
         // Thaw Meadows: a loose scatter of young birches and low willow thickets, so the open ground has some height
         register(context, THAW_BIRCH_PLACED, configured.getOrThrow(TreeFeatures.BIRCH),
-                withHeight(spacedDryGround(PlacementUtils.countExtra(1, 0.25f, 1)), NTPlacementFilter.thawOpen()));
+                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(3)), NTPlacementFilter.thawOpen()));
         // ...and from the cold side: spruce and larch standing in the drifts that have not thawed, gnarled birch on the edges
         register(context, THAW_SPRUCE_PLACED, configured.getOrThrow(NTConfiguredFeatures.SNOWY_SPRUCE_KEY),
-                withHeight(spacedDryGround(PlacementUtils.countExtra(1, 0.5f, 1)), NTPlacementFilter.thawFrozen()));
-        register(context, THAW_FROST_SPRUCE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY),
                 withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(2)), NTPlacementFilter.thawFrozen()));
+        register(context, THAW_FROST_SPRUCE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY),
+                withHeight(spacedDryGround(RarityFilter.onAverageOnceEvery(4)), NTPlacementFilter.thawFrozen()));
         register(context, THAW_LARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.LARCH_TREE_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
+                spacedDryGround(RarityFilter.onAverageOnceEvery(7)));
         register(context, THAW_KRUMMHOLZ_PLACED, configured.getOrThrow(NTConfiguredFeatures.KRUMMHOLZ_BIRCH_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
+                spacedDryGround(RarityFilter.onAverageOnceEvery(5)));
         register(context, THAW_BIRCH_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.BIRCH_SHRUB_KEY),
-                onDryGround(PlacementUtils.countExtra(1, 0.5f, 1)));
+                onDryGround(RarityFilter.onAverageOnceEvery(2)));
         register(context, THAW_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.WILLOW_SHRUB_KEY),
-                onDryGround(PlacementUtils.countExtra(2, 0.25f, 1)));
+                onDryGround(RarityFilter.onAverageOnceEvery(2)));
         // Silverbirch Taiga: low birch thickets and saplings between the trees
         register(context, SILVERBIRCH_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_SHRUB_KEY),
                 onDryGround(RarityFilter.onAverageOnceEvery(2)));

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-27T22:27:44.0474943	Item Models: novamterram
+// 1.21.1	2026-12-28T00:28:29.0475	Item Models: novamterram
 b67e7bf72ee679ed9fd8cb4a6a40cbd93ff975ca assets/novamterram/models/item/alder_boat.json
 9daa525cc8352c22d59210e2f1bead5ad09baa66 assets/novamterram/models/item/alder_button.json
 1e28121cf73cf383df3ad271d4b4dccbd6de212b assets/novamterram/models/item/alder_chest_boat.json
@@ -17,6 +17,8 @@ f380eecee6d741e6009936af00bf248e821228d7 assets/novamterram/models/item/almond_h
 7669c454e0830446c3244e533aa0491e0451942c assets/novamterram/models/item/almond_sapling.json
 0c5551d0057e58aa986ef120046acb3558622d7a assets/novamterram/models/item/almond_sign.json
 b7ec5fae9bad0e357bcf6acdc861214d87d26ec1 assets/novamterram/models/item/alpine_gentian.json
+9a280eff77d53067094c49c5b190833187bbd519 assets/novamterram/models/item/amber_cap.json
+71384c35c14eb1e20afd773da76fbde777e37a35 assets/novamterram/models/item/amber_cap_block.json
 c369fbcc8c26cc91b6b8f16578e36d297c9f0c49 assets/novamterram/models/item/amber_sandstone_wall.json
 250d57d47a844533591bc2917c18908fc91bae11 assets/novamterram/models/item/amber_sands_banner_pattern.json
 126408ea46d287e6ba6f3e7958c4e3eca3056cee assets/novamterram/models/item/arctic_char_bucket.json
@@ -245,6 +247,8 @@ eb44f571a01dc99c4a3d68b1fecf0034213bd595 assets/novamterram/models/item/passion_
 fffa14cabbd2aa418e8aefd4ba227b21f5767108 assets/novamterram/models/item/passion_fruit_vine.json
 c577e1ae39b6f08b8e067dd4d4f33d592b741d13 assets/novamterram/models/item/paulownia_leaf_carpet.json
 b3e7889f1f6b393663c6bcd40f57df1f3a41b5d6 assets/novamterram/models/item/paulownia_sapling.json
+0f808cb388f3f3b34a193a0947a5184c73d14020 assets/novamterram/models/item/pearl_cap.json
+b37525aebfeed7a93ab054e402a772c626a35b8b assets/novamterram/models/item/pearl_cap_block.json
 4f87af31f36d156a3b4309b0605a9735b36502d3 assets/novamterram/models/item/peat_turf.json
 ffbd331d8813636925fae02067e6f15f7bf4d35a assets/novamterram/models/item/piedmont_banner_pattern.json
 666b50a122f45d0bfa444704b27d34a80713880b assets/novamterram/models/item/pineapple.json
@@ -363,6 +367,7 @@ ac60b677ab9e1bd096729800e5339b7aef48dc31 assets/novamterram/models/item/soapston
 a08cc7c1877bb1c9aab795edd167690f3b834b54 assets/novamterram/models/item/soapstone_wall.json
 6c32f39f13bb1fe9c190b04f5fd77041e0a08794 assets/novamterram/models/item/spanish_moss.json
 bf1f121e42f3750c08e63ebda964be707afd0747 assets/novamterram/models/item/sparse_jungle_banner_pattern.json
+a20efa73298554c657b6c40c4b099afc7a3a57c5 assets/novamterram/models/item/spore_sprout.json
 6fdba1d9ffd0ad0348ccfc40981061a96e6b7029 assets/novamterram/models/item/steelhead_bucket.json
 7a6892364b8439585160f7a86fc57b019069e1fa assets/novamterram/models/item/striped_squash_soup.json
 723367d4e78292e4b84343ec7d4356d2c80f9539 assets/novamterram/models/item/sundew.json
@@ -386,6 +391,8 @@ f82fd9c2c445aa8d83ff9e1208f3d439f891a892 assets/novamterram/models/item/thistle.
 111bd6def8d41cfbf4ab64b70d429aea88145b8e assets/novamterram/models/item/tropical_fruit_bowl.json
 1397d6d26424f1942c70f53c61244d0879af9cd0 assets/novamterram/models/item/trout_bucket.json
 479a520da7fb4b1ca7b8581cfa6cf25f7dc6efc4 assets/novamterram/models/item/tuna_bucket.json
+7c893a1f2452b49266a32b254d8fcaa291e3462f assets/novamterram/models/item/violet_cap.json
+43276ddee78e701f8b1c129a653067a0d8b79c2e assets/novamterram/models/item/violet_cap_block.json
 809f905e05a424c518fc387899dc7879eb94c747 assets/novamterram/models/item/violet_paulownia_sapling.json
 83f1ec533e6b235e43b75956af5068b4091a3a09 assets/novamterram/models/item/weeping_willow_boat.json
 6968fe6405accc5dad5536cdc61e79651ce83433 assets/novamterram/models/item/weeping_willow_button.json
@@ -401,6 +408,8 @@ d4b4fa6a0fcb33375d87fd8555b3ab1a4794791b assets/novamterram/models/item/white_my
 acad67cb67e9cbdddf61fe4a95f5b4d566c82852 assets/novamterram/models/item/white_sandstone_wall.json
 178a716b90f1cae2a695901fd3218284fb0ffe05 assets/novamterram/models/item/wild_columbine.json
 abc308e141a085de166232e6ec2c50b4cfeed85c assets/novamterram/models/item/willow_banner_pattern.json
+ed1e502b3910261f086e361524712d66878f44ba assets/novamterram/models/item/wisp_cap.json
+c63ee6fb74b97909fd858b8b47049ddbbcd07c23 assets/novamterram/models/item/wisp_cap_block.json
 0580b77637ec0b001296e2f6f63046d5ddd0d196 assets/novamterram/models/item/wisteria_sapling.json
 23edd5026afe37b6cf37ee8ccab5cf9445047e04 assets/novamterram/models/item/yareta.json
 ee867d4fafd734a0eefece64fb5986e4cc48a4d6 assets/novamterram/models/item/yellow_autumnal_leaf_carpet.json

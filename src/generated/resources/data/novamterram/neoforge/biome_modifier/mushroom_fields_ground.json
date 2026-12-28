@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:mushroom_fields",
+  "features": [
+    "novamterram:mushroom_grass_ground_placed",
+    "novamterram:mushroom_moss_ground_placed",
+    "novamterram:mushroom_coarse_ground_placed",
+    "novamterram:mushroom_rooted_ground_placed",
+    "novamterram:mushroom_dirt_ground_placed",
+    "novamterram:mushroom_podzol_hollow_placed"
+  ],
+  "step": "local_modifications"
+}

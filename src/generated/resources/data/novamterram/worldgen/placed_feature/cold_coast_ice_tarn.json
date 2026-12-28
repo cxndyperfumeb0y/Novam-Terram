@@ -1,0 +1,27 @@
+{
+  "feature": "novamterram:boreal_tarn",
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "water"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 10
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    }
+  ]
+}

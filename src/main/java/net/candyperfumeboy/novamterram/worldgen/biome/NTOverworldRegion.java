@@ -175,7 +175,7 @@ public class NTOverworldRegion extends Region {
         // island's land to match, so the islands are slightly wider. The Fungal Reach is the cave under them (added below).
         slots.give(Biomes.MUSHROOM_FIELDS, Config.ENABLE_MUSHROOM_OVERHAUL::get,
                         Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_FROZEN_OCEAN, Biomes.WARM_OCEAN)
-                .continentalness(-1.05F, -1.025F);
+                .continentalness(-1.05F, -0.99F);
 
         // Start from the full vanilla layout and hand over only the parts named above.
         this.addModifiedVanillaOverworldBiomes(
@@ -190,7 +190,7 @@ public class NTOverworldRegion extends Region {
         // The Fungal Reach: the cave biome under the mushroom islands only. Vanilla's underground biomes cover continentalness -1 to 1,
         // so below -1 (the islands) this point is the nearest on every axis and wins wherever the depth is that of a cave.
         if (Config.ENABLE_FUNGAL_REACH.get() && Config.ENABLE_NEW_BIOMES.get()) {
-            mapper.accept(Pair.of(Climate.parameters(any, any, Climate.Parameter.span(-1.2F, -1.0F), any,
+            mapper.accept(Pair.of(Climate.parameters(any, any, Climate.Parameter.span(-1.2F, -0.99F), any,
                     Climate.Parameter.span(0.2F, 0.9F), any, 0.0F), NTBiomes.FUNGAL_REACH));
         }
         if (Config.ENABLE_AEGEAN.get()) mapper.accept(Pair.of(never, NTBiomes.AEGEAN));

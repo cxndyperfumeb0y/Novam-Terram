@@ -1,0 +1,68 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "novamterram:frost_lupine",
+                  "Properties": {
+                    "half": "lower"
+                  }
+                },
+                "weight": 3
+              },
+              {
+                "data": {
+                  "Name": "novamterram:frostbell"
+                },
+                "weight": 4
+              },
+              {
+                "data": {
+                  "Name": "novamterram:glacier_lily"
+                },
+                "weight": 3
+              },
+              {
+                "data": {
+                  "Name": "novamterram:cotton_grass"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "novamterram:snowdrop"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "minecraft:fern"
+                },
+                "weight": 3
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        }
+      ]
+    },
+    "tries": 34,
+    "xz_spread": 5,
+    "y_spread": 2
+  }
+}

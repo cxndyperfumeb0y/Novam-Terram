@@ -149,6 +149,12 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .unlockedBy("has_inkcap", has(NTBlocks.INKCAP.get()))
                 .save(recipeOutput, NovamTerram.MOD_ID + ":black_dye_from_inkcap");
 
+        // the four caps of the Mushroom Fields each make a dye (update 142)
+        capDye(recipeOutput, NTBlocks.AMBER_CAP, Items.ORANGE_DYE, "orange");
+        capDye(recipeOutput, NTBlocks.VIOLET_CAP, Items.PURPLE_DYE, "purple");
+        capDye(recipeOutput, NTBlocks.PEARL_CAP, Items.WHITE_DYE, "white");
+        capDye(recipeOutput, NTBlocks.WISP_CAP, Items.CYAN_DYE, "cyan");
+
         // Mushroom soup: a bowl and any two mushrooms (ours or vanilla's) make the ordinary mushroom stew
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.MUSHROOM_STEW)
                 .requires(Items.BOWL).requires(net.minecraft.world.item.crafting.Ingredient.of(Tags.Items.MUSHROOMS), 2)
@@ -661,5 +667,13 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                     .group(pGroup).unlockedBy(getHasName(itemlike), has(itemlike))
                     .save(recipeOutput, NovamTerram.MOD_ID + ":" + getItemName(pResult) + pRecipeName + "_" + getItemName(itemlike));
         }
+    }
+
+    private void capDye(RecipeOutput recipeOutput, net.neoforged.neoforge.registries.DeferredBlock<net.minecraft.world.level.block.Block> cap,
+                        net.minecraft.world.item.Item dye, String colour) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, dye, 2)
+                .requires(cap.get())
+                .unlockedBy("has_cap", has(cap.get()))
+                .save(recipeOutput, NovamTerram.MOD_ID + ":" + colour + "_dye_from_" + cap.getId().getPath());
     }
 }

@@ -990,16 +990,19 @@ public class NTSurfaceRules {
                 GRASS), DIRT);
     }
 
-    // ---- Fungal Reach (update 140): the cave under the mushroom islands. Mycelium floors with podzol and mud, mycelium ceilings ----
+    // ---- Fungal Reach (update 142): a lush cave of grass and moss with mycelium and podzol patches; a mossy, glowing ceiling ----
     private static RuleSource fungalReach() {
         ConditionSource floor = SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR);
         ConditionSource ceiling = SurfaceRules.stoneDepthCheck(0, false, CaveSurface.CEILING);
         return sequence(
                 when(floor, sequence(
-                        when(noise(Noises.SWAMP, 0.35, 1.0), MUD),
-                        when(noise(Noises.PATCH, 0.3, 1.0), PODZOL),
-                        MYCELIUM)),
+                        when(noise(Noises.SWAMP, 0.55, 1.0), MUD),
+                        when(noise(Noises.PATCH, 0.45, 1.0), MYCELIUM),
+                        when(noise(Noises.GRAVEL, 0.5, 1.0), MOSS_BLOCK),
+                        when(noise(Noises.PATCH, 0.25, 0.45), PODZOL),
+                        GRASS)),
                 when(ceiling, sequence(
-                        when(noise(Noises.PATCH, 0.45, 1.0), MYCELIUM))));
+                        when(noise(Noises.PATCH, 0.35, 1.0), MOSS_BLOCK),
+                        when(noise(Noises.GRAVEL, 0.55, 1.0), MYCELIUM))));
     }
 }

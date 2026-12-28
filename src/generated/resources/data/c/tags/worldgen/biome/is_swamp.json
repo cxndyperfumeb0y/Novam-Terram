@@ -9,10 +9,6 @@
       "required": false
     },
     {
-      "id": "novamterram:fungal_reach",
-      "required": false
-    },
-    {
       "id": "novamterram:cypress_fen",
       "required": false
     },

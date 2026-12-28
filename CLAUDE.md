@@ -546,3 +546,22 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 - **Fungal Reach is now a cave biome:** surface slot removed from `NTOverworldRegion`; a climate point (continentalness -1.2..-1.0, depth 0.2..0.9, offset 0) puts it under the islands; `createFungalReach` rewritten (VEGETATION_PATCH floor/ceiling, giants, fairy rings, no particles); `fungalReach()` surface rule is now cave floor/ceiling; removed from surface-biome tags, added to `IS_CAVE`.
 - **Islands:** slot rule gives `MUSHROOM_FIELDS` to deep ocean at continentalness -1.05..-1.025; `vanilla_offset.json` island hump plateau extended (-1.1 -> -1.06, slope ends -1.0 instead of -1.02).
 - Untested: nothing compiled. Needs runData then a NEW world; check the cave depth window (0.2..0.9) and the island size.
+
+## Update 141 (merge of 136-140 plus fixes)
+- Package carries every file changed in updates 136-140, so it can be applied on its own over update 135.
+- Signs atlases (`assets/minecraft/atlases/signs.json`, `hanging_signs.json`): the key of a `single` source is `resource`, not `sprite` (wrong key = "No key resource in MapLike" and the blue spruce sign texture is lost).
+- Missing models for the new mushroom blocks came from an incomplete runData (the 139 countExtra crash). Their blockstates/models/item models are now also written by hand into `src/generated` in datagen's exact format; runData overwrites them with identical output.
+- Mushroom Fields: three more ground disks (grass, moss, coarse dirt) besides podzol hollows; cave placements have BiomeFilter before the environment scan and lower counts.
+- Dappled mooshroom skins redrawn (bold patches, cow-UV face with muzzle/eyes), script was /tmp/w/moo141.py.
+- Hyena: DATA_VARIANT (tawny, ash, russet, smoke, pale), picked in finalizeSpawn, saved as `Variant`; textures `hyena_ash/russet/smoke/pale.png` are recolours of `hyena.png`.
+- Owl model: trailing primaries on each wing and a fanned tail (same UV regions reused). OwlEntity no longer overrides finalizeSpawn (Mob.finalizeSpawn is deprecated to call; the kind is picked in tick).
+- DappledMooshroomRenderer uses the 7-argument `renderSingleBlock(..., ModelData.EMPTY, null)`.
+
+## Update 142
+- Mushroom Fields: giants made sparse (rarity 6-10 each, no more 0-2 per chunk); six new shapes use vanilla red/brown caps (TOADSTOOL, LEANER, BELL added to `GiantMushroomConfiguration.Shape` / `GiantMushroom`); extra ground disks (rooted dirt, dirt) and a grass/fern/sprout lawn patch.
+- Islands wider: `vanilla_offset.json` plateau now runs to continentalness -1.0 (slope to -0.93); mushroom slot -1.05..-0.99; Fungal Reach climate point to -0.99.
+- Fungal Reach is a lush cave: surface rule = grass floor with mycelium/moss/podzol/mud patches, moss + mycelium ceiling; features add lawn, jungle bushes, cave vines (glow berries), spore blossoms, rooted azaleas, glow lichen.
+- DappledMooshroomRenderer: bigger mushrooms (1.35-1.5x) plus three that hang off flank and belly.
+- Thaw Meadows trees thinned (rarity filters instead of countExtra).
+- Owl: kind picked in onAddedToLevel (before the first sync) so no wrong-coat flash.
+- Cap dyes (orange/purple/white/cyan) and enderman-holdable tag for the four small caps; compost and mushroom tag were already in 140.

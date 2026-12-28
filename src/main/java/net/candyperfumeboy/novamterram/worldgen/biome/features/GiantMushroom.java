@@ -57,6 +57,9 @@ public class GiantMushroom extends Feature<GiantMushroomConfiguration> {
             case CROOK -> crook(plan, origin, random, height, radius);
             case CLUSTER -> cluster(plan, level, origin, random, height, radius);
             case PUFFBALL -> puffball(plan, origin, radius);
+            case BELL -> bell(plan, origin, height, radius);
+            case LEANER -> leaner(plan, origin, random, height, radius);
+            case TOADSTOOL -> toadstool(plan, origin, random, height, radius);
         }
         plan.stem.removeAll(plan.cap);
         if (plan.cap.isEmpty()) return false;
@@ -208,6 +211,50 @@ public class GiantMushroom extends Feature<GiantMushroomConfiguration> {
                 }
             }
         }
+    }
+
+    /** A tall stem and a bell-shaped cap: a one-block crown, widening downwards to a hollow rim of {@code r}. */
+    private static void bell(Plan plan, BlockPos origin, int h, int r) {
+        int layers = Math.max(3, r);
+        for (int y = 0; y <= h + layers - 1; y++) plan.stem(origin, 0, y, 0);
+        for (int i = 0; i < layers; i++) {
+            int y = h + layers - i;
+            int rad = Math.max(1, 1 + i * (r - 1) / Math.max(1, layers - 1));
+            if (i == 0) disc(plan, origin, 0, y, 0, 1, false);
+            else ring(plan, origin, 0, y, 0, rad, 1.3);
+        }
+    }
+
+    /** A stem that leans one block sideways for every three it rises, and a dome on its tip. */
+    private static void leaner(Plan plan, BlockPos origin, RandomSource random, int h, int r) {
+        Direction lean = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+        int ox = 0, oz = 0;
+        for (int y = 0; y <= h; y++) {
+            ox = lean.getStepX() * (y / 3);
+            oz = lean.getStepZ() * (y / 3);
+            plan.stem(origin, ox, y, oz);
+            if (y > 0 && y % 3 == 0) {
+                plan.stem(origin, ox - lean.getStepX(), y, oz - lean.getStepZ());   // keeps the bend joined
+            }
+        }
+        dome(plan, origin, random, ox, h, oz, 0, r, false);
+    }
+
+    /** A bulb-footed stem under a wide, low cap with a thick rim. */
+    private static void toadstool(Plan plan, BlockPos origin, RandomSource random, int h, int r) {
+        for (int y = 0; y < h; y++) {
+            int foot = y < 2 ? 1 : 0;
+            for (int dx = -foot; dx <= foot; dx++) {
+                for (int dz = -foot; dz <= foot; dz++) {
+                    if (dx * dx + dz * dz <= foot * foot + (foot > 0 ? 0 : 0)) plan.stem(origin, dx, y, dz);
+                }
+            }
+        }
+        plan.stem(origin, 0, h, 0);
+        disc(plan, origin, 0, h + 1, 0, r, true);
+        disc(plan, origin, 0, h + 2, 0, Math.max(2, r - 1), true);
+        disc(plan, origin, 0, h + 3, 0, Math.max(1, r - 3), false);
+        ring(plan, origin, 0, h, 0, r, 1.3);
     }
 
     /** Three to five small domes of different heights, close together. */

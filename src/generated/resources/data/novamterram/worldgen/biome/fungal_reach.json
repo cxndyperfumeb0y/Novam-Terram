@@ -6,11 +6,11 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 0.9,
+  "downfall": 1.0,
   "effects": {
-    "fog_color": 7895257,
-    "foliage_color": 1336877,
-    "grass_color": 4418388,
+    "fog_color": 2760266,
+    "foliage_color": 5996379,
+    "grass_color": 7232416,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -21,17 +21,11 @@
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
-      "sound": "minecraft:music.overworld.swamp"
+      "sound": "minecraft:music.overworld.lush_caves"
     },
-    "particle": {
-      "options": {
-        "type": "minecraft:spore_blossom_air"
-      },
-      "probability": 0.01
-    },
-    "sky_color": 6923711,
-    "water_color": 3093615,
-    "water_fog_color": 787732
+    "sky_color": 8220600,
+    "water_color": 5983144,
+    "water_fog_color": 1774134
   },
   "features": [
     [],
@@ -86,21 +80,23 @@
     ],
     [
       "minecraft:glow_lichen",
-      "novamterram:fungal_reach_vegetation_placed",
-      "novamterram:fungal_canopy_tree_placed",
-      "novamterram:fen_mushroom_placed",
-      "novamterram:huge_mushroom_common_placed",
-      "novamterram:rainforest_melon",
-      "novamterram:heath_waterlily",
-      "novamterram:bleeding_heart_placed",
-      "novamterram:mushroom_patch_placed",
-      "novamterram:rare_ancient_oak_placed"
-    ],
-    [
-      "minecraft:freeze_top_layer"
+      "novamterram:mushroom_cave_floor_placed",
+      "novamterram:mushroom_cave_ceiling_placed",
+      "novamterram:mushroom_cave_grass_placed",
+      "novamterram:mushroom_cave_bush_placed",
+      "novamterram:mushroom_cave_vines_placed",
+      "novamterram:mushroom_cave_blossom_placed",
+      "novamterram:mushroom_cave_azalea_placed",
+      "novamterram:mushroom_cave_lichen_placed",
+      "novamterram:mushroom_cave_amber_placed",
+      "novamterram:mushroom_cave_pearl_placed",
+      "novamterram:mushroom_cave_violet_placed",
+      "novamterram:mushroom_cave_wisp_placed",
+      "novamterram:mushroom_cave_wisp_cluster_placed",
+      "novamterram:mushroom_cave_ring_placed"
     ]
   ],
-  "has_precipitation": true,
+  "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
     "ambient": [
@@ -114,32 +110,8 @@
     "axolotls": [],
     "creature": [
       {
-        "type": "minecraft:sheep",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 12
-      },
-      {
-        "type": "minecraft:pig",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:chicken",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:cow",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 8
-      },
-      {
-        "type": "minecraft:mooshroom",
-        "maxCount": 4,
+        "type": "novamterram:dappled_mooshroom",
+        "maxCount": 3,
         "minCount": 2,
         "weight": 8
       }
@@ -206,5 +178,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.3
+  "temperature": 0.9
 }

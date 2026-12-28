@@ -1,0 +1,47 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "band": {
+      "Name": "minecraft:blue_ice"
+    },
+    "band_period": 7,
+    "band_thickness": 2,
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:packed_ice"
+          },
+          "weight": 45
+        },
+        {
+          "data": {
+            "Name": "minecraft:snow_block"
+          },
+          "weight": 25
+        },
+        {
+          "data": {
+            "Name": "minecraft:ice"
+          },
+          "weight": 15
+        },
+        {
+          "data": {
+            "Name": "minecraft:blue_ice"
+          },
+          "weight": 15
+        }
+      ]
+    },
+    "foundation": 3,
+    "lean": 1,
+    "max_height": 16,
+    "min_height": 8,
+    "neck": 0.25,
+    "radius_ratio": 0.34,
+    "satellites": 1,
+    "taper": 0.35
+  }
+}

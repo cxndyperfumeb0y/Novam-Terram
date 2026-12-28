@@ -1,0 +1,11 @@
+{
+  "type": "novamterram:giant_mushroom",
+  "config": {
+    "cap": "novamterram:wisp_cap_block",
+    "max_height": 11,
+    "max_radius": 4,
+    "min_height": 8,
+    "min_radius": 3,
+    "shape": "crook"
+  }
+}

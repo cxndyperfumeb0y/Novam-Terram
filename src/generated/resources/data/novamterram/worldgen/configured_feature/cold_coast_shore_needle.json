@@ -1,0 +1,35 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 55
+        },
+        {
+          "data": {
+            "Name": "minecraft:calcite"
+          },
+          "weight": 20
+        },
+        {
+          "data": {
+            "Name": "minecraft:stone"
+          },
+          "weight": 25
+        }
+      ]
+    },
+    "foundation": 5,
+    "lean": 2,
+    "max_height": 15,
+    "min_height": 8,
+    "radius_ratio": 0.2,
+    "satellites": 2,
+    "taper": 0.7
+  }
+}

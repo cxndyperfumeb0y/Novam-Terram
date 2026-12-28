@@ -49,6 +49,10 @@ import java.util.List;
 /** Hyena behaviour. The custom AI goals live in {@link HyenaGoals}. */
 public class HyenaEntity extends TamableAnimal {
 
+    private static final EntityDataAccessor<Integer> DATA_VARIANT =
+            SynchedEntityData.defineId(HyenaEntity.class, EntityDataSerializers.INT);
+    /** Coats: tawny (the classic), ash, russet, smoke and pale. */
+    public static final int VARIANTS = 5;
     private static final EntityDataAccessor<Boolean> DATA_FRENZIED =
             SynchedEntityData.defineId(HyenaEntity.class, EntityDataSerializers.BOOLEAN);
     private static final ResourceLocation PACK_BONUS_ID =
@@ -87,9 +91,18 @@ public class HyenaEntity extends TamableAnimal {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_FRENZIED, false);
+        builder.define(DATA_VARIANT, 0);
         builder.define(DATA_COLLAR, DyeColor.RED.getId());
         builder.define(DATA_RESTING, false);
         builder.define(DATA_STALKING, false);
+    }
+
+    public int getVariant() {
+        return Math.floorMod(this.entityData.get(DATA_VARIANT), VARIANTS);
+    }
+
+    public void setVariant(int variant) {
+        this.entityData.set(DATA_VARIANT, Math.floorMod(variant, VARIANTS));
     }
 
     public boolean isFrenzied() {
@@ -133,12 +146,14 @@ public class HyenaEntity extends TamableAnimal {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("IsFrenzied", this.isFrenzied());
         compound.putInt("CollarColor", this.getCollarColor().getId());
+        compound.putInt("Variant", this.getVariant());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         this.setFrenzied(compound.getBoolean("IsFrenzied"));
+        this.setVariant(compound.getInt("Variant"));
         if (compound.contains("CollarColor")) {
             this.setCollarColor(DyeColor.byId(compound.getInt("CollarColor")));
         }
@@ -287,6 +302,8 @@ public class HyenaEntity extends TamableAnimal {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
                                         MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
         SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
+        int roll = this.random.nextInt(100);
+        this.setVariant(roll < 40 ? 0 : roll < 62 ? 1 : roll < 80 ? 2 : roll < 92 ? 3 : 4);
         // 5% of adults spawn frenzied
         if (!this.isBaby() && this.random.nextFloat() < 0.05F) {
             this.setFrenzied(true);

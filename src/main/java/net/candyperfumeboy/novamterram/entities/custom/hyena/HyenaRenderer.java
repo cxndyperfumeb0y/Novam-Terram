@@ -7,8 +7,12 @@ import net.minecraft.resources.ResourceLocation;
 
 public class HyenaRenderer extends MobRenderer<HyenaEntity, HyenaModel<HyenaEntity>> {
 
-    private static final ResourceLocation TEXTURE =
-            ResourceLocation.fromNamespaceAndPath("novamterram", "textures/entity/hyena.png");
+    private static final ResourceLocation[] TEXTURES = {
+            ResourceLocation.fromNamespaceAndPath("novamterram", "textures/entity/hyena.png"),
+            ResourceLocation.fromNamespaceAndPath("novamterram", "textures/entity/hyena_ash.png"),
+            ResourceLocation.fromNamespaceAndPath("novamterram", "textures/entity/hyena_russet.png"),
+            ResourceLocation.fromNamespaceAndPath("novamterram", "textures/entity/hyena_smoke.png"),
+            ResourceLocation.fromNamespaceAndPath("novamterram", "textures/entity/hyena_pale.png")};
 
     public HyenaRenderer(EntityRendererProvider.Context context) {
         super(context, new HyenaModel<>(context.bakeLayer(NTModelLayers.HYENA_LAYER)), 0.55f);
@@ -18,6 +22,6 @@ public class HyenaRenderer extends MobRenderer<HyenaEntity, HyenaModel<HyenaEnti
 
     @Override
     public ResourceLocation getTextureLocation(HyenaEntity entity) {
-        return TEXTURE;
+        return TEXTURES[entity.getVariant()];
     }
 }

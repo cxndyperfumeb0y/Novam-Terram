@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_single_face",
+  "textures": {
+    "texture": "novamterram:block/pearl_cap_block"
+  }
+}

@@ -247,23 +247,19 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
         return super.hurt(source, amount);
     }
 
-    /** The kind is chosen the moment the owl exists, so it never shows one coat and then swaps to the other. */
-    @Override
-    @Nullable
-    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level,
-                                                                   net.minecraft.world.DifficultyInstance difficulty,
-                                                                   net.minecraft.world.entity.MobSpawnType spawnType,
-                                                                   @Nullable net.minecraft.world.entity.SpawnGroupData data) {
-        if (this.entityData.get(DATA_KIND) == UNSET) {
-            pickKind();
-        }
-        return super.finalizeSpawn(level, difficulty, spawnType, data);
-    }
-
     private void pickKind() {
         // a new owl picks its kind from where it lives: mostly barred owls in the bayou, mostly screech owls elsewhere
         boolean bayou = this.level().getBiome(this.blockPosition()).is(NTBiomes.CYPRESS_FEN);
         setKind(this.random.nextFloat() < (bayou ? 0.8F : 0.3F) ? BARRED : SCREECH);
+    }
+
+    /** The kind is settled before the owl is first sent to any player, so it never shows the wrong coat for a moment. */
+    @Override
+    public void onAddedToLevel() {
+        super.onAddedToLevel();
+        if (!this.level().isClientSide && this.entityData.get(DATA_KIND) == UNSET) {
+            pickKind();
+        }
     }
 
     @Override

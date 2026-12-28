@@ -1,0 +1,11 @@
+{
+  "type": "novamterram:giant_mushroom",
+  "config": {
+    "cap": "novamterram:pearl_cap_block",
+    "max_height": 15,
+    "max_radius": 6,
+    "min_height": 10,
+    "min_radius": 5,
+    "shape": "pagoda"
+  }
+}

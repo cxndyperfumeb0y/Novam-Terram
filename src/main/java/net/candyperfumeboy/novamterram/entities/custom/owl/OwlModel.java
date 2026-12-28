@@ -59,15 +59,29 @@ public class OwlModel extends HierarchicalModel<OwlEntity> {
                 CubeListBuilder.create().texOffs(58, 0).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F),
                 PartPose.offsetAndRotation(2.6F, -4.6F, -1.0F, 0.0F, 0.0F, 0.3F));
 
-        body.addOrReplaceChild("wing_left",
+        // wings: the folded wing, and the long flight feathers that trail behind it past the hips (same skin, swung back)
+        PartDefinition wingL = body.addOrReplaceChild("wing_left",
                 CubeListBuilder.create().texOffs(0, 12).addBox(-1.0F, 0.0F, -2.0F, 1.0F, 7.0F, 4.0F),
                 PartPose.offset(-3.0F, -6.5F, 0.5F));
-        body.addOrReplaceChild("wing_right",
+        wingL.addOrReplaceChild("primaries_left",
+                CubeListBuilder.create().texOffs(0, 12).addBox(-1.0F, 0.0F, -2.0F, 1.0F, 7.0F, 4.0F),
+                PartPose.offsetAndRotation(-0.15F, 3.0F, 1.6F, 0.42F, 0.0F, -0.06F));
+        PartDefinition wingR = body.addOrReplaceChild("wing_right",
                 CubeListBuilder.create().texOffs(10, 12).addBox(0.0F, 0.0F, -2.0F, 1.0F, 7.0F, 4.0F),
                 PartPose.offset(3.0F, -6.5F, 0.5F));
-        body.addOrReplaceChild("tail",
+        wingR.addOrReplaceChild("primaries_right",
+                CubeListBuilder.create().texOffs(10, 12).addBox(0.0F, 0.0F, -2.0F, 1.0F, 7.0F, 4.0F),
+                PartPose.offsetAndRotation(0.15F, 3.0F, 1.6F, 0.42F, 0.0F, 0.06F));
+        // tail: a middle feather and two that fan out beside it
+        PartDefinition tail = body.addOrReplaceChild("tail",
                 CubeListBuilder.create().texOffs(20, 12).addBox(-2.0F, 0.0F, 0.0F, 4.0F, 5.0F, 1.0F),
                 PartPose.offsetAndRotation(0.0F, -3.0F, 2.5F, 0.5F, 0.0F, 0.0F));
+        tail.addOrReplaceChild("tail_fan_left",
+                CubeListBuilder.create().texOffs(20, 12).addBox(-2.0F, 0.0F, 0.0F, 4.0F, 5.0F, 1.0F),
+                PartPose.offsetAndRotation(-1.4F, 0.0F, 0.5F, 0.0F, 0.0F, 0.22F));
+        tail.addOrReplaceChild("tail_fan_right",
+                CubeListBuilder.create().texOffs(20, 12).addBox(-2.0F, 0.0F, 0.0F, 4.0F, 5.0F, 1.0F),
+                PartPose.offsetAndRotation(1.4F, 0.0F, 0.5F, 0.0F, 0.0F, -0.22F));
 
         PartDefinition legL = root.addOrReplaceChild("leg_left",
                 CubeListBuilder.create().texOffs(30, 12).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 2.0F, 1.0F),

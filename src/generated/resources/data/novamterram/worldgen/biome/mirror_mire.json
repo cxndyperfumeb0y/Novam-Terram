@@ -89,9 +89,6 @@
       "novamterram:blue_grove_flower_patch_placed",
       "novamterram:mirror_ice_placed",
       "novamterram:frosted_reeds_placed"
-    ],
-    [
-      "minecraft:freeze_top_layer"
     ]
   ],
   "has_precipitation": true,

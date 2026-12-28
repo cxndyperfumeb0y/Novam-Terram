@@ -1,0 +1,32 @@
+{
+  "type": "novamterram:natural_arch",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:packed_ice"
+          },
+          "weight": 60
+        },
+        {
+          "data": {
+            "Name": "minecraft:blue_ice"
+          },
+          "weight": 15
+        },
+        {
+          "data": {
+            "Name": "minecraft:ice"
+          },
+          "weight": 25
+        }
+      ]
+    },
+    "foundation": 3,
+    "max_height": 13,
+    "min_height": 9,
+    "radius_ratio": 0.25
+  }
+}

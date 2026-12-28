@@ -5,10 +5,6 @@
       "required": false
     },
     {
-      "id": "novamterram:fungal_reach",
-      "required": false
-    },
-    {
       "id": "novamterram:blackwood_forest",
       "required": false
     },

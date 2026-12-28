@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:stony_shore",
+  "features": [
+    "novamterram:cold_coast_shore_moss",
+    "novamterram:cold_coast_shore_spruce",
+    "novamterram:cold_coast_shore_krummholz",
+    "novamterram:cold_coast_shore_thrift",
+    "novamterram:cold_coast_shore_heath",
+    "novamterram:cold_coast_shore_wrack"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -2,7 +2,7 @@
   "sources": [
     {
       "type": "single",
-      "sprite": "novamterram:entity/signs/hanging/blue_spruce"
+      "resource": "novamterram:entity/signs/hanging/blue_spruce"
     }
   ]
 }

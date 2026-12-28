@@ -1,0 +1,20 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:ice_spikes",
+  "features": [
+    "novamterram:cold_coast_ice_needle",
+    "novamterram:cold_coast_ice_pillar",
+    "novamterram:cold_coast_ice_shards",
+    "novamterram:cold_coast_ice_arch",
+    "novamterram:cold_coast_powder_pit",
+    "novamterram:cold_coast_ice_twins",
+    "novamterram:cold_coast_ice_serac",
+    "novamterram:cold_coast_ice_cairn",
+    "novamterram:cold_coast_ice_blue_spire",
+    "novamterram:cold_coast_ice_tiers",
+    "novamterram:cold_coast_ice_crevasse",
+    "novamterram:cold_coast_moraine_boulder",
+    "novamterram:cold_coast_moraine_cobble"
+  ],
+  "step": "local_modifications"
+}

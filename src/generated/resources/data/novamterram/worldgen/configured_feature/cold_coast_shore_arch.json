@@ -1,0 +1,44 @@
+{
+  "type": "novamterram:natural_arch",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:stone"
+          },
+          "weight": 45
+        },
+        {
+          "data": {
+            "Name": "minecraft:andesite"
+          },
+          "weight": 25
+        },
+        {
+          "data": {
+            "Name": "minecraft:cobblestone"
+          },
+          "weight": 10
+        },
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 12
+        },
+        {
+          "data": {
+            "Name": "minecraft:mossy_cobblestone"
+          },
+          "weight": 8
+        }
+      ]
+    },
+    "foundation": 6,
+    "max_height": 13,
+    "min_height": 9,
+    "radius_ratio": 0.25
+  }
+}

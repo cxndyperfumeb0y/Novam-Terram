@@ -12,6 +12,8 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.worldgen.features.CaveFeatures;
+import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
@@ -93,6 +95,18 @@ public final class MushroomFieldsRevamp {
     private static final ResourceKey<ConfiguredFeature<?, ?>> STALKS_C = ckey("stalks");
     private static final ResourceKey<ConfiguredFeature<?, ?>> FAIRY_RING_C = ckey("fairy_ring");
     private static final ResourceKey<ConfiguredFeature<?, ?>> HOLLOW_C = ckey("podzol_hollow");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> GRASS_PATCH_C = ckey("grass_ground");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> MOSS_PATCH_C = ckey("moss_ground");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> COARSE_PATCH_C = ckey("coarse_ground");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> ROOTED_PATCH_C = ckey("rooted_ground");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> DIRT_PATCH_C = ckey("dirt_ground");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> LAWN_C = ckey("lawn");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> RED_TOADSTOOL_C = ckey("red_toadstool");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> RED_LEANER_C = ckey("red_leaner");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> RED_BELL_C = ckey("red_bell");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_BELL_C = ckey("brown_bell");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_LEANER_C = ckey("brown_leaner");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_TOADSTOOL_C = ckey("brown_toadstool");
     private static final ResourceKey<ConfiguredFeature<?, ?>> CAVE_FLOOR_C = ckey("cave_floor");
     private static final ResourceKey<ConfiguredFeature<?, ?>> CAVE_CEILING_C = ckey("cave_ceiling");
 
@@ -114,6 +128,24 @@ public final class MushroomFieldsRevamp {
     private static final ResourceKey<PlacedFeature> STALKS = pkey("stalks_placed");
     private static final ResourceKey<PlacedFeature> FAIRY_RING = pkey("fairy_ring_placed");
     private static final ResourceKey<PlacedFeature> HOLLOW = pkey("podzol_hollow_placed");
+    private static final ResourceKey<PlacedFeature> ROOTED_PATCH = pkey("rooted_ground_placed");
+    private static final ResourceKey<PlacedFeature> DIRT_PATCH = pkey("dirt_ground_placed");
+    private static final ResourceKey<PlacedFeature> LAWN = pkey("lawn_placed");
+    private static final ResourceKey<PlacedFeature> RED_TOADSTOOL = pkey("red_toadstool_placed");
+    private static final ResourceKey<PlacedFeature> RED_LEANER = pkey("red_leaner_placed");
+    private static final ResourceKey<PlacedFeature> RED_BELL = pkey("red_bell_placed");
+    private static final ResourceKey<PlacedFeature> BROWN_BELL = pkey("brown_bell_placed");
+    private static final ResourceKey<PlacedFeature> BROWN_LEANER = pkey("brown_leaner_placed");
+    private static final ResourceKey<PlacedFeature> BROWN_TOADSTOOL = pkey("brown_toadstool_placed");
+    private static final ResourceKey<PlacedFeature> CAVE_VINES = pkey("cave_vines_placed");
+    private static final ResourceKey<PlacedFeature> CAVE_BLOSSOM = pkey("cave_blossom_placed");
+    private static final ResourceKey<PlacedFeature> CAVE_AZALEA = pkey("cave_azalea_placed");
+    private static final ResourceKey<PlacedFeature> CAVE_LICHEN = pkey("cave_lichen_placed");
+    private static final ResourceKey<PlacedFeature> CAVE_BUSH = pkey("cave_bush_placed");
+    private static final ResourceKey<PlacedFeature> CAVE_GRASS = pkey("cave_grass_placed");
+    private static final ResourceKey<PlacedFeature> GRASS_PATCH = pkey("grass_ground_placed");
+    private static final ResourceKey<PlacedFeature> MOSS_PATCH = pkey("moss_ground_placed");
+    private static final ResourceKey<PlacedFeature> COARSE_PATCH = pkey("coarse_ground_placed");
 
     // ---- placed: the cave (read by NTBiomeFactory.createFungalReach) ----
     private static final ResourceKey<PlacedFeature> CAVE_FLOOR = pkey("cave_floor_placed");
@@ -127,7 +159,7 @@ public final class MushroomFieldsRevamp {
 
     /** The Fungal Reach's own decoration, in the order it is added to the biome. */
     public static final List<ResourceKey<PlacedFeature>> CAVE_FEATURES = List.of(
-            CAVE_FLOOR, CAVE_CEILING, CAVE_AMBER, CAVE_PEARL, CAVE_VIOLET, CAVE_WISP, CAVE_WISP_CLUSTER, CAVE_RING);
+            CAVE_FLOOR, CAVE_CEILING, CAVE_GRASS, CAVE_BUSH, CAVE_VINES, CAVE_BLOSSOM, CAVE_AZALEA, CAVE_LICHEN, CAVE_AMBER, CAVE_PEARL, CAVE_VIOLET, CAVE_WISP, CAVE_WISP_CLUSTER, CAVE_RING);
 
     private static final ResourceKey<BiomeModifier> ADD_GROUND = NTBiomeModifiers.registerKey("mushroom_fields_ground");
     private static final ResourceKey<BiomeModifier> ADD_GIANTS = NTBiomeModifiers.registerKey("mushroom_fields_giants");
@@ -169,6 +201,15 @@ public final class MushroomFieldsRevamp {
         NTConfiguredFeatures.register(context, WISP_SMALL_C, giantMushroom, giant(Shape.CROOK, wisp, 4, 6, 3, 3));
         NTConfiguredFeatures.register(context, WISP_CLUSTER_C, giantMushroom, giant(Shape.CLUSTER, wisp, 2, 3, 3, 3));
 
+        // the vanilla red and brown giants, in new shapes (the vanilla ones still grow here too)
+        Block red = Blocks.RED_MUSHROOM_BLOCK, brown = Blocks.BROWN_MUSHROOM_BLOCK;
+        NTConfiguredFeatures.register(context, RED_TOADSTOOL_C, giantMushroom, giant(Shape.TOADSTOOL, red, 3, 4, 4, 6));
+        NTConfiguredFeatures.register(context, RED_LEANER_C, giantMushroom, giant(Shape.LEANER, red, 7, 10, 3, 4));
+        NTConfiguredFeatures.register(context, RED_BELL_C, giantMushroom, giant(Shape.BELL, red, 6, 9, 4, 5));
+        NTConfiguredFeatures.register(context, BROWN_BELL_C, giantMushroom, giant(Shape.BELL, brown, 5, 8, 4, 5));
+        NTConfiguredFeatures.register(context, BROWN_LEANER_C, giantMushroom, giant(Shape.LEANER, brown, 6, 9, 3, 4));
+        NTConfiguredFeatures.register(context, BROWN_TOADSTOOL_C, giantMushroom, giant(Shape.TOADSTOOL, brown, 2, 3, 5, 6));
+
         // small mushrooms: a single kind per patch, and a mixed meadow with sprouts and stalks among them
         NTConfiguredFeatures.register(context, AMBER_PATCH_C, Feature.RANDOM_PATCH, patch(22, 5, 2, BlockStateProvider.simple(NTBlocks.AMBER_CAP.get())));
         NTConfiguredFeatures.register(context, VIOLET_PATCH_C, Feature.RANDOM_PATCH, patch(18, 5, 2, BlockStateProvider.simple(NTBlocks.VIOLET_CAP.get())));
@@ -183,17 +224,37 @@ public final class MushroomFieldsRevamp {
         NTConfiguredFeatures.register(context, HOLLOW_C, Feature.DISK, new DiskConfiguration(
                 new RuleBasedBlockStateProvider(BlockStateProvider.simple(Blocks.PODZOL.defaultBlockState()), List.of()),
                 BlockPredicate.matchesBlocks(List.of(Blocks.MYCELIUM)), UniformInt.of(2, 4), 1));
+        // more ground than mycelium alone: lawns of grass, moss, and bare coarse dirt break the purple up into patches
+        NTConfiguredFeatures.register(context, GRASS_PATCH_C, Feature.DISK, new DiskConfiguration(
+                new RuleBasedBlockStateProvider(BlockStateProvider.simple(Blocks.GRASS_BLOCK.defaultBlockState()), List.of()),
+                BlockPredicate.matchesBlocks(List.of(Blocks.MYCELIUM)), UniformInt.of(3, 6), 1));
+        NTConfiguredFeatures.register(context, MOSS_PATCH_C, Feature.DISK, new DiskConfiguration(
+                new RuleBasedBlockStateProvider(BlockStateProvider.simple(Blocks.MOSS_BLOCK.defaultBlockState()), List.of()),
+                BlockPredicate.matchesBlocks(List.of(Blocks.MYCELIUM)), UniformInt.of(2, 5), 1));
+        NTConfiguredFeatures.register(context, COARSE_PATCH_C, Feature.DISK, new DiskConfiguration(
+                new RuleBasedBlockStateProvider(BlockStateProvider.simple(Blocks.COARSE_DIRT.defaultBlockState()), List.of()),
+                BlockPredicate.matchesBlocks(List.of(Blocks.MYCELIUM)), UniformInt.of(2, 4), 1));
+
+        NTConfiguredFeatures.register(context, ROOTED_PATCH_C, Feature.DISK, new DiskConfiguration(
+                new RuleBasedBlockStateProvider(BlockStateProvider.simple(Blocks.ROOTED_DIRT.defaultBlockState()), List.of()),
+                BlockPredicate.matchesBlocks(List.of(Blocks.MYCELIUM, Blocks.PODZOL)), UniformInt.of(2, 3), 1));
+        NTConfiguredFeatures.register(context, DIRT_PATCH_C, Feature.DISK, new DiskConfiguration(
+                new RuleBasedBlockStateProvider(BlockStateProvider.simple(Blocks.DIRT.defaultBlockState()), List.of()),
+                BlockPredicate.matchesBlocks(List.of(Blocks.MYCELIUM, Blocks.GRASS_BLOCK)), UniformInt.of(1, 3), 1));
+        // short grass, ferns and sprouts on the grass lawns
+        NTConfiguredFeatures.register(context, LAWN_C, Feature.RANDOM_PATCH, patch(36, 6, 2, states(
+                Blocks.SHORT_GRASS, 8, Blocks.FERN, 2, NTBlocks.SPORE_SPROUT.get(), 3, Blocks.DANDELION, 1)));
 
         // the cave: mycelium and podzol floors with mushrooms and sprouts, a ceiling of mycelium and shroomlight hung with roots
         BlockStateProvider floorPlants = states(
-                NTBlocks.AMBER_CAP.get(), 3, NTBlocks.VIOLET_CAP.get(), 3, NTBlocks.PEARL_CAP.get(), 3, NTBlocks.WISP_CAP.get(), 4,
-                NTBlocks.SPORE_SPROUT.get(), 6, NTBlocks.PALE_STALKS.get(), 2);
+                NTBlocks.AMBER_CAP.get(), 2, NTBlocks.VIOLET_CAP.get(), 2, NTBlocks.PEARL_CAP.get(), 2, NTBlocks.WISP_CAP.get(), 3,
+                Blocks.SHORT_GRASS, 10, Blocks.FERN, 3, NTBlocks.SPORE_SPROUT.get(), 5, NTBlocks.PALE_STALKS.get(), 2, Blocks.MOSS_CARPET, 3);
         NTConfiguredFeatures.register(context, CAVE_FLOOR_C, Feature.VEGETATION_PATCH, new VegetationPatchConfiguration(
-                BlockTags.MOSS_REPLACEABLE, states(Blocks.MYCELIUM, 8, Blocks.PODZOL, 3),
+                BlockTags.MOSS_REPLACEABLE, states(Blocks.GRASS_BLOCK, 8, Blocks.MYCELIUM, 3, Blocks.MOSS_BLOCK, 2),
                 PlacementUtils.inlinePlaced(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(floorPlants)),
                 CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.22F, UniformInt.of(4, 7), 0.3F));
         NTConfiguredFeatures.register(context, CAVE_CEILING_C, Feature.VEGETATION_PATCH, new VegetationPatchConfiguration(
-                BlockTags.MOSS_REPLACEABLE, states(Blocks.MYCELIUM, 7, Blocks.SHROOMLIGHT, 1),
+                BlockTags.MOSS_REPLACEABLE, states(Blocks.MOSS_BLOCK, 6, Blocks.MYCELIUM, 3, Blocks.SHROOMLIGHT, 2),
                 PlacementUtils.inlinePlaced(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.HANGING_ROOTS))),
                 CaveSurface.CEILING, UniformInt.of(1, 2), 0.0F, 5, 0.12F, UniformInt.of(3, 6), 0.3F));
     }
@@ -203,14 +264,16 @@ public final class MushroomFieldsRevamp {
     // ================================================================================================
     private static List<PlacementModifier> caveFloor(int count) {
         return List.of(CountPlacement.of(count), InSquarePlacement.spread(), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                BiomeFilter.biome(),   // before the scan: attempts that land outside the cave biome stop here
                 EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
-                RandomOffsetPlacement.vertical(ConstantInt.of(1)), BiomeFilter.biome());
+                RandomOffsetPlacement.vertical(ConstantInt.of(1)));
     }
 
     private static List<PlacementModifier> caveCeiling(int count) {
         return List.of(CountPlacement.of(count), InSquarePlacement.spread(), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                BiomeFilter.biome(),
                 EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
-                RandomOffsetPlacement.vertical(ConstantInt.of(-1)), BiomeFilter.biome());
+                RandomOffsetPlacement.vertical(ConstantInt.of(-1)));
     }
 
     private static void dry(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> c,
@@ -228,21 +291,33 @@ public final class MushroomFieldsRevamp {
 
         // the islands (switched together by features/mushroom overhaul in the config)
         NTPlacedFeatures.gate("mushroom");
-        CountPlacement upToTwo = CountPlacement.of(UniformInt.of(0, 2));
-        dry(context, c, AMBER_GIANT, AMBER_DOME, upToTwo);
-        dry(context, c, AMBER_CLUSTER_C, AMBER_CLUSTER, RarityFilter.onAverageOnceEvery(3));
-        dry(context, c, VIOLET_GIANT, VIOLET_PARASOL, upToTwo);
-        dry(context, c, VIOLET_CROOK_C, VIOLET_CROOK, RarityFilter.onAverageOnceEvery(4));
-        dry(context, c, PEARL_GIANT, PEARL_PAGODA, RarityFilter.onAverageOnceEvery(3));
-        dry(context, c, PEARL_PUFFBALL_C, PEARL_PUFFBALL, upToTwo);
-        dry(context, c, WISP_GIANT, WISP_CROOK, RarityFilter.onAverageOnceEvery(4));
-        dry(context, c, WISP_CLUSTER_C, WISP_CLUSTER, RarityFilter.onAverageOnceEvery(3));
+        // sparse: a few giants to a chunk in all, not a forest of them (the vanilla giants of the biome grow here as well)
+        dry(context, c, AMBER_GIANT, AMBER_DOME, RarityFilter.onAverageOnceEvery(7));
+        dry(context, c, AMBER_CLUSTER_C, AMBER_CLUSTER, RarityFilter.onAverageOnceEvery(8));
+        dry(context, c, VIOLET_GIANT, VIOLET_PARASOL, RarityFilter.onAverageOnceEvery(8));
+        dry(context, c, VIOLET_CROOK_C, VIOLET_CROOK, RarityFilter.onAverageOnceEvery(10));
+        dry(context, c, PEARL_GIANT, PEARL_PAGODA, RarityFilter.onAverageOnceEvery(9));
+        dry(context, c, PEARL_PUFFBALL_C, PEARL_PUFFBALL, RarityFilter.onAverageOnceEvery(6));
+        dry(context, c, WISP_GIANT, WISP_CROOK, RarityFilter.onAverageOnceEvery(10));
+        dry(context, c, WISP_CLUSTER_C, WISP_CLUSTER, RarityFilter.onAverageOnceEvery(8));
+        dry(context, c, RED_TOADSTOOL_C, RED_TOADSTOOL, RarityFilter.onAverageOnceEvery(9));
+        dry(context, c, RED_LEANER_C, RED_LEANER, RarityFilter.onAverageOnceEvery(10));
+        dry(context, c, RED_BELL_C, RED_BELL, RarityFilter.onAverageOnceEvery(10));
+        dry(context, c, BROWN_BELL_C, BROWN_BELL, RarityFilter.onAverageOnceEvery(10));
+        dry(context, c, BROWN_LEANER_C, BROWN_LEANER, RarityFilter.onAverageOnceEvery(10));
+        dry(context, c, BROWN_TOADSTOOL_C, BROWN_TOADSTOOL, RarityFilter.onAverageOnceEvery(9));
 
         ground(context, c, HOLLOW_C, HOLLOW, RarityFilter.onAverageOnceEvery(3));
+        ground(context, c, ROOTED_PATCH_C, ROOTED_PATCH, RarityFilter.onAverageOnceEvery(4));
+        ground(context, c, DIRT_PATCH_C, DIRT_PATCH, RarityFilter.onAverageOnceEvery(4));
+        ground(context, c, GRASS_PATCH_C, GRASS_PATCH, RarityFilter.onAverageOnceEvery(2));
+        ground(context, c, MOSS_PATCH_C, MOSS_PATCH, RarityFilter.onAverageOnceEvery(3));
+        ground(context, c, COARSE_PATCH_C, COARSE_PATCH, RarityFilter.onAverageOnceEvery(3));
         ground(context, c, AMBER_PATCH_C, AMBER_PATCH, RarityFilter.onAverageOnceEvery(2));
         ground(context, c, VIOLET_PATCH_C, VIOLET_PATCH, RarityFilter.onAverageOnceEvery(2));
         ground(context, c, PEARL_PATCH_C, PEARL_PATCH, RarityFilter.onAverageOnceEvery(2));
         ground(context, c, WISP_PATCH_C, WISP_PATCH, RarityFilter.onAverageOnceEvery(3));
+        ground(context, c, LAWN_C, LAWN, RarityFilter.onAverageOnceEvery(2));
         ground(context, c, MEADOW_C, MEADOW, CountPlacement.of(2));
         ground(context, c, SPROUTS_C, SPROUTS, CountPlacement.of(3));
         ground(context, c, STALKS_C, STALKS, CountPlacement.of(2));
@@ -250,13 +325,19 @@ public final class MushroomFieldsRevamp {
 
         // the cave (always on with the biome: the biome itself is what the config switch turns off)
         NTPlacedFeatures.gate(null);
-        NTPlacedFeatures.register(context, CAVE_FLOOR, c.getOrThrow(CAVE_FLOOR_C), caveFloor(36));
-        NTPlacedFeatures.register(context, CAVE_CEILING, c.getOrThrow(CAVE_CEILING_C), caveCeiling(26));
-        NTPlacedFeatures.register(context, CAVE_AMBER, c.getOrThrow(AMBER_CLUSTER_C), caveFloor(6));
-        NTPlacedFeatures.register(context, CAVE_PEARL, c.getOrThrow(PEARL_PUFFBALL_C), caveFloor(7));
-        NTPlacedFeatures.register(context, CAVE_VIOLET, c.getOrThrow(VIOLET_SMALL_C), caveFloor(5));
-        NTPlacedFeatures.register(context, CAVE_WISP, c.getOrThrow(WISP_SMALL_C), caveFloor(5));
-        NTPlacedFeatures.register(context, CAVE_WISP_CLUSTER, c.getOrThrow(WISP_CLUSTER_C), caveFloor(5));
+        NTPlacedFeatures.register(context, CAVE_FLOOR, c.getOrThrow(CAVE_FLOOR_C), caveFloor(22));
+        NTPlacedFeatures.register(context, CAVE_CEILING, c.getOrThrow(CAVE_CEILING_C), caveCeiling(16));
+        NTPlacedFeatures.register(context, CAVE_GRASS, c.getOrThrow(LAWN_C), caveFloor(16));
+        NTPlacedFeatures.register(context, CAVE_BUSH, c.getOrThrow(TreeFeatures.JUNGLE_BUSH), caveFloor(5));
+        NTPlacedFeatures.register(context, CAVE_VINES, c.getOrThrow(CaveFeatures.CAVE_VINE), caveCeiling(18));
+        NTPlacedFeatures.register(context, CAVE_BLOSSOM, c.getOrThrow(CaveFeatures.SPORE_BLOSSOM), caveCeiling(5));
+        NTPlacedFeatures.register(context, CAVE_AZALEA, c.getOrThrow(CaveFeatures.ROOTED_AZALEA_TREE), caveCeiling(3));
+        NTPlacedFeatures.register(context, CAVE_LICHEN, c.getOrThrow(CaveFeatures.GLOW_LICHEN), caveCeiling(14));
+        NTPlacedFeatures.register(context, CAVE_AMBER, c.getOrThrow(AMBER_CLUSTER_C), caveFloor(4));
+        NTPlacedFeatures.register(context, CAVE_PEARL, c.getOrThrow(PEARL_PUFFBALL_C), caveFloor(4));
+        NTPlacedFeatures.register(context, CAVE_VIOLET, c.getOrThrow(VIOLET_SMALL_C), caveFloor(3));
+        NTPlacedFeatures.register(context, CAVE_WISP, c.getOrThrow(WISP_SMALL_C), caveFloor(3));
+        NTPlacedFeatures.register(context, CAVE_WISP_CLUSTER, c.getOrThrow(WISP_CLUSTER_C), caveFloor(3));
         NTPlacedFeatures.register(context, CAVE_RING, c.getOrThrow(FAIRY_RING_C), caveFloor(2));
     }
 
@@ -264,11 +345,12 @@ public final class MushroomFieldsRevamp {
     // biome modifiers: what the vanilla Mushroom Fields gain
     // ================================================================================================
     public static void modifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
-        add(context, biomes, features, ADD_GROUND, GenerationStep.Decoration.LOCAL_MODIFICATIONS, HOLLOW);
+        add(context, biomes, features, ADD_GROUND, GenerationStep.Decoration.LOCAL_MODIFICATIONS, GRASS_PATCH, MOSS_PATCH, COARSE_PATCH, ROOTED_PATCH, DIRT_PATCH, HOLLOW);
         add(context, biomes, features, ADD_GIANTS, GenerationStep.Decoration.VEGETAL_DECORATION,
-                AMBER_DOME, AMBER_CLUSTER, VIOLET_PARASOL, VIOLET_CROOK, PEARL_PAGODA, PEARL_PUFFBALL, WISP_CROOK, WISP_CLUSTER);
+                AMBER_DOME, AMBER_CLUSTER, VIOLET_PARASOL, VIOLET_CROOK, PEARL_PAGODA, PEARL_PUFFBALL, WISP_CROOK, WISP_CLUSTER,
+                RED_TOADSTOOL, RED_LEANER, RED_BELL, BROWN_BELL, BROWN_LEANER, BROWN_TOADSTOOL);
         add(context, biomes, features, ADD_PLANTS, GenerationStep.Decoration.VEGETAL_DECORATION,
-                AMBER_PATCH, VIOLET_PATCH, PEARL_PATCH, WISP_PATCH, MEADOW, SPROUTS, STALKS, FAIRY_RING);
+                LAWN, AMBER_PATCH, VIOLET_PATCH, PEARL_PATCH, WISP_PATCH, MEADOW, SPROUTS, STALKS, FAIRY_RING);
         // the vanilla red and brown mooshrooms stay; the dappled ones join them
         context.register(ADD_MOOSHROOMS, new BiomeModifiers.AddSpawnsBiomeModifier(
                 HolderSet.direct(biomes.getOrThrow(Biomes.MUSHROOM_FIELDS)),

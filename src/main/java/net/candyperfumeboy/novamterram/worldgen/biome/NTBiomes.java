@@ -56,8 +56,6 @@ public class NTBiomes {
         public static final ResourceKey<Biome> SILVERBIRCH_TAIGA = registerKey("silverbirch_taiga");
         public static final ResourceKey<Biome> LARCH_MUSKEG = registerKey("larch_muskeg");
         public static final ResourceKey<Biome> BLACKWOOD_FOREST = registerKey("blackwood_forest");
-
-        // Transitional biomes (update 16)
         public static final ResourceKey<Biome> MONSOON_FOREST = registerKey("monsoon_forest");
         public static final ResourceKey<Biome> MORAINE_HILLS = registerKey("moraine_hills");
         public static final ResourceKey<Biome> PIEDMONT = registerKey("piedmont");

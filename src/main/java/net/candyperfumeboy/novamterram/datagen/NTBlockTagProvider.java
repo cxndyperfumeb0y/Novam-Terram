@@ -81,6 +81,8 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_HOE).add(NTBlocks.OWL_NEST.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.BANANA_STEM.get(), NTBlocks.INKCAP_BLOCK.get(), NTBlocks.DEATHCAP_BLOCK.get(),
                 NTBlocks.AMBER_CAP_BLOCK.get(), NTBlocks.VIOLET_CAP_BLOCK.get(), NTBlocks.PEARL_CAP_BLOCK.get(), NTBlocks.WISP_CAP_BLOCK.get());
+        // the small mushrooms of the Mushroom Fields are picked up by endermen like the vanilla ones
+        tag(BlockTags.ENDERMAN_HOLDABLE).add(NTBlocks.AMBER_CAP.get(), NTBlocks.VIOLET_CAP.get(), NTBlocks.PEARL_CAP.get(), NTBlocks.WISP_CAP.get());
         // Spanish moss hangs and climbs like a vine
         tag(BlockTags.CLIMBABLE).add(NTBlocks.SPANISH_MOSS.get());
         tag(BlockTags.FALL_DAMAGE_RESETTING).add(NTBlocks.SPANISH_MOSS.get());

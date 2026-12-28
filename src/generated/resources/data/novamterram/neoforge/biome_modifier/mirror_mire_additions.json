@@ -1,6 +1,9 @@
 {
   "type": "neoforge:add_features",
   "biomes": "novamterram:mirror_mire",
-  "features": "novamterram:mirror_mire_hummocks",
+  "features": [
+    "novamterram:mirror_mire_hummocks",
+    "novamterram:mirror_mire_frost"
+  ],
   "step": "lakes"
 }

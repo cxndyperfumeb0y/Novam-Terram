@@ -1,0 +1,21 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:mushroom_fields",
+  "features": [
+    "novamterram:mushroom_amber_dome_placed",
+    "novamterram:mushroom_amber_cluster_placed",
+    "novamterram:mushroom_violet_parasol_placed",
+    "novamterram:mushroom_violet_crook_placed",
+    "novamterram:mushroom_pearl_pagoda_placed",
+    "novamterram:mushroom_pearl_puffball_placed",
+    "novamterram:mushroom_wisp_crook_placed",
+    "novamterram:mushroom_wisp_cluster_placed",
+    "novamterram:mushroom_red_toadstool_placed",
+    "novamterram:mushroom_red_leaner_placed",
+    "novamterram:mushroom_red_bell_placed",
+    "novamterram:mushroom_brown_bell_placed",
+    "novamterram:mushroom_brown_leaner_placed",
+    "novamterram:mushroom_brown_toadstool_placed"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -18,6 +18,12 @@
     "novamterram:alpine_gentian": {
       "chance": 0.65
     },
+    "novamterram:amber_cap": {
+      "chance": 0.65
+    },
+    "novamterram:amber_cap_block": {
+      "chance": 0.85
+    },
     "novamterram:aspen_leaves": {
       "chance": 0.3
     },
@@ -261,6 +267,9 @@
     "novamterram:orange_autumnal_pine_sapling": {
       "chance": 0.3
     },
+    "novamterram:pale_stalks": {
+      "chance": 0.5
+    },
     "novamterram:pampas_grass": {
       "chance": 0.5
     },
@@ -284,6 +293,12 @@
     },
     "novamterram:paulownia_sapling": {
       "chance": 0.3
+    },
+    "novamterram:pearl_cap": {
+      "chance": 0.65
+    },
+    "novamterram:pearl_cap_block": {
+      "chance": 0.85
     },
     "novamterram:pineapple": {
       "chance": 0.5
@@ -393,6 +408,9 @@
     "novamterram:spanish_moss": {
       "chance": 0.3
     },
+    "novamterram:spore_sprout": {
+      "chance": 0.5
+    },
     "novamterram:striped_squash": {
       "chance": 0.65
     },
@@ -413,6 +431,12 @@
     },
     "novamterram:trillium": {
       "chance": 0.65
+    },
+    "novamterram:violet_cap": {
+      "chance": 0.65
+    },
+    "novamterram:violet_cap_block": {
+      "chance": 0.85
     },
     "novamterram:violet_paulownia_leaves": {
       "chance": 0.3
@@ -443,6 +467,12 @@
     },
     "novamterram:wild_columbine": {
       "chance": 0.65
+    },
+    "novamterram:wisp_cap": {
+      "chance": 0.65
+    },
+    "novamterram:wisp_cap_block": {
+      "chance": 0.85
     },
     "novamterram:wisteria_leaves": {
       "chance": 0.3

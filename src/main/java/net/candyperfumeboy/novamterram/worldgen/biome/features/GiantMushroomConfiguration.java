@@ -32,7 +32,13 @@ public record GiantMushroomConfiguration(Shape shape, Block cap, int minHeight, 
         /** Three to five small domes growing together. */
         CLUSTER("cluster"),
         /** A pale hollow ball sitting on the ground with a hole in the top. */
-        PUFFBALL("puffball");
+        PUFFBALL("puffball"),
+        /** A tall stem that flares into a bell: a small crown with the cap widening towards a hollow rim (update 142). */
+        BELL("bell"),
+        /** A stem that leans over to one side with a round cap on top, like a mushroom bent by the wind (update 142). */
+        LEANER("leaner"),
+        /** A swollen, bulb-footed stem under a very wide, low cap, like the toadstools of picture books (update 142). */
+        TOADSTOOL("toadstool");
 
         public static final Codec<Shape> CODEC = StringRepresentable.fromEnum(Shape::values);
         private final String name;
