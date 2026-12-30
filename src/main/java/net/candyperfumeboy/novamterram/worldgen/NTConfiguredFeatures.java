@@ -199,6 +199,7 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CARR_CLUMP_KEY              = registerKey("carr_alder_clump");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CARR_SALLOW_KEY             = registerKey("carr_sallow");
     public static final ResourceKey<ConfiguredFeature<?, ?>> DARK_FOREST_TALL_OAK_KEY    = registerKey("dark_forest_tall_oak");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> DARK_FOREST_VEGETATION_KEY = registerKey("dark_forest_vegetation");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLACK_SPRUCE_KEY            = registerKey("black_spruce");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TAIGA_SNAG_KEY              = registerKey("taiga_snag");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_SPRUCE_KEY           = registerKey("fallen_spruce");

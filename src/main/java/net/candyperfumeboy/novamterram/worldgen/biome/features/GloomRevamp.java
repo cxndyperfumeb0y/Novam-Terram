@@ -46,6 +46,8 @@ public final class GloomRevamp {
     private static final ResourceKey<PlacedFeature> SWAMP_LILIES = key("swamp_lilies");
 
     private static final ResourceKey<PlacedFeature> DARK_TALL = key("dark_tall_oak");
+    private static final ResourceKey<PlacedFeature> DARK_WOODS = key("dark_forest_woods");
+    private static final ResourceKey<BiomeModifier> REMOVE_DARK_VEGETATION = NTBiomeModifiers.registerKey("gloom_remove_dark_vegetation");
     private static final ResourceKey<PlacedFeature> DARK_SNAG = key("dark_dead_snag");
     private static final ResourceKey<PlacedFeature> DARK_BLACK_SNAG = key("dark_black_snag");
     private static final ResourceKey<PlacedFeature> DARK_STUMP = key("dark_stump");
@@ -70,7 +72,12 @@ public final class GloomRevamp {
         NTPlacedFeatures.gate("trees");
         // no willows or wisteria here any more; the alders, the mushrooms and the moss are SwampOverhaul's
         NTPlacedFeatures.register(context, SWAMP_SNAG, c.getOrThrow(NTConfiguredFeatures.BOG_SNAG_KEY), trees(RarityFilter.onAverageOnceEvery(4)));
-        NTPlacedFeatures.register(context, DARK_TALL, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_TALL_OAK_KEY), trees(CountPlacement.of(5)));
+        // vanilla's own count (16 a chunk), but with the taller mix of trees
+        NTPlacedFeatures.register(context, DARK_WOODS, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_VEGETATION_KEY), List.of(
+                CountPlacement.of(16), net.minecraft.world.level.levelgen.placement.InSquarePlacement.spread(),
+                net.minecraft.data.worldgen.placement.PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+                net.minecraft.world.level.levelgen.placement.BiomeFilter.biome()));
+        NTPlacedFeatures.register(context, DARK_TALL, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_TALL_OAK_KEY), trees(CountPlacement.of(3)));
         NTPlacedFeatures.register(context, DARK_SNAG, c.getOrThrow(NTConfiguredFeatures.DEAD_SNAG_TREE_KEY), trees(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.register(context, DARK_BLACK_SNAG, c.getOrThrow(NTConfiguredFeatures.BLACKWOOD_SNAG_KEY), trees(RarityFilter.onAverageOnceEvery(5)));
         NTPlacedFeatures.gate("plants");
@@ -104,7 +111,12 @@ public final class GloomRevamp {
     public static void modifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
         add(context, biomes, features, ADD_SWAMP, Biomes.SWAMP, SWAMP_REEDS,
                 SWAMP_FUNGUS, SWAMP_LILIES, SWAMP_MOSS, SWAMP_LOG, SWAMP_STUMP);
-        add(context, biomes, features, ADD_DARK, Biomes.DARK_FOREST, DARK_TALL, DARK_SNAG, DARK_BLACK_SNAG, DARK_FUNGUS, DARK_BLUE_FUNGUS,
+        // every tree of the vanilla Dark Forest is taller now: its own tree mix gives way to ours
+        context.register(REMOVE_DARK_VEGETATION, new net.candyperfumeboy.novamterram.worldgen.NTBiomeModifierTypes.GatedRemove(
+                HolderSet.direct(biomes.getOrThrow(Biomes.DARK_FOREST)),
+                HolderSet.direct(features.getOrThrow(net.minecraft.data.worldgen.placement.VegetationPlacements.DARK_FOREST_VEGETATION)),
+                GenerationStep.Decoration.VEGETAL_DECORATION, "dark_forest"));
+        add(context, biomes, features, ADD_DARK, Biomes.DARK_FOREST, DARK_WOODS, DARK_TALL, DARK_SNAG, DARK_BLACK_SNAG, DARK_FUNGUS, DARK_BLUE_FUNGUS,
                 DARK_FERNS, DARK_STUMP, DARK_LOG, DARK_BOULDER, DARK_MOSS);
     }
 

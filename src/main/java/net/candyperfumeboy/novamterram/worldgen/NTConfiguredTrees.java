@@ -272,13 +272,18 @@ final class NTConfiguredTrees {
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, safeFancyOak(0.01F)), 0.3F)),
                 PlacementUtils.inlinePlaced(Feature.TREE, safeBirch(0.01F))));
         // Vanilla Dark Forest: a taller dark oak (vanilla's is 6 to 9 tall) that lifts the canopy above the old one
-        register(context, DARK_FOREST_TALL_OAK_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
-                new DarkOakTrunkPlacer(10, 3, 2),
-                BlockStateProvider.simple(Blocks.DARK_OAK_LEAVES),
-                new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
-                new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))
-                .ignoreVines().build());
+        register(context, DARK_FOREST_TALL_OAK_KEY, Feature.TREE, tallDarkOak());
+        // Update 148: the Dark Forest's whole tree mix, replacing vanilla's dark_forest_vegetation so that EVERY tree rises to the canopy:
+        // the same odds as vanilla (huge mushrooms 2.5% / 5%, dark oak 66.7%, birch 20%, oak 10%), but dark oaks 4 blocks taller,
+        // birches and oaks as their tall forms, and the fancy oak (default) kept.
+        HolderGetter<ConfiguredFeature<?, ?>> vanilla = context.lookup(Registries.CONFIGURED_FEATURE);
+        register(context, DARK_FOREST_VEGETATION_KEY, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(vanilla.getOrThrow(TreeFeatures.HUGE_BROWN_MUSHROOM)), 0.025F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(vanilla.getOrThrow(TreeFeatures.HUGE_RED_MUSHROOM)), 0.05F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, tallDarkOak()), 0.6666667F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(vanilla.getOrThrow(TreeFeatures.SUPER_BIRCH_BEES_0002)), 0.2F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(vanilla.getOrThrow(TreeFeatures.FANCY_OAK)), 0.1F)),
+                PlacementUtils.inlinePlaced(vanilla.getOrThrow(TreeFeatures.FANCY_OAK))));
         register(context, WHITE_PAULOWNIA_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
                 hand(Blocks.OAK_LOG, NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), 8, 3.2F, 0.08F));
         register(context, VIOLET_PAULOWNIA_TREE_KEY, NTFeatures.PAULOWNIA_TREE.get(),
@@ -664,5 +669,16 @@ final class NTConfiguredTrees {
     private static BlockStateProvider blueGround() {
         // blue podzol only, the same as the surface, so trees no longer speckle the floor with other blocks
         return BlockStateProvider.simple(NTBlocks.BLUE_PODZOL.get());
+    }
+
+    /** A dark oak 10 to 13 blocks tall (vanilla's is 6 to 9). */
+    private static TreeConfiguration tallDarkOak() {
+        return new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
+                new DarkOakTrunkPlacer(10, 3, 2),
+                BlockStateProvider.simple(Blocks.DARK_OAK_LEAVES),
+                new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
+                new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))
+                .ignoreVines().build();
     }
 }
