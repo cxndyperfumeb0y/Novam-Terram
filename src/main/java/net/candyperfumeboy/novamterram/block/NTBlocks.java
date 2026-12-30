@@ -284,7 +284,8 @@ public class NTBlocks {
     public static final DeferredBlock<Block> PROTEA = NTFlora.cross("protea", MobEffects.REGENERATION, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> RED_ALOE = NTFlora.cross("red_aloe", MobEffects.FIRE_RESISTANCE, Blocks.DANDELION, 0.65F);
     public static final DeferredBlock<Block> TORCH_LILY = NTFlora.tall("torch_lily", 0.65F);
-    public static final DeferredBlock<Block> CATTAIL = NTFlora.tall("cattail", 0.65F);
+    public static final DeferredBlock<Block> CATTAIL = NTFlora.reed("cattail", 0.65F);
+    public static final DeferredBlock<Block> BEACH_GRASS = NTFlora.sandGrass("beach_grass", 0.3F);
     public static final DeferredBlock<Block> JOSHUA_SAPLING = NTFlora.sapling("joshua_sapling", NTTreeGrowers.JOSHUA, Blocks.ACACIA_SAPLING, 0.3F);
     public static final DeferredBlock<Block> CRANBERRY_BUSH = NTFlora.bush("cranberry_bush", () -> net.candyperfumeboy.novamterram.item.NTItems.CRANBERRY.get(), 0.5F);
     // sphagnum moss carpet removed in update 83 (its texture file may still sit unused in textures/block)

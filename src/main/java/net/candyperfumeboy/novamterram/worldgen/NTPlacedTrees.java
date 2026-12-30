@@ -159,9 +159,9 @@ public final class NTPlacedTrees {
         register(context, SAHEL_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_SCRUB_KEY),
                 spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(1, 2))));
         register(context, SAVANNA_BAOBAB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_BAOBAB_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(11)));
+                spacedDryGround(RarityFilter.onAverageOnceEvery(14)));
         register(context, SAVANNA_UMBRELLA_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_UMBRELLA_KEY),
-                spacedDryGround(CountPlacement.of(2)));
+                spacedDryGround(PlacementUtils.countExtra(1, 0.5F, 1)));
         register(context, SAVANNA_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_SCRUB_KEY),
                 spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(2, 3))));
         register(context, JUNGLE_JACARANDA_PLACED, configured.getOrThrow(NTConfiguredFeatures.JACARANDA_TREE_KEY),
@@ -195,7 +195,7 @@ public final class NTPlacedTrees {
         // Birch Forest: lighter stands and open glades. Old Growth Birch: thicker, taller stands.
         // Both use the same slow noise as the Forest, so tree density, ferns and clearings line up.
         register(context, BIRCH_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.BIRCH_FOREST_SELECTOR),
-                forestTrees(NoiseBasedCountPlacement.of(10, 160.0D, 0.5D)));
+                forestTrees(NoiseBasedCountPlacement.of(13, 160.0D, 0.5D)));
         register(context, OLD_BIRCH_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.OLD_BIRCH_SELECTOR),
                 forestTrees(NoiseBasedCountPlacement.of(9, 160.0D, 0.55D)));
 
@@ -209,7 +209,7 @@ public final class NTPlacedTrees {
 
         // Flower Forest: fewer trees, so the same noise leaves wide open meadows (none at all in the deepest clearings)
         register(context, FLOWER_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FLOWER_FOREST_TREE_SELECTOR),
-                forestTrees(NoiseBasedCountPlacement.of(6, 160.0D, 0.25D)));
+                forestTrees(NoiseBasedCountPlacement.of(8, 160.0D, 0.25D)));
 
         // The rare frosted-tip spruce, among the blue firs
         register(context, BLUE_FROST_SPRUCE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY),

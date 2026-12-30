@@ -141,7 +141,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.DIRT).add(NTBlocks.PEAT.get());
         // Grasses, sedges, reeds and cushion plants are not flowers: bees ignore them, as they do vanilla grass
         java.util.Set<net.minecraft.world.level.block.Block> notFlowers = java.util.Set.of(NTBlocks.DRY_GRASS.get(), NTBlocks.COTTON_GRASS.get(),
-                NTBlocks.BLUESTEM.get(), NTBlocks.PAMPAS_GRASS.get(), NTBlocks.CATTAIL.get(), NTBlocks.YARETA.get());
+                NTBlocks.BLUESTEM.get(), NTBlocks.PAMPAS_GRASS.get(), NTBlocks.CATTAIL.get(), NTBlocks.YARETA.get(), NTBlocks.BEACH_GRASS.get());
         for (NTFlora.Plant plant : NTFlora.all()) {
             if (notFlowers.contains(plant.block().get())) continue;
             switch (plant.kind()) {

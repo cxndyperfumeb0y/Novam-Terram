@@ -274,7 +274,7 @@ final class NTConfiguredTrees {
         // Vanilla Dark Forest: a taller dark oak (vanilla's is 6 to 9 tall) that lifts the canopy above the old one
         register(context, DARK_FOREST_TALL_OAK_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
-                new DarkOakTrunkPlacer(9, 3, 2),
+                new DarkOakTrunkPlacer(10, 3, 2),
                 BlockStateProvider.simple(Blocks.DARK_OAK_LEAVES),
                 new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
                 new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))

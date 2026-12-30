@@ -39,7 +39,7 @@ public class NTDataMapProvider extends DataMapProvider {
                 .add(NTItems.PEAT_TURF.getId(), new FurnaceFuel(800), false)
                 .add(NTBlocks.PEAT.getId(), new FurnaceFuel(3200), false);
         // Dry plants burn briefly, like a sapling or a stick
-        for (var dry : java.util.List.of(NTBlocks.DRY_GRASS, NTBlocks.BLUESTEM, NTBlocks.PAMPAS_GRASS, NTBlocks.SAGEBRUSH, NTBlocks.CATTAIL)) {
+        for (var dry : java.util.List.of(NTBlocks.DRY_GRASS, NTBlocks.BLUESTEM, NTBlocks.PAMPAS_GRASS, NTBlocks.SAGEBRUSH, NTBlocks.CATTAIL, NTBlocks.BEACH_GRASS)) {
             fuels.add(dry.getId(), new FurnaceFuel(100), false);
         }
 

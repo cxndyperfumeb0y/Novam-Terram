@@ -60,6 +60,8 @@ public class NTLanguageProvider extends LanguageProvider {
         biomeName(NTBiomes.ROYAL_FOREST, "Royal Grove");
         biomeName(NTBiomes.CYPRESS_FEN, "Cypress Bayou");
         biomeName(NTBiomes.AMBER_SANDS, "Amber Badlands");
+        biomeName(NTBiomes.ROOTMIRE, "Root Hollows");   // the cave; keeps it apart from the surface Mirror Mire
+        biomeName(NTBiomes.RIVERINE_OASIS, "Oasis Riverlands");
         addItem(NTItems.HEATHER_HONEY, "Heather Honey");
         addItem(NTItems.MYRTLE_BERRY, "Myrtle Berry");
         addItem(NTItems.MYRTLE_TEA, "Myrtle Tea");

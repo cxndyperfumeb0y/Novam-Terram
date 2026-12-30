@@ -599,3 +599,11 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 ## Update 147: cave mouths (merged with 145 and 146)
 - `CaveEntrance` feature (`NTFeatures.CAVE_ENTRANCE`, configured/placed/modifiers in the same class): a slanted funnel-shaped sinkhole dug from the surface down to the first open dry cave block within 30 blocks along its slant; refuses if it would cut liquid; walls dressed (earth / sand / ice kinds), glow lichen, ragged rim. Reach capped at 14 blocks.
 - Placement: `NTPlacementFilter.entrance()` (own 8-chunk cell grid and hash, so never in a landmark's cell) + 4 tries + `site()`. Biomes: plains/forests/taigas/hills/savanna/jungles (earth), desert/badlands (sand), snowy plains/snowy taiga/grove (ice).
+
+## Update 148 (merged with 145-147)
+- Cattail is now `CattailBlock` (TallFlowerBlock + waterlogged lower half, roots in dirt/sand/gravel/clay/mud; factory `NTFlora.reed`). `ShoreGrowth.WaterReeds` plants it in one-block-deep water (placed in swamp 1/2, mangrove swamp 1/3, river 1/5 per chunk); the bank feature `ShoreReeds` is unchanged, so a biome can use either or both.
+- New `beach_grass` (`SandGrassBlock`, `NTFlora.sandGrass`, hand-drawn texture): rare tuft patches on vanilla beaches (`ShoreGrowth`, rarity 3, 7 tries). Not in the flower tags; burns/compost like dry grass.
+- Birch forest trees 10→13 per chunk (noise count), flower forest 6→8. Dark forest tall oak base height 9→10, count 4→5 (vanilla dark oaks stay).
+- Savanna, savanna plateau, windswept savanna: grass/foliage colour shifted slightly towards orange (0xB2AF56 / 0xA4A540); baobab 1/11→1/14, umbrella trees 2→1+50%, scrub 2-3→1-3.
+- Faun: fuller rump and chest boxes, slimmer legs (x/z -0.3), spine stripe and lighter belly shading painted into every faun texture.
+- Display names: Rootmire cave = "Root Hollows", Riverine Oasis = "Oasis Riverlands" (lang only; ids unchanged).

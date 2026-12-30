@@ -336,6 +336,9 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroom> GIANT_MUSHROOM =
             FEATURES.register("giant_mushroom", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroom(
                     net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroomConfiguration.CODEC));
+    /** Cattails standing in shallow water (see ShoreGrowth). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreGrowth.WaterReeds> WATER_REEDS =
+            FEATURES.register("water_reeds", net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreGrowth.WaterReeds::new);
     /** A slanted sinkhole from the surface down into a cave below (see CaveEntrance). */
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance> CAVE_ENTRANCE =
             FEATURES.register("cave_entrance", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance(

@@ -385,6 +385,7 @@ public class NTConfiguredFeatures {
         NTTransitional.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreGrowth.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.RainforestOverhaul.configured(context);

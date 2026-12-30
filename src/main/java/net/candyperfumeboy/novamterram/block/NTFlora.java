@@ -83,6 +83,19 @@ public final class NTFlora {
         return add(name, Kind.CROSS_CUSTOM, compost, null, block);
     }
 
+    /** A short grass that roots in sand (beach grass). Texture: block/NAME.png. */
+    public static DeferredBlock<Block> sandGrass(String name, float compost) {
+        return add(name, Kind.CROSS, compost, null, () -> new net.candyperfumeboy.novamterram.block.custom.SandGrassBlock(
+                BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS).noCollission().instabreak()));
+    }
+
+    /** The cattail: a tall reed that can stand in shallow water. Textures: block/NAME_bottom.png and NAME_top.png. */
+    public static DeferredBlock<Block> reed(String name, float compost) {
+        return add(name, Kind.TALL, compost, null,
+                () -> new net.candyperfumeboy.novamterram.block.custom.CattailBlock(
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.PEONY).noCollission().instabreak()));
+    }
+
     public static DeferredBlock<Block> tall(String name, float compost) {
         return add(name, Kind.TALL, compost, null,
                 () -> new TallFlowerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PEONY).noCollission().instabreak()));

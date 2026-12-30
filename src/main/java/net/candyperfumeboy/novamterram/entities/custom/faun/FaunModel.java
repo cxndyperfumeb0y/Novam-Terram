@@ -59,6 +59,16 @@ public class FaunModel<T extends FaunEntity> extends EntityModel<T> {
                         .texOffs(0, 0).addBox(-4.0F, -7.0F, -7.0F, 8.0F, 9.0F, 14.0F),
                 PartPose.offset(0.0F, -14.0F, 0.0F));
 
+        // a fuller rump and chest, so the body tapers like a deer's instead of a plain block
+        body.addOrReplaceChild("rump",
+                CubeListBuilder.create()
+                        .texOffs(0, 0).addBox(-3.5F, -6.0F, 4.0F, 7.0F, 7.0F, 3.0F, new CubeDeformation(0.2F)),
+                PartPose.ZERO);
+        body.addOrReplaceChild("chest",
+                CubeListBuilder.create()
+                        .texOffs(0, 0).addBox(-3.0F, -2.0F, -8.0F, 6.0F, 5.0F, 2.0F, new CubeDeformation(0.1F)),
+                PartPose.ZERO);
+
         body.addOrReplaceChild("tail",
                 CubeListBuilder.create()
                         .texOffs(30, 0).addBox(-1.5F, 0.0F, -1.0F, 3.0F, 5.0F, 2.0F),
@@ -118,23 +128,23 @@ public class FaunModel<T extends FaunEntity> extends EntityModel<T> {
 
         root.addOrReplaceChild("leg_fr",
                 CubeListBuilder.create()
-                        .texOffs(44, 0).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.02F)),
+                        .texOffs(44, 0).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.3F, 0.0F, -0.3F)),
                 PartPose.offset(2.5F, -14.0F, -5.0F));
 
         root.addOrReplaceChild("leg_fl",
                 CubeListBuilder.create()
-                        .texOffs(44, 0).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.02F)),
+                        .texOffs(44, 0).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.3F, 0.0F, -0.3F)),
                 PartPose.offset(-2.5F, -14.0F, -5.0F));
 
         root.addOrReplaceChild("leg_br",
                 CubeListBuilder.create()
-                        .texOffs(44, 17).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.02F))
+                        .texOffs(44, 17).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.3F, 0.0F, -0.3F))
                         .texOffs(0, 0).addBox(-1.5F, -2.0F, -2.0F, 3.0F, 6.0F, 4.0F, new CubeDeformation(0.15F)),
                 PartPose.offset(2.5F, -14.0F, 5.0F));
 
         root.addOrReplaceChild("leg_bl",
                 CubeListBuilder.create()
-                        .texOffs(44, 17).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.02F))
+                        .texOffs(44, 17).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.3F, 0.0F, -0.3F))
                         .texOffs(0, 0).addBox(-1.5F, -2.0F, -2.0F, 3.0F, 6.0F, 4.0F, new CubeDeformation(0.15F)),
                 PartPose.offset(-2.5F, -14.0F, 5.0F));
 
