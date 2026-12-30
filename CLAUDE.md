@@ -578,3 +578,24 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 - New feature `worldgen/biome/features/CaveFormation` + `CaveFormationConfiguration` (registered as `NTFeatures.CAVE_FORMATION`): shapes SPIKE, LEAN, COLUMN (floor to ceiling, flared ends), CLUSTER, CURTAIN (wavy hanging wall) and HOODOO (stem + wide cap); `hanging` picks ceiling or floor. Origin = free block next to the floor/ceiling (use `floorAir`/`ceilingAir`); it checks it is anchored on a sturdy face and drops itself if more than a quarter is blocked.
 - New blocks `rock_salt`, `emberstone` (light 7), `fossil_stone` (textures hand-drawn, full datagen wiring, pickaxe + needs-stone-tool); used in surface rules and formations.
 - `CaveBiomes` feature list is now built lazily in `build()` (needs NTBlocks); every biome has its own formations. A `GENERAL` set (plain stone spires, hangers, pillars, hoodoos) is added to every overworld biome by `CaveBiomes.modifiers` (biome modifier `cave_formations_everywhere`).
+
+## Update 145: bigger, distinct cave biomes; landmarks spaced; mushroom and island fixes
+- Removed: Salt Cavern, rock salt, fossil stone (blocks, textures, biome, surface rules, tags). Emberstone stays. Stale generated files for them must be deleted by hand (cleanup script in the update) because runData does not delete.
+- `CaveChamber` (+ `CaveChamberConfiguration`, `NTFeatures.CAVE_CHAMBER`): grand caverns (up to four overlapping rounded chambers, flat floor, wobbly edge) cut from solid rock in the UNDERGROUND_STRUCTURES step (`early(...)` entries in `CaveBiomes`), dressed with floor/roof/wall palettes and optional lake (water, lava, ice-topped water). Aborts if it would cut liquid. Reach is capped at 15 blocks (a feature may only touch the neighbouring chunks).
+- Each cave biome has its own chamber, e.g. Ember = lava lake, Flooded = deep lake, Glacial = frozen lake, Slate = ore-studded walls, Dustvault = banded sandstone walls and cacti, Ossuary = skulls/bone/webs, Rootmire = mud pond, Honeycomb = grass and honeycomb hall, Crystal = budding amethyst walls and amethyst spears.
+- Cave climate boxes re-split into big regions (shallow: cold / mild by humidity / warm by humidity; deep: by temperature only).
+- Landmarks: `NTPlacementFilter.landmark(index,count)` (one landmark per 6x6-chunk cell, hash picks the chunk and kind) and `.site()` (dry, level, same biome all round, above sea level) via `NTPlacedFeatures.landmarkSpot`. Used for `Landmarks` and the Ice Spikes rock features.
+- GiantMushroom refuses to touch another mushroom; Mushroom Fields giants rarity doubled, small plants thinned.
+- vanilla_offset.json: mushroom island terrain now ends (-1.03 plateau, -0.99 shore) inside the mushroom biome slot; before, terrain rose past the biome edge and made islands with cold-ocean biome.
+
+## Update 146: more cave variety (merged with 145)
+- Every cave biome now has three cavern kinds (`early(...)`): hall (rarity 4), tall narrow chasm (6) and dome (7), same palette, different shapes.
+- `CaveFormation` shapes ARCH and BRIDGE (two feet on the floor, curved/flat span; needs floor at the far end, else it fails quietly).
+- Waterfalls/lavafalls: `spring(fluid)` = `Feature.SPRING` with our rock list as valid blocks (Flooded, Glacial meltwater, Ember lava).
+- Per-biome ores (coal/gold/copper/iron/lapis/redstone veins), mushroom patches (Ossuary, Rootmire), spore blossoms (Honeycomb), cave spiders (Ossuary), silverfish (Slate).
+- Per-biome sound: ambient loop/additions and music chosen in `make` by biome id.
+- Not done: sinkhole entrances from the surface and buried finds (handbuilt-structure rule / surface biome differs from the cave biome).
+
+## Update 147: cave mouths (merged with 145 and 146)
+- `CaveEntrance` feature (`NTFeatures.CAVE_ENTRANCE`, configured/placed/modifiers in the same class): a slanted funnel-shaped sinkhole dug from the surface down to the first open dry cave block within 30 blocks along its slant; refuses if it would cut liquid; walls dressed (earth / sand / ice kinds), glow lichen, ragged rim. Reach capped at 14 blocks.
+- Placement: `NTPlacementFilter.entrance()` (own 8-chunk cell grid and hash, so never in a landmark's cell) + 4 tries + `site()`. Biomes: plains/forests/taigas/hills/savanna/jungles (earth), desert/badlands (sand), snowy plains/snowy taiga/grove (ice).
