@@ -1,10 +1,10 @@
-// 1.21.1	2026-12-28T01:00:33.1107119	Tags for minecraft:worldgen/biome mod id novamterram
+// 1.21.1	2026-12-28T01:43:27.4797994	Tags for minecraft:worldgen/biome mod id novamterram
 9a235c43a17d6405c08616a900ae67867317678b data/c/tags/worldgen/biome/is_aquatic.json
-3fd3d614e61f03a04aa0c320a09e508dec80384c data/c/tags/worldgen/biome/is_cave.json
+c818fe927a04c7468470b235c8f39a09c617b9ca data/c/tags/worldgen/biome/is_cave.json
 2e804d0cfb6d6fe9e604a90c44aa2acc434688f4 data/c/tags/worldgen/biome/is_cold/overworld.json
 51dab306cf3eb2053d194fbef157e177300ae834 data/c/tags/worldgen/biome/is_dense_vegetation/overworld.json
 0f5f7b4cb30a6673dfd7182ab6d070c287b1b133 data/c/tags/worldgen/biome/is_desert.json
-6ab6af74c184c6968ff307c396d13ce6a27c847a data/c/tags/worldgen/biome/is_dry/overworld.json
+b23395d482430bc208ac9b297149ffdb798ff9ce data/c/tags/worldgen/biome/is_dry/overworld.json
 ea20923e0f60f9bc801b2437bfafd2fee87de8cf data/c/tags/worldgen/biome/is_floral.json
 ddfd72ca0fc58f49fa86454a0db55e086cca4f2c data/c/tags/worldgen/biome/is_hot/overworld.json
 dd211da6ab815ebf4635739d8096280ede3d7f1a data/c/tags/worldgen/biome/is_lush.json
@@ -30,12 +30,12 @@ e17988194628cfd0309c17c67f8b4e6eee24baa1 data/c/tags/worldgen/biome/is_tree/deci
 0f5f7b4cb30a6673dfd7182ab6d070c287b1b133 data/minecraft/tags/worldgen/biome/has_structure/desert_pyramid.json
 caf424ce3711e05ea0666b97e742e023809a1026 data/minecraft/tags/worldgen/biome/has_structure/igloo.json
 f871b967aa8d62399ea0e5e6707846d826985a28 data/minecraft/tags/worldgen/biome/has_structure/jungle_temple.json
-744e4e00106448bc0cbac09e492f8145d9dc4cea data/minecraft/tags/worldgen/biome/has_structure/mineshaft.json
+7a2c9e38dacf83d2e660f787f98ebda7be9756a2 data/minecraft/tags/worldgen/biome/has_structure/mineshaft.json
 53a11ff971259ac115c44242662a4f5b3d1fbf1a data/minecraft/tags/worldgen/biome/has_structure/mineshaft_mesa.json
 176d85c6f84939a1f4725ad00b3f9fd55cdc234b data/minecraft/tags/worldgen/biome/has_structure/pillager_outpost.json
-5aaa80ff882ab6a7f0dc887124440289bcb103a4 data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_standard.json
+b10e4fef9c19ec6268758264b067ec9b62878b4b data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_standard.json
 9ae9a7093c64601e743b53381e2d9d87bfd52bb7 data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_swamp.json
-bd3910a2f578c5a88d102f22d20ee42127ef01f4 data/minecraft/tags/worldgen/biome/has_structure/stronghold.json
+aed2897128bb9e101e11225dfc3f41c24166748f data/minecraft/tags/worldgen/biome/has_structure/stronghold.json
 0889b70a088f9ae00f2cf5aebc02fffaf88e0978 data/minecraft/tags/worldgen/biome/has_structure/swamp_hut.json
 1796bd1fdf3d84c62308e2dcedd5a986b6520844 data/minecraft/tags/worldgen/biome/has_structure/trail_ruins.json
 0f5f7b4cb30a6673dfd7182ab6d070c287b1b133 data/minecraft/tags/worldgen/biome/has_structure/village_desert.json
@@ -47,7 +47,7 @@ fb7e4e3927d8c581e4b3f5a238c8d2b50aeb2920 data/minecraft/tags/worldgen/biome/is_f
 85d797e7b6e077501515f22e948140ff6868bd3c data/minecraft/tags/worldgen/biome/is_hill.json
 8ea05164eb32581bd154475886d431a8c378b07c data/minecraft/tags/worldgen/biome/is_jungle.json
 82ea541d6b09efd8a5fe0d8c34b1a209143824fb data/minecraft/tags/worldgen/biome/is_mountain.json
-94a818600ef771e0481019b8fb0d86eb76cee942 data/minecraft/tags/worldgen/biome/is_overworld.json
+87eef33261f5a61694c6fdfccff4b8bc3d9455c5 data/minecraft/tags/worldgen/biome/is_overworld.json
 6d39781d8442adaa5185093a688464567a2dfa89 data/minecraft/tags/worldgen/biome/is_savanna.json
 82e76dbb4c887a8acc387c8f59578fb491406d6a data/minecraft/tags/worldgen/biome/is_taiga.json
 030e2bb657ce2cde6c25e0f6e703851dcb30ac0e data/minecraft/tags/worldgen/biome/spawns_cold_variant_frogs.json

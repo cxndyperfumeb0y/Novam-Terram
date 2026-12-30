@@ -292,20 +292,20 @@ public final class MushroomFieldsRevamp {
         // the islands (switched together by features/mushroom overhaul in the config)
         NTPlacedFeatures.gate("mushroom");
         // sparse: a few giants to a chunk in all, not a forest of them (the vanilla giants of the biome grow here as well)
-        dry(context, c, AMBER_GIANT, AMBER_DOME, RarityFilter.onAverageOnceEvery(7));
-        dry(context, c, AMBER_CLUSTER_C, AMBER_CLUSTER, RarityFilter.onAverageOnceEvery(8));
-        dry(context, c, VIOLET_GIANT, VIOLET_PARASOL, RarityFilter.onAverageOnceEvery(8));
-        dry(context, c, VIOLET_CROOK_C, VIOLET_CROOK, RarityFilter.onAverageOnceEvery(10));
-        dry(context, c, PEARL_GIANT, PEARL_PAGODA, RarityFilter.onAverageOnceEvery(9));
-        dry(context, c, PEARL_PUFFBALL_C, PEARL_PUFFBALL, RarityFilter.onAverageOnceEvery(6));
-        dry(context, c, WISP_GIANT, WISP_CROOK, RarityFilter.onAverageOnceEvery(10));
-        dry(context, c, WISP_CLUSTER_C, WISP_CLUSTER, RarityFilter.onAverageOnceEvery(8));
-        dry(context, c, RED_TOADSTOOL_C, RED_TOADSTOOL, RarityFilter.onAverageOnceEvery(9));
-        dry(context, c, RED_LEANER_C, RED_LEANER, RarityFilter.onAverageOnceEvery(10));
-        dry(context, c, RED_BELL_C, RED_BELL, RarityFilter.onAverageOnceEvery(10));
-        dry(context, c, BROWN_BELL_C, BROWN_BELL, RarityFilter.onAverageOnceEvery(10));
-        dry(context, c, BROWN_LEANER_C, BROWN_LEANER, RarityFilter.onAverageOnceEvery(10));
-        dry(context, c, BROWN_TOADSTOOL_C, BROWN_TOADSTOOL, RarityFilter.onAverageOnceEvery(9));
+        dry(context, c, AMBER_GIANT, AMBER_DOME, RarityFilter.onAverageOnceEvery(14));
+        dry(context, c, AMBER_CLUSTER_C, AMBER_CLUSTER, RarityFilter.onAverageOnceEvery(16));
+        dry(context, c, VIOLET_GIANT, VIOLET_PARASOL, RarityFilter.onAverageOnceEvery(16));
+        dry(context, c, VIOLET_CROOK_C, VIOLET_CROOK, RarityFilter.onAverageOnceEvery(20));
+        dry(context, c, PEARL_GIANT, PEARL_PAGODA, RarityFilter.onAverageOnceEvery(18));
+        dry(context, c, PEARL_PUFFBALL_C, PEARL_PUFFBALL, RarityFilter.onAverageOnceEvery(12));
+        dry(context, c, WISP_GIANT, WISP_CROOK, RarityFilter.onAverageOnceEvery(20));
+        dry(context, c, WISP_CLUSTER_C, WISP_CLUSTER, RarityFilter.onAverageOnceEvery(16));
+        dry(context, c, RED_TOADSTOOL_C, RED_TOADSTOOL, RarityFilter.onAverageOnceEvery(18));
+        dry(context, c, RED_LEANER_C, RED_LEANER, RarityFilter.onAverageOnceEvery(20));
+        dry(context, c, RED_BELL_C, RED_BELL, RarityFilter.onAverageOnceEvery(20));
+        dry(context, c, BROWN_BELL_C, BROWN_BELL, RarityFilter.onAverageOnceEvery(20));
+        dry(context, c, BROWN_LEANER_C, BROWN_LEANER, RarityFilter.onAverageOnceEvery(20));
+        dry(context, c, BROWN_TOADSTOOL_C, BROWN_TOADSTOOL, RarityFilter.onAverageOnceEvery(18));
 
         ground(context, c, HOLLOW_C, HOLLOW, RarityFilter.onAverageOnceEvery(3));
         ground(context, c, ROOTED_PATCH_C, ROOTED_PATCH, RarityFilter.onAverageOnceEvery(4));
@@ -313,15 +313,15 @@ public final class MushroomFieldsRevamp {
         ground(context, c, GRASS_PATCH_C, GRASS_PATCH, RarityFilter.onAverageOnceEvery(2));
         ground(context, c, MOSS_PATCH_C, MOSS_PATCH, RarityFilter.onAverageOnceEvery(3));
         ground(context, c, COARSE_PATCH_C, COARSE_PATCH, RarityFilter.onAverageOnceEvery(3));
-        ground(context, c, AMBER_PATCH_C, AMBER_PATCH, RarityFilter.onAverageOnceEvery(2));
-        ground(context, c, VIOLET_PATCH_C, VIOLET_PATCH, RarityFilter.onAverageOnceEvery(2));
-        ground(context, c, PEARL_PATCH_C, PEARL_PATCH, RarityFilter.onAverageOnceEvery(2));
-        ground(context, c, WISP_PATCH_C, WISP_PATCH, RarityFilter.onAverageOnceEvery(3));
+        ground(context, c, AMBER_PATCH_C, AMBER_PATCH, RarityFilter.onAverageOnceEvery(3));
+        ground(context, c, VIOLET_PATCH_C, VIOLET_PATCH, RarityFilter.onAverageOnceEvery(3));
+        ground(context, c, PEARL_PATCH_C, PEARL_PATCH, RarityFilter.onAverageOnceEvery(3));
+        ground(context, c, WISP_PATCH_C, WISP_PATCH, RarityFilter.onAverageOnceEvery(4));
         ground(context, c, LAWN_C, LAWN, RarityFilter.onAverageOnceEvery(2));
-        ground(context, c, MEADOW_C, MEADOW, CountPlacement.of(2));
-        ground(context, c, SPROUTS_C, SPROUTS, CountPlacement.of(3));
-        ground(context, c, STALKS_C, STALKS, CountPlacement.of(2));
-        ground(context, c, FAIRY_RING_C, FAIRY_RING, RarityFilter.onAverageOnceEvery(6));
+        ground(context, c, MEADOW_C, MEADOW, RarityFilter.onAverageOnceEvery(2));
+        ground(context, c, SPROUTS_C, SPROUTS, RarityFilter.onAverageOnceEvery(2));
+        ground(context, c, STALKS_C, STALKS, RarityFilter.onAverageOnceEvery(2));
+        ground(context, c, FAIRY_RING_C, FAIRY_RING, RarityFilter.onAverageOnceEvery(12));
 
         // the cave (always on with the biome: the biome itself is what the config switch turns off)
         NTPlacedFeatures.gate(null);

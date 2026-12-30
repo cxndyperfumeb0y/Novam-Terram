@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:grove"
+  ],
+  "features": "novamterram:cave_mouth_ice_placed",
+  "step": "local_modifications"
+}

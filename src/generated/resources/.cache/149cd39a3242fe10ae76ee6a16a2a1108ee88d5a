@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-28T01:00:33.04584	Tags for minecraft:block mod id novamterram
+// 1.21.1	2026-12-28T01:43:27.4255526	Tags for minecraft:block mod id novamterram
 b10d3bedd9697b76c548b58a9d026e0a354435e2 data/c/tags/block/cobblestones.json
 b0198d4687af201dbe25d98c4e6c9b624c2d4b92 data/c/tags/block/cobblestones/mossy.json
 7224109b38a57bdec1c23de81732aeb973532829 data/c/tags/block/cobblestones/normal.json
@@ -36,9 +36,9 @@ b2f060e5d72bd0d5e44897eef875340ac90c9037 data/minecraft/tags/block/flower_pots.j
 9b80eb2aa104b97d3babb951c2039b86b30a6b8c data/minecraft/tags/block/logs_that_burn.json
 37bf30a4f806b3e77c6d66aa44a4f66432661c6d data/minecraft/tags/block/mineable/axe.json
 d9fb020d66442b607fc802dae24f9f23bb7f75dd data/minecraft/tags/block/mineable/hoe.json
-a2bed7fde2e11ad4ae6a5a52334a2ef9990d7b7f data/minecraft/tags/block/mineable/pickaxe.json
+cdc7990b0f018a2e414b3a769fc682d27cca702b data/minecraft/tags/block/mineable/pickaxe.json
 679ed9e8b314f22b19f98d78c467c35dba9bbb45 data/minecraft/tags/block/mineable/shovel.json
-1f893674f9802073be7fe3cfd56de2b11f7f29dd data/minecraft/tags/block/needs_stone_tool.json
+84bed55fae870e7162e1ceb597d1a554646fb08a data/minecraft/tags/block/needs_stone_tool.json
 0297841b38a5629e47d509a91844f1efdb243316 data/minecraft/tags/block/overworld_carver_replaceables.json
 5b24f4fa72351551430d53a72cd866b0669ecf40 data/minecraft/tags/block/overworld_natural_logs.json
 705d8af407d88fabd552b12b5680f4dfca20cf72 data/minecraft/tags/block/planks.json

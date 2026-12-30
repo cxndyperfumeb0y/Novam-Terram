@@ -336,6 +336,14 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroom> GIANT_MUSHROOM =
             FEATURES.register("giant_mushroom", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroom(
                     net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroomConfiguration.CODEC));
+    /** A slanted sinkhole from the surface down into a cave below (see CaveEntrance). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance> CAVE_ENTRANCE =
+            FEATURES.register("cave_entrance", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance.Config.CODEC));
+    /** A grand cavern for the cave biomes: rounded chambers cut out of solid rock and dressed in the biome's rocks (see CaveChamber). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.CaveChamber> CAVE_CHAMBER =
+            FEATURES.register("cave_chamber", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.CaveChamber(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.CaveChamberConfiguration.CODEC));
     /** Rock formations for the cave biomes: spikes, leaning spires, columns, curtains, hoodoos and clusters (see CaveFormation). */
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.CaveFormation> CAVE_FORMATION =
             FEATURES.register("cave_formation", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.CaveFormation(

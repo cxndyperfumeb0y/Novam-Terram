@@ -1,0 +1,40 @@
+{
+  "type": "novamterram:cave_formation",
+  "config": {
+    "blocks": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:muddy_mangrove_roots",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:mangrove_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:mud"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "hanging": false,
+    "max_length": 14,
+    "max_radius": 1,
+    "min_length": 8,
+    "min_radius": 1,
+    "shape": "arch"
+  }
+}

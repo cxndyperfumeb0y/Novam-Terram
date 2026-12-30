@@ -21,7 +21,7 @@
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
-      "sound": "minecraft:music.overworld.dripstone_caves"
+      "sound": "minecraft:music.overworld.meadow"
     },
     "sky_color": 14200928,
     "water_color": 14723386,
@@ -38,7 +38,10 @@
     ],
     [
       "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "minecraft:monster_room_deep",
+      "novamterram:cave_honeycomb_hollow_meadow_hall_placed",
+      "novamterram:cave_honeycomb_hollow_chasm_placed",
+      "novamterram:cave_honeycomb_hollow_dome_placed"
     ],
     [],
     [],
@@ -87,7 +90,10 @@
       "novamterram:cave_honeycomb_hollow_pillars_placed",
       "novamterram:cave_honeycomb_hollow_drips_placed",
       "novamterram:cave_honeycomb_hollow_sheets_placed",
-      "novamterram:cave_honeycomb_hollow_vines_placed"
+      "novamterram:cave_honeycomb_hollow_vines_placed",
+      "novamterram:cave_honeycomb_hollow_blossom_placed",
+      "novamterram:cave_honeycomb_hollow_arches_placed",
+      "novamterram:cave_honeycomb_hollow_bridges_placed"
     ]
   ],
   "has_precipitation": false,

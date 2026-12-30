@@ -445,12 +445,12 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         var caveTag = this.tag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
                 net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "is_cave")));
         for (var caveBiome : java.util.List.of(NTBiomes.CRYSTAL_HOLLOWS, NTBiomes.EMBER_CAVERNS, NTBiomes.DUSTVAULT, NTBiomes.OSSUARY,
-                NTBiomes.FLOODED_GROTTO, NTBiomes.GLACIAL_CAVERN, NTBiomes.SLATE_GALLERIES, NTBiomes.ROOTMIRE, NTBiomes.HONEYCOMB_HOLLOW, NTBiomes.SALT_CAVERN)) {
+                NTBiomes.FLOODED_GROTTO, NTBiomes.GLACIAL_CAVERN, NTBiomes.SLATE_GALLERIES, NTBiomes.ROOTMIRE, NTBiomes.HONEYCOMB_HOLLOW)) {
             caveTag.addOptional(caveBiome.location());
         }
         this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(NTBiomes.GLACIAL_CAVERN.location());
         this.tag(Tags.Biomes.IS_HOT_OVERWORLD).addOptional(NTBiomes.EMBER_CAVERNS.location()).addOptional(NTBiomes.DUSTVAULT.location());
-        this.tag(Tags.Biomes.IS_DRY_OVERWORLD).addOptional(NTBiomes.DUSTVAULT.location()).addOptional(NTBiomes.OSSUARY.location()).addOptional(NTBiomes.SALT_CAVERN.location());
+        this.tag(Tags.Biomes.IS_DRY_OVERWORLD).addOptional(NTBiomes.DUSTVAULT.location()).addOptional(NTBiomes.OSSUARY.location());
         this.tag(Tags.Biomes.IS_WET_OVERWORLD).addOptional(NTBiomes.FLOODED_GROTTO.location()).addOptional(NTBiomes.ROOTMIRE.location());
         this.tag(Tags.Biomes.IS_MAGICAL).addOptional(NTBiomes.CRYSTAL_HOLLOWS.location());
         this.tag(Tags.Biomes.IS_SPOOKY).addOptional(NTBiomes.OSSUARY.location());

@@ -44,9 +44,7 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
         // ==========================================
         // Olivine Set
         dropSelf(NTBlocks.OLIVINE_SAND.get());
-        dropSelf(NTBlocks.ROCK_SALT.get());
         dropSelf(NTBlocks.EMBERSTONE.get());
-        dropSelf(NTBlocks.FOSSIL_STONE.get());
         dropSelf(NTBlocks.OLIVINE_SANDSTONE.get());
         dropSelf(NTBlocks.CHISELED_OLIVINE_SANDSTONE.get());
         dropSelf(NTBlocks.CUT_OLIVINE_SANDSTONE.get());

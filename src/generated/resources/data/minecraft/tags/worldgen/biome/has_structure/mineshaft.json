@@ -224,10 +224,6 @@
     {
       "id": "novamterram:honeycomb_hollow",
       "required": false
-    },
-    {
-      "id": "novamterram:salt_cavern",
-      "required": false
     }
   ]
 }

@@ -74,7 +74,6 @@ public class NTBiomes {
         public static final ResourceKey<Biome> SLATE_GALLERIES = registerKey("slate_galleries");
         public static final ResourceKey<Biome> ROOTMIRE = registerKey("rootmire");
         public static final ResourceKey<Biome> HONEYCOMB_HOLLOW = registerKey("honeycomb_hollow");
-        public static final ResourceKey<Biome> SALT_CAVERN = registerKey("salt_cavern");
 
         // Helper method to create keys
         private static ResourceKey<Biome> registerKey(String name) {

@@ -33,7 +33,6 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
 
@@ -647,7 +646,7 @@ public final class Landmarks {
         context.register(cKey(name), new ConfiguredFeature<>(feature, config));
     }
 
-    /** The landmarks and how often each tries to start in a chunk (once every N chunks). */
+    /** The landmarks; each takes its turn in the world's landmark cells (see NTPlacementFilter.landmark). */
     private static final String[] NAMES = {
             "standing_stones", "lone_menhir",
             "balanced_rock_sand", "balanced_rock_red", "balanced_rock_grey",
@@ -657,18 +656,6 @@ public final class Landmarks {
             "cleft_mossy", "cleft_dry",
             "playa_pale", "playa_clay",
             "standing_stones_dark", "lone_menhir_mossy", "balanced_rock_pale", "butte_banded", "rock_fin_slate", "cleft_ice"};
-    // Every landmark is this many times rarer than the table below says.
-    private static final int RARITY_SCALE = 7;
-    private static final int[] RARITY = {
-            70, 45,
-            30, 26, 34,
-            46, 52, 60,
-            36, 30,
-            85, 70,
-            28, 32,
-            40, 38,
-            55, 48, 60, 50, 42, 56};
-
     public static void configured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         BlockStateProvider gray = mix(Blocks.STONE, 5, Blocks.ANDESITE, 2, Blocks.MOSSY_COBBLESTONE, 1, Blocks.GRANITE, 1);
         configure(context, "standing_stones", NTFeatures.STANDING_STONES.get(),
@@ -756,8 +743,7 @@ public final class Landmarks {
     public static void placed(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
         for (int i = 0; i < NAMES.length; i++) {
-            NTPlacedFeatures.register(context, pKey(NAMES[i]), configured.getOrThrow(cKey(NAMES[i])),
-                    NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(RARITY[i] * RARITY_SCALE)));
+            NTPlacedFeatures.register(context, pKey(NAMES[i]), configured.getOrThrow(cKey(NAMES[i])), NTPlacedFeatures.landmarkSpot(i, NAMES.length));
         }
     }
 

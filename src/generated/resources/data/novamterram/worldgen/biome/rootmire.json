@@ -21,7 +21,7 @@
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
-      "sound": "minecraft:music.overworld.dripstone_caves"
+      "sound": "minecraft:music.overworld.swamp"
     },
     "sky_color": 8032090,
     "water_color": 4877114,
@@ -38,7 +38,10 @@
     ],
     [
       "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "minecraft:monster_room_deep",
+      "novamterram:cave_rootmire_mire_hall_placed",
+      "novamterram:cave_rootmire_chasm_placed",
+      "novamterram:cave_rootmire_dome_placed"
     ],
     [],
     [],
@@ -88,7 +91,10 @@
       "novamterram:cave_rootmire_mats_placed",
       "novamterram:cave_rootmire_roots_placed",
       "novamterram:cave_rootmire_azalea_placed",
-      "novamterram:cave_rootmire_vines_placed"
+      "novamterram:cave_rootmire_vines_placed",
+      "novamterram:cave_rootmire_fungus_placed",
+      "novamterram:cave_rootmire_arches_placed",
+      "novamterram:cave_rootmire_coal_placed"
     ]
   ],
   "has_precipitation": false,
@@ -160,6 +166,12 @@
         "maxCount": 1,
         "minCount": 1,
         "weight": 5
+      },
+      {
+        "type": "minecraft:slime",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 20
       }
     ],
     "underground_water_creature": [

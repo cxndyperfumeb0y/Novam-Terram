@@ -64,6 +64,13 @@ public class GiantMushroom extends Feature<GiantMushroomConfiguration> {
         plan.stem.removeAll(plan.cap);
         if (plan.cap.isEmpty()) return false;
 
+        // Never grow into or against another giant mushroom
+        for (BlockPos pos : plan.stem) {
+            if (touchesMushroom(level, pos)) return false;
+        }
+        for (BlockPos pos : plan.cap) {
+            if (touchesMushroom(level, pos)) return false;
+        }
         // The stem must have room. The cap may lose a little to the surroundings, but not much.
         for (BlockPos pos : plan.stem) {
             if (!free(level, pos)) return false;
@@ -89,6 +96,18 @@ public class GiantMushroom extends Feature<GiantMushroomConfiguration> {
             level.setBlock(pos, state, 3);
         }
         return true;
+    }
+
+    /** True when this block or one beside it (same height) is already part of a mushroom. */
+    private static boolean touchesMushroom(WorldGenLevel level, BlockPos pos) {
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int k = 0; k < 5; k++) {
+            at.set(pos.getX() + (k == 1 ? 1 : k == 2 ? -1 : 0), pos.getY(), pos.getZ() + (k == 3 ? 1 : k == 4 ? -1 : 0));
+            if (!level.ensureCanWrite(at)) continue;
+            net.minecraft.world.level.block.Block block = level.getBlockState(at).getBlock();
+            if (block instanceof net.minecraft.world.level.block.HugeMushroomBlock) return true;
+        }
+        return false;
     }
 
     private static int between(RandomSource random, int min, int max) {

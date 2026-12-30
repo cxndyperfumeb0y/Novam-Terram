@@ -38,7 +38,10 @@
     ],
     [
       "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "minecraft:monster_room_deep",
+      "novamterram:cave_flooded_grotto_lake_hall_placed",
+      "novamterram:cave_flooded_grotto_chasm_placed",
+      "novamterram:cave_flooded_grotto_dome_placed"
     ],
     [],
     [],
@@ -88,7 +91,11 @@
       "novamterram:cave_flooded_grotto_columns_placed",
       "novamterram:cave_flooded_grotto_flowstone_placed",
       "novamterram:cave_flooded_grotto_dripstone_placed",
-      "novamterram:cave_flooded_grotto_lichen_placed"
+      "novamterram:cave_flooded_grotto_lichen_placed",
+      "novamterram:cave_flooded_grotto_waterfalls_placed",
+      "novamterram:cave_flooded_grotto_arches_placed",
+      "novamterram:cave_flooded_grotto_bridges_placed",
+      "novamterram:cave_flooded_grotto_copper_placed"
     ]
   ],
   "has_precipitation": false,

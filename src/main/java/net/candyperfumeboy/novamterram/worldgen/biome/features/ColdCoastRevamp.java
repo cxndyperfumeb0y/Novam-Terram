@@ -256,14 +256,14 @@ public final class ColdCoastRevamp {
 
     private static void morePlaced(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> c) {
         NTPlacedFeatures.gate("terrain");
-        ground(context, c, ICE_TWINS_C, ICE_TWINS, RarityFilter.onAverageOnceEvery(7));
-        ground(context, c, ICE_SERAC_C, ICE_SERAC, RarityFilter.onAverageOnceEvery(10));
-        ground(context, c, ICE_CAIRN_C, ICE_CAIRN, RarityFilter.onAverageOnceEvery(6));
-        ground(context, c, ICE_BLUE_SPIRE_C, ICE_BLUE_SPIRE, RarityFilter.onAverageOnceEvery(14));
-        ground(context, c, ICE_TIERS_C, ICE_TIERS, RarityFilter.onAverageOnceEvery(11));
-        ground(context, c, ICE_CREVASSE_C, ICE_CREVASSE, RarityFilter.onAverageOnceEvery(8));
-        ground(context, c, SHORE_ROCK_C, ICE_MORAINE, RarityFilter.onAverageOnceEvery(6));
-        ground(context, c, SHORE_COBBLE_C, ICE_MORAINE_COBBLE, RarityFilter.onAverageOnceEvery(9));
+        spot(context, c, ICE_TWINS_C, ICE_TWINS, 0, 8);
+        spot(context, c, ICE_SERAC_C, ICE_SERAC, 1, 8);
+        spot(context, c, ICE_CAIRN_C, ICE_CAIRN, 2, 8);
+        spot(context, c, ICE_BLUE_SPIRE_C, ICE_BLUE_SPIRE, 3, 8);
+        spot(context, c, ICE_TIERS_C, ICE_TIERS, 4, 8);
+        spot(context, c, ICE_CREVASSE_C, ICE_CREVASSE, 5, 8);
+        spot(context, c, SHORE_ROCK_C, ICE_MORAINE, 6, 8);
+        spot(context, c, SHORE_COBBLE_C, ICE_MORAINE_COBBLE, 7, 8);
         ground(context, c, SHORE_SKERRY_C, SHORE_SKERRY, RarityFilter.onAverageOnceEvery(4));
         ground(context, c, SHORE_PLINTH_C, SHORE_PLINTH, RarityFilter.onAverageOnceEvery(16));
         ground(context, c, SHORE_NEEDLE_C, SHORE_NEEDLE, RarityFilter.onAverageOnceEvery(13));
@@ -300,9 +300,9 @@ public final class ColdCoastRevamp {
         ground(context, c, SHORE_PEBBLES_C, SHORE_PEBBLES, net.minecraft.world.level.levelgen.placement.CountPlacement.of(2));
         ground(context, c, SHORE_POOL_C, SHORE_POOL, RarityFilter.onAverageOnceEvery(9));
         ground(context, c, NTConfiguredFeatures.SHORE_MOSS_KEY, SHORE_MOSS, RarityFilter.onAverageOnceEvery(4));
-        ground(context, c, ICE_NEEDLE_C, ICE_NEEDLE, RarityFilter.onAverageOnceEvery(4));
-        ground(context, c, ICE_PILLAR_C, ICE_PILLAR, RarityFilter.onAverageOnceEvery(9));
-        ground(context, c, ICE_SHARDS_C, ICE_SHARDS, RarityFilter.onAverageOnceEvery(3));
+        ground(context, c, ICE_NEEDLE_C, ICE_NEEDLE, RarityFilter.onAverageOnceEvery(7));
+        ground(context, c, ICE_PILLAR_C, ICE_PILLAR, RarityFilter.onAverageOnceEvery(16));
+        ground(context, c, ICE_SHARDS_C, ICE_SHARDS, RarityFilter.onAverageOnceEvery(5));
         ground(context, c, ICE_ARCH_C, ICE_ARCH, RarityFilter.onAverageOnceEvery(45));
         ground(context, c, NTConfiguredFeatures.BOREAL_TARN, ICE_TARN, RarityFilter.onAverageOnceEvery(10));
         ground(context, c, ICE_POWDER_C, ICE_POWDER, RarityFilter.onAverageOnceEvery(7));
@@ -316,6 +316,12 @@ public final class ColdCoastRevamp {
                 NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(3)));
         morePlaced(context, c);
         NTPlacedFeatures.gate(null);
+    }
+
+    /** One of a biome's landmarks: spaced out so they never crowd or overlap (see NTPlacementFilter.landmark). */
+    private static void spot(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> c,
+                             ResourceKey<ConfiguredFeature<?, ?>> feature, ResourceKey<PlacedFeature> key, int index, int count) {
+        NTPlacedFeatures.register(context, key, c.getOrThrow(feature), NTPlacedFeatures.landmarkSpot(index, count));
     }
 
     private static void ground(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> c,

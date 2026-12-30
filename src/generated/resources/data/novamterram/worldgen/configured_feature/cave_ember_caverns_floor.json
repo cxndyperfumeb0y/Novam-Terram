@@ -27,6 +27,12 @@
             "Name": "minecraft:magma_block"
           },
           "weight": 1
+        },
+        {
+          "data": {
+            "Name": "novamterram:emberstone"
+          },
+          "weight": 2
         }
       ]
     },

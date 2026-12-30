@@ -1,0 +1,71 @@
+{
+  "type": "novamterram:cave_chamber",
+  "config": {
+    "ceiling": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:honeycomb_block"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:moss_block"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "floor": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:grass_block",
+            "Properties": {
+              "snowy": "false"
+            }
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "minecraft:moss_block"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "lobes": 3,
+    "max_height": 8,
+    "max_radius": 10,
+    "min_height": 5,
+    "min_radius": 7,
+    "wall": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:honeycomb_block"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:moss_block"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:rooted_dirt"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "wall_chance": 0.45
+  }
+}

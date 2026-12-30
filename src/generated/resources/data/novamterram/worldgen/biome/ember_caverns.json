@@ -8,6 +8,11 @@
   },
   "downfall": 0.4,
   "effects": {
+    "additions_sound": {
+      "sound": "minecraft:ambient.basalt_deltas.additions",
+      "tick_chance": 0.0111
+    },
+    "ambient_sound": "minecraft:ambient.basalt_deltas.loop",
     "fog_color": 3805704,
     "foliage_color": 8014362,
     "grass_color": 9067050,
@@ -21,7 +26,7 @@
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
-      "sound": "minecraft:music.overworld.dripstone_caves"
+      "sound": "minecraft:ambient.basalt_deltas.additions"
     },
     "sky_color": 10570276,
     "water_color": 13851163,
@@ -38,7 +43,10 @@
     ],
     [
       "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "minecraft:monster_room_deep",
+      "novamterram:cave_ember_caverns_furnace_placed",
+      "novamterram:cave_ember_caverns_chasm_placed",
+      "novamterram:cave_ember_caverns_dome_placed"
     ],
     [],
     [],
@@ -89,7 +97,12 @@
       "novamterram:cave_ember_caverns_hangers_placed",
       "novamterram:cave_ember_caverns_clusters_placed",
       "novamterram:cave_ember_caverns_balanced_placed",
-      "novamterram:cave_ember_caverns_glow_placed"
+      "novamterram:cave_ember_caverns_glow_placed",
+      "novamterram:cave_ember_caverns_arches_placed",
+      "novamterram:cave_ember_caverns_bridges_placed",
+      "novamterram:cave_ember_caverns_lavafalls_placed",
+      "novamterram:cave_ember_caverns_coal_placed",
+      "novamterram:cave_ember_caverns_gold_placed"
     ]
   ],
   "has_precipitation": false,

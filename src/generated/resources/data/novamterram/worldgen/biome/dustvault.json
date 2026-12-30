@@ -38,7 +38,10 @@
     ],
     [
       "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "minecraft:monster_room_deep",
+      "novamterram:cave_dustvault_dune_hall_placed",
+      "novamterram:cave_dustvault_chasm_placed",
+      "novamterram:cave_dustvault_dome_placed"
     ],
     [],
     [],
@@ -81,13 +84,18 @@
     [
       "minecraft:glow_lichen",
       "novamterram:cave_dustvault_floor_placed",
+      "novamterram:cave_dustvault_red_floor_placed",
       "novamterram:cave_dustvault_hoodoos_placed",
       "novamterram:cave_dustvault_red_hoodoos_placed",
       "novamterram:cave_dustvault_pillars_placed",
       "novamterram:cave_dustvault_spires_placed",
       "novamterram:cave_dustvault_hangers_placed",
       "novamterram:cave_dustvault_cliffs_placed",
-      "novamterram:cave_dustvault_bands_placed"
+      "novamterram:cave_dustvault_bands_placed",
+      "novamterram:cave_dustvault_arches_placed",
+      "novamterram:cave_dustvault_bridges_placed",
+      "novamterram:cave_dustvault_gold_placed",
+      "novamterram:cave_dustvault_copper_placed"
     ]
   ],
   "has_precipitation": false,

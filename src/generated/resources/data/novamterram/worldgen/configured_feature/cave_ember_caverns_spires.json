@@ -17,7 +17,7 @@
           "data": {
             "Name": "novamterram:emberstone"
           },
-          "weight": 1
+          "weight": 2
         },
         {
           "data": {
@@ -28,9 +28,9 @@
       ]
     },
     "hanging": false,
-    "max_length": 13,
+    "max_length": 15,
     "max_radius": 4,
-    "min_length": 6,
+    "min_length": 7,
     "min_radius": 2,
     "shape": "spike"
   }

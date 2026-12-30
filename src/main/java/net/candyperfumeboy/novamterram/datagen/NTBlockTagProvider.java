@@ -45,8 +45,8 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                 .add(NTBlocks.FIREPLACE.get(), net.minecraft.world.level.block.Blocks.CAMPFIRE, net.minecraft.world.level.block.Blocks.SOUL_CAMPFIRE,
                         net.minecraft.world.level.block.Blocks.FURNACE, net.minecraft.world.level.block.Blocks.BLAST_FURNACE,
                         net.minecraft.world.level.block.Blocks.SMOKER, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK);
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(NTBlocks.ROCK_SALT.get(), NTBlocks.EMBERSTONE.get(), NTBlocks.FOSSIL_STONE.get());
-        tag(BlockTags.NEEDS_STONE_TOOL).add(NTBlocks.ROCK_SALT.get(), NTBlocks.EMBERSTONE.get(), NTBlocks.FOSSIL_STONE.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(NTBlocks.EMBERSTONE.get());
+        tag(BlockTags.NEEDS_STONE_TOOL).add(NTBlocks.EMBERSTONE.get());
         // --- PICKAXE MINEABLE ---
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(NTBlocks.CUT_OLIVINE_SANDSTONE.get(), NTBlocks.OLIVINE_SANDSTONE.get(),

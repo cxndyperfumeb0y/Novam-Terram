@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:spring_feature",
+  "config": {
+    "hole_count": 1,
+    "requires_block_below": true,
+    "rock_count": 4,
+    "state": {
+      "Name": "minecraft:water",
+      "Properties": {
+        "falling": "false"
+      }
+    },
+    "valid_blocks": [
+      "minecraft:stone",
+      "minecraft:deepslate",
+      "minecraft:tuff",
+      "minecraft:calcite",
+      "minecraft:dripstone_block",
+      "minecraft:packed_ice",
+      "minecraft:blue_ice",
+      "minecraft:snow_block",
+      "minecraft:basalt",
+      "minecraft:blackstone",
+      "minecraft:sandstone",
+      "minecraft:red_sandstone",
+      "minecraft:mud",
+      "minecraft:rooted_dirt",
+      "minecraft:honeycomb_block",
+      "minecraft:moss_block",
+      "minecraft:clay",
+      "minecraft:amethyst_block",
+      "minecraft:bone_block",
+      "novamterram:emberstone",
+      "novamterram:slate",
+      "novamterram:gneiss"
+    ]
+  }
+}

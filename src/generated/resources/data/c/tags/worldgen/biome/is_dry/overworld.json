@@ -37,10 +37,6 @@
       "required": false
     },
     {
-      "id": "novamterram:salt_cavern",
-      "required": false
-    },
-    {
       "id": "novamterram:joshua_tree_mesa",
       "required": false
     },

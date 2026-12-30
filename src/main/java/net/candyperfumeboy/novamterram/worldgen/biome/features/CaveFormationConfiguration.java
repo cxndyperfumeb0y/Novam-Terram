@@ -33,7 +33,11 @@ public record CaveFormationConfiguration(Shape shape, BlockStateProvider blocks,
         /** A thin wall with a ragged, wavy lower edge, hanging from the ceiling (or rising from the floor as a ridge). */
         CURTAIN("curtain"),
         /** A slim stem under a wide, flat, balanced cap. */
-        HOODOO("hoodoo");
+        HOODOO("hoodoo"),
+        /** A tall natural arch: two feet on the floor and a curved span between them (length = how far apart, radius = half the width). */
+        ARCH("arch"),
+        /** A low rock bridge across the cave: like an arch, but flat. */
+        BRIDGE("bridge");
 
         public static final Codec<Shape> CODEC = StringRepresentable.fromEnum(Shape::values);
         private final String name;

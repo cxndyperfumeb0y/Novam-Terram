@@ -1,0 +1,107 @@
+{
+  "type": "novamterram:cave_chamber",
+  "config": {
+    "ceiling": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "novamterram:slate"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "novamterram:gneiss"
+          },
+          "weight": 3
+        }
+      ]
+    },
+    "floor": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "novamterram:slate"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "novamterram:gneiss"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "lobes": 2,
+    "max_height": 13,
+    "max_radius": 4,
+    "min_height": 11,
+    "min_radius": 3,
+    "wall": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "novamterram:slate"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "novamterram:gneiss"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:deepslate_iron_ore"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:deepslate_copper_ore"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:deepslate_coal_ore"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:deepslate_gold_ore"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:deepslate_lapis_ore"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:deepslate_redstone_ore",
+            "Properties": {
+              "lit": "false"
+            }
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "wall_chance": 0.2
+  }
+}

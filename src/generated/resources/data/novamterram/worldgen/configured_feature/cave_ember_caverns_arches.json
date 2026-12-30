@@ -1,0 +1,37 @@
+{
+  "type": "novamterram:cave_formation",
+  "config": {
+    "blocks": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:basalt",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "novamterram:emberstone"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:blackstone"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "hanging": false,
+    "max_length": 14,
+    "max_radius": 2,
+    "min_length": 8,
+    "min_radius": 1,
+    "shape": "arch"
+  }
+}

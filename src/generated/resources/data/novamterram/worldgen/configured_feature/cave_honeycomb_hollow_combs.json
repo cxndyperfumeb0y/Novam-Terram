@@ -19,7 +19,7 @@
       ]
     },
     "hanging": false,
-    "max_length": 7,
+    "max_length": 8,
     "max_radius": 2,
     "min_length": 3,
     "min_radius": 2,

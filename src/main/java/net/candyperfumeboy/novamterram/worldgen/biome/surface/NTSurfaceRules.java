@@ -1022,8 +1022,8 @@ public class NTSurfaceRules {
                         when(floor, sequence(when(noise(Noises.PATCH, 0.5, 1.0), block(Blocks.CUT_SANDSTONE)), when(noise(Noises.GRAVEL, 0.4, 1.0), RED_SAND), SAND)),
                         when(ceiling, sequence(when(noise(Noises.PATCH, 0.4, 1.0), ORANGE_TERRACOTTA), SANDSTONE)))),
                 forBiome(NTBiomes.OSSUARY, sequence(
-                        when(floor, sequence(when(noise(Noises.PATCH, 0.6, 1.0), block(Blocks.BONE_BLOCK)), when(noise(Noises.PATCH, 0.3, 0.6), block(NTBlocks.FOSSIL_STONE.get())), when(noise(Noises.GRAVEL, 0.3, 1.0), GRAVEL), COARSE_DIRT)),
-                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.3, 1.0), block(NTBlocks.FOSSIL_STONE.get())), when(noise(Noises.GRAVEL, 0.4, 1.0), COARSE_DIRT))))),
+                        when(floor, sequence(when(noise(Noises.PATCH, 0.6, 1.0), block(Blocks.BONE_BLOCK)), when(noise(Noises.GRAVEL, 0.3, 1.0), GRAVEL), COARSE_DIRT)),
+                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.3, 1.0), block(Blocks.CALCITE)), when(noise(Noises.GRAVEL, 0.4, 1.0), COARSE_DIRT))))),
                 forBiome(NTBiomes.FLOODED_GROTTO, sequence(
                         when(floor, sequence(when(noise(Noises.SWAMP, 0.2, 1.0), CLAY), when(noise(Noises.PATCH, 0.3, 1.0), GRAVEL), MOSS_BLOCK)),
                         when(ceiling, when(noise(Noises.PATCH, 0.3, 1.0), MOSS_BLOCK)))),
@@ -1038,9 +1038,6 @@ public class NTSurfaceRules {
                         when(ceiling, sequence(when(noise(Noises.PATCH, 0.2, 1.0), ROOTED_DIRT), MUD)))),
                 forBiome(NTBiomes.HONEYCOMB_HOLLOW, sequence(
                         when(floor, sequence(when(noise(Noises.PATCH, 0.5, 1.0), block(Blocks.HONEYCOMB_BLOCK)), when(noise(Noises.GRAVEL, 0.3, 1.0), MOSS_BLOCK), GRASS)),
-                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.1, 1.0), block(Blocks.HONEYCOMB_BLOCK)), MOSS_BLOCK)))),
-                forBiome(NTBiomes.SALT_CAVERN, sequence(
-                        when(floor, sequence(when(noise(Noises.PATCH, 0.45, 1.0), block(NTBlocks.ROCK_SALT.get())), when(noise(Noises.GRAVEL, 0.35, 1.0), WHITE_SAND), when(noise(Noises.GRAVEL, 0.0, 0.35), block(Blocks.CALCITE)), block(Blocks.DIORITE))),
-                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.2, 1.0), block(NTBlocks.ROCK_SALT.get())), block(Blocks.CALCITE))))));
+                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.1, 1.0), block(Blocks.HONEYCOMB_BLOCK)), MOSS_BLOCK)))));
     }
 }

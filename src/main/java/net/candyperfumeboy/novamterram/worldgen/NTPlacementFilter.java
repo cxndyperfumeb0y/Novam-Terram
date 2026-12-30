@@ -29,6 +29,11 @@ public class NTPlacementFilter extends PlacementFilter {
     private static final String VANILLA = "vanilla";
     private static final String THAW_FROZEN = "thaw_frozen";
     private static final String THAW_OPEN = "thaw_open";
+    private static final String LANDMARK = "landmark";
+    private static final String SITE = "site";
+    private static final String ENTRANCE = "entrance";
+    /** A landmark cell is this many chunks wide; each cell holds at most one landmark, in one of its inner chunks. */
+    private static final int CELL = 6;
 
     public static final MapCodec<NTPlacementFilter> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.STRING.optionalFieldOf("mode", CONFIG).forGetter(f -> f.mode),
@@ -58,6 +63,19 @@ public class NTPlacementFilter extends PlacementFilter {
     /** Only in the Thaw Meadows\' thawed, open stretches. */
     public static NTPlacementFilter thawOpen() { return new NTPlacementFilter(THAW_OPEN, "", 0); }
 
+    /**
+     * Spaces landmarks out: the world is cut into cells of {@link #CELL} chunks, each cell picks (by a hash of the seed and its
+     * position) one chunk away from its edges and one landmark kind out of {@code count}; only that kind, in that chunk, may place.
+     * So no two landmarks of any kind land in the same cell, and never closer than two chunks.
+     */
+    public static NTPlacementFilter landmark(int index, int count) { return new NTPlacementFilter(LANDMARK, Integer.toString(count), index); }
+
+    /** Like {@link #landmark}, but on its own, wider grid (8-chunk cells, a different hash) so cave mouths never share a cell with a landmark. */
+    public static NTPlacementFilter entrance() { return new NTPlacementFilter(ENTRANCE, "1", 0); }
+
+    /** Only on dry, fairly level ground, with the same biome all around (not by the sea, a river or another biome's edge). Put it after the heightmap. */
+    public static NTPlacementFilter site() { return new NTPlacementFilter(SITE, "", 0); }
+
     /** Only where the ground is below y. */
     public static NTPlacementFilter below(int y) { return new NTPlacementFilter(BELOW, "", y); }
 
@@ -69,11 +87,51 @@ public class NTPlacementFilter extends PlacementFilter {
         return switch (this.mode) {
             case THAW_FROZEN -> net.candyperfumeboy.novamterram.worldgen.biome.features.ThawMeadows.wave(pos.getX(), pos.getZ()) <= net.candyperfumeboy.novamterram.worldgen.biome.features.ThawMeadows.FROZEN_BELOW;
             case THAW_OPEN -> net.candyperfumeboy.novamterram.worldgen.biome.features.ThawMeadows.wave(pos.getX(), pos.getZ()) > net.candyperfumeboy.novamterram.worldgen.biome.features.ThawMeadows.OPEN_ABOVE;
+            case LANDMARK -> landmarkChunk(context, pos, CELL, 0L);
+            case ENTRANCE -> landmarkChunk(context, pos, 8, 0x5DEECE66DL);
+            case SITE -> goodSite(context, pos);
             case BELOW -> pos.getY() < this.y;
             case AT_OR_ABOVE -> pos.getY() >= this.y;
             case VANILLA -> context.getLevel().getBiome(pos).unwrapKey().map(Config::additionsEnabledIn).orElse(true);
             default -> Config.featureEnabled(this.group);
         };
+    }
+
+    private boolean landmarkChunk(PlacementContext context, BlockPos pos, int cell, long salt) {
+        int cx = pos.getX() >> 4;
+        int cz = pos.getZ() >> 4;
+        int cellX = Math.floorDiv(cx, cell);
+        int cellZ = Math.floorDiv(cz, cell);
+        long h = context.getLevel().getSeed() ^ salt ^ (cellX * 341873128712L) ^ (cellZ * 132897987541L);
+        h ^= h >>> 33;
+        h *= 0xff51afd7ed558ccdL;
+        h ^= h >>> 33;
+        h *= 0xc4ceb9fe1a85ec53L;
+        h ^= h >>> 33;
+        if (cx != cellX * cell + 1 + (int) ((h >>> 8) & 3) || cz != cellZ * cell + 1 + (int) ((h >>> 16) & 3)) return false;
+        if (((h >>> 24) & 255) >= (cell == CELL ? 150 : 200)) return false;   // some cells stay empty
+        int count = Math.max(1, Integer.parseInt(this.group));
+        return Math.floorMod(h >>> 32, (long) count) == this.y;
+    }
+
+    private static boolean goodSite(PlacementContext context, BlockPos pos) {
+        net.minecraft.world.level.WorldGenLevel level = context.getLevel();
+        int sea = level.getSeaLevel();
+        if (pos.getY() <= sea + 1) return false;
+        net.minecraft.world.level.biome.Biome here = level.getBiome(pos).value();
+        for (int ring = 0; ring < 2; ring++) {
+            int r = ring == 0 ? 7 : 14;
+            for (int k = 0; k < 8; k++) {
+                double angle = k * Math.PI / 4.0;
+                int x = pos.getX() + (int) Math.round(Math.cos(angle) * r);
+                int z = pos.getZ() + (int) Math.round(Math.sin(angle) * r);
+                int floor = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+                int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x, z);
+                if (top != floor || floor <= sea || Math.abs(floor - pos.getY()) > 10) return false;
+                if (level.getBiome(new BlockPos(x, floor, z)).value() != here) return false;
+            }
+        }
+        return true;
     }
 
     @Override

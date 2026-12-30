@@ -6,8 +6,10 @@
       "group": "landforms"
     },
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 14
+      "type": "novamterram:placement_filter",
+      "group": "8",
+      "mode": "landmark",
+      "y": 3
     },
     {
       "type": "minecraft:in_square"
@@ -22,6 +24,10 @@
     {
       "type": "novamterram:placement_filter",
       "mode": "vanilla"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "site"
     }
   ]
 }

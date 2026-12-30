@@ -6,18 +6,24 @@
       "entries": [
         {
           "data": {
-            "Name": "novamterram:fossil_stone"
-          },
-          "weight": 4
-        },
-        {
-          "data": {
             "Name": "minecraft:bone_block",
             "Properties": {
               "axis": "y"
             }
           },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:calcite"
+          },
           "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 1
         }
       ]
     },

@@ -8,6 +8,10 @@
   },
   "downfall": 0.4,
   "effects": {
+    "additions_sound": {
+      "sound": "minecraft:ambient.warped_forest.additions",
+      "tick_chance": 0.0111
+    },
     "fog_color": 3023184,
     "foliage_color": 7232416,
     "grass_color": 8220600,
@@ -21,7 +25,7 @@
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
-      "sound": "minecraft:music.overworld.dripstone_caves"
+      "sound": "minecraft:music.overworld.lush_caves"
     },
     "sky_color": 9074904,
     "water_color": 7035862,
@@ -38,7 +42,10 @@
     ],
     [
       "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "minecraft:monster_room_deep",
+      "novamterram:cave_crystal_hollows_cathedral_placed",
+      "novamterram:cave_crystal_hollows_chasm_placed",
+      "novamterram:cave_crystal_hollows_dome_placed"
     ],
     [],
     [],
@@ -83,13 +90,19 @@
       "novamterram:cave_crystal_hollows_geode_placed",
       "novamterram:cave_crystal_hollows_floor_placed",
       "novamterram:cave_crystal_hollows_ceiling_placed",
+      "novamterram:cave_crystal_hollows_spears_placed",
       "novamterram:cave_crystal_hollows_spires_placed",
       "novamterram:cave_crystal_hollows_leaners_placed",
       "novamterram:cave_crystal_hollows_obelisks_placed",
+      "novamterram:cave_crystal_hollows_chandeliers_placed",
       "novamterram:cave_crystal_hollows_hangers_placed",
       "novamterram:cave_crystal_hollows_curtains_placed",
       "novamterram:cave_crystal_hollows_clusters_placed",
-      "novamterram:cave_crystal_hollows_lichen_placed"
+      "novamterram:cave_crystal_hollows_lichen_placed",
+      "novamterram:cave_crystal_hollows_arches_placed",
+      "novamterram:cave_crystal_hollows_bridges_placed",
+      "novamterram:cave_crystal_hollows_copper_placed",
+      "novamterram:cave_crystal_hollows_lapis_placed"
     ]
   ],
   "has_precipitation": false,

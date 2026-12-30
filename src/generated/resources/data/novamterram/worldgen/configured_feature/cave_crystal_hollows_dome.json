@@ -1,0 +1,80 @@
+{
+  "type": "novamterram:cave_chamber",
+  "config": {
+    "ceiling": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:calcite"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:amethyst_block"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "floor": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:calcite"
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "minecraft:smooth_basalt"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "lobes": 1,
+    "max_height": 10,
+    "max_radius": 11,
+    "min_height": 8,
+    "min_radius": 9,
+    "wall": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:amethyst_block"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:calcite"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:budding_amethyst"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:smooth_basalt"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "wall_chance": 0.5
+  }
+}

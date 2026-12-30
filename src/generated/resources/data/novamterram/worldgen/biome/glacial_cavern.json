@@ -8,6 +8,11 @@
   },
   "downfall": 0.4,
   "effects": {
+    "additions_sound": {
+      "sound": "minecraft:ambient.soul_sand_valley.additions",
+      "tick_chance": 0.0052
+    },
+    "ambient_sound": "minecraft:ambient.soul_sand_valley.loop",
     "fog_color": 11064560,
     "foliage_color": 6332795,
     "grass_color": 8434839,
@@ -21,7 +26,7 @@
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
-      "sound": "minecraft:music.overworld.dripstone_caves"
+      "sound": "minecraft:music.overworld.frozen_peaks"
     },
     "sky_color": 12116223,
     "water_color": 4037887,
@@ -38,7 +43,10 @@
     ],
     [
       "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "minecraft:monster_room_deep",
+      "novamterram:cave_glacial_cavern_ice_hall_placed",
+      "novamterram:cave_glacial_cavern_chasm_placed",
+      "novamterram:cave_glacial_cavern_dome_placed"
     ],
     [],
     [],
@@ -88,7 +96,12 @@
       "novamterram:cave_glacial_cavern_pillars_placed",
       "novamterram:cave_glacial_cavern_falls_placed",
       "novamterram:cave_glacial_cavern_powder_placed",
-      "novamterram:cave_glacial_cavern_lichen_placed"
+      "novamterram:cave_glacial_cavern_lichen_placed",
+      "novamterram:cave_glacial_cavern_meltwater_placed",
+      "novamterram:cave_glacial_cavern_arches_placed",
+      "novamterram:cave_glacial_cavern_bridges_placed",
+      "novamterram:cave_glacial_cavern_lapis_placed",
+      "novamterram:cave_glacial_cavern_iron_placed"
     ]
   ],
   "has_precipitation": false,

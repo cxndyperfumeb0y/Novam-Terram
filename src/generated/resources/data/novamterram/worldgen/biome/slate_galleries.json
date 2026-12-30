@@ -21,7 +21,7 @@
       "max_delay": 12000,
       "min_delay": 6000,
       "replace_current_music": true,
-      "sound": "minecraft:music.overworld.dripstone_caves"
+      "sound": "minecraft:music.overworld.deep_dark"
     },
     "sky_color": 7240840,
     "water_color": 4153208,
@@ -38,7 +38,10 @@
     ],
     [
       "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "minecraft:monster_room_deep",
+      "novamterram:cave_slate_galleries_gallery_placed",
+      "novamterram:cave_slate_galleries_chasm_placed",
+      "novamterram:cave_slate_galleries_dome_placed"
     ],
     [],
     [],
@@ -89,7 +92,13 @@
       "novamterram:cave_slate_galleries_stacks_placed",
       "novamterram:cave_slate_galleries_sheets_placed",
       "novamterram:cave_slate_galleries_heaps_placed",
-      "novamterram:cave_slate_galleries_lichen_placed"
+      "novamterram:cave_slate_galleries_raw_placed",
+      "novamterram:cave_slate_galleries_lichen_placed",
+      "novamterram:cave_slate_galleries_arches_placed",
+      "novamterram:cave_slate_galleries_bridges_placed",
+      "novamterram:cave_slate_galleries_coal_placed",
+      "novamterram:cave_slate_galleries_gold_placed",
+      "novamterram:cave_slate_galleries_redstone_placed"
     ]
   ],
   "has_precipitation": false,
@@ -154,6 +163,12 @@
         "maxCount": 1,
         "minCount": 1,
         "weight": 5
+      },
+      {
+        "type": "minecraft:silverfish",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 12
       }
     ],
     "underground_water_creature": [

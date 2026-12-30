@@ -533,6 +533,7 @@ public class NTPlacedFeatures {
         NTTransitional.placed(context);
         gateSource = "landmarks";
         net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance.placed(context);
         gateSource = "terrain";
         net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.placed(context);
@@ -670,6 +671,12 @@ public class NTPlacedFeatures {
     }
 
     /** On the top solid block. */
+    /** A landmark: at most one per cell of the world (see NTPlacementFilter.landmark), only on dry, level ground inside one biome. */
+    public static List<PlacementModifier> landmarkSpot(int index, int count) {
+        return List.of(NTPlacementFilter.landmark(index, count), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID,
+                BiomeFilter.biome(), NTPlacementFilter.site());
+    }
+
     public static List<PlacementModifier> onGround(PlacementModifier howOften) {
         return List.of(howOften, InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome());
     }

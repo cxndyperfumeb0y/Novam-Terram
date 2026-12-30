@@ -6,8 +6,10 @@
       "group": "landmarks"
     },
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 315
+      "type": "novamterram:placement_filter",
+      "group": "22",
+      "mode": "landmark",
+      "y": 1
     },
     {
       "type": "minecraft:in_square"
@@ -22,6 +24,10 @@
     {
       "type": "novamterram:placement_filter",
       "mode": "vanilla"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "site"
     }
   ]
 }

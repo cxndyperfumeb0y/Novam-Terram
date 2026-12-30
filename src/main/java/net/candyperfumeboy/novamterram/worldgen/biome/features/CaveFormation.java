@@ -51,6 +51,12 @@ public class CaveFormation extends Feature<CaveFormationConfiguration> {
             case CLUSTER -> cluster(level, blocks, origin, grow, sign, length, radius, random);
             case CURTAIN -> curtain(level, blocks, origin, grow, sign, length, random);
             case HOODOO -> hoodoo(blocks, origin, sign, length, radius, random);
+            case ARCH -> {
+                if (config.hanging() || !arch(level, blocks, origin, length, (int) radius, Math.max(4, length / 2), random)) return false;
+            }
+            case BRIDGE -> {
+                if (config.hanging() || !arch(level, blocks, origin, length, (int) radius, 2, random)) return false;
+            }
         }
         if (blocks.isEmpty()) return false;
 
@@ -179,6 +185,39 @@ public class CaveFormation extends Feature<CaveFormationConfiguration> {
                 }
             }
         }
+    }
+
+    /**
+     * A span from the floor here to the floor {@code length} blocks away, rising {@code rise} blocks in the middle. Both feet must stand on
+     * solid ground, and the columns at the feet are filled down to it. Returns false if the far side has no floor.
+     */
+    private static boolean arch(WorldGenLevel level, Set<BlockPos> out, BlockPos origin, int length, int halfWidth, int rise, RandomSource random) {
+        Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+        Direction side = dir.getClockWise();
+        BlockPos far = origin.relative(dir, length);
+        int farY = Integer.MIN_VALUE;
+        for (int dy = 3; dy >= -4; dy--) {
+            BlockPos at = far.offset(0, dy, 0);
+            if (free(level, at) && anchored(level, at, Direction.UP)) {
+                farY = at.getY();
+                break;
+            }
+        }
+        if (farY == Integer.MIN_VALUE) return false;
+        for (int i = 0; i <= length; i++) {
+            double t = (double) i / length;
+            int baseY = origin.getY() + (int) Math.round((farY - origin.getY()) * t);
+            int archY = baseY + (int) Math.round(Math.sin(Math.PI * t) * rise);
+            boolean foot = i <= 1 || i >= length - 1;
+            for (int w = -halfWidth; w <= halfWidth; w++) {
+                BlockPos column = origin.relative(dir, i).relative(side, w);
+                int bottom = foot ? baseY : archY;
+                for (int y = bottom; y <= archY + 1; y++) {
+                    out.add(new BlockPos(column.getX(), y, column.getZ()));
+                }
+            }
+        }
+        return true;
     }
 
     /** A slim stem and a wide, flat, balanced cap with a lip. */
