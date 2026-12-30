@@ -465,6 +465,14 @@ final class NTConfiguredTrees {
                 new BlobFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), 0),
                 new TwoLayersFeatureSize(1, 0, 1)).ignoreVines().build());
 
+        // Update 154: the Dark Forest's own dead trees, in dark oak (it used to borrow the Ozark's spruce snag and the Blackwood's red spruce one)
+        register(context, DARK_FOREST_SNAG_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
+                new ForkingTrunkPlacer(5, 2, 2),
+                BlockStateProvider.simple(Blocks.AIR),
+                new BlobFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), 0),
+                new TwoLayersFeatureSize(1, 0, 1)).ignoreVines().build());
+
         // Ozark understory: small flowering dogwood (white) and redbud (pink) under the oaks
 
         // The cherry keeps the cherry-style shape
@@ -682,7 +690,7 @@ final class NTConfiguredTrees {
         return darkOak(15, 3, 2);
     }
 
-    /** Dark oaks with podzol laid round their roots and the odd vine hanging from the canopy. */
+    /** Dark oaks with the odd vine hanging from the canopy (no podzol round the roots since update 154). */
     private static TreeConfiguration darkOak(int base, int randA, int randB) {
         return new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
@@ -691,9 +699,7 @@ final class NTConfiguredTrees {
                 new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
                 new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))
                 .ignoreVines()
-                .decorators(List.of(
-                        new net.minecraft.world.level.levelgen.feature.treedecorators.AlterGroundDecorator(BlockStateProvider.simple(Blocks.PODZOL)),
-                        new net.minecraft.world.level.levelgen.feature.treedecorators.LeaveVineDecorator(0.04F)))
+                .decorators(List.of(new net.minecraft.world.level.levelgen.feature.treedecorators.LeaveVineDecorator(0.04F)))
                 .build();
     }
 }

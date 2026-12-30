@@ -2,8 +2,21 @@ package net.candyperfumeboy.novamterram.worldgen.biome;
 
 import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.NTTransitional;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.SwampOverhaul;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.bottomland.WillowBottomlandFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.carr.AlderCarrFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.cranberrybog.CranberryBogFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.fjord.FjordCoastFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.joshua.JoshuaTreeMesaFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.karst.KarstJungleFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.larchmuskeg.LarchMuskegFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.miombo.MiomboFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.monsoon.MonsoonForestFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.moraine.MoraineHillsFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.piedmont.PiedmontFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.prairie.PrairieScrubFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.sahel.SahelFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.silverbirch.SilverbirchTaigaFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.swamp.SwampFeatures;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.particles.ParticleTypes;
@@ -18,7 +31,6 @@ import net.minecraft.sounds.Musics;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.NewBiomeFeatures;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
@@ -53,7 +65,7 @@ public class NTBiomeFactory {
         context.register(NTBiomes.SAFFRON_GROVE,    createSaffronGrove(features, carvers));
         context.register(NTBiomes.AMBER_SANDS,      createAmberSands(features, carvers));
         context.register(NTBiomes.FUNGAL_REACH,     createFungalReach(features, carvers));
-        net.candyperfumeboy.novamterram.worldgen.biome.features.CaveBiomes.registerBiomes(context, features, carvers);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveBiomes.registerBiomes(context, features, carvers);
         context.register(NTBiomes.CALDERA_GROTTO,   createCalderaGrotto(features, carvers));
         context.register(NTBiomes.BLUEBELL_WOODS,        createBluebellWoods(features, carvers));
 
@@ -280,7 +292,7 @@ public class NTBiomeFactory {
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.commonSpawns(spawns);
 
-        for (ResourceKey<PlacedFeature> key : net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.CAVE_FEATURES) {
+        for (ResourceKey<PlacedFeature> key : net.candyperfumeboy.novamterram.worldgen.biome.features.mushroomfields.MushroomFieldsFeatures.CAVE_FEATURES) {
             gen.addFeature(Decoration.VEGETAL_DECORATION, key);
         }
 
@@ -573,10 +585,10 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.SAHEL_BAOBAB_PLACED,
                 NTPlacedFeatures.SAHEL_UMBRELLA_PLACED,
                 NTPlacedFeatures.SAHEL_SCRUB_PLACED,
-                NTTransitional.SAHEL_SHRUB_PLACED,
+                SahelFeatures.SAHEL_SHRUB_PLACED,
                 NTPlacedFeatures.SAHEL_GRASS_PLACED,
                 NTPlacedFeatures.SAHEL_TALL_PLACED,
-                NTTransitional.SAHEL_FLOWERS_PLACED);
+                SahelFeatures.SAHEL_FLOWERS_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, EntityType.CAMEL, 8, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.ARMADILLO, 8, 2, 3);
@@ -594,13 +606,13 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
-        add(gen, Decoration.LAKES, NTTransitional.PRAIRIE_POTHOLE_PLACED);
+        add(gen, Decoration.LAKES, PrairieScrubFeatures.PRAIRIE_POTHOLE_PLACED);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.PRAIRIE_BUTTE_PLACED, NTPlacedFeatures.PRAIRIE_BOULDER_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTTransitional.PRAIRIE_OAK_PLACED,
+                PrairieScrubFeatures.PRAIRIE_OAK_PLACED,
                 NTPlacedFeatures.PRAIRIE_SHRUB_PLACED,
                 NTPlacedFeatures.PRAIRIE_GRASS_PLACED,
-                NTTransitional.PRAIRIE_TALL_PLACED,
+                PrairieScrubFeatures.PRAIRIE_TALL_PLACED,
                 NTPlacedFeatures.PRAIRIE_FLOWERS_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, EntityType.HORSE, 8, 2, 4);
@@ -618,19 +630,19 @@ public class NTBiomeFactory {
     private static Biome createKarstJungle(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
-        add(gen, Decoration.LAKES, NewBiomeFeatures.K_POOL_PLACED);
-        add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.K_SINKHOLE_PLACED, NewBiomeFeatures.K_BOULDER_PLACED, NewBiomeFeatures.K_MOSSY_PLACED,
-                NewBiomeFeatures.K_ARCH_PLACED, NewBiomeFeatures.K_PINNACLE_PLACED);
-        add(gen, Decoration.UNDERGROUND_DECORATION, NewBiomeFeatures.K_DRIPSTONE_PLACED, NewBiomeFeatures.K_LARGE_DRIPSTONE_PLACED, NewBiomeFeatures.K_LICHEN_PLACED);
+        add(gen, Decoration.LAKES, KarstJungleFeatures.K_POOL_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, KarstJungleFeatures.K_SINKHOLE_PLACED, KarstJungleFeatures.K_BOULDER_PLACED, KarstJungleFeatures.K_MOSSY_PLACED,
+                KarstJungleFeatures.K_ARCH_PLACED, KarstJungleFeatures.K_PINNACLE_PLACED);
+        add(gen, Decoration.UNDERGROUND_DECORATION, KarstJungleFeatures.K_DRIPSTONE_PLACED, KarstJungleFeatures.K_LARGE_DRIPSTONE_PLACED, KarstJungleFeatures.K_LICHEN_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                // (the trees are added by KarstOverhaul: dipterocarp columns, strangler figs, understory and palms)
-                NewBiomeFeatures.K_BUSH_PLACED,
-                NewBiomeFeatures.K_TREE_FERN_PLACED,
-                NewBiomeFeatures.K_FERNS_PLACED,
-                NewBiomeFeatures.K_GRASS_PLACED,
-                NewBiomeFeatures.K_BAMBOO_PLACED,
-                NewBiomeFeatures.K_UNDERGROWTH_PLACED,
-                NewBiomeFeatures.K_VINES_PLACED);
+                // (the trees are added by KarstJungleFeatures: dipterocarp columns, strangler figs, understory and palms)
+                KarstJungleFeatures.K_BUSH_PLACED,
+                KarstJungleFeatures.K_TREE_FERN_PLACED,
+                KarstJungleFeatures.K_FERNS_PLACED,
+                KarstJungleFeatures.K_GRASS_PLACED,
+                KarstJungleFeatures.K_BAMBOO_PLACED,
+                KarstJungleFeatures.K_UNDERGROWTH_PLACED,
+                KarstJungleFeatures.K_VINES_PLACED);
         spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 30, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 4, 1, 2);
         spawn(spawns, MobCategory.CREATURE, EntityType.PANDA, 2, 1, 2);
@@ -644,19 +656,19 @@ public class NTBiomeFactory {
     private static Biome createFjordCoast(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
-        add(gen, Decoration.LAKES, NewBiomeFeatures.F_TARN_PLACED);
-        add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.F_ERRATIC_PLACED, NewBiomeFeatures.F_ROCK_PLACED,
-                NewBiomeFeatures.F_MOSS_PLACED, NewBiomeFeatures.F_SNOW_PLACED, NewBiomeFeatures.F_STACK_PLACED);
-        add(gen, Decoration.FLUID_SPRINGS, NewBiomeFeatures.F_WATERFALL_PLACED);
+        add(gen, Decoration.LAKES, FjordCoastFeatures.F_TARN_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, FjordCoastFeatures.F_ERRATIC_PLACED, FjordCoastFeatures.F_ROCK_PLACED,
+                FjordCoastFeatures.F_MOSS_PLACED, FjordCoastFeatures.F_SNOW_PLACED, FjordCoastFeatures.F_STACK_PLACED);
+        add(gen, Decoration.FLUID_SPRINGS, FjordCoastFeatures.F_WATERFALL_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NewBiomeFeatures.F_SPRUCE_PLACED,
-                NewBiomeFeatures.F_PINE_PLACED,
-                NewBiomeFeatures.F_FROST_PLACED,
-                NewBiomeFeatures.F_BIRCH_PLACED,
-                NewBiomeFeatures.F_GRASS_PLACED,
-                NewBiomeFeatures.F_FERNS_PLACED,
-                NewBiomeFeatures.F_REEDS_PLACED,
-                NewBiomeFeatures.F_KELP_PLACED);
+                FjordCoastFeatures.F_SPRUCE_PLACED,
+                FjordCoastFeatures.F_PINE_PLACED,
+                FjordCoastFeatures.F_FROST_PLACED,
+                FjordCoastFeatures.F_BIRCH_PLACED,
+                FjordCoastFeatures.F_GRASS_PLACED,
+                FjordCoastFeatures.F_FERNS_PLACED,
+                FjordCoastFeatures.F_REEDS_PLACED,
+                FjordCoastFeatures.F_KELP_PLACED);
         spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 6, 2, 3);
         spawn(spawns, MobCategory.WATER_CREATURE, EntityType.SQUID, 4, 1, 3);
@@ -672,17 +684,17 @@ public class NTBiomeFactory {
     private static Biome createJoshuaTreeMesa(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
-        add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.J_BUTTE_PLACED, NewBiomeFeatures.J_ROCK_PLACED, NewBiomeFeatures.J_BOULDER_PLACED,
-                NewBiomeFeatures.J_ARCH_PLACED, NewBiomeFeatures.J_HOODOO_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, JoshuaTreeMesaFeatures.J_BUTTE_PLACED, JoshuaTreeMesaFeatures.J_ROCK_PLACED, JoshuaTreeMesaFeatures.J_BOULDER_PLACED,
+                JoshuaTreeMesaFeatures.J_ARCH_PLACED, JoshuaTreeMesaFeatures.J_HOODOO_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NewBiomeFeatures.J_TREE_PLACED,
-                NewBiomeFeatures.J_TREE_SPARSE_PLACED,
-                NewBiomeFeatures.J_SAGUARO_PLACED,
-                NewBiomeFeatures.J_DEAD_BUSH_PLACED,
-                NewBiomeFeatures.J_CACTUS_PLACED,
-                NewBiomeFeatures.J_GRASS_PLACED,
-                NewBiomeFeatures.J_FLOWERS_PLACED,
-                NewBiomeFeatures.J_YUCCA_PLACED);
+                JoshuaTreeMesaFeatures.J_TREE_PLACED,
+                JoshuaTreeMesaFeatures.J_TREE_SPARSE_PLACED,
+                JoshuaTreeMesaFeatures.J_SAGUARO_PLACED,
+                JoshuaTreeMesaFeatures.J_DEAD_BUSH_PLACED,
+                JoshuaTreeMesaFeatures.J_CACTUS_PLACED,
+                JoshuaTreeMesaFeatures.J_GRASS_PLACED,
+                JoshuaTreeMesaFeatures.J_FLOWERS_PLACED,
+                JoshuaTreeMesaFeatures.J_YUCCA_PLACED);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 8, 2, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.ARMADILLO, 6, 1, 2);
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 3, 1, 3);
@@ -695,15 +707,15 @@ public class NTBiomeFactory {
     private static Biome createCranberryBog(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
-        add(gen, Decoration.LAKES, NewBiomeFeatures.C_BOG_POOL_PLACED, NewBiomeFeatures.C_FEN_POOL_PLACED);
-        add(gen, Decoration.LOCAL_MODIFICATIONS, NewBiomeFeatures.C_LOG_PLACED, NewBiomeFeatures.C_MOSS_PLACED, NewBiomeFeatures.C_HUMMOCK_PLACED);
+        add(gen, Decoration.LAKES, CranberryBogFeatures.C_BOG_POOL_PLACED, CranberryBogFeatures.C_FEN_POOL_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, CranberryBogFeatures.C_LOG_PLACED, CranberryBogFeatures.C_MOSS_PLACED, CranberryBogFeatures.C_HUMMOCK_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NewBiomeFeatures.C_LARCH_PLACED,
-                NewBiomeFeatures.C_SNAG_PLACED,
-                NewBiomeFeatures.C_CRANBERRY_PLACED,
-                NewBiomeFeatures.C_HUCKLEBERRY_PLACED,
-                NewBiomeFeatures.C_PLANTS_PLACED,
-                NewBiomeFeatures.C_REEDS_PLACED);
+                CranberryBogFeatures.C_LARCH_PLACED,
+                CranberryBogFeatures.C_SNAG_PLACED,
+                CranberryBogFeatures.C_CRANBERRY_PLACED,
+                CranberryBogFeatures.C_HUCKLEBERRY_PLACED,
+                CranberryBogFeatures.C_PLANTS_PLACED,
+                CranberryBogFeatures.C_REEDS_PLACED);
         spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 6, 2, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.RABBIT, 6, 2, 3);
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 5, 1, 3);
@@ -721,16 +733,16 @@ public class NTBiomeFactory {
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Granite inselbergs and termite mounds stand out of the woodland; dambos (grassy, damp hollows) open up in it
-        add(gen, Decoration.LAKES, NTTransitional.MIOMBO_DAMBO_POOL_PLACED);
-        add(gen, Decoration.LOCAL_MODIFICATIONS, NTTransitional.MIOMBO_INSELBERG_PLACED,
+        add(gen, Decoration.LAKES, MiomboFeatures.MIOMBO_DAMBO_POOL_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, MiomboFeatures.MIOMBO_INSELBERG_PLACED,
                 NTPlacedFeatures.MIOMBO_LOG_PLACED, NTPlacedFeatures.MIOMBO_MOUND_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.MIOMBO_TREE_PLACED,
-                NTTransitional.MIOMBO_ACACIA_PLACED,
-                NTTransitional.MIOMBO_YOUNG_PLACED,
+                MiomboFeatures.MIOMBO_ACACIA_PLACED,
+                MiomboFeatures.MIOMBO_YOUNG_PLACED,
                 NTPlacedFeatures.MIOMBO_SCRUB_PLACED,
                 NTPlacedFeatures.MIOMBO_GROUND_PLACED,
-                NTTransitional.MIOMBO_DAMBO_PLACED,
+                MiomboFeatures.MIOMBO_DAMBO_PLACED,
                 NTPlacedFeatures.MIOMBO_TALL_PLACED,
                 NTPlacedFeatures.MIOMBO_FLOWERS_PLACED);
 
@@ -750,7 +762,7 @@ public class NTBiomeFactory {
         // No hostile mobs here: the thick canopy keeps the floor dark all day, so they would spawn in daylight
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
 
-        // The trees, ferns, shrubs and blooms are added by RainforestOverhaul (biome modifiers); this keeps the water, reeds and vines
+        // The trees, ferns, shrubs and blooms are added by RainforestFeatures (biome modifiers); this keeps the water, reeds and vines
         // Reeds along the banks and vines hanging over it all
         // (vines last, the same as the Cloud Forest and Riverine Oasis, or Minecraft refuses to load: "feature order cycle")
         add(gen, Decoration.VEGETAL_DECORATION,
@@ -792,16 +804,16 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.FEN_MOSS_PLACED,
                 NTPlacedFeatures.CYPRESS_WATERLILY,
                 NTPlacedFeatures.CYPRESS_LILY_PLACED,
-                SwampOverhaul.BAYOU_DEATHCAPS,
-                SwampOverhaul.BAYOU_INKCAPS,
-                SwampOverhaul.BAYOU_BIG_DEATHCAP,
+                SwampFeatures.BAYOU_DEATHCAPS,
+                SwampFeatures.BAYOU_INKCAPS,
+                SwampFeatures.BAYOU_BIG_DEATHCAP,
                 NTPlacedFeatures.CYPRESS_GRASS_PLACED,
                 NTPlacedFeatures.FEN_REEDS_PLACED,
                 NTPlacedFeatures.FEN_TALL_GRASS_PLACED,
                 NTPlacedFeatures.FEN_FERN_PLACED,
                 NTPlacedFeatures.FEN_FLOWERS_PLACED,
                 NTPlacedFeatures.FEN_CANE_PLACED,
-                SwampOverhaul.BAYOU_MOSS);   // last: the moss hangs from trees that must already stand
+                SwampFeatures.BAYOU_MOSS);   // last: the moss hangs from trees that must already stand
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 3);
         spawn(spawns, MobCategory.CREATURE, NTEntities.OWL.get(), 12, 1, 2);
@@ -833,7 +845,7 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.BLUE_GROVE_GRASS_PLACED,
                 NTPlacedFeatures.BLUE_GROVE_FLOWER_PATCH_PLACED,
                 NTPlacedFeatures.MIRROR_ICE_PLACED,
-                NTPlacedFeatures.FROSTED_REEDS_PLACED);   // (the trees are now the silver aspens, snags and frost spruce of SwampOverhaul's mire modifiers)
+                NTPlacedFeatures.FROSTED_REEDS_PLACED);   // (the trees are now the silver aspens, snags and frost spruce of SwampFeatures's mire modifiers)
 
         spawn(spawns, MobCategory.MONSTER, EntityType.STRAY, 40, 4, 4);
         spawn(spawns, MobCategory.UNDERGROUND_WATER_CREATURE, EntityType.GLOW_SQUID, 10, 4, 6);
@@ -1142,15 +1154,15 @@ public class NTBiomeFactory {
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.SILVERBIRCH_GROVE_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_TREES_PLACED,
-                NTTransitional.SB_BLACK_PLACED,
-                NTTransitional.SB_SNAG_PLACED,
-                NTTransitional.SB_STUMP_PLACED,
-                NTTransitional.SB_ERRATIC_PLACED,
-                NTTransitional.SB_MOSS_PLACED,
-                NTTransitional.SB_BERRY_PLACED,
-                NTTransitional.SB_CHANTERELLE_PLACED,
-                NTTransitional.SB_HUCKLEBERRY_PLACED,
-                NTTransitional.SB_MUSHROOM_PLACED,
+                SilverbirchTaigaFeatures.SB_BLACK_PLACED,
+                SilverbirchTaigaFeatures.SB_SNAG_PLACED,
+                SilverbirchTaigaFeatures.SB_STUMP_PLACED,
+                SilverbirchTaigaFeatures.SB_ERRATIC_PLACED,
+                SilverbirchTaigaFeatures.SB_MOSS_PLACED,
+                SilverbirchTaigaFeatures.SB_BERRY_PLACED,
+                SilverbirchTaigaFeatures.SB_CHANTERELLE_PLACED,
+                SilverbirchTaigaFeatures.SB_HUCKLEBERRY_PLACED,
+                SilverbirchTaigaFeatures.SB_MUSHROOM_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_LOG_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_SHRUB_PLACED,
                 NTPlacedFeatures.SILVERBIRCH_GRASS_PLACED,
@@ -1184,7 +1196,7 @@ public class NTBiomeFactory {
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.MUSKEG_HUMMOCK_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
                 NTPlacedFeatures.LARCH_PLACED,
-                NTTransitional.MUSKEG_BLACK_PLACED,
+                LarchMuskegFeatures.MUSKEG_BLACK_PLACED,
                 NTPlacedFeatures.BOG_SNAG_PLACED,
                 NTPlacedFeatures.MUSKEG_LOG_PLACED,
                 NTPlacedFeatures.MUSKEG_GRASS_PLACED,
@@ -1256,18 +1268,18 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
-        add(gen, Decoration.LAKES, NTTransitional.MONSOON_POOL_PLACED);
+        add(gen, Decoration.LAKES, MonsoonForestFeatures.MONSOON_POOL_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTTransitional.MONSOON_ROSEWOOD_PLACED,
-                NTTransitional.MONSOON_SHRUB_PLACED,
-                NTTransitional.MONSOON_LOG_PLACED,
-                NTTransitional.MONSOON_MUD_PLACED,
-                NTTransitional.MONSOON_LILY_PLACED,
-                NTTransitional.MONSOON_ORCHID_PLACED,
-                NTTransitional.MONSOON_BAMBOO_PLACED,
-                NTTransitional.MONSOON_GROUND_PLACED,
-                NTTransitional.MONSOON_FERN_PLACED,
-                NTTransitional.MONSOON_FLOWERS_PLACED);
+                MonsoonForestFeatures.MONSOON_ROSEWOOD_PLACED,
+                MonsoonForestFeatures.MONSOON_SHRUB_PLACED,
+                MonsoonForestFeatures.MONSOON_LOG_PLACED,
+                MonsoonForestFeatures.MONSOON_MUD_PLACED,
+                MonsoonForestFeatures.MONSOON_LILY_PLACED,
+                MonsoonForestFeatures.MONSOON_ORCHID_PLACED,
+                MonsoonForestFeatures.MONSOON_BAMBOO_PLACED,
+                MonsoonForestFeatures.MONSOON_GROUND_PLACED,
+                MonsoonForestFeatures.MONSOON_FERN_PLACED,
+                MonsoonForestFeatures.MONSOON_FLOWERS_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 6, 1, 3);
@@ -1284,13 +1296,13 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
-        add(gen, Decoration.LOCAL_MODIFICATIONS, NTTransitional.MORAINE_ERRATIC_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, MoraineHillsFeatures.MORAINE_ERRATIC_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTTransitional.MORAINE_SPRUCE_PLACED,
-                NTTransitional.MORAINE_BIRCH_PLACED,
-                NTTransitional.MORAINE_ASPEN_PLACED,
-                NTTransitional.MORAINE_GRASS_PLACED,
-                NTTransitional.MORAINE_BERRY_PLACED);
+                MoraineHillsFeatures.MORAINE_SPRUCE_PLACED,
+                MoraineHillsFeatures.MORAINE_BIRCH_PLACED,
+                MoraineHillsFeatures.MORAINE_ASPEN_PLACED,
+                MoraineHillsFeatures.MORAINE_GRASS_PLACED,
+                MoraineHillsFeatures.MORAINE_BERRY_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 8, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.WOLF, 6, 2, 4);
@@ -1309,16 +1321,16 @@ public class NTBiomeFactory {
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTTransitional.PIEDMONT_POPLAR_PLACED,
-                NTTransitional.PIEDMONT_OAK_PLACED,
-                NTTransitional.PIEDMONT_HICKORY_PLACED,
-                NTTransitional.PIEDMONT_MAPLE_PLACED,
-                NTTransitional.PIEDMONT_BIRCH_PLACED,
-                NTTransitional.PIEDMONT_RHODODENDRON_PLACED,
-                NTTransitional.PIEDMONT_LOG_PLACED,
-                NTTransitional.PIEDMONT_GRASS_PLACED,
-                NTTransitional.PIEDMONT_FERN_PLACED,
-                NTTransitional.PIEDMONT_FLOWERS_PLACED);
+                PiedmontFeatures.PIEDMONT_POPLAR_PLACED,
+                PiedmontFeatures.PIEDMONT_OAK_PLACED,
+                PiedmontFeatures.PIEDMONT_HICKORY_PLACED,
+                PiedmontFeatures.PIEDMONT_MAPLE_PLACED,
+                PiedmontFeatures.PIEDMONT_BIRCH_PLACED,
+                PiedmontFeatures.PIEDMONT_RHODODENDRON_PLACED,
+                PiedmontFeatures.PIEDMONT_LOG_PLACED,
+                PiedmontFeatures.PIEDMONT_GRASS_PLACED,
+                PiedmontFeatures.PIEDMONT_FERN_PLACED,
+                PiedmontFeatures.PIEDMONT_FLOWERS_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 12, 1, 4);
         spawn(spawns, MobCategory.CREATURE, NTEntities.FAUN.get(), 10, 1, 3);
@@ -1338,13 +1350,13 @@ public class NTBiomeFactory {
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTTransitional.BOTTOM_WILLOW_TREE_PLACED,
-                NTTransitional.BOTTOM_OAK_PLACED,
-                NTTransitional.BOTTOM_BIRCH_PLACED,
-                NTTransitional.BOTTOM_WILLOW_PLACED,
-                NTTransitional.BOTTOM_REEDS_PLACED,
-                NTTransitional.BOTTOM_GROUND_PLACED,
-                NTTransitional.BOTTOM_FLOWERS_PLACED);
+                WillowBottomlandFeatures.BOTTOM_WILLOW_TREE_PLACED,
+                WillowBottomlandFeatures.BOTTOM_OAK_PLACED,
+                WillowBottomlandFeatures.BOTTOM_BIRCH_PLACED,
+                WillowBottomlandFeatures.BOTTOM_WILLOW_PLACED,
+                WillowBottomlandFeatures.BOTTOM_REEDS_PLACED,
+                WillowBottomlandFeatures.BOTTOM_GROUND_PLACED,
+                WillowBottomlandFeatures.BOTTOM_FLOWERS_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 10, 1, 4);
         spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 6, 2, 4);
@@ -1361,21 +1373,21 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
-        add(gen, Decoration.LAKES, NTTransitional.CARR_POOL_PLACED);
+        add(gen, Decoration.LAKES, AlderCarrFeatures.CARR_POOL_PLACED);
         add(gen, Decoration.SURFACE_STRUCTURES, NTPlacedFeatures.BURIED_FIND_LAND_PLACED_KEY, NTPlacedFeatures.BURIED_FIND_LAKE_PLACED_KEY);
-        add(gen, Decoration.LOCAL_MODIFICATIONS, NTTransitional.CARR_HUMMOCK_PLACED, NTTransitional.CARR_MOSS_PLACED, NTTransitional.CARR_LOG_PLACED);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, AlderCarrFeatures.CARR_HUMMOCK_PLACED, AlderCarrFeatures.CARR_MOSS_PLACED, AlderCarrFeatures.CARR_LOG_PLACED);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTTransitional.CARR_ALDER_PLACED,
-                NTTransitional.CARR_CLUMP_PLACED,
-                NTTransitional.CARR_SALLOW_PLACED,
-                NTTransitional.CARR_SPRUCE_PLACED,
-                NTTransitional.CARR_BIRCH_PLACED,
-                NTTransitional.CARR_REEDS_PLACED,
-                NTTransitional.CARR_GROUND_PLACED,
-                NTTransitional.CARR_TALL_PLACED,
-                NTTransitional.CARR_FUNGUS_PLACED,
-                NTTransitional.CARR_FLOWERS_PLACED,
-                NTTransitional.CARR_BERRY_PLACED);
+                AlderCarrFeatures.CARR_ALDER_PLACED,
+                AlderCarrFeatures.CARR_CLUMP_PLACED,
+                AlderCarrFeatures.CARR_SALLOW_PLACED,
+                AlderCarrFeatures.CARR_SPRUCE_PLACED,
+                AlderCarrFeatures.CARR_BIRCH_PLACED,
+                AlderCarrFeatures.CARR_REEDS_PLACED,
+                AlderCarrFeatures.CARR_GROUND_PLACED,
+                AlderCarrFeatures.CARR_TALL_PLACED,
+                AlderCarrFeatures.CARR_FUNGUS_PLACED,
+                AlderCarrFeatures.CARR_FLOWERS_PLACED,
+                AlderCarrFeatures.CARR_BERRY_PLACED);
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.FOX, 6, 1, 2);

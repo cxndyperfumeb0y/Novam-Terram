@@ -1,8 +1,8 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.BluebellWoods;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.NTTransitional;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.bluebell.BluebellWoodsFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.miombo.MiomboFeatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
@@ -30,7 +30,7 @@ public final class NTPlacedTrees {
     /** The same rules plus the Bluebell Woods glade/density map. */
     private static List<PlacementModifier> withDensity(List<PlacementModifier> rules) {
         List<PlacementModifier> all = new ArrayList<>(rules);
-        all.add(BluebellWoods.DensityFilter.INSTANCE);
+        all.add(BluebellWoodsFeatures.DensityFilter.INSTANCE);
         return all;
     }
 
@@ -155,7 +155,7 @@ public final class NTPlacedTrees {
         // (a dense stand, but the slow noise thins it out into open clearings: those are the dambos)
         register(context, MIOMBO_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.MIOMBO_TREE_KEY),
                 spacedDryGround(NoiseThresholdCountPlacement.of(-0.15D, 0, 3)));   // thinner again: open glades between the stands
-        register(context, MIOMBO_SCRUB_PLACED, configured.getOrThrow(NTTransitional.MIOMBO_THICKET_KEY),
+        register(context, MIOMBO_SCRUB_PLACED, configured.getOrThrow(MiomboFeatures.MIOMBO_THICKET_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
         // Prairie Scrub: scattered low sage bushes
         register(context, PRAIRIE_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.PRAIRIE_SHRUB_KEY),
@@ -506,7 +506,7 @@ public final class NTPlacedTrees {
 
         register(context, BLUEBELL_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_TREES),
                 List.of(PlacementUtils.countExtra(9, 0.1f, 1), InSquarePlacement.spread(),
-                        BluebellWoods.DensityFilter.INSTANCE, // glades and open stretches: see BluebellWoods.Zones
+                        BluebellWoodsFeatures.DensityFilter.INSTANCE, // glades and open stretches: see BluebellWoodsFeatures.Zones
                         SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
                         PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING),
                         spaced(),

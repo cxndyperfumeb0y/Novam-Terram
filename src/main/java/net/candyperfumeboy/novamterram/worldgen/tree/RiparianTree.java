@@ -23,10 +23,13 @@ import java.util.List;
  *   <li>POPLAR: a tall, dead-straight, branch-free trunk under a high, oval, slightly lumpy crown (the tulip poplar of the Piedmont).</li>
  *   <li>ROSEWOOD: a tall, straight, dark trunk on a flared base that opens high up into a few wide flat crowns,
  *       with lianas hanging from the limbs.</li>
+ *   <li>ROSEWOOD_TALL (update 154): an emergent giant, 20 blocks and more, on deep buttresses, under one huge crown.</li>
+ *   <li>ROSEWOOD_LEANER: a trunk that leans and bends, with a broad crown thrown out to one side.</li>
+ *   <li>ROSEWOOD_YOUNG: a slim young tree under a small rounded crown, no lianas.</li>
  * </ul>
  */
 public class RiparianTree extends Feature<HandTreeConfiguration> {
-    public enum Kind { WILLOW, ALDER, ROSEWOOD, POPLAR, BLUE_ASPEN }
+    public enum Kind { WILLOW, ALDER, ROSEWOOD, POPLAR, BLUE_ASPEN, ROSEWOOD_TALL, ROSEWOOD_LEANER, ROSEWOOD_YOUNG }
 
     private final Kind kind;
 
@@ -45,7 +48,7 @@ public class RiparianTree extends Feature<HandTreeConfiguration> {
         if (!level.getBlockState(origin.below()).is(BlockTags.DIRT)) {
             return false;
         }
-        int height = config.baseHeight() + random.nextInt(kind == Kind.ROSEWOOD ? 5 : 3);
+        int height = config.baseHeight() + random.nextInt(kind == Kind.ROSEWOOD || kind == Kind.ROSEWOOD_TALL ? 5 : 3);
         // one kind of leaf per tree
         TreeBuilder tree = new TreeBuilder(level, random, config.leavesBlock(), config.leavesBlock(), 0F);
         if (kind == Kind.WILLOW) {
@@ -63,6 +66,9 @@ public class RiparianTree extends Feature<HandTreeConfiguration> {
             case ROSEWOOD -> rosewood(tree, config, origin, height, random, limbTips);
             case POPLAR -> poplar(tree, config, origin, height, random);
             case BLUE_ASPEN -> blueAspen(tree, config, origin, height, random);
+            case ROSEWOOD_TALL -> rosewoodTall(tree, config, origin, height, random, limbTips);
+            case ROSEWOOD_LEANER -> rosewoodLeaner(tree, config, origin, height, random, limbTips);
+            case ROSEWOOD_YOUNG -> rosewoodYoung(tree, config, origin, height, random);
         }
         tree.finish();
 
@@ -78,7 +84,7 @@ public class RiparianTree extends Feature<HandTreeConfiguration> {
                     }
                 }
             }
-        } else if (kind == Kind.ROSEWOOD) {
+        } else if (kind == Kind.ROSEWOOD || kind == Kind.ROSEWOOD_TALL || kind == Kind.ROSEWOOD_LEANER) {
             for (BlockPos tip : limbTips) {
                 for (int i = 0; i < 5; i++) {
                     BlockPos anchor = tip.offset(random.nextInt(5) - 2, -1, random.nextInt(5) - 2);
@@ -295,6 +301,104 @@ public class RiparianTree extends Feature<HandTreeConfiguration> {
         tree.blob(top.above(4), crown - 1.6, 1.9, crown - 1.6, 0.92F);
         tree.blob(top, crown - 1.2, 1.3, crown - 1.2, 0.72F);
         tips.add(top);
+    }
+
+    /** Tall rosewood: an emergent giant, deep buttresses, a few high limbs and one huge crown over everything. */
+    private void rosewoodTall(TreeBuilder tree, HandTreeConfiguration config, BlockPos origin, int height, RandomSource random, List<BlockPos> tips) {
+        Block log = config.logBlock();
+        for (int y = 0; y < height; y++) {
+            tree.log(origin.above(y), log, Direction.Axis.Y);
+        }
+        // buttresses: a plank-root on every side, three or four high, and a short one on the diagonals
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            int rise = 2 + random.nextInt(3);
+            for (int y = 0; y < rise; y++) {
+                tree.log(origin.relative(d).above(y), log, Direction.Axis.Y);
+            }
+            if (random.nextBoolean()) {
+                tree.log(origin.relative(d, 2), log, Direction.Axis.Y);
+            }
+        }
+        BlockPos top = origin.above(height);
+        tree.log(top, log, Direction.Axis.Y);
+        double crown = Math.max(5.0, config.radius());
+        // three or four high limbs, each ending in a broad dome
+        int limbs = 3 + random.nextInt(2);
+        double turn = random.nextDouble() * Math.PI * 2;
+        for (int i = 0; i < limbs; i++) {
+            double a = turn + i * (Math.PI * 2 / limbs) + (random.nextDouble() - 0.5) * 0.4;
+            int r = 4 + random.nextInt(3);
+            BlockPos start = top.below(2 + random.nextInt(3));
+            BlockPos mid = start.offset((int) Math.round(Math.cos(a) * r * 0.5), 1, (int) Math.round(Math.sin(a) * r * 0.5));
+            BlockPos end = start.offset((int) Math.round(Math.cos(a) * r), 2 + random.nextInt(2), (int) Math.round(Math.sin(a) * r));
+            tree.line(start, mid, log);
+            tree.line(mid, end, log);
+            coverBough(tree, start, mid);
+            coverBough(tree, mid, end);
+            crownDome(tree, end, crown * (0.62 + random.nextDouble() * 0.12), random);
+            tips.add(end);
+        }
+        capTrunk(tree, top);
+        tree.blob(top.above(2), crown, 2.8, crown, 0.95F);
+        tree.blob(top.above(5), crown - 2.0, 2.0, crown - 2.0, 0.92F);
+        tree.blob(top, crown - 1.4, 1.4, crown - 1.4, 0.74F);
+        tips.add(top);
+    }
+
+    /** Leaning rosewood: a bent trunk, a low branch on the high side and a crown thrown out over one side. */
+    private void rosewoodLeaner(TreeBuilder tree, HandTreeConfiguration config, BlockPos origin, int height, RandomSource random, List<BlockPos> tips) {
+        Block log = config.logBlock();
+        Direction lean = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+        BlockPos column = origin;
+        for (int y = 0; y < height; y++) {
+            if (y > 2 && y % 3 == 0) {
+                column = column.relative(lean);
+            }
+            tree.log(column.above(y), log, Direction.Axis.Y);
+            if (y < 2) {
+                tree.log(column.above(y).relative(lean.getOpposite()), log, Direction.Axis.Y);   // a root on the low side
+            }
+        }
+        BlockPos top = column.above(height);
+        tree.log(top, log, Direction.Axis.Y);
+        double crown = Math.max(3.4, config.radius());
+        // one big limb out over the lean, one short one back
+        BlockPos start = top.below(1);
+        BlockPos out = start.relative(lean, 4 + random.nextInt(2)).above(2);
+        tree.line(start, out, log);
+        coverBough(tree, start, out);
+        crownDome(tree, out, crown * 0.9, random);
+        tips.add(out);
+        BlockPos back = column.above(Math.max(4, height - 4)).relative(lean.getOpposite(), 3).above(1);
+        tree.line(column.above(Math.max(4, height - 4)), back, log);
+        crownDome(tree, back, crown * 0.6, random);
+        tips.add(back);
+        capTrunk(tree, top);
+        tree.blob(top.above(2), crown, 2.4, crown, 0.93F);
+        tree.blob(top.above(4), crown - 1.4, 1.6, crown - 1.4, 0.9F);
+        tips.add(top);
+    }
+
+    /** Young rosewood: a slim straight trunk under one small rounded crown. */
+    private void rosewoodYoung(TreeBuilder tree, HandTreeConfiguration config, BlockPos origin, int height, RandomSource random) {
+        Block log = config.logBlock();
+        for (int y = 0; y < height; y++) {
+            tree.log(origin.above(y), log, Direction.Axis.Y);
+        }
+        BlockPos top = origin.above(height);
+        tree.log(top, log, Direction.Axis.Y);
+        double crown = Math.max(2.4, config.radius());
+        capTrunk(tree, top);
+        tree.blob(top.above(1), crown, 2.0, crown, 0.94F);
+        tree.blob(top.above(3), crown - 1.0, 1.3, crown - 1.0, 0.9F);
+        tree.blob(top.below(1), crown - 0.8, 1.1, crown - 0.8, 0.7F);
+        if (random.nextBoolean()) {   // one low side twig with a tuft
+            Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+            BlockPos start = origin.above(Math.max(3, height - 3));
+            BlockPos end = start.relative(d, 2).above(1);
+            tree.line(start, end, log);
+            tree.blob(end.above(), 1.6, 1.2, 1.6, 0.9F);
+        }
     }
 
     /** One broad, domed crown: a thick rounded top, a fuller underside, a cap and a few clumps round the rim, so it is never a flat plate. */

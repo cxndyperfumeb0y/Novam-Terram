@@ -228,7 +228,7 @@ public class NTBlocks {
     /** Amber: a warm, round-capped mushroom (the amber dome). Safe to eat. */
     public static final DeferredBlock<Block> AMBER_CAP = BLOCKS.register("amber_cap",
             () -> new net.minecraft.world.level.block.MushroomBlock(
-                    net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.AMBER_GIANT,
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.mushroomfields.MushroomFieldsFeatures.AMBER_GIANT,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM).mapColor(MapColor.COLOR_ORANGE)));
     public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> AMBER_CAP_ITEM = NTItems.ITEMS.register("amber_cap",
             () -> new BlockItem(AMBER_CAP.get(), new Item.Properties().food(
@@ -236,7 +236,7 @@ public class NTBlocks {
     /** Violet: a flat, wide parasol on a thin stalk; eating it sharpens the eyes for a moment. */
     public static final DeferredBlock<Block> VIOLET_CAP = BLOCKS.register("violet_cap",
             () -> new net.minecraft.world.level.block.MushroomBlock(
-                    net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.VIOLET_GIANT,
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.mushroomfields.MushroomFieldsFeatures.VIOLET_GIANT,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM).mapColor(MapColor.COLOR_PURPLE)));
     public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> VIOLET_CAP_ITEM = NTItems.ITEMS.register("violet_cap",
             () -> new BlockItem(VIOLET_CAP.get(), new Item.Properties().food(
@@ -245,7 +245,7 @@ public class NTBlocks {
     /** Pearl: pale puffballs and tiered pagoda stacks; light as air, so it slows a fall. */
     public static final DeferredBlock<Block> PEARL_CAP = BLOCKS.register("pearl_cap",
             () -> new net.minecraft.world.level.block.MushroomBlock(
-                    net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.PEARL_GIANT,
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.mushroomfields.MushroomFieldsFeatures.PEARL_GIANT,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM).mapColor(MapColor.TERRACOTTA_WHITE)));
     public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> PEARL_CAP_ITEM = NTItems.ITEMS.register("pearl_cap",
             () -> new BlockItem(PEARL_CAP.get(), new Item.Properties().food(
@@ -254,7 +254,7 @@ public class NTBlocks {
     /** Wisp: a teal mushroom that glows in the dark; eating it makes you glow too. */
     public static final DeferredBlock<Block> WISP_CAP = BLOCKS.register("wisp_cap",
             () -> new net.minecraft.world.level.block.MushroomBlock(
-                    net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.WISP_GIANT,
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.mushroomfields.MushroomFieldsFeatures.WISP_GIANT,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM).mapColor(MapColor.WARPED_NYLIUM).lightLevel(state -> 8)));
     public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> WISP_CAP_ITEM = NTItems.ITEMS.register("wisp_cap",
             () -> new BlockItem(WISP_CAP.get(), new Item.Properties().food(

@@ -88,8 +88,8 @@ public class NTPlacementFilter extends PlacementFilter {
     @Override
     protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
         return switch (this.mode) {
-            case THAW_FROZEN -> net.candyperfumeboy.novamterram.worldgen.biome.features.ThawMeadows.wave(pos.getX(), pos.getZ()) <= net.candyperfumeboy.novamterram.worldgen.biome.features.ThawMeadows.FROZEN_BELOW;
-            case THAW_OPEN -> net.candyperfumeboy.novamterram.worldgen.biome.features.ThawMeadows.wave(pos.getX(), pos.getZ()) > net.candyperfumeboy.novamterram.worldgen.biome.features.ThawMeadows.OPEN_ABOVE;
+            case THAW_FROZEN -> net.candyperfumeboy.novamterram.worldgen.biome.features.thawmeadows.ThawMeadowsFeatures.wave(pos.getX(), pos.getZ()) <= net.candyperfumeboy.novamterram.worldgen.biome.features.thawmeadows.ThawMeadowsFeatures.FROZEN_BELOW;
+            case THAW_OPEN -> net.candyperfumeboy.novamterram.worldgen.biome.features.thawmeadows.ThawMeadowsFeatures.wave(pos.getX(), pos.getZ()) > net.candyperfumeboy.novamterram.worldgen.biome.features.thawmeadows.ThawMeadowsFeatures.OPEN_ABOVE;
             case LANDMARK -> landmarkChunk(context, pos, CELL, 0L);
             case ENTRANCE -> landmarkChunk(context, pos, 8, 0x5DEECE66DL);
             case SITE -> goodSite(context, pos);

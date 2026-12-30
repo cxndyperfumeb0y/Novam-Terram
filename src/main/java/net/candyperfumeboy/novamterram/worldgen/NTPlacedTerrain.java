@@ -1,6 +1,6 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
-import net.candyperfumeboy.novamterram.worldgen.biome.features.NTTransitional;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.miombo.MiomboFeatures;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Vec3i;
@@ -10,11 +10,11 @@ import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.*;
+import net.minecraft.world.level.levelgen.placement.CountPlacement;
 
 import java.util.List;
 
@@ -68,7 +68,7 @@ final class NTPlacedTerrain {
                 onGround(RarityFilter.onAverageOnceEvery(12)));
         register(context, RIVERINE_ROCK_PLACED, configured.getOrThrow(NTConfiguredFeatures.DESERT_ROCK_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(14)));
-        register(context, MIOMBO_LOG_PLACED, configured.getOrThrow(NTTransitional.MIOMBO_LOG_KEY),
+        register(context, MIOMBO_LOG_PLACED, configured.getOrThrow(MiomboFeatures.MIOMBO_LOG_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(9)));
         register(context, MIOMBO_MOUND_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_MOUND_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(9)));

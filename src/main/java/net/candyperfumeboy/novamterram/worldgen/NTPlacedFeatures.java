@@ -1,7 +1,21 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.NTTransitional;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.bottomland.WillowBottomlandFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.carr.AlderCarrFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.cranberrybog.CranberryBogFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.fjord.FjordCoastFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.joshua.JoshuaTreeMesaFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.karst.KarstJungleFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.larchmuskeg.LarchMuskegFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.miombo.MiomboFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.monsoon.MonsoonForestFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.moraine.MoraineHillsFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.piedmont.PiedmontFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.prairie.PrairieScrubFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.sahel.SahelFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.silverbirch.SilverbirchTaigaFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.thawmeadows.ThawMeadowsFeatures;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -530,28 +544,42 @@ public class NTPlacedFeatures {
         gateSource = "terrain";
         NTPlacedTerrain.bootstrap(context);
         NTGeologyWorldgen.placed(context);
-        NTTransitional.placed(context);
+        SahelFeatures.placed(context);
+        MiomboFeatures.placed(context);
+        PrairieScrubFeatures.placed(context);
+        MonsoonForestFeatures.placed(context);
+        MoraineHillsFeatures.placed(context);
+        PiedmontFeatures.placed(context);
+        WillowBottomlandFeatures.placed(context);
+        AlderCarrFeatures.placed(context);
+        SilverbirchTaigaFeatures.placed(context);
+        LarchMuskegFeatures.placed(context);
         gateSource = "landmarks";
-        net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreGrowth.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.MeadowRevamp.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Landmarks.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveEntrance.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.shore.ShoreGrowth.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.meadow.MeadowFeatures.placed(context);
         gateSource = "terrain";
-        net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.RainforestOverhaul.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.KarstOverhaul.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.MistyOverhaul.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.TaigaRevamp.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.GloomRevamp.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.SwampOverhaul.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.ColdCoastRevamp.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.CaveBiomes.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.NewBiomeFeatures.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.BurrowFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.jungle.SparseJungleFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.jungle.JungleFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.rainforest.RainforestFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.karst.KarstJungleFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.taiga.ConiferSaplingFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.taiga.TaigaFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.darkforest.DarkForestFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.swamp.SwampFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.coldcoast.ColdCoastFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.mushroomfields.MushroomFieldsFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveBiomes.placed(context);
+        KarstJungleFeatures.placedScenery(context);
+        FjordCoastFeatures.placed(context);
+        ThawMeadowsFeatures.placed(context);
+        JoshuaTreeMesaFeatures.placed(context);
+        CranberryBogFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.den.BurrowFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.monsoon.MonsoonCanopyFeatures.placed(context);
         gateSource = null;
-        net.candyperfumeboy.novamterram.worldgen.biome.features.SavannaRevamp.variants(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.savanna.SavannaFeatures.variants(context);
     }
 
     /** Every placed feature built through register(), so a biome-specific copy can be made of it. */
@@ -560,7 +588,7 @@ public class NTPlacedFeatures {
     /** Which file is being registered right now; used to pick each feature's config group. */
     private static String gateSource = null;
 
-    /** Sets which config group the next registered features belong to (used by NTTransitional). */
+    /** Sets which config group the next registered features belong to (used by the biome feature classes). */
     public static void gate(String group) {
         gateSource = group;
     }

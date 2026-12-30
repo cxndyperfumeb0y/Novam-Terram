@@ -164,7 +164,7 @@ public class NTOverworldRegion extends Region {
         // ---- Wetlands ----
         ;
         // The swamp climate is split by temperature (update 116): the warm half (from -0.15 up) is the Cypress Bayou, and the cool half
-        // stays the vanilla Swamp, which has its own overhaul (SwampOverhaul / GloomRevamp). The mangrove swamp (warmer still) is untouched.
+        // stays the vanilla Swamp, which has its own overhaul (SwampFeatures / DarkForestFeatures). The mangrove swamp (warmer still) is untouched.
         // bayou_channel_boost.json carves the bayou's channels over the same temperatures.
         slots.give(NTBiomes.CYPRESS_FEN, Config.ENABLE_CYPRESS_FEN::get, Biomes.SWAMP)
                 .temperature(-0.15F, 1.0F);
@@ -195,7 +195,7 @@ public class NTOverworldRegion extends Region {
         }
         // The ten cave biomes (update 143): see CaveBiomes for where each one sits.
         if (Config.ENABLE_CAVE_BIOMES.get() && Config.ENABLE_NEW_BIOMES.get()) {
-            net.candyperfumeboy.novamterram.worldgen.biome.features.CaveBiomes.addPoints(mapper);
+            net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveBiomes.addPoints(mapper);
         }
         if (Config.ENABLE_AEGEAN.get()) mapper.accept(Pair.of(never, NTBiomes.AEGEAN));
         if (Config.ENABLE_MAQUIS.get()) mapper.accept(Pair.of(never, NTBiomes.MAQUIS));

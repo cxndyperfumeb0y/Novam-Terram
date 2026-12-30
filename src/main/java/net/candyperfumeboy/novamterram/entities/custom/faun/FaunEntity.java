@@ -1,6 +1,7 @@
 package net.candyperfumeboy.novamterram.entities.custom.faun;
 
 import net.candyperfumeboy.novamterram.entities.NTEntities;
+import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.candyperfumeboy.novamterram.entities.custom.bears.BrownBearEntity;
 import net.candyperfumeboy.novamterram.entities.custom.bears.SpectacledBearEntity;
 import net.candyperfumeboy.novamterram.entities.custom.foxes.DesertFoxEntity;
@@ -62,7 +63,7 @@ import java.util.UUID;
  * - Freezes when a stranger watches it, and bolts if they get close or keep staring.
  * - Sounds the alarm for monsters, and the whole herd runs when one is hurt.
  * - Feed it apples to earn its trust. A trusted faun brings one gift a day.
- * - Eating a flower gives it a crown, and nearby friends slowly heal.
+ * - Eating a flower heals it; the rare crown-bearer of the Royal Forest also wears a flower crown, and nearby friends slowly heal.
  * - Sleeps lying down at night while one herd member keeps watch.
  * - Does guard fawns, and herds follow a leading buck.
  * - Coats vary by biome, with a very rare white stag.
@@ -85,6 +86,8 @@ public class FaunEntity extends Animal {
 
     private final Set<UUID> trusted = new HashSet<>();
     private int floralTimer;
+    /** Only a rare faun of the Royal Forest can wear a flower crown (update 154); every other faun just eats the flower. */
+    private boolean crownBearer;
     private int shedTimer;    // time until antlers drop
     private int regrowTimer;  // time until they grow back
     private int alarmReadyAt;
@@ -369,7 +372,13 @@ public class FaunEntity extends Animal {
             this.setCoat(FaunCoat.forBiome(level.getBiome(this.blockPosition()), this.blockPosition(), this.random));
             this.setSex(this.random.nextBoolean());
         }
+        // about one faun in twelve in the Royal Forest, and none anywhere else
+        this.crownBearer = level.getBiome(this.blockPosition()).is(NTBiomes.ROYAL_FOREST) && this.random.nextInt(12) == 0;
         return super.finalizeSpawn(level, difficulty, spawnType, data);
+    }
+
+    public boolean isCrownBearer() {
+        return this.crownBearer;
     }
 
     private void setSex(boolean buck) {
@@ -380,6 +389,10 @@ public class FaunEntity extends Animal {
     // --- FLOWERS & GRAZING ---
 
     void eatFlower(BlockState flower) {
+        if (!this.crownBearer) {
+            this.heal(4.0F);   // a plain faun just enjoys the flower
+            return;
+        }
         this.setFloral(true);
         this.floralTimer = 1200;
         this.heal(4.0F);
@@ -570,6 +583,7 @@ public class FaunEntity extends Animal {
         nbt.putInt("ShedCooldown", this.shedTimer);
         nbt.putInt("RegrowTimer", this.regrowTimer);
         nbt.putInt("FloralTimer", this.floralTimer);
+        nbt.putBoolean("CrownBearer", this.crownBearer);
         nbt.putString("Coat", this.getCoat().id());
         nbt.putInt("CrownColor", this.getCrownColor());
         nbt.putString("EatenFlower", BuiltInRegistries.BLOCK.getKey(this.eatenFlower.getBlock()).toString());
@@ -590,7 +604,8 @@ public class FaunEntity extends Animal {
         if (nbt.contains("ShedCooldown")) this.shedTimer = nbt.getInt("ShedCooldown");
         this.regrowTimer = nbt.getInt("RegrowTimer");
         this.floralTimer = nbt.getInt("FloralTimer");
-        this.setFloral(this.floralTimer > 0);
+        this.crownBearer = nbt.getBoolean("CrownBearer");
+        this.setFloral(this.crownBearer && this.floralTimer > 0);
         this.setCoat(FaunCoat.byId(nbt.getString("Coat")));
         if (nbt.contains("CrownColor")) this.entityData.set(CROWN_COLOR, nbt.getInt("CrownColor"));
         if (nbt.contains("EatenFlower")) {

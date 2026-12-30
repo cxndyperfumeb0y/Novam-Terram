@@ -1,7 +1,6 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.*;
 import net.candyperfumeboy.novamterram.worldgen.tree.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -10,6 +9,32 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.ambersands.AmberSandsFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.autumnaltaiga.AutumnalTaigaFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.blackwood.BlackwoodForestFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.bluebell.BluebellWoodsFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.cypressfen.CypressFenFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.den.BearDen;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.den.SilverFoxDen;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.forest.ForestDetails;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.highland.HighlandFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Landmarks;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.larchmuskeg.LarchMuskegFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.ozark.OzarkForestFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.plant.CanopyVines;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.plant.GreatOakRing;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.saffrongrove.SaffronGroveFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.shape.Cairn;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.shape.GeothermalVent;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.shape.GiantBones;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.shape.NaturalArch;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.shape.PeridotSpring;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.shape.SealedPool;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.shape.Spire;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.shape.SpireConfiguration;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.silverbirch.SilverbirchTaigaFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.thawmeadows.ThawMeadowsFeatures;
 
 public class NTFeatures {
     public static final DeferredRegister<Feature<?>> FEATURES =
@@ -22,11 +47,11 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, NaturalArch> NATURAL_ARCH =
             FEATURES.register("natural_arch", () -> new NaturalArch(SpireConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, AmberSands.Oasis> AMBER_OASIS =
-            FEATURES.register("amber_oasis", () -> new AmberSands.Oasis(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, AmberSandsFeatures.Oasis> AMBER_OASIS =
+            FEATURES.register("amber_oasis", () -> new AmberSandsFeatures.Oasis(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, AmberSands.Dunes> AMBER_DUNES =
-            FEATURES.register("amber_dunes", () -> new AmberSands.Dunes(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, AmberSandsFeatures.Dunes> AMBER_DUNES =
+            FEATURES.register("amber_dunes", () -> new AmberSandsFeatures.Dunes(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, GiantBones> GIANT_BONES =
             FEATURES.register("giant_bones", () -> new GiantBones(NoneFeatureConfiguration.CODEC));
@@ -108,14 +133,14 @@ public class NTFeatures {
             FEATURES.register("bayou_cypress", () -> new BayouCypress(HandTreeConfiguration.CODEC, BayouCypress.Kind.LIVE));
     public static final DeferredHolder<Feature<?>, BayouCypress> BAYOU_GHOST_CYPRESS =
             FEATURES.register("bayou_ghost_cypress", () -> new BayouCypress(HandTreeConfiguration.CODEC, BayouCypress.Kind.GHOST));
-    public static final DeferredHolder<Feature<?>, CypressFen.SunkenLog> SUNKEN_LOG =
-            FEATURES.register("sunken_log", () -> new CypressFen.SunkenLog(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, CypressFenFeatures.SunkenLog> SUNKEN_LOG =
+            FEATURES.register("sunken_log", () -> new CypressFenFeatures.SunkenLog(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, LarchTree> LARCH_TREE =
             FEATURES.register("larch_tree", () -> new LarchTree(HandTreeConfiguration.CODEC, LarchTree.Kind.LARCH));
     public static final DeferredHolder<Feature<?>, LarchTree> BOG_SNAG =
             FEATURES.register("bog_snag", () -> new LarchTree(HandTreeConfiguration.CODEC, LarchTree.Kind.SNAG));
-    public static final DeferredHolder<Feature<?>, LarchMuskeg.Hummock> BOG_HUMMOCK =
-            FEATURES.register("bog_hummock", () -> new LarchMuskeg.Hummock(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, LarchMuskegFeatures.Hummock> BOG_HUMMOCK =
+            FEATURES.register("bog_hummock", () -> new LarchMuskegFeatures.Hummock(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, BlackwoodTree> RED_SPRUCE_TREE =
             FEATURES.register("red_spruce_tree", () -> new BlackwoodTree(HandTreeConfiguration.CODEC, BlackwoodTree.Kind.RED_SPRUCE));
     public static final DeferredHolder<Feature<?>, BlackwoodTree> GREAT_RED_SPRUCE =
@@ -148,6 +173,12 @@ public class NTFeatures {
             FEATURES.register("blue_aspen_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.BLUE_ASPEN));
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> ROSEWOOD_TREE =
             FEATURES.register("rosewood_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.ROSEWOOD));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> ROSEWOOD_TALL_TREE =
+            FEATURES.register("rosewood_tall_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.ROSEWOOD_TALL));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> ROSEWOOD_LEANER_TREE =
+            FEATURES.register("rosewood_leaner_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.ROSEWOOD_LEANER));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree> ROSEWOOD_YOUNG_TREE =
+            FEATURES.register("rosewood_young_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree(HandTreeConfiguration.CODEC, net.candyperfumeboy.novamterram.worldgen.tree.RiparianTree.Kind.ROSEWOOD_YOUNG));
     public static final DeferredHolder<Feature<?>, CloudTree> CLOUD_ELFIN =
             FEATURES.register("cloud_elfin", () -> new CloudTree(HandTreeConfiguration.CODEC, CloudTree.Kind.ELFIN));
     public static final DeferredHolder<Feature<?>, CloudTree> CLOUD_TREE_FERN =
@@ -158,19 +189,19 @@ public class NTFeatures {
             FEATURES.register("termite_mound", () -> new TermiteMound(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, BlackwoodTree> RED_SHRUB =
             FEATURES.register("red_shrub", () -> new BlackwoodTree(HandTreeConfiguration.CODEC, BlackwoodTree.Kind.SHRUB));
-    public static final DeferredHolder<Feature<?>, BlackwoodForest.ShoreMoss> SHORE_MOSS =
-            FEATURES.register("shore_moss", () -> new BlackwoodForest.ShoreMoss(NoneFeatureConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, BlackwoodForest.HollowStump> HOLLOW_STUMP =
-            FEATURES.register("hollow_stump", () -> new BlackwoodForest.HollowStump(NoneFeatureConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, BlackwoodForest.ShoreReeds> SHORE_REEDS =
-            FEATURES.register("shore_reeds", () -> new BlackwoodForest.ShoreReeds(NoneFeatureConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, SilverbirchTaiga.FallenLog> COLD_FALLEN_LOG =
-            FEATURES.register("cold_fallen_log", () -> new SilverbirchTaiga.FallenLog(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, BlackwoodForestFeatures.ShoreMoss> SHORE_MOSS =
+            FEATURES.register("shore_moss", () -> new BlackwoodForestFeatures.ShoreMoss(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, BlackwoodForestFeatures.HollowStump> HOLLOW_STUMP =
+            FEATURES.register("hollow_stump", () -> new BlackwoodForestFeatures.HollowStump(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, BlackwoodForestFeatures.ShoreReeds> SHORE_REEDS =
+            FEATURES.register("shore_reeds", () -> new BlackwoodForestFeatures.ShoreReeds(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, SilverbirchTaigaFeatures.FallenLog> COLD_FALLEN_LOG =
+            FEATURES.register("cold_fallen_log", () -> new SilverbirchTaigaFeatures.FallenLog(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
     /** A fallen log with no snow on it (the red spruce logs of the Blackwood). */
-    public static final DeferredHolder<Feature<?>, SilverbirchTaiga.FallenLog> BARE_FALLEN_LOG =
-            FEATURES.register("bare_fallen_log", () -> new SilverbirchTaiga.FallenLog(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC, false));
-    public static final DeferredHolder<Feature<?>, ThawMeadows.Snow> THAW_SNOW =
-            FEATURES.register("thaw_snow", () -> new ThawMeadows.Snow(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, SilverbirchTaigaFeatures.FallenLog> BARE_FALLEN_LOG =
+            FEATURES.register("bare_fallen_log", () -> new SilverbirchTaigaFeatures.FallenLog(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC, false));
+    public static final DeferredHolder<Feature<?>, ThawMeadowsFeatures.Snow> THAW_SNOW =
+            FEATURES.register("thaw_snow", () -> new ThawMeadowsFeatures.Snow(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, MyrtleTree> MYRTLE_TREE =
             FEATURES.register("myrtle_tree", () -> new MyrtleTree(HandTreeConfiguration.CODEC));
@@ -203,17 +234,17 @@ public class NTFeatures {
             FEATURES.register("bear_den_feature",
                     () -> new BearDen(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, BluebellWoods.Floor> BLUEBELL_FLOOR =
-            FEATURES.register("bluebell_floor", () -> new BluebellWoods.Floor(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, BluebellWoodsFeatures.Floor> BLUEBELL_FLOOR =
+            FEATURES.register("bluebell_floor", () -> new BluebellWoodsFeatures.Floor(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, GreatOakRing> GREAT_OAK_RING =
             FEATURES.register("great_oak_ring", () -> new GreatOakRing(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, BluebellWoods.Pond> BLUEBELL_POND =
-            FEATURES.register("bluebell_pond", () -> new BluebellWoods.Pond(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, BluebellWoodsFeatures.Pond> BLUEBELL_POND =
+            FEATURES.register("bluebell_pond", () -> new BluebellWoodsFeatures.Pond(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, SilverbirchTaiga.FallenLog> DRY_FALLEN_LOG =
-            FEATURES.register("dry_fallen_log", () -> new SilverbirchTaiga.FallenLog(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC, false));
+    public static final DeferredHolder<Feature<?>, SilverbirchTaigaFeatures.FallenLog> DRY_FALLEN_LOG =
+            FEATURES.register("dry_fallen_log", () -> new SilverbirchTaigaFeatures.FallenLog(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC, false));
     public static final DeferredHolder<Feature<?>, ForestDetails.HollowLog> FOREST_HOLLOW_LOG =
             FEATURES.register("forest_hollow_log", () -> new ForestDetails.HollowLog(NoneFeatureConfiguration.CODEC));
 
@@ -232,34 +263,34 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, SealedPool> SEALED_POOL =
             FEATURES.register("sealed_pool", () -> new SealedPool(net.minecraft.world.level.levelgen.feature.configurations.DeltaFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, OzarkForest.Sinkhole> OZARK_SINKHOLE =
-            FEATURES.register("ozark_sinkhole", () -> new OzarkForest.Sinkhole(NoneFeatureConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, OzarkForest.Outcrop> OZARK_OUTCROP =
-            FEATURES.register("ozark_outcrop", () -> new OzarkForest.Outcrop(NoneFeatureConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, OzarkForest.Spring> OZARK_SPRING =
-            FEATURES.register("ozark_spring", () -> new OzarkForest.Spring(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForestFeatures.Sinkhole> OZARK_SINKHOLE =
+            FEATURES.register("ozark_sinkhole", () -> new OzarkForestFeatures.Sinkhole(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForestFeatures.Outcrop> OZARK_OUTCROP =
+            FEATURES.register("ozark_outcrop", () -> new OzarkForestFeatures.Outcrop(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForestFeatures.Spring> OZARK_SPRING =
+            FEATURES.register("ozark_spring", () -> new OzarkForestFeatures.Spring(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, OzarkForest.FallenLog> OZARK_FALLEN_LOG =
-            FEATURES.register("ozark_fallen_log", () -> new OzarkForest.FallenLog(NoneFeatureConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, OzarkForest.Stump> OZARK_STUMP =
-            FEATURES.register("ozark_stump", () -> new OzarkForest.Stump(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForestFeatures.FallenLog> OZARK_FALLEN_LOG =
+            FEATURES.register("ozark_fallen_log", () -> new OzarkForestFeatures.FallenLog(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForestFeatures.Stump> OZARK_STUMP =
+            FEATURES.register("ozark_stump", () -> new OzarkForestFeatures.Stump(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, OzarkForest.FallenLog> AUTUMNAL_FALLEN_LOG =
-            FEATURES.register("autumnal_fallen_log", () -> new OzarkForest.FallenLog(NoneFeatureConfiguration.CODEC, true));
-    public static final DeferredHolder<Feature<?>, OzarkForest.Stump> AUTUMNAL_STUMP =
-            FEATURES.register("autumnal_stump", () -> new OzarkForest.Stump(NoneFeatureConfiguration.CODEC, true));
-    public static final DeferredHolder<Feature<?>, AutumnalTaiga.Tarn> AUTUMNAL_TARN =
-            FEATURES.register("autumnal_tarn", () -> new AutumnalTaiga.Tarn(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OzarkForestFeatures.FallenLog> AUTUMNAL_FALLEN_LOG =
+            FEATURES.register("autumnal_fallen_log", () -> new OzarkForestFeatures.FallenLog(NoneFeatureConfiguration.CODEC, true));
+    public static final DeferredHolder<Feature<?>, OzarkForestFeatures.Stump> AUTUMNAL_STUMP =
+            FEATURES.register("autumnal_stump", () -> new OzarkForestFeatures.Stump(NoneFeatureConfiguration.CODEC, true));
+    public static final DeferredHolder<Feature<?>, AutumnalTaigaFeatures.Tarn> AUTUMNAL_TARN =
+            FEATURES.register("autumnal_tarn", () -> new AutumnalTaigaFeatures.Tarn(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, AutumnalTaiga.Tarn> BOREAL_TARN =
-            FEATURES.register("boreal_tarn", () -> new AutumnalTaiga.Tarn(NoneFeatureConfiguration.CODEC, true));
+    public static final DeferredHolder<Feature<?>, AutumnalTaigaFeatures.Tarn> BOREAL_TARN =
+            FEATURES.register("boreal_tarn", () -> new AutumnalTaigaFeatures.Tarn(NoneFeatureConfiguration.CODEC, true));
     public static final DeferredHolder<Feature<?>, HighlandFeatures.Erratic> GLACIAL_ERRATIC =
             FEATURES.register("glacial_erratic", () -> new HighlandFeatures.Erratic(NoneFeatureConfiguration.CODEC, true));
     public static final DeferredHolder<Feature<?>, HighlandFeatures.Erratic> MOSSY_ERRATIC =
             FEATURES.register("mossy_erratic", () -> new HighlandFeatures.Erratic(NoneFeatureConfiguration.CODEC, false));
 
-    public static final DeferredHolder<Feature<?>, SaffronGrove.Oasis> SAFFRON_OASIS =
-            FEATURES.register("saffron_oasis", () -> new SaffronGrove.Oasis(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, SaffronGroveFeatures.Oasis> SAFFRON_OASIS =
+            FEATURES.register("saffron_oasis", () -> new SaffronGroveFeatures.Oasis(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, CanopyVines> CANOPY_VINES =
             FEATURES.register("canopy_vines", () -> new CanopyVines(NoneFeatureConfiguration.CODEC));
@@ -267,8 +298,8 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, ForestDetails.Arch> FOREST_ARCH =
             FEATURES.register("forest_arch", () -> new ForestDetails.Arch(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, BluebellWoods.Ruin> BLUEBELL_RUIN =
-            FEATURES.register("bluebell_ruin", () -> new BluebellWoods.Ruin(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, BluebellWoodsFeatures.Ruin> BLUEBELL_RUIN =
+            FEATURES.register("bluebell_ruin", () -> new BluebellWoodsFeatures.Ruin(NoneFeatureConfiguration.CODEC));
 
     // Limestone country underground and rock shapes (see CaveFeatures)
     public static final DeferredHolder<Feature<?>, CaveFeatures.Formations> CAVE_FORMATIONS =
@@ -312,73 +343,73 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, DipterocarpTree> DIPT_STRANGLER =
             FEATURES.register("dipterocarp_strangler", () -> new DipterocarpTree(HandTreeConfiguration.CODEC, DipterocarpTree.Style.STRANGLER));
 
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.NurseLog> NURSE_LOG =
-            FEATURES.register("nurse_log", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.NurseLog(
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.plant.NurseLog> NURSE_LOG =
+            FEATURES.register("nurse_log", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.plant.NurseLog(
                     net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC));
 
     /** A shallow pond dug into flat ground (see SurfacePool); replaces the deprecated vanilla lake. */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.SurfacePool> SURFACE_POOL =
-            FEATURES.register("surface_pool", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.SurfacePool(
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.shape.SurfacePool> SURFACE_POOL =
+            FEATURES.register("surface_pool", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.shape.SurfacePool(
                     net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration.CODEC));
     /** A frozen patch of ice and single-layer snow for the Mirror Mire (see MireFrost). */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.MireFrost> MIRE_FROST =
-            FEATURES.register("mire_frost", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.MireFrost(
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.shape.MireFrost> MIRE_FROST =
+            FEATURES.register("mire_frost", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.shape.MireFrost(
                     net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
     /** A winding crack in the ice field (see IceCrevasse). */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.IceCrevasse> ICE_CREVASSE =
-            FEATURES.register("ice_crevasse", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.IceCrevasse(
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.shape.IceCrevasse> ICE_CREVASSE =
+            FEATURES.register("ice_crevasse", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.shape.IceCrevasse(
                     net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
     /** A flooded shaft in the rock of a stony shore (see ShoreBlowhole). */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreBlowhole> SHORE_BLOWHOLE =
-            FEATURES.register("shore_blowhole", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreBlowhole(
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.shape.ShoreBlowhole> SHORE_BLOWHOLE =
+            FEATURES.register("shore_blowhole", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.shape.ShoreBlowhole(
                     net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
     /** The mushroom islands' giant mushrooms: dome, parasol, pagoda, crook, cluster and puffball (see GiantMushroom). */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroom> GIANT_MUSHROOM =
-            FEATURES.register("giant_mushroom", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroom(
-                    net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroomConfiguration.CODEC));
-    /** A ruined dry-stone sheepfold and a cairn for the Meadow (see MeadowBuilds). */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.MeadowBuilds.Sheepfold> MEADOW_SHEEPFOLD =
-            FEATURES.register("meadow_sheepfold", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.MeadowBuilds.Sheepfold(NoneFeatureConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.MeadowBuilds.Cairn> MEADOW_CAIRN =
-            FEATURES.register("meadow_cairn", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.MeadowBuilds.Cairn(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.plant.GiantMushroom> GIANT_MUSHROOM =
+            FEATURES.register("giant_mushroom", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.plant.GiantMushroom(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.plant.GiantMushroomConfiguration.CODEC));
+    /** A ruined dry-stone sheepfold and a cairn for the Meadow (see MeadowRuins). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.meadow.MeadowRuins.Sheepfold> MEADOW_SHEEPFOLD =
+            FEATURES.register("meadow_sheepfold", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.meadow.MeadowRuins.Sheepfold(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.meadow.MeadowRuins.Cairn> MEADOW_CAIRN =
+            FEATURES.register("meadow_cairn", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.meadow.MeadowRuins.Cairn(NoneFeatureConfiguration.CODEC));
     /** Cattails standing in shallow water (see ShoreGrowth). */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreGrowth.WaterReeds> WATER_REEDS =
-            FEATURES.register("water_reeds", net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreGrowth.WaterReeds::new);
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.shore.ShoreGrowth.WaterReeds> WATER_REEDS =
+            FEATURES.register("water_reeds", net.candyperfumeboy.novamterram.worldgen.biome.features.shore.ShoreGrowth.WaterReeds::new);
     /** A slanted sinkhole from the surface down into a cave below (see CaveEntrance). */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance> CAVE_ENTRANCE =
-            FEATURES.register("cave_entrance", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance(
-                    net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance.Config.CODEC));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveEntrance> CAVE_ENTRANCE =
+            FEATURES.register("cave_entrance", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveEntrance(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveEntrance.Config.CODEC));
     /** A grand cavern for the cave biomes: rounded chambers cut out of solid rock and dressed in the biome's rocks (see CaveChamber). */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.CaveChamber> CAVE_CHAMBER =
-            FEATURES.register("cave_chamber", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.CaveChamber(
-                    net.candyperfumeboy.novamterram.worldgen.biome.features.CaveChamberConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveChamber> CAVE_CHAMBER =
+            FEATURES.register("cave_chamber", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveChamber(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveChamberConfiguration.CODEC));
     /** Rock formations for the cave biomes: spikes, leaning spires, columns, curtains, hoodoos and clusters (see CaveFormation). */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.CaveFormation> CAVE_FORMATION =
-            FEATURES.register("cave_formation", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.CaveFormation(
-                    net.candyperfumeboy.novamterram.worldgen.biome.features.CaveFormationConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveFormation> CAVE_FORMATION =
+            FEATURES.register("cave_formation", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveFormation(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveFormationConfiguration.CODEC));
     /** A ring of small mushrooms on mushroom ground (see FairyRing). */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.FairyRing> FAIRY_RING =
-            FEATURES.register("fairy_ring", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.FairyRing(
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.plant.FairyRing> FAIRY_RING =
+            FEATURES.register("fairy_ring", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.plant.FairyRing(
                     net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
     /** A mud shoal for the mangrove swamp (see MangroveShoal). */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.MangroveShoal> MANGROVE_SHOAL =
-            FEATURES.register("mangrove_shoal", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.MangroveShoal(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.plant.MangroveShoal> MANGROVE_SHOAL =
+            FEATURES.register("mangrove_shoal", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.plant.MangroveShoal(NoneFeatureConfiguration.CODEC));
 
     /** Spanish moss let down from the trees that already stand around (see SpanishMossFeature). */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.SpanishMossFeature> SPANISH_MOSS =
-            FEATURES.register("spanish_moss", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.SpanishMossFeature(
-                    net.candyperfumeboy.novamterram.worldgen.biome.features.SpanishMossFeature.Config.CODEC));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.plant.SpanishMossFeature> SPANISH_MOSS =
+            FEATURES.register("spanish_moss", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.plant.SpanishMossFeature(
+                    net.candyperfumeboy.novamterram.worldgen.biome.features.plant.SpanishMossFeature.Config.CODEC));
 
     /** A village's own banner on a post (see VillageBanner); the village template pools place it. */
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.structure.VillageBanner> VILLAGE_BANNER =
             FEATURES.register("village_banner", () -> new net.candyperfumeboy.novamterram.worldgen.structure.VillageBanner(
                     net.candyperfumeboy.novamterram.worldgen.structure.VillageBanner.Config.CODEC));
 
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.BuriedFind> BURIED_FIND_LAND =
-            FEATURES.register("buried_find_land", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.BuriedFind(
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.shape.BuriedFind> BURIED_FIND_LAND =
+            FEATURES.register("buried_find_land", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.shape.BuriedFind(
                     net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC, false));
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.BuriedFind> BURIED_FIND_LAKE =
-            FEATURES.register("buried_find_lake", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.BuriedFind(
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.shape.BuriedFind> BURIED_FIND_LAKE =
+            FEATURES.register("buried_find_lake", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.shape.BuriedFind(
                     net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC, true));
 
     // Landmarks (update 45, see Landmarks): all read SpireConfiguration
@@ -401,8 +432,8 @@ public class NTFeatures {
     public static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_TYPES =
             DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, NovamTerram.MOD_ID);
 
-    public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<BluebellWoods.DensityFilter>> BLUEBELL_DENSITY =
-            PLACEMENT_TYPES.register("bluebell_density", () -> () -> BluebellWoods.DensityFilter.CODEC);
+    public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<BluebellWoodsFeatures.DensityFilter>> BLUEBELL_DENSITY =
+            PLACEMENT_TYPES.register("bluebell_density", () -> () -> BluebellWoodsFeatures.DensityFilter.CODEC);
 
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<NTPlacementFilter>> PLACEMENT_FILTER =
             PLACEMENT_TYPES.register("placement_filter", () -> () -> NTPlacementFilter.CODEC);

@@ -1,8 +1,8 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
+import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomeTags;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
-import net.candyperfumeboy.novamterram.NovamTerram;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -138,24 +138,25 @@ public class NTBiomeModifiers {
         registerGeologyModifiers(context, biomes, placedFeatures);
         NTGeologyWorldgen.modifiers(context);
         registerRiverAndMeadowModifiers(context, biomes, placedFeatures);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleJacaranda.modifiers(context, biomes, placedFeatures);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.SavannaRevamp.modifiers(context, biomes, placedFeatures);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.DesertRevamp.modifiers(context, biomes, placedFeatures);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.TaigaRevamp.modifiers(context, biomes, placedFeatures);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.GloomRevamp.modifiers(context, biomes, placedFeatures);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.SwampOverhaul.modifiers(context, biomes, placedFeatures);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.ColdCoastRevamp.modifiers(context, biomes, placedFeatures);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.MushroomFieldsRevamp.modifiers(context, biomes, placedFeatures);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.CaveBiomes.modifiers(context, biomes, placedFeatures);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.BurrowFeatures.modifiers(context, biomes, placedFeatures);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.modifiers(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance.modifiers(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreGrowth.modifiers(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.MeadowRevamp.modifiers(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.modifiers(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.modifiers(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.RainforestOverhaul.modifiers(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.KarstOverhaul.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.jungle.SparseJungleJacarandaFeatures.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.savanna.SavannaFeatures.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.desert.DesertFeatures.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.taiga.TaigaFeatures.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.darkforest.DarkForestFeatures.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.swamp.SwampFeatures.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.coldcoast.ColdCoastFeatures.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.mushroomfields.MushroomFieldsFeatures.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveBiomes.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.den.BurrowFeatures.modifiers(context, biomes, placedFeatures);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Landmarks.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveEntrance.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.shore.ShoreGrowth.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.meadow.MeadowFeatures.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.jungle.SparseJungleFeatures.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.jungle.JungleFeatures.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.monsoon.MonsoonCanopyFeatures.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.rainforest.RainforestFeatures.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.karst.KarstJungleFeatures.modifiers(context);
 
     }
 

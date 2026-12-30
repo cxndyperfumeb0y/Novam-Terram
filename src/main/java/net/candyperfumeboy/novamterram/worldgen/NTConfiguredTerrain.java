@@ -2,7 +2,7 @@ package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.block.NTRockSet;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.SpireConfiguration;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.shape.SpireConfiguration;
 import net.minecraft.core.*;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
@@ -164,7 +164,7 @@ final class NTConfiguredTerrain {
                                         BlockPredicate.ONLY_IN_AIR_PREDICATE,
                                         BlockPredicate.wouldSurvive(Blocks.SUGAR_CANE.defaultBlockState(), BlockPos.ZERO))))));
 
-        // Cypress Fen / Mirror Mire: a rotting log resting on the bed, half under the water (see CypressFen.SunkenLog)
+        // Cypress Fen / Mirror Mire: a rotting log resting on the bed, half under the water (see CypressFenFeatures.SunkenLog)
         register(context, SUNKEN_LOG_CONFIGURED, NTFeatures.SUNKEN_LOG.get(), NoneFeatureConfiguration.INSTANCE);
 
         // Blue Grove: a fallen blue spruce log, and glacial boulders (erratics) left on the slopes
