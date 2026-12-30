@@ -535,6 +535,7 @@ public class NTPlacedFeatures {
         net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreGrowth.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.MeadowRevamp.placed(context);
         gateSource = "terrain";
         net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.placed(context);

@@ -1,0 +1,78 @@
+{
+  "feature": {
+    "type": "minecraft:random_patch",
+    "config": {
+      "feature": {
+        "feature": {
+          "type": "minecraft:simple_block",
+          "config": {
+            "to_place": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                {
+                  "data": {
+                    "Name": "novamterram:alpine_gentian"
+                  },
+                  "weight": 5
+                },
+                {
+                  "data": {
+                    "Name": "novamterram:thistle"
+                  },
+                  "weight": 3
+                },
+                {
+                  "data": {
+                    "Name": "novamterram:wild_columbine"
+                  },
+                  "weight": 2
+                }
+              ]
+            }
+          }
+        },
+        "placement": [
+          {
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {
+              "type": "minecraft:matching_blocks",
+              "blocks": "minecraft:air"
+            }
+          }
+        ]
+      },
+      "tries": 28,
+      "xz_spread": 5,
+      "y_spread": 2
+    }
+  },
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "plants"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "at_or_above",
+      "y": 112
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    }
+  ]
+}

@@ -86,6 +86,11 @@ public final class ShoreGrowth {
         }
     }
 
+    /** The in-water cattail feature, for biomes that want it beside their own placement. */
+    public static ResourceKey<ConfiguredFeature<?, ?>> waterReedsKey() {
+        return reedConfigured();
+    }
+
     private static ResourceKey<ConfiguredFeature<?, ?>> reedConfigured() {
         return NTConfiguredFeatures.registerKey("water_reeds");
     }

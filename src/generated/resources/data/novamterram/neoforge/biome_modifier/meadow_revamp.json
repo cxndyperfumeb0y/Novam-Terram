@@ -1,0 +1,28 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:meadow",
+  "features": [
+    "novamterram:meadow_coneflower_drift",
+    "novamterram:meadow_lavender_drift",
+    "novamterram:meadow_alpine_drift",
+    "novamterram:meadow_daisy_drift",
+    "novamterram:meadow_clover_drift",
+    "novamterram:meadow_bluestem",
+    "novamterram:meadow_berries",
+    "novamterram:meadow_hedgerow",
+    "novamterram:meadow_bee_oaks",
+    "novamterram:meadow_bee_birches",
+    "novamterram:meadow_tarn",
+    "novamterram:meadow_tarn_reeds",
+    "novamterram:meadow_tarn_water_reeds",
+    "novamterram:meadow_boulders",
+    "novamterram:meadow_high_boulders",
+    "novamterram:meadow_scree",
+    "novamterram:meadow_fallen_log",
+    "novamterram:meadow_springs",
+    "novamterram:meadow_sheepfold",
+    "novamterram:meadow_cairns",
+    "novamterram:meadow_cairns_high"
+  ],
+  "step": "vegetal_decoration"
+}

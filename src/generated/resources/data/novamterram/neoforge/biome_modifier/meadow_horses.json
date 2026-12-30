@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:meadow",
+  "spawners": {
+    "type": "minecraft:horse",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 4
+  }
+}

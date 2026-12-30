@@ -336,6 +336,11 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroom> GIANT_MUSHROOM =
             FEATURES.register("giant_mushroom", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroom(
                     net.candyperfumeboy.novamterram.worldgen.biome.features.GiantMushroomConfiguration.CODEC));
+    /** A ruined dry-stone sheepfold and a cairn for the Meadow (see MeadowBuilds). */
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.MeadowBuilds.Sheepfold> MEADOW_SHEEPFOLD =
+            FEATURES.register("meadow_sheepfold", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.MeadowBuilds.Sheepfold(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.MeadowBuilds.Cairn> MEADOW_CAIRN =
+            FEATURES.register("meadow_cairn", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.MeadowBuilds.Cairn(NoneFeatureConfiguration.CODEC));
     /** Cattails standing in shallow water (see ShoreGrowth). */
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreGrowth.WaterReeds> WATER_REEDS =
             FEATURES.register("water_reeds", net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreGrowth.WaterReeds::new);

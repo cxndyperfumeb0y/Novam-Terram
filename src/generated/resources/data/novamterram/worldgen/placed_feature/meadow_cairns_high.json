@@ -1,0 +1,35 @@
+{
+  "feature": {
+    "type": "novamterram:meadow_cairn",
+    "config": {}
+  },
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "landmarks"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 8
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "at_or_above",
+      "y": 112
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    }
+  ]
+}

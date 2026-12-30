@@ -12,7 +12,14 @@
     "novamterram:gloom_revamp_dark_stump",
     "novamterram:gloom_revamp_dark_hollow_log",
     "novamterram:gloom_revamp_dark_boulder",
-    "novamterram:gloom_revamp_dark_moss"
+    "novamterram:gloom_revamp_dark_podzol",
+    "novamterram:gloom_revamp_dark_coarse_dirt",
+    "novamterram:gloom_revamp_dark_moss",
+    "novamterram:gloom_revamp_dark_hanging_moss",
+    "novamterram:gloom_revamp_dark_berries",
+    "novamterram:gloom_revamp_dark_undergrowth",
+    "novamterram:gloom_revamp_dark_cobwebs",
+    "novamterram:gloom_revamp_dark_toadstool_ring"
   ],
   "step": "vegetal_decoration"
 }

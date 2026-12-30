@@ -4,7 +4,12 @@ import net.candyperfumeboy.novamterram.worldgen.NTBiomeModifiers;
 import net.candyperfumeboy.novamterram.worldgen.NTConfiguredFeatures;
 import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
 import net.candyperfumeboy.novamterram.worldgen.NTPlacedTrees;
+import net.candyperfumeboy.novamterram.worldgen.NTFeatures;
 import net.minecraft.core.Holder;
+import net.minecraft.data.worldgen.features.FeatureUtils;
+import net.minecraft.data.worldgen.placement.PlacementUtils;
+import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -12,7 +17,14 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.features.VegetationFeatures;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.DiskConfiguration;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedBlockStateProvider;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
@@ -57,6 +69,14 @@ public final class GloomRevamp {
     private static final ResourceKey<PlacedFeature> DARK_BOULDER = key("dark_boulder");
     private static final ResourceKey<PlacedFeature> DARK_FERNS = key("dark_ferns");
     private static final ResourceKey<PlacedFeature> DARK_MOSS = key("dark_moss");
+    private static final ResourceKey<PlacedFeature> DARK_PODZOL = key("dark_podzol");
+    private static final ResourceKey<PlacedFeature> DARK_COARSE = key("dark_coarse_dirt");
+    private static final ResourceKey<PlacedFeature> DARK_HANGING_MOSS = key("dark_hanging_moss");
+    private static final ResourceKey<PlacedFeature> DARK_BERRIES = key("dark_berries");
+    private static final ResourceKey<PlacedFeature> DARK_GROWTH = key("dark_undergrowth");
+    private static final ResourceKey<PlacedFeature> DARK_WEBS = key("dark_cobwebs");
+    private static final ResourceKey<PlacedFeature> DARK_RING = key("dark_toadstool_ring");
+    private static final ResourceKey<BiomeModifier> DARK_WOLVES = NTBiomeModifiers.registerKey("dark_forest_wolves");
 
     private static final ResourceKey<BiomeModifier> ADD_SWAMP = NTBiomeModifiers.registerKey("gloom_revamp_swamp");
     private static final ResourceKey<BiomeModifier> ADD_DARK = NTBiomeModifiers.registerKey("gloom_revamp_dark_forest");
@@ -72,15 +92,29 @@ public final class GloomRevamp {
         NTPlacedFeatures.gate("trees");
         // no willows or wisteria here any more; the alders, the mushrooms and the moss are SwampOverhaul's
         NTPlacedFeatures.register(context, SWAMP_SNAG, c.getOrThrow(NTConfiguredFeatures.BOG_SNAG_KEY), trees(RarityFilter.onAverageOnceEvery(4)));
-        // vanilla's own count (16 a chunk), but with the taller mix of trees
+        // vanilla's 16 trees a chunk, now on the same slow noise as the other forests: deep, close-set stands and the odd open glade
         NTPlacedFeatures.register(context, DARK_WOODS, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_VEGETATION_KEY), List.of(
-                CountPlacement.of(16), net.minecraft.world.level.levelgen.placement.InSquarePlacement.spread(),
+                net.minecraft.world.level.levelgen.placement.NoiseBasedCountPlacement.of(20, 160.0D, 0.6D), net.minecraft.world.level.levelgen.placement.InSquarePlacement.spread(),
                 net.minecraft.data.worldgen.placement.PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
                 net.minecraft.world.level.levelgen.placement.BiomeFilter.biome()));
         NTPlacedFeatures.register(context, DARK_TALL, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_TALL_OAK_KEY), trees(CountPlacement.of(3)));
         NTPlacedFeatures.register(context, DARK_SNAG, c.getOrThrow(NTConfiguredFeatures.DEAD_SNAG_TREE_KEY), trees(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.register(context, DARK_BLACK_SNAG, c.getOrThrow(NTConfiguredFeatures.BLACKWOOD_SNAG_KEY), trees(RarityFilter.onAverageOnceEvery(5)));
         NTPlacedFeatures.gate("plants");
+        // grey-green moss hanging from the canopy, the odd sweet berry thicket and shaded ferns and grass between the trunks
+        NTPlacedFeatures.register(context, DARK_HANGING_MOSS, inline(NTFeatures.SPANISH_MOSS.get(), new SpanishMossFeature.Config(8, 5, 1, 3, 0.07F)),
+                List.of(CountPlacement.of(2), net.minecraft.world.level.levelgen.placement.InSquarePlacement.spread(),
+                        net.minecraft.data.worldgen.placement.PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+                        net.minecraft.world.level.levelgen.placement.BiomeFilter.biome()));
+        surface(context, c.getOrThrow(VegetationFeatures.PATCH_BERRY_BUSH), DARK_BERRIES, RarityFilter.onAverageOnceEvery(6));
+        surface(context, c.getOrThrow(VegetationFeatures.PATCH_TAIGA_GRASS), DARK_GROWTH, RarityFilter.onAverageOnceEvery(2));
+        // spiders' webs between the trunks near the ground
+        surface(context, inline(Feature.RANDOM_PATCH, FeatureUtils.simpleRandomPatchConfiguration(3,
+                PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.COBWEB))))),
+                DARK_WEBS, RarityFilter.onAverageOnceEvery(5));
+        // a ring of toadstools on the podzol, the forest's own witch circle
+        NTPlacedFeatures.register(context, DARK_RING, c.getOrThrow(NTConfiguredFeatures.FOREST_MUSHROOM_RING),
+                NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(14)));
         surface(context, c.getOrThrow(NTConfiguredFeatures.SHORE_REEDS_KEY), SWAMP_REEDS, RarityFilter.onAverageOnceEvery(2));
         surface(context, c.getOrThrow(NTConfiguredFeatures.FEN_MUSHROOM_PATCH), SWAMP_FUNGUS, RarityFilter.onAverageOnceEvery(3));
         surface(context, c.getOrThrow(NTConfiguredFeatures.CYPRESS_LILY_PATCH), SWAMP_LILIES, RarityFilter.onAverageOnceEvery(5));
@@ -94,6 +128,9 @@ public final class GloomRevamp {
         ground(context, c.getOrThrow(NTConfiguredFeatures.HOLLOW_STUMP_KEY), DARK_STUMP, RarityFilter.onAverageOnceEvery(4));
         ground(context, c.getOrThrow(NTConfiguredFeatures.FOREST_HOLLOW_LOG), DARK_LOG, RarityFilter.onAverageOnceEvery(3));
         ground(context, c.getOrThrow(NTConfiguredFeatures.MOSSY_COBBLESTONE_BOULDER), DARK_BOULDER, RarityFilter.onAverageOnceEvery(8));
+        // bare earth under the deepest canopy: podzol and coarse dirt, as under a real conifer or beech wood
+        ground(context, disk(Blocks.PODZOL, 2, 4), DARK_PODZOL, RarityFilter.onAverageOnceEvery(2));
+        ground(context, disk(Blocks.COARSE_DIRT, 1, 3), DARK_COARSE, RarityFilter.onAverageOnceEvery(4));
         ground(context, c.getOrThrow(NTConfiguredFeatures.FEN_MOSS), DARK_MOSS, RarityFilter.onAverageOnceEvery(4));
         NTPlacedFeatures.gate(null);
     }
@@ -101,6 +138,19 @@ public final class GloomRevamp {
     private static void surface(BootstrapContext<PlacedFeature> context, Holder<ConfiguredFeature<?, ?>> f,
                                 ResourceKey<PlacedFeature> key, PlacementModifier often) {
         NTPlacedFeatures.register(context, key, f, NTPlacedFeatures.onSurface(often));
+    }
+
+    /** A small disc of the given block laid over dirt or grass. */
+    private static Holder<ConfiguredFeature<?, ?>> disk(net.minecraft.world.level.block.Block block, int minRadius, int maxRadius) {
+        return inline(Feature.DISK, new DiskConfiguration(
+                RuleBasedBlockStateProvider.simple(block),
+                BlockPredicate.matchesBlocks(List.of(Blocks.DIRT, Blocks.GRASS_BLOCK)),
+                UniformInt.of(minRadius, maxRadius), 1));
+    }
+
+    private static <C extends FeatureConfiguration> Holder<ConfiguredFeature<?, ?>> inline(Feature<C> feature, C config) {
+        ConfiguredFeature<?, ?> configured = new ConfiguredFeature<>(feature, config);
+        return Holder.direct(configured);
     }
 
     private static void ground(BootstrapContext<PlacedFeature> context, Holder<ConfiguredFeature<?, ?>> f,
@@ -117,7 +167,11 @@ public final class GloomRevamp {
                 HolderSet.direct(features.getOrThrow(net.minecraft.data.worldgen.placement.VegetationPlacements.DARK_FOREST_VEGETATION)),
                 GenerationStep.Decoration.VEGETAL_DECORATION, "dark_forest"));
         add(context, biomes, features, ADD_DARK, Biomes.DARK_FOREST, DARK_WOODS, DARK_TALL, DARK_SNAG, DARK_BLACK_SNAG, DARK_FUNGUS, DARK_BLUE_FUNGUS,
-                DARK_FERNS, DARK_STUMP, DARK_LOG, DARK_BOULDER, DARK_MOSS);
+                DARK_FERNS, DARK_STUMP, DARK_LOG, DARK_BOULDER, DARK_PODZOL, DARK_COARSE, DARK_MOSS,
+                DARK_HANGING_MOSS, DARK_BERRIES, DARK_GROWTH, DARK_WEBS, DARK_RING);
+        // wolves hunt in packs under the canopy (the vanilla wolf, as in the taigas)
+        context.register(DARK_WOLVES, new BiomeModifiers.AddSpawnsBiomeModifier(HolderSet.direct(biomes.getOrThrow(Biomes.DARK_FOREST)),
+                List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.WOLF, 5, 3, 5))));
     }
 
     @SafeVarargs

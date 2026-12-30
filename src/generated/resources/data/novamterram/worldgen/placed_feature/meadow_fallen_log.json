@@ -1,0 +1,32 @@
+{
+  "feature": "novamterram:forest_hollow_log",
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "landforms"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 14
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "below",
+      "y": 96
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    }
+  ]
+}

@@ -116,7 +116,7 @@ public class NTPlacementFilter extends PlacementFilter {
 
     private static boolean goodSite(PlacementContext context, BlockPos pos) {
         net.minecraft.world.level.WorldGenLevel level = context.getLevel();
-        int sea = level.getSeaLevel();
+        int sea = context.generator().getSeaLevel();
         if (pos.getY() <= sea + 1) return false;
         net.minecraft.world.level.biome.Biome here = level.getBiome(pos).value();
         for (int ring = 0; ring < 2; ring++) {

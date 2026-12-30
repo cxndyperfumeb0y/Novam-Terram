@@ -151,6 +151,7 @@ public class NTBiomeModifiers {
         net.candyperfumeboy.novamterram.worldgen.biome.features.Landmarks.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.CaveEntrance.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.ShoreGrowth.modifiers(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.MeadowRevamp.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.SparseJungleOverhaul.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.JungleOverhaul.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.RainforestOverhaul.modifiers(context);

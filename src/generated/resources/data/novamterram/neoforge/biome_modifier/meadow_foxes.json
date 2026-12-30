@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:meadow",
+  "spawners": {
+    "type": "minecraft:fox",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 3
+  }
+}

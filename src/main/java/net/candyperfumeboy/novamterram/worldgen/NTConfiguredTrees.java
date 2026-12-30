@@ -278,6 +278,7 @@ final class NTConfiguredTrees {
         // birches and oaks as their tall forms, and the fancy oak (default) kept.
         HolderGetter<ConfiguredFeature<?, ?>> vanilla = context.lookup(Registries.CONFIGURED_FEATURE);
         register(context, DARK_FOREST_VEGETATION_KEY, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, elderDarkOak()), 0.06F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(vanilla.getOrThrow(TreeFeatures.HUGE_BROWN_MUSHROOM)), 0.025F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(vanilla.getOrThrow(TreeFeatures.HUGE_RED_MUSHROOM)), 0.05F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(Feature.TREE, tallDarkOak()), 0.6666667F),
@@ -673,12 +674,26 @@ final class NTConfiguredTrees {
 
     /** A dark oak 10 to 13 blocks tall (vanilla's is 6 to 9). */
     private static TreeConfiguration tallDarkOak() {
+        return darkOak(10, 3, 2);
+    }
+
+    /** An elder dark oak, 15 to 20 blocks tall, that stands over the rest of the wood. */
+    private static TreeConfiguration elderDarkOak() {
+        return darkOak(15, 3, 2);
+    }
+
+    /** Dark oaks with podzol laid round their roots and the odd vine hanging from the canopy. */
+    private static TreeConfiguration darkOak(int base, int randA, int randB) {
         return new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
-                new DarkOakTrunkPlacer(10, 3, 2),
+                new DarkOakTrunkPlacer(base, randA, randB),
                 BlockStateProvider.simple(Blocks.DARK_OAK_LEAVES),
                 new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
                 new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))
-                .ignoreVines().build();
+                .ignoreVines()
+                .decorators(List.of(
+                        new net.minecraft.world.level.levelgen.feature.treedecorators.AlterGroundDecorator(BlockStateProvider.simple(Blocks.PODZOL)),
+                        new net.minecraft.world.level.levelgen.feature.treedecorators.LeaveVineDecorator(0.04F)))
+                .build();
     }
 }
