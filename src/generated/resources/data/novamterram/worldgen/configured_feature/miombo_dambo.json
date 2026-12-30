@@ -24,7 +24,8 @@
                 "data": {
                   "Name": "novamterram:cattail",
                   "Properties": {
-                    "half": "lower"
+                    "half": "lower",
+                    "waterlogged": "false"
                   }
                 },
                 "weight": 8

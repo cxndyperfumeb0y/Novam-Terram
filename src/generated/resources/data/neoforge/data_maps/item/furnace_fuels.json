@@ -1,5 +1,8 @@
 {
   "values": {
+    "novamterram:beach_grass": {
+      "burn_time": 100
+    },
     "novamterram:bluestem": {
       "burn_time": 100
     },

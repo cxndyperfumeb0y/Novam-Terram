@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-28T01:43:27.4295588	Loot Tables
+// 1.21.1	2026-12-30T14:41:24.5223469	Loot Tables
 8b174051b5154d382b91235a7df9d54434733240 data/novamterram/loot_table/blocks/alder_button.json
 c627e11f726430f899dd7ef8cf3401b9900f011c data/novamterram/loot_table/blocks/alder_door.json
 60c9bf0c876873f02a95e6763ef2942e01151766 data/novamterram/loot_table/blocks/alder_fence.json
@@ -99,6 +99,7 @@ a69628809a86a467396aeff50b7407e5126713db data/novamterram/loot_table/blocks/baob
 dbb9bb4b14363a0f419e0ffed35e3da13f0b652d data/novamterram/loot_table/blocks/baobab_wall_hanging_sign.json
 1eb658495e97a85bded30f9438fa2371b2188ab6 data/novamterram/loot_table/blocks/baobab_wall_sign.json
 a89676c059bf92607f75cd6e8c24447e7a8084ff data/novamterram/loot_table/blocks/baobab_wood.json
+4f6498ef9c27b9525a1f56ee7962f4e748c7cfd1 data/novamterram/loot_table/blocks/beach_grass.json
 c9623eaefc7755b314b6705f09b434e41c8767f2 data/novamterram/loot_table/blocks/belladonna.json
 9fb8b178cbfc457e73ca5dc4b64291b386a84230 data/novamterram/loot_table/blocks/bleeding_heart.json
 a451af9a07535169da0132494d017ed6b1088ce9 data/novamterram/loot_table/blocks/bluebell.json

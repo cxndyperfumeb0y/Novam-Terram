@@ -1,9 +1,15 @@
 {
   "variants": {
-    "half=lower": {
+    "half=lower,waterlogged=false": {
       "model": "novamterram:block/cattail_bottom"
     },
-    "half=upper": {
+    "half=lower,waterlogged=true": {
+      "model": "novamterram:block/cattail_bottom"
+    },
+    "half=upper,waterlogged=false": {
+      "model": "novamterram:block/cattail_top"
+    },
+    "half=upper,waterlogged=true": {
       "model": "novamterram:block/cattail_top"
     }
   }

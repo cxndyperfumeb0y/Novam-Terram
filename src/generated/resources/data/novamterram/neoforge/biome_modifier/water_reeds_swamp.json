@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:swamp",
+  "features": "novamterram:water_reeds_swamp_placed",
+  "step": "vegetal_decoration"
+}

@@ -63,6 +63,9 @@
     "novamterram:baobab_sapling": {
       "chance": 0.3
     },
+    "novamterram:beach_grass": {
+      "chance": 0.3
+    },
     "novamterram:belladonna": {
       "chance": 0.65
     },

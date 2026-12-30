@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:river",
+  "features": "novamterram:water_reeds_river_placed",
+  "step": "vegetal_decoration"
+}

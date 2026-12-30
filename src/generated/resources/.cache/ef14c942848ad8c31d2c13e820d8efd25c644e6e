@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-28T00:28:29.0475	Item Models: novamterram
+// 1.21.1	2026-12-30T14:41:24.5747398	Item Models: novamterram
 b67e7bf72ee679ed9fd8cb4a6a40cbd93ff975ca assets/novamterram/models/item/alder_boat.json
 9daa525cc8352c22d59210e2f1bead5ad09baa66 assets/novamterram/models/item/alder_button.json
 1e28121cf73cf383df3ad271d4b4dccbd6de212b assets/novamterram/models/item/alder_chest_boat.json
@@ -57,6 +57,7 @@ f32b89ace5931d3fca43e2bc159e54d6f6dc0e15 assets/novamterram/models/item/baobab_h
 1a0202f68b59e1e59e4637da535738c23d35152a assets/novamterram/models/item/baobab_sign.json
 f66b0480753f3eec4a58ec08e26133424bdb5f3b assets/novamterram/models/item/bass_bucket.json
 b5994a25ec01b18708499dabefbf165a1c1a4ede assets/novamterram/models/item/bayou_banner_pattern.json
+d39007b7be18ce50055e1d8ad39dd4845e6a1cef assets/novamterram/models/item/beach_grass.json
 dc3beaf3e420143d35345d0758ba46ec8f93d629 assets/novamterram/models/item/bear_claw.json
 da81df4ed06241c9a27d9ce9800cf17bb4b1a519 assets/novamterram/models/item/berry_jam.json
 3ac301deb0f95abe0ec5b7ed30c81b9411d6adf8 assets/novamterram/models/item/berry_pie.json

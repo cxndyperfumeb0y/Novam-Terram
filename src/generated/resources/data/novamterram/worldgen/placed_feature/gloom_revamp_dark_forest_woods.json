@@ -1,0 +1,27 @@
+{
+  "feature": "novamterram:dark_forest_vegetation",
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "trees"
+    },
+    {
+      "type": "minecraft:count",
+      "count": 16
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    }
+  ]
+}
