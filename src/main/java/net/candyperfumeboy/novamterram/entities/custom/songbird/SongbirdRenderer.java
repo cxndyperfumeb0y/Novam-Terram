@@ -26,6 +26,6 @@ public class SongbirdRenderer extends MobRenderer<SongbirdEntity, SongbirdModel<
     @Override
     public ResourceLocation getTextureLocation(SongbirdEntity entity) {
         // Baby size is handled by SongbirdModel.
-        return entity.getSongbirdColor().texture();
+        return entity.getSongbirdColor().texture(entity.isFemaleVariant());
     }
 }

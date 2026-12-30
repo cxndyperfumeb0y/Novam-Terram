@@ -10,7 +10,7 @@ public class FaunRenderer extends MobRenderer<FaunEntity, FaunModel<FaunEntity>>
 
     public FaunRenderer(EntityRendererProvider.Context context) {
         super(context, new FaunModel<>(context.bakeLayer(NTModelLayers.FAUN_LAYER)), 0.5f);
-        this.addLayer(new FaunCrownLayer(this));
+        this.addLayer(new FaunCrownLayer(this, context.getModelSet()));
     }
 
     @Override

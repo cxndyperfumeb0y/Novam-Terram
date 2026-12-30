@@ -15,6 +15,9 @@ public class NTModelLayers {
     public static final ModelLayerLocation FAUN_LAYER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "faun"), "main");
 
+    public static final ModelLayerLocation FAUN_CROWN_LAYER = new ModelLayerLocation(
+            ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "faun_crown"), "main");
+
     public static final ModelLayerLocation BROWN_BEAR_LAYER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "brown_bear"), "main");
 

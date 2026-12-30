@@ -206,7 +206,7 @@ public final class MeadowRevamp {
         // foxes den in the hedgerows and the bee trees' shade (the vanilla fox)
         context.register(ADD_FOXES, new BiomeModifiers.AddSpawnsBiomeModifier(meadow,
                 List.of(new MobSpawnSettings.SpawnerData(EntityType.FOX, 3, 1, 3))));
-        // clearer water and a fresher, livelier green, as on a high pasture
-        context.register(COLOURS, new NTBiomeModifierTypes.SwampLook(meadow, 0x2F8FE6, 0x1B5FAE, 0x6FB84A, 0x7DC24D));
+        // vanilla meadow colours (grass 0x83BB6D, foliage 0x63A948, water 0x0E4ECF) with only a slight lift, so it still reads as the old meadow
+        context.register(COLOURS, new NTBiomeModifierTypes.SwampLook(meadow, 0x1856D3, 0x050533, 0x66AC48, 0x88BF66));
     }
 }

@@ -2,9 +2,7 @@ package net.candyperfumeboy.novamterram.entities.custom.faun;
 
 import net.candyperfumeboy.novamterram.util.Ground;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Mob;
@@ -573,10 +571,6 @@ public final class FaunGoals {
             double dz = target.getZ() + 0.5D - this.faun.getZ();
             if (dx * dx + dz * dz < 9.0D) { // height ignored: hives hang out of reach
                 friend.displayClientMessage(Component.translatable("message.novamterram.faun.guide_done"), true);
-                if (this.faun.level() instanceof ServerLevel server) {
-                    server.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.getX() + 0.5D, target.getY() + 0.5D,
-                            target.getZ() + 0.5D, 25, 0.5D, 0.5D, 0.5D, 0.0D);
-                }
                 this.faun.stopGuiding();
                 return;
             }

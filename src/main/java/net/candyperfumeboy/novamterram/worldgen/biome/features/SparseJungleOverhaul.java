@@ -108,17 +108,17 @@ public final class SparseJungleOverhaul {
 
         NTPlacedFeatures.gate("trees");
         NTPlacedFeatures.register(context, pKey("emergent"), configured.getOrThrow(cKey("emergent")),
-                NTPlacedTrees.spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
+                NTPlacedTrees.spacedTallDryGround(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.register(context, pKey("bent"), configured.getOrThrow(cKey("bent")),
-                NTPlacedTrees.spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
+                NTPlacedTrees.spacedTallDryGround(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.register(context, pKey("thicket"), configured.getOrThrow(cKey("thicket")),
-                NTPlacedTrees.spacedDryGround(CountPlacement.of(UniformInt.of(1, 2))));
+                NTPlacedTrees.spacedDryGround(RarityFilter.onAverageOnceEvery(1)));
         NTPlacedFeatures.register(context, pKey("teak"), configured.getOrThrow(cKey("teak")),
-                NTPlacedTrees.spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
+                NTPlacedTrees.spacedTallDryGround(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.register(context, pKey("giant"), configured.getOrThrow(cKey("giant")),
-                NTPlacedTrees.spacedDryGround(RarityFilter.onAverageOnceEvery(24)));
+                NTPlacedTrees.spacedTallDryGround(RarityFilter.onAverageOnceEvery(28)));
         NTPlacedFeatures.register(context, pKey("bush"), configured.getOrThrow(TreeFeatures.JUNGLE_BUSH),
-                NTPlacedTrees.spacedDryGround(CountPlacement.of(2)));
+                NTPlacedTrees.spacedDryGround(CountPlacement.of(1)));
 
         NTPlacedFeatures.gate("plants");
         NTPlacedFeatures.register(context, pKey("blooms"), configured.getOrThrow(cKey("blooms")),

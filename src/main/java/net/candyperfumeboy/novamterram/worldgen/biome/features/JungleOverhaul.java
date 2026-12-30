@@ -129,7 +129,7 @@ public final class JungleOverhaul {
                 NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(4)));
         // Rare jacarandas flowering among the jungle trees
         NTPlacedFeatures.register(context, pKey("jacaranda"), configured.getOrThrow(NTConfiguredFeatures.JACARANDA_TREE_KEY),
-                NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(10)));
+                NTPlacedFeatures.onDryGround(RarityFilter.onAverageOnceEvery(28)));
         NTPlacedFeatures.register(context, pKey("bush"), configured.getOrThrow(TreeFeatures.JUNGLE_BUSH),
                 // The vanilla jungle's oak shrubs were taken out of its tree mix (data/minecraft/.../trees_jungle.json) and come back
                 // here, but not everywhere: in the broad patches where the biome noise is high there are none, which leaves a

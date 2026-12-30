@@ -10,7 +10,7 @@ import net.minecraft.util.Mth;
 
 /**
  * Faun model for Novam Terram. Walks, bounds when fleeing, grazes, freezes when
- * watched, spars, lies down to sleep, and wears a flower crown after eating flowers.
+ * watched, spars, lies down to sleep, and wears a flower crown (its own model, see FaunCrownModel) after eating flowers.
  * Model space: y points down (ground = 24), the faun faces -z.
  */
 public class FaunModel<T extends FaunEntity> extends EntityModel<T> {
@@ -22,7 +22,6 @@ public class FaunModel<T extends FaunEntity> extends EntityModel<T> {
     private final ModelPart earLeft;
     private final ModelPart earRight;
     private final ModelPart antlers;
-    private final ModelPart crown;
     private final ModelPart tail;
     private final ModelPart legFr;
     private final ModelPart legFl;
@@ -40,7 +39,6 @@ public class FaunModel<T extends FaunEntity> extends EntityModel<T> {
         this.earLeft = this.head.getChild("ear_left");
         this.earRight = this.head.getChild("ear_right");
         this.antlers = this.head.getChild("antlers");
-        this.crown = this.head.getChild("crown");
         this.legFr = this.root.getChild("leg_fr");
         this.legFl = this.root.getChild("leg_fl");
         this.legBr = this.root.getChild("leg_br");
@@ -58,16 +56,6 @@ public class FaunModel<T extends FaunEntity> extends EntityModel<T> {
                 CubeListBuilder.create()
                         .texOffs(0, 0).addBox(-4.0F, -7.0F, -7.0F, 8.0F, 9.0F, 14.0F),
                 PartPose.offset(0.0F, -14.0F, 0.0F));
-
-        // a fuller rump and chest, so the body tapers like a deer's instead of a plain block
-        body.addOrReplaceChild("rump",
-                CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-3.5F, -6.0F, 4.0F, 7.0F, 7.0F, 3.0F, new CubeDeformation(0.2F)),
-                PartPose.ZERO);
-        body.addOrReplaceChild("chest",
-                CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-3.0F, -2.0F, -8.0F, 6.0F, 5.0F, 2.0F, new CubeDeformation(0.1F)),
-                PartPose.ZERO);
 
         body.addOrReplaceChild("tail",
                 CubeListBuilder.create()
@@ -117,38 +105,38 @@ public class FaunModel<T extends FaunEntity> extends EntityModel<T> {
                         .texOffs(0, 0).addBox(-0.5F, -8.0F, 0.5F, 1.0F, 3.0F, 1.0F, new CubeDeformation(-0.01F)),
                 PartPose.offsetAndRotation(-1.8F, 0.0F, 0.0F, -0.15F, 0.0F, -0.35F));
 
-        head.addOrReplaceChild("crown",
-                CubeListBuilder.create()
-                        .texOffs(44, 34).addBox(-3.0F, -1.0F, -3.4F, 6.0F, 1.0F, 1.0F, new CubeDeformation(0.05F))
-                        .texOffs(56, 0).addBox(-3.2F, -1.8F, -3.7F, 2.0F, 2.0F, 2.0F)
-                        .texOffs(56, 4).addBox(1.2F, -1.4F, -3.6F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.2F))
-                        .texOffs(56, 8).addBox(2.0F, -1.2F, -0.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.25F))
-                        .texOffs(56, 12).addBox(-4.0F, -1.2F, 0.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.25F)),
-                PartPose.offset(0.0F, -6.0F, 0.0F));
-
         root.addOrReplaceChild("leg_fr",
                 CubeListBuilder.create()
-                        .texOffs(44, 0).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.3F, 0.0F, -0.3F)),
+                        .texOffs(44, 0).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.02F)),
                 PartPose.offset(2.5F, -14.0F, -5.0F));
 
         root.addOrReplaceChild("leg_fl",
                 CubeListBuilder.create()
-                        .texOffs(44, 0).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.3F, 0.0F, -0.3F)),
+                        .texOffs(44, 0).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.02F)),
                 PartPose.offset(-2.5F, -14.0F, -5.0F));
 
         root.addOrReplaceChild("leg_br",
                 CubeListBuilder.create()
-                        .texOffs(44, 17).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.3F, 0.0F, -0.3F))
+                        .texOffs(44, 17).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.02F))
                         .texOffs(0, 0).addBox(-1.5F, -2.0F, -2.0F, 3.0F, 6.0F, 4.0F, new CubeDeformation(0.15F)),
                 PartPose.offset(2.5F, -14.0F, 5.0F));
 
         root.addOrReplaceChild("leg_bl",
                 CubeListBuilder.create()
-                        .texOffs(44, 17).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.3F, 0.0F, -0.3F))
+                        .texOffs(44, 17).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(-0.02F))
                         .texOffs(0, 0).addBox(-1.5F, -2.0F, -2.0F, 3.0F, 6.0F, 4.0F, new CubeDeformation(0.15F)),
                 PartPose.offset(-2.5F, -14.0F, 5.0F));
 
         return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    /** Copies this model's current pose, part by part, onto the crown model, so the crown follows the head exactly. */
+    public void copyPoseTo(FaunCrownModel crown) {
+        crown.root().copyFrom(this.root);
+        crown.body().copyFrom(this.body);
+        crown.neck().copyFrom(this.neck);
+        crown.head().copyFrom(this.head);
+        crown.young = this.young;
     }
 
     // Runs before setupAnim and has the partial tick, which keeps grazing smooth
@@ -162,7 +150,6 @@ public class FaunModel<T extends FaunEntity> extends EntityModel<T> {
         this.root.getAllParts().forEach(ModelPart::resetPose);
 
         this.antlers.visible = !entity.isBaby() && entity.isBuck() && entity.hasAntlers();
-        this.crown.visible = entity.isFloral();
 
         boolean hiding = entity.isHiding();
         // Offset per faun so a herd doesn't twitch in sync

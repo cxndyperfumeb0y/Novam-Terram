@@ -7,7 +7,7 @@
     },
     {
       "type": "minecraft:rarity_filter",
-      "chance": 2
+      "chance": 3
     },
     {
       "type": "minecraft:in_square"
@@ -150,6 +150,134 @@
                 1
               ],
               "tag": "minecraft:logs"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:not",
+        "predicate": {
+          "type": "minecraft:any_of",
+          "predicates": [
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                3,
+                0
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                5,
+                0
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                7,
+                0
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                9,
+                0
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                11,
+                0
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                3,
+                6,
+                0
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -3,
+                6,
+                0
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                6,
+                3
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                6,
+                -3
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                3,
+                9,
+                0
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -3,
+                9,
+                0
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                9,
+                3
+              ],
+              "tag": "minecraft:leaves"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                9,
+                -3
+              ],
+              "tag": "minecraft:leaves"
             }
           ]
         }

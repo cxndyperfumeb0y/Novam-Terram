@@ -630,6 +630,14 @@ public class NTPlacedFeatures {
             gated.add(NTPlacementFilter.config(groupFor(key)));   // a plain config read: first, so a switched-off group costs nothing
             gated.addAll(modifiers);
             cheapestFirst(gated);
+            // Update 152: every surface landmark (buttes, spires, arches, hoodoos...) not already on the landmark grid is three times rarer
+            // and only stands on dry, open, level ground: never in the sea, in a tree or beside another feature's trunk
+            boolean surface = modifiers.stream().anyMatch(m -> m instanceof net.minecraft.world.level.levelgen.placement.HeightmapPlacement);
+            boolean placedBySite = modifiers.stream().anyMatch(m -> m instanceof NTPlacementFilter f && f.isSiteOrGrid());
+            if (surface && !placedBySite && "landmarks".equals(baseGroup(key))) {
+                gated.add(1, net.minecraft.world.level.levelgen.placement.RarityFilter.onAverageOnceEvery(3));
+                gated.add(NTPlacementFilter.site());
+            }
         }
         PlacedFeature built = new PlacedFeature(configuration, gated);
         BUILT.put(key, built);

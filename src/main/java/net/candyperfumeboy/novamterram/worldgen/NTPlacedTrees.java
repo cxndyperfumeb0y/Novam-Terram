@@ -41,6 +41,14 @@ public final class NTPlacedTrees {
         return all;
     }
 
+    /** Like {@link #spacedDryGround}, but also clear of other crowns all the way up (for tall or broad trees that would otherwise grow through a neighbour). */
+    public static List<PlacementModifier> spacedTallDryGround(PlacementModifier howOften) {
+        List<PlacementModifier> all = new ArrayList<>(onDryGround(howOften));
+        all.add(all.size() - 1, spaced());
+        all.add(all.size() - 1, clearOfCanopy());   // before the biome filter
+        return all;
+    }
+
     /**
      * Keeps new trees from sprouting right beside existing ones: skips a spot if a trunk is within
      * two blocks, or if another tree's leaves hang close above it.
@@ -165,7 +173,7 @@ public final class NTPlacedTrees {
         register(context, SAVANNA_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SAVANNA_SCRUB_KEY),
                 spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(2, 3))));
         register(context, JUNGLE_JACARANDA_PLACED, configured.getOrThrow(NTConfiguredFeatures.JACARANDA_TREE_KEY),
-                spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
+                spacedTallDryGround(RarityFilter.onAverageOnceEvery(5)));
         register(context, BLACKWOOD_SNAG_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLACKWOOD_SNAG_KEY),
                 spacedDryGround(RarityFilter.onAverageOnceEvery(3)));
         register(context, BLACKWOOD_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.RED_SHRUB_KEY),

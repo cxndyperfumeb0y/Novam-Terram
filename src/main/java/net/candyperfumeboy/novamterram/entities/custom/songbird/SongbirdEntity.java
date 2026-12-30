@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -34,6 +35,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
@@ -55,12 +57,19 @@ public class SongbirdEntity extends Parrot {
     private int fleeUntil;
     private int songNote = -1; // -1 = not singing
     private int nextNoteAt;
+    private float[] callNotes; // the short call being played, or null
+    private int callIndex;
+    private int nextCallAt;
+    private boolean callIsAlarm;
     private boolean wearerWasSneaking;
     private int lastSneakPress;
 
     // Synced so the client knows which texture to draw
     private static final EntityDataAccessor<Integer> DATA_COLOR =
             SynchedEntityData.defineId(SongbirdEntity.class, EntityDataSerializers.INT);
+    // Synced so the client draws the duller plumage of a female (only species that differ by sex have one)
+    private static final EntityDataAccessor<Boolean> DATA_FEMALE =
+            SynchedEntityData.defineId(SongbirdEntity.class, EntityDataSerializers.BOOLEAN);
     // Synced so the client can draw the sleeping pose
     private static final EntityDataAccessor<Boolean> DATA_ROOSTING =
             SynchedEntityData.defineId(SongbirdEntity.class, EntityDataSerializers.BOOLEAN);
@@ -85,12 +94,21 @@ public class SongbirdEntity extends Parrot {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_COLOR, 0);
+        builder.define(DATA_FEMALE, false);
         builder.define(DATA_ROOSTING, false);
         builder.define(DATA_HEAD_OWNER, -1);
     }
 
     public SongbirdColor getSongbirdColor() {
         return SongbirdColor.byIndex(this.entityData.get(DATA_COLOR));
+    }
+
+    public boolean isFemaleVariant() {
+        return this.entityData.get(DATA_FEMALE);
+    }
+
+    public void setFemaleVariant(boolean female) {
+        this.entityData.set(DATA_FEMALE, female);
     }
 
     public void setSongbirdColor(SongbirdColor color) {
@@ -102,12 +120,14 @@ public class SongbirdEntity extends Parrot {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putString("SongbirdColor", this.getSongbirdColor().id());
+        compound.putBoolean("SongbirdFemale", this.isFemaleVariant());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         this.setSongbirdColor(SongbirdColor.byId(compound.getString("SongbirdColor")));
+        this.setFemaleVariant(compound.getBoolean("SongbirdFemale"));
     }
 
     // Wild spawns match their biome. Spawn eggs and /summon can be any colour.
@@ -120,6 +140,7 @@ public class SongbirdEntity extends Parrot {
         this.setSongbirdColor(wild
                 ? SongbirdColor.forBiome(level.getBiome(this.blockPosition()), this.blockPosition(), this.random)
                 : SongbirdColor.random(this.random));
+        this.setFemaleVariant(this.random.nextBoolean());
         return data;
     }
 
@@ -182,6 +203,7 @@ public class SongbirdEntity extends Parrot {
         if (baby != null && parent instanceof SongbirdEntity parentBird) {
             // Chicks take after one of their parents
             baby.setSongbirdColor(this.random.nextBoolean() ? this.getSongbirdColor() : parentBird.getSongbirdColor());
+            baby.setFemaleVariant(this.random.nextBoolean());
             if (this.isTame()) {
                 baby.setOwnerUUID(this.getOwnerUUID());
                 baby.setTame(true, true);
@@ -274,6 +296,7 @@ public class SongbirdEntity extends Parrot {
         }
 
         this.singNextNote();
+        this.callNextNote();
         this.joinFaunChoir();
 
         // 2. Morning chorus
@@ -304,7 +327,7 @@ public class SongbirdEntity extends Parrot {
         for (Mob threat : threats) {
             threat.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0, false, false), this);
         }
-        this.chirp(); // a sharp call rather than a song
+        this.alarmCall(); // a sharp call rather than a song
         owner.displayClientMessage(Component.translatable("message.novamterram.songbird.alarm"), true);
         this.alarmReadyAt = this.tickCount + 300;
     }
@@ -369,10 +392,67 @@ public class SongbirdEntity extends Parrot {
 
     // --- SINGING & SOUNDS ---
 
-    /** One chirp with the head-up animation and a note particle. */
+    /** One short call in this species' own voice, with the head-up animation and a note particle. */
     void chirp() {
-        this.playSound(SoundEvents.PARROT_AMBIENT, 1.0F, this.getVoicePitch());
+        this.startCall(false);
+    }
+
+    /** A sharper, higher call used as an alarm. */
+    void alarmCall() {
+        this.startCall(true);
+    }
+
+    private void startCall(boolean alarm) {
+        if (this.callNotes != null) return;
+        this.callNotes = this.getSongbirdColor().call();
+        this.callIndex = 0;
+        this.nextCallAt = this.tickCount;
+        this.callIsAlarm = alarm;
         this.level().broadcastEntityEvent(this, SING_EVENT);
+    }
+
+    /** Vanilla note block instruments only, so no sound files are needed. */
+    private static SoundEvent instrument(SongbirdColor.Timbre timbre) {
+        return switch (timbre) {
+            case BIT -> SoundEvents.NOTE_BLOCK_BIT.value();
+            case CHIME -> SoundEvents.NOTE_BLOCK_CHIME.value();
+            case XYLOPHONE -> SoundEvents.NOTE_BLOCK_XYLOPHONE.value();
+            case BELL -> SoundEvents.NOTE_BLOCK_BELL.value();
+            case PLING -> SoundEvents.NOTE_BLOCK_PLING.value();
+            default -> SoundEvents.NOTE_BLOCK_FLUTE.value();
+        };
+    }
+
+    private static float loudness(SongbirdColor.Timbre timbre) {
+        return switch (timbre) {
+            case BIT -> 0.3F;
+            case BELL, CHIME -> 0.4F;
+            case PLING -> 0.35F;
+            default -> 0.5F;
+        };
+    }
+
+    /** Each bird sings a touch higher or lower than the next, and chicks sing higher. */
+    private float personalPitch(float note) {
+        float shift = 0.94F + Math.floorMod(this.getUUID().hashCode(), 13) * 0.01F;
+        return Mth.clamp(note * shift * (this.isBaby() ? 1.2F : 1.0F), 0.5F, 2.0F);
+    }
+
+    private void callNextNote() {
+        if (this.callNotes == null || this.tickCount < this.nextCallAt) return;
+        if (this.callIndex >= this.callNotes.length) {
+            this.callNotes = null;
+            return;
+        }
+        SongbirdColor color = this.getSongbirdColor();
+        float note = this.callNotes[this.callIndex++];
+        if (color.timbre() == SongbirdColor.Timbre.PARROT) {
+            this.playSound(SoundEvents.PARROT_AMBIENT, 0.8F, this.getVoicePitch());
+        } else {
+            float pitch = this.personalPitch(this.callIsAlarm ? Math.min(2.0F, note * 1.25F) : note);
+            this.playSound(instrument(color.timbre()), loudness(color.timbre()) * (this.callIsAlarm ? 1.4F : 1.0F), pitch);
+        }
+        this.nextCallAt = this.tickCount + color.callBeat();
     }
 
     /** Starts this colour's whistled tune. The notes are played one by one in singNextNote. */
@@ -390,8 +470,9 @@ public class SongbirdEntity extends Parrot {
             this.songNote = -1;
             return;
         }
-        // A vanilla note block flute, which sounds like a whistle at high pitch
-        this.playSound(SoundEvents.NOTE_BLOCK_FLUTE.value(), 0.5F, color.note(this.songNote));
+        // The species' own note block instrument (flute whistles, bit chirps, chime trills, ...)
+        SongbirdColor.Timbre timbre = color.timbre() == SongbirdColor.Timbre.PARROT ? SongbirdColor.Timbre.FLUTE : color.timbre();
+        this.playSound(instrument(timbre), loudness(timbre), this.personalPitch(color.note(this.songNote)));
         this.songNote++;
         this.nextNoteAt = this.tickCount + color.beat();
     }
@@ -536,10 +617,31 @@ public class SongbirdEntity extends Parrot {
         }
     }
 
-    // Plain chirps: vanilla parrots sometimes copy monster noises here
+    // Ambient calls are this species' own call (see chirp), not the vanilla parrot noise; silent while asleep
     @Override
     public SoundEvent getAmbientSound() {
-        return this.isRoosting() ? null : SoundEvents.PARROT_AMBIENT; // quiet while asleep
+        return null;
+    }
+
+    @Override
+    public void playAmbientSound() {
+        if (!this.isRoosting() && !this.level().isClientSide) this.chirp();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.PARROT_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.PARROT_DEATH;
+    }
+
+    // Tiny hops, barely a sound
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state) {
+        this.playSound(SoundEvents.PARROT_STEP, 0.05F, 1.9F);
     }
 
     // Higher pitched than a parrot, and a little different for each colour

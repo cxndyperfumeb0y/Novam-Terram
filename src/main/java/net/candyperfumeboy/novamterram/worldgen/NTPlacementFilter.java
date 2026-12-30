@@ -32,8 +32,8 @@ public class NTPlacementFilter extends PlacementFilter {
     private static final String LANDMARK = "landmark";
     private static final String SITE = "site";
     private static final String ENTRANCE = "entrance";
-    /** A landmark cell is this many chunks wide; each cell holds at most one landmark, in one of its inner chunks. */
-    private static final int CELL = 6;
+    /** A landmark cell is this many chunks wide (update 152: 10, so landmarks are far apart); each cell holds at most one landmark, in one of its inner chunks. */
+    private static final int CELL = 10;
 
     public static final MapCodec<NTPlacementFilter> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.STRING.optionalFieldOf("mode", CONFIG).forGetter(f -> f.mode),
@@ -73,6 +73,9 @@ public class NTPlacementFilter extends PlacementFilter {
     /** Like {@link #landmark}, but on its own, wider grid (8-chunk cells, a different hash) so cave mouths never share a cell with a landmark. */
     public static NTPlacementFilter entrance() { return new NTPlacementFilter(ENTRANCE, "1", 0); }
 
+    /** True for the site filter and the landmark grid filter (used to tell finished landmark placements from old ones). */
+    public boolean isSiteOrGrid() { return SITE.equals(this.mode) || LANDMARK.equals(this.mode); }
+
     /** Only on dry, fairly level ground, with the same biome all around (not by the sea, a river or another biome's edge). Put it after the heightmap. */
     public static NTPlacementFilter site() { return new NTPlacementFilter(SITE, "", 0); }
 
@@ -108,8 +111,9 @@ public class NTPlacementFilter extends PlacementFilter {
         h ^= h >>> 33;
         h *= 0xc4ceb9fe1a85ec53L;
         h ^= h >>> 33;
-        if (cx != cellX * cell + 1 + (int) ((h >>> 8) & 3) || cz != cellZ * cell + 1 + (int) ((h >>> 16) & 3)) return false;
-        if (((h >>> 24) & 255) >= (cell == CELL ? 150 : 200)) return false;   // some cells stay empty
+        int inner = cell - 2;   // the chosen chunk is never on the cell's edge, so two landmarks are never closer than two chunks
+        if (cx != cellX * cell + 1 + (int) Math.floorMod(h >>> 8, (long) inner) || cz != cellZ * cell + 1 + (int) Math.floorMod(h >>> 16, (long) inner)) return false;
+        if (((h >>> 24) & 255) >= (cell == CELL ? 110 : 200)) return false;   // some cells stay empty
         int count = Math.max(1, Integer.parseInt(this.group));
         return Math.floorMod(h >>> 32, (long) count) == this.y;
     }
@@ -117,21 +121,32 @@ public class NTPlacementFilter extends PlacementFilter {
     private static boolean goodSite(PlacementContext context, BlockPos pos) {
         net.minecraft.world.level.WorldGenLevel level = context.getLevel();
         int sea = context.generator().getSeaLevel();
-        if (pos.getY() <= sea + 1) return false;
+        if (pos.getY() <= sea + 2) return false;
         net.minecraft.world.level.biome.Biome here = level.getBiome(pos).value();
-        for (int ring = 0; ring < 2; ring++) {
-            int r = ring == 0 ? 7 : 14;
+        if (!dryOpenGround(level, pos.getX(), pos.getZ(), sea)) return false;
+        for (int ring = 0; ring < 3; ring++) {
+            int r = ring == 0 ? 4 : ring == 1 ? 9 : 14;
             for (int k = 0; k < 8; k++) {
-                double angle = k * Math.PI / 4.0;
+                double angle = k * Math.PI / 4.0 + ring * 0.4;
                 int x = pos.getX() + (int) Math.round(Math.cos(angle) * r);
                 int z = pos.getZ() + (int) Math.round(Math.sin(angle) * r);
-                int floor = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, x, z);
-                int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x, z);
-                if (top != floor || floor <= sea || Math.abs(floor - pos.getY()) > 10) return false;
+                if (!dryOpenGround(level, x, z, sea)) return false;
+                int floor = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, x, z);
+                if (Math.abs(floor - pos.getY()) > 10) return false;
                 if (level.getBiome(new BlockPos(x, floor, z)).value() != here) return false;
             }
         }
         return true;
+    }
+
+    /** One column: above the sea, no water over it, no leaves over it and no trunk standing on it (so a landmark never grows through a tree or out of the sea). */
+    private static boolean dryOpenGround(net.minecraft.world.level.WorldGenLevel level, int x, int z, int sea) {
+        int floor = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, x, z);
+        if (floor <= sea + 1) return false;
+        if (level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) != floor) return false;   // water
+        if (level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z) != floor) return false;              // leaves
+        net.minecraft.world.level.block.state.BlockState top = level.getBlockState(new BlockPos(x, floor - 1, z));
+        return !top.is(net.minecraft.tags.BlockTags.LOGS) && !top.is(net.minecraft.tags.BlockTags.LEAVES);
     }
 
     @Override

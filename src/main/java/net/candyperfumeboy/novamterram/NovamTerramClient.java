@@ -211,6 +211,7 @@ public class NovamTerramClient {
         event.registerLayerDefinition(NTModelLayers.SONGBIRD_LAYER, SongbirdModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.OWL_LAYER, net.candyperfumeboy.novamterram.entities.custom.owl.OwlModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.FAUN_LAYER, FaunModel::createBodyLayer);
+        event.registerLayerDefinition(NTModelLayers.FAUN_CROWN_LAYER, net.candyperfumeboy.novamterram.entities.custom.faun.FaunCrownModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.BROWN_BEAR_LAYER, NTBearModel::createBrownBodyLayer);
         event.registerLayerDefinition(NTModelLayers.SEAL_LAYER, SealModel::createBodyLayer);
         event.registerLayerDefinition(NTModelLayers.GOAT_BELL_LAYER, net.candyperfumeboy.novamterram.entities.custom.herd.GoatBellLayer::createLayer);

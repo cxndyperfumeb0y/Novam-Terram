@@ -7,7 +7,6 @@ import net.candyperfumeboy.novamterram.entities.custom.foxes.DesertFoxEntity;
 import net.candyperfumeboy.novamterram.entities.custom.foxes.SilverFoxEntity;
 import net.candyperfumeboy.novamterram.entities.custom.hyena.HyenaEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -170,10 +169,6 @@ public class FaunEntity extends Animal {
         if (this.level().isClientSide) {
             if (this.grazeTicks > 0) this.grazeTicks--;
             if (this.kickTicks > 0) this.kickTicks--;
-            if (this.isFloral() && this.random.nextInt(8) == 0) {
-                this.level().addParticle(ParticleTypes.CHERRY_LEAVES, this.getRandomX(0.5D),
-                        this.getRandomY() + 0.5D, this.getRandomZ(0.5D), 0, 0.02, 0);
-            }
             return;
         }
         if (!this.isAlive()) return;
@@ -228,7 +223,7 @@ public class FaunEntity extends Animal {
         if (threats.isEmpty()) return;
 
         this.alarmReadyAt = this.tickCount + 800;
-        this.playSound(SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(0).value(), 1.5F, 1.5F);
+        this.playSound(this.random.nextBoolean() ? SoundEvents.GOAT_AMBIENT : SoundEvents.SHEEP_AMBIENT, 1.5F, 1.6F);
         Vec3 from = threats.get(0).position();
         this.spook(from, 60);
         this.spookHerd(from);
@@ -321,10 +316,8 @@ public class FaunEntity extends Animal {
             this.playSound(SoundEvents.HORSE_EAT, 1.0F, 1.0F);
             if (this.random.nextInt(3) == 0) {
                 this.trusted.add(player.getUUID());
-                hearts(ParticleTypes.HEART);
                 player.displayClientMessage(Component.translatable("message.novamterram.faun.trust_success"), true);
             } else {
-                hearts(ParticleTypes.SMOKE);
                 player.displayClientMessage(Component.translatable("message.novamterram.faun.trust_fail"), true);
             }
             return InteractionResult.SUCCESS;
@@ -334,16 +327,9 @@ public class FaunEntity extends Animal {
             this.heal(4.0F);
             if (!player.getAbilities().instabuild) stack.shrink(1);
             this.playSound(SoundEvents.HORSE_EAT, 1.0F, 1.0F);
-            hearts(ParticleTypes.HAPPY_VILLAGER);
             return InteractionResult.SUCCESS;
         }
         return super.mobInteract(player, hand); // breeding and helping fawns grow
-    }
-
-    private void hearts(net.minecraft.core.particles.SimpleParticleType particle) {
-        if (this.level() instanceof ServerLevel server) {
-            server.sendParticles(particle, this.getX(), this.getY() + 1.6D, this.getZ(), 7, 0.4D, 0.3D, 0.4D, 0.02D);
-        }
     }
 
     public boolean trusts(UUID uuid) {
@@ -621,13 +607,14 @@ public class FaunEntity extends Animal {
     // --- SOUNDS ---
 
     @Override
-    protected SoundEvent getAmbientSound() { return this.isResting() || this.isHiding() ? null : SoundEvents.GOAT_AMBIENT; }
+    protected SoundEvent getAmbientSound() { return this.isResting() || this.isHiding() ? null : this.random.nextBoolean() ? SoundEvents.GOAT_AMBIENT : SoundEvents.SHEEP_AMBIENT; }
+    // between a goat and a sheep, until the faun gets sounds of its own
     @Override
-    protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.GOAT_HURT; }
+    protected SoundEvent getHurtSound(DamageSource source) { return this.random.nextBoolean() ? SoundEvents.GOAT_HURT : SoundEvents.SHEEP_HURT; }
     @Override
-    protected SoundEvent getDeathSound() { return SoundEvents.GOAT_DEATH; }
+    protected SoundEvent getDeathSound() { return this.random.nextBoolean() ? SoundEvents.GOAT_DEATH : SoundEvents.SHEEP_DEATH; }
     @Override
-    public float getVoicePitch() { return super.getVoicePitch() * 1.3F; } // so it doesn't sound just like a goat
+    public float getVoicePitch() { return super.getVoicePitch() * 1.15F; }
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) { this.playSound(SoundEvents.HORSE_STEP, 0.1F, 1.3F); }
 }
