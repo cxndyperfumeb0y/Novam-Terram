@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "novamterram:mansion_blue_grove",
+      "required": false
+    },
+    {
+      "id": "novamterram:mansion_blackwood",
+      "required": false
+    },
+    {
+      "id": "novamterram:mansion_autumnal",
+      "required": false
+    },
+    {
+      "id": "novamterram:mansion_ozark",
+      "required": false
+    }
+  ]
+}

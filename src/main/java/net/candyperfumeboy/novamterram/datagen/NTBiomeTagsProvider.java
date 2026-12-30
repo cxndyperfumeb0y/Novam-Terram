@@ -1,16 +1,20 @@
 package net.candyperfumeboy.novamterram.datagen;
 
+import javax.annotation.Nullable;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomeTags;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
+import net.candyperfumeboy.novamterram.worldgen.structure.StructureCatalog;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BiomeTagsProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.TagKey;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
-import javax.annotation.Nullable;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -536,19 +540,24 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         // Swamp hut — only genuine wetland biomes.
         // FUNGAL_REACH excluded: it is a mushroom forest, not a swamp.
-        // The Cypress Bayou and the cool Swamp have their own wooden huts (novamterram:witch_hut), so the vanilla hut tag is
+        // The Cypress Fen and the cool Swamp have their own wooden huts (novamterram:swamp_witch_hut and bayou_witch_hut), so the vanilla hut tag is
         // replaced: only the mangrove swamp, the Mirror Mire and the muskeg keep the vanilla hut.
         this.tag(BiomeTags.HAS_SWAMP_HUT).replace()
                 .add(net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP)
                 .addOptional(NTBiomes.MIRROR_MIRE.location());
 
-        // Desert pyramid
-        this.tag(BiomeTags.HAS_DESERT_PYRAMID)
-                .addOptional(NTBiomes.AMBER_SANDS.location());
+        // Desert pyramid and jungle temple: vanilla's own tags no longer list any of our biomes. Amber Sands, the Sahel, the Joshua
+        // Tree Mesa, the Monsoon Forest, the Rainforest and karst jungles have temples of their own stone (the "desert_temple_*" and
+        // "jungle_temple_*" structures in StructureCatalog), so a vanilla temple would stand beside ours.
 
-        // Jungle temple
-        this.tag(BiomeTags.HAS_JUNGLE_TEMPLE)
-                .addOptional(NTBiomes.RAINFOREST.location());
+        // Our own structures (villages, mansions, temples, witch huts): one biome tag per structure, "novamterram:has_structure/<id>",
+        // from StructureCatalog. The structure files name these tags, so this list and the data cannot drift apart.
+        for (StructureCatalog.Entry structure : StructureCatalog.ALL) {
+            var tag = this.tag(TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, structure.tagPath())));
+            for (String biome : structure.biomes()) {
+                tag.addOptional(ResourceLocation.parse(biome));
+            }
+        }
 
         // Igloo (cold forested areas)
         this.tag(BiomeTags.HAS_IGLOO)

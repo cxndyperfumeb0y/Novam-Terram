@@ -3,18 +3,6 @@
   "config": {
     "decorators": [
       {
-        "type": "minecraft:alter_ground",
-        "provider": {
-          "type": "minecraft:simple_state_provider",
-          "state": {
-            "Name": "minecraft:podzol",
-            "Properties": {
-              "snowy": "false"
-            }
-          }
-        }
-      },
-      {
         "type": "minecraft:leave_vine",
         "probability": 0.04
       }

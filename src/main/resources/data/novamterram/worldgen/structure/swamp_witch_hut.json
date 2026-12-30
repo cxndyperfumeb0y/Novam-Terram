@@ -1,9 +1,15 @@
 {
-  "type": "novamterram:witch_hut",
+  "type": "novamterram:reskin",
   "biomes": "#novamterram:has_structure/swamp_witch_hut",
   "step": "surface_structures",
-  "wood": "alder",
-  "moss": false,
+  "base": "swamp_hut",
+  "palette": {
+    "from": [
+      "spruce",
+      "oak"
+    ],
+    "to": "alder"
+  },
   "spawn_overrides": {
     "creature": {
       "bounding_box": "piece",

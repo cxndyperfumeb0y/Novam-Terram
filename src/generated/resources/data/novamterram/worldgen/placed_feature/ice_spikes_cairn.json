@@ -1,0 +1,33 @@
+{
+  "feature": "novamterram:ice_spikes_cairn",
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "landforms"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "group": "8",
+      "mode": "landmark",
+      "y": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "site"
+    }
+  ]
+}

@@ -1,24 +1,66 @@
 package net.candyperfumeboy.novamterram.worldgen.biome.features.cypressfen;
 
 import com.mojang.serialization.Codec;
+import net.candyperfumeboy.novamterram.worldgen.NTBiomeModifiers;
+import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.swamp.WetlandKit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.worldgen.placement.PlacementUtils;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.placement.BiomeFilter;
+import net.minecraft.world.level.levelgen.placement.CountPlacement;
+import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.neoforged.neoforge.common.world.BiomeModifier;
+import net.neoforged.neoforge.common.world.BiomeModifiers;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** Ground shapes of the Cypress Fen (the cypress trees themselves are BayouCypress). */
 public final class CypressFenFeatures {
+
+    /** The fen's own pools and owl nests (the shapes are WetlandKit's; the names are the fen's). */
+    public static final ResourceKey<PlacedFeature> FEN_POOLS = NTPlacedFeatures.registerKey("fen_pools");
+    public static final ResourceKey<PlacedFeature> FEN_NESTS = NTPlacedFeatures.registerKey("fen_owl_nests");
+    private static final ResourceKey<BiomeModifier> ADD_NESTS = NTBiomeModifiers.registerKey("owl_nests_fen");
+    private static final ResourceKey<BiomeModifier> ADD_POOLS = NTBiomeModifiers.registerKey("fen_pools");
+
+    public static void placed(BootstrapContext<PlacedFeature> context) {
+        HolderGetter<ConfiguredFeature<?, ?>> c = context.lookup(Registries.CONFIGURED_FEATURE);
+        NTPlacedFeatures.gate("terrain");
+        WetlandKit.registerNest(context, c, FEN_NESTS, 14);
+        NTPlacedFeatures.register(context, FEN_POOLS, c.getOrThrow(WetlandKit.SWAMP_POOL),
+                List.of(CountPlacement.of(1), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
+        NTPlacedFeatures.gate(null);
+    }
+
+    public static void modifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> features) {
+        HolderSet<Biome> fen = HolderSet.direct(biomes.getOrThrow(NTBiomes.CYPRESS_FEN));
+        context.register(ADD_NESTS, new BiomeModifiers.AddFeaturesBiomeModifier(fen,
+                HolderSet.direct(features.getOrThrow(FEN_NESTS)), GenerationStep.Decoration.TOP_LAYER_MODIFICATION));
+        context.register(ADD_POOLS, new BiomeModifiers.AddFeaturesBiomeModifier(fen,
+                HolderSet.direct(features.getOrThrow(FEN_POOLS)), GenerationStep.Decoration.LAKES));
+    }
     private CypressFenFeatures() {}
 
     /**

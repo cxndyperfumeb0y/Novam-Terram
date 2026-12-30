@@ -1,0 +1,57 @@
+{
+  "type": "novamterram:reskin",
+  "biomes": "#novamterram:has_structure/desert_temple_sahel",
+  "step": "surface_structures",
+  "base": "desert_pyramid",
+  "palette": {
+    "weather": [
+      {
+        "from": "minecraft:sandstone",
+        "to": [
+          {
+            "block": "minecraft:sandstone",
+            "weight": 6
+          },
+          {
+            "block": "minecraft:sand",
+            "weight": 2
+          },
+          {
+            "block": "minecraft:coarse_dirt",
+            "weight": 2
+          },
+          {
+            "block": "minecraft:dirt",
+            "weight": 1
+          },
+          {
+            "block": "minecraft:grass_block",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "from": "minecraft:cut_sandstone",
+        "to": [
+          {
+            "block": "minecraft:cut_sandstone",
+            "weight": 6
+          },
+          {
+            "block": "minecraft:sandstone",
+            "weight": 2
+          },
+          {
+            "block": "minecraft:sand",
+            "weight": 1
+          },
+          {
+            "block": "minecraft:coarse_dirt",
+            "weight": 1
+          }
+        ]
+      }
+    ]
+  },
+  "spawn_overrides": {}
+}

@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:old_growth_pine_taiga",
+  "features": [
+    "novamterram:old_growth_pine_taiga_berries",
+    "novamterram:old_growth_pine_taiga_fallen_logs",
+    "novamterram:old_growth_pine_taiga_hollow_stumps",
+    "novamterram:old_growth_pine_taiga_snags",
+    "novamterram:old_growth_pine_taiga_boulders",
+    "novamterram:old_growth_pine_taiga_ferns",
+    "novamterram:old_growth_pine_taiga_grass",
+    "novamterram:old_growth_pine_taiga_berry_bushes",
+    "novamterram:old_growth_pine_taiga_mushrooms",
+    "novamterram:old_growth_pine_taiga_fallen_logs_more"
+  ],
+  "step": "vegetal_decoration"
+}

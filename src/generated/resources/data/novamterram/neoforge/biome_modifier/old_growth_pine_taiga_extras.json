@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:old_growth_pine_taiga",
+  "features": [
+    "novamterram:old_growth_pine_taiga_berry_glade",
+    "novamterram:old_growth_pine_taiga_mushroom_ring",
+    "novamterram:old_growth_pine_taiga_mossy_erratic",
+    "novamterram:old_growth_pine_taiga_giant_stump"
+  ],
+  "step": "vegetal_decoration"
+}

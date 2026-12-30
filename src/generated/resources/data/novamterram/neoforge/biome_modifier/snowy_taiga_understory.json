@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:snowy_taiga",
+  "features": [
+    "novamterram:snowy_taiga_berries",
+    "novamterram:snowy_taiga_fallen_logs",
+    "novamterram:snowy_taiga_hollow_stumps",
+    "novamterram:snowy_taiga_snags",
+    "novamterram:snowy_taiga_boulders",
+    "novamterram:snowy_taiga_ferns",
+    "novamterram:snowy_taiga_grass",
+    "novamterram:snowy_taiga_berry_bushes",
+    "novamterram:snowy_taiga_mushrooms",
+    "novamterram:snowy_taiga_fallen_logs_more"
+  ],
+  "step": "vegetal_decoration"
+}

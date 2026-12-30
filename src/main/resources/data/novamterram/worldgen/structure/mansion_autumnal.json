@@ -1,0 +1,15 @@
+{
+  "type": "novamterram:reskin",
+  "biomes": "#novamterram:has_structure/mansion_autumnal",
+  "step": "surface_structures",
+  "base": "woodland_mansion",
+  "palette": {
+    "from": [
+      "dark_oak"
+    ],
+    "to": "maple",
+    "rock": "slate",
+    "frame": "larch"
+  },
+  "spawn_overrides": {}
+}

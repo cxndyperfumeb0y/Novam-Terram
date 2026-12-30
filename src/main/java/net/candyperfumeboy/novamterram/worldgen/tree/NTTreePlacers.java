@@ -28,8 +28,8 @@ public class NTTreePlacers {
             DECORATORS.register("trunk_base", () -> new TreeDecoratorType<>(TrunkBaseDecorator.CODEC));
 
     // Glowing mushrooms around the foot of the Blue Grove's giant trees
-    public static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<GlowGardenDecorator>> GLOW_GARDEN =
-            DECORATORS.register("glow_garden", () -> new TreeDecoratorType<>(GlowGardenDecorator.CODEC));
+    public static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<GlowGardenTreeDecorator>> GLOW_GARDEN =
+            DECORATORS.register("glow_garden", () -> new TreeDecoratorType<>(GlowGardenTreeDecorator.CODEC));
 
     // --- TRUNKS ---
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<CypressTrunkPlacer>> CYPRESS_TRUNK_PLACER =

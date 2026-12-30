@@ -1,0 +1,14 @@
+{
+  "type": "novamterram:reskin",
+  "biomes": "#novamterram:has_structure/mansion_blackwood",
+  "step": "surface_structures",
+  "base": "woodland_mansion",
+  "palette": {
+    "from": [
+      "dark_oak"
+    ],
+    "to": "red_spruce",
+    "rock": "slate"
+  },
+  "spawn_overrides": {}
+}

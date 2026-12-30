@@ -1,7 +1,7 @@
 package net.candyperfumeboy.novamterram.worldgen.biome.features.shape;
 
 import com.mojang.serialization.Codec;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Landmarks;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.LandmarkGround;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.util.FeatureUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -75,7 +75,7 @@ public class NaturalArch extends Feature<SpireConfiguration> {
             }
         }
         if (random.nextFloat() < 0.4F) {
-            Landmarks.buriedFind(level, random, middle);   // a find on the ground between the legs, if it allows
+            LandmarkGround.buriedFind(level, random, middle);   // a find on the ground between the legs, if it allows
         }
         return true;
     }

@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "novamterram:monsoon_forest",
+  "features": [
+    "novamterram:monsoon_revamp_boulder",
+    "novamterram:monsoon_revamp_rosewood_tall",
+    "novamterram:monsoon_revamp_rosewood_leaner",
+    "novamterram:monsoon_revamp_rosewood_young",
+    "novamterram:monsoon_revamp_teak",
+    "novamterram:monsoon_revamp_banana",
+    "novamterram:monsoon_revamp_vines"
+  ],
+  "step": "vegetal_decoration"
+}

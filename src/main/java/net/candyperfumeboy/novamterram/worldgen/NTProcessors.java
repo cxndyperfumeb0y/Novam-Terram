@@ -1,8 +1,8 @@
 package net.candyperfumeboy.novamterram.worldgen;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
-import net.candyperfumeboy.novamterram.worldgen.structure.BlueSpruceVillageProcessor;
-import net.candyperfumeboy.novamterram.worldgen.structure.VillageWoodProcessor;
+import net.candyperfumeboy.novamterram.worldgen.structure.village.BlueSpruceVillageProcessor;
+import net.candyperfumeboy.novamterram.worldgen.structure.village.VillageWoodProcessor;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.neoforged.neoforge.registries.DeferredRegister;

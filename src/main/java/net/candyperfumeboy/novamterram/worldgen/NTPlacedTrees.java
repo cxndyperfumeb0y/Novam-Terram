@@ -100,18 +100,6 @@ public final class NTPlacedTrees {
     private static BlockPredicate nearby(net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> tag, int dx, int dz, int dy) {
         return BlockPredicate.matchesTag(new BlockPos(dx, dy, dz), tag);
     }
-    /** Shared tree rules for Forest and Flower Forest: dry dirt only, kept apart by spaced(). */
-    private static List<PlacementModifier> forestTrees(PlacementModifier howMany) {
-        return List.of(
-                howMany,
-                InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
-                SurfaceWaterDepthFilter.forMaxDepth(0),
-                BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT)),
-                spaced(),
-                BiomeFilter.biome());
-    }
-
     static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
 
@@ -200,24 +188,9 @@ public final class NTPlacedTrees {
         register(context, SILVERBIRCH_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVERBIRCH_SHRUB_KEY),
                 onDryGround(RarityFilter.onAverageOnceEvery(2)));
 
-        // Birch Forest: lighter stands and open glades. Old Growth Birch: thicker, taller stands.
-        // Both use the same slow noise as the Forest, so tree density, ferns and clearings line up.
-        register(context, BIRCH_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.BIRCH_FOREST_SELECTOR),
-                forestTrees(NoiseBasedCountPlacement.of(13, 160.0D, 0.5D)));
-        register(context, OLD_BIRCH_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.OLD_BIRCH_SELECTOR),
-                forestTrees(NoiseBasedCountPlacement.of(9, 160.0D, 0.55D)));
 
-        // Birch Shrubs (Understory) - No longer aquatic!
-        register(context, BIRCH_SHRUBS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BIRCH_SHRUB_KEY),
-                onDryGround(PlacementUtils.countExtra(1, 0.05f, 1)));
 
-        // Forest: thick stands and open clearings, about 9 trees a chunk on average
-        register(context, REVAMPED_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_TREE_SELECTOR),
-                forestTrees(NoiseBasedCountPlacement.of(11, 160.0D, 0.65D)));
 
-        // Flower Forest: fewer trees, so the same noise leaves wide open meadows (none at all in the deepest clearings)
-        register(context, FLOWER_FOREST_TREES_PLACED, configured.getOrThrow(NTConfiguredFeatures.FLOWER_FOREST_TREE_SELECTOR),
-                forestTrees(NoiseBasedCountPlacement.of(8, 160.0D, 0.25D)));
 
         // The rare frosted-tip spruce, among the blue firs
         register(context, BLUE_FROST_SPRUCE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY),

@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "minecraft:jungle",
+      "required": false
+    },
+    {
+      "id": "minecraft:bamboo_jungle",
+      "required": false
+    },
+    {
+      "id": "novamterram:karst_jungle",
+      "required": false
+    }
+  ]
+}

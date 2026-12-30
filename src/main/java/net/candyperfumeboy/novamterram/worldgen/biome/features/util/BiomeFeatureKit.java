@@ -4,14 +4,17 @@ import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
 import net.candyperfumeboy.novamterram.worldgen.NTPlacedTrees;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderSet;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -32,6 +35,9 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
+import net.minecraft.world.level.levelgen.placement.SurfaceWaterDepthFilter;
+import net.neoforged.neoforge.common.world.BiomeModifier;
+import net.neoforged.neoforge.common.world.BiomeModifiers;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -123,5 +129,27 @@ public final class BiomeFeatureKit {
                              net.minecraft.core.Holder<ConfiguredFeature<?, ?>> feature, List<PlacementModifier> modifiers) {
         NTPlacedFeatures.gate(group);
         NTPlacedFeatures.register(context, key, feature, modifiers);
+    }
+
+    /** Ground plants that grow under trees: any dry floor, found by the surface that ignores leaves. */
+    public static List<PlacementModifier> underCanopy(PlacementModifier howOften) {
+        return List.of(howOften, InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(0),
+                HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.biome());
+    }
+
+    @SafeVarargs
+    public static HolderSet<Biome> biomeSet(HolderGetter<Biome> biomes, ResourceKey<Biome>... keys) {
+        return HolderSet.direct(java.util.Arrays.stream(keys).map(biomes::getOrThrow).toList());
+    }
+
+    @SafeVarargs
+    public static HolderSet<PlacedFeature> featureSet(HolderGetter<PlacedFeature> features, ResourceKey<PlacedFeature>... keys) {
+        return HolderSet.direct(java.util.Arrays.stream(keys).map(features::getOrThrow).toList());
+    }
+
+    /** Registers a biome modifier that adds the given placed features to the given biomes at one generation step. */
+    public static void addFeatures(BootstrapContext<BiomeModifier> context, ResourceKey<BiomeModifier> key,
+                                   HolderSet<Biome> biomes, GenerationStep.Decoration step, HolderSet<PlacedFeature> features) {
+        context.register(key, new BiomeModifiers.AddFeaturesBiomeModifier(biomes, features, step));
     }
 }

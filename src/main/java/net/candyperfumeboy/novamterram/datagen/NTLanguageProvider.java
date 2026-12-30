@@ -253,6 +253,7 @@ public class NTLanguageProvider extends LanguageProvider {
         sections.put("features", "Features");
         sections.put("landmarks", "Landmarks");
         sections.put("villages", "Villages");
+        sections.put("structures", "Structures");
         sections.put("new_mobs", "New Mobs");
         sections.put("mob_improvements", "Mob Improvements");
         sections.forEach((section, title) -> {

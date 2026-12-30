@@ -22,7 +22,6 @@ import net.neoforged.neoforge.common.world.BiomeModifiers;
 
 import java.util.List;
 
-
 /**
  * Formerly the Misty Rainforest's features (removed in update 78); now only the Sitka spruce and hemlock sapling trees.
  */

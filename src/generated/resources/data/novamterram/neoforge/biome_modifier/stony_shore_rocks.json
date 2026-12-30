@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:stony_shore",
+  "features": [
+    "novamterram:stony_shore_stack",
+    "novamterram:stony_shore_tower",
+    "novamterram:stony_shore_arch",
+    "novamterram:stony_shore_rock",
+    "novamterram:stony_shore_cobble_rock",
+    "novamterram:stony_shore_pebbles",
+    "novamterram:stony_shore_skerry",
+    "novamterram:stony_shore_plinth",
+    "novamterram:stony_shore_needle",
+    "novamterram:stony_shore_blowhole",
+    "novamterram:stony_shore_driftwood"
+  ],
+  "step": "local_modifications"
+}

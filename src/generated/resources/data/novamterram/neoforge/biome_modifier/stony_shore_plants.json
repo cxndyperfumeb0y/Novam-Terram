@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:stony_shore",
+  "features": [
+    "novamterram:stony_shore_moss",
+    "novamterram:stony_shore_spruce",
+    "novamterram:stony_shore_krummholz",
+    "novamterram:stony_shore_thrift",
+    "novamterram:stony_shore_heath",
+    "novamterram:stony_shore_wrack"
+  ],
+  "step": "vegetal_decoration"
+}

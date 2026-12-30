@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "novamterram:jungle_temple_monsoon_forest",
+      "required": false
+    },
+    {
+      "id": "novamterram:jungle_temple_rainforest",
+      "required": false
+    },
+    {
+      "id": "novamterram:jungle_temple_karst_jungle",
+      "required": false
+    }
+  ]
+}

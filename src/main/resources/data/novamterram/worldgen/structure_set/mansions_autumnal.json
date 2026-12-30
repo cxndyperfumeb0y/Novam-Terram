@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "novamterram:config",
+      "key": "mansion_autumnal"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "novamterram:mansion_autumnal",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 56,
+    "separation": 18,
+    "salt": 71230103
+  }
+}

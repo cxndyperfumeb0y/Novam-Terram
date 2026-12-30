@@ -14,6 +14,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.features.CaveFeatures;
 import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.data.worldgen.features.VegetationFeatures;
+import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -26,6 +27,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.DiskConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedBlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
@@ -77,6 +79,11 @@ public final class KarstJungleFeatures {
     public static final ResourceKey<PlacedFeature> K_DRIPSTONE_PLACED = NTPlacedFeatures.registerKey("newbiome_k_dripstone");
     public static final ResourceKey<PlacedFeature> K_LARGE_DRIPSTONE_PLACED = NTPlacedFeatures.registerKey("newbiome_k_large_dripstone");
     public static final ResourceKey<PlacedFeature> K_LICHEN_PLACED = NTPlacedFeatures.registerKey("newbiome_k_glow_lichen");
+
+    /** The mossy pools in the karst (their own names, kept from the old swamp class). */
+    public static final ResourceKey<ConfiguredFeature<?, ?>> KARST_POOL = NTConfiguredFeatures.registerKey("karst_pool");
+    public static final ResourceKey<PlacedFeature> KARST_POOLS = NTPlacedFeatures.registerKey("karst_pools");
+    private static final ResourceKey<BiomeModifier> ADD_POOLS = NTBiomeModifiers.registerKey("karst_jungle_additions");
 
     private static ResourceKey<ConfiguredFeature<?, ?>> cKey(String name) {
         return NTConfiguredFeatures.registerKey("kj_" + name);
@@ -134,6 +141,8 @@ public final class KarstJungleFeatures {
         blooms.add(Blocks.AZALEA.defaultBlockState(), 3);
         configure(context, "blooms", Feature.RANDOM_PATCH, patch(24, 5, 2, blooms));
 
+        NTConfiguredFeatures.register(context, KARST_POOL, NTFeatures.SURFACE_POOL.get(),
+                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.MOSS_BLOCK)));
         disk(context, "moss", Blocks.MOSS_BLOCK, List.of(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.PODZOL), 2, 4);
     }
 
@@ -154,12 +163,16 @@ public final class KarstJungleFeatures {
         NTPlacedFeatures.register(context, pKey("blooms"), configured.getOrThrow(cKey("blooms")), NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(2)));
         NTPlacedFeatures.gate("terrain");
         NTPlacedFeatures.register(context, pKey("moss"), configured.getOrThrow(cKey("moss")), NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(2)));
+        NTPlacedFeatures.register(context, KARST_POOLS, configured.getOrThrow(KARST_POOL),
+                List.of(RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
     }
 
     public static void modifiers(BootstrapContext<BiomeModifier> context) {
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         HolderGetter<PlacedFeature> f = context.lookup(Registries.PLACED_FEATURE);
         HolderSet<Biome> karst = HolderSet.direct(biomes.getOrThrow(NTBiomes.KARST_JUNGLE));
+        context.register(ADD_POOLS, new BiomeModifiers.AddFeaturesBiomeModifier(karst,
+                HolderSet.direct(f.getOrThrow(KARST_POOLS)), GenerationStep.Decoration.LAKES));
         // ground plants before the trees (LOCAL_MODIFICATIONS), so they sit on the real ground
         for (String name : new String[]{"moss", "ferns", "blooms"}) {
             add(context, f, name, karst, GenerationStep.Decoration.LOCAL_MODIFICATIONS);

@@ -32,8 +32,8 @@ public class NTPlacementFilter extends PlacementFilter {
     private static final String LANDMARK = "landmark";
     private static final String SITE = "site";
     private static final String ENTRANCE = "entrance";
-    /** A landmark cell is this many chunks wide (update 152: 10, so landmarks are far apart); each cell holds at most one landmark, in one of its inner chunks. */
-    private static final int CELL = 10;
+    /** A landmark cell is this many chunks wide (update 155: 16, so landmarks are very far apart); each cell holds at most one landmark, in one of its inner chunks. */
+    private static final int CELL = 16;
 
     public static final MapCodec<NTPlacementFilter> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.STRING.optionalFieldOf("mode", CONFIG).forGetter(f -> f.mode),
@@ -113,7 +113,7 @@ public class NTPlacementFilter extends PlacementFilter {
         h ^= h >>> 33;
         int inner = cell - 2;   // the chosen chunk is never on the cell's edge, so two landmarks are never closer than two chunks
         if (cx != cellX * cell + 1 + (int) Math.floorMod(h >>> 8, (long) inner) || cz != cellZ * cell + 1 + (int) Math.floorMod(h >>> 16, (long) inner)) return false;
-        if (((h >>> 24) & 255) >= (cell == CELL ? 110 : 200)) return false;   // some cells stay empty
+        if (((h >>> 24) & 255) >= (cell == CELL ? 70 : 200)) return false;   // some cells stay empty
         int count = Math.max(1, Integer.parseInt(this.group));
         return Math.floorMod(h >>> 32, (long) count) == this.y;
     }

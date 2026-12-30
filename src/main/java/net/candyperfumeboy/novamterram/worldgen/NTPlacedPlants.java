@@ -24,15 +24,10 @@ import net.minecraft.world.level.material.Fluids;
 import java.util.List;
 
 import static net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures.*;
+import static net.candyperfumeboy.novamterram.worldgen.biome.features.util.BiomeFeatureKit.underCanopy;
 
 /** Where grass, flowers, mushrooms and other plants grow. The keys are listed in NTPlacedFeatures. */
 final class NTPlacedPlants {
-    /** Ground cover that should sit under the leaves, so it looks at the ground, not the treetops. */
-    private static List<PlacementModifier> underCanopy(PlacementModifier howOften) {
-        return List.of(howOften, InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(0),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.biome());
-    }
-
     static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
 
@@ -128,21 +123,7 @@ final class NTPlacedPlants {
         register(context, MUSKEG_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_GRASS),
                 onSurface(CountPlacement.of(2)));
 
-        register(context, TALL_HIGHLAND_BAMBOO_PLACED, configured.getOrThrow(NTConfiguredFeatures.TALL_HIGHLAND_BAMBOO),
-                List.of(
-                        PlacementUtils.countExtra(1, 0.2f, 1),            // groves per chunk
-                        InSquarePlacement.spread(),
-                        CountPlacement.of(UniformInt.of(4, 7)),           // stalks per grove
-                        RandomOffsetPlacement.horizontal(UniformInt.of(-3, 3)), // spread them out
-                        SurfaceWaterDepthFilter.forMaxDepth(0),
-                        PlacementUtils.HEIGHTMAP_TOP_SOLID,
-                        BlockPredicateFilter.forPredicate(
-                                BlockPredicate.wouldSurvive(Blocks.BAMBOO.defaultBlockState(), BlockPos.ZERO)),
-                        BiomeFilter.biome()));
 
-        // Silver Forest Flowers (Lily of the Valley & White Tulips)
-        register(context, SILVER_FOREST_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.SILVER_FOREST_FLOWERS_KEY),
-                onSurface(RarityFilter.onAverageOnceEvery(4)));
 
         register(context, AUTUMNAL_DEAD_BUSH, configured.getOrThrow(VegetationFeatures.PATCH_DEAD_BUSH),
                 onSurface(CountPlacement.of(4)));
@@ -150,35 +131,15 @@ final class NTPlacedPlants {
         register(context, MYRTLE_TALL_GRASS, configured.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
                 onSurface(RarityFilter.onAverageOnceEvery(32)));
 
-        // Low leafy oak shrubs for the forest understory (this used to be a single dead bush per chunk)
-        register(context, FOREST_SHRUBS_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_SHRUB),
-                onDryGround(PlacementUtils.countExtra(3, 0.1f, 1)));
 
         // ---- Forest and Flower Forest ground cover ----------------------------------------------------
         // All of these read the same slow noise as the tree count (the "160" below matches it), so they line up:
         // positive counts mean "where the trees are dense", negative counts mean "where the trees thin out".
 
-        // Light grass and tall grass in the open spots between stands of trees
-        register(context, FOREST_CLEARING_GRASS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
-                onSurface(NoiseBasedCountPlacement.of(-2, 160.0D, 0.15D)));
 
-        // Ferns under the thickest trees
-        register(context, FOREST_FERNS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
-                underCanopy(NoiseBasedCountPlacement.of(5, 160.0D, -0.15D)));
 
-        // Sweet berry bushes, scattered thinly
-        register(context, FOREST_BERRIES_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_BERRY_BUSH),
-                underCanopy(RarityFilter.onAverageOnceEvery(12)));
 
-        // Mushroom clumps in the deepest shade
-        register(context, FOREST_MUSHROOMS_PLACED, configured.getOrThrow(VegetationFeatures.PATCH_BROWN_MUSHROOM),
-                underCanopy(NoiseBasedCountPlacement.of(4, 160.0D, -0.25D)));
 
-        // Flower Forest meadows: wherever the trees thin out, wildflowers fill the gap
-        register(context, FLOWER_MEADOW_PLACED, configured.getOrThrow(VegetationFeatures.FLOWER_FLOWER_FOREST),
-                onSurface(NoiseBasedCountPlacement.of(-10, 160.0D, 0.05D)));
-        register(context, FLOWER_MEADOW_TALL_PLACED, configured.getOrThrow(VegetationFeatures.FOREST_FLOWERS),
-                onSurface(NoiseBasedCountPlacement.of(-4, 160.0D, 0.0D)));
 
         // Low acacia shrubs scattered through the Riverine Oasis
         register(context, RIVERINE_SHRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.RIVERINE_SHRUB_KEY),

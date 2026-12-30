@@ -81,8 +81,6 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> SILVER_SAGE_PLACED        = registerKey("silver_sage_placed");
     public static final ResourceKey<PlacedFeature> FLORAL_FAIRY_RING_PLACED  = registerKey("floral_fairy_ring_placed");
     public static final ResourceKey<PlacedFeature> ROYAL_TALL_GRASS          = registerKey("royal_tall_grass");
-    public static final ResourceKey<PlacedFeature> FOREST_FALLEN_LOG_PLACED  = registerKey("forest_fallen_log_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_BOULDER_PLACED     = registerKey("forest_boulder_placed");
 
     // --- BLUE GROVE ---
     public static final ResourceKey<PlacedFeature> BLUESPRUCE_TAIGA_PLACED_KEY  = registerKey("bluespruce_taiga_placed");
@@ -210,14 +208,6 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> MAQUIS_SUNFLOWER        = registerKey("maquis_sunflower");
     public static final ResourceKey<PlacedFeature> MAQUIS_SUGAR_CANE       = registerKey("maquis_sugar_cane");
     public static final ResourceKey<PlacedFeature> RIVERINE_SHRUB_PLACED = registerKey("riverine_shrub_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_SHRUBS_PLACED = registerKey("forest_shrubs_placed");
-    public static final ResourceKey<PlacedFeature> FLOWER_FOREST_TREES_PLACED   = registerKey("flower_forest_trees_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_CLEARING_GRASS_PLACED = registerKey("forest_clearing_grass_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_FERNS_PLACED          = registerKey("forest_ferns_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_BERRIES_PLACED        = registerKey("forest_berries_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_MUSHROOMS_PLACED      = registerKey("forest_mushrooms_placed");
-    public static final ResourceKey<PlacedFeature> FLOWER_MEADOW_PLACED         = registerKey("flower_meadow_placed");
-    public static final ResourceKey<PlacedFeature> FLOWER_MEADOW_TALL_PLACED    = registerKey("flower_meadow_tall_placed");
     // --- ANDEAN HILLS ---
     // Note: ANDEAN_VEGETATION height clamp (Y 80-180) is intentional — andesite surface rules
     // only apply at high altitude, so vegetation is restricted to match that zone.
@@ -427,22 +417,7 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> RARE_ANCIENT_OAK_PLACED    = registerKey("rare_ancient_oak_placed");
     public static final ResourceKey<PlacedFeature> MOSSY_BOULDER_PLACED       = registerKey("mossy_boulder_placed");
     public static final ResourceKey<PlacedFeature> DIORITE_MAGICAL_ROCK_PLACED = registerKey("diorite_magical_rock_placed");
-    public static final ResourceKey<PlacedFeature> REVAMPED_FOREST_TREES_PLACED = registerKey("revamped_forest_trees_placed");
-    public static final ResourceKey<PlacedFeature> TALL_HIGHLAND_BAMBOO_PLACED = registerKey("tall_highland_bamboo_placed");
     // --- BIRCH FOREST ---
-    public static final ResourceKey<PlacedFeature> FOREST_HOLLOW_LOG_PLACED     = registerKey("forest_hollow_log_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_STUMP_PLACED          = registerKey("forest_stump_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_POND_PLACED           = registerKey("forest_pond_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_RING_PLACED           = registerKey("forest_ring_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_STREAM_PLACED         = registerKey("forest_stream_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_ARCH_PLACED           = registerKey("forest_arch_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_ARCH_RARE_PLACED      = registerKey("forest_arch_rare_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_APIARY_PLACED         = registerKey("forest_apiary_placed");
-    public static final ResourceKey<PlacedFeature> FOREST_APIARY_RARE_PLACED    = registerKey("forest_apiary_rare_placed");
-    public static final ResourceKey<PlacedFeature> BIRCH_FOREST_TREES_PLACED    = registerKey("birch_forest_trees_placed");
-    public static final ResourceKey<PlacedFeature> OLD_BIRCH_TREES_PLACED       = registerKey("old_birch_trees_placed");
-    public static final ResourceKey<PlacedFeature> BIRCH_SHRUBS_PLACED          = registerKey("birch_shrubs_placed");
-    public static final ResourceKey<PlacedFeature> SILVER_FOREST_FLOWERS_PLACED = registerKey("silver_forest_flowers_placed");
 
     // --- BLUEBELL WOODS ---
     public static final ResourceKey<PlacedFeature> BLUEBELL_TREES_PLACED = registerKey("bluebell_trees_placed");
@@ -544,6 +519,9 @@ public class NTPlacedFeatures {
         gateSource = "terrain";
         NTPlacedTerrain.bootstrap(context);
         NTGeologyWorldgen.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.forest.ForestFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.forest.WoodlandFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.birch.BirchForestFeatures.placed(context);
         SahelFeatures.placed(context);
         MiomboFeatures.placed(context);
         PrairieScrubFeatures.placed(context);
@@ -566,9 +544,17 @@ public class NTPlacedFeatures {
         net.candyperfumeboy.novamterram.worldgen.biome.features.karst.KarstJungleFeatures.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.taiga.ConiferSaplingFeatures.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.taiga.TaigaFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.snowytaiga.SnowyTaigaFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.pinetaiga.OldGrowthPineTaigaFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.sprucetaiga.OldGrowthSpruceTaigaFeatures.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.darkforest.DarkForestFeatures.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.swamp.SwampFeatures.placed(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.coldcoast.ColdCoastFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.mangrove.MangroveSwampFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.bayou.CypressBayouFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.mire.MirrorMireFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.cypressfen.CypressFenFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.stonyshore.StonyShoreFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.icespikes.IceSpikesFeatures.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.mushroomfields.MushroomFieldsFeatures.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveBiomes.placed(context);
         KarstJungleFeatures.placedScenery(context);
@@ -658,12 +644,12 @@ public class NTPlacedFeatures {
             gated.add(NTPlacementFilter.config(groupFor(key)));   // a plain config read: first, so a switched-off group costs nothing
             gated.addAll(modifiers);
             cheapestFirst(gated);
-            // Update 152: every surface landmark (buttes, spires, arches, hoodoos...) not already on the landmark grid is three times rarer
+            // Update 152: every surface landmark (buttes, spires, arches, hoodoos...) not already on the landmark grid is five times rarer
             // and only stands on dry, open, level ground: never in the sea, in a tree or beside another feature's trunk
             boolean surface = modifiers.stream().anyMatch(m -> m instanceof net.minecraft.world.level.levelgen.placement.HeightmapPlacement);
             boolean placedBySite = modifiers.stream().anyMatch(m -> m instanceof NTPlacementFilter f && f.isSiteOrGrid());
             if (surface && !placedBySite && "landmarks".equals(baseGroup(key))) {
-                gated.add(1, net.minecraft.world.level.levelgen.placement.RarityFilter.onAverageOnceEvery(3));
+                gated.add(1, net.minecraft.world.level.levelgen.placement.RarityFilter.onAverageOnceEvery(5));
                 gated.add(NTPlacementFilter.site());
             }
         }

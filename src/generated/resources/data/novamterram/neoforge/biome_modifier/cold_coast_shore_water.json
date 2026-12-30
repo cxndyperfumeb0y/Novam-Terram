@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "minecraft:stony_shore",
-  "features": "novamterram:cold_coast_shore_tide_pool",
-  "step": "lakes"
-}

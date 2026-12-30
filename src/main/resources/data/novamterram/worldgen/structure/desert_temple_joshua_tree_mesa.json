@@ -1,0 +1,10 @@
+{
+  "type": "novamterram:reskin",
+  "biomes": "#novamterram:has_structure/desert_temple_joshua_tree_mesa",
+  "step": "surface_structures",
+  "base": "desert_pyramid",
+  "palette": {
+    "sandstone": "red"
+  },
+  "spawn_overrides": {}
+}

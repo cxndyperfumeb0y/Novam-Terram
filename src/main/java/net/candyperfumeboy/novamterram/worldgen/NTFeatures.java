@@ -9,6 +9,12 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.forest.Apiary;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.forest.FlowerArch;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.forest.ForestStream;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.forest.HollowLog;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.forest.MushroomRing;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.forest.Stump;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.ambersands.AmberSandsFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.autumnaltaiga.AutumnalTaigaFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.blackwood.BlackwoodForestFeatures;
@@ -17,9 +23,14 @@ import net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveFeatures
 import net.candyperfumeboy.novamterram.worldgen.biome.features.cypressfen.CypressFenFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.den.BearDen;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.den.SilverFoxDen;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.forest.ForestDetails;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.highland.HighlandFeatures;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Landmarks;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.BalancedRock;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Butte;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Cleft;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Crater;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Playa;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.RockFin;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.StandingStones;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.larchmuskeg.LarchMuskegFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.ozark.OzarkForestFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.plant.CanopyVines;
@@ -245,20 +256,20 @@ public class NTFeatures {
 
     public static final DeferredHolder<Feature<?>, SilverbirchTaigaFeatures.FallenLog> DRY_FALLEN_LOG =
             FEATURES.register("dry_fallen_log", () -> new SilverbirchTaigaFeatures.FallenLog(net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration.CODEC, false));
-    public static final DeferredHolder<Feature<?>, ForestDetails.HollowLog> FOREST_HOLLOW_LOG =
-            FEATURES.register("forest_hollow_log", () -> new ForestDetails.HollowLog(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, HollowLog> FOREST_HOLLOW_LOG =
+            FEATURES.register("forest_hollow_log", () -> new HollowLog(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, ForestDetails.Stump> FOREST_STUMP =
-            FEATURES.register("forest_stump", () -> new ForestDetails.Stump(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Stump> FOREST_STUMP =
+            FEATURES.register("forest_stump", () -> new Stump(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, ForestDetails.Apiary> FOREST_APIARY =
-            FEATURES.register("forest_apiary", () -> new ForestDetails.Apiary(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Apiary> FOREST_APIARY =
+            FEATURES.register("forest_apiary", () -> new Apiary(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, ForestDetails.MushroomRing> FOREST_MUSHROOM_RING =
-            FEATURES.register("forest_mushroom_ring", () -> new ForestDetails.MushroomRing(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, MushroomRing> FOREST_MUSHROOM_RING =
+            FEATURES.register("forest_mushroom_ring", () -> new MushroomRing(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, ForestDetails.Stream> FOREST_STREAM =
-            FEATURES.register("forest_stream", () -> new ForestDetails.Stream(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, ForestStream> FOREST_STREAM =
+            FEATURES.register("forest_stream", () -> new ForestStream(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, SealedPool> SEALED_POOL =
             FEATURES.register("sealed_pool", () -> new SealedPool(net.minecraft.world.level.levelgen.feature.configurations.DeltaFeatureConfiguration.CODEC));
@@ -295,8 +306,8 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, CanopyVines> CANOPY_VINES =
             FEATURES.register("canopy_vines", () -> new CanopyVines(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, ForestDetails.Arch> FOREST_ARCH =
-            FEATURES.register("forest_arch", () -> new ForestDetails.Arch(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, FlowerArch> FOREST_ARCH =
+            FEATURES.register("forest_arch", () -> new FlowerArch(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, BluebellWoodsFeatures.Ruin> BLUEBELL_RUIN =
             FEATURES.register("bluebell_ruin", () -> new BluebellWoodsFeatures.Ruin(NoneFeatureConfiguration.CODEC));
@@ -401,9 +412,9 @@ public class NTFeatures {
                     net.candyperfumeboy.novamterram.worldgen.biome.features.plant.SpanishMossFeature.Config.CODEC));
 
     /** A village's own banner on a post (see VillageBanner); the village template pools place it. */
-    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.structure.VillageBanner> VILLAGE_BANNER =
-            FEATURES.register("village_banner", () -> new net.candyperfumeboy.novamterram.worldgen.structure.VillageBanner(
-                    net.candyperfumeboy.novamterram.worldgen.structure.VillageBanner.Config.CODEC));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.structure.village.VillageBanner> VILLAGE_BANNER =
+            FEATURES.register("village_banner", () -> new net.candyperfumeboy.novamterram.worldgen.structure.village.VillageBanner(
+                    net.candyperfumeboy.novamterram.worldgen.structure.village.VillageBanner.Config.CODEC));
 
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.shape.BuriedFind> BURIED_FIND_LAND =
             FEATURES.register("buried_find_land", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.shape.BuriedFind(
@@ -413,20 +424,20 @@ public class NTFeatures {
                     net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC, true));
 
     // Landmarks (update 45, see Landmarks): all read SpireConfiguration
-    public static final DeferredHolder<Feature<?>, Landmarks.StandingStones> STANDING_STONES =
-            FEATURES.register("standing_stones", () -> new Landmarks.StandingStones(SpireConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, Landmarks.BalancedRock> BALANCED_ROCK =
-            FEATURES.register("balanced_rock", () -> new Landmarks.BalancedRock(SpireConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, Landmarks.Butte> BUTTE =
-            FEATURES.register("butte", () -> new Landmarks.Butte(SpireConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, Landmarks.RockFin> ROCK_FIN =
-            FEATURES.register("rock_fin", () -> new Landmarks.RockFin(SpireConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, Landmarks.Crater> CRATER =
-            FEATURES.register("crater", () -> new Landmarks.Crater(SpireConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, Landmarks.Cleft> CLEFT =
-            FEATURES.register("cleft", () -> new Landmarks.Cleft(SpireConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, Landmarks.Playa> PLAYA =
-            FEATURES.register("playa", () -> new Landmarks.Playa(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, StandingStones> STANDING_STONES =
+            FEATURES.register("standing_stones", () -> new StandingStones(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, BalancedRock> BALANCED_ROCK =
+            FEATURES.register("balanced_rock", () -> new BalancedRock(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Butte> BUTTE =
+            FEATURES.register("butte", () -> new Butte(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, RockFin> ROCK_FIN =
+            FEATURES.register("rock_fin", () -> new RockFin(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Crater> CRATER =
+            FEATURES.register("crater", () -> new Crater(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Cleft> CLEFT =
+            FEATURES.register("cleft", () -> new Cleft(SpireConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Playa> PLAYA =
+            FEATURES.register("playa", () -> new Playa(SpireConfiguration.CODEC));
 
     // Placement rules we invented (vanilla ones live in the same registry)
     public static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_TYPES =

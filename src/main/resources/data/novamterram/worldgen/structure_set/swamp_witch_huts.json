@@ -2,7 +2,7 @@
   "neoforge:conditions": [
     {
       "type": "novamterram:config",
-      "key": "witch_huts"
+      "key": "swamp_witch_hut"
     }
   ],
   "structures": [

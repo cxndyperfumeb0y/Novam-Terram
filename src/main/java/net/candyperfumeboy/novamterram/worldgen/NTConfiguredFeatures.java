@@ -383,8 +383,12 @@ public class NTConfiguredFeatures {
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         NTConfiguredTrees.bootstrap(context);
         NTConfiguredPlants.bootstrap(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.swamp.WetlandKit.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.swamp.SwampFeatures.configured(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.coldcoast.ColdCoastFeatures.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.mangrove.MangroveSwampFeatures.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.mire.MirrorMireFeatures.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.stonyshore.StonyShoreFeatures.configured(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.icespikes.IceSpikesFeatures.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.mushroomfields.MushroomFieldsFeatures.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveBiomes.configured(context);
         NTConfiguredTerrain.bootstrap(context);

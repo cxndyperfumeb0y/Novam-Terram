@@ -111,13 +111,6 @@ final class NTPlacedTerrain {
         register(context, MUSKEG_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FALLEN_LARCH_KEY),
                 onGround(RarityFilter.onAverageOnceEvery(3)));
 
-        // Vanilla Forest and Flower Forest: an occasional fallen birch log and a rare mossy boulder
-        register(context, FOREST_FALLEN_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_FALLEN_LOG),
-                List.of(RarityFilter.onAverageOnceEvery(12), InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
-                        BiomeFilter.biome()));
-        register(context, FOREST_BOULDER_PLACED, configured.getOrThrow(NTConfiguredFeatures.MOSSY_COBBLESTONE_BOULDER),
-                onGround(RarityFilter.onAverageOnceEvery(24)));
 
         // ======================================================================
         //  GEOLOGY (the numbers are: how many bodies per chunk, and the height range they sit in)
@@ -312,17 +305,6 @@ final class NTPlacedTerrain {
                         HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
                         BiomeFilter.biome()));
 
-        // Woodland details for the vanilla forests (hollow logs, stumps, ponds, bee-keeper's meadows)
-        register(context, FOREST_HOLLOW_LOG_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_HOLLOW_LOG),
-                onGround(RarityFilter.onAverageOnceEvery(24)));
-        register(context, FOREST_STUMP_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STUMP),
-                onGround(RarityFilter.onAverageOnceEvery(7)));
-        register(context, FOREST_POND_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_POND),
-                onGround(RarityFilter.onAverageOnceEvery(14)));
-        register(context, FOREST_RING_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_MUSHROOM_RING),
-                onGround(RarityFilter.onAverageOnceEvery(20)));
-        register(context, FOREST_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
-                onGround(RarityFilter.onAverageOnceEvery(16)));
         // Ozark creeks: clear streams running down the hollows
         register(context, OZARK_STREAM_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_STREAM),
                 onGround(RarityFilter.onAverageOnceEvery(7)));
@@ -372,14 +354,6 @@ final class NTPlacedTerrain {
                 onGround(RarityFilter.onAverageOnceEvery(5)));
         register(context, RAINFOREST_VINES_PLACED, configured.getOrThrow(NTConfiguredFeatures.CANOPY_VINES),
                 List.of(CountPlacement.of(6), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome()));
-        register(context, FOREST_ARCH_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ARCH),
-                onGround(RarityFilter.onAverageOnceEvery(34)));
-        register(context, FOREST_ARCH_RARE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_ARCH),
-                onGround(RarityFilter.onAverageOnceEvery(120)));
-        register(context, FOREST_APIARY_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_APIARY),
-                onGround(RarityFilter.onAverageOnceEvery(10)));
-        register(context, FOREST_APIARY_RARE_PLACED, configured.getOrThrow(NTConfiguredFeatures.FOREST_APIARY),
-                onGround(RarityFilter.onAverageOnceEvery(45)));
 
         register(context, BLUEBELL_POND_PLACED, configured.getOrThrow(NTConfiguredFeatures.BLUEBELL_POND),
                 onGround(RarityFilter.onAverageOnceEvery(9)));

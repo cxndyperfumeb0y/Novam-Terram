@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:banana_tree",
+  "config": {
+    "base_height": 5,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:banana_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:banana_stem",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 4.0
+  }
+}

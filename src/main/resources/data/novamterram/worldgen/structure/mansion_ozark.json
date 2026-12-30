@@ -1,0 +1,14 @@
+{
+  "type": "novamterram:reskin",
+  "biomes": "#novamterram:has_structure/mansion_ozark",
+  "step": "surface_structures",
+  "base": "woodland_mansion",
+  "palette": {
+    "from": [
+      "dark_oak"
+    ],
+    "to": "hickory",
+    "rock": "limestone"
+  },
+  "spawn_overrides": {}
+}

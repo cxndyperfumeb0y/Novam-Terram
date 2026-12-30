@@ -16,7 +16,7 @@ import net.candyperfumeboy.novamterram.worldgen.biome.features.piedmont.Piedmont
 import net.candyperfumeboy.novamterram.worldgen.biome.features.prairie.PrairieScrubFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.sahel.SahelFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.silverbirch.SilverbirchTaigaFeatures;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.swamp.SwampFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.bayou.CypressBayouFeatures;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.particles.ParticleTypes;
@@ -804,16 +804,16 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.FEN_MOSS_PLACED,
                 NTPlacedFeatures.CYPRESS_WATERLILY,
                 NTPlacedFeatures.CYPRESS_LILY_PLACED,
-                SwampFeatures.BAYOU_DEATHCAPS,
-                SwampFeatures.BAYOU_INKCAPS,
-                SwampFeatures.BAYOU_BIG_DEATHCAP,
+                CypressBayouFeatures.BAYOU_DEATHCAPS,
+                CypressBayouFeatures.BAYOU_INKCAPS,
+                CypressBayouFeatures.BAYOU_BIG_DEATHCAP,
                 NTPlacedFeatures.CYPRESS_GRASS_PLACED,
                 NTPlacedFeatures.FEN_REEDS_PLACED,
                 NTPlacedFeatures.FEN_TALL_GRASS_PLACED,
                 NTPlacedFeatures.FEN_FERN_PLACED,
                 NTPlacedFeatures.FEN_FLOWERS_PLACED,
                 NTPlacedFeatures.FEN_CANE_PLACED,
-                SwampFeatures.BAYOU_MOSS);   // last: the moss hangs from trees that must already stand
+                CypressBayouFeatures.BAYOU_MOSS);   // last: the moss hangs from trees that must already stand
 
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 8, 1, 3);
         spawn(spawns, MobCategory.CREATURE, NTEntities.OWL.get(), 12, 1, 2);

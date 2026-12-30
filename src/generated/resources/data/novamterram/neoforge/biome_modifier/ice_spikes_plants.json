@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:ice_spikes",
+  "features": [
+    "novamterram:ice_spikes_frost_blooms",
+    "novamterram:ice_spikes_frost_spruce",
+    "novamterram:ice_spikes_snowy_spruce",
+    "novamterram:ice_spikes_flora",
+    "novamterram:ice_spikes_ferns",
+    "novamterram:ice_spikes_rime",
+    "novamterram:ice_spikes_hare_burrow"
+  ],
+  "step": "vegetal_decoration"
+}

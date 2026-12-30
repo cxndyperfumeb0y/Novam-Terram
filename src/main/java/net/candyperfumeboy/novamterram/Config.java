@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram;
 
+import net.candyperfumeboy.novamterram.worldgen.structure.StructureCatalog;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class Config {
@@ -319,33 +320,54 @@ public class Config {
     // (villages that already generated stay). ---
     public static final ModConfigSpec.BooleanValue ENABLE_VILLAGES = toggle("villages.enable_villages",
             "Master switch for all of our villages. Off means none of them generate, whatever their own switches say.", true);
-    public static final java.util.List<String> VILLAGE_IDS = java.util.List.of("blue_spruce", "blackwood", "autumnal", "miombo", "piedmont",
-            "ozark", "willow", "jungle", "rainforest", "sparse_jungle", "monsoon", "amber_sands", "bayou", "swamp");
-    private static final java.util.Map<String, ModConfigSpec.BooleanValue> VILLAGES = new java.util.LinkedHashMap<>();
+    /** One switch per structure, by config key: villages under villages.*, everything else under structures.* (see StructureCatalog). */
+    private static final java.util.Map<String, ModConfigSpec.BooleanValue> OWN_SWITCH = new java.util.LinkedHashMap<>();
+    /** The group switch of each re-skinned structure kind (mansions, desert temples, jungle temples, witch huts). */
+    private static final java.util.Map<StructureCatalog.Kind, ModConfigSpec.BooleanValue> GROUP_SWITCH = new java.util.EnumMap<>(StructureCatalog.Kind.class);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_STRUCTURES = toggle("structures.enable_structures",
+            "Master switch for the vanilla structures re-skinned in our biomes (woodland mansions, desert temples, jungle temples and witch huts). Off means none of them generate, whatever their own switches say.", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_MANSIONS = toggle("structures.enable_mansions",
+            "Should woodland mansions of the local wood and stone generate in our biomes (Blue Grove, Blackwood Forest, Autumnal Taiga, Ozark Forest)? Vanilla's own mansion in the Dark Forest is not affected.", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_DESERT_TEMPLES = toggle("structures.enable_desert_temples",
+            "Should desert temples of the local sandstone generate in Amber Sands, the Sahel and the Joshua Tree Mesa?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_JUNGLE_TEMPLES = toggle("structures.enable_jungle_temples",
+            "Should jungle temples of the local stone generate in the Monsoon Forest, the Rainforest and karst jungles?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_WITCH_HUTS = toggle("villages.enable_swamp_witch_huts",
+            "Should the cypress and alder witch huts generate in the Cypress Fen and the cool Swamp? (They replace the vanilla swamp hut there; the mangrove swamp keeps the vanilla one.)", true);
     static {
-        java.util.Map<String, String> where = java.util.Map.ofEntries(
-                java.util.Map.entry("blue_spruce", "the Blue Grove"), java.util.Map.entry("blackwood", "the Blackwood Forest"),
-                java.util.Map.entry("autumnal", "the Autumnal Taiga"), java.util.Map.entry("miombo", "the Miombo Woodland"),
-                java.util.Map.entry("piedmont", "the Piedmont"), java.util.Map.entry("ozark", "the Ozark Forest"),
-                java.util.Map.entry("willow", "the Willow Bottomland"), java.util.Map.entry("jungle", "jungles, bamboo jungles and karst jungles"),
-                java.util.Map.entry("rainforest", "the Rainforest"), java.util.Map.entry("sparse_jungle", "sparse jungles"),
-                java.util.Map.entry("monsoon", "the Monsoon Forest"), java.util.Map.entry("amber_sands", "Amber Sands"),
-                java.util.Map.entry("bayou", "the Cypress Bayou"), java.util.Map.entry("swamp", "the cool Swamp"));
-        for (String id : VILLAGE_IDS) {
-            VILLAGES.put(id, toggle("villages.enable_" + id + "_village", "Should the " + id.replace('_', ' ') + " village generate in " + where.get(id) + "?", true));
+        GROUP_SWITCH.put(StructureCatalog.Kind.MANSION, ENABLE_MANSIONS);
+        GROUP_SWITCH.put(StructureCatalog.Kind.DESERT_TEMPLE, ENABLE_DESERT_TEMPLES);
+        GROUP_SWITCH.put(StructureCatalog.Kind.JUNGLE_TEMPLE, ENABLE_JUNGLE_TEMPLES);
+        GROUP_SWITCH.put(StructureCatalog.Kind.WITCH_HUT, ENABLE_WITCH_HUTS);
+        for (StructureCatalog.Entry entry : StructureCatalog.ALL) {
+            if (entry.kind() == StructureCatalog.Kind.VILLAGE) {
+                OWN_SWITCH.put(entry.key(), toggle("villages.enable_" + entry.key() + "_village",
+                        "Should the " + entry.key().replace('_', ' ') + " village generate in " + entry.where() + "?", true));
+            } else {
+                OWN_SWITCH.put(entry.key(), toggle("structures.enable_" + entry.key(),
+                        "Should the " + entry.kind().noun + " of " + entry.where() + " generate?", true));
+            }
         }
     }
 
-    public static final ModConfigSpec.BooleanValue ENABLE_WITCH_HUTS = toggle("villages.enable_swamp_witch_huts", "Should the cypress and alder witch huts generate in the Cypress Bayou and the cool Swamp? (They replace the vanilla swamp hut there; the mangrove swamp keeps the vanilla one.)", true);
-
-    /** True if the named village may generate (its own switch and the master switch). Safe to call before the config has loaded. "witch_huts" is the swamp witch huts' own switch. */
-    public static boolean villageEnabled(String id) {
+    /**
+     * True if the structure with this config key may generate: its own switch, its group's switch and the master switch
+     * (villages: the villages master switch). Used by the {@code novamterram:config} condition on the structure sets.
+     * Safe to call before the config has loaded.
+     */
+    public static boolean villageEnabled(String key) {
         try {
-            if ("witch_huts".equals(id)) {
-                return ENABLE_WITCH_HUTS.get();
+            StructureCatalog.Entry entry = StructureCatalog.byKey(key);
+            ModConfigSpec.BooleanValue own = OWN_SWITCH.get(key);
+            if (entry == null) {
+                return true;
             }
-            ModConfigSpec.BooleanValue own = VILLAGES.get(id);
-            return ENABLE_VILLAGES.get() && (own == null || own.get());
+            boolean ownOn = own == null || own.get();
+            if (entry.kind() == StructureCatalog.Kind.VILLAGE) {
+                return ENABLE_VILLAGES.get() && ownOn;
+            }
+            return ENABLE_STRUCTURES.get() && GROUP_SWITCH.get(entry.kind()).get() && ownOn;
         } catch (IllegalStateException notLoadedYet) {
             return true;
         }

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "novamterram:swamp_witch_hut",
+      "required": false
+    },
+    {
+      "id": "novamterram:bayou_witch_hut",
+      "required": false
+    }
+  ]
+}

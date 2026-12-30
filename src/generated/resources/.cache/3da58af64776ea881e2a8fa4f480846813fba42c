@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-28T01:43:27.4797994	Tags for minecraft:worldgen/biome mod id novamterram
+// 1.21.1	2026-12-30T17:07:08.6854593	Tags for minecraft:worldgen/biome mod id novamterram
 9a235c43a17d6405c08616a900ae67867317678b data/c/tags/worldgen/biome/is_aquatic.json
 c818fe927a04c7468470b235c8f39a09c617b9ca data/c/tags/worldgen/biome/is_cave.json
 2e804d0cfb6d6fe9e604a90c44aa2acc434688f4 data/c/tags/worldgen/biome/is_cold/overworld.json
@@ -27,9 +27,7 @@ e17988194628cfd0309c17c67f8b4e6eee24baa1 data/c/tags/worldgen/biome/is_tree/deci
 34b7d9083b84ca253e7eed7dd6746200524fe686 data/c/tags/worldgen/biome/is_wet/overworld.json
 875e2211fb832897c8347882a6aec268245bfdea data/c/tags/worldgen/biome/is_windswept.json
 9a235c43a17d6405c08616a900ae67867317678b data/minecraft/tags/worldgen/biome/has_structure/buried_treasure.json
-0f5f7b4cb30a6673dfd7182ab6d070c287b1b133 data/minecraft/tags/worldgen/biome/has_structure/desert_pyramid.json
 caf424ce3711e05ea0666b97e742e023809a1026 data/minecraft/tags/worldgen/biome/has_structure/igloo.json
-f871b967aa8d62399ea0e5e6707846d826985a28 data/minecraft/tags/worldgen/biome/has_structure/jungle_temple.json
 7a2c9e38dacf83d2e660f787f98ebda7be9756a2 data/minecraft/tags/worldgen/biome/has_structure/mineshaft.json
 53a11ff971259ac115c44242662a4f5b3d1fbf1a data/minecraft/tags/worldgen/biome/has_structure/mineshaft_mesa.json
 176d85c6f84939a1f4725ad00b3f9fd55cdc234b data/minecraft/tags/worldgen/biome/has_structure/pillager_outpost.json
@@ -58,4 +56,30 @@ fbb6f7227493d996781526552e5990be4c63fcd2 data/novamterram/tags/worldgen/biome/ha
 e304498c4094409eb18f899e938e6b306129b262 data/novamterram/tags/worldgen/biome/has_rhyolite.json
 a335a60288f72343a65df779116583568c300eb5 data/novamterram/tags/worldgen/biome/has_serpentinite.json
 4b626e59ff8f12d5d1ab2cf7b20ffcfeebed0b0e data/novamterram/tags/worldgen/biome/has_slate.json
+c0c26d9f57ca623236830c5ce5f3bf409b047a23 data/novamterram/tags/worldgen/biome/has_structure/bayou_witch_hut.json
+98f9c3edb67e144e1758013f79ea383501d35968 data/novamterram/tags/worldgen/biome/has_structure/blue_spruce_village.json
+0f5f7b4cb30a6673dfd7182ab6d070c287b1b133 data/novamterram/tags/worldgen/biome/has_structure/desert_temple_amber_sands.json
+53a11ff971259ac115c44242662a4f5b3d1fbf1a data/novamterram/tags/worldgen/biome/has_structure/desert_temple_joshua_tree_mesa.json
+0516162775780d691b09d20aef0911907b09d319 data/novamterram/tags/worldgen/biome/has_structure/desert_temple_sahel.json
+0ecdb5e1fad60a6b655aeb859438358d2f7fd8ab data/novamterram/tags/worldgen/biome/has_structure/jungle_temple_karst_jungle.json
+3c8baa043208a97188a5eabe71a8f9fb04033dfb data/novamterram/tags/worldgen/biome/has_structure/jungle_temple_monsoon_forest.json
+f871b967aa8d62399ea0e5e6707846d826985a28 data/novamterram/tags/worldgen/biome/has_structure/jungle_temple_rainforest.json
+fe27fa7998873e3ab1680034f8b114d13d74dd0a data/novamterram/tags/worldgen/biome/has_structure/mansion_autumnal.json
+84ba4528cdf22192d5e654dddc9bbd08be4750c1 data/novamterram/tags/worldgen/biome/has_structure/mansion_blackwood.json
+98f9c3edb67e144e1758013f79ea383501d35968 data/novamterram/tags/worldgen/biome/has_structure/mansion_blue_grove.json
+ac7c5a3783ae51e1872291ddeec4df8dc6e77013 data/novamterram/tags/worldgen/biome/has_structure/mansion_ozark.json
+708abd2919b6d549de0950875fa461b38d2a95ce data/novamterram/tags/worldgen/biome/has_structure/swamp_witch_hut.json
+0f5f7b4cb30a6673dfd7182ab6d070c287b1b133 data/novamterram/tags/worldgen/biome/has_structure/village_amber_sands.json
+fe27fa7998873e3ab1680034f8b114d13d74dd0a data/novamterram/tags/worldgen/biome/has_structure/village_autumnal.json
+c0c26d9f57ca623236830c5ce5f3bf409b047a23 data/novamterram/tags/worldgen/biome/has_structure/village_bayou.json
+84ba4528cdf22192d5e654dddc9bbd08be4750c1 data/novamterram/tags/worldgen/biome/has_structure/village_blackwood.json
+f1e0b1b7bd3a2856abffd96237033b4bcda1314c data/novamterram/tags/worldgen/biome/has_structure/village_jungle.json
+7a2ddb00074b1fc40635f2cf0c5ff6193b16e869 data/novamterram/tags/worldgen/biome/has_structure/village_miombo.json
+3c8baa043208a97188a5eabe71a8f9fb04033dfb data/novamterram/tags/worldgen/biome/has_structure/village_monsoon.json
+ac7c5a3783ae51e1872291ddeec4df8dc6e77013 data/novamterram/tags/worldgen/biome/has_structure/village_ozark.json
+46cdd37acdf1d78898d84f20ca97660e858140d6 data/novamterram/tags/worldgen/biome/has_structure/village_piedmont.json
+f871b967aa8d62399ea0e5e6707846d826985a28 data/novamterram/tags/worldgen/biome/has_structure/village_rainforest.json
+91fcc8d435bdafd9651591a18896a6e5a3dba107 data/novamterram/tags/worldgen/biome/has_structure/village_sparse_jungle.json
+708abd2919b6d549de0950875fa461b38d2a95ce data/novamterram/tags/worldgen/biome/has_structure/village_swamp.json
+752b209ced01a07e71c6f6b50d2dbd0bf810a631 data/novamterram/tags/worldgen/biome/has_structure/village_willow.json
 3ef2c142d64c64b42a84cfaa1a8b74f84652bd5d data/novamterram/tags/worldgen/biome/has_travertine.json
