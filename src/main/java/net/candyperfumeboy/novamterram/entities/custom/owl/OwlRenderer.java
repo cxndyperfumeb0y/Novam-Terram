@@ -22,7 +22,7 @@ public class OwlRenderer extends MobRenderer<OwlEntity, OwlModel> {
 
     @Override
     public ResourceLocation getTextureLocation(OwlEntity owl) {
-        boolean asleep = owl.isRoosting();
+        boolean asleep = owl.isAsleepForRender();
         if (owl.getKind() == OwlEntity.SCREECH) {
             return asleep ? SCREECH_ASLEEP : SCREECH;
         }

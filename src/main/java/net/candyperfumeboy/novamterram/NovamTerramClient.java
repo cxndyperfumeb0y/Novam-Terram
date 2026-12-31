@@ -127,11 +127,6 @@ public class NovamTerramClient {
                     net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.WOLF, net.minecraft.world.entity.animal.Wolf::isTame));
         }
         if (event.getRenderer(EntityType.CAMEL) instanceof net.minecraft.client.renderer.entity.CamelRenderer renderer) {
-            // the coat is a whole redrawn camel texture; the saddle and bridle in it are left as in vanilla
-            renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.coats.VanillaCoatLayer<>(renderer,
-                    e -> ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "textures/entity/camel/camel_"
-                            + net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.CAMEL_NAMES[net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.get(e)] + ".png"),
-                    net.candyperfumeboy.novamterram.entities.custom.coats.MobCoats.CAMEL, e -> false));
             renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.herd.HerdMarkingLayer<>(renderer, "camel"));
             renderer.addLayer(new net.candyperfumeboy.novamterram.entities.custom.camel.CamelArmorLayer(renderer));
         }

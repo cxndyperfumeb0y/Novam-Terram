@@ -95,7 +95,7 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
         if (!this.level().isClientSide) {
             this.updatePersistentAnger((ServerLevel) this.level(), true);
             // Cubs ride on a grown bear's back for a while, then climb off (and always once they grow up).
-            if (this.getVehicle() instanceof BrownBearEntity && (!this.isBaby() || this.getRandom().nextInt(600) == 0)) {
+            if (this.getVehicle() instanceof BrownBearEntity mother && (!this.isBaby() || mother.isInWater() || this.getRandom().nextInt(600) == 0)) {
                 this.stopRiding();
                 this.cubRideCooldown = 1200;
             }
@@ -103,7 +103,7 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
             if (this.isBaby() && !this.isPassenger() && this.cubRideCooldown == 0 && this.getTarget() == null
                     && this.tickCount % 20 == 0 && this.getRandom().nextInt(25) == 0) {
                 for (BrownBearEntity parent : this.level().getEntitiesOfClass(BrownBearEntity.class, this.getBoundingBox().inflate(4.0D))) {
-                    if (!parent.isBaby() && parent.getPassengers().isEmpty() && !parent.isPassenger()) {
+                    if (!parent.isBaby() && parent.getPassengers().isEmpty() && !parent.isPassenger() && !parent.isInWater()) {
                         this.startRiding(parent, true);
                         break;
                     }

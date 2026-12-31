@@ -103,6 +103,7 @@ public class SunBearEntity extends AbstractNTBear implements NeutralMob {
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2D, true));
         this.goalSelector.addGoal(3, new BabyScavengerGoal(this, SCAVENGE_FOODS::test));
         this.goalSelector.addGoal(4, new BreedGoal(this, 1.0D));
+        this.goalSelector.addGoal(5, new net.minecraft.world.entity.ai.goal.FollowParentGoal(this, 1.25D));
         this.goalSelector.addGoal(5, new TemptGoal(this, 1.1D, this::isFood, false));
         this.goalSelector.addGoal(6, new SipHoneyGoal(this));
         this.goalSelector.addGoal(7, new PickFruitGoal(this));
@@ -115,11 +116,44 @@ public class SunBearEntity extends AbstractNTBear implements NeutralMob {
         this.targetSelector.addGoal(2, new ResetUniversalAngerTargetGoal<>(this, false));
     }
 
+    // ---------------------------------------------------------------- cubs on the back
+
+    private int cubRideCooldown;
+
+    /** Cubs ride on a grown bear's back for a while, then climb off (always once grown, or when the mother takes to the water). */
+    private void cubRiding() {
+        if (this.getVehicle() instanceof SunBearEntity mother
+                && (!this.isBaby() || mother.isInWater() || this.getRandom().nextInt(600) == 0)) {
+            this.stopRiding();
+            this.cubRideCooldown = 1200;
+        }
+        if (this.cubRideCooldown > 0) this.cubRideCooldown--;
+        if (this.isBaby() && !this.isPassenger() && this.cubRideCooldown == 0 && this.getTarget() == null
+                && this.tickCount % 20 == 0 && this.getRandom().nextInt(25) == 0) {
+            for (SunBearEntity parent : this.level().getEntitiesOfClass(SunBearEntity.class, this.getBoundingBox().inflate(4.0D))) {
+                if (!parent.isBaby() && parent.getPassengers().isEmpty() && !parent.isPassenger() && !parent.isInWater() && parent.onGround()) {
+                    this.startRiding(parent, true);
+                    break;
+                }
+            }
+        }
+    }
+
+    @Override
+    public void positionRider(net.minecraft.world.entity.Entity passenger, MoveFunction moveFunction) {
+        if (!this.hasPassenger(passenger)) return;
+        float radian = this.yBodyRot * ((float) Math.PI / 180F);
+        double back = -0.3D;
+        moveFunction.accept(passenger, this.getX() + back * net.minecraft.util.Mth.sin(radian),
+                this.getY() + this.getBbHeight() * 0.8D, this.getZ() - back * net.minecraft.util.Mth.cos(radian));
+    }
+
     // ---------------------------------------------------------------- climbing
 
     @Override
     public void tick() {
         super.tick();
+        if (!this.level().isClientSide) this.cubRiding();
         if (!this.level().isClientSide) {
             this.updatePersistentAnger((ServerLevel) this.level(), true);
             this.handleClimbing();

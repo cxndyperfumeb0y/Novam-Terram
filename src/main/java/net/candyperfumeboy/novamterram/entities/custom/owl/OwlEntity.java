@@ -60,6 +60,7 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
 
     private static final EntityDataAccessor<Integer> DATA_KIND = SynchedEntityData.defineId(OwlEntity.class, EntityDataSerializers.INT);
     private int roostAirTicks;
+    private int roostShownTicks;
     private static final EntityDataAccessor<Boolean> DATA_ROOSTING = SynchedEntityData.defineId(OwlEntity.class, EntityDataSerializers.BOOLEAN);
 
     /** The player this owl has come to trust (fed it), and for how many more ticks the owl remembers. */
@@ -105,6 +106,8 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
 
     public int getKind() { return Math.max(BARRED, this.entityData.get(DATA_KIND)); }
     public void setKind(int kind) { this.entityData.set(DATA_KIND, kind); }
+    /** True once the owl has been roosting for half a second without a break: the sleeping skin only shows then. */
+    public boolean isAsleepForRender() { return this.roostShownTicks >= 10; }
     public boolean isRoosting() { return this.entityData.get(DATA_ROOSTING); }
     public void setRoosting(boolean roosting) { this.entityData.set(DATA_ROOSTING, roosting); }
 
@@ -267,6 +270,8 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
     public void tick() {
         super.tick();
         this.airTicks = this.onGround() ? 0 : this.airTicks + 1;
+        // for the renderer: how long the owl has been roosting without a break (so a state that flips for a tick never shows a sleeping skin)
+        this.roostShownTicks = isRoosting() ? Math.min(this.roostShownTicks + 1, 100) : 0;
         if (!this.level().isClientSide && this.entityData.get(DATA_KIND) == UNSET) {
             pickKind();
         }

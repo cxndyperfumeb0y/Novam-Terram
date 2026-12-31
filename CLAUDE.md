@@ -723,3 +723,10 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 - **Mega jungle canopies:** `TreeBuilder.bridge()` now drops clumps too far to join (were left floating, persistent) and is called in Rainforest, SparseJungle, Canopy, Dipterocarp, CalderaBanyan, Cloud, Mangrove and Jacaranda trees.
 - **Unverified (can't compile here):** island kind noise numbers and the new caldera / ember conditions, the two mixins (added overrides of `getVehicleAttachmentPoint`), mooshroom NBT brown trick, surface-rule bands, marble temple, spawn placements of dolphins in rivers.
 - Note: `prune.py` replaces `import net.minecraft.world.level.block.*;` with a fixed list; run `imports.py` afterwards and restore missing imports.
+
+## Update 164: seal eyes, owl flicker, camel coats removed, smaller goat bell, bear audit
+- Seal spotted coats: the median filter in update 163 had wiped the faces; the original head-front (eyes, nose) is restored on harbor/grey/ringed/leopard, so all eight coats share the same eyes.
+- Owl: `OwlEntity.isAsleepForRender()` (roosting for 10 ticks in a row) drives the sleeping skin in `OwlRenderer`, so a roost state that flips never flashes the other texture.
+- Camel coats removed (`MobCoats.CAMEL*`, the layer in `NovamTerramClient`, the four `camel_*.png` coats); camels are vanilla again (armor and herd markings stay).
+- `GoatBellLayer`: collar 4x1x3, bell 2x2x2 pixels.
+- Bears: Sun bear gained follow-the-mother and cubs riding on the back (same rules as brown); spectacled gained follow-the-mother; cubs never mount a mother in the water and dismount when she swims (all four bears plus panda).

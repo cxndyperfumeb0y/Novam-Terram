@@ -22,7 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.animal.goat.Goat;
 
 /**
- * The bell on a belled goat: a thin leather collar and a small gold bell under the chin. The position was set by
+ * The bell on a belled goat: a thin leather collar (4 by 3 pixels) and a tiny gold bell (2 pixels) under the chin. The position was set by
  * eye from the goat model's numbers and has never been seen in game, so nudge the offsets in {@link #createLayer()}.
  */
 public class GoatBellLayer extends RenderLayer<Goat, GoatModel<Goat>> {
@@ -38,10 +38,10 @@ public class GoatBellLayer extends RenderLayer<Goat, GoatModel<Goat>> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition part = mesh.getRoot();
         // collar band and the bell hanging from it (model-space pixels; y grows downward, 24 is the ground)
-        part.addOrReplaceChild("collar", CubeListBuilder.create().texOffs(0, 0).addBox(-3.0F, 0.0F, -2.0F, 6.0F, 1.0F, 5.0F),
+        part.addOrReplaceChild("collar", CubeListBuilder.create().texOffs(0, 0).addBox(-2.0F, 0.0F, -1.5F, 4.0F, 1.0F, 3.0F),
                 PartPose.offset(1.0F, 15.0F, -8.0F));
-        part.addOrReplaceChild("bell", CubeListBuilder.create().texOffs(0, 6).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 3.0F, 3.0F),
-                PartPose.offset(1.0F, 16.0F, -9.5F));
+        part.addOrReplaceChild("bell", CubeListBuilder.create().texOffs(0, 6).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 2.0F, 2.0F),
+                PartPose.offset(1.0F, 16.0F, -9.0F));
         return LayerDefinition.create(mesh, 16, 16);
     }
 

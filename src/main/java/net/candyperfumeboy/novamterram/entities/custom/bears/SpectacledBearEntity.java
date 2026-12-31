@@ -94,6 +94,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
         this.goalSelector.addGoal(7, new TreeNestGoal(this));
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D, true));
         this.goalSelector.addGoal(4, new BreedGoal(this, 1.0D));
+        this.goalSelector.addGoal(5, new net.minecraft.world.entity.ai.goal.FollowParentGoal(this, 1.25D));
         this.goalSelector.addGoal(5, new TemptGoal(this, 1.1D, stack -> this.isFood(stack), false));
         this.goalSelector.addGoal(6, new BromeliadGrazeGoal(this, 1.0D, 12));
         this.goalSelector.addGoal(8, new BearDanceGoal(this));
@@ -119,14 +120,14 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
             this.updatePersistentAnger((ServerLevel)this.level(), true);
             this.handleClimbing();
             // Cubs climb off again after a while (and once they grow up).
-            if (this.getVehicle() instanceof SpectacledBearEntity && (!this.isBaby() || this.getRandom().nextInt(600) == 0)) {
+            if (this.getVehicle() instanceof SpectacledBearEntity mother && (!this.isBaby() || mother.isInWater() || this.getRandom().nextInt(600) == 0)) {
                 this.stopRiding();
             }
 
             if (this.isBaby() && this.getTarget() == null && this.getRandom().nextInt(500) == 0) {
                 List<SpectacledBearEntity> parents = this.level().getEntitiesOfClass(SpectacledBearEntity.class, this.getBoundingBox().inflate(5.0D));
                 for (SpectacledBearEntity parent : parents) {
-                    if (!parent.isBaby() && parent.getPassengers().isEmpty()) {
+                    if (!parent.isBaby() && parent.getPassengers().isEmpty() && !parent.isInWater() && !parent.isVehicle()) {
                         this.startRiding(parent);
                         break;
                     }
