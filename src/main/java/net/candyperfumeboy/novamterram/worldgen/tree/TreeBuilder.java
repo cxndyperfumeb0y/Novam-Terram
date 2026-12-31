@@ -5,7 +5,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.BeehiveBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -191,7 +196,7 @@ public final class TreeBuilder {
 
     /**
      * Joins every separate clump of planned leaves to the mass that is connected to the wood, with a short run of leaves,
-     * so a crown made of plates or clouds never has a floating piece.
+     * so a crown made of plates or clouds never has a floating piece (a piece too far away to join is dropped).
      */
     void bridge() {
         Set<BlockPos> reached = new HashSet<>();
@@ -227,10 +232,12 @@ public final class TreeBuilder {
                     }
                 }
             }
-            reached.addAll(clump);
             if (bestFrom == null || best > 12) {
+                // too far from the tree to be joined to it by a short run of leaves: a loose piece, so it is not grown at all
+                leaves.keySet().removeAll(clump);
                 continue;
             }
+            reached.addAll(clump);
             BlockPos at = bestFrom;
             while (!at.equals(bestTo)) {
                 int dx = Integer.signum(bestTo.getX() - at.getX());

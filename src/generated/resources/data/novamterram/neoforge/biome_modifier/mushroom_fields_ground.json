@@ -3,11 +3,8 @@
   "biomes": "minecraft:mushroom_fields",
   "features": [
     "novamterram:mushroom_soapstone_boulder_placed",
-    "novamterram:mushroom_moss_ground_placed",
-    "novamterram:mushroom_coarse_ground_placed",
-    "novamterram:mushroom_rooted_ground_placed",
-    "novamterram:mushroom_dirt_ground_placed",
-    "novamterram:mushroom_podzol_hollow_placed"
+    "novamterram:mushroom_soapstone_spire_placed",
+    "novamterram:mushroom_spore_basin_placed"
   ],
   "step": "local_modifications"
 }

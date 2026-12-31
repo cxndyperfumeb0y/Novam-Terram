@@ -7,9 +7,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A woven twig nest, half a block tall. Owls prefer to roost on one, and feathers drop more often from a nesting owl. */
+/** A woven twig nest, a shallow bowl, 12 by 12 pixels and 5 tall. Owls prefer to roost on one, and feathers drop more often from a nesting owl. */
 public class OwlNestBlock extends Block {
-    private static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 8.0D, 16.0D);
+    private static final VoxelShape SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 5.0D, 14.0D);
 
     public OwlNestBlock(Properties properties) {
         super(properties);

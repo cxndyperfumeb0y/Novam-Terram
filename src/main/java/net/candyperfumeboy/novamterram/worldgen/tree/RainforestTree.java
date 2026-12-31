@@ -62,6 +62,7 @@ public class RainforestTree extends Feature<HandTreeConfiguration> {
             case UNDERSTORY -> { understory(tree, origin, height, radius, log, random); curtains = 1; curtainLength = 3; }
             default -> { palm(tree, origin, height, log, random); curtains = 0; curtainLength = 0; }
         }
+        tree.bridge();
         tree.finish();
         if (this.style != Style.PALM) {
             cocoa(level, origin, height, log, random);

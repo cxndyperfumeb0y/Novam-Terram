@@ -61,6 +61,15 @@ public final class BiomeFeatureKit {
                 new SimpleBlockConfiguration(new WeightedStateProvider(blocks))));
     }
 
+    /** As patch(), but each block needs air at its spot and a solid block under it: nothing ever hangs in the air or sits on water. */
+    public static RandomPatchConfiguration groundedPatch(int tries, int xz, int y, SimpleWeightedRandomList.Builder<BlockState> blocks) {
+        return new RandomPatchConfiguration(tries, xz, y, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(new WeightedStateProvider(blocks)),
+                net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.allOf(
+                        net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                        net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.solid(new net.minecraft.core.Vec3i(0, -1, 0)))));
+    }
+
     public static BlockState s(Block block) {
         return block.defaultBlockState();
     }

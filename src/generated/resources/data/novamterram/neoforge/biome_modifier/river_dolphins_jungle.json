@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle",
+    "minecraft:mangrove_swamp",
+    "novamterram:rainforest",
+    "novamterram:monsoon_forest",
+    "novamterram:karst_jungle"
+  ],
+  "spawners": {
+    "type": "minecraft:dolphin",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 1
+  }
+}

@@ -118,7 +118,7 @@ public abstract class AbstractNTBear extends Animal {
     }
 
     @Override
-    protected float getWaterSlowDown() { return 0.98F; }
+    protected float getWaterSlowDown() { return 0.9F; }
 
     @Override
     public void addAdditionalSaveData(CompoundTag c) {

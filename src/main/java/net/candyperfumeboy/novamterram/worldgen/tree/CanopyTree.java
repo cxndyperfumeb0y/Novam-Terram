@@ -81,6 +81,7 @@ public class CanopyTree extends Feature<HandTreeConfiguration> {
         for (BlockPos end : ends) {
             tree.blob(end.above(), radius * 0.55, 1.4, radius * 0.55, 1F);
         }
+        tree.bridge();
         tree.finish();
 
         // 5. Vines from the rim

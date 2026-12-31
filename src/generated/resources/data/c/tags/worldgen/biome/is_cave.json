@@ -35,6 +35,10 @@
     {
       "id": "novamterram:rootmire",
       "required": false
+    },
+    {
+      "id": "novamterram:fungal_reach",
+      "required": false
     }
   ]
 }

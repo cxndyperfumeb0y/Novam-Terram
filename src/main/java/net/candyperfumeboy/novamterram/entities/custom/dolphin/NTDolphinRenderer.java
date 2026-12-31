@@ -34,7 +34,7 @@ public class NTDolphinRenderer extends DolphinRenderer {
 
     @Override
     public ResourceLocation getTextureLocation(Dolphin dolphin) {
-        if (dolphin instanceof RiverDolphinEntity || (dolphin instanceof DolphinCalfEntity calf && calf.isRiver())) return PINK;
+        if (dolphin.getData(net.candyperfumeboy.novamterram.entities.NTAttachments.RIVER_DOLPHIN) || (dolphin instanceof DolphinCalfEntity calf && calf.isRiver())) return PINK;
         return SKINS[Math.floorMod(dolphin.getUUID().hashCode(), SKINS.length)];
     }
 }

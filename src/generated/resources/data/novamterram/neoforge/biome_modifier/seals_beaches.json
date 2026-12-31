@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:beach",
+  "spawners": {
+    "type": "novamterram:seal",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 2
+  }
+}

@@ -45,6 +45,13 @@ public class NTAttachments {
                     .sync(net.minecraft.network.codec.ByteBufCodecs.VAR_INT)
                     .build());
 
+    /** True for a pink river dolphin: a vanilla dolphin that was born in the rivers (or, rarely, the jungles). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> RIVER_DOLPHIN = ATTACHMENTS.register("river_dolphin",
+            () -> AttachmentType.builder((Supplier<Boolean>) () -> false)
+                    .serialize(com.mojang.serialization.Codec.BOOL)
+                    .sync(net.minecraft.network.codec.ByteBufCodecs.BOOL)
+                    .build());
+
     public static void register(IEventBus bus) {
         ATTACHMENTS.register(bus);
     }

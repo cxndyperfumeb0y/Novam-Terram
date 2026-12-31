@@ -41,6 +41,13 @@ public final class NTSpecialPlacement {
     // and the outer slopes are at the same heights, so the height alone cannot tell them apart.
     private static final float SHORE_TOP_LIFT = 0.265F;          // up to about y=69: the beach and the shallows
     private static final float CRATER_MIN_NOISE = 0.54F;         // the rim crest is at island noise 0.46; the inner wall and the floor are beyond 0.54
+    // Which kind of island a place is (island_kind.json): beyond +KIND_EDGE it is a wet volcano, beyond -KIND_EDGE a dry Aegean island,
+    // and in between there is open sea, so the two kinds never touch. KIND_EDGE is where the terrain masks start to rise.
+    private static final float KIND_EDGE = 0.14F;
+    // The caldera only where the island is wholly a wet volcano: past the kind and climate ramps and inside the full continent band
+    private static final float CALDERA_MIN_KIND = 0.24F, CALDERA_MIN_TEMP = 0.28F, CALDERA_C_MIN = -0.78F, CALDERA_C_MAX = -0.60F;
+    private static final ResourceKey<NormalNoise.NoiseParameters> KIND_NOISE =
+            ResourceKey.create(Registries.NOISE, ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "island_kind"));
     private static final ResourceKey<NormalNoise.NoiseParameters> ISLAND_NOISE =
             ResourceKey.create(Registries.NOISE, ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "island"));
 
@@ -178,7 +185,7 @@ public final class NTSpecialPlacement {
 
     private static final Map<BiomeSource, Map<ResourceKey<Biome>, Holder<Biome>>> CACHE = new ConcurrentHashMap<>();
     /** The island noise of one world's sampler (found once, by looking through the sampler's density function). */
-    private record IslandNoise(Climate.Sampler sampler, DensityFunction.NoiseHolder noise) {}
+    private record IslandNoise(Climate.Sampler sampler, DensityFunction.NoiseHolder noise, DensityFunction.NoiseHolder kind) {}
     private static final Map<Integer, IslandNoise> ISLAND_NOISES = new ConcurrentHashMap<>();
 
     /** Rivers and cave biomes are always kept as they are (checked before the climate is even sampled). */
@@ -199,10 +206,23 @@ public final class NTSpecialPlacement {
      * world's own copy of that noise; it is looked up once per sampler. NaN when it cannot be found (nothing then counts as crater).
      */
     private static float islandNoiseAt(Climate.Sampler sampler, int quartX, int quartZ) {
+        IslandNoise known = islandNoises(sampler);
+        if (known.noise() == null) return Float.NaN;
+        return (float) known.noise().getValue(quartX * 4.0D, 0.0D, quartZ * 4.0D);
+    }
+
+    /** The island kind (island_kind.json) at a column; NaN when it cannot be found. */
+    private static float islandKindAt(Climate.Sampler sampler, int quartX, int quartZ) {
+        IslandNoise known = islandNoises(sampler);
+        if (known.kind() == null) return Float.NaN;
+        return (float) known.kind().getValue(quartX * 4.0D, 0.0D, quartZ * 4.0D);
+    }
+
+    private static IslandNoise islandNoises(Climate.Sampler sampler) {
         int id = System.identityHashCode(sampler);
         IslandNoise known = ISLAND_NOISES.get(id);
         if (known == null || known.sampler() != sampler) {
-            DensityFunction.NoiseHolder[] found = new DensityFunction.NoiseHolder[1];
+            DensityFunction.NoiseHolder[] found = new DensityFunction.NoiseHolder[2];
             sampler.depth().mapAll(new DensityFunction.Visitor() {
                 @Override
                 public DensityFunction apply(DensityFunction function) {
@@ -212,15 +232,15 @@ public final class NTSpecialPlacement {
                 @Override
                 public DensityFunction.NoiseHolder visitNoise(DensityFunction.NoiseHolder holder) {
                     if (found[0] == null && holder.noiseData().is(ISLAND_NOISE)) found[0] = holder;
+                    if (found[1] == null && holder.noiseData().is(KIND_NOISE)) found[1] = holder;
                     return holder;
                 }
             });
             if (ISLAND_NOISES.size() > 16) ISLAND_NOISES.clear();
-            known = new IslandNoise(sampler, found[0]);
+            known = new IslandNoise(sampler, found[0], found[1]);
             ISLAND_NOISES.put(id, known);
         }
-        if (known.noise() == null) return Float.NaN;
-        return (float) known.noise().getValue(quartX * 4.0D, 0.0D, quartZ * 4.0D);
+        return known;
     }
 
     /**
@@ -236,6 +256,23 @@ public final class NTSpecialPlacement {
         if (warmer == null) return chosen;
         Holder<Biome> found = lookup(source, warmer);
         return found == null ? chosen : found;
+    }
+
+    /**
+     * The Ember Caverns lie under every wet volcanic island (the shore, the cloud-forest hills and the caldera): any underground cell
+     * (depth at least 0.25, where vanilla's own cave biomes begin at 0.2) below land that is part of such an island. The island is
+     * found the way the island biomes are: continentalness in the island band, a wet island kind and island noise above the shelf.
+     */
+    private static Holder<Biome> emberUnderVolcano(BiomeSource source, Holder<Biome> vanillaChoice, Climate.TargetPoint target,
+                                                   Climate.Sampler sampler, int quartX, int quartZ) {
+        if (target.depth() / 10000.0F < 0.25F || vanillaChoice.is(Biomes.DEEP_DARK)) return null;
+        float c = target.continentalness() / 10000.0F;
+        if (c < ISLAND_C_MIN || c > ISLAND_C_MAX || target.temperature() / 10000.0F < DRY_MIN_TEMP) return null;
+        if (!Config.ENABLE_CALDERA_GROTTO.get() || !Config.ENABLE_CAVE_BIOMES.get() || !Config.ENABLE_EMBER_CAVERNS.get() || !Config.ENABLE_NEW_BIOMES.get()) return null;
+        float kind = islandKindAt(sampler, quartX, quartZ);
+        float noise = islandNoiseAt(sampler, quartX, quartZ);
+        if (Float.isNaN(kind) || Float.isNaN(noise) || kind < KIND_EDGE || noise < 0.12F) return null;
+        return lookup(source, NTBiomes.EMBER_CAVERNS);
     }
 
     /** One of the biomes the source can place, or null. */
@@ -254,26 +291,29 @@ public final class NTSpecialPlacement {
 
     public static Holder<Biome> apply(BiomeSource source, Holder<Biome> vanillaChoice, Climate.TargetPoint target, int blockY,
                                       Climate.Sampler sampler, int quartX, int quartZ) {
+        Holder<Biome> ember = emberUnderVolcano(source, vanillaChoice, target, sampler, quartX, quartZ);
+        if (ember != null) return ember;
         if (keeps(vanillaChoice)) return vanillaChoice;
         Holder<Biome> chosen = Config.ENABLE_OCEAN_CLIMATES.get() ? warmerOcean(source, vanillaChoice) : vanillaChoice;
 
         float lift = liftOf(target, blockY);
         float continentalness = target.continentalness() / 10000.0F;
         // only the island band needs the island noise (the crater test), so it is read only there
-        float island = continentalness >= ISLAND_C_MIN && continentalness <= ISLAND_C_MAX && lift >= SHORE_TOP_LIFT
-                ? islandNoiseAt(sampler, quartX, quartZ) : Float.NaN;
+        boolean inBand = continentalness >= ISLAND_C_MIN && continentalness <= ISLAND_C_MAX;
+        float island = inBand && lift >= SHORE_TOP_LIFT ? islandNoiseAt(sampler, quartX, quartZ) : Float.NaN;
+        float kind = inBand && lift >= ISLAND_SHORE_LIFT ? islandKindAt(sampler, quartX, quartZ) : Float.NaN;
 
         ResourceKey<Biome> wanted = pick(lift,
                 target.temperature() / 10000.0F, target.humidity() / 10000.0F,
                 continentalness, target.erosion() / 10000.0F,
-                target.weirdness() / 10000.0F, island);
+                target.weirdness() / 10000.0F, island, kind);
         if (wanted == null) return chosen;
         if (wanted.equals(NTBiomes.JOSHUA_TREE_MESA) && !allowed(wanted, chosen)) {
             // not badlands here: the ground goes to whatever else would have taken it (Sahel, Matorral and so on)
             wanted = pick(false, lift,
                     target.temperature() / 10000.0F, target.humidity() / 10000.0F,
                     target.continentalness() / 10000.0F, target.erosion() / 10000.0F,
-                    target.weirdness() / 10000.0F, island);
+                    target.weirdness() / 10000.0F, island, kind);
             if (wanted == null) return chosen;
         }
         // The transitional biomes only ever replace the vanilla biomes they are meant to blend (never swamp, beach, etc.).
@@ -328,23 +368,30 @@ public final class NTSpecialPlacement {
     }
 
     /** Returns the special biome for this climate, or null to leave the normal choice. */
-    static ResourceKey<Biome> pick(float lift, float t, float h, float c, float e, float w, float island) {
-        return pick(true, lift, t, h, c, e, w, island);
+    static ResourceKey<Biome> pick(float lift, float t, float h, float c, float e, float w, float island, float kind) {
+        return pick(true, lift, t, h, c, e, w, island, kind);
     }
 
     /** @param joshua false leaves out the Joshua Tree Mesa, for ground where vanilla chose something other than plain badlands. */
-    static ResourceKey<Biome> pick(boolean joshua, float lift, float t, float h, float c, float e, float w, float island) {
+    static ResourceKey<Biome> pick(boolean joshua, float lift, float t, float h, float c, float e, float w, float island, float kind) {
         if (c >= ISLAND_C_MIN && c <= ISLAND_C_MAX) {
             if (lift < ISLAND_SHORE_LIFT) return null;
-            boolean wet = t >= TROPICAL_MIN_TEMP && h >= TROPICAL_MIN_HUMIDITY;
-            boolean dry = t >= DRY_MIN_TEMP && h <= DRY_MAX_HUMIDITY;
+            boolean wet, dry;
+            if (Float.isNaN(kind)) {   // the kind noise was not found: the old climate rule keeps the islands working
+                wet = t >= TROPICAL_MIN_TEMP && h >= TROPICAL_MIN_HUMIDITY;
+                dry = t >= DRY_MIN_TEMP && h <= DRY_MAX_HUMIDITY;
+            } else {
+                wet = t >= DRY_MIN_TEMP && kind >= KIND_EDGE;
+                dry = t >= DRY_MIN_TEMP && kind <= -KIND_EDGE;
+            }
             if (wet && Config.ENABLE_CALDERA_GROTTO.get()) {
                 // the volcano, from the sea inwards: white-sand shore, cloud-forest hills and rim, the caldera in the middle only
                 if (lift < SHORE_TOP_LIFT) {
                     return Config.ENABLE_WHITESAND_SHORE.get() ? NTBiomes.WHITESAND_SHORE : NTBiomes.CALDERA_GROTTO;
                 }
                 if (!Config.ENABLE_CLOUD_FOREST.get()) return NTBiomes.CALDERA_GROTTO;
-                if (island >= CRATER_MIN_NOISE) return NTBiomes.CALDERA_GROTTO;
+                boolean whole = Float.isNaN(kind) || (kind >= CALDERA_MIN_KIND && t >= CALDERA_MIN_TEMP && c >= CALDERA_C_MIN && c <= CALDERA_C_MAX);
+                if (island >= CRATER_MIN_NOISE && whole) return NTBiomes.CALDERA_GROTTO;
                 return NTBiomes.CLOUD_FOREST;
             }
             // (with the wet islands switched off, they fall back to Aegean so the land is not left bare)

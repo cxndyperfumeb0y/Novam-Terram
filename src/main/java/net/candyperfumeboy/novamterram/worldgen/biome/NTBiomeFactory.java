@@ -483,6 +483,8 @@ public class NTBiomeFactory {
         add(gen, Decoration.LOCAL_MODIFICATIONS, AegeanFeatures.OUTCROPS, AegeanFeatures.RUINS);
         add(gen, Decoration.LOCAL_MODIFICATIONS, AegeanFeatures.SUNKEN_RUINS);
         add(gen, Decoration.VEGETAL_DECORATION,
+                AquaticPlacements.WARM_OCEAN_VEGETATION,
+                AegeanFeatures.REEF,
                 AquaticPlacements.SEAGRASS_WARM,
                 AquaticPlacements.SEA_PICKLE,
                 AegeanFeatures.OLIVE_GROVES,
@@ -494,14 +496,16 @@ public class NTBiomeFactory {
                 AegeanFeatures.GRASS);
 
         spawn(spawns, MobCategory.WATER_CREATURE, EntityType.DOLPHIN, 12, 1, 3);
+        spawn(spawns, MobCategory.WATER_CREATURE, EntityType.SQUID, 10, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.TURTLE, 18, 2, 4);
-        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.TROPICAL_FISH, 25, 4, 8);
-        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.PUFFERFISH, 10, 1, 3);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.TROPICAL_FISH, 45, 4, 8);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.PUFFERFISH, 14, 1, 3);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.COD, 12, 3, 6);
         spawn(spawns, MobCategory.CREATURE, EntityType.GOAT, 8, 1, 3);
 
         // the foliage is the grey-green of the olive leaves, so oak-leaved holm oaks and the olive trees read as one landscape
         return biome(climate(true, 0.8f, 0.4f),
-                colors(0x3196C9, 0x052D3D, 0xC0D8FF, 0x88BBFF, 0x99AC5C, 0x7E9C6B)
+                colors(0x3196C9, 0x052D3D, 0xC0D8FF, 0x88BBFF, 0xA0B258, 0x7E9C6B)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_FLOWER_FOREST)),
                 spawns, gen);
     }
@@ -526,7 +530,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.GOAT, 10, 1, 3);
 
         return biome(climate(true, 0.9f, 0.3f),
-                colors(0x3196C9, 0x050533, 0xE7D9B1, 0x78A7FF, 0x98A857, 0x7E9C6B)
+                colors(0x3196C9, 0x050533, 0xE7D9B1, 0x78A7FF, 0x7C9E50, 0x5E8A58)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_GROVE)),
                 spawns, gen);
     }
@@ -1124,7 +1128,7 @@ public class NTBiomeFactory {
 
         // The pale grey-green fog is what makes it feel like standing in cloud
         return biome(climate(true, 0.8f, 1.0f),
-                colors(0x2FA8B5, 0x0C3A3F, 0xB8E6EC, 0x58B8F2, 0x4FA05A, 0x3E8A4A)
+                colors(0x2FA8B5, 0x0C3A3F, 0xB8E6EC, 0x58B8F2, 0x78C060, 0x5FAE50)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_JUNGLE)),
                 spawns, gen);
     }

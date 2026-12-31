@@ -1,6 +1,5 @@
 package net.candyperfumeboy.novamterram.entities.custom.dolphin;
 
-import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Dolphin;
@@ -9,7 +8,7 @@ import net.minecraft.world.level.Level;
 /**
  * Update 84: a dolphin calf. Vanilla dolphins have no baby form, so a calf is its own small dolphin that is born when two
  * adults breed (see {@link DolphinBehaviours}), stays close to the adults, and after about ten minutes grows into an adult
- * (a vanilla dolphin, or a pink river dolphin if it was born to river dolphins). Feeding it fish speeds the growing up.
+ * (a vanilla dolphin, a pink one if it was born to river dolphins). Feeding it fish speeds the growing up.
  */
 public class DolphinCalfEntity extends Dolphin {
     /** Ticks from birth to adult. */
@@ -49,13 +48,9 @@ public class DolphinCalfEntity extends Dolphin {
     }
 
     private void grow() {
-        Dolphin adult;
-        if (this.river) {
-            adult = this.convertTo(NTEntities.RIVER_DOLPHIN.get(), true);
-        } else {
-            adult = this.convertTo(EntityType.DOLPHIN, true);
-        }
+        Dolphin adult = this.convertTo(EntityType.DOLPHIN, true);
         if (adult != null) {
+            adult.setData(net.candyperfumeboy.novamterram.entities.NTAttachments.RIVER_DOLPHIN, this.river);
             adult.setAirSupply(adult.getMaxAirSupply());
             if (this.level() instanceof net.minecraft.server.level.ServerLevel server) {
                 server.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, adult.getX(), adult.getEyeY() + 0.3D, adult.getZ(), 7, 0.4D, 0.3D, 0.4D, 0.0D);

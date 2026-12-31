@@ -155,9 +155,12 @@ public class NTPolarBearEvents {
     }
 
     private static void handleHeavySwimmer(PolarBear bear) {
-        if (bear.isInWater()) {
-            bear.setDeltaMovement(bear.getDeltaMovement().multiply(1.18, 1.0, 1.18));
-            if (bear.getTarget() != null) bear.setStanding(true);
+        // (This used to multiply the speed by 1.18 every tick, which compounds: a swimming bear shot across the water. A polar bear
+        // swims at vanilla's pace; the one thing kept is a short burst of extra speed when a swimming bear is hunting.)
+        if (bear.isInWater() && bear.getTarget() != null && bear.tickCount % 2 == 0) {
+            net.minecraft.world.phys.Vec3 m = bear.getDeltaMovement();
+            double sq = m.x * m.x + m.z * m.z;
+            if (sq < 0.0225D) bear.setDeltaMovement(m.x * 1.08D, m.y, m.z * 1.08D);
         }
     }
 
@@ -209,13 +212,13 @@ public class NTPolarBearEvents {
         if (bear.isBaby() || bear.tickCount % 20 != 0) return;
         long now = bear.level().getGameTime();
 
-        // A riding cub climbs off after about half a minute (or when it grows up).
+        // A riding cub climbs off after about half a minute (or when it grows up, or when its mother takes to the water).
         if (bear.getFirstPassenger() instanceof PolarBear cub) {
-            if (!cub.isBaby() || bear.getRandom().nextInt(30) == 0) {
+            if (!cub.isBaby() || bear.isInWater() || bear.getRandom().nextInt(30) == 0) {
                 cub.stopRiding();
                 cub.getPersistentData().putLong("NTNextRide", now + 1200);
             }
-        } else if (bear.getPassengers().isEmpty()) {
+        } else if (bear.getPassengers().isEmpty() && !bear.isInWater() && bear.onGround()) {
             List<PolarBear> cubs = bear.level().getEntitiesOfClass(PolarBear.class, bear.getBoundingBox().inflate(2.0D),
                     c -> c.isBaby() && !c.isPassenger() && c.getPersistentData().getLong("NTNextRide") <= now);
             if (!cubs.isEmpty()) cubs.get(0).startRiding(bear, true);

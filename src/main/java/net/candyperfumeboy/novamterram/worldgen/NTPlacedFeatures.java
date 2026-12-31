@@ -177,6 +177,7 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> PLAINS_COPSES = registerKey("plains_copses");
     public static final ResourceKey<PlacedFeature> PLAINS_LONE_TREES = registerKey("plains_lone_trees");
     public static final ResourceKey<PlacedFeature> PLAINS_WILDFLOWERS_PLACED = registerKey("plains_wildflowers_placed");
+    public static final ResourceKey<PlacedFeature> PLAINS_SUNFLOWERS_PLACED = registerKey("plains_sunflowers_placed");
     public static final ResourceKey<PlacedFeature> PLAINS_TALL_GRASS = registerKey("plains_tall_grass");
     public static final ResourceKey<PlacedFeature> PLAINS_BERRIES = registerKey("plains_berries");
     public static final ResourceKey<PlacedFeature> PLAINS_POND_PLACED = registerKey("plains_pond");

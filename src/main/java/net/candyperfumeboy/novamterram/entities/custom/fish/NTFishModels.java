@@ -1,13 +1,13 @@
 package net.candyperfumeboy.novamterram.entities.custom.fish;
 
+import net.candyperfumeboy.novamterram.NovamTerram;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.ResourceLocation;
-import net.candyperfumeboy.novamterram.NovamTerram;
 
 import java.util.List;
 
@@ -19,7 +19,7 @@ import java.util.List;
 public final class NTFishModels {
     private NTFishModels() {}
 
-    public static final List<String> NAMES = List.of("trout", "steelhead", "arctic_char", "bass", "catfish", "gar", "carp", "koi", "piranha", "tilapia", "pupfish", "tuna", "mackerel", "herring", "grouper", "blue_tang");
+    public static final List<String> NAMES = List.of("trout", "steelhead", "arctic_char", "bass", "catfish", "gar", "carp", "piranha", "tilapia", "pupfish", "tuna", "mackerel", "herring", "grouper", "blue_tang");
 
     public static ModelLayerLocation layer(String name) {
         return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "fish_" + name), "main");
@@ -35,7 +35,6 @@ public final class NTFishModels {
             case "catfish" -> 0.693F;
             case "gar" -> 0.593F;
             case "carp" -> 0.667F;
-            case "koi" -> 0.529F;
             case "snakehead" -> 0.636F;
             case "piranha" -> 0.5F;
             case "neon_tetra" -> 0.364F;
@@ -68,7 +67,6 @@ public final class NTFishModels {
             case "catfish" -> catfish();
             case "gar" -> gar();
             case "carp" -> carp();
-            case "koi" -> koi();
             case "snakehead" -> snakehead();
             case "piranha" -> piranha();
             case "neon_tetra" -> neon_tetra();
@@ -177,19 +175,6 @@ public final class NTFishModels {
         PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(0, 15).addBox(-1F, -1F, 0F, 2F, 2F, 2F), PartPose.offsetAndRotation(0F, 0F, 4.5F, 0F, 0F, 0F));
         PartDefinition tailfin = tail.addOrReplaceChild("tailfin", CubeListBuilder.create().texOffs(34, 0).addBox(0F, -2.5F, 0F, 0F, 5F, 3F), PartPose.offsetAndRotation(0F, 0F, 2F, 0.2F, 0F, 0F));
         PartDefinition tailfin2 = tail.addOrReplaceChild("tailfin2", CubeListBuilder.create().texOffs(40, 0).addBox(0F, -2.5F, 0F, 0F, 5F, 3F), PartPose.offsetAndRotation(0F, 0F, 2F, -0.2F, 0F, 0F));
-        return LayerDefinition.create(mesh, 64, 64);
-    }
-
-    private static LayerDefinition koi() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-1.5F, -2.5F, -4F, 3F, 5F, 8F).texOffs(46, 0).addBox(0F, -4F, -1.76F, 0F, 2F, 4F).texOffs(0, 13).addBox(0F, 2F, 1.6F, 0F, 2F, 2F).texOffs(4, 13).addBox(0F, 2F, -0.96F, 0F, 2F, 2F), PartPose.offsetAndRotation(0F, 20.5F, 0F, 0F, 0F, 0F));
-        PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(34, 0).addBox(-1.5F, -2F, -3F, 3F, 4F, 3F).texOffs(36, 13).addBox(1F, -1F, -1.5F, 1F, 1F, 1F).texOffs(40, 13).addBox(-2F, -1F, -1.5F, 1F, 1F, 1F).texOffs(8, 13).addBox(0.5F, 1F, -4F, 1F, 1F, 2F).texOffs(14, 13).addBox(-1.5F, 1F, -4F, 1F, 1F, 2F), PartPose.offsetAndRotation(0F, 0F, -4F, 0F, 0F, 0F));
-        PartDefinition pec_l = body.addOrReplaceChild("pec_l", CubeListBuilder.create().texOffs(20, 13).addBox(0F, 0F, 0F, 2F, 0F, 2F), PartPose.offsetAndRotation(1.5F, 0.75F, -2.24F, 0F, 0F, 0.5F));
-        PartDefinition pec_r = body.addOrReplaceChild("pec_r", CubeListBuilder.create().texOffs(28, 13).addBox(-2F, 0F, 0F, 2F, 0F, 2F), PartPose.offsetAndRotation(-1.5F, 0.75F, -2.24F, 0F, 0F, -0.5F));
-        PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(54, 0).addBox(-1F, -1F, 0F, 2F, 2F, 2F), PartPose.offsetAndRotation(0F, 0F, 4F, 0F, 0F, 0F));
-        PartDefinition tailfin = tail.addOrReplaceChild("tailfin", CubeListBuilder.create().texOffs(22, 0).addBox(0F, -2.5F, 0F, 0F, 5F, 3F), PartPose.offsetAndRotation(0F, 0F, 2F, 0.3F, 0F, 0F));
-        PartDefinition tailfin2 = tail.addOrReplaceChild("tailfin2", CubeListBuilder.create().texOffs(28, 0).addBox(0F, -2.5F, 0F, 0F, 5F, 3F), PartPose.offsetAndRotation(0F, 0F, 2F, -0.3F, 0F, 0F));
         return LayerDefinition.create(mesh, 64, 64);
     }
 

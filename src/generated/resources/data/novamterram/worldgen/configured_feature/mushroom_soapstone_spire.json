@@ -1,0 +1,35 @@
+{
+  "type": "novamterram:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "novamterram:soapstone"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "novamterram:cobbled_soapstone"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:calcite"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "foundation": 2,
+    "lean": 1,
+    "max_height": 11,
+    "min_height": 5,
+    "radius_ratio": 0.3,
+    "satellites": 2,
+    "taper": 0.45
+  }
+}

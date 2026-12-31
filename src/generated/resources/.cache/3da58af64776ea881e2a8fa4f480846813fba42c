@@ -1,7 +1,7 @@
-// 1.21.1	2026-12-30T19:24:44.7114603	Tags for minecraft:worldgen/biome mod id novamterram
+// 1.21.1	2026-12-30T20:05:14.0009963	Tags for minecraft:worldgen/biome mod id novamterram
 9a235c43a17d6405c08616a900ae67867317678b data/c/tags/worldgen/biome/is_aquatic.json
 762999a57084b915c34ffd735d53cdc3fc2039a6 data/c/tags/worldgen/biome/is_beach.json
-5ee1e3ce86c0db77a78a3319aa583d110b736f74 data/c/tags/worldgen/biome/is_cave.json
+207a02456314e0c231b47b9acedd31595ac3b98b data/c/tags/worldgen/biome/is_cave.json
 2e804d0cfb6d6fe9e604a90c44aa2acc434688f4 data/c/tags/worldgen/biome/is_cold/overworld.json
 51dab306cf3eb2053d194fbef157e177300ae834 data/c/tags/worldgen/biome/is_dense_vegetation/overworld.json
 0f5f7b4cb30a6673dfd7182ab6d070c287b1b133 data/c/tags/worldgen/biome/is_desert.json
@@ -25,6 +25,7 @@ f93f935c5d9ddd82f1c41d21caa44b3caae856d0 data/c/tags/worldgen/biome/is_swamp.jso
 e17988194628cfd0309c17c67f8b4e6eee24baa1 data/c/tags/worldgen/biome/is_tree/deciduous.json
 9a83d3ab556ba26c8fa689b22866f5e76ee3c4c1 data/c/tags/worldgen/biome/is_tree/jungle.json
 5bd08f2598ff95179369bdb9d67dd290ed50bb30 data/c/tags/worldgen/biome/is_tree/savanna.json
+267f5cbd5a4ad3ff87c7f60dc8a2e0c6fbdb7bb6 data/c/tags/worldgen/biome/is_underground.json
 34b7d9083b84ca253e7eed7dd6746200524fe686 data/c/tags/worldgen/biome/is_wet/overworld.json
 875e2211fb832897c8347882a6aec268245bfdea data/c/tags/worldgen/biome/is_windswept.json
 9a235c43a17d6405c08616a900ae67867317678b data/minecraft/tags/worldgen/biome/has_structure/buried_treasure.json
@@ -63,6 +64,7 @@ c0c26d9f57ca623236830c5ce5f3bf409b047a23 data/novamterram/tags/worldgen/biome/ha
 0f5f7b4cb30a6673dfd7182ab6d070c287b1b133 data/novamterram/tags/worldgen/biome/has_structure/desert_temple_amber_sands.json
 53a11ff971259ac115c44242662a4f5b3d1fbf1a data/novamterram/tags/worldgen/biome/has_structure/desert_temple_joshua_tree_mesa.json
 0516162775780d691b09d20aef0911907b09d319 data/novamterram/tags/worldgen/biome/has_structure/desert_temple_sahel.json
+9a235c43a17d6405c08616a900ae67867317678b data/novamterram/tags/worldgen/biome/has_structure/jungle_temple_aegean.json
 0ecdb5e1fad60a6b655aeb859438358d2f7fd8ab data/novamterram/tags/worldgen/biome/has_structure/jungle_temple_karst_jungle.json
 3c8baa043208a97188a5eabe71a8f9fb04033dfb data/novamterram/tags/worldgen/biome/has_structure/jungle_temple_monsoon_forest.json
 f871b967aa8d62399ea0e5e6707846d826985a28 data/novamterram/tags/worldgen/biome/has_structure/jungle_temple_rainforest.json

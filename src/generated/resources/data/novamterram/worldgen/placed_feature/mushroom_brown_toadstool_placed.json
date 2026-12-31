@@ -7,7 +7,7 @@
     },
     {
       "type": "minecraft:rarity_filter",
-      "chance": 18
+      "chance": 28
     },
     {
       "type": "minecraft:in_square"

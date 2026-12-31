@@ -11,6 +11,10 @@
     {
       "id": "novamterram:jungle_temple_karst_jungle",
       "required": false
+    },
+    {
+      "id": "novamterram:jungle_temple_aegean",
+      "required": false
     }
   ]
 }

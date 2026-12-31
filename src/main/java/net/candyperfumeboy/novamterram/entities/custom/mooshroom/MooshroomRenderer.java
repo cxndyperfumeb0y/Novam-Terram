@@ -68,23 +68,23 @@ public class MooshroomRenderer extends MushroomCowRenderer {
             BlockState state = MooshroomKinds.mushroomOf(MooshroomKinds.get(cow));
             int overlay = LivingEntityRenderer.getOverlayCoords(cow, 0.0F);
 
-            // two big ones on the back and a crown on the head, like the vanilla mooshroom's but half again as large
-            upright(poseStack, buffer, packedLight, overlay, state, 0.2F, -0.45F, 0.5F, -48.0F, 1.5F);
-            upright(poseStack, buffer, packedLight, overlay, state, 0.0F, -0.45F, -0.2F, 40.0F, 1.35F);
+            // two big ones on the back and a crown on the head, like the vanilla mooshroom's (the same size as its red and brown ones)
+            upright(poseStack, buffer, packedLight, overlay, state, 0.2F, -0.45F, 0.5F, -48.0F, 0.95F);
+            upright(poseStack, buffer, packedLight, overlay, state, 0.0F, -0.45F, -0.2F, 40.0F, 0.85F);
             poseStack.pushPose();
             this.getParentModel().getHead().translateAndRotate(poseStack);
             poseStack.translate(0.0F, -0.8F, -0.2F);
             poseStack.mulPose(Axis.YP.rotationDegrees(-78.0F));
-            poseStack.scale(-1.3F, -1.3F, 1.3F);
+            poseStack.scale(-0.8F, -0.8F, 0.8F);
             poseStack.translate(-0.5F, -0.5F, -0.5F);
             this.blocks.renderSingleBlock(state, poseStack, buffer, packedLight, overlay,
                     net.neoforged.neoforge.client.model.data.ModelData.EMPTY, null);
             poseStack.popPose();
 
             // and some that grow out of the flanks and hang off the belly, sideways and upside down
-            hanging(poseStack, buffer, packedLight, overlay, state, 0.62F, 0.02F, 0.35F, 100.0F, 1.1F);
-            hanging(poseStack, buffer, packedLight, overlay, state, -0.62F, 0.12F, -0.1F, -100.0F, 1.0F);
-            hanging(poseStack, buffer, packedLight, overlay, state, 0.12F, 0.42F, 0.15F, 0.0F, 0.9F);
+            hanging(poseStack, buffer, packedLight, overlay, state, 0.62F, 0.02F, 0.35F, 100.0F, 0.6F);
+            hanging(poseStack, buffer, packedLight, overlay, state, -0.62F, 0.12F, -0.1F, -100.0F, 0.55F);
+            hanging(poseStack, buffer, packedLight, overlay, state, 0.12F, 0.42F, 0.15F, 0.0F, 0.5F);
         }
 
         private void upright(PoseStack poseStack, MultiBufferSource buffer, int light, int overlay, BlockState state,

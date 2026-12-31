@@ -14,9 +14,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.MobSpawnSettings;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -94,9 +94,8 @@ public final class NTFish {
                 keys(Biomes.MANGROVE_SWAMP));
         add("carp", false, 0.34F, 0.24F, 1.3F, 6, 3, 0x9A7A3A, 0xD9B44A, 7, 2, 4,
                 keys(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW, NTBiomes.ROYAL_FOREST, NTBiomes.PRAIRIE_SCRUB,
-                        NTBiomes.MYRTLE_FIELDS, NTBiomes.THAW_MEADOWS));
-        add("koi", false, 0.25F, 0.18F, 1.0F, 4, 4, 0xF1EEE6, 0xE2552B, 9, 2, 4,
-                keys(NTBiomes.KARST_JUNGLE, NTBiomes.MONSOON_FOREST, Biomes.CHERRY_GROVE, Biomes.BAMBOO_JUNGLE));
+                        NTBiomes.MYRTLE_FIELDS, NTBiomes.THAW_MEADOWS, NTBiomes.KARST_JUNGLE, NTBiomes.MONSOON_FOREST,
+                        Biomes.CHERRY_GROVE, Biomes.BAMBOO_JUNGLE));
         add("piranha", false, 0.2F, 0.15F, 0.85F, 3, 8, 0x5E6B72, 0xC8302A, 9, 4, 8,
                 keys(NTBiomes.RAINFOREST, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE));
         add("tilapia", false, 0.25F, 0.18F, 1.0F, 4, 5, 0x8A9096, 0xD9A24C, 9, 2, 5,

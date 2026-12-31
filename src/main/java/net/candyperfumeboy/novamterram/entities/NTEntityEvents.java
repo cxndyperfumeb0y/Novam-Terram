@@ -3,15 +3,15 @@ package net.candyperfumeboy.novamterram.entities;
 import net.candyperfumeboy.novamterram.Config;
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.block.custom.CarvableGourdBlock;
 import net.candyperfumeboy.novamterram.entities.custom.bears.BrownBearEntity;
-import net.candyperfumeboy.novamterram.entities.custom.seal.SealEntity;
 import net.candyperfumeboy.novamterram.entities.custom.bears.SpectacledBearEntity;
 import net.candyperfumeboy.novamterram.entities.custom.faun.FaunEntity;
 import net.candyperfumeboy.novamterram.entities.custom.foxes.DesertFoxEntity;
 import net.candyperfumeboy.novamterram.entities.custom.foxes.SilverFoxEntity;
 import net.candyperfumeboy.novamterram.entities.custom.hyena.HyenaEntity;
+import net.candyperfumeboy.novamterram.entities.custom.seal.SealEntity;
 import net.candyperfumeboy.novamterram.entities.custom.songbird.SongbirdEntity;
-import net.candyperfumeboy.novamterram.block.custom.CarvableGourdBlock;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,10 +22,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.animal.SnowGolem;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
@@ -33,23 +37,19 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.SpawnPlacementTypes;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 
 import java.util.function.Predicate;
 
@@ -85,7 +85,6 @@ public class NTEntityEvents {
             event.put(NTEntities.SUN_BEAR.get(), net.candyperfumeboy.novamterram.entities.custom.bears.SunBearEntity.createAttributes().build());
             event.put(NTEntities.BROWN_BEAR.get(), BrownBearEntity.createAttributes().build());
             event.put(NTEntities.SEAL.get(), SealEntity.createAttributes().build());
-            event.put(NTEntities.RIVER_DOLPHIN.get(), net.minecraft.world.entity.animal.Dolphin.createAttributes().build());
             event.put(NTEntities.DOLPHIN_CALF.get(), net.minecraft.world.entity.animal.Dolphin.createAttributes().build());
             for (net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.Species fish : net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.ALL) {
                 event.put(fish.type.get(), net.candyperfumeboy.novamterram.entities.custom.fish.NTFishEntity.createAttributes(fish.health).build());
@@ -172,17 +171,6 @@ public class NTEntityEvents {
                         return false;
                     },
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
-            // Pink river dolphins: deep fresh water in the jungles and rainforests (three blocks of water, any height)
-            event.register(NTEntities.RIVER_DOLPHIN.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
-                    (entityType, level, spawnType, pos, random) -> Config.newMob(Config.ENABLE_RIVER_DOLPHIN)
-                            && level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
-                            && level.getBlockState(pos.above()).is(Blocks.WATER)
-                            && level.getBlockState(pos.above(2)).is(Blocks.WATER)
-                            && (level.getBiome(pos).is(net.minecraft.tags.BiomeTags.IS_JUNGLE)
-                            || level.getBiome(pos).is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.RAINFOREST)
-                            || level.getBiome(pos).is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.KARST_JUNGLE)),
-                    RegisterSpawnPlacementsEvent.Operation.REPLACE);
-
             // Fish: freshwater ones live in rivers and in ponds and lakes at any height, sea ones only in the ocean
             // the table of extra fish: where each lives is set by its biome spawns (NTFish), here only the water is checked
             for (net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.Species fish : net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.ALL) {

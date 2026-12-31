@@ -10,7 +10,13 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.BambooStalkBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CarvedPumpkinBlock;
+import net.minecraft.world.level.block.PinkPetalsBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BambooLeaves;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
@@ -305,7 +311,7 @@ final class NTConfiguredPlants {
                         .add(NTBlocks.DRY_GRASS.get().defaultBlockState(), 5))));
         // Plains wildflowers: the bright, common flowers of open grassland, in loose drifts
         register(context, PLAINS_WILDFLOWERS, Feature.FLOWER,
-                patch(48, 7, 2, mix()
+                patch(24, 6, 2, mix()
                         .add(Blocks.DANDELION.defaultBlockState(), 4)
                         .add(Blocks.POPPY.defaultBlockState(), 3)
                         .add(Blocks.CORNFLOWER.defaultBlockState(), 3)

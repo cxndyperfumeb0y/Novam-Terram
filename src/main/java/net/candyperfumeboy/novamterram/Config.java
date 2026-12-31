@@ -106,6 +106,14 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_FUNGAL_REACH = toggle("biomes.enable_fungal_reach", "Should the Fungal Reach, the glowing mushroom cave under the mushroom islands, generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_CAVE_BIOMES = toggle("biomes.enable_cave_biomes", "Should the nine new cave biomes (Crystal Hollows, Ember Caverns, Dustvault, Ossuary, Flooded Grotto, Glacial Cavern, Slate Galleries, Rootmire and Salt Cavern) generate underground?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_CRYSTAL_HOLLOWS = toggle("biomes.enable_crystal_hollows", "Should the Crystal Hollows (cold or inland caves of amethyst and crystal) generate? (Needs the cave biomes switch above as well.)", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_EMBER_CAVERNS = toggle("biomes.enable_ember_caverns", "Should the Ember Caverns (lava halls under hot country and under every volcanic island) generate? (Needs the cave biomes switch above as well.)", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_DUSTVAULT = toggle("biomes.enable_dustvault", "Should the Dustvault (dry caves under the hot country) generate? (Needs the cave biomes switch above as well.)", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_OSSUARY = toggle("biomes.enable_ossuary", "Should the Ossuary (bone caves under dry, mild country) generate? (Needs the cave biomes switch above as well.)", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_FLOODED_GROTTO = toggle("biomes.enable_flooded_grotto", "Should the Flooded Grotto (water-filled caves) generate? (Needs the cave biomes switch above as well.)", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_GLACIAL_CAVERN = toggle("biomes.enable_glacial_cavern", "Should the Glacial Cavern (ice caves under cold country) generate? (Needs the cave biomes switch above as well.)", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_SLATE_GALLERIES = toggle("biomes.enable_slate_galleries", "Should the Slate Galleries (long slate halls near the coast) generate? (Needs the cave biomes switch above as well.)", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_ROOTMIRE = toggle("biomes.enable_rootmire", "Should the Rootmire (root-choked caves under cool, humid country) generate? (Needs the cave biomes switch above as well.)", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_AMBER_SANDS = toggle("biomes.enable_amber_sands", "Should the rare, crystalline Amber Sands generate?", true);
 
@@ -277,8 +285,8 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_SUN_BEAR = toggle("new_mobs.enable_sun_bear", "Should sun bears spawn naturally in the jungles?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_BROWN_BEAR = toggle("new_mobs.enable_brown_bear", "Should brown bears spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_DOLPHIN_BEHAVIOURS = toggle("mob_improvements.enable_dolphin_behaviours", "Should dolphins form pods that leap together, rescue drowning swimmers, hunt wild fish and sometimes bring gifts?", true);
-    public static final ModConfigSpec.BooleanValue ENABLE_RIVER_DOLPHIN = toggle("new_mobs.enable_river_dolphin", "Should the rare pink river dolphin spawn naturally?", true);
-    public static final ModConfigSpec.BooleanValue ENABLE_NEW_FISH = toggle("new_mobs.enable_new_fish", "Should the mod's regional freshwater and sea fish (trout, bass, catfish, koi, piranha, tuna, blue tang and the rest) spawn naturally?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_RIVER_DOLPHIN = toggle("new_mobs.enable_river_dolphin", "Should the pink river dolphin (a variant of the dolphin that lives in rivers, and very rarely in jungles) spawn?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_NEW_FISH = toggle("new_mobs.enable_new_fish", "Should the mod's regional freshwater and sea fish (trout, bass, catfish, piranha, tuna, blue tang and the rest) spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_SEAL = toggle("new_mobs.enable_seal", "Should seals spawn naturally?", true);
 
     // =====================================================================================

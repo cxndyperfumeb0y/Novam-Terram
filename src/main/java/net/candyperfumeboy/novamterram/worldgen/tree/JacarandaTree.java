@@ -86,6 +86,7 @@ public class JacarandaTree extends Feature<HandTreeConfiguration> {
         tree.leaf(crotch.above());
         for (Direction d : Direction.Plane.HORIZONTAL) tree.leaf(crotch.above().relative(d));
         for (BlockPos c : cloudCentres) tree.leaf(c);
+        tree.bridge();
         tree.finish();
 
         List<BlockPos> leaves = new ArrayList<>(tree.leafPositions());

@@ -63,6 +63,7 @@ public class MangroveTree extends Feature<HandTreeConfiguration> {
             case LEANER -> leaner(tree, origin, height, radius, log, random);
             default -> thicket(tree, origin, height, radius, log, random);
         }
+        tree.bridge();
         tree.finish();
         List<BlockPos> leafList = new ArrayList<>(tree.leafPositions());
         int fruit = Math.min(leafList.size(), 6 + random.nextInt(6));

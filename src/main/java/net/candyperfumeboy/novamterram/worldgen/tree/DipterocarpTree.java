@@ -56,6 +56,7 @@ public class DipterocarpTree extends Feature<HandTreeConfiguration> {
         } else {
             strangler(tree, origin, height, radius, log, random);
         }
+        tree.bridge();
         tree.finish();
         List<BlockPos> leafList = new ArrayList<>(tree.leafPositions());
         int curtains = this.style == Style.COLUMN ? 5 : 10;

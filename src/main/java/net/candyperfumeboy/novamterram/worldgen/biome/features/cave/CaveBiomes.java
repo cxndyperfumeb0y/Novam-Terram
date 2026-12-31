@@ -266,14 +266,14 @@ public final class CaveBiomes {
     public static void addPoints(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         float c0 = -0.98F, h1 = 0.69F, c1 = 0.8F, lo = SHALLOW_LO, sp = SPLIT, hi = DEEP_HI;
         // shallow: cold, then (mild) by humidity, then warm by humidity
-        box(mapper, NTBiomes.GLACIAL_CAVERN, -1.0F, -0.4F, -1.0F, h1, c0, c1, lo, sp);
-        box(mapper, NTBiomes.OSSUARY, -0.4F, 0.3F, -1.0F, -0.2F, c0, c1, lo, sp);
-        box(mapper, NTBiomes.FLOODED_GROTTO, -0.4F, 0.3F, -0.2F, 0.3F, c0, c1, lo, sp);
-        box(mapper, NTBiomes.ROOTMIRE, -0.4F, 0.3F, 0.3F, h1, c0, c1, lo, sp);
-        box(mapper, NTBiomes.DUSTVAULT, 0.3F, 1.0F, -1.0F, h1, c0, c1, lo, sp);   // all of the hot country, whatever the humidity
+        if (net.candyperfumeboy.novamterram.Config.ENABLE_GLACIAL_CAVERN.get()) box(mapper, NTBiomes.GLACIAL_CAVERN, -1.0F, -0.4F, -1.0F, h1, c0, c1, lo, sp);
+        if (net.candyperfumeboy.novamterram.Config.ENABLE_OSSUARY.get()) box(mapper, NTBiomes.OSSUARY, -0.4F, 0.3F, -1.0F, -0.2F, c0, c1, lo, sp);
+        if (net.candyperfumeboy.novamterram.Config.ENABLE_FLOODED_GROTTO.get()) box(mapper, NTBiomes.FLOODED_GROTTO, -0.4F, 0.3F, -0.2F, 0.3F, c0, c1, lo, sp);
+        if (net.candyperfumeboy.novamterram.Config.ENABLE_ROOTMIRE.get()) box(mapper, NTBiomes.ROOTMIRE, -0.4F, 0.3F, 0.3F, h1, c0, c1, lo, sp);
+        if (net.candyperfumeboy.novamterram.Config.ENABLE_DUSTVAULT.get()) box(mapper, NTBiomes.DUSTVAULT, 0.3F, 1.0F, -1.0F, h1, c0, c1, lo, sp);   // all of the hot country, whatever the humidity
         // deep: by temperature alone, so each one is a big region
-        box(mapper, NTBiomes.CRYSTAL_HOLLOWS, -1.0F, -0.1F, -1.0F, h1, c0, c1, sp, hi);
-        box(mapper, NTBiomes.SLATE_GALLERIES, -0.1F, 0.3F, -1.0F, h1, c0, c1, sp, hi);
-        box(mapper, NTBiomes.EMBER_CAVERNS, 0.3F, 1.0F, -1.0F, h1, c0, c1, sp, hi);
+        if (net.candyperfumeboy.novamterram.Config.ENABLE_CRYSTAL_HOLLOWS.get()) box(mapper, NTBiomes.CRYSTAL_HOLLOWS, -1.0F, -0.1F, -1.0F, h1, c0, c1, sp, hi);
+        if (net.candyperfumeboy.novamterram.Config.ENABLE_SLATE_GALLERIES.get()) box(mapper, NTBiomes.SLATE_GALLERIES, -0.1F, 0.3F, -1.0F, h1, c0, c1, sp, hi);
+        if (net.candyperfumeboy.novamterram.Config.ENABLE_EMBER_CAVERNS.get()) box(mapper, NTBiomes.EMBER_CAVERNS, 0.3F, 1.0F, -1.0F, h1, c0, c1, sp, hi);
     }
 }

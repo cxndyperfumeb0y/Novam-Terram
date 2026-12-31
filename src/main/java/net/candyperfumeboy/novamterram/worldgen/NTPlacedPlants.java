@@ -602,7 +602,9 @@ final class NTPlacedPlants {
                 List.of(RarityFilter.onAverageOnceEvery(5), square, SurfaceWaterDepthFilter.forMaxDepth(0),
                         heightmap(Heightmap.Types.OCEAN_FLOOR), wouldSurvive(Blocks.OAK_SAPLING), biome));
         register(context, PLAINS_WILDFLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.PLAINS_WILDFLOWERS),
-                List.of(RarityFilter.onAverageOnceEvery(3), square, surface, biome));   // update 159: far fewer flowers
+                List.of(RarityFilter.onAverageOnceEvery(9), square, surface, biome));   // update 159: far fewer flowers (update 161: fewer still)
+        register(context, PLAINS_SUNFLOWERS_PLACED, vanilla(configured, "patch_sunflower"),
+                List.of(RarityFilter.onAverageOnceEvery(10), square, surface, biome));
         register(context, PLAINS_TALL_GRASS, vanilla(configured, "patch_tall_grass"),
                 List.of(RarityFilter.onAverageOnceEvery(4), square, surface, biome));
         register(context, PLAINS_BERRIES, vanilla(configured, "patch_berry_bush"),

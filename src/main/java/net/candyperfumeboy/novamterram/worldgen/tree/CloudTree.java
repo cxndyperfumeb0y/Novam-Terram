@@ -99,6 +99,7 @@ public class CloudTree extends Feature<HandTreeConfiguration> {
         double r = Math.max(3.0, config.radius());
         tree.disc(top.above(), r, 0.0, 0.92F);
         tree.disc(top.above(2), r - 1.6, 0.0, 0.9F);
+        tree.bridge();
         tree.finish();
 
         // moss on the upper surfaces and long curtains of vines off the crown's edge
@@ -146,6 +147,7 @@ public class CloudTree extends Feature<HandTreeConfiguration> {
             }
         }
         tree.leaf(top.above());
+        tree.bridge();
         tree.finish();
     }
 }

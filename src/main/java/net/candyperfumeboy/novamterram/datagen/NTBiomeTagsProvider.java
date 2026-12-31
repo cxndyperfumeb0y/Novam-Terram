@@ -451,7 +451,10 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         for (var caveBiome : java.util.List.of(NTBiomes.CRYSTAL_HOLLOWS, NTBiomes.EMBER_CAVERNS, NTBiomes.DUSTVAULT, NTBiomes.OSSUARY,
                 NTBiomes.FLOODED_GROTTO, NTBiomes.GLACIAL_CAVERN, NTBiomes.SLATE_GALLERIES, NTBiomes.ROOTMIRE)) {
             caveTag.addOptional(caveBiome.location());
+            this.tag(Tags.Biomes.IS_UNDERGROUND).addOptional(caveBiome.location());
         }
+        caveTag.addOptional(NTBiomes.FUNGAL_REACH.location());
+        this.tag(Tags.Biomes.IS_UNDERGROUND).addOptional(NTBiomes.FUNGAL_REACH.location());
         this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(NTBiomes.GLACIAL_CAVERN.location());
         this.tag(Tags.Biomes.IS_HOT_OVERWORLD).addOptional(NTBiomes.EMBER_CAVERNS.location()).addOptional(NTBiomes.DUSTVAULT.location());
         this.tag(Tags.Biomes.IS_DRY_OVERWORLD).addOptional(NTBiomes.DUSTVAULT.location()).addOptional(NTBiomes.OSSUARY.location());

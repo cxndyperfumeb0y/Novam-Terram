@@ -1,5 +1,6 @@
 package net.candyperfumeboy.novamterram.entities.custom.bears;
 
+import javax.annotation.Nullable;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.minecraft.core.BlockPos;
@@ -41,7 +42,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
-import javax.annotation.Nullable;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.UUID;
@@ -738,6 +738,11 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
         // Walk up to the trunk itself, not to the space on top of it.
         @Override protected BlockPos getMoveToTarget() { return this.blockPos; }
         @Override public double acceptedDistance() { return 2.2D; }
+        // update 163: a bear scratching a trunk is now a rare sight (it was every few minutes, always at the nearest log):
+        // only grown bears, one try in ten, a long wait after each, and only about one bear in three ever does it
+        @Override public boolean canUse() {
+            return !bear.isBaby() && bear.getUUID().hashCode() % 3 == 0 && bear.getRandom().nextInt(10) == 0 && super.canUse();
+        }
         @Override public void start() { super.start(); this.timer = 0; }
         @Override public boolean canContinueToUse() { return this.timer <= 60 && super.canContinueToUse(); }
         @Override public void tick() {
@@ -755,7 +760,7 @@ public class SpectacledBearEntity extends AbstractNTBear implements NeutralMob, 
         @Override public void stop() {
             super.stop();
             bear.setStanding(false);
-            this.nextStartTick = 2400; // wait a few minutes before scratching again
+            this.nextStartTick = 9600; // then wait a long while before scratching again
         }
     }
 

@@ -91,6 +91,7 @@ public final class StructureCatalog {
         add("jungle_temple_monsoon_forest", Kind.JUNGLE_TEMPLE, "jungle_temple_monsoon_forest", "the Monsoon Forest (shale)", "novamterram:monsoon_forest");
         add("jungle_temple_rainforest", Kind.JUNGLE_TEMPLE, "jungle_temple_rainforest", "the Rainforest (mossy serpentinite)", "novamterram:rainforest");
         add("jungle_temple_karst_jungle", Kind.JUNGLE_TEMPLE, "jungle_temple_karst_jungle", "karst jungles (limestone)", "novamterram:karst_jungle");
+        add("jungle_temple_aegean", Kind.JUNGLE_TEMPLE, "jungle_temple_aegean", "the Aegean Coast (all marble)", "novamterram:aegean");
 
         // witch huts (they replace the vanilla swamp hut in these biomes: see the vanilla swamp hut tag in NTBiomeTagsProvider)
         add("swamp_witch_hut", Kind.WITCH_HUT, "swamp_witch_hut", "the cool Swamp (alder)", "minecraft:swamp");

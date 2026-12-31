@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-30T19:24:44.7114603	Item Models: novamterram
+// 1.21.1	2026-12-30T20:05:14.0019959	Item Models: novamterram
 b67e7bf72ee679ed9fd8cb4a6a40cbd93ff975ca assets/novamterram/models/item/alder_boat.json
 9daa525cc8352c22d59210e2f1bead5ad09baa66 assets/novamterram/models/item/alder_button.json
 1e28121cf73cf383df3ad271d4b4dccbd6de212b assets/novamterram/models/item/alder_chest_boat.json
@@ -159,7 +159,6 @@ c1d0e9c7c605b4e5e46be73e449b4ca1acb2fd14 assets/novamterram/models/item/inkcap_b
 9bc3c9179ce6640233193d2a6c8f39f0867fc3fd assets/novamterram/models/item/jacaranda_sapling.json
 83d74b6995edd8c394e9824307b38333e47558f6 assets/novamterram/models/item/joshua_sapling.json
 d2f9b1f2817712d2b216cb32565de32f03d51ac7 assets/novamterram/models/item/jungle_banner_pattern.json
-63a61b91732842b3d6fe77d35686337835c272fc assets/novamterram/models/item/koi_bucket.json
 7b2356cc53e9a6bc85b372a83422a86836d30ae9 assets/novamterram/models/item/larch_boat.json
 ddcf49a3327de9be74405486ada5b6c98dafc71f assets/novamterram/models/item/larch_button.json
 610039cfafeaecfedb112864458202b59427f5df assets/novamterram/models/item/larch_chest_boat.json

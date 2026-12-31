@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:windswept_savanna",
+    "minecraft:wooded_badlands"
+  ],
+  "spawners": {
+    "type": "novamterram:hyena",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 3
+  }
+}

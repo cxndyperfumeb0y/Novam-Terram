@@ -43,6 +43,7 @@ public final class AegeanFeatures {
     public static final ResourceKey<PlacedFeature> OUTCROPS = pkey("calcite_boulder_aegean");
     public static final ResourceKey<PlacedFeature> RUINS = pkey("aegean_ruins");
     public static final ResourceKey<PlacedFeature> SUNKEN_RUINS = pkey("aegean_sunken_ruins");
+    public static final ResourceKey<PlacedFeature> REEF = pkey("aegean_reef");
 
     public static void placed(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> c = context.lookup(Registries.CONFIGURED_FEATURE);
@@ -64,6 +65,11 @@ public final class AegeanFeatures {
         // under the water round the coast: a sunken colonnade now and then (the sea meadows are vanilla's warm seagrass and pickles)
         NTPlacedFeatures.register(context, SUNKEN_RUINS, inline(NTFeatures.SUNKEN_RUIN.get(), NoneFeatureConfiguration.INSTANCE),
                 List.of(RarityFilter.onAverageOnceEvery(14), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, BiomeFilter.biome()));
+        // update 161: coral reefs round the coast (vanilla's warm-ocean vegetation, in its own placement)
+        NTPlacedFeatures.gate("plants");
+        NTPlacedFeatures.register(context, REEF, c.getOrThrow(net.minecraft.data.worldgen.features.AquaticFeatures.WARM_OCEAN_VEGETATION),
+                List.of(net.minecraft.world.level.levelgen.placement.NoiseBasedCountPlacement.of(12, 140.0D, 0.0D), InSquarePlacement.spread(),
+                        PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, BiomeFilter.biome()));
         NTPlacedFeatures.gate(null);
     }
 }

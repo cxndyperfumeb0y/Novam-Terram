@@ -9,7 +9,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -79,6 +78,7 @@ public class NTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ROYAL_ROCKS = registerKey("royal_02_rocks");
     public static final ResourceKey<BiomeModifier> ROYAL_VEGETATION = registerKey("royal_03_veg");
     public static final ResourceKey<BiomeModifier> PLAINS_VEGETATION = registerKey("plains_01_veg");
+    public static final ResourceKey<BiomeModifier> SUNFLOWER_PLAINS_VEGETATION = registerKey("sunflower_plains_sunflowers");
     public static final ResourceKey<BiomeModifier> PLAINS_PONDS = registerKey("plains_02_ponds");
     public static final ResourceKey<BiomeModifier> PLAINS_ROCKS = registerKey("plains_03_rocks");
 
@@ -208,8 +208,39 @@ public class NTBiomeModifiers {
                 java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
                         net.candyperfumeboy.novamterram.entities.NTEntities.SEAL.get(), 4, 2, 5))));
 
+        vanillaWildlife(context, biomes);
         fishSpawns(context, biomes);
         net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.registerSpawns(context, biomes);
+    }
+
+    /**
+     * Update 163: the mod's animals in the vanilla biomes, so they are part of the whole world and not only of the new biomes. Each one lives
+     * where its real-world kind would (silver foxes in the northern woods, owls in forests, spectacled bears in highlands and jungle edges,
+     * desert foxes in the badlands, seals on the beaches); the new biomes list their own in NTBiomeFactory.
+     */
+    private static void vanillaWildlife(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes) {
+        spawns(context, biomes, "silver_foxes_woods", net.candyperfumeboy.novamterram.entities.NTEntities.SILVER_FOX.get(), 4, 1, 3,
+                Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.GROVE,
+                Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.WINDSWEPT_FOREST);
+        spawns(context, biomes, "owls_woods", net.candyperfumeboy.novamterram.entities.NTEntities.OWL.get(), 5, 1, 2,
+                Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA,
+                Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.WINDSWEPT_FOREST, Biomes.CHERRY_GROVE);
+        spawns(context, biomes, "spectacled_bears_highlands", net.candyperfumeboy.novamterram.entities.NTEntities.SPECTACLED_BEAR.get(), 3, 1, 2,
+                Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.MEADOW,
+                Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.CHERRY_GROVE);
+        spawns(context, biomes, "desert_foxes_badlands", net.candyperfumeboy.novamterram.entities.NTEntities.DESERT_FOX.get(), 3, 1, 3,
+                Biomes.BADLANDS, Biomes.WOODED_BADLANDS, Biomes.ERODED_BADLANDS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
+        spawns(context, biomes, "hyenas_dry_lands", net.candyperfumeboy.novamterram.entities.NTEntities.HYENA.get(), 3, 2, 4,
+                Biomes.WINDSWEPT_SAVANNA, Biomes.WOODED_BADLANDS);
+        spawns(context, biomes, "seals_beaches", net.candyperfumeboy.novamterram.entities.NTEntities.SEAL.get(), 2, 2, 4,
+                Biomes.BEACH);
+    }
+
+    @SafeVarargs
+    private static void spawns(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, String name,
+                               net.minecraft.world.entity.EntityType<?> type, int weight, int min, int max, ResourceKey<Biome>... where) {
+        context.register(registerKey(name), new BiomeModifiers.AddSpawnsBiomeModifier(biomeSet(biomes, where),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(type, weight, min, max))));
     }
 
     /** Wet-forest wildlife and dolphins; the mod's fish are added per biome by NTFish.registerSpawns (update 86: one fish per biome). */
@@ -244,10 +275,15 @@ public class NTBiomeModifiers {
                 biomeSet(biomes, Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN),
                 java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
                         net.minecraft.world.entity.EntityType.DOLPHIN, 6, 3, 6))));
-        context.register(registerKey("river_dolphins"), new BiomeModifiers.AddSpawnsBiomeModifier(
-                biomes.getOrThrow(net.minecraft.tags.BiomeTags.IS_OVERWORLD),
+        // the pink river dolphin is a variant of the dolphin (see NTDolphinEvents): it lives in the vanilla river, and very rarely in the jungles
+        context.register(registerKey("river_dolphins"), new BiomeModifiers.AddSpawnsBiomeModifier(biomeSet(biomes, Biomes.RIVER),
                 java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
-                        net.candyperfumeboy.novamterram.entities.NTEntities.RIVER_DOLPHIN.get(), 1, 1, 3))));
+                        net.minecraft.world.entity.EntityType.DOLPHIN, 3, 1, 2))));
+        context.register(registerKey("river_dolphins_jungle"), new BiomeModifiers.AddSpawnsBiomeModifier(
+                biomeSet(biomes, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.MANGROVE_SWAMP,
+                        NTBiomes.RAINFOREST, NTBiomes.MONSOON_FOREST, NTBiomes.KARST_JUNGLE),
+                java.util.List.of(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
+                        net.minecraft.world.entity.EntityType.DOLPHIN, 1, 1, 1))));
     }
 
     @SafeVarargs
@@ -377,6 +413,8 @@ public class NTBiomeModifiers {
                 placed(features, NTPlacedFeatures.PLAINS_COPSES, NTPlacedFeatures.PLAINS_LONE_TREES,
                         NTPlacedFeatures.PLAINS_WILDFLOWERS_PLACED,
                         NTPlacedFeatures.PLAINS_TALL_GRASS, NTPlacedFeatures.PLAINS_BERRIES), veg));
+        context.register(SUNFLOWER_PLAINS_VEGETATION, new BiomeModifiers.AddFeaturesBiomeModifier(biomeSet(biomes, Biomes.SUNFLOWER_PLAINS),
+                placed(features, NTPlacedFeatures.PLAINS_SUNFLOWERS_PLACED), veg));
         context.register(PLAINS_PONDS, new BiomeModifiers.AddFeaturesBiomeModifier(plains,
                 placed(features, NTPlacedFeatures.PLAINS_POND_PLACED), GenerationStep.Decoration.LAKES));
         context.register(PLAINS_ROCKS, new BiomeModifiers.AddFeaturesBiomeModifier(plains,

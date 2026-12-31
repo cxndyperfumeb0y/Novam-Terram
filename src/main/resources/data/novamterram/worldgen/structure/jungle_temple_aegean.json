@@ -1,0 +1,26 @@
+{
+  "type": "novamterram:reskin",
+  "biomes": "#novamterram:has_structure/jungle_temple_aegean",
+  "step": "surface_structures",
+  "base": "jungle_temple",
+  "palette": {
+    "rock": "marble",
+    "weather": [
+      {
+        "from": "minecraft:cobblestone",
+        "to": [
+          {
+            "block": "minecraft:cobblestone",
+            "weight": 9
+          },
+          {
+            "block": "minecraft:mossy_cobblestone",
+            "weight": 1
+          }
+        ]
+      }
+    ]
+  },
+  "spawn_overrides": {},
+  "max_slope": 6
+}

@@ -1,20 +1,20 @@
 {
-  "feature": "novamterram:mushroom_podzol_hollow",
+  "feature": "minecraft:patch_sunflower",
   "placement": [
     {
       "type": "novamterram:placement_filter",
-      "group": "mushroom"
+      "group": "plants"
     },
     {
       "type": "minecraft:rarity_filter",
-      "chance": 3
+      "chance": 10
     },
     {
       "type": "minecraft:in_square"
     },
     {
       "type": "minecraft:heightmap",
-      "heightmap": "OCEAN_FLOOR_WG"
+      "heightmap": "WORLD_SURFACE_WG"
     },
     {
       "type": "minecraft:biome"

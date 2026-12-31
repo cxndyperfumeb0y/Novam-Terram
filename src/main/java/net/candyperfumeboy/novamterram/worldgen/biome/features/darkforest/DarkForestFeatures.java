@@ -69,6 +69,8 @@ public final class DarkForestFeatures {
     private static final ResourceKey<PlacedFeature> DARK_BLUE_FUNGUS = key("dark_blue_fungus");
     private static final ResourceKey<PlacedFeature> DARK_BOULDER = key("dark_boulder");
     private static final ResourceKey<PlacedFeature> DARK_FERNS = key("dark_ferns");
+    private static final ResourceKey<PlacedFeature> DARK_SHORT_GRASS = key("dark_short_grass");
+    private static final ResourceKey<PlacedFeature> DARK_SMALL_FERNS = key("dark_small_ferns");
     private static final ResourceKey<PlacedFeature> DARK_MOSS = key("dark_moss");
     private static final ResourceKey<PlacedFeature> DARK_COARSE = key("dark_coarse_dirt");
     private static final ResourceKey<PlacedFeature> DARK_HANGING_MOSS = key("dark_hanging_moss");
@@ -98,8 +100,8 @@ public final class DarkForestFeatures {
         // Update 154: far fewer trees (the noise count was up to 32 a chunk), none over water (a tree on water got a block of dirt
         // under it and floated), and every tree clear of its neighbours' canopy. The same slow noise still makes close stands and glades.
         NTPlacedFeatures.register(context, DARK_WOODS, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_VEGETATION_KEY),
-                NTPlacedTrees.spacedDryGround(net.minecraft.world.level.levelgen.placement.NoiseBasedCountPlacement.of(9, 160.0D, 0.25D)));
-        NTPlacedFeatures.register(context, DARK_TALL, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_TALL_OAK_KEY), spaced(RarityFilter.onAverageOnceEvery(1)));
+                NTPlacedTrees.spacedDryGround(net.minecraft.world.level.levelgen.placement.CountPlacement.of(16)));   // vanilla's own count (16 tries a chunk);
+        NTPlacedFeatures.register(context, DARK_TALL, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_TALL_OAK_KEY), spaced(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.register(context, DARK_SNAG, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_SNAG_KEY), spaced(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.gate("plants");
         // grey-green moss hanging from the canopy, the odd sweet berry thicket and shaded ferns and grass between the trunks
@@ -128,7 +130,9 @@ public final class DarkForestFeatures {
         surface(context, c.getOrThrow(NTConfiguredFeatures.CYPRESS_LILY_PATCH), SWAMP_LILIES, RarityFilter.onAverageOnceEvery(5));
         surface(context, c.getOrThrow(NTConfiguredFeatures.FEN_MUSHROOM_PATCH), DARK_FUNGUS, RarityFilter.onAverageOnceEvery(2));
         surface(context, c.getOrThrow(NTConfiguredFeatures.BLUE_MUSHROOM_PATCH), DARK_BLUE_FUNGUS, RarityFilter.onAverageOnceEvery(3));
-        surface(context, c.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN), DARK_FERNS, RarityFilter.onAverageOnceEvery(5));
+        surface(context, c.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN), DARK_FERNS, RarityFilter.onAverageOnceEvery(3));
+        surface(context, c.getOrThrow(VegetationFeatures.PATCH_GRASS), DARK_SHORT_GRASS, RarityFilter.onAverageOnceEvery(1));
+        surface(context, c.getOrThrow(VegetationFeatures.PATCH_TAIGA_GRASS), DARK_SMALL_FERNS, RarityFilter.onAverageOnceEvery(1));
         NTPlacedFeatures.gate("terrain");
         ground(context, c.getOrThrow(NTConfiguredFeatures.FEN_MOSS), SWAMP_MOSS, RarityFilter.onAverageOnceEvery(3));
         ground(context, c.getOrThrow(NTConfiguredFeatures.FOREST_HOLLOW_LOG), SWAMP_LOG, RarityFilter.onAverageOnceEvery(5));
@@ -175,7 +179,7 @@ public final class DarkForestFeatures {
                 HolderSet.direct(features.getOrThrow(net.minecraft.data.worldgen.placement.VegetationPlacements.DARK_FOREST_VEGETATION)),
                 GenerationStep.Decoration.VEGETAL_DECORATION, "dark_forest"));
         add(context, biomes, features, ADD_DARK, Biomes.DARK_FOREST, DARK_WOODS, DARK_TALL, DARK_SNAG, DARK_FUNGUS, DARK_BLUE_FUNGUS,
-                DARK_FERNS, DARK_STUMP, DARK_LOG, DARK_BOULDER, DARK_COARSE, DARK_MOSS,
+                DARK_FERNS, DARK_SHORT_GRASS, DARK_SMALL_FERNS, DARK_STUMP, DARK_LOG, DARK_BOULDER, DARK_COARSE, DARK_MOSS,
                 DARK_HANGING_MOSS, DARK_BERRIES, DARK_GROWTH, DARK_WISPS, DARK_WISP_CROOK, DARK_WISP_CLUSTER,
                 DARK_RED_TOADSTOOL, DARK_RED_LEANER, DARK_RED_BELL, DARK_BROWN_TOADSTOOL, DARK_BROWN_LEANER, DARK_BROWN_BELL,
                 DARK_HUGE_RED, DARK_HUGE_BROWN);

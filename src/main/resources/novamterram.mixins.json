@@ -12,7 +12,9 @@
     "NTBiomePlacementMixin",
     "SweetBerryBushMixin",
     "BlockBehaviourMixin",
-    "FrogMixin"
+    "FrogMixin",
+    "PolarBearMixin",
+    "PandaMixin"
   ],
   "client": [
     "CatRendererMixin"

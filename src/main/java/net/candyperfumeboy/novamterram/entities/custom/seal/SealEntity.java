@@ -89,6 +89,9 @@ public class SealEntity extends Animal {
         this.lookControl = new SmoothSwimmingLookControl(this, 20);
     }
 
+    /** The movement speed attribute while the seal is on land (it is 1.0 in the water). */
+    private static final double LAND_SPEED = 0.17D;
+
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 14.0D)
@@ -177,6 +180,13 @@ public class SealEntity extends Animal {
     @Override
     public void aiStep() {
         super.aiStep();
+        // The swimming pace (1.0, like a dolphin) is far too much for a shuffle on land, and clamping the velocity afterwards made it
+        // lurch and glide: the land pace is simply a different attribute value, set as the seal enters and leaves the water.
+        var speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed != null) {
+            double want = this.isInWater() ? 1.0D : LAND_SPEED;
+            if (speed.getBaseValue() != want) speed.setBaseValue(want);
+        }
         // When the air runs low, rise towards the surface
         if (this.isInWater() && this.getAirSupply() < 200) {
             this.setDeltaMovement(this.getDeltaMovement().add(0.0D, 0.03D, 0.0D));
@@ -190,15 +200,6 @@ public class SealEntity extends Animal {
             boolean sliding = slick && motion.horizontalDistanceSqr() > 0.0004D;
             if (sliding && motion.horizontalDistanceSqr() < 0.09D) {
                 this.setDeltaMovement(motion.x * 1.08D, motion.y, motion.z * 1.08D);
-            }
-            // on land a seal shuffles along: cap the walking pace (fleeing and sliding stay quick)
-            if (this.onGround() && !this.isInWater() && !sliding && !this.isSpooked()) {
-                Vec3 m = this.getDeltaMovement();
-                double sq = m.horizontalDistanceSqr();
-                if (sq > 0.0169D) {
-                    double k = 0.13D / Math.sqrt(sq);
-                    this.setDeltaMovement(m.x * k, m.y, m.z * k);
-                }
             }
             if (sliding != this.isSliding()) {
                 this.entityData.set(DATA_SLIDING, sliding);

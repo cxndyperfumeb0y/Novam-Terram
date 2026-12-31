@@ -1,7 +1,9 @@
 package net.candyperfumeboy.novamterram.entities.custom.owl;
 
+import javax.annotation.Nullable;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -9,11 +11,14 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
@@ -27,26 +32,21 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.ambient.Bat;
+import net.minecraft.world.entity.animal.FlyingAnimal;
+import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.monster.Endermite;
 import net.minecraft.world.entity.monster.Silverfish;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.core.particles.ParticleTypes;
-import java.util.UUID;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 
-import javax.annotation.Nullable;
 import java.util.EnumSet;
+import java.util.UUID;
 
 /**
  * An owl of the swamps. By day it flies to a leafy perch and roosts there with its eyes shut; at night it wakes, drifts
@@ -59,6 +59,7 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
     private static final int UNSET = -1;
 
     private static final EntityDataAccessor<Integer> DATA_KIND = SynchedEntityData.defineId(OwlEntity.class, EntityDataSerializers.INT);
+    private int roostAirTicks;
     private static final EntityDataAccessor<Boolean> DATA_ROOSTING = SynchedEntityData.defineId(OwlEntity.class, EntityDataSerializers.BOOLEAN);
 
     /** The player this owl has come to trust (fed it), and for how many more ticks the owl remembers. */
@@ -279,7 +280,9 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
             // asleep: stay put, and wake when night falls, when something is hunted, or if the perch is gone
             this.getNavigation().stop();
             this.setDeltaMovement(0.0D, Math.min(0.0D, this.getDeltaMovement().y), 0.0D);
-            if (this.isHuntingTime() || this.getTarget() != null || !this.onGround()) {
+            // (off the ground for a whole second, not for a tick: a roosting owl is sunk into its nest and was flickering awake)
+            this.roostAirTicks = this.onGround() ? 0 : this.roostAirTicks + 1;
+            if (this.isHuntingTime() || this.getTarget() != null || this.roostAirTicks > 20) {
                 setRoosting(false);
             }
         }
@@ -416,7 +419,7 @@ public class OwlEntity extends PathfinderMob implements FlyingAnimal {
             double dx = owl.getX() - (perch.getX() + 0.5D);
             double dz = owl.getZ() - (perch.getZ() + 0.5D);
             if (dx * dx + dz * dz < 0.6D && Math.abs(owl.getY() - perch.getY()) < 1.2D) {
-                owl.setPos(perch.getX() + 0.5D, perch.getY() - (onNest ? 0.5D : 0.0D), perch.getZ() + 0.5D);
+                owl.setPos(perch.getX() + 0.5D, perch.getY() - (onNest ? 0.69D : 0.0D), perch.getZ() + 0.5D);
                 owl.getNavigation().stop();
                 owl.setRoosting(true);
             } else if (owl.getNavigation().isDone()) {

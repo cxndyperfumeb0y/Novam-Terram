@@ -1,14 +1,12 @@
 package net.candyperfumeboy.novamterram;
 
-import net.candyperfumeboy.novamterram.block.NTWoodSet;
-import net.candyperfumeboy.novamterram.client.GourdHeadLayer;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.block.NTParticles;
+import net.candyperfumeboy.novamterram.block.NTWoodSet;
+import net.candyperfumeboy.novamterram.client.GourdHeadLayer;
 import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.candyperfumeboy.novamterram.entities.NTModelLayers;
 import net.candyperfumeboy.novamterram.entities.custom.bears.BrownBearRenderer;
-import net.candyperfumeboy.novamterram.entities.custom.seal.SealModel;
-import net.candyperfumeboy.novamterram.entities.custom.seal.SealRenderer;
 import net.candyperfumeboy.novamterram.entities.custom.bears.NTBearModel;
 import net.candyperfumeboy.novamterram.entities.custom.bears.SpectacledBearRenderer;
 import net.candyperfumeboy.novamterram.entities.custom.faun.FaunModel;
@@ -16,9 +14,11 @@ import net.candyperfumeboy.novamterram.entities.custom.faun.FaunRenderer;
 import net.candyperfumeboy.novamterram.entities.custom.foxes.NTFoxRenderer;
 import net.candyperfumeboy.novamterram.entities.custom.hyena.HyenaModel;
 import net.candyperfumeboy.novamterram.entities.custom.hyena.HyenaRenderer;
+import net.candyperfumeboy.novamterram.entities.custom.ocelot.NTOcelotRenderer;
+import net.candyperfumeboy.novamterram.entities.custom.seal.SealModel;
+import net.candyperfumeboy.novamterram.entities.custom.seal.SealRenderer;
 import net.candyperfumeboy.novamterram.entities.custom.songbird.SongbirdModel;
 import net.candyperfumeboy.novamterram.entities.custom.songbird.SongbirdRenderer;
-import net.candyperfumeboy.novamterram.entities.custom.ocelot.NTOcelotRenderer;
 import net.candyperfumeboy.novamterram.entities.variants.NTBoatEntities;
 import net.candyperfumeboy.novamterram.entities.variants.NTBoatRenderer;
 import net.candyperfumeboy.novamterram.entities.variants.NTSignBlockEntities;
@@ -173,9 +173,8 @@ public class NovamTerramClient {
         event.registerEntityRenderer(NTEntities.SEAL.get(), SealRenderer::new);
         // every mooshroom: the vanilla ones as they are, the mod's kinds with their own coats and mushrooms
         event.<net.minecraft.world.entity.animal.MushroomCow>registerEntityRenderer(EntityType.MOOSHROOM, net.candyperfumeboy.novamterram.entities.custom.mooshroom.MooshroomRenderer::new);
-        // every dolphin gets the varied skins; the river dolphin its pink one
+        // every dolphin gets the varied skins; the pink river dolphins their pink one
         event.<net.minecraft.world.entity.animal.Dolphin>registerEntityRenderer(EntityType.DOLPHIN, net.candyperfumeboy.novamterram.entities.custom.dolphin.NTDolphinRenderer::new);
-        event.<net.minecraft.world.entity.animal.Dolphin>registerEntityRenderer(NTEntities.RIVER_DOLPHIN.get(), net.candyperfumeboy.novamterram.entities.custom.dolphin.NTDolphinRenderer::new);
         event.<net.minecraft.world.entity.animal.Dolphin>registerEntityRenderer(NTEntities.DOLPHIN_CALF.get(), net.candyperfumeboy.novamterram.entities.custom.dolphin.NTDolphinRenderer::new);
         for (net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.Species fish : net.candyperfumeboy.novamterram.entities.custom.fish.NTFish.ALL) {
             event.registerEntityRenderer(fish.type.get(), c -> new net.candyperfumeboy.novamterram.entities.custom.fish.NTFishRenderer(c, fish.name, fish.salmonBody, fish.scale));

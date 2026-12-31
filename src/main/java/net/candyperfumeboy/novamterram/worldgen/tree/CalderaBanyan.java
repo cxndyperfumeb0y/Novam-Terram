@@ -82,6 +82,7 @@ public class CalderaBanyan extends Feature<NoneFeatureConfiguration> {
         for (BlockPos end : ends) {
             umbrella(tree, end.above(), 3.4 + random.nextDouble());
         }
+        tree.bridge();
         tree.finish();
 
         // 5. Hanging things, added after the leaves exist

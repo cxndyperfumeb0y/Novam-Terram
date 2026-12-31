@@ -41,17 +41,6 @@ public class LavaPool extends Feature<NoneFeatureConfiguration> {
         if (!FeatureUtil.isTerrain(level.getBlockState(pos)) || !level.getFluidState(pos.above()).isEmpty()) {
             return false;
         }
-        // nothing flammable standing anywhere near: no trunks, no leaves
-        for (int dx = -reach - 3; dx <= reach + 3; dx++) {
-            for (int dz = -reach - 3; dz <= reach + 3; dz++) {
-                for (int dy = 1; dy <= 8; dy++) {
-                    BlockState state = level.getBlockState(pos.set(origin.getX() + dx, surface + dy, origin.getZ() + dz));
-                    if (state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)) {
-                        return false;
-                    }
-                }
-            }
-        }
         // level ground under the pool itself
         for (int dx = -(int) rim - 1; dx <= (int) rim + 1; dx++) {
             for (int dz = -(int) rim - 1; dz <= (int) rim + 1; dz++) {
@@ -75,7 +64,7 @@ public class LavaPool extends Feature<NoneFeatureConfiguration> {
                     for (int y = surface - 3; y <= surface; y++) {
                         level.setBlock(pos.set(x, y, z), lava && y > surface - 3 ? Blocks.LAVA.defaultBlockState() : rock(random), 2);
                     }
-                    clearAbove(level, pos, x, surface + 1, z, 5);
+                    clearAbove(level, pos, x, surface + 1, z, 14);
                 } else {
                     int g = FeatureUtil.groundY(level, x, z) - 1;
                     if (Math.abs(g - surface) > 4 || !level.getFluidState(pos.set(x, g + 1, z)).isEmpty()) continue;
@@ -84,7 +73,7 @@ public class LavaPool extends Feature<NoneFeatureConfiguration> {
                     double edge = (apron - d) / APRON;
                     if (d > rim + 3.0D && random.nextDouble() > 0.35D + edge) continue;
                     level.setBlock(pos.set(x, g, z), rock(random), 2);
-                    clearAbove(level, pos, x, g + 1, z, 5);
+                    clearAbove(level, pos, x, g + 1, z, 14);
                 }
             }
         }
@@ -96,10 +85,16 @@ public class LavaPool extends Feature<NoneFeatureConfiguration> {
         for (int y = fromY; y < fromY + height; y++) {
             pos.set(x, y, z);
             BlockState state = level.getBlockState(pos);
-            if (!state.isAir() && state.getFluidState().isEmpty() && (FeatureUtil.canReplace(state) || state.ignitedByLava())) {
+            if (!state.isAir() && state.getFluidState().isEmpty() && (FeatureUtil.canReplace(state) || burns(state))) {
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
             }
         }
+    }
+
+    /** Wood, leaves, wool and the like: the things fire takes. */
+    private static boolean burns(BlockState state) {
+        return state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS_THAT_BURN) || state.is(BlockTags.PLANKS)
+                || state.is(BlockTags.WOOL) || state.is(BlockTags.FLOWERS) || state.is(BlockTags.SAPLINGS);
     }
 
     private static BlockState rock(RandomSource random) {

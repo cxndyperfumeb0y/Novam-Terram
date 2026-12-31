@@ -16,9 +16,9 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 
+import static net.candyperfumeboy.novamterram.worldgen.biome.features.util.BiomeFeatureKit.groundedPatch;
 import static net.candyperfumeboy.novamterram.worldgen.biome.features.util.BiomeFeatureKit.inline;
 import static net.candyperfumeboy.novamterram.worldgen.biome.features.util.BiomeFeatureKit.mix;
-import static net.candyperfumeboy.novamterram.worldgen.biome.features.util.BiomeFeatureKit.patch;
 import static net.candyperfumeboy.novamterram.worldgen.biome.features.util.BiomeFeatureKit.s;
 
 /**
@@ -49,7 +49,7 @@ public final class VolcanicIslandFeatures {
 
     public static void placed(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> c = context.lookup(Registries.CONFIGURED_FEATURE);
-        var lavaRock = inline(Feature.RANDOM_PATCH, patch(14, 4, 1, mix()
+        var lavaRock = inline(Feature.RANDOM_PATCH, groundedPatch(14, 4, 1, mix()
                 .add(s(Blocks.BASALT), 5)
                 .add(s(Blocks.TUFF), 3)
                 .add(s(Blocks.SMOOTH_BASALT), 2)
@@ -57,7 +57,7 @@ public final class VolcanicIslandFeatures {
         var cone = inline(NTFeatures.SCORIA_CONE.get(), NoneFeatureConfiguration.INSTANCE);
 
         NTPlacedFeatures.gate("plants");
-        NTPlacedFeatures.register(context, SHORE_SHINGLE, inline(Feature.RANDOM_PATCH, patch(10, 4, 1, mix()
+        NTPlacedFeatures.register(context, SHORE_SHINGLE, inline(Feature.RANDOM_PATCH, groundedPatch(10, 4, 1, mix()
                         .add(s(Blocks.BASALT), 3)
                         .add(s(Blocks.SMOOTH_BASALT), 2)
                         .add(s(Blocks.TUFF), 1))),
@@ -71,7 +71,7 @@ public final class VolcanicIslandFeatures {
         NTPlacedFeatures.register(context, CRATER_CONES, cone, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(7)));
         var pool = inline(NTFeatures.LAVA_POOL.get(), NoneFeatureConfiguration.INSTANCE);
         var columns = inline(NTFeatures.BASALT_COLUMNS.get(), NoneFeatureConfiguration.INSTANCE);
-        NTPlacedFeatures.register(context, CLOUD_LAVA_POOLS, pool, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(14)));
+        NTPlacedFeatures.register(context, CLOUD_LAVA_POOLS, pool, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(7)));
         NTPlacedFeatures.register(context, CRATER_LAVA_POOLS, pool, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.register(context, CLOUD_COLUMNS, columns, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(18)));
         NTPlacedFeatures.register(context, CRATER_COLUMNS, columns, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(4)));

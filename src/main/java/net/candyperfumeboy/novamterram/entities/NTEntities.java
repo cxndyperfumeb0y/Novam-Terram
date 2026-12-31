@@ -2,12 +2,12 @@ package net.candyperfumeboy.novamterram.entities;
 
 import net.candyperfumeboy.novamterram.NovamTerram;
 import net.candyperfumeboy.novamterram.entities.custom.bears.BrownBearEntity;
-import net.candyperfumeboy.novamterram.entities.custom.seal.SealEntity;
 import net.candyperfumeboy.novamterram.entities.custom.bears.SpectacledBearEntity;
 import net.candyperfumeboy.novamterram.entities.custom.faun.FaunEntity;
 import net.candyperfumeboy.novamterram.entities.custom.foxes.DesertFoxEntity;
 import net.candyperfumeboy.novamterram.entities.custom.foxes.SilverFoxEntity;
 import net.candyperfumeboy.novamterram.entities.custom.hyena.HyenaEntity;
+import net.candyperfumeboy.novamterram.entities.custom.seal.SealEntity;
 import net.candyperfumeboy.novamterram.entities.custom.songbird.SongbirdEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -76,12 +76,6 @@ public class NTEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<SealEntity>> SEAL =
             creature("seal", SealEntity::new, builder -> builder
                     .sized(1.35F, 0.95F).eyeHeight(0.68F).clientTrackingRange(10));
-
-    /** The rare pink river dolphin (a water creature like the vanilla dolphin). */
-    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.dolphin.RiverDolphinEntity>> RIVER_DOLPHIN =
-            ENTITY_TYPES.register("river_dolphin", () -> EntityType.Builder.of(
-                    net.candyperfumeboy.novamterram.entities.custom.dolphin.RiverDolphinEntity::new, MobCategory.WATER_CREATURE)
-                    .sized(0.9F, 0.6F).eyeHeight(0.3F).clientTrackingRange(10).build("river_dolphin"));
 
     /** A dolphin calf, born when two dolphins breed; grows into a dolphin (update 84). */
     public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.dolphin.DolphinCalfEntity>> DOLPHIN_CALF =

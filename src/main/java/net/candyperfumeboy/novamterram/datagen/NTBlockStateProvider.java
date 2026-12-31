@@ -158,7 +158,14 @@ public class NTBlockStateProvider extends BlockStateProvider {
         kettleBlock();
         fireplaceBlock();
         crossBlock(NTBlocks.GLOWCAP.get());
-        simpleBlock(NTBlocks.OWL_NEST.get(), models().slab("owl_nest", modLoc("block/owl_nest_side"), modLoc("block/owl_nest_side"), modLoc("block/owl_nest_top")));
+        // a shallow bowl of twigs (update 163: smaller than before, 12 wide and 5 tall, open in the middle)
+        var nest = models().getBuilder("owl_nest").texture("particle", modLoc("block/owl_nest_side"))
+                .texture("side", modLoc("block/owl_nest_side")).texture("top", modLoc("block/owl_nest_top"));
+        for (float[] b : new float[][]{{3, 0, 3, 13, 2, 13}, {2, 2, 2, 14, 5, 4}, {2, 2, 12, 14, 5, 14}, {2, 2, 4, 4, 5, 12}, {12, 2, 4, 14, 5, 12}}) {
+            nest.element().from(b[0], b[1], b[2]).to(b[3], b[4], b[5]).allFaces((direction, face) ->
+                    face.texture(direction.getAxis().isVertical() ? "#top" : "#side").cullface(null));
+        }
+        simpleBlock(NTBlocks.OWL_NEST.get(), nest);
         crossBlock(NTBlocks.CHANTERELLE.get());
         crossBlock(NTBlocks.PORCINI.get());
         crossBlock(NTBlocks.INKCAP.get());

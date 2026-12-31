@@ -3,15 +3,15 @@ package net.candyperfumeboy.novamterram.worldgen.biome.surface;
 import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Noises;
-import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.SurfaceRules.ConditionSource;
 import net.minecraft.world.level.levelgen.SurfaceRules.RuleSource;
+import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
@@ -798,11 +798,14 @@ public class NTSurfaceRules {
                 GRASS), DIRT);
     }
 
-    // ---- Mushroom Fields (update 161): mycelium all over, never grass, with patches of moss and coarse dirt ----
+    // ---- Mushroom Fields (update 161): mycelium all over, never grass, with ribbons of moss, podzol, rooted and coarse dirt ----
     private static RuleSource mushroomFields() {
         return landSurface(sequence(
-                when(noise(Noises.SURFACE, 0.45, 1.0), MOSS_BLOCK),
-                when(noise(Noises.PATCH, 0.35, 1.0), COARSE_DIRT),
+                // ribbons of each ground along the contours of different noises, so they run in bands like natural strata
+                when(noise(Noises.SURFACE, 0.42, 1.0), MOSS_BLOCK),
+                when(noise(Noises.SURFACE, 0.08, 0.2), PODZOL),
+                when(noise(Noises.SURFACE_SECONDARY, 0.28, 0.42), ROOTED_DIRT),
+                when(noise(Noises.PATCH, -0.04, 0.1), COARSE_DIRT),
                 MYCELIUM), DIRT);
     }
 

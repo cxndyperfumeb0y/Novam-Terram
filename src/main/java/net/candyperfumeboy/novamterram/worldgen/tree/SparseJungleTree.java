@@ -62,6 +62,7 @@ public class SparseJungleTree extends Feature<HandTreeConfiguration> {
             case GIANT -> { top = giant(tree, origin, height, radius, log, random); curtains = 14; curtainLength = 8; }
             default -> { top = teak(tree, origin, height, radius, log, random); curtains = 0; curtainLength = 0; }
         }
+        tree.bridge();
         tree.finish();
         cocoa(level, origin, height, config.logBlock(), random);
 

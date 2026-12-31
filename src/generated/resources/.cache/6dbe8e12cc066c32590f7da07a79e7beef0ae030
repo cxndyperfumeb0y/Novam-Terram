@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-30T19:24:44.6909357	Block States: novamterram
+// 1.21.1	2026-12-30T20:05:13.9819969	Block States: novamterram
 61766f07e03c5906496eaf105ffb8b267408714e assets/novamterram/blockstates/alder_button.json
 059420c65d2d9d2280480c07bc8b30d7c0d673ee assets/novamterram/blockstates/alder_door.json
 e4e8008d16ee9665a564bc43a441a9d6e0b2e9a1 assets/novamterram/blockstates/alder_fence.json
@@ -1934,7 +1934,7 @@ f99ee9b7a1da2370f7ae3cb38eea6d150b3b40d3 assets/novamterram/models/block/olivine
 82963077e189bc856bb9f4c6611a277e7d6f1f98 assets/novamterram/models/block/orange_autumnal_leaf_carpet.json
 7233d0bbc03c09209621f6383d1777b229468842 assets/novamterram/models/block/orange_autumnal_leaves.json
 d9db93293e2885c15fc2922f5711f1fd668e00cf assets/novamterram/models/block/orange_autumnal_pine_sapling.json
-ef1b0e92369611b67942510c5889d791987a42bd assets/novamterram/models/block/owl_nest.json
+439971dd91bf7638f67f5293f82e349a33681423 assets/novamterram/models/block/owl_nest.json
 f5d834bb56936a3ee01ae13154dd0e723c7fe036 assets/novamterram/models/block/pale_stalks_bottom.json
 ec5e421801e775a004b7318a02eadb5361ed0a16 assets/novamterram/models/block/pale_stalks_top.json
 33271d78951d41723b8d43ba5ce92392cdf0ec82 assets/novamterram/models/block/palm_button.json

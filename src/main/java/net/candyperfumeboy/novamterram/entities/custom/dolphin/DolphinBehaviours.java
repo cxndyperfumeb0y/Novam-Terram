@@ -40,7 +40,7 @@ import java.util.List;
  *   <li>Breeding (update 84): feed an adult a fish and it is in love for 30 seconds; two dolphins in love swim together and a calf ({@link DolphinCalfEntity}) is born.
  *       Fish speed a calf's growing up. Dolphins near a hurt calf turn on whoever hurt it. Pods hunt together. A playful dolphin now and then blows a ring of bubbles.</li>
  * </ul>
- * Switch: mobs.enable_dolphin_behaviours. The skins and the river dolphin are in {@link NTDolphinRenderer} / {@link RiverDolphinEntity}.
+ * Switch: mobs.enable_dolphin_behaviours. The skins and the river dolphin are in {@link NTDolphinRenderer} / the pink variant.
  */
 @EventBusSubscriber(modid = NovamTerram.MOD_ID)
 public class DolphinBehaviours {
@@ -197,8 +197,8 @@ public class DolphinBehaviours {
             if (!(this.dolphin.level() instanceof ServerLevel server)) return;
             DolphinCalfEntity calf = net.candyperfumeboy.novamterram.entities.NTEntities.DOLPHIN_CALF.get().create(server);
             if (calf != null) {
-                boolean a = this.dolphin instanceof RiverDolphinEntity;
-                boolean b = this.mate instanceof RiverDolphinEntity;
+                boolean a = this.dolphin.getData(net.candyperfumeboy.novamterram.entities.NTAttachments.RIVER_DOLPHIN);
+                boolean b = this.mate.getData(net.candyperfumeboy.novamterram.entities.NTAttachments.RIVER_DOLPHIN);
                 calf.setRiver(a && b || (a != b && this.dolphin.getRandom().nextBoolean()));
                 calf.moveTo(this.dolphin.getX(), this.dolphin.getY(), this.dolphin.getZ(), this.dolphin.getYRot(), 0.0F);
                 calf.setAirSupply(calf.getMaxAirSupply());
