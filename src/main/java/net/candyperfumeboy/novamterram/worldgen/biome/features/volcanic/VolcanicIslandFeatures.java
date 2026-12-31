@@ -45,6 +45,8 @@ public final class VolcanicIslandFeatures {
     // the crater
     public static final ResourceKey<PlacedFeature> CRATER_LAKES = pkey("crater_lake");
     public static final ResourceKey<PlacedFeature> CRATER_CONES = pkey("crater_scoria_cones");
+    public static final ResourceKey<PlacedFeature> CRATER_LAVA_LAKES = pkey("crater_lava_lake");
+    public static final ResourceKey<PlacedFeature> CRATER_FUMAROLES = pkey("crater_fumaroles");
     public static final ResourceKey<PlacedFeature> CRATER_LAVA_ROCK = pkey("crater_lava_rock");
 
     public static void placed(BootstrapContext<PlacedFeature> context) {
@@ -82,6 +84,13 @@ public final class VolcanicIslandFeatures {
                         new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.BASALT.defaultBlockState(),
                                 UniformInt.of(7, 12), UniformInt.of(1, 2))),
                 NTPlacedFeatures.onSurface(RarityFilter.onAverageOnceEvery(5)));
+        // update 166: lakes of lava in the crater (a sealed pool of lava in a basalt rim), and more steam
+        NTPlacedFeatures.register(context, CRATER_LAVA_LAKES, inline(NTFeatures.SEALED_POOL.get(),
+                        new DeltaFeatureConfiguration(Blocks.LAVA.defaultBlockState(), Blocks.BASALT.defaultBlockState(),
+                                UniformInt.of(5, 9), UniformInt.of(1, 2))),
+                NTPlacedFeatures.onSurface(RarityFilter.onAverageOnceEvery(5)));
+        NTPlacedFeatures.register(context, CRATER_FUMAROLES, c.getOrThrow(NTConfiguredFeatures.GEOTHERMAL_VENT_CONFIGURED),
+                NTPlacedFeatures.onSurface(RarityFilter.onAverageOnceEvery(9)));
         NTPlacedFeatures.gate(null);
     }
 }

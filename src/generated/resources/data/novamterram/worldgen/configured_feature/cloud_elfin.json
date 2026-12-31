@@ -12,7 +12,7 @@
       }
     },
     "log": {
-      "Name": "novamterram:mahogany_log",
+      "Name": "minecraft:jungle_log",
       "Properties": {
         "axis": "y"
       }

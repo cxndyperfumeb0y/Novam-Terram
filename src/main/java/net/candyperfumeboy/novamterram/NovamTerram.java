@@ -74,7 +74,7 @@ public class NovamTerram {
                 NTBiomes.BLACKWOOD_FOREST, NTBiomes.LARCH_MUSKEG, NTBiomes.ADIRONDACK_HIGHLANDS, NTBiomes.FJORD_COAST,
                 NTBiomes.MORAINE_HILLS));
         map.put(VillagerType.SNOW, java.util.List.of(NTBiomes.THAW_MEADOWS));
-        map.put(VillagerType.JUNGLE, java.util.List.of(NTBiomes.KARST_JUNGLE, NTBiomes.RAINFOREST, NTBiomes.CLOUD_FOREST,
+        map.put(VillagerType.JUNGLE, java.util.List.of(NTBiomes.KARST_JUNGLE, NTBiomes.RAINFOREST, NTBiomes.CLOUD_FOREST, NTBiomes.VOLCANIC_JUNGLE,
                 NTBiomes.MONSOON_FOREST, NTBiomes.WHITESAND_SHORE));
         map.put(VillagerType.SAVANNA, java.util.List.of(NTBiomes.MIOMBO_WOODLAND, NTBiomes.SAHEL, NTBiomes.AEGEAN, NTBiomes.MAQUIS,
                 NTBiomes.MATORRAL_HILLS, NTBiomes.COASTAL_CHAPARRAL));

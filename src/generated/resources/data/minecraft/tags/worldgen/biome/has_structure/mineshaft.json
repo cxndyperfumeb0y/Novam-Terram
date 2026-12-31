@@ -150,6 +150,10 @@
       "required": false
     },
     {
+      "id": "novamterram:volcanic_jungle",
+      "required": false
+    },
+    {
       "id": "novamterram:riverine_oasis",
       "required": false
     },

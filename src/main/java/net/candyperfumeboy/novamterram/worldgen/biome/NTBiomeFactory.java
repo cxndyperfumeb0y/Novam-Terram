@@ -23,7 +23,6 @@ import net.candyperfumeboy.novamterram.worldgen.biome.features.volcanic.Volcanic
 import net.candyperfumeboy.novamterram.worldgen.biome.features.whitesand.WhiteSandShoreFeatures;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -80,6 +79,7 @@ public class NTBiomeFactory {
         context.register(NTBiomes.APPALACHIAN_HIGHLANDS, createAppalachianHighlands(features, carvers));
         context.register(NTBiomes.ADIRONDACK_HIGHLANDS,  createAdirondackHighlands(features, carvers));
         context.register(NTBiomes.CLOUD_FOREST,          createCloudForest(features, carvers));
+        context.register(NTBiomes.VOLCANIC_JUNGLE,       createVolcanicJungle(features, carvers));
         context.register(NTBiomes.WHITESAND_SHORE,       createWhitesandShore(features, carvers));
 
         context.register(NTBiomes.RIVERINE_OASIS,        createRiverineOasis(features, carvers));
@@ -362,13 +362,15 @@ public class NTBiomeFactory {
                 spawns, gen);
     }
 
+    /**
+     * Update 166: the Caldera is the heart of the volcano. Black basalt and tuff, lava lakes and pools, scoria cones, fumaroles and
+     * obsidian; the lush grotto is only a few green oases in the ash (moss, ferns, lush-cave plants and a few trees round the water).
+     */
     private static Biome createCalderaGrotto(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("rhyolite"));
-
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.PERIDOT_SPRING_PLACED);
-        // Update 159: this biome is only the crater floor now: lakes in the basalt, young scoria cones, lava rock
-        add(gen, Decoration.LAKES, VolcanicIslandFeatures.CRATER_LAKES);
+        add(gen, Decoration.LAKES, VolcanicIslandFeatures.CRATER_LAVA_LAKES, VolcanicIslandFeatures.CRATER_LAKES);
         add(gen, Decoration.LOCAL_MODIFICATIONS, VolcanicIslandFeatures.CRATER_CONES,
                 VolcanicIslandFeatures.CRATER_LAVA_POOLS, VolcanicIslandFeatures.CRATER_COLUMNS);
         add(gen, Decoration.VEGETAL_DECORATION,
@@ -376,20 +378,18 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.CALDERA_SPIKE_PLACED,
                 NTPlacedFeatures.OBSIDIAN_COLUMN_PLACED,
                 NTPlacedFeatures.GEOTHERMAL_VENT_PLACED,
+                VolcanicIslandFeatures.CRATER_FUMAROLES,
                 NTPlacedFeatures.GROTTO_VEGETATION_PLACED,
-                NTPlacedFeatures.RAINFOREST_GRASS_PLACED,
-                NTPlacedFeatures.AEGEAN_SUNFLOWER,
                 NTPlacedFeatures.GROTTO_TREE_PLACED);
         BiomeDefaultFeatures.addLushCavesVegetationFeatures(gen);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.TROPICAL_FISH, 30, 4, 8);
-        spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 40, 1, 2);
-        spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 15, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 12, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 8, 1, 2);
 
-        return biome(climate(true, 0.95f, 0.9f),
-                colors(0x11FFCC, 0x053322, 0xDBF0E5, 0x75CDFF, 0x33CC33, 0x22AA55)
-                        .ambientParticle(new AmbientParticleSettings(ParticleTypes.ASH, 0.005f))
+        return biome(climate(true, 1.1f, 0.6f),
+                colors(0x2FBFB0, 0x0B3A33, 0xB9856A, 0x9DB8D8, 0x5AA040, 0x4A8F3E)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_JUNGLE)),
                 spawns, gen);
     }
@@ -1102,6 +1102,36 @@ public class NTBiomeFactory {
     private static Biome createCloudForest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("serpentinite"));
+        // (Update 166: a rare highland jungle of the mainland now; the volcanic island flanks are the Volcanic Jungle)
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        // Mossy boulders and little mossy pools, then the giants, the gnarled elfin trees and tree ferns under them,
+        // then the ferny floor and vines (vines last: the order the other jungle biomes use)
+        add(gen, Decoration.LOCAL_MODIFICATIONS, MiscOverworldPlacements.FOREST_ROCK);
+        add(gen, Decoration.LAKES, NTPlacedFeatures.CLOUD_POOL_PLACED);
+        add(gen, Decoration.VEGETAL_DECORATION,
+                NTPlacedFeatures.CLOUD_GIANT_PLACED,
+                NTPlacedFeatures.CLOUD_TREE_PLACED,
+                NTPlacedFeatures.CLOUD_ELFIN_PLACED,
+                NTPlacedFeatures.CLOUD_TREE_FERN_PLACED,
+                NTPlacedFeatures.CLOUD_UNDERGROWTH_PLACED,
+                VegetationPlacements.VINES);
+
+        spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 20, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 8, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 8, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 1, 3);
+
+        // The pale grey-green fog is what makes it feel like standing in cloud
+        return biome(climate(true, 0.8f, 1.0f),
+                colors(0x2FA8B5, 0x0C3A3F, 0xB8E6EC, 0x58B8F2, 0x78C060, 0x5FAE50)
+                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_JUNGLE)),
+                spawns, gen);
+    }
+
+    private static Biome createVolcanicJungle(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("serpentinite"));
         // Update 159: the island is a volcano, so there are scoria cones on the flanks, lava rock in the moss and steaming vents
         add(gen, Decoration.LOCAL_MODIFICATIONS, VolcanicIslandFeatures.CLOUD_CONES,
                 VolcanicIslandFeatures.CLOUD_LAVA_POOLS, VolcanicIslandFeatures.CLOUD_COLUMNS);
@@ -1126,9 +1156,9 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.FROG, 8, 2, 4);
         spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 1, 3);
 
-        // The pale grey-green fog is what makes it feel like standing in cloud
-        return biome(climate(true, 0.8f, 1.0f),
-                colors(0x2FA8B5, 0x0C3A3F, 0xB8E6EC, 0x58B8F2, 0x78C060, 0x5FAE50)
+        // warm, ash-tinged haze over green jungle on black soil
+        return biome(climate(true, 0.9f, 0.9f),
+                colors(0x2FB2A8, 0x0A3A38, 0xD6C2B0, 0x6FB0EA, 0x62A545, 0x4E9442)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_JUNGLE)),
                 spawns, gen);
     }

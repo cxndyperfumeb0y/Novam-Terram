@@ -49,36 +49,41 @@
               {
                 "location": 0.35,
                 "value": 0.46,
-                "derivative": 2.2308
+                "derivative": 2.5385
               },
               {
                 "location": 0.41,
-                "value": 0.6,
-                "derivative": 1.9091
+                "value": 0.64,
+                "derivative": 3.0909
               },
               {
                 "location": 0.46,
-                "value": 0.67,
-                "derivative": -0.9091
+                "value": 0.8,
+                "derivative": 0.0
               },
               {
-                "location": 0.52,
-                "value": 0.5,
-                "derivative": -2.4167
+                "location": 0.5,
+                "value": 0.66,
+                "derivative": -4.0
               },
               {
-                "location": 0.58,
-                "value": 0.38,
-                "derivative": -1.375
+                "location": 0.55,
+                "value": 0.44,
+                "derivative": -3.1818
               },
               {
-                "location": 0.64,
-                "value": 0.335,
-                "derivative": -0.1562
+                "location": 0.61,
+                "value": 0.31,
+                "derivative": -1.1333
+              },
+              {
+                "location": 0.7,
+                "value": 0.27,
+                "derivative": -0.1724
               },
               {
                 "location": 0.9,
-                "value": 0.33,
+                "value": 0.26,
                 "derivative": 0.0
               }
             ]
@@ -121,7 +126,7 @@
           },
           "argument2": {
             "type": "minecraft:mul",
-            "argument1": 0.09,
+            "argument1": 0.14,
             "argument2": {
               "type": "minecraft:noise",
               "noise": "minecraft:erosion",

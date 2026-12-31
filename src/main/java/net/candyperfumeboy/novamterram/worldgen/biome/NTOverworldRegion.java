@@ -201,6 +201,7 @@ public class NTOverworldRegion extends Region {
         if (Config.ENABLE_MAQUIS.get()) mapper.accept(Pair.of(never, NTBiomes.MAQUIS));
         if (Config.ENABLE_CALDERA_GROTTO.get()) mapper.accept(Pair.of(never, NTBiomes.CALDERA_GROTTO));
         if (Config.ENABLE_CLOUD_FOREST.get()) mapper.accept(Pair.of(never, NTBiomes.CLOUD_FOREST));
+        if (Config.ENABLE_VOLCANIC_JUNGLE.get()) mapper.accept(Pair.of(never, NTBiomes.VOLCANIC_JUNGLE));
         if (Config.ENABLE_WHITESAND_SHORE.get()) mapper.accept(Pair.of(never, NTBiomes.WHITESAND_SHORE));
         if (Config.ENABLE_BLUE_GROVE.get()) mapper.accept(Pair.of(never, NTBiomes.BLUE_GROVE));
         if (Config.ENABLE_MIRROR_MIRE.get()) mapper.accept(Pair.of(never, NTBiomes.MIRROR_MIRE));

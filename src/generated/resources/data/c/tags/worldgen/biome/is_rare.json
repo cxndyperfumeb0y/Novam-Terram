@@ -5,6 +5,10 @@
       "required": false
     },
     {
+      "id": "novamterram:cloud_forest",
+      "required": false
+    },
+    {
       "id": "novamterram:blue_grove",
       "required": false
     },

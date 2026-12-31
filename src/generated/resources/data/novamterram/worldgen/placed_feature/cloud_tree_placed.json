@@ -1,5 +1,5 @@
 {
-  "feature": "novamterram:balsa_tree",
+  "feature": "novamterram:cloud_slim_tree",
   "placement": [
     {
       "type": "novamterram:placement_filter",

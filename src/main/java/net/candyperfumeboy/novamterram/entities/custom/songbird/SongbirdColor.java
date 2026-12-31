@@ -167,8 +167,8 @@ public enum SongbirdColor {
         if (biome.is(NTBiomes.MYRTLE_FIELDS)) return pick(random, GOLDFINCH, MEADOWLARK, STARLING, SPARROW);
         if (biome.is(NTBiomes.SAFFRON_GROVE) || biome.is(NTBiomes.MAQUIS) || biome.is(NTBiomes.AEGEAN)) return pick(random, SPARROW, GOLDFINCH, STARLING, WREN);
         if (biome.is(NTBiomes.HEATH)) return pick(random, MEADOWLARK, SPARROW, REDPOLL, WREN);
-        if (biome.is(NTBiomes.RAINFOREST) || biome.is(NTBiomes.CLOUD_FOREST)) return pick(random, GREEN, HONEYCREEPER, TANAGER, STARLING);
-        if (biome.is(NTBiomes.CALDERA_GROTTO)) return pick(random, HONEYCREEPER, GREEN, ROSYFINCH);
+        if (biome.is(NTBiomes.RAINFOREST) || biome.is(NTBiomes.CLOUD_FOREST) || biome.is(NTBiomes.VOLCANIC_JUNGLE)) return pick(random, GREEN, HONEYCREEPER, TANAGER, STARLING);
+        if (biome.is(NTBiomes.CALDERA_GROTTO)) return pick(random, ROSYFINCH, HONEYCREEPER, GREEN);
         if (biome.is(NTBiomes.RIVERINE_OASIS)) return pick(random, GREEN, WEAVER, HONEYCREEPER, STARLING);
         if (biome.is(NTBiomes.CYPRESS_FEN)) return pick(random, PROTHONOTARY, BLACKBIRD, WARBLER, WREN);
         if (biome.is(NTBiomes.ANDEAN_HILLS)) return pick(random, ROSYFINCH, TANAGER, HONEYCREEPER, SPARROW);

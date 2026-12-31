@@ -205,6 +205,7 @@ public class NTSurfaceRules {
                 // serpentinite: green highland rock
                 // (the Cloud Forest's volcanic basalt and tuff are surface layers only, so ores still replace this rock)
                 forBiome(NTBiomes.CLOUD_FOREST,   when(aboveDeepslate, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_cloud_soapstone", 20, 28))),
+                forBiome(NTBiomes.VOLCANIC_JUNGLE, when(aboveDeepslate, rock(NTBlocks.RHYOLITE))),
                 forBiome(NTBiomes.ROYAL_FOREST,   when(aboveDeepslate, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_royal_soapstone", 20, 28))),
                 // rhyolite: pink volcanic and sun-baked rock
                 forBiome(NTBiomes.SAFFRON_GROVE,  when(aboveDeepslate, rock(NTBlocks.RHYOLITE))),
@@ -370,6 +371,7 @@ public class NTSurfaceRules {
                     caveBiomes(),
                     forBiome(NTBiomes.BLUEBELL_WOODS, bluebellWoods()),
                     forBiome(NTBiomes.CLOUD_FOREST,  cloudForest()),
+                    forBiome(NTBiomes.VOLCANIC_JUNGLE, volcanicJungle()),
                     forBiome(NTBiomes.RIVERINE_OASIS, riverineOasis()),
                     forBiome(NTBiomes.OZARK_FOREST,  ozarkForest()),
                     forBiome(NTBiomes.APPALACHIAN_HIGHLANDS, appalachianHighlands()),
@@ -432,6 +434,7 @@ public class NTSurfaceRules {
                                         forBiome(NTBiomes.ANDEAN_HILLS, sequence(when(noise(Noises.SURFACE, 0.0), rock(NTBlocks.GNEISS)), ANDESITE)),
                                         forBiome(NTBiomes.BLUE_GROVE, rock(NTBlocks.SLATE)),
                                         forBiome(NTBiomes.CLOUD_FOREST, sequence(when(noise(Noises.SURFACE, 0.15), TUFF), BASALT)),
+                                        forBiome(NTBiomes.VOLCANIC_JUNGLE, sequence(when(noise(Noises.SURFACE, 0.15), TUFF), BASALT)),
                                         forBiome(NTBiomes.HEATH, rock(NTBlocks.GNEISS)),
                                         forBiome(NTBiomes.FUNGAL_REACH, rock(NTBlocks.SLATE)),
                                         forBiome(NTBiomes.CYPRESS_FEN, rock(NTBlocks.LIMESTONE)),
@@ -934,15 +937,16 @@ public class NTSurfaceRules {
 
     // ---- Caldera Grotto: grass with mud pockets and olivine / white sand patches -------------
     private static RuleSource calderaGrotto() {
+        // update 166: the crater floor is bare volcanic ground (basalt, tuff, blackstone, a little magma); only the oases are green
         return landSurface(sequence(
-                when(noise(Noises.SWAMP, 0.55), MUD),
-                // Rarest first, otherwise the rarer one can never be reached
-                when(noise(Noises.PATCH, 0.7), WHITE_SAND),
-                when(noise(Noises.PATCH, 0.6), OLIVINE_SAND),
-                // the crater floor is old lava: basalt flows and tuff patches between the grass (update 159)
-                when(noise(Noises.SURFACE, 0.15), BASALT),
-                when(noise(Noises.GRAVEL, 0.3), TUFF),
-                GRASS), ROOTED_DIRT);
+                when(noise(Noises.PATCH, 0.8), block(Blocks.MAGMA_BLOCK)),
+                // the oases: moss and grass in rings round the pools
+                when(noise(Noises.SWAMP, 0.45, 1.0), MOSS_BLOCK),
+                when(noise(Noises.PATCH, 0.4, 1.0), GRASS),
+                when(noise(Noises.GRAVEL, 0.45), WHITE_SAND),
+                when(noise(Noises.SURFACE, 0.1), TUFF),
+                when(noise(Noises.GRAVEL, 0.0), block(Blocks.BLACKSTONE)),
+                BASALT), BASALT);
     }
 
     // ---- White Sand Shore: white sand above and below the water, a few black basalt stones, white sandstone under it ----
@@ -966,17 +970,17 @@ public class NTSurfaceRules {
                 GRASS), DIRT);
     }
 
-    // ---- Cloud Forest: mossy and wet low down, bare earth and stone on the upper slopes -------
-    private static RuleSource cloudForest() {
+    // ---- Volcanic Jungle: mossy and wet low down, bare black earth and stone on the upper slopes -------
+    private static RuleSource volcanicJungle() {
         return landSurface(sequence(
                 // High (the cone and the rim): bare volcanic rock showing through the moss
-                when(atOrAbove(98), sequence(
+                when(atOrAbove(104), sequence(
                         when(noise(Noises.SURFACE, 0.0), BASALT),
                         when(noise(Noises.GRAVEL,  0.1), TUFF),
                         when(noise(Noises.PATCH,   0.0), MOSS_BLOCK),
                         GRASS)),
                 // Middle: roots, ash-dark earth and tuff
-                when(atOrAbove(92), sequence(
+                when(atOrAbove(96), sequence(
                         when(noise(Noises.PATCH,   0.2), ROOTED_DIRT),
                         when(noise(Noises.SURFACE, 0.3), TUFF),
                         when(noise(Noises.SURFACE, 0.2), COARSE_DIRT),
@@ -985,6 +989,16 @@ public class NTSurfaceRules {
                 when(noise(Noises.SWAMP,   0.45), MUD),
                 when(noise(Noises.PATCH,   0.3),  MOSS_BLOCK),
                 when(noise(Noises.SURFACE, 0.4),  PODZOL),
+                GRASS), DIRT);
+    }
+
+    // ---- Cloud Forest (a rare highland jungle): wet, mossy and muddy, with podzol and roots under the mist ----
+    private static RuleSource cloudForest() {
+        return landSurface(sequence(
+                when(noise(Noises.SWAMP,   0.5),  MUD),
+                when(noise(Noises.PATCH,   0.15), MOSS_BLOCK),
+                when(noise(Noises.SURFACE, 0.35), PODZOL),
+                when(noise(Noises.PATCH,   0.6),  ROOTED_DIRT),
                 GRASS), DIRT);
     }
 

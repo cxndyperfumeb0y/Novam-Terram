@@ -65,7 +65,8 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_MIOMBO_WOODLAND = toggle("biomes.enable_miombo_woodland", "Should the Miombo Woodland (the open woodland belt between jungle and savanna) generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_CLOUD_FOREST = toggle("biomes.enable_cloud_forest", "Should the Cloud Forest (the mist-wreathed, moss-hung highland of the wet volcanic islands) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_CLOUD_FOREST = toggle("biomes.enable_cloud_forest", "Should the Cloud Forest (a very rare mist-wreathed, moss-hung highland jungle, found in patches of the ordinary jungle) generate?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_VOLCANIC_JUNGLE = toggle("biomes.enable_volcanic_jungle", "Should the Volcanic Jungle (the green flanks of the wet volcanic islands, between the white-sand shore and the caldera) generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_WHITESAND_SHORE = toggle("biomes.enable_whitesand_shore", "Should the White Sand Shore (the white beach and shallows ringing the wet volcanic islands) generate? Off, the ring is Caldera Grotto instead.", true);
 

@@ -51,6 +51,7 @@ public class NTBiomes {
         public static final ResourceKey<Biome> COASTAL_CHAPARRAL = registerKey("coastal_chaparral");
         public static final ResourceKey<Biome> OZARK_FOREST = registerKey("ozark_forest");
         public static final ResourceKey<Biome> CLOUD_FOREST = registerKey("cloud_forest");
+        public static final ResourceKey<Biome> VOLCANIC_JUNGLE = registerKey("volcanic_jungle");
         public static final ResourceKey<Biome> WHITESAND_SHORE = registerKey("whitesand_shore");
         public static final ResourceKey<Biome> RIVERINE_OASIS = registerKey("riverine_oasis");
         public static final ResourceKey<Biome> THAW_MEADOWS = registerKey("thaw_meadows");

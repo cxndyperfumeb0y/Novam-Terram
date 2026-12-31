@@ -75,6 +75,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.OZARK_FOREST.location())
                 .addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location())
                 .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.VOLCANIC_JUNGLE.location())
 
                 .addOptional(NTBiomes.RIVERINE_OASIS.location())
                 .addOptional(NTBiomes.BLUE_GROVE.location())
@@ -94,7 +95,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.AMBER_SANDS.location())
                 .addOptional(NTBiomes.FUNGAL_REACH.location())
                 .addOptional(NTBiomes.CALDERA_GROTTO.location())
-                .addOptional(NTBiomes.CLOUD_FOREST.location());
+                .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.VOLCANIC_JUNGLE.location());
 
         // Required when adding to BiomeTags.IS_OVERWORLD — prevents strongholds
         // from under-generating in worlds heavy with NT biomes.
@@ -114,22 +116,26 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD)
                 .addOptional(NTBiomes.CYPRESS_FEN.location())
                 .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.VOLCANIC_JUNGLE.location())
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location())
                 .addOptional(NTBiomes.MIRROR_MIRE.location());
 
         this.tag(Tags.Biomes.IS_LUSH)
                 .addOptional(NTBiomes.CYPRESS_FEN.location())
                 .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.VOLCANIC_JUNGLE.location())
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location())
                 .addOptional(NTBiomes.ROYAL_FOREST.location())
                 .addOptional(NTBiomes.MYRTLE_FIELDS.location());
 
         this.tag(Tags.Biomes.IS_WET_OVERWORLD)
                 .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.VOLCANIC_JUNGLE.location())
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location());
 
         this.tag(Tags.Biomes.IS_JUNGLE_TREE)
-                .addOptional(NTBiomes.CLOUD_FOREST.location());
+                .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.VOLCANIC_JUNGLE.location());
 
         this.tag(Tags.Biomes.IS_FLORAL)
                 .addOptional(NTBiomes.BLUEBELL_WOODS.location())
@@ -145,7 +151,8 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.RIVERINE_OASIS.location());
 
         this.tag(Tags.Biomes.IS_MOUNTAIN)
-                .addOptional(NTBiomes.CLOUD_FOREST.location());
+                .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.VOLCANIC_JUNGLE.location());
 
         this.tag(BiomeTags.IS_FOREST)
                 .addOptional(NTBiomes.BLUE_GROVE.location())
@@ -175,6 +182,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         this.tag(NTBiomeTags.HAS_SERPENTINITE)
                 .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.VOLCANIC_JUNGLE.location())
                 .addOptional(NTBiomes.ROYAL_FOREST.location());
 
         this.tag(NTBiomeTags.HAS_RHYOLITE)
@@ -208,6 +216,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // --- Jungle-class ---
         this.tag(BiomeTags.IS_JUNGLE)
                 .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.VOLCANIC_JUNGLE.location())
                 .addOptional(NTBiomes.RAINFOREST.location());     // hot, dense, tropical
 
         // --- Forest-class (deciduous / mixed woodland) ---
@@ -300,6 +309,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                 .addOptional(NTBiomes.OZARK_FOREST.location())
                 .addOptional(NTBiomes.APPALACHIAN_HIGHLANDS.location())
                 .addOptional(NTBiomes.CLOUD_FOREST.location())
+                .addOptional(NTBiomes.VOLCANIC_JUNGLE.location())
                 .addOptional(NTBiomes.AEGEAN.location())
                 .addOptional(NTBiomes.HEATH.location())
                 .addOptional(NTBiomes.CYPRESS_FEN.location())
@@ -344,8 +354,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // Dense vegetation (more than a standard forest)
         this.tag(Tags.Biomes.IS_DENSE_VEGETATION_OVERWORLD)
                 .addOptional(NTBiomes.RAINFOREST.location())
-                .addOptional(NTBiomes.ROYAL_FOREST.location())
-                .addOptional(NTBiomes.CALDERA_GROTTO.location());
+                .addOptional(NTBiomes.ROYAL_FOREST.location());
 
         // Sparse vegetation (trees present but infrequent)
         this.tag(Tags.Biomes.IS_SPARSE_VEGETATION_OVERWORLD)
@@ -379,8 +388,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         // Jungle trees (large, tropical)
         this.tag(Tags.Biomes.IS_JUNGLE_TREE)
-                .addOptional(NTBiomes.RAINFOREST.location())
-                .addOptional(NTBiomes.CALDERA_GROTTO.location());
+                .addOptional(NTBiomes.RAINFOREST.location());
 
         // Savanna trees (acacia-like, sparse)
         this.tag(Tags.Biomes.IS_SAVANNA_TREE)
@@ -423,8 +431,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
 
         // Lush (vibrant, wet, pool-heavy — think lush caves above ground)
         this.tag(Tags.Biomes.IS_LUSH)
-                .addOptional(NTBiomes.RAINFOREST.location())
-                .addOptional(NTBiomes.CALDERA_GROTTO.location());
+                .addOptional(NTBiomes.RAINFOREST.location());
 
         // Floral (high flower density)
         this.tag(Tags.Biomes.IS_FLORAL)
@@ -465,6 +472,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         // Rare biomes (hard to find, unusual)
         this.tag(Tags.Biomes.IS_RARE)
                 .addOptional(NTBiomes.CALDERA_GROTTO.location())
+                .addOptional(NTBiomes.CLOUD_FOREST.location())
                 .addOptional(NTBiomes.BLUE_GROVE.location())
                 .addOptional(NTBiomes.FUNGAL_REACH.location());
 

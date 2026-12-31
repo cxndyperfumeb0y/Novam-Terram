@@ -331,7 +331,7 @@ public class NTBiomeModifiers {
         // emerald) and modded ores are left alone: they still generate in the rock.
         context.register(ROCK_PURE_REGIONS, new BiomeModifiers.RemoveFeaturesBiomeModifier(
                 biomeSet(biomes, NTBiomes.AEGEAN, NTBiomes.MAQUIS, NTBiomes.OZARK_FOREST, NTBiomes.BLUE_GROVE,
-                        NTBiomes.CLOUD_FOREST, NTBiomes.SAFFRON_GROVE, NTBiomes.HEATH),
+                        NTBiomes.CLOUD_FOREST, NTBiomes.VOLCANIC_JUNGLE, NTBiomes.SAFFRON_GROVE, NTBiomes.HEATH),
                 HolderSet.direct(
                         features.getOrThrow(net.minecraft.data.worldgen.placement.OrePlacements.ORE_GRANITE_UPPER),
                         features.getOrThrow(net.minecraft.data.worldgen.placement.OrePlacements.ORE_GRANITE_LOWER),
@@ -387,7 +387,7 @@ public class NTBiomeModifiers {
                 placed(features, NTPlacedFeatures.RIVER_BANK_REEDS), veg));
         context.register(RIVER_BANK_FERNS, new BiomeModifiers.AddFeaturesBiomeModifier(
                 biomeSet(biomes, nt("blue_grove"), nt("autumnal_taiga"), nt("ozark_forest"), nt("royal_forest"),
-                        nt("cloud_forest"), nt("rainforest")),
+                        nt("cloud_forest"), nt("volcanic_jungle"), nt("rainforest")),
                 placed(features, NTPlacedFeatures.RIVER_BANK_FERNS), veg));
         context.register(RIVER_FISH, new BiomeModifiers.AddSpawnsBiomeModifier(river, java.util.List.of(
                 new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.COD, 10, 3, 6),
