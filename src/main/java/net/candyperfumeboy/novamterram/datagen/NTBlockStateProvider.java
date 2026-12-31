@@ -124,6 +124,7 @@ public class NTBlockStateProvider extends BlockStateProvider {
         leavesBlock(NTBlocks.BANANA_LEAVES.get());
         hangingFruitBlock(NTBlocks.BANANA_HANGING.get(), "banana_stage");
         logBlock((net.minecraft.world.level.block.RotatedPillarBlock) NTBlocks.BANANA_STEM.get());
+        hangingFruitBlock(NTBlocks.COCONUT_HANGING.get(), "coconut_stage");
 
         // --- HIGHLANDS & STANDALONE FLORA ---
         leavesBlock(NTBlocks.ORANGE_AUTUMNAL_LEAVES.get());

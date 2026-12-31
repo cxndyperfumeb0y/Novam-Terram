@@ -143,6 +143,12 @@ public class NTEntities {
         }
     }
 
+    /** The coconut a player throws (sneak and use). */
+    public static final DeferredHolder<EntityType<?>, EntityType<net.candyperfumeboy.novamterram.entities.custom.projectile.ThrownCoconut>> THROWN_COCONUT =
+            ENTITY_TYPES.register("thrown_coconut", () -> EntityType.Builder.<net.candyperfumeboy.novamterram.entities.custom.projectile.ThrownCoconut>of(
+                    net.candyperfumeboy.novamterram.entities.custom.projectile.ThrownCoconut::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("thrown_coconut"));
+
     private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> creature(
             String name, EntityType.EntityFactory<T> factory, UnaryOperator<EntityType.Builder<T>> settings) {
         return ENTITY_TYPES.register(name,

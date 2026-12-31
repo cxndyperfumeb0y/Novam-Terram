@@ -1,0 +1,120 @@
+{
+  "type": "novamterram:cave_chamber",
+  "config": {
+    "ceiling": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:smooth_basalt"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:blackstone"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "novamterram:emberstone"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:basalt",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "floor": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:basalt",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "minecraft:blackstone"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "novamterram:emberstone"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:magma_block"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:obsidian"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "fluid": {
+      "Name": "minecraft:lava",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "fluid_depth": 5,
+    "lobes": 4,
+    "max_height": 9,
+    "max_radius": 12,
+    "min_height": 6,
+    "min_radius": 8,
+    "wall": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:basalt",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:blackstone"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "novamterram:emberstone"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:magma_block"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "wall_chance": 0.75
+  }
+}

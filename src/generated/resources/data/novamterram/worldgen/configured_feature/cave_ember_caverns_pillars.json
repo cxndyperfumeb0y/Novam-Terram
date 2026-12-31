@@ -18,6 +18,12 @@
             "Name": "novamterram:emberstone"
           },
           "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:blackstone"
+          },
+          "weight": 1
         }
       ]
     },

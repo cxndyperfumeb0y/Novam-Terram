@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-30T20:05:13.9659987	Tags for minecraft:item mod id novamterram
+// 1.21.1	2026-12-31T00:37:21.0609736	Tags for minecraft:item mod id novamterram
 0cd4a54beba2de51382677eb19c2ccc6e316c7b1 data/c/tags/item/buckets/entity_water.json
 b10d3bedd9697b76c548b58a9d026e0a354435e2 data/c/tags/item/cobblestones.json
 b0198d4687af201dbe25d98c4e6c9b624c2d4b92 data/c/tags/item/cobblestones/mossy.json
@@ -18,11 +18,11 @@ aaf4e6a43d52d5beb6514fd9b2f6659daed625ac data/c/tags/item/dyes/yellow.json
 7bc209b8d636bc3479c17516b70d10bc29ef7fc1 data/c/tags/item/fences/wooden.json
 2e27763e4137e20205685b11a1d8650403ec54d4 data/c/tags/item/fence_gates.json
 2e27763e4137e20205685b11a1d8650403ec54d4 data/c/tags/item/fence_gates/wooden.json
-35776d2897dbeaf1745855dac482bd2a687e20e8 data/c/tags/item/foods.json
+860ae97a1208d88f456118b6854d693a433a7044 data/c/tags/item/foods.json
 8649265871e8a659a6c0bff8caae6459a78670bb data/c/tags/item/foods/berry.json
 b9bd581fc50c2f88569bb3d6c28f3ee1c7217334 data/c/tags/item/foods/bread.json
 4d923f3d43e8945aeb4e5f7678723fa359b3dbf8 data/c/tags/item/foods/candy.json
-fe077011534004fa853a2a51bb07b93fdaec1b8e data/c/tags/item/foods/fruit.json
+60b9c102e829a82efdb41d74aa9f3b19044d9fd7 data/c/tags/item/foods/fruit.json
 066d504c0967b153de5e72eaf35ba163085ee410 data/c/tags/item/foods/jam.json
 6e8131c31107fc89454765f39bdb3fc9ebf482da data/c/tags/item/foods/pie.json
 feaecae823cc8fbd7d0f1964284331ef679923a1 data/c/tags/item/foods/soup.json

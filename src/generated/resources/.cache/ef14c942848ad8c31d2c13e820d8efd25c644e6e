@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-30T20:05:14.0019959	Item Models: novamterram
+// 1.21.1	2026-12-31T00:37:21.1049732	Item Models: novamterram
 b67e7bf72ee679ed9fd8cb4a6a40cbd93ff975ca assets/novamterram/models/item/alder_boat.json
 9daa525cc8352c22d59210e2f1bead5ad09baa66 assets/novamterram/models/item/alder_button.json
 1e28121cf73cf383df3ad271d4b4dccbd6de212b assets/novamterram/models/item/alder_chest_boat.json
@@ -99,6 +99,9 @@ d38bd783554e72c8f997d3716fdc488291381c4f assets/novamterram/models/item/cobbled_
 3b50b960b31193125a78b1ebd71e5de18117fe9e assets/novamterram/models/item/cobbled_slate_wall.json
 c8291d3e5efa2d967ae1df46c8a0b5e1b55db129 assets/novamterram/models/item/cobbled_soapstone_wall.json
 bb70c93e3b4f40d73205bf29c5c4854f3f530d89 assets/novamterram/models/item/cobbled_travertine_wall.json
+fa1f3b66a6b56eb80d89878ae97a9f36180da89e assets/novamterram/models/item/coconut.json
+3189bc60dd44fbf95fef1df2c17d04de13820a04 assets/novamterram/models/item/coconut_flesh.json
+a1544a0aacaa880e57eb2aa18c5f069882628f98 assets/novamterram/models/item/coconut_milk.json
 18b1654f7e26163c8ea4e26e78da506018268606 assets/novamterram/models/item/columbine_honey.json
 1f3bc386ada9e9ab0ddd6a2c63de3721fe3662eb assets/novamterram/models/item/columbine_tea.json
 44e47462d9c772d03c7d046b70bed1ea21b10410 assets/novamterram/models/item/coneflower_tea.json

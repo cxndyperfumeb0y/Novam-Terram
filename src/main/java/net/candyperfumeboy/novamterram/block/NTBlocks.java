@@ -130,6 +130,9 @@ public class NTBlocks {
     // No block item: the banana item is what you get from it
     public static final DeferredBlock<Block> BANANA_HANGING = BLOCKS.register("banana_hanging",
             () -> new net.candyperfumeboy.novamterram.block.custom.BananaHangingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA).noCollission().instabreak().randomTicks()));
+    // No block item: the coconut item is what you get from it
+    public static final DeferredBlock<Block> COCONUT_HANGING = BLOCKS.register("coconut_hanging",
+            () -> new net.candyperfumeboy.novamterram.block.custom.CoconutHangingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA).noCollission().instabreak().randomTicks()));
     /** A woven twig nest for owls to roost on (update 128). */
     public static final DeferredBlock<Block> OWL_NEST = registerBlock("owl_nest",
             () -> new net.candyperfumeboy.novamterram.block.custom.OwlNestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)

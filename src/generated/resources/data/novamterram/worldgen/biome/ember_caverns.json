@@ -46,7 +46,8 @@
       "minecraft:monster_room_deep",
       "novamterram:cave_ember_caverns_furnace_placed",
       "novamterram:cave_ember_caverns_chasm_placed",
-      "novamterram:cave_ember_caverns_dome_placed"
+      "novamterram:cave_ember_caverns_dome_placed",
+      "novamterram:cave_ember_caverns_caldera_placed"
     ],
     [],
     [],
@@ -89,20 +90,28 @@
     [
       "minecraft:glow_lichen",
       "novamterram:cave_ember_caverns_lava_placed",
+      "novamterram:cave_ember_caverns_lava_lake_placed",
       "novamterram:cave_ember_caverns_magma_placed",
       "novamterram:cave_ember_caverns_embers_placed",
+      "novamterram:cave_ember_caverns_basalt_veins_placed",
+      "novamterram:cave_ember_caverns_blackstone_veins_placed",
       "novamterram:cave_ember_caverns_floor_placed",
+      "novamterram:cave_ember_caverns_ash_placed",
+      "novamterram:cave_ember_caverns_roof_placed",
       "novamterram:cave_ember_caverns_spires_placed",
       "novamterram:cave_ember_caverns_pillars_placed",
       "novamterram:cave_ember_caverns_hangers_placed",
       "novamterram:cave_ember_caverns_clusters_placed",
       "novamterram:cave_ember_caverns_balanced_placed",
       "novamterram:cave_ember_caverns_glow_placed",
+      "novamterram:cave_ember_caverns_shroomlight_placed",
+      "novamterram:cave_ember_caverns_vines_placed",
       "novamterram:cave_ember_caverns_arches_placed",
       "novamterram:cave_ember_caverns_bridges_placed",
       "novamterram:cave_ember_caverns_lavafalls_placed",
       "novamterram:cave_ember_caverns_coal_placed",
-      "novamterram:cave_ember_caverns_gold_placed"
+      "novamterram:cave_ember_caverns_gold_placed",
+      "novamterram:cave_ember_caverns_copper_placed"
     ]
   ],
   "has_precipitation": false,

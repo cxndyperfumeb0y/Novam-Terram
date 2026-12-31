@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-30T19:24:44.6526295	Tags for minecraft:block mod id novamterram
+// 1.21.1	2026-12-31T00:37:21.0629739	Tags for minecraft:block mod id novamterram
 b10d3bedd9697b76c548b58a9d026e0a354435e2 data/c/tags/block/cobblestones.json
 b0198d4687af201dbe25d98c4e6c9b624c2d4b92 data/c/tags/block/cobblestones/mossy.json
 7224109b38a57bdec1c23de81732aeb973532829 data/c/tags/block/cobblestones/normal.json
@@ -35,7 +35,7 @@ ff053f3fc05bf2a146898b72b31a25dc532e8fe4 data/minecraft/tags/block/doors.json
 65c4e3f521419e48d475e7b115fad96b20417488 data/minecraft/tags/block/logs.json
 65c4e3f521419e48d475e7b115fad96b20417488 data/minecraft/tags/block/logs_that_burn.json
 6aea2997ba5189d2bdc58f57b44553976abf7b19 data/minecraft/tags/block/mineable/axe.json
-5e96688b57c7aa80a571cdb5f81d65f357eb4a29 data/minecraft/tags/block/mineable/hoe.json
+e06bbf66ae39933159791a1c908bf6954663ab6e data/minecraft/tags/block/mineable/hoe.json
 cdc7990b0f018a2e414b3a769fc682d27cca702b data/minecraft/tags/block/mineable/pickaxe.json
 679ed9e8b314f22b19f98d78c467c35dba9bbb45 data/minecraft/tags/block/mineable/shovel.json
 84bed55fae870e7162e1ceb597d1a554646fb08a data/minecraft/tags/block/needs_stone_tool.json

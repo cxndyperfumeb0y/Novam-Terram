@@ -97,7 +97,7 @@ public class NTDataMapProvider extends DataMapProvider {
         composters.add(NTItems.CRANBERRY.getId(), new Compostable(0.3F), false);
         composters.add(NTItems.MYRTLE_BERRY.getId(), new Compostable(0.3F), false);
         composters.add(NTItems.POMEGRANATE.getId(), new Compostable(0.5F), false);
-        for (var fruit : java.util.List.of(NTItems.PINEAPPLE, NTItems.BANANA, NTItems.PAPAYA, NTItems.PASSION_FRUIT)) {
+        for (var fruit : java.util.List.of(NTItems.COCONUT, NTItems.COCONUT_FLESH, NTItems.PINEAPPLE, NTItems.BANANA, NTItems.PAPAYA, NTItems.PASSION_FRUIT)) {
             composters.add(fruit.getId(), new Compostable(0.5F), false);
         }
         composters.add(NTItems.CHOCOLATE_BAR.getId(), new Compostable(0.85F), false);

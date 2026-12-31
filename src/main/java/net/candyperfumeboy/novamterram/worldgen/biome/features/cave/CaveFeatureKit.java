@@ -15,6 +15,8 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.util.valueproviders.WeightedListInt;
+import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -33,6 +35,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConf
 import net.minecraft.world.level.levelgen.feature.configurations.SpringConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.RandomizedIntStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedBlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
@@ -145,6 +148,22 @@ public final class CaveFeatureKit {
         return (context, key) -> NTConfiguredFeatures.register(context, key, Feature.BLOCK_COLUMN, new BlockColumnConfiguration(
                 List.of(BlockColumnConfiguration.layer(UniformInt.of(min, max), BlockStateProvider.simple(block))),
                 direction, BlockPredicate.ONLY_IN_AIR_PREDICATE, true));
+    }
+
+    /** Cave vines hanging from the roof, some with glow berries: the same shape as vanilla's lush-cave vines. */
+    public static Maker glowVines() {
+        return (context, key) -> {
+            SimpleWeightedRandomList.Builder<IntProvider> lengths = SimpleWeightedRandomList.builder();
+            lengths.add(UniformInt.of(0, 19), 2).add(UniformInt.of(0, 2), 3).add(UniformInt.of(0, 6), 10);
+            BlockState plant = Blocks.CAVE_VINES_PLANT.defaultBlockState();
+            BlockState head = Blocks.CAVE_VINES.defaultBlockState();
+            NTConfiguredFeatures.register(context, key, Feature.BLOCK_COLUMN, new BlockColumnConfiguration(List.of(
+                    BlockColumnConfiguration.layer(new WeightedListInt(lengths.build()), new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                            .add(plant, 4).add(plant.setValue(BlockStateProperties.BERRIES, true), 1))),
+                    BlockColumnConfiguration.layer(ConstantInt.of(1), new RandomizedIntStateProvider(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                            .add(head, 4).add(head.setValue(BlockStateProperties.BERRIES, true), 1)), BlockStateProperties.AGE_25, UniformInt.of(23, 25)))),
+                    Direction.DOWN, BlockPredicate.ONLY_IN_AIR_PREDICATE, true));
+        };
     }
 
     /** A round pool of a fluid let into the cave floor. */

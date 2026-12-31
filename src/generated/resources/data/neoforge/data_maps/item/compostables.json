@@ -114,6 +114,12 @@
     "novamterram:chocolate_bar": {
       "chance": 0.85
     },
+    "novamterram:coconut": {
+      "chance": 0.5
+    },
+    "novamterram:coconut_flesh": {
+      "chance": 0.5
+    },
     "novamterram:cotton_grass": {
       "chance": 0.65
     },

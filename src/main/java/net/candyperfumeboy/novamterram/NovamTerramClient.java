@@ -166,6 +166,7 @@ public class NovamTerramClient {
         event.registerEntityRenderer(NTEntities.BROWN_BEAR.get(), BrownBearRenderer::new);
         event.registerEntityRenderer(NTEntities.SUN_BEAR.get(), net.candyperfumeboy.novamterram.entities.custom.bears.SunBearRenderer::new);
         event.registerEntityRenderer(NTEntities.SEAL.get(), SealRenderer::new);
+        event.registerEntityRenderer(NTEntities.THROWN_COCONUT.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         // every mooshroom: the vanilla ones as they are, the mod's kinds with their own coats and mushrooms
         event.<net.minecraft.world.entity.animal.MushroomCow>registerEntityRenderer(EntityType.MOOSHROOM, net.candyperfumeboy.novamterram.entities.custom.mooshroom.MooshroomRenderer::new);
         // every dolphin gets the varied skins; the pink river dolphins their pink one

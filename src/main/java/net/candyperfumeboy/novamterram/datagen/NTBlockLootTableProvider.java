@@ -139,6 +139,11 @@ public class NTBlockLootTableProvider extends BlockLootSubProvider {
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F)))
                         .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(
                                 StatePropertiesPredicate.Builder.properties().hasProperty(net.candyperfumeboy.novamterram.block.custom.BananaHangingBlock.AGE, 2))))));
+        add(NTBlocks.COCONUT_HANGING.get(), block -> LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(NTItems.COCONUT.get())
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(
+                                StatePropertiesPredicate.Builder.properties().hasProperty(net.candyperfumeboy.novamterram.block.custom.CoconutHangingBlock.AGE, 2))))));
         add(NTBlocks.OLIVE_LEAVES.get(), block -> createLeavesDrops(block, Blocks.OAK_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         add(NTBlocks.OLIVE_HANGING.get(), block -> LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(NTItems.OLIVE.get()).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(OliveHangingBlock.AGE, 2)))).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1.0F)).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(OliveHangingBlock.AGE, 0)))).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1.0F)).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(OliveHangingBlock.AGE, 1)))))));
 

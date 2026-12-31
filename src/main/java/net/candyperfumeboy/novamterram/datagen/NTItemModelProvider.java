@@ -58,6 +58,9 @@ public class NTItemModelProvider extends ItemModelProvider {
         basicItem(NTItems.PINEAPPLE.get());
         basicItem(NTItems.BANANA.get());
         basicItem(NTItems.PAPAYA.get());
+        basicItem(NTItems.COCONUT.get());
+        basicItem(NTItems.COCONUT_MILK.get());
+        basicItem(NTItems.COCONUT_FLESH.get());
         basicItem(NTItems.PASSION_FRUIT.get());
         basicItem(NTItems.CHOCOLATE_BAR.get());
         basicItem(NTItems.CHOCOLATE_BANANA.get());

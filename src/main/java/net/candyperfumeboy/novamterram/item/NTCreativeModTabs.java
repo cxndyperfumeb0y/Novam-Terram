@@ -114,7 +114,7 @@ public class NTCreativeModTabs {
                         // --- 5. FRUIT, NUTS & BERRIES ---
                         for (var item : new Item[]{
                                 NTItems.OLIVE.get(), NTItems.HICKORY_NUT.get(), NTItems.ALMOND.get(), NTItems.PISTACHIO.get(),
-                                NTItems.POMEGRANATE.get(), NTItems.PINEAPPLE.get(), NTItems.BANANA.get(), NTItems.PAPAYA.get(),
+                                NTItems.POMEGRANATE.get(), NTItems.PINEAPPLE.get(), NTItems.BANANA.get(), NTItems.PAPAYA.get(), NTItems.COCONUT.get(), NTItems.COCONUT_FLESH.get(), NTItems.COCONUT_MILK.get(),
                                 NTItems.PASSION_FRUIT.get(), NTItems.BLUEBERRY.get(), NTItems.CRANBERRY.get(), NTItems.HUCKLEBERRY.get(),
                                 NTItems.MYRTLE_BERRY.get(), NTItems.SAFFRON_THREADS.get()}) {
                             output.accept(item);

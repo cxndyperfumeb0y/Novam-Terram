@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-30T19:24:44.6546612	Loot Tables
+// 1.21.1	2026-12-31T00:37:21.0639733	Loot Tables
 8b174051b5154d382b91235a7df9d54434733240 data/novamterram/loot_table/blocks/alder_button.json
 c627e11f726430f899dd7ef8cf3401b9900f011c data/novamterram/loot_table/blocks/alder_door.json
 60c9bf0c876873f02a95e6763ef2942e01151766 data/novamterram/loot_table/blocks/alder_fence.json
@@ -197,6 +197,7 @@ d3f1eb20f671ccc339b020389843e76055ae80c5 data/novamterram/loot_table/blocks/cobb
 40d41cfd54b5904f560e46bc9a07c18dc6132138 data/novamterram/loot_table/blocks/cobbled_travertine_slab.json
 861d9b22dec6675371b59ac369fe2ad5772e2ab7 data/novamterram/loot_table/blocks/cobbled_travertine_stairs.json
 48b7e7d72822d301c3790a27789b32c128a62a29 data/novamterram/loot_table/blocks/cobbled_travertine_wall.json
+57bbdebb659ea6da733be705b61e1ace946083c5 data/novamterram/loot_table/blocks/coconut_hanging.json
 622c08b2bf9e4dd70dd1b9592f9bd372ae78a19a data/novamterram/loot_table/blocks/copper_kettle.json
 14ef7a69897535fc37e1d34c929be1d5878933c9 data/novamterram/loot_table/blocks/cotton_grass.json
 fc8ce445df4fbacdf38dd77a6dbd5c3395803709 data/novamterram/loot_table/blocks/cracked_chalk_bricks.json

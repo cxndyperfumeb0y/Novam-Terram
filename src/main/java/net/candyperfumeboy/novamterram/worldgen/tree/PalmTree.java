@@ -1,6 +1,8 @@
 package net.candyperfumeboy.novamterram.worldgen.tree;
 
 import com.mojang.serialization.Codec;
+import net.candyperfumeboy.novamterram.block.NTBlocks;
+import net.candyperfumeboy.novamterram.block.custom.CoconutHangingBlock;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.util.FeatureUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -77,6 +79,14 @@ public class PalmTree extends Feature<HandTreeConfiguration> {
             }
         }
         tree.finish();
+        // coconuts hang from the crown, under the leaves of the four main fronds (most of them ripe)
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            BlockPos nut = top.relative(d);
+            if (random.nextFloat() < 0.5F && level.isEmptyBlock(nut) && level.getBlockState(nut.above()).is(config.leavesBlock())) {
+                level.setBlock(nut, NTBlocks.COCONUT_HANGING.get().defaultBlockState()
+                        .setValue(CoconutHangingBlock.AGE, random.nextFloat() < 0.7F ? 2 : random.nextInt(2)), 2);
+            }
+        }
         return true;
     }
 

@@ -212,57 +212,40 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
     }
 
     public void setCoat(int coat) {
-        this.entityData.set(DATA_COAT, Math.floorMod(coat, 4));
+        this.entityData.set(DATA_COAT, Math.floorMod(coat, 2));
     }
 
     /**
-     * Wild bears take the colour that suits their forest. 0 dark brown, 1 cinnamon, 2 blond, 3 silver-tipped grizzly.
+     * Two coats only: 0 brown, 1 black. Wild bears take the one that suits their biome: black in the temperate and southern woods,
+     * swamps and dark forests, brown in the taiga, highlands, meadows and the cold north.
      */
     private int coatForBiome(net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome) {
-        int[] odds;   // chances (out of 100) of dark brown, cinnamon, blond, grizzly
-        if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLUE_GROVE))
-            odds = new int[]{35, 10, 0, 55};
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.AUTUMNAL_TAIGA))
-            odds = new int[]{25, 60, 0, 15};
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.ROYAL_FOREST))
-            odds = new int[]{50, 35, 0, 15};
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MYRTLE_FIELDS))
-            odds = new int[]{15, 40, 45, 0};
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.OZARK_FOREST))
-            odds = new int[]{75, 20, 0, 5};
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.SILVERBIRCH_TAIGA))
-            odds = new int[]{30, 10, 0, 60};   // the snowy taiga's bears: dark and silver-tipped
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.LARCH_MUSKEG))
-            odds = new int[]{45, 25, 0, 30};
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLACKWOOD_FOREST))
-            odds = new int[]{55, 20, 0, 25};   // dark bears for the dark wood
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.FJORD_COAST))
-            odds = new int[]{30, 10, 0, 60};       // cold-coast bears: dark and silver-tipped
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.CRANBERRY_BOG))
-            odds = new int[]{55, 20, 0, 25};
-        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.THAW_MEADOWS))
-            odds = new int[]{20, 45, 25, 10};      // a few bears wander in off the taiga
-        else if (biome.is(net.minecraft.world.level.biome.Biomes.SNOWY_TAIGA)) odds = new int[]{30, 10, 0, 60};
-        else if (biome.is(net.minecraft.tags.BiomeTags.IS_TAIGA)) odds = new int[]{40, 20, 0, 40};
-        else if (biome.is(net.minecraft.world.level.biome.Biomes.DARK_FOREST)) odds = new int[]{80, 10, 0, 10};
+        int black;   // chance (out of 100) of a black coat
+        if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLUE_GROVE)
+                || biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.THAW_MEADOWS)
+                || biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.FJORD_COAST)
+                || biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.SILVERBIRCH_TAIGA)
+                || biome.is(net.minecraft.world.level.biome.Biomes.SNOWY_TAIGA)) black = 10;
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.AUTUMNAL_TAIGA)
+                || biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.LARCH_MUSKEG)) black = 25;
+        else if (biome.is(net.minecraft.tags.BiomeTags.IS_TAIGA)) black = 30;
+        else if (biome.is(net.minecraft.world.level.biome.Biomes.MEADOW) || biome.is(net.minecraft.world.level.biome.Biomes.GROVE)
+                || biome.is(net.minecraft.world.level.biome.Biomes.WINDSWEPT_FOREST)) black = 15;
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.MYRTLE_FIELDS)) black = 35;
         else if (biome.is(net.minecraft.world.level.biome.Biomes.BIRCH_FOREST)
                 || biome.is(net.minecraft.world.level.biome.Biomes.OLD_GROWTH_BIRCH_FOREST)
-                || biome.is(net.minecraft.world.level.biome.Biomes.FOREST)) odds = new int[]{45, 40, 15, 0};
-        else if (biome.is(net.minecraft.world.level.biome.Biomes.WINDSWEPT_FOREST)) odds = new int[]{45, 10, 0, 45};
-        else if (biome.is(net.minecraft.world.level.biome.Biomes.MEADOW) || biome.is(net.minecraft.world.level.biome.Biomes.GROVE))
-            odds = new int[]{0, 30, 40, 30};
+                || biome.is(net.minecraft.world.level.biome.Biomes.FOREST)) black = 60;
+        else if (biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.OZARK_FOREST)
+                || biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.ROYAL_FOREST)
+                || biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.BLACKWOOD_FOREST)
+                || biome.is(net.candyperfumeboy.novamterram.worldgen.biome.NTBiomes.CRANBERRY_BOG)
+                || biome.is(net.minecraft.world.level.biome.Biomes.DARK_FOREST)) black = 85;
         else return this.randomCoat();
-        int roll = this.random.nextInt(100);
-        for (int coat = 0; coat < odds.length; coat++) {
-            roll -= odds[coat];
-            if (roll < 0) return coat;
-        }
-        return 0;
+        return this.random.nextInt(100) < black ? 1 : 0;
     }
 
     private int randomCoat() {
-        int roll = this.random.nextInt(100);
-        return roll < 45 ? 0 : roll < 65 ? 1 : roll < 80 ? 2 : 3;   // dark brown is the commonest, blond the rarest
+        return this.random.nextInt(100) < 45 ? 1 : 0;
     }
 
     /* --- ANGER & BREEDING LOGIC --- */
@@ -270,14 +253,14 @@ public class BrownBearEntity extends AbstractNTBear implements NeutralMob {
     public void addAdditionalSaveData(CompoundTag c) {
         super.addAdditionalSaveData(c);
         this.addPersistentAngerSaveData(c);
-        c.putInt("Coat", this.getCoat());
+        c.putInt("BearCoat", this.getCoat());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag c) {
         super.readAdditionalSaveData(c);
         this.readPersistentAngerSaveData(this.level(), c);
-        if (c.contains("Coat")) this.setCoat(c.getInt("Coat"));
+        if (c.contains("BearCoat")) this.setCoat(c.getInt("BearCoat"));
     }
 
     @Override

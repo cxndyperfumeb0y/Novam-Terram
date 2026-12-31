@@ -79,7 +79,7 @@ public class NTBlockTagProvider extends BlockTagsProvider {
                         NTBlocks.PAULOWNIA_LEAVES.get(), NTBlocks.WHITE_PAULOWNIA_LEAVES.get(), NTBlocks.VIOLET_PAULOWNIA_LEAVES.get(), NTBlocks.WISTERIA_LEAVES.get(), NTBlocks.JACARANDA_LEAVES.get(), NTBlocks.WHITE_MYRTLE_LEAVES.get(),
                         NTBlocks.RED_MYRTLE_LEAVES.get(),NTBlocks.PURPLE_MYRTLE_LEAVES.get(),
                         NTBlocks.OLIVE_LEAVES.get(), NTBlocks.OLIVE_HANGING.get(),
-                        NTBlocks.BANANA_LEAVES.get(), NTBlocks.BANANA_HANGING.get());
+                        NTBlocks.BANANA_LEAVES.get(), NTBlocks.BANANA_HANGING.get(), NTBlocks.COCONUT_HANGING.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(NTBlocks.OWL_NEST.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(NTBlocks.BANANA_STEM.get(), NTBlocks.INKCAP_BLOCK.get(), NTBlocks.DEATHCAP_BLOCK.get(),
                 NTBlocks.AMBER_CAP_BLOCK.get(), NTBlocks.VIOLET_CAP_BLOCK.get(), NTBlocks.PEARL_CAP_BLOCK.get(), NTBlocks.WISP_CAP_BLOCK.get());

@@ -23,6 +23,8 @@ public class ContainerFoodItem extends Item {
     private final boolean cleansing;
     /** Teas show a one-line description (translation key: item key + ".desc"). */
     private final boolean describe;
+    /** Coconut milk clears every effect, like a bucket of milk. */
+    private boolean clearsAll;
 
     /** A food eaten from a container (a bowl of stew). */
     public ContainerFoodItem(Properties properties, ItemLike container) {
@@ -40,6 +42,13 @@ public class ContainerFoodItem extends Item {
     /** A bottle of syrup or honey: drunk like a honey bottle. */
     public static ContainerFoodItem syrup(Properties properties) {
         return new ContainerFoodItem(properties, Items.GLASS_BOTTLE, SoundEvents.HONEY_DRINK, false, false);
+    }
+
+    /** A bottle of milk: drunk like a honey bottle, and it clears every status effect, good or bad, like a bucket of milk. */
+    public static ContainerFoodItem milk(Properties properties) {
+        ContainerFoodItem item = syrup(properties);
+        item.clearsAll = true;
+        return item;
     }
 
     /** A bottle of tea (or herbal honey): drunk like a potion. Some also clear harmful effects. */
@@ -60,6 +69,9 @@ public class ContainerFoodItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         super.finishUsingItem(stack, level, entity);
+        if (clearsAll && !level.isClientSide) {
+            entity.removeAllEffects();
+        }
         if (cleansing && !level.isClientSide) {
             entity.getActiveEffects().stream()
                     .filter(effect -> effect.getEffect().value().getCategory() == MobEffectCategory.HARMFUL)

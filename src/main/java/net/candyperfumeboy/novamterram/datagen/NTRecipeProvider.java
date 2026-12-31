@@ -120,6 +120,11 @@ public class NTRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .requires(Items.SUGAR).requires(Items.EGG)
                 .unlockedBy("has_blueberry", has(NTItems.BLUEBERRY.get()))
                 .save(recipeOutput);
+        // Coconut milk: only from the flesh of a cracked coconut, scraped into a glass bottle
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, NTItems.COCONUT_MILK.get())
+                .requires(NTItems.COCONUT_FLESH.get()).requires(Items.GLASS_BOTTLE)
+                .unlockedBy("has_coconut_flesh", has(NTItems.COCONUT_FLESH.get()))
+                .save(recipeOutput, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(net.candyperfumeboy.novamterram.NovamTerram.MOD_ID, "coconut_milk_from_flesh"));
         // Banana bread: wheat either side of a banana, with sugar, like a loaf of bread
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, NTItems.BANANA_BREAD.get())
                 .define('W', Items.WHEAT).define('B', NTItems.BANANA.get()).define('S', Items.SUGAR)

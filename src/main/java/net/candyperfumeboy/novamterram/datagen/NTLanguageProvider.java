@@ -88,6 +88,7 @@ public class NTLanguageProvider extends LanguageProvider {
 
         addBlock(NTBlocks.OLIVE_HANGING, "Hanging Olives");
         addBlock(NTBlocks.BANANA_HANGING, "Hanging Bananas");
+        addBlock(NTBlocks.COCONUT_HANGING, "Hanging Coconuts");
     }
 
     private void addText() {

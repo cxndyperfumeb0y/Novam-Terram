@@ -1071,7 +1071,7 @@ public class NTSurfaceRules {
                         when(floor, sequence(when(noise(Noises.PATCH, 0.3, 1.0), block(Blocks.CALCITE)), when(noise(Noises.GRAVEL, 0.45, 1.0), TUFF), block(Blocks.SMOOTH_BASALT))),
                         when(ceiling, sequence(when(noise(Noises.PATCH, 0.3, 1.0), block(Blocks.CALCITE)), when(noise(Noises.GRAVEL, 0.5, 1.0), block(Blocks.AMETHYST_BLOCK)))))),
                 forBiome(NTBiomes.EMBER_CAVERNS, sequence(
-                        when(floor, sequence(when(noise(Noises.PATCH, 0.6, 1.0), block(NTBlocks.EMBERSTONE.get())), when(noise(Noises.PATCH, 0.4, 0.6), block(Blocks.MAGMA_BLOCK)), when(noise(Noises.GRAVEL, 0.1, 1.0), block(Blocks.BLACKSTONE)), BASALT)),
+                        when(floor, sequence(when(noise(Noises.PATCH, 0.65, 1.0), block(NTBlocks.EMBERSTONE.get())), when(noise(Noises.PATCH, 0.4, 0.65), block(Blocks.MAGMA_BLOCK)), when(noise(Noises.SURFACE, 0.55, 1.0), block(Blocks.OBSIDIAN)), when(noise(Noises.GRAVEL, -0.1, 1.0), block(Blocks.BLACKSTONE)), BASALT)),
                         when(ceiling, sequence(when(noise(Noises.PATCH, 0.65, 1.0), block(NTBlocks.EMBERSTONE.get())), when(noise(Noises.GRAVEL, 0.5, 1.0), block(Blocks.BLACKSTONE)), block(Blocks.SMOOTH_BASALT))))),
                 forBiome(NTBiomes.DUSTVAULT, sequence(
                         when(floor, sequence(when(noise(Noises.PATCH, 0.5, 1.0), block(Blocks.CUT_SANDSTONE)), when(noise(Noises.GRAVEL, 0.4, 1.0), RED_SAND), SAND)),

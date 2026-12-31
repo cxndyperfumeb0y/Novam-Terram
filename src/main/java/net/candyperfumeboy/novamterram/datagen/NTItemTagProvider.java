@@ -69,7 +69,7 @@ public class NTItemTagProvider extends ItemTagsProvider {
             }
         }
         this.tag(common("foods/berry")).add(NTItems.BLUEBERRY.get(), NTItems.CRANBERRY.get(), NTItems.HUCKLEBERRY.get(), NTItems.MYRTLE_BERRY.get());
-        this.tag(common("foods/fruit")).add(NTItems.BANANA.get(), NTItems.PINEAPPLE.get(), NTItems.PAPAYA.get(), NTItems.PASSION_FRUIT.get(),
+        this.tag(common("foods/fruit")).add(NTItems.COCONUT.get(), NTItems.COCONUT_FLESH.get(), NTItems.BANANA.get(), NTItems.PINEAPPLE.get(), NTItems.PAPAYA.get(), NTItems.PASSION_FRUIT.get(),
                 NTItems.POMEGRANATE.get(), NTItems.BLUEBERRY.get(), NTItems.CRANBERRY.get(), NTItems.HUCKLEBERRY.get());
         this.tag(common("foods/pie")).add(NTItems.BERRY_PIE.get());
         this.tag(common("foods/bread")).add(NTItems.BANANA_BREAD.get());

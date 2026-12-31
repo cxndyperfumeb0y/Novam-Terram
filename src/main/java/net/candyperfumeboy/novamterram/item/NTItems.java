@@ -93,6 +93,15 @@ public class NTItems {
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).build())));
     public static final DeferredItem<Item> BANANA = ITEMS.register("banana",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).fast().build())));
+    public static final DeferredItem<Item> COCONUT = ITEMS.register("coconut",
+            () -> new net.candyperfumeboy.novamterram.item.custom.CoconutItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).build())));
+    /** What a thrown coconut leaves behind when it cracks open. */
+    public static final DeferredItem<Item> COCONUT_FLESH = ITEMS.register("coconut_flesh",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build())));
+    /** Coconut milk in a glass bottle: drunk like a honey bottle, clears all effects, the bottle comes back. */
+    public static final DeferredItem<Item> COCONUT_MILK = ITEMS.register("coconut_milk",
+            () -> ContainerFoodItem.milk(new Item.Properties().stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build())));
     public static final DeferredItem<Item> PAPAYA = ITEMS.register("papaya",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).build())));
     public static final DeferredItem<Item> PASSION_FRUIT = ITEMS.register("passion_fruit",

@@ -20,7 +20,7 @@
           "data": {
             "Name": "minecraft:blackstone"
           },
-          "weight": 2
+          "weight": 3
         },
         {
           "data": {
@@ -33,6 +33,12 @@
             "Name": "novamterram:emberstone"
           },
           "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:obsidian"
+          },
+          "weight": 1
         }
       ]
     },
@@ -49,8 +55,8 @@
     "vertical_range": 5,
     "xz_radius": {
       "type": "minecraft:uniform",
-      "max_inclusive": 6,
-      "min_inclusive": 3
+      "max_inclusive": 8,
+      "min_inclusive": 4
     }
   }
 }
