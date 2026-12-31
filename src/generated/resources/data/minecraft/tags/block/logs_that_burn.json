@@ -75,6 +75,14 @@
     "novamterram:cypress_log",
     "novamterram:cypress_wood",
     "novamterram:stripped_cypress_log",
-    "novamterram:stripped_cypress_wood"
+    "novamterram:stripped_cypress_wood",
+    "novamterram:palm_log",
+    "novamterram:palm_wood",
+    "novamterram:stripped_palm_log",
+    "novamterram:stripped_palm_wood",
+    "novamterram:sporewood_log",
+    "novamterram:sporewood_wood",
+    "novamterram:stripped_sporewood_log",
+    "novamterram:stripped_sporewood_wood"
   ]
 }

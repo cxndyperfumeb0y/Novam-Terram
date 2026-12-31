@@ -174,7 +174,7 @@ public final class CaveFeatureKit {
     /** A spring in a cavern wall: it flows out into the cavern as a waterfall or lavafall. */
     public static Maker spring(BlockState fluid) {
         Block[] rocks = {Blocks.STONE, Blocks.DEEPSLATE, Blocks.TUFF, Blocks.CALCITE, Blocks.DRIPSTONE_BLOCK, Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.SNOW_BLOCK,
-                Blocks.BASALT, Blocks.BLACKSTONE, Blocks.SANDSTONE, Blocks.RED_SANDSTONE, Blocks.MUD, Blocks.ROOTED_DIRT, Blocks.HONEYCOMB_BLOCK,
+                Blocks.BASALT, Blocks.BLACKSTONE, Blocks.SANDSTONE, Blocks.RED_SANDSTONE, Blocks.MUD, Blocks.ROOTED_DIRT,
                 Blocks.MOSS_BLOCK, Blocks.CLAY, Blocks.AMETHYST_BLOCK, Blocks.BONE_BLOCK, NTBlocks.EMBERSTONE.get(), NTBlocks.SLATE.rock.get(), NTBlocks.GNEISS.rock.get()};
         return (context, key) -> NTConfiguredFeatures.register(context, key, Feature.SPRING, new SpringConfiguration(
                 fluid.getFluidState(), true, 4, 1, HolderSet.direct(BuiltInRegistries.BLOCK::wrapAsHolder, rocks)));

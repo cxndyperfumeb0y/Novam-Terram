@@ -172,7 +172,7 @@ public final class IceSpikesFeatures {
         NTPlacedFeatures.gate("plants");
         NTPlacedFeatures.register(context, BLOOMS, c.getOrThrow(NTConfiguredFeatures.BLUE_FROST_MEADOW),
                 NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(3)));
-        // landmarks: spaced out so they never crowd or overlap (see NTPlacementFilter.landmark)
+        // the biome's own formations: each is rare and only stands on level, dry ground inside the biome
         NTPlacedFeatures.gate("terrain");
         spot(context, c, TWINS_C, TWINS, 0, 8);
         spot(context, c, SERAC_C, SERAC, 1, 8);
@@ -215,10 +215,10 @@ public final class IceSpikesFeatures {
                 HolderSet.direct(biomes.getOrThrow(Biomes.ICE_SPIKES)), HolderSet.direct(holders), step));
     }
 
-    /** One of the biome's landmarks, on the landmark grid. */
+    /** One of the biome's formations: rare, and only on level, dry ground. */
     private static void spot(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> c,
                              ResourceKey<ConfiguredFeature<?, ?>> feature, ResourceKey<PlacedFeature> key, int index, int count) {
-        NTPlacedFeatures.register(context, key, c.getOrThrow(feature), NTPlacedFeatures.landmarkSpot(index, count));
+        NTPlacedFeatures.register(context, key, c.getOrThrow(feature), NTPlacedFeatures.formationSpot(RarityFilter.onAverageOnceEvery(40)));
     }
 
     /** A single block set only on top of something solid, so it never floats. */

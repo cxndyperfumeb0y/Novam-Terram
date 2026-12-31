@@ -8,9 +8,9 @@
   },
   "downfall": 1.0,
   "effects": {
-    "fog_color": 8299427,
-    "foliage_color": 3896646,
-    "grass_color": 5081690,
+    "fog_color": 12117740,
+    "foliage_color": 4098634,
+    "grass_color": 5218394,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -23,9 +23,9 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.jungle"
     },
-    "sky_color": 9746616,
-    "water_color": 3103322,
-    "water_fog_color": 793114
+    "sky_color": 5814514,
+    "water_color": 3123381,
+    "water_fog_color": 801343
   },
   "features": [
     [],
@@ -37,6 +37,9 @@
     [
       "minecraft:amethyst_geode",
       "novamterram:serpentinite_boulder_placed",
+      "novamterram:cloud_scoria_cones",
+      "novamterram:cloud_magma_well",
+      "novamterram:cloud_basalt_pillars",
       "minecraft:forest_rock"
     ],
     [
@@ -88,6 +91,8 @@
       "novamterram:cloud_elfin_placed",
       "novamterram:cloud_tree_fern_placed",
       "novamterram:cloud_undergrowth_placed",
+      "novamterram:cloud_lava_rock",
+      "novamterram:cloud_fumaroles",
       "minecraft:vines"
     ],
     [

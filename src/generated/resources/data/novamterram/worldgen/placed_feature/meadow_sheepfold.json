@@ -6,7 +6,7 @@
   "placement": [
     {
       "type": "novamterram:placement_filter",
-      "group": "landmarks"
+      "group": "landforms"
     },
     {
       "type": "minecraft:rarity_filter",

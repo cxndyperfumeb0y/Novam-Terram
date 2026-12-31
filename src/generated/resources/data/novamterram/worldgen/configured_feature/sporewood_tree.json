@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:spore_tree",
+  "config": {
+    "base_height": 6,
+    "bee_chance": 0.0,
+    "leaves": {
+      "Name": "novamterram:sporewood_leaves",
+      "Properties": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "log": {
+      "Name": "novamterram:sporewood_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "radius": 4.2
+  }
+}

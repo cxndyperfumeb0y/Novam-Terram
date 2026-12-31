@@ -173,7 +173,7 @@ public class NTCreativeModTabs {
                                 NTItems.SILVER_FOX_SPAWN_EGG.get(), NTItems.DESERT_FOX_SPAWN_EGG.get(),
                                 NTItems.BROWN_BEAR_SPAWN_EGG.get(), NTItems.SPECTACLED_BEAR_SPAWN_EGG.get(), NTItems.SUN_BEAR_SPAWN_EGG.get(),
                                 NTItems.HYENA_SPAWN_EGG.get(), NTItems.FAUN_SPAWN_EGG.get(), NTItems.SONGBIRD_SPAWN_EGG.get(), NTItems.OWL_SPAWN_EGG.get(),
-                                NTItems.SEAL_SPAWN_EGG.get(), NTItems.DAPPLED_MOOSHROOM_SPAWN_EGG.get(), NTItems.RIVER_DOLPHIN_SPAWN_EGG.get()}) {
+                                NTItems.SEAL_SPAWN_EGG.get(), NTItems.RIVER_DOLPHIN_SPAWN_EGG.get()}) {
                             output.accept(item);
                         }
 

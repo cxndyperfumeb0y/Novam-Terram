@@ -1,0 +1,17 @@
+{
+  "processors": [
+    {
+      "processor_type": "novamterram:village_wood",
+      "from": [
+        "acacia"
+      ],
+      "to": "sporewood",
+      "trim": "aspen",
+      "rock": "soapstone",
+      "pots": [
+        "novamterram:potted_sporewood_sapling",
+        "novamterram:potted_aspen_sapling"
+      ]
+    }
+  ]
+}

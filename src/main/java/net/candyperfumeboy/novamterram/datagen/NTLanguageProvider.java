@@ -55,6 +55,7 @@ public class NTLanguageProvider extends LanguageProvider {
         biomeName(NTBiomes.RAINFOREST, "Emerald Rainforest");
         biomeName(NTBiomes.BLUE_GROVE, "Blue Taiga Grove");
         biomeName(NTBiomes.AEGEAN, "Aegean Coast");
+        biomeName(NTBiomes.WHITESAND_SHORE, "White Sand Shore");
         biomeName(NTBiomes.HEATH, "Highland Heath");
         biomeName(NTBiomes.BLACKWOOD_FOREST, "The Blackwoods");
         biomeName(NTBiomes.ROYAL_FOREST, "Royal Grove");
@@ -251,7 +252,6 @@ public class NTLanguageProvider extends LanguageProvider {
         sections.put("vanilla_biomes", "Vanilla Biome Additions");
         sections.put("rocks", "Rocks and Stone");
         sections.put("features", "Features");
-        sections.put("landmarks", "Landmarks");
         sections.put("villages", "Villages");
         sections.put("structures", "Structures");
         sections.put("new_mobs", "New Mobs");

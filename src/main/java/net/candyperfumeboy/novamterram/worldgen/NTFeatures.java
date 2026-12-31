@@ -24,13 +24,6 @@ import net.candyperfumeboy.novamterram.worldgen.biome.features.cypressfen.Cypres
 import net.candyperfumeboy.novamterram.worldgen.biome.features.den.BearDen;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.den.SilverFoxDen;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.highland.HighlandFeatures;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.BalancedRock;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Butte;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Cleft;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Crater;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Playa;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.RockFin;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.StandingStones;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.larchmuskeg.LarchMuskegFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.ozark.OzarkForestFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.plant.CanopyVines;
@@ -217,12 +210,31 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, MyrtleTree> MYRTLE_TREE =
             FEATURES.register("myrtle_tree", () -> new MyrtleTree(HandTreeConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.aegean.SunkenRuin> SUNKEN_RUIN =
+            FEATURES.register("sunken_ruin", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.aegean.SunkenRuin(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.volcanic.LavaPool> LAVA_POOL =
+            FEATURES.register("lava_pool", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.volcanic.LavaPool(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.volcanic.BasaltColumns> BASALT_COLUMNS =
+            FEATURES.register("basalt_columns", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.volcanic.BasaltColumns(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.volcanic.ScoriaCone> SCORIA_CONE =
+            FEATURES.register("scoria_cone", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.volcanic.ScoriaCone(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.aegean.MarbleRuin> MARBLE_RUIN =
+            FEATURES.register("marble_ruin", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.aegean.MarbleRuin(NoneFeatureConfiguration.CODEC));
+
     public static final DeferredHolder<Feature<?>, OliveTree> OLIVE_TREE =
             FEATURES.register("olive_tree", () -> new OliveTree(HandTreeConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.BananaTree> BANANA_TREE =
             FEATURES.register("banana_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.BananaTree(HandTreeConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.PalmTree> PALM_TREE =
+            FEATURES.register("palm_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.PalmTree(HandTreeConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.tree.SporeTree> SPORE_TREE =
+            FEATURES.register("spore_tree", () -> new net.candyperfumeboy.novamterram.worldgen.tree.SporeTree(HandTreeConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, CanopyTree> CANOPY_TREE =
             FEATURES.register("canopy_tree", () -> new CanopyTree(HandTreeConfiguration.CODEC));
 
@@ -422,22 +434,6 @@ public class NTFeatures {
     public static final DeferredHolder<Feature<?>, net.candyperfumeboy.novamterram.worldgen.biome.features.shape.BuriedFind> BURIED_FIND_LAKE =
             FEATURES.register("buried_find_lake", () -> new net.candyperfumeboy.novamterram.worldgen.biome.features.shape.BuriedFind(
                     net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC, true));
-
-    // Landmarks (update 45, see Landmarks): all read SpireConfiguration
-    public static final DeferredHolder<Feature<?>, StandingStones> STANDING_STONES =
-            FEATURES.register("standing_stones", () -> new StandingStones(SpireConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, BalancedRock> BALANCED_ROCK =
-            FEATURES.register("balanced_rock", () -> new BalancedRock(SpireConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, Butte> BUTTE =
-            FEATURES.register("butte", () -> new Butte(SpireConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, RockFin> ROCK_FIN =
-            FEATURES.register("rock_fin", () -> new RockFin(SpireConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, Crater> CRATER =
-            FEATURES.register("crater", () -> new Crater(SpireConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, Cleft> CLEFT =
-            FEATURES.register("cleft", () -> new Cleft(SpireConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, Playa> PLAYA =
-            FEATURES.register("playa", () -> new Playa(SpireConfiguration.CODEC));
 
     // Placement rules we invented (vanilla ones live in the same registry)
     public static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_TYPES =

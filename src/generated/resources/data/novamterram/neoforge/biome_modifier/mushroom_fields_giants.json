@@ -15,7 +15,8 @@
     "novamterram:mushroom_red_bell_placed",
     "novamterram:mushroom_brown_bell_placed",
     "novamterram:mushroom_brown_leaner_placed",
-    "novamterram:mushroom_brown_toadstool_placed"
+    "novamterram:mushroom_brown_toadstool_placed",
+    "novamterram:mushroom_sporewood_placed"
   ],
   "step": "vegetal_decoration"
 }

@@ -54,6 +54,12 @@ public class NTWoodTypes {
     public static final BlockSetType POPLAR_SET = BlockSetType.register(new BlockSetType("poplar"));
     public static final WoodType POPLAR = WoodType.register(new WoodType("novamterram:poplar", POPLAR_SET));
 
+    // PALM (the White Sand Shore) and SPOREWOOD (the mushroom islands), update 161
+    public static final BlockSetType PALM_SET = BlockSetType.register(new BlockSetType("palm"));
+    public static final WoodType PALM = WoodType.register(new WoodType("novamterram:palm", PALM_SET));
+    public static final BlockSetType SPOREWOOD_SET = BlockSetType.register(new BlockSetType("sporewood"));
+    public static final WoodType SPOREWOOD = WoodType.register(new WoodType("novamterram:sporewood", SPOREWOOD_SET));
+
     public static final BlockSetType CYPRESS_SET = BlockSetType.register(new BlockSetType("cypress"));
     public static final WoodType CYPRESS = WoodType.register(new WoodType("novamterram:cypress", CYPRESS_SET));
 

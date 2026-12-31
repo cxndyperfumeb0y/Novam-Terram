@@ -445,11 +445,11 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
                         net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "is_cave")))
                 .addOptional(NTBiomes.FUNGAL_REACH.location());
 
-        // the ten cave biomes (update 143): caves, not surface biomes
+        // the cave biomes (update 143): caves, not surface biomes
         var caveTag = this.tag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
                 net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "is_cave")));
         for (var caveBiome : java.util.List.of(NTBiomes.CRYSTAL_HOLLOWS, NTBiomes.EMBER_CAVERNS, NTBiomes.DUSTVAULT, NTBiomes.OSSUARY,
-                NTBiomes.FLOODED_GROTTO, NTBiomes.GLACIAL_CAVERN, NTBiomes.SLATE_GALLERIES, NTBiomes.ROOTMIRE, NTBiomes.HONEYCOMB_HOLLOW)) {
+                NTBiomes.FLOODED_GROTTO, NTBiomes.GLACIAL_CAVERN, NTBiomes.SLATE_GALLERIES, NTBiomes.ROOTMIRE)) {
             caveTag.addOptional(caveBiome.location());
         }
         this.tag(Tags.Biomes.IS_COLD_OVERWORLD).addOptional(NTBiomes.GLACIAL_CAVERN.location());
@@ -688,6 +688,12 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
         this.tag(NTBiomeTags.HAS_LIMESTONE).addOptional(karst); // not Joshua: it is in HAS_TRAVERTINE, and the two tags must share no biome (bridges would be added twice = feature order cycle)
         this.tag(NTBiomeTags.HAS_MARBLE).addOptional(karst);
         this.tag(NTBiomeTags.HAS_TRAVERTINE).addOptional(joshua);
+        // ---- White Sand Shore: the beach ring of the wet volcanic island (update 159) ----
+        var whiteShore = NTBiomes.WHITESAND_SHORE.location();
+        this.tag(BiomeTags.IS_BEACH).addOptional(whiteShore);
+        this.tag(Tags.Biomes.IS_BEACH).addOptional(whiteShore);
+        this.tag(Tags.Biomes.IS_HOT_OVERWORLD).addOptional(whiteShore);
+        this.tag(Tags.Biomes.IS_SANDY).addOptional(whiteShore);
         // Structures: every one of our biomes can hold a stronghold, and every land biome a mineshaft and a ruined portal
         // (the beaches and the Joshua Tree Mesa, which has its own mesa mineshaft, are the exceptions).
         for (var biomeKey : NTBiomes.ALL) {
@@ -695,7 +701,7 @@ public class NTBiomeTagsProvider extends BiomeTagsProvider {
             this.tag(BiomeTags.IS_OVERWORLD).addOptional(id);
             this.tag(BiomeTags.HAS_STRONGHOLD).addOptional(id);
             this.tag(BiomeTags.HAS_RUINED_PORTAL_STANDARD).addOptional(id);
-            if (biomeKey.equals(NTBiomes.JOSHUA_TREE_MESA)) continue;
+            if (biomeKey.equals(NTBiomes.JOSHUA_TREE_MESA) || biomeKey.equals(NTBiomes.WHITESAND_SHORE)) continue;
             this.tag(BiomeTags.HAS_MINESHAFT).addOptional(id);
         }
         // the woods and shores that had no rock home yet (the fjord, meltwater basin and bog are covered above)

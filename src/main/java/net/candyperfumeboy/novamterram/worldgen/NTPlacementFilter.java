@@ -29,11 +29,8 @@ public class NTPlacementFilter extends PlacementFilter {
     private static final String VANILLA = "vanilla";
     private static final String THAW_FROZEN = "thaw_frozen";
     private static final String THAW_OPEN = "thaw_open";
-    private static final String LANDMARK = "landmark";
     private static final String SITE = "site";
     private static final String ENTRANCE = "entrance";
-    /** A landmark cell is this many chunks wide (update 155: 16, so landmarks are very far apart); each cell holds at most one landmark, in one of its inner chunks. */
-    private static final int CELL = 16;
 
     public static final MapCodec<NTPlacementFilter> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.STRING.optionalFieldOf("mode", CONFIG).forGetter(f -> f.mode),
@@ -64,17 +61,13 @@ public class NTPlacementFilter extends PlacementFilter {
     public static NTPlacementFilter thawOpen() { return new NTPlacementFilter(THAW_OPEN, "", 0); }
 
     /**
-     * Spaces landmarks out: the world is cut into cells of {@link #CELL} chunks, each cell picks (by a hash of the seed and its
-     * position) one chunk away from its edges and one landmark kind out of {@code count}; only that kind, in that chunk, may place.
-     * So no two landmarks of any kind land in the same cell, and never closer than two chunks.
+     * Spaces cave mouths out: the world is cut into cells of 8 chunks, each cell picks (by a hash of the seed and its position) one chunk
+     * away from its edges; only that chunk may place, and some cells stay empty.
      */
-    public static NTPlacementFilter landmark(int index, int count) { return new NTPlacementFilter(LANDMARK, Integer.toString(count), index); }
-
-    /** Like {@link #landmark}, but on its own, wider grid (8-chunk cells, a different hash) so cave mouths never share a cell with a landmark. */
     public static NTPlacementFilter entrance() { return new NTPlacementFilter(ENTRANCE, "1", 0); }
 
-    /** True for the site filter and the landmark grid filter (used to tell finished landmark placements from old ones). */
-    public boolean isSiteOrGrid() { return SITE.equals(this.mode) || LANDMARK.equals(this.mode); }
+    /** True for the site filter (used to tell a placement that already tests its ground from one that does not). */
+    public boolean isSite() { return SITE.equals(this.mode); }
 
     /** Only on dry, fairly level ground, with the same biome all around (not by the sea, a river or another biome's edge). Put it after the heightmap. */
     public static NTPlacementFilter site() { return new NTPlacementFilter(SITE, "", 0); }
@@ -90,8 +83,7 @@ public class NTPlacementFilter extends PlacementFilter {
         return switch (this.mode) {
             case THAW_FROZEN -> net.candyperfumeboy.novamterram.worldgen.biome.features.thawmeadows.ThawMeadowsFeatures.wave(pos.getX(), pos.getZ()) <= net.candyperfumeboy.novamterram.worldgen.biome.features.thawmeadows.ThawMeadowsFeatures.FROZEN_BELOW;
             case THAW_OPEN -> net.candyperfumeboy.novamterram.worldgen.biome.features.thawmeadows.ThawMeadowsFeatures.wave(pos.getX(), pos.getZ()) > net.candyperfumeboy.novamterram.worldgen.biome.features.thawmeadows.ThawMeadowsFeatures.OPEN_ABOVE;
-            case LANDMARK -> landmarkChunk(context, pos, CELL, 0L);
-            case ENTRANCE -> landmarkChunk(context, pos, 8, 0x5DEECE66DL);
+            case ENTRANCE -> entranceChunk(context, pos);
             case SITE -> goodSite(context, pos);
             case BELOW -> pos.getY() < this.y;
             case AT_OR_ABOVE -> pos.getY() >= this.y;
@@ -100,7 +92,9 @@ public class NTPlacementFilter extends PlacementFilter {
         };
     }
 
-    private boolean landmarkChunk(PlacementContext context, BlockPos pos, int cell, long salt) {
+    private boolean entranceChunk(PlacementContext context, BlockPos pos) {
+        int cell = 8;
+        long salt = 0x5DEECE66DL;
         int cx = pos.getX() >> 4;
         int cz = pos.getZ() >> 4;
         int cellX = Math.floorDiv(cx, cell);
@@ -111,11 +105,9 @@ public class NTPlacementFilter extends PlacementFilter {
         h ^= h >>> 33;
         h *= 0xc4ceb9fe1a85ec53L;
         h ^= h >>> 33;
-        int inner = cell - 2;   // the chosen chunk is never on the cell's edge, so two landmarks are never closer than two chunks
+        int inner = cell - 2;   // the chosen chunk is never on the cell's edge, so two entrances are never closer than two chunks
         if (cx != cellX * cell + 1 + (int) Math.floorMod(h >>> 8, (long) inner) || cz != cellZ * cell + 1 + (int) Math.floorMod(h >>> 16, (long) inner)) return false;
-        if (((h >>> 24) & 255) >= (cell == CELL ? 70 : 200)) return false;   // some cells stay empty
-        int count = Math.max(1, Integer.parseInt(this.group));
-        return Math.floorMod(h >>> 32, (long) count) == this.y;
+        return ((h >>> 24) & 255) < 200;   // some cells stay empty
     }
 
     private static boolean goodSite(PlacementContext context, BlockPos pos) {

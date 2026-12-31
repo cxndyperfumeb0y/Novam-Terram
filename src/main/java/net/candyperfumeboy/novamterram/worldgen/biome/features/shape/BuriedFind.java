@@ -1,6 +1,7 @@
 package net.candyperfumeboy.novamterram.worldgen.biome.features.shape;
 
 import com.mojang.serialization.Codec;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.util.FeatureUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -23,7 +24,23 @@ import net.minecraft.world.level.storage.loot.LootTable;
 public class BuriedFind extends Feature<NoneFeatureConfiguration> {
     private static final ResourceKey<LootTable> LOOT =
             ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("novamterram", "archaeology/landmark_stones"));
+    private static final ResourceKey<LootTable> SAND_LOOT =
+            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace("archaeology/desert_well"));
     private final boolean lake;
+
+    /** A suspicious sand or gravel block in the ground at the foot of a rock formation, with archaeology loot to brush out. */
+    public static void buriedFind(WorldGenLevel level, RandomSource random, BlockPos pos) {
+        BlockState ground = level.getBlockState(pos);
+        if (!FeatureUtil.isTerrain(ground) || !level.getBlockState(pos.above()).isAir()) {
+            return;
+        }
+        boolean sandy = ground.is(BlockTags.SAND) || ground.is(Blocks.SANDSTONE) || ground.is(Blocks.RED_SANDSTONE);
+        level.setBlock(pos, (sandy ? Blocks.SUSPICIOUS_SAND : Blocks.SUSPICIOUS_GRAVEL).defaultBlockState(), 2);
+        if (level.getBlockEntity(pos) instanceof BrushableBlockEntity brushable) {
+            brushable.setLootTable(sandy ? SAND_LOOT : LOOT, random.nextLong());
+        }
+    }
+
 
     public BuriedFind(Codec<NoneFeatureConfiguration> codec, boolean lake) {
         super(codec);

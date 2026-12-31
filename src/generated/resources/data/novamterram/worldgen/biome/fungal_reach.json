@@ -108,14 +108,7 @@
       }
     ],
     "axolotls": [],
-    "creature": [
-      {
-        "type": "novamterram:dappled_mooshroom",
-        "maxCount": 3,
-        "minCount": 2,
-        "weight": 8
-      }
-    ],
+    "creature": [],
     "misc": [],
     "monster": [
       {

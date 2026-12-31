@@ -18,6 +18,8 @@
     "novamterram:alder_fence",
     "novamterram:rosewood_fence",
     "novamterram:poplar_fence",
-    "novamterram:cypress_fence"
+    "novamterram:cypress_fence",
+    "novamterram:palm_fence",
+    "novamterram:sporewood_fence"
   ]
 }

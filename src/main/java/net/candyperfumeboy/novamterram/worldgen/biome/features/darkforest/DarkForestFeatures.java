@@ -12,7 +12,6 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.data.worldgen.features.FeatureUtils;
 import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.data.worldgen.features.VegetationFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
@@ -26,8 +25,6 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.DiskConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
-import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedBlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -77,7 +74,6 @@ public final class DarkForestFeatures {
     private static final ResourceKey<PlacedFeature> DARK_HANGING_MOSS = key("dark_hanging_moss");
     private static final ResourceKey<PlacedFeature> DARK_BERRIES = key("dark_berries");
     private static final ResourceKey<PlacedFeature> DARK_GROWTH = key("dark_undergrowth");
-    private static final ResourceKey<PlacedFeature> DARK_WEBS = key("dark_cobwebs");
     private static final ResourceKey<PlacedFeature> DARK_WISPS = key("dark_wisp_patch");
     private static final ResourceKey<PlacedFeature> DARK_WISP_CROOK = key("dark_wisp_crook");
     private static final ResourceKey<PlacedFeature> DARK_WISP_CLUSTER = key("dark_wisp_cluster");
@@ -102,8 +98,8 @@ public final class DarkForestFeatures {
         // Update 154: far fewer trees (the noise count was up to 32 a chunk), none over water (a tree on water got a block of dirt
         // under it and floated), and every tree clear of its neighbours' canopy. The same slow noise still makes close stands and glades.
         NTPlacedFeatures.register(context, DARK_WOODS, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_VEGETATION_KEY),
-                NTPlacedTrees.spacedDryGround(net.minecraft.world.level.levelgen.placement.NoiseBasedCountPlacement.of(7, 160.0D, 0.25D)));
-        NTPlacedFeatures.register(context, DARK_TALL, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_TALL_OAK_KEY), spaced(RarityFilter.onAverageOnceEvery(2)));
+                NTPlacedTrees.spacedDryGround(net.minecraft.world.level.levelgen.placement.NoiseBasedCountPlacement.of(9, 160.0D, 0.25D)));
+        NTPlacedFeatures.register(context, DARK_TALL, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_TALL_OAK_KEY), spaced(RarityFilter.onAverageOnceEvery(1)));
         NTPlacedFeatures.register(context, DARK_SNAG, c.getOrThrow(NTConfiguredFeatures.DARK_FOREST_SNAG_KEY), spaced(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.gate("plants");
         // grey-green moss hanging from the canopy, the odd sweet berry thicket and shaded ferns and grass between the trunks
@@ -113,15 +109,12 @@ public final class DarkForestFeatures {
                         net.minecraft.world.level.levelgen.placement.BiomeFilter.biome()));
         surface(context, c.getOrThrow(VegetationFeatures.PATCH_BERRY_BUSH), DARK_BERRIES, RarityFilter.onAverageOnceEvery(6));
         surface(context, c.getOrThrow(VegetationFeatures.PATCH_TAIGA_GRASS), DARK_GROWTH, RarityFilter.onAverageOnceEvery(2));
-        // spiders' webs between the trunks near the ground
-        surface(context, inline(Feature.RANDOM_PATCH, FeatureUtils.simpleRandomPatchConfiguration(3,
-                PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.COBWEB))))),
-                DARK_WEBS, RarityFilter.onAverageOnceEvery(5));
-        // Update 154: the forest floor is mushroom country. Small browns and reds, patches of glowing wisp caps, and the giant mushrooms
+        // (the spiders' webs now hang from the trees themselves: see NTConfiguredTrees.darkOak)
+        // Update 154: the forest floor is mushroom country. Small browns and reds, glowing wisp caps (update 159: super rare), and the giant mushrooms
         // in every shape (the mod's toadstools, leaners and bells in red and brown, glowing wisp crooks, and vanilla's huge ones)
-        surface(context, c.getOrThrow(MushroomFieldsFeatures.WISP_PATCH_C), DARK_WISPS, RarityFilter.onAverageOnceEvery(3));
-        mushroom(context, c, MushroomFieldsFeatures.WISP_SMALL_C, DARK_WISP_CROOK, 9);
-        mushroom(context, c, MushroomFieldsFeatures.WISP_CLUSTER_C, DARK_WISP_CLUSTER, 8);
+        surface(context, c.getOrThrow(MushroomFieldsFeatures.WISP_PATCH_C), DARK_WISPS, RarityFilter.onAverageOnceEvery(60));
+        mushroom(context, c, MushroomFieldsFeatures.WISP_SMALL_C, DARK_WISP_CROOK, 90);
+        mushroom(context, c, MushroomFieldsFeatures.WISP_CLUSTER_C, DARK_WISP_CLUSTER, 90);
         mushroom(context, c, MushroomFieldsFeatures.RED_TOADSTOOL_C, DARK_RED_TOADSTOOL, 10);
         mushroom(context, c, MushroomFieldsFeatures.RED_LEANER_C, DARK_RED_LEANER, 14);
         mushroom(context, c, MushroomFieldsFeatures.RED_BELL_C, DARK_RED_BELL, 14);
@@ -183,7 +176,7 @@ public final class DarkForestFeatures {
                 GenerationStep.Decoration.VEGETAL_DECORATION, "dark_forest"));
         add(context, biomes, features, ADD_DARK, Biomes.DARK_FOREST, DARK_WOODS, DARK_TALL, DARK_SNAG, DARK_FUNGUS, DARK_BLUE_FUNGUS,
                 DARK_FERNS, DARK_STUMP, DARK_LOG, DARK_BOULDER, DARK_COARSE, DARK_MOSS,
-                DARK_HANGING_MOSS, DARK_BERRIES, DARK_GROWTH, DARK_WEBS, DARK_WISPS, DARK_WISP_CROOK, DARK_WISP_CLUSTER,
+                DARK_HANGING_MOSS, DARK_BERRIES, DARK_GROWTH, DARK_WISPS, DARK_WISP_CROOK, DARK_WISP_CLUSTER,
                 DARK_RED_TOADSTOOL, DARK_RED_LEANER, DARK_RED_BELL, DARK_BROWN_TOADSTOOL, DARK_BROWN_LEANER, DARK_BROWN_BELL,
                 DARK_HUGE_RED, DARK_HUGE_BROWN);
         // wolves hunt in packs under the canopy (the vanilla wolf, as in the taigas)

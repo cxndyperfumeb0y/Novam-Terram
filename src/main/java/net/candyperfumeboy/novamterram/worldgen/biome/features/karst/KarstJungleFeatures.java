@@ -116,12 +116,12 @@ public final class KarstJungleFeatures {
         configure(context, "column_teak", NTFeatures.DIPT_COLUMN.get(),
                 HandTreeConfiguration.of(NTBlocks.TEAK.log.get(), NTBlocks.TEAK.leaves.get(), 24, 5.0F, 0F));
         configure(context, "column_giant", NTFeatures.DIPT_COLUMN.get(),
-                HandTreeConfiguration.of(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get(), 30, 6.5F, 0F));
+                HandTreeConfiguration.of(NTBlocks.TEAK.log.get(), NTBlocks.TEAK.leaves.get(), 30, 6.5F, 0F));
         // the karst's own shapes (update 126): slim towers, pagoda terraces, leaners, flat umbrellas and cloud-pruned trees, in existing woods
         configure(context, "tower", NTFeatures.KARST_TOWER_TREE.get(), HandTreeConfiguration.of(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 16, 3.5F, 0F));
         configure(context, "terrace", NTFeatures.KARST_TERRACE_TREE.get(), HandTreeConfiguration.of(NTBlocks.TEAK.log.get(), NTBlocks.TEAK.leaves.get(), 14, 4.5F, 0F));
         configure(context, "leaner", NTFeatures.KARST_LEANER_TREE.get(), HandTreeConfiguration.of(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 11, 3.5F, 0F));
-        configure(context, "umbrella", NTFeatures.KARST_UMBRELLA_TREE.get(), HandTreeConfiguration.of(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get(), 13, 5.0F, 0F));
+        configure(context, "umbrella", NTFeatures.KARST_UMBRELLA_TREE.get(), HandTreeConfiguration.of(NTBlocks.TEAK.log.get(), NTBlocks.TEAK.leaves.get(), 13, 5.0F, 0F));
         configure(context, "cloud", NTFeatures.KARST_CLOUD_TREE.get(), HandTreeConfiguration.of(NTBlocks.TEAK.log.get(), Blocks.JUNGLE_LEAVES, 12, 3.8F, 0F));
         configure(context, "strangler", NTFeatures.DIPT_STRANGLER.get(),
                 HandTreeConfiguration.of(Blocks.MANGROVE_LOG, Blocks.MANGROVE_LEAVES, 14, 5.5F, 0F));

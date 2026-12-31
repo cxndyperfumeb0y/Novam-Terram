@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sporewood_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": "novamterram:sporewood_log"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "novamterram:sporewood_wood"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sporewood_log"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "novamterram:sporewood_wood"
+    ]
+  }
+}

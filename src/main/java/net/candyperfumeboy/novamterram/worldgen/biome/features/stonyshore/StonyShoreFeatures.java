@@ -146,18 +146,18 @@ public final class StonyShoreFeatures {
         HolderGetter<ConfiguredFeature<?, ?>> c = context.lookup(Registries.CONFIGURED_FEATURE);
         NTPlacedFeatures.gate("terrain");
         // onGround looks at the sea floor, so the stacks and pools may stand in the shallows
-        ground(context, c, STACK_C, STACK, RarityFilter.onAverageOnceEvery(4));
-        ground(context, c, TOWER_C, TOWER, RarityFilter.onAverageOnceEvery(14));
-        ground(context, c, ARCH_C, ARCH, RarityFilter.onAverageOnceEvery(60));
-        ground(context, c, ROCK_C, ROCK, RarityFilter.onAverageOnceEvery(3));
+        ground(context, c, STACK_C, STACK, RarityFilter.onAverageOnceEvery(7));
+        ground(context, c, TOWER_C, TOWER, RarityFilter.onAverageOnceEvery(24));
+        ground(context, c, ARCH_C, ARCH, RarityFilter.onAverageOnceEvery(100));
+        ground(context, c, ROCK_C, ROCK, RarityFilter.onAverageOnceEvery(4));
         ground(context, c, COBBLE_C, COBBLE, RarityFilter.onAverageOnceEvery(5));
         ground(context, c, PEBBLES_C, PEBBLES, CountPlacement.of(2));
         ground(context, c, POOL_C, POOL, RarityFilter.onAverageOnceEvery(9));
         ground(context, c, NTConfiguredFeatures.SHORE_MOSS_KEY, MOSS, RarityFilter.onAverageOnceEvery(4));
-        ground(context, c, SKERRY_C, SKERRY, RarityFilter.onAverageOnceEvery(4));
-        ground(context, c, PLINTH_C, PLINTH, RarityFilter.onAverageOnceEvery(16));
-        ground(context, c, NEEDLE_C, NEEDLE, RarityFilter.onAverageOnceEvery(13));
-        ground(context, c, BLOWHOLE_C, BLOWHOLE, RarityFilter.onAverageOnceEvery(14));
+        ground(context, c, SKERRY_C, SKERRY, RarityFilter.onAverageOnceEvery(7));
+        ground(context, c, PLINTH_C, PLINTH, RarityFilter.onAverageOnceEvery(28));
+        ground(context, c, NEEDLE_C, NEEDLE, RarityFilter.onAverageOnceEvery(22));
+        ground(context, c, BLOWHOLE_C, BLOWHOLE, RarityFilter.onAverageOnceEvery(24));
         ground(context, c, NTConfiguredFeatures.FALLEN_SPRUCE_KEY, DRIFTWOOD, RarityFilter.onAverageOnceEvery(9));
         NTPlacedFeatures.gate("trees");
         NTPlacedFeatures.register(context, SPRUCE, c.getOrThrow(NTConfiguredFeatures.FROST_SPRUCE_KEY), spaced(RarityFilter.onAverageOnceEvery(12)));

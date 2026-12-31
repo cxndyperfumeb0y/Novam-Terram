@@ -1,6 +1,9 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": "minecraft:warm_ocean",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "novamterram:whitesand_shore"
+  ],
   "spawners": {
     "type": "novamterram:blue_tang",
     "maxCount": 6,

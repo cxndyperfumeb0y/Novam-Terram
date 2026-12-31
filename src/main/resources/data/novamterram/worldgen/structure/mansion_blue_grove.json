@@ -8,7 +8,13 @@
       "dark_oak"
     ],
     "to": "blue_spruce",
-    "rock": "slate"
+    "rock": "slate",
+    "other_from": [
+      "birch",
+      "oak"
+    ],
+    "other_to": "spruce"
   },
-  "spawn_overrides": {}
+  "spawn_overrides": {},
+  "max_slope": 12
 }

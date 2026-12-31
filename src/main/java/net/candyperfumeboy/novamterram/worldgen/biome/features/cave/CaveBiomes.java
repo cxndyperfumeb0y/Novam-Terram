@@ -12,7 +12,6 @@ import net.candyperfumeboy.novamterram.worldgen.biome.features.cave.biome.EmberC
 import net.candyperfumeboy.novamterram.worldgen.biome.features.cave.biome.FloodedGrottoFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.cave.biome.GeneralCaveFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.cave.biome.GlacialCavernFeatures;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.cave.biome.HoneycombHollowFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.cave.biome.OssuaryFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.cave.biome.RootmireFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.cave.biome.SlateGalleriesFeatures;
@@ -48,10 +47,10 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * Update 143: ten cave biomes.
+ * Update 143: ten cave biomes (the Honeycomb Hollow was removed in update 159, so nine now).
  * <ul>
  *   <li>under their own climates, as the Fungal Reach sits under the mushroom islands: the Glacial Cavern (cold country), the Rootmire
- *       (cool and humid), the Honeycomb Hollow (mild and humid), the Flooded Grotto (middling humidity), the Ossuary (dry, mild country)
+ *       (cool and humid), the Flooded Grotto (middling humidity), the Ossuary (dry, mild country)
  *       and the Dustvault (hot, dry country);</li>
  *   <li>deep down anywhere, told apart by warmth and by how far inland they are: the Crystal Hollows (cold, or temperate and inland),
  *       the Slate Galleries (temperate, near the coast), the Ember Caverns (hot, near the coast) and the Salt Cavern (hot, inland).</li>
@@ -110,7 +109,7 @@ public final class CaveBiomes {
     // ================================================================================================
     public static final String CRYSTAL = "crystal_hollows", EMBER = "ember_caverns", DUSTVAULT = "dustvault", OSSUARY = "ossuary",
             FLOODED = "flooded_grotto", GLACIAL = "glacial_cavern", SLATE = "slate_galleries", ROOTMIRE = "rootmire",
-            HONEYCOMB = "honeycomb_hollow", GENERAL = "general";
+            GENERAL = "general";
 
     /** Built on first use (the mod's own blocks are looked up here, so it must not run before they exist). */
     private static void build() {
@@ -123,7 +122,6 @@ public final class CaveBiomes {
         GlacialCavernFeatures.add();
         SlateGalleriesFeatures.add();
         RootmireFeatures.add();
-        HoneycombHollowFeatures.add();
         GeneralCaveFeatures.add();
     }
 
@@ -193,8 +191,6 @@ public final class CaveBiomes {
                     spawn(s, MobCategory.CREATURE, EntityType.FROG, 6, 2, 3);
                     spawn(s, MobCategory.MONSTER, EntityType.SLIME, 20, 1, 2);
                 });
-        make(context, features, carvers, NTBiomes.HONEYCOMB_HOLLOW, HONEYCOMB, new Look(0xE0A93A, 0x5A3A0A, 0x6A4A1A, 0xD8B060, 0x9AB04A, 0x8AA03A, 0.8F),
-                s -> spawn(s, MobCategory.CREATURE, EntityType.BEE, 10, 2, 4));
     }
 
     private static void make(BootstrapContext<Biome> context, HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers,
@@ -237,7 +233,6 @@ public final class CaveBiomes {
                     .backgroundMusic(new Music(SoundEvents.MUSIC_BIOME_DEEP_DARK, 6000, 12000, true));
             case SLATE -> effects.backgroundMusic(new Music(SoundEvents.MUSIC_BIOME_DEEP_DARK, 6000, 12000, true));
             case ROOTMIRE -> effects.backgroundMusic(new Music(SoundEvents.MUSIC_BIOME_SWAMP, 6000, 12000, true));
-            case HONEYCOMB -> effects.backgroundMusic(new Music(SoundEvents.MUSIC_BIOME_MEADOW, 6000, 12000, true));
             default -> effects.backgroundMusic(new Music(SoundEvents.MUSIC_BIOME_DRIPSTONE_CAVES, 6000, 12000, true));
         }
 
@@ -275,8 +270,7 @@ public final class CaveBiomes {
         box(mapper, NTBiomes.OSSUARY, -0.4F, 0.3F, -1.0F, -0.2F, c0, c1, lo, sp);
         box(mapper, NTBiomes.FLOODED_GROTTO, -0.4F, 0.3F, -0.2F, 0.3F, c0, c1, lo, sp);
         box(mapper, NTBiomes.ROOTMIRE, -0.4F, 0.3F, 0.3F, h1, c0, c1, lo, sp);
-        box(mapper, NTBiomes.DUSTVAULT, 0.3F, 1.0F, -1.0F, 0.0F, c0, c1, lo, sp);
-        box(mapper, NTBiomes.HONEYCOMB_HOLLOW, 0.3F, 1.0F, 0.0F, h1, c0, c1, lo, sp);
+        box(mapper, NTBiomes.DUSTVAULT, 0.3F, 1.0F, -1.0F, h1, c0, c1, lo, sp);   // all of the hot country, whatever the humidity
         // deep: by temperature alone, so each one is a big region
         box(mapper, NTBiomes.CRYSTAL_HOLLOWS, -1.0F, -0.1F, -1.0F, h1, c0, c1, sp, hi);
         box(mapper, NTBiomes.SLATE_GALLERIES, -0.1F, 0.3F, -1.0F, h1, c0, c1, sp, hi);

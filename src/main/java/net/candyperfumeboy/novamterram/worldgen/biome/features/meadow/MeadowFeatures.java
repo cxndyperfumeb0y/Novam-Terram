@@ -173,7 +173,7 @@ public final class MeadowFeatures {
                 List.of(CountPlacement.of(14), InSquarePlacement.spread(),
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(80), VerticalAnchor.absolute(150)), BiomeFilter.biome()));
         // ruins built by code: a tumbled sheepfold on level ground and cairns on the higher slopes
-        NTPlacedFeatures.gate("landmarks");
+        NTPlacedFeatures.gate("terrain");
         NTPlacedFeatures.register(context, SHEEPFOLD, inline(NTFeatures.MEADOW_SHEEPFOLD.get(), NoneFeatureConfiguration.INSTANCE),
                 List.of(RarityFilter.onAverageOnceEvery(30), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome(), NTPlacementFilter.site()));
         NTPlacedFeatures.register(context, CAIRNS, inline(NTFeatures.MEADOW_CAIRN.get(), NoneFeatureConfiguration.INSTANCE),

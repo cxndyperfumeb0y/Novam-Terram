@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-30T17:07:08.6864638	Item Models: novamterram
+// 1.21.1	2026-12-30T19:24:44.7114603	Item Models: novamterram
 b67e7bf72ee679ed9fd8cb4a6a40cbd93ff975ca assets/novamterram/models/item/alder_boat.json
 9daa525cc8352c22d59210e2f1bead5ad09baa66 assets/novamterram/models/item/alder_button.json
 1e28121cf73cf383df3ad271d4b4dccbd6de212b assets/novamterram/models/item/alder_chest_boat.json
@@ -122,6 +122,7 @@ d17869b220b9d929b4e44ccb7a253fe16bcb549b assets/novamterram/models/item/frostbel
 460657577ac5bde3bba36bf9966565f573981e96 assets/novamterram/models/item/frostbell_tea.json
 772c58f9d8a372a8cc82ca5b9b1e63d957fc0b47 assets/novamterram/models/item/gar_bucket.json
 bcb018e627fc253fd0e74cdf79413e97f0760c97 assets/novamterram/models/item/gentian_tea.json
+578e0d8960cb0b662008d15e35e7e77273060b32 assets/novamterram/models/item/ghost_fern.json
 28e4a0110fb3efa98c2432c6cb62ada3cd97aac2 assets/novamterram/models/item/glacier_lily.json
 8bf336e2e91197cd48ad0b63ed2df31bffeaa021 assets/novamterram/models/item/glowcap.json
 4dfe9fe55a9ebd04c28b3bea7880545601847f81 assets/novamterram/models/item/gneiss_brick_wall.json
@@ -242,6 +243,14 @@ adb80ecb7e205489d1576d750bae9f1bd618e2db assets/novamterram/models/item/orange_a
 86c41e1d439511cc3bf3372c3ff04774e9895a2b assets/novamterram/models/item/orange_autumnal_pine_sapling.json
 ef1b0e92369611b67942510c5889d791987a42bd assets/novamterram/models/item/owl_nest.json
 b9bff91cdadfa3d7f83aff6c63b2fbadeb67962f assets/novamterram/models/item/ozark_banner_pattern.json
+a217784a424a9ee8c21f47788aef1d38ec165f0f assets/novamterram/models/item/palm_boat.json
+9d8e5ff741e4ccd52b9fe54501614061860c33b4 assets/novamterram/models/item/palm_button.json
+6c47686430be30c5d98fde52fcb839976a725995 assets/novamterram/models/item/palm_chest_boat.json
+568e170e8b10ca474141f8c4a971824b39361824 assets/novamterram/models/item/palm_door.json
+34bbe084fadf0bdb90afcfe077cff8cefa8b95ba assets/novamterram/models/item/palm_fence.json
+3e220db80b8bc5f43c381dbe54afb7adb3d2ded7 assets/novamterram/models/item/palm_hanging_sign.json
+860158620d539432676d5bc57cfcdf159a680625 assets/novamterram/models/item/palm_sapling.json
+3506b7372e02dbbc80865accae8568d819f50272 assets/novamterram/models/item/palm_sign.json
 b62ecdc8eacc5eace2950632fc3e3086ed08546c assets/novamterram/models/item/papaya.json
 94489fd1adb4a8fdd175086508490c6d844752be assets/novamterram/models/item/papaya_plant.json
 eb44f571a01dc99c4a3d68b1fecf0034213bd595 assets/novamterram/models/item/passion_fruit.json
@@ -250,6 +259,7 @@ c577e1ae39b6f08b8e067dd4d4f33d592b741d13 assets/novamterram/models/item/paulowni
 b3e7889f1f6b393663c6bcd40f57df1f3a41b5d6 assets/novamterram/models/item/paulownia_sapling.json
 0f808cb388f3f3b34a193a0947a5184c73d14020 assets/novamterram/models/item/pearl_cap.json
 b37525aebfeed7a93ab054e402a772c626a35b8b assets/novamterram/models/item/pearl_cap_block.json
+7f00ce5c475e217c5f33a57aa8672e023b81ff60 assets/novamterram/models/item/pearl_clover.json
 4f87af31f36d156a3b4309b0605a9735b36502d3 assets/novamterram/models/item/peat_turf.json
 ffbd331d8813636925fae02067e6f15f7bf4d35a assets/novamterram/models/item/piedmont_banner_pattern.json
 666b50a122f45d0bfa444704b27d34a80713880b assets/novamterram/models/item/pineapple.json
@@ -368,6 +378,15 @@ ac60b677ab9e1bd096729800e5339b7aef48dc31 assets/novamterram/models/item/soapston
 a08cc7c1877bb1c9aab795edd167690f3b834b54 assets/novamterram/models/item/soapstone_wall.json
 6c32f39f13bb1fe9c190b04f5fd77041e0a08794 assets/novamterram/models/item/spanish_moss.json
 bf1f121e42f3750c08e63ebda964be707afd0747 assets/novamterram/models/item/sparse_jungle_banner_pattern.json
+a67cf53dd49cb944136a92fb98ffb2e5f78fab8b assets/novamterram/models/item/sporebell.json
+a4983d00ebce5b0a961d3a6a23608fa18395506f assets/novamterram/models/item/sporewood_boat.json
+e8b69d29a990420eddfe3810511d1a132cb4e58b assets/novamterram/models/item/sporewood_button.json
+77e5ac253cbac5eef251d82cc7e7d96761fed9c3 assets/novamterram/models/item/sporewood_chest_boat.json
+e5e9a8d32a268b0a4aaac636f54c8bfd4f007118 assets/novamterram/models/item/sporewood_door.json
+910c1f79c4ca256d109e14421f59352ec07cefb1 assets/novamterram/models/item/sporewood_fence.json
+e6fdb6578b9a9bf9d03ee837b32f7292c3e781cf assets/novamterram/models/item/sporewood_hanging_sign.json
+ae58af88e04e8b769adfa2798325316aca1bb962 assets/novamterram/models/item/sporewood_sapling.json
+d2799643e433011b84d895700fd99f1e1ca4ddcd assets/novamterram/models/item/sporewood_sign.json
 a20efa73298554c657b6c40c4b099afc7a3a57c5 assets/novamterram/models/item/spore_sprout.json
 6fdba1d9ffd0ad0348ccfc40981061a96e6b7029 assets/novamterram/models/item/steelhead_bucket.json
 7a6892364b8439585160f7a86fc57b019069e1fa assets/novamterram/models/item/striped_squash_soup.json

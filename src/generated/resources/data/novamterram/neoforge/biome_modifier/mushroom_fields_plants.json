@@ -2,7 +2,10 @@
   "type": "neoforge:add_features",
   "biomes": "minecraft:mushroom_fields",
   "features": [
-    "novamterram:mushroom_lawn_placed",
+    "novamterram:mushroom_mycelial_flora_placed",
+    "novamterram:mushroom_sporebells_placed",
+    "novamterram:mushroom_pearl_clover_placed",
+    "novamterram:mushroom_ghost_ferns_placed",
     "novamterram:mushroom_amber_patch_placed",
     "novamterram:mushroom_violet_patch_placed",
     "novamterram:mushroom_pearl_patch_placed",

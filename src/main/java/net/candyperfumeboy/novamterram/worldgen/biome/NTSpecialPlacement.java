@@ -1,12 +1,17 @@
 package net.candyperfumeboy.novamterram.worldgen.biome;
 
 import net.candyperfumeboy.novamterram.Config;
+import net.candyperfumeboy.novamterram.NovamTerram;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -21,18 +26,23 @@ public final class NTSpecialPlacement {
 
     // ---- Ocean islands (raised by data/minecraft/worldgen/density_function/overworld/offset.json) ----
     private static final float VANILLA_DEEP_OCEAN_OFFSET = -0.72595F; // flat vanilla sea floor, about y=35
-    private static final float ISLAND_C_MIN = -1.0F, ISLAND_C_MAX = -0.48F;
-    private static final float ISLAND_SHORE_LIFT = 0.15F;  // islands start in the shallows around the land
-    private static final float ISLAND_CENTRE_LIFT = 0.28F; // high ground, about y=71 and up
+    private static final float ISLAND_C_MIN = -0.88F, ISLAND_C_MAX = -0.48F;   // the lower end stays well clear of the mushroom islands (continentalness below -0.99)
+    private static final float ISLAND_SHORE_LIFT = 0.10F;  // islands start in the shallows around the land (about y=48: the undersea shelf is part of the island)
+    private static final float ISLAND_CENTRE_LIFT = 0.285F; // the Maquis hills: about y=71 and up
     // Two kinds of island, kept apart by climate (the matching masks are island_climate.json / island_wet.json):
     //   hot and DRY  -> Aegean and Maquis      hot and WET -> Caldera Grotto and Cloud Forest
     private static final float DRY_MIN_TEMP = 0.17F, DRY_MAX_HUMIDITY = -0.17F;
-    private static final float MAQUIS_MIN_HUMIDITY = -0.40F; // lower this to get Maquis centres more often
 
     // ---- Tropical volcano islands: only on the hottest islands (terrain boosted by tropical_island_boost.json) ----
     private static final float TROPICAL_MIN_TEMP = 0.33F;      // raise for rarer wet islands
     private static final float TROPICAL_MIN_HUMIDITY = 0.15F;  // raise for rarer wet islands (the gap to the dry islands is humidity -0.17 to 0.15)
-    private static final float CLOUD_MIN_LIFT = 0.40F;          // the highland core; the Caldera Grotto is the ring below it
+    // The wet island is a volcano (island_noise profile in tropical_island_boost.json): a white-sand shore, the Cloud Forest hills,
+    // a rim, and the crater in the middle. The crater is found from the island noise itself (see islandNoiseAt): the crater floor
+    // and the outer slopes are at the same heights, so the height alone cannot tell them apart.
+    private static final float SHORE_TOP_LIFT = 0.265F;          // up to about y=69: the beach and the shallows
+    private static final float CRATER_MIN_NOISE = 0.54F;         // the rim crest is at island noise 0.46; the inner wall and the floor are beyond 0.54
+    private static final ResourceKey<NormalNoise.NoiseParameters> ISLAND_NOISE =
+            ResourceKey.create(Registries.NOISE, ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "island"));
 
     // ---- Andean Hills: warm, inland, uneven ground becomes big rolling highlands (terrain: andean_boost.json) ----
     private static final float ANDEAN_T_MIN = 0.22F, ANDEAN_T_MAX = 0.55F;
@@ -167,6 +177,9 @@ public final class NTSpecialPlacement {
     private static final float BOG_MAX_LIFT = 0.22F;
 
     private static final Map<BiomeSource, Map<ResourceKey<Biome>, Holder<Biome>>> CACHE = new ConcurrentHashMap<>();
+    /** The island noise of one world's sampler (found once, by looking through the sampler's density function). */
+    private record IslandNoise(Climate.Sampler sampler, DensityFunction.NoiseHolder noise) {}
+    private static final Map<Integer, IslandNoise> ISLAND_NOISES = new ConcurrentHashMap<>();
 
     /** Rivers and cave biomes are always kept as they are (checked before the climate is even sampled). */
     public static boolean keeps(Holder<Biome> chosen) {
@@ -174,42 +187,101 @@ public final class NTSpecialPlacement {
                 || chosen.is(Biomes.DRIPSTONE_CAVES) || chosen.is(Biomes.DEEP_DARK);
     }
 
-    public static Holder<Biome> apply(BiomeSource source, Holder<Biome> chosen,
-                                      Climate.TargetPoint target, int blockY) {
-        if (keeps(chosen)) return chosen;
-
+    /** How far the ground was lifted above the flat deep-ocean floor at this climate sample. */
+    private static float liftOf(Climate.TargetPoint target, int blockY) {
         // depth = height gradient + terrain offset, so the offset tells us how far the floor was lifted.
         float offset = target.depth() / 10000.0F - (1.5F - (blockY + 64) * 3.0F / 384.0F);
+        return offset - VANILLA_DEEP_OCEAN_OFFSET;
+    }
 
-        ResourceKey<Biome> wanted = pick(offset - VANILLA_DEEP_OCEAN_OFFSET,
+    /**
+     * The island noise (novamterram:island, as island_noise.json reads it) at a column. The sampler's density function holds the
+     * world's own copy of that noise; it is looked up once per sampler. NaN when it cannot be found (nothing then counts as crater).
+     */
+    private static float islandNoiseAt(Climate.Sampler sampler, int quartX, int quartZ) {
+        int id = System.identityHashCode(sampler);
+        IslandNoise known = ISLAND_NOISES.get(id);
+        if (known == null || known.sampler() != sampler) {
+            DensityFunction.NoiseHolder[] found = new DensityFunction.NoiseHolder[1];
+            sampler.depth().mapAll(new DensityFunction.Visitor() {
+                @Override
+                public DensityFunction apply(DensityFunction function) {
+                    return function;
+                }
+
+                @Override
+                public DensityFunction.NoiseHolder visitNoise(DensityFunction.NoiseHolder holder) {
+                    if (found[0] == null && holder.noiseData().is(ISLAND_NOISE)) found[0] = holder;
+                    return holder;
+                }
+            });
+            if (ISLAND_NOISES.size() > 16) ISLAND_NOISES.clear();
+            known = new IslandNoise(sampler, found[0]);
+            ISLAND_NOISES.put(id, known);
+        }
+        if (known.noise() == null) return Float.NaN;
+        return (float) known.noise().getValue(quartX * 4.0D, 0.0D, quartZ * 4.0D);
+    }
+
+    /**
+     * Vanilla pairs each ocean with the land of the same temperature band, so temperate land sits beside plain ocean and warm land
+     * beside lukewarm. Here the oceans run one step warmer in the two middle bands: temperate land borders lukewarm ocean, warm
+     * land borders warm ocean (hot land already did), and cold and frozen land keep cold and frozen ocean.
+     */
+    private static Holder<Biome> warmerOcean(BiomeSource source, Holder<Biome> chosen) {
+        ResourceKey<Biome> warmer = chosen.is(Biomes.OCEAN) ? Biomes.LUKEWARM_OCEAN
+                : chosen.is(Biomes.DEEP_OCEAN) ? Biomes.DEEP_LUKEWARM_OCEAN
+                : chosen.is(Biomes.LUKEWARM_OCEAN) || chosen.is(Biomes.DEEP_LUKEWARM_OCEAN) ? Biomes.WARM_OCEAN
+                : null;
+        if (warmer == null) return chosen;
+        Holder<Biome> found = lookup(source, warmer);
+        return found == null ? chosen : found;
+    }
+
+    /** One of the biomes the source can place, or null. */
+    private static Holder<Biome> lookup(BiomeSource source, ResourceKey<Biome> key) {
+        Map<ResourceKey<Biome>, Holder<Biome>> known = CACHE.computeIfAbsent(source, s -> new ConcurrentHashMap<>());
+        Holder<Biome> holder = known.get(key);
+        if (holder != null) return holder;
+        for (Holder<Biome> candidate : source.possibleBiomes()) {
+            if (candidate.is(key)) {
+                known.put(key, candidate);
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    public static Holder<Biome> apply(BiomeSource source, Holder<Biome> vanillaChoice, Climate.TargetPoint target, int blockY,
+                                      Climate.Sampler sampler, int quartX, int quartZ) {
+        if (keeps(vanillaChoice)) return vanillaChoice;
+        Holder<Biome> chosen = Config.ENABLE_OCEAN_CLIMATES.get() ? warmerOcean(source, vanillaChoice) : vanillaChoice;
+
+        float lift = liftOf(target, blockY);
+        float continentalness = target.continentalness() / 10000.0F;
+        // only the island band needs the island noise (the crater test), so it is read only there
+        float island = continentalness >= ISLAND_C_MIN && continentalness <= ISLAND_C_MAX && lift >= SHORE_TOP_LIFT
+                ? islandNoiseAt(sampler, quartX, quartZ) : Float.NaN;
+
+        ResourceKey<Biome> wanted = pick(lift,
                 target.temperature() / 10000.0F, target.humidity() / 10000.0F,
-                target.continentalness() / 10000.0F, target.erosion() / 10000.0F,
-                target.weirdness() / 10000.0F);
+                continentalness, target.erosion() / 10000.0F,
+                target.weirdness() / 10000.0F, island);
         if (wanted == null) return chosen;
         if (wanted.equals(NTBiomes.JOSHUA_TREE_MESA) && !allowed(wanted, chosen)) {
             // not badlands here: the ground goes to whatever else would have taken it (Sahel, Matorral and so on)
-            wanted = pick(false, offset - VANILLA_DEEP_OCEAN_OFFSET,
+            wanted = pick(false, lift,
                     target.temperature() / 10000.0F, target.humidity() / 10000.0F,
                     target.continentalness() / 10000.0F, target.erosion() / 10000.0F,
-                    target.weirdness() / 10000.0F);
+                    target.weirdness() / 10000.0F, island);
             if (wanted == null) return chosen;
         }
         // The transitional biomes only ever replace the vanilla biomes they are meant to blend (never swamp, beach, etc.).
         if (!allowed(wanted, chosen)) return chosen;
 
         // possibleBiomes only holds our biomes in the Overworld, so other dimensions are untouched.
-        Map<ResourceKey<Biome>, Holder<Biome>> known = CACHE.computeIfAbsent(source, s -> new ConcurrentHashMap<>());
-        Holder<Biome> holder = known.get(wanted);
-        if (holder == null) {
-            for (Holder<Biome> candidate : source.possibleBiomes()) {
-                if (candidate.is(wanted)) {
-                    known.put(wanted, candidate);
-                    return candidate;
-                }
-            }
-            return chosen;
-        }
-        return holder;
+        Holder<Biome> holder = lookup(source, wanted);
+        return holder == null ? chosen : holder;
     }
 
     /** True when the biome vanilla chose is one this special biome is allowed to take over. */
@@ -256,23 +328,28 @@ public final class NTSpecialPlacement {
     }
 
     /** Returns the special biome for this climate, or null to leave the normal choice. */
-    static ResourceKey<Biome> pick(float lift, float t, float h, float c, float e, float w) {
-        return pick(true, lift, t, h, c, e, w);
+    static ResourceKey<Biome> pick(float lift, float t, float h, float c, float e, float w, float island) {
+        return pick(true, lift, t, h, c, e, w, island);
     }
 
     /** @param joshua false leaves out the Joshua Tree Mesa, for ground where vanilla chose something other than plain badlands. */
-    static ResourceKey<Biome> pick(boolean joshua, float lift, float t, float h, float c, float e, float w) {
+    static ResourceKey<Biome> pick(boolean joshua, float lift, float t, float h, float c, float e, float w, float island) {
         if (c >= ISLAND_C_MIN && c <= ISLAND_C_MAX) {
             if (lift < ISLAND_SHORE_LIFT) return null;
             boolean wet = t >= TROPICAL_MIN_TEMP && h >= TROPICAL_MIN_HUMIDITY;
             boolean dry = t >= DRY_MIN_TEMP && h <= DRY_MAX_HUMIDITY;
             if (wet && Config.ENABLE_CALDERA_GROTTO.get()) {
-                if (lift >= CLOUD_MIN_LIFT && Config.ENABLE_CLOUD_FOREST.get()) return NTBiomes.CLOUD_FOREST;
-                return NTBiomes.CALDERA_GROTTO;
+                // the volcano, from the sea inwards: white-sand shore, cloud-forest hills and rim, the caldera in the middle only
+                if (lift < SHORE_TOP_LIFT) {
+                    return Config.ENABLE_WHITESAND_SHORE.get() ? NTBiomes.WHITESAND_SHORE : NTBiomes.CALDERA_GROTTO;
+                }
+                if (!Config.ENABLE_CLOUD_FOREST.get()) return NTBiomes.CALDERA_GROTTO;
+                if (island >= CRATER_MIN_NOISE) return NTBiomes.CALDERA_GROTTO;
+                return NTBiomes.CLOUD_FOREST;
             }
             // (with the wet islands switched off, they fall back to Aegean so the land is not left bare)
             if (!(dry || wet) || !Config.ENABLE_AEGEAN.get()) return null;
-            boolean maquis = lift >= ISLAND_CENTRE_LIFT && h >= MAQUIS_MIN_HUMIDITY && Config.ENABLE_MAQUIS.get();
+            boolean maquis = lift >= ISLAND_CENTRE_LIFT && Config.ENABLE_MAQUIS.get();
             return maquis ? NTBiomes.MAQUIS : NTBiomes.AEGEAN;
         }
 

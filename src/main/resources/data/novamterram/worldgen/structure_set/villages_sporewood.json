@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "novamterram:config",
+      "key": "sporewood"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "novamterram:village_sporewood",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 22,
+    "separation": 8,
+    "salt": 71230037,
+    "spread_type": "linear",
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 10
+    }
+  }
+}

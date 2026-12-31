@@ -50,8 +50,31 @@
             "weight": 1
           }
         ]
+      },
+      {
+        "from": "minecraft:orange_terracotta",
+        "to": [
+          {
+            "block": "minecraft:terracotta",
+            "weight": 6
+          },
+          {
+            "block": "minecraft:brown_terracotta",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "from": "minecraft:blue_terracotta",
+        "to": [
+          {
+            "block": "minecraft:green_terracotta",
+            "weight": 6
+          }
+        ]
       }
     ]
   },
-  "spawn_overrides": {}
+  "spawn_overrides": {},
+  "max_slope": 6
 }

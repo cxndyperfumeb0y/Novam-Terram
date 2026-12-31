@@ -78,6 +78,9 @@
     "novamterram:thaw_meadows": {
       "villager_type": "minecraft:snow"
     },
+    "novamterram:whitesand_shore": {
+      "villager_type": "minecraft:jungle"
+    },
     "novamterram:willow_bottomland": {
       "villager_type": "minecraft:swamp"
     }

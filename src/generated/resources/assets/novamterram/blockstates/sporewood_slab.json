@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "novamterram:block/sporewood_slab"
+    },
+    "type=double": {
+      "model": "novamterram:block/sporewood_planks"
+    },
+    "type=top": {
+      "model": "novamterram:block/sporewood_slab_top"
+    }
+  }
+}

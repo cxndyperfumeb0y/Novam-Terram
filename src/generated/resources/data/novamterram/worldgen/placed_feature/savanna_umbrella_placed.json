@@ -6,6 +6,10 @@
       "group": "trees"
     },
     {
+      "type": "minecraft:rarity_filter",
+      "chance": 5
+    },
+    {
       "type": "minecraft:count",
       "count": {
         "type": "minecraft:weighted_list",
@@ -166,6 +170,10 @@
           ]
         }
       }
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "site"
     }
   ]
 }

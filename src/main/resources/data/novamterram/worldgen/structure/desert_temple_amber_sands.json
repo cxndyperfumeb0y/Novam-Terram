@@ -4,7 +4,32 @@
   "step": "surface_structures",
   "base": "desert_pyramid",
   "palette": {
-    "sandstone": "amber"
+    "sandstone": "amber",
+    "weather": [
+      {
+        "from": "minecraft:orange_terracotta",
+        "to": [
+          {
+            "block": "minecraft:yellow_terracotta",
+            "weight": 6
+          },
+          {
+            "block": "minecraft:orange_terracotta",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "from": "minecraft:blue_terracotta",
+        "to": [
+          {
+            "block": "minecraft:brown_terracotta",
+            "weight": 6
+          }
+        ]
+      }
+    ]
   },
-  "spawn_overrides": {}
+  "spawn_overrides": {},
+  "max_slope": 6
 }

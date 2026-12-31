@@ -41,10 +41,11 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_FIR_SMALL_KEY        = registerKey("blue_fir_small");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_FIR_SELECTOR_KEY     = registerKey("blue_fir_selector");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OLIVE_TREE_KEY            = registerKey("olive_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PALM_TREE_KEY             = registerKey("palm_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SPOREWOOD_TREE_KEY        = registerKey("sporewood_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TEAK_TREE_KEY             = registerKey("teak_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BALSA_TREE_KEY            = registerKey("balsa_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAHOGANY_SHRUB_KEY        = registerKey("mahogany_shrub");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MAQUIS_SHRUB_KEY          = registerKey("maquis_shrub");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVER_ASPEN_KEY          = registerKey("silver_aspen");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GOLDEN_ASPEN_KEY          = registerKey("golden_aspen");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CYPRESS_TREE_CONFIGURED   = registerKey("cypress_tree");
@@ -399,7 +400,6 @@ public class NTConfiguredFeatures {
         MonsoonForestFeatures.configured(context);
         WillowBottomlandFeatures.configured(context);
         AlderCarrFeatures.configured(context);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Landmarks.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveEntrance.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.shore.ShoreGrowth.configured(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.jungle.SparseJungleFeatures.configured(context);

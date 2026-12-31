@@ -55,6 +55,10 @@
     {
       "id": "novamterram:joshua_tree_mesa",
       "required": false
+    },
+    {
+      "id": "novamterram:whitesand_shore",
+      "required": false
     }
   ]
 }

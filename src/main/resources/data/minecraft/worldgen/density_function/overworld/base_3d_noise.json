@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:mul",
+  "argument1": {
+    "type": "minecraft:old_blended_noise",
+    "smear_scale_multiplier": 8.0,
+    "xz_factor": 80.0,
+    "xz_scale": 0.25,
+    "y_factor": 160.0,
+    "y_scale": 0.125
+  },
+  "argument2": {
+    "type": "minecraft:add",
+    "argument1": 1.0,
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": -0.9,
+      "argument2": "novamterram:plains_flat_mask"
+    }
+  }
+}

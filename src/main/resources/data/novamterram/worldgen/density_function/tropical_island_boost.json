@@ -10,31 +10,125 @@
         "argument2": "novamterram:island_wet"
       },
       "argument2": {
-        "type": "minecraft:spline",
-        "spline": {
-          "coordinate": "novamterram:island_noise",
-          "points": [
-            {
-              "location": 0.3,
-              "value": 0.0,
-              "derivative": 0.0
-            },
-            {
-              "location": 0.5,
-              "value": 0.035,
-              "derivative": 0.0
-            },
-            {
-              "location": 0.7,
-              "value": 0.07,
-              "derivative": 0.0
-            },
-            {
-              "location": 0.9,
-              "value": 0.1,
-              "derivative": 0.0
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "novamterram:island_noise",
+            "points": [
+              {
+                "location": 0.04,
+                "value": 0.0,
+                "derivative": 0.0
+              },
+              {
+                "location": 0.08,
+                "value": 0.1,
+                "derivative": 1.8889
+              },
+              {
+                "location": 0.13,
+                "value": 0.17,
+                "derivative": 1.2778
+              },
+              {
+                "location": 0.17,
+                "value": 0.215,
+                "derivative": 0.8333
+              },
+              {
+                "location": 0.22,
+                "value": 0.245,
+                "derivative": 0.8636
+              },
+              {
+                "location": 0.28,
+                "value": 0.31,
+                "derivative": 1.6538
+              },
+              {
+                "location": 0.35,
+                "value": 0.46,
+                "derivative": 2.2308
+              },
+              {
+                "location": 0.41,
+                "value": 0.6,
+                "derivative": 1.9091
+              },
+              {
+                "location": 0.46,
+                "value": 0.67,
+                "derivative": -0.9091
+              },
+              {
+                "location": 0.52,
+                "value": 0.5,
+                "derivative": -2.4167
+              },
+              {
+                "location": 0.58,
+                "value": 0.38,
+                "derivative": -1.375
+              },
+              {
+                "location": 0.64,
+                "value": 0.335,
+                "derivative": -0.1562
+              },
+              {
+                "location": 0.9,
+                "value": 0.33,
+                "derivative": 0.0
+              }
+            ]
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": "novamterram:island_noise",
+              "points": [
+                {
+                  "location": 0.22,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.3,
+                  "value": 1.0,
+                  "derivative": 4.1667
+                },
+                {
+                  "location": 0.46,
+                  "value": 1.0,
+                  "derivative": -2.2727
+                },
+                {
+                  "location": 0.52,
+                  "value": 0.5,
+                  "derivative": -7.1429
+                },
+                {
+                  "location": 0.6,
+                  "value": 0.0,
+                  "derivative": 0.0
+                }
+              ]
             }
-          ]
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": 0.09,
+            "argument2": {
+              "type": "minecraft:noise",
+              "noise": "minecraft:erosion",
+              "xz_scale": 6.0,
+              "y_scale": 0.0
+            }
+          }
         }
       }
     }

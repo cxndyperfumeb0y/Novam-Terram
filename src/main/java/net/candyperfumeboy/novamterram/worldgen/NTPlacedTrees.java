@@ -358,8 +358,6 @@ public final class NTPlacedTrees {
                 spacedDryGround(PlacementUtils.countExtra(0, 0.25f, 1)));
         register(context, CHAPARRAL_OAK_PLACED, configured.getOrThrow(TreeFeatures.OAK),
                 spacedDryGround(PlacementUtils.countExtra(0, 0.1f, 1)));
-        register(context, MAQUIS_SHRUB_PLACED_KEY, configured.getOrThrow(NTConfiguredFeatures.MAQUIS_SHRUB_KEY),
-                onDryGround(PlacementUtils.countExtra(6, 0.1f, 1)));
 
         // Ozark Forest: oak and hickory woods with shortleaf pine on the drier ridges
         register(context, OZARK_OAK_PLACED, configured.getOrThrow(NTConfiguredFeatures.POST_OAK_TREE_KEY),
@@ -436,11 +434,11 @@ public final class NTPlacedTrees {
         register(context, CLOUD_GIANT_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_GIANT_TREE_KEY),
                 spacedDryGround(PlacementUtils.countExtra(1, 0.2f, 1)));
         register(context, CLOUD_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
-                spacedDryGround(PlacementUtils.countExtra(3, 0.1f, 1)));   // fewer slim balsas now that the elfin trees fill the gaps
+                spacedDryGround(PlacementUtils.countExtra(2, 0.5f, 1)));   // fewer slim balsas now that the elfin trees fill the gaps (a little thinner again in update 161)
         register(context, CLOUD_ELFIN_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_ELFIN_KEY),
-                spacedDryGround(PlacementUtils.countExtra(3, 0.1f, 1)));
+                spacedDryGround(PlacementUtils.countExtra(2, 0.5f, 1)));
         register(context, CLOUD_TREE_FERN_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_TREE_FERN_KEY),
-                spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(4, 7))));
+                spacedDryGround(CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(3, 6))));
 
         register(context, GROTTO_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.GROTTO_TREE_KEY),
                 List.of(

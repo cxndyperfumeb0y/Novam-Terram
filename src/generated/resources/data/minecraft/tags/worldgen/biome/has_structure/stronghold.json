@@ -138,6 +138,10 @@
       "required": false
     },
     {
+      "id": "novamterram:whitesand_shore",
+      "required": false
+    },
+    {
       "id": "novamterram:riverine_oasis",
       "required": false
     },
@@ -207,10 +211,6 @@
     },
     {
       "id": "novamterram:rootmire",
-      "required": false
-    },
-    {
-      "id": "novamterram:honeycomb_hollow",
       "required": false
     }
   ]

@@ -1,50 +1,27 @@
 {
- "type": "minecraft:flat_cache",
- "argument": {
-  "type": "minecraft:cache_2d",
+  "type": "minecraft:flat_cache",
   "argument": {
-   "type": "minecraft:add",
-   "argument1": {
-    "type": "minecraft:add",
-    "argument1": "novamterram:vanilla_offset",
-    "argument2": "novamterram:lowland_adjust"
-   },
-   "argument2": {
-    "type": "minecraft:add",
-    "argument1": {
-     "type": "minecraft:mul",
-     "argument1": "novamterram:island_mask",
-     "argument2": {
-      "type": "minecraft:spline",
-      "spline": {
-       "coordinate": "novamterram:island_noise",
-       "points": [
-        {
-         "location": 0.2,
-         "value": 0.0,
-         "derivative": 0.0
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:add",
+      "argument1": "novamterram:offset_unflattened",
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:mul",
+          "argument1": "novamterram:plains_flat_mask",
+          "argument2": 0.97
         },
-        {
-         "location": 0.32,
-         "value": 0.22,
-         "derivative": 0.0
-        },
-        {
-         "location": 0.42,
-         "value": 0.33,
-         "derivative": 0.0
-        },
-        {
-         "location": 0.6,
-         "value": 0.42,
-         "derivative": 0.0
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:mul",
+            "argument1": "novamterram:offset_unflattened",
+            "argument2": -1.0
+          },
+          "argument2": -0.4575
         }
-       ]
       }
-     }
-    },
-    "argument2": "novamterram:terrain_boosts"
-   }
+    }
   }
- }
 }

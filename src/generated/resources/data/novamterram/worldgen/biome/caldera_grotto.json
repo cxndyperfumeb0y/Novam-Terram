@@ -37,12 +37,16 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "novamterram:crater_lake"
     ],
     [
       "minecraft:amethyst_geode",
       "novamterram:rhyolite_boulder_placed",
-      "novamterram:peridot_spring_placed"
+      "novamterram:peridot_spring_placed",
+      "novamterram:crater_scoria_cones",
+      "novamterram:crater_magma_well",
+      "novamterram:crater_basalt_pillars"
     ],
     [
       "minecraft:monster_room",
@@ -88,6 +92,7 @@
     ],
     [
       "minecraft:glow_lichen",
+      "novamterram:crater_lava_rock",
       "novamterram:caldera_spike_placed",
       "novamterram:obsidian_column_placed",
       "novamterram:geothermal_vent_placed",

@@ -9,8 +9,8 @@
   "downfall": 0.3,
   "effects": {
     "fog_color": 15194545,
-    "foliage_color": 7842607,
-    "grass_color": 9551193,
+    "foliage_color": 8297579,
+    "grass_color": 10004567,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -34,7 +34,8 @@
       "minecraft:lake_lava_surface"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "novamterram:calcite_boulder_maquis"
     ],
     [
       "minecraft:monster_room",
@@ -80,14 +81,14 @@
     ],
     [
       "minecraft:glow_lichen",
-      "novamterram:maquis_sunflower",
-      "novamterram:maquis_sugar_cane",
-      "novamterram:lavender_placed",
-      "novamterram:lavender_petals_placed",
-      "novamterram:calcite_boulder_placed",
-      "novamterram:mediterranean_grass_placed",
-      "novamterram:olive_tree_placed",
-      "novamterram:maquis_shrub_placed"
+      "novamterram:maquis_thickets",
+      "novamterram:maquis_holm_oaks",
+      "novamterram:maquis_cypresses",
+      "novamterram:maquis_wild_olives",
+      "novamterram:maquis_lavender",
+      "novamterram:maquis_lavender_petals",
+      "novamterram:maquis_wildflowers",
+      "novamterram:maquis_dry_grass"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -135,6 +136,12 @@
         "maxCount": 4,
         "minCount": 2,
         "weight": 15
+      },
+      {
+        "type": "minecraft:goat",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 10
       }
     ],
     "misc": [],

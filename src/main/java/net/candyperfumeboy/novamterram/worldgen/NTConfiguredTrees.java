@@ -507,7 +507,6 @@ final class NTConfiguredTrees {
                 new TwoLayersFeatureSize(1, 0, 1))
                 .ignoreVines().build());
         register(context, CHAPARRAL_SHRUB_KEY, Feature.TREE, shrub(Blocks.OAK_LOG, Blocks.OAK_LEAVES));
-        register(context, MAQUIS_SHRUB_KEY, Feature.TREE, shrub(Blocks.OAK_LOG, Blocks.OAK_LEAVES));
 
         // =====================================================================================
         //  JUNGLE AND RAINFOREST: Rainforest, Caldera Grotto, Fungal Reach
@@ -515,6 +514,11 @@ final class NTConfiguredTrees {
         // Hand-built (see worldgen/tree): tall canopy trees, a volcanic banyan, a mushroom-crowned sporecap
         register(context, TEAK_TREE_KEY, NTFeatures.CANOPY_TREE.get(),
                 hand(NTBlocks.TEAK.log.get(), NTBlocks.TEAK.leaves.get(), 14, 5.0F, 0F));
+        // Update 161: the White Sand Shore's palm and the mushroom islands' sporewood
+        register(context, PALM_TREE_KEY, NTFeatures.PALM_TREE.get(),
+                hand(NTBlocks.PALM.log.get(), NTBlocks.PALM.leaves.get(), 7, 4.0F, 0F));
+        register(context, SPOREWOOD_TREE_KEY, NTFeatures.SPORE_TREE.get(),
+                hand(NTBlocks.SPOREWOOD.log.get(), NTBlocks.SPOREWOOD.leaves.get(), 6, 4.2F, 0F));
         register(context, BALSA_TREE_KEY, NTFeatures.CANOPY_TREE.get(),
                 hand(NTBlocks.BALSA.log.get(), NTBlocks.BALSA.leaves.get(), 11, 3.2F, 0F));
         // Cloud Forest emergent giants: dark mahogany, tall enough to rise out of the mist
@@ -682,15 +686,15 @@ final class NTConfiguredTrees {
 
     /** A dark oak 10 to 13 blocks tall (vanilla's is 6 to 9). */
     private static TreeConfiguration tallDarkOak() {
-        return darkOak(10, 3, 2);
+        return darkOak(7, 4, 4);   // 7 to 15 blocks: the old height (10 to 15) is now the top of the range, and some are shorter
     }
 
-    /** An elder dark oak, 15 to 20 blocks tall, that stands over the rest of the wood. */
+    /** An elder dark oak, 12 to 20 blocks tall, that stands over the rest of the wood. */
     private static TreeConfiguration elderDarkOak() {
-        return darkOak(15, 3, 2);
+        return darkOak(12, 4, 4);   // 12 to 20
     }
 
-    /** Dark oaks with the odd vine hanging from the canopy (no podzol round the roots since update 154). */
+    /** Dark oaks with the odd vine and cobweb hanging from the canopy (no podzol round the roots since update 154). */
     private static TreeConfiguration darkOak(int base, int randA, int randB) {
         return new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.DARK_OAK_LOG),
@@ -699,7 +703,9 @@ final class NTConfiguredTrees {
                 new DarkOakFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
                 new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()))
                 .ignoreVines()
-                .decorators(List.of(new net.minecraft.world.level.levelgen.feature.treedecorators.LeaveVineDecorator(0.04F)))
+                .decorators(List.of(new net.minecraft.world.level.levelgen.feature.treedecorators.LeaveVineDecorator(0.04F),
+                        // spiders' webs hang only from the canopy: under a leaf with two free blocks below it, never loose in the air or over water
+                        new AttachedToLeavesDecorator(0.015F, 1, 0, BlockStateProvider.simple(Blocks.COBWEB), 2, List.of(Direction.DOWN))))
                 .build();
     }
 }

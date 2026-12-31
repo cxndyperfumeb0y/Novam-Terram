@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "novamterram:placement_filter",
-      "group": "landmarks"
+      "group": "landforms"
     },
     {
       "type": "novamterram:placement_filter",

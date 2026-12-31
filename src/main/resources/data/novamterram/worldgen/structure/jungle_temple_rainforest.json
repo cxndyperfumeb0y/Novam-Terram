@@ -21,5 +21,6 @@
       }
     ]
   },
-  "spawn_overrides": {}
+  "spawn_overrides": {},
+  "max_slope": 6
 }

@@ -67,6 +67,8 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_CLOUD_FOREST = toggle("biomes.enable_cloud_forest", "Should the Cloud Forest (the mist-wreathed, moss-hung highland of the wet volcanic islands) generate?", true);
 
+    public static final ModConfigSpec.BooleanValue ENABLE_WHITESAND_SHORE = toggle("biomes.enable_whitesand_shore", "Should the White Sand Shore (the white beach and shallows ringing the wet volcanic islands) generate? Off, the ring is Caldera Grotto instead.", true);
+
     public static final ModConfigSpec.BooleanValue ENABLE_HEATH = toggle("biomes.enable_heath", "Should the Highland Heath generate?", true);
 
 
@@ -100,10 +102,10 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_MYRTLE_FIELDS = toggle("biomes.enable_myrtle_fields", "Should the flowering Myrtle Fields generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_MUSHROOM_OVERHAUL = toggle("biomes.enable_mushroom_overhaul", "Should mushroom islands be a little larger and more common, with the mod's own mushrooms, plants and dappled mooshrooms?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_MUSHROOM_OVERHAUL = toggle("biomes.enable_mushroom_overhaul", "Should mushroom islands be a little larger and more common, with the mod's own mushrooms, plants and mooshrooms?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_FUNGAL_REACH = toggle("biomes.enable_fungal_reach", "Should the Fungal Reach, the glowing mushroom cave under the mushroom islands, generate?", true);
 
-    public static final ModConfigSpec.BooleanValue ENABLE_CAVE_BIOMES = toggle("biomes.enable_cave_biomes", "Should the ten new cave biomes (Crystal Hollows, Ember Caverns, Dustvault, Ossuary, Flooded Grotto, Glacial Cavern, Slate Galleries, Rootmire, Honeycomb Hollow and Salt Cavern) generate underground?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_CAVE_BIOMES = toggle("biomes.enable_cave_biomes", "Should the nine new cave biomes (Crystal Hollows, Ember Caverns, Dustvault, Ossuary, Flooded Grotto, Glacial Cavern, Slate Galleries, Rootmire and Salt Cavern) generate underground?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_AMBER_SANDS = toggle("biomes.enable_amber_sands", "Should the rare, crystalline Amber Sands generate?", true);
 
@@ -118,6 +120,8 @@ public class Config {
 
     public static final ModConfigSpec.BooleanValue ENABLE_VANILLA_BIOME_ADDITIONS = toggle("vanilla_biomes.enable_vanilla_additions",
             "Master switch for everything Novam Terram adds to vanilla biomes. Off leaves every vanilla biome as vanilla made it.", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_OCEAN_CLIMATES = toggle("vanilla_biomes.enable_ocean_climates",
+            "Should oceans match the land beside them: lukewarm ocean beside temperate land, warm ocean beside warm and hot land, cold ocean beside cold land?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_VANILLA_FOREST = toggle("vanilla_biomes.enable_vanilla_forest",
             "Should we add our trees, plants and details to Forest and Flower Forest?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_VANILLA_BIRCH_FOREST = toggle("vanilla_biomes.enable_vanilla_birch_forest",
@@ -234,13 +238,10 @@ public class Config {
             "Should our flowers, shrubs, ferns, berries and ground cover generate?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_LANDFORMS = toggle("features.enable_landforms",
-            "Should our other rock features generate: boulders, dens, bones, petrified cacti and the like? (Landmarks have their own switch.)", true);
+            "Should our other rock features generate: boulders, dens, bones, petrified cacti, natural arches, spires, hoodoos, buttes and the like?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_WATER_FEATURES = toggle("features.enable_water_features",
             "Should our ponds, tarns, springs, sinkholes, oases and streams generate?", true);
-
-    public static final ModConfigSpec.BooleanValue ENABLE_LANDMARKS = toggle("landmarks.enable_landmarks",
-            "Should our landmarks generate: natural arches, spires, hoodoos, buttes, tors, columns, standing stones, balanced rocks, rock fins, craters, clefts, playas, cairns and giant bones?", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_GOURD_GOLEMS = toggle("features.enable_gourd_golems",
             "Do carved white pumpkins, striped squashes and their jack-o'-lanterns bring snow golems to life?", true);
@@ -278,7 +279,6 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_DOLPHIN_BEHAVIOURS = toggle("mob_improvements.enable_dolphin_behaviours", "Should dolphins form pods that leap together, rescue drowning swimmers, hunt wild fish and sometimes bring gifts?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_RIVER_DOLPHIN = toggle("new_mobs.enable_river_dolphin", "Should the rare pink river dolphin spawn naturally?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_NEW_FISH = toggle("new_mobs.enable_new_fish", "Should the mod's regional freshwater and sea fish (trout, bass, catfish, koi, piranha, tuna, blue tang and the rest) spawn naturally?", true);
-    public static final ModConfigSpec.BooleanValue ENABLE_DAPPLED_MOOSHROOM = toggle("new_mobs.enable_dappled_mooshroom", "Should the dappled mooshrooms (amber, violet, pearl and wisp) spawn on the mushroom islands?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_SEAL = toggle("new_mobs.enable_seal", "Should seals spawn naturally?", true);
 
     // =====================================================================================
@@ -301,6 +301,7 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_PANDA_BEHAVIOURS = toggle("mob_improvements.enable_panda_behaviours", "Should pandas have the extra behaviour?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_POLAR_BEAR_BEHAVIOURS = toggle("mob_improvements.enable_polar_bear_behaviours", "Should polar bears have the extra behaviour (cubs, feeding, fishing)?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_HORSE_TRAMPLING = toggle("mob_improvements.enable_horse_trampling", "Should horses trample the things in front of them?", true);
+    public static final ModConfigSpec.BooleanValue ENABLE_MOOSHROOM_KINDS = toggle("mob_improvements.enable_mooshroom_kinds", "Should the mooshrooms of the mushroom islands come in the mod's own kinds (amber, violet, pearl and wisp), each with its own mushrooms?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_MOB_COATS = toggle("mob_improvements.enable_mob_coats", "Should turtles, wolves and wild sheep get biome coats?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_FOX_BEHAVIOURS = toggle("mob_improvements.enable_fox_behaviours", "Should foxes (vanilla and ours) have the sit, follow and trust behaviour?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_SONGBIRD_PREDATION = toggle("mob_improvements.enable_songbird_predation", "Should wild foxes and ocelots hunt songbirds?", true);
@@ -328,7 +329,7 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_STRUCTURES = toggle("structures.enable_structures",
             "Master switch for the vanilla structures re-skinned in our biomes (woodland mansions, desert temples, jungle temples and witch huts). Off means none of them generate, whatever their own switches say.", true);
     public static final ModConfigSpec.BooleanValue ENABLE_MANSIONS = toggle("structures.enable_mansions",
-            "Should woodland mansions of the local wood and stone generate in our biomes (Blue Grove, Blackwood Forest, Autumnal Taiga, Ozark Forest)? Vanilla's own mansion in the Dark Forest is not affected.", true);
+            "Should woodland mansions of the local wood and stone generate in our biomes (Blue Grove, Blackwood Forest, Autumnal Taiga, Piedmont)? Vanilla's own mansion in the Dark Forest is not affected.", true);
     public static final ModConfigSpec.BooleanValue ENABLE_DESERT_TEMPLES = toggle("structures.enable_desert_temples",
             "Should desert temples of the local sandstone generate in Amber Sands, the Sahel and the Joshua Tree Mesa?", true);
     public static final ModConfigSpec.BooleanValue ENABLE_JUNGLE_TEMPLES = toggle("structures.enable_jungle_temples",
@@ -406,7 +407,6 @@ public class Config {
             case "plants" -> ENABLE_CUSTOM_PLANTS.get();
             case "landforms" -> ENABLE_LANDFORMS.get();
             case "water" -> ENABLE_WATER_FEATURES.get();
-            case "landmarks" -> ENABLE_LANDMARKS.get();
             case "mushroom" -> ENABLE_MUSHROOM_OVERHAUL.get();
             default -> true;
         };

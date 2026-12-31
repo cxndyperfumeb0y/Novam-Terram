@@ -18,6 +18,8 @@
     "novamterram:alder_log",
     "novamterram:rosewood_log",
     "novamterram:poplar_log",
-    "novamterram:cypress_log"
+    "novamterram:cypress_log",
+    "novamterram:palm_log",
+    "novamterram:sporewood_log"
   ]
 }

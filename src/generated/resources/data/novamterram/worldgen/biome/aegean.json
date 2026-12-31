@@ -9,8 +9,8 @@
   "downfall": 0.4,
   "effects": {
     "fog_color": 12638463,
-    "foliage_color": 5606480,
-    "grass_color": 6992476,
+    "foliage_color": 8297579,
+    "grass_color": 10071132,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -34,7 +34,10 @@
       "minecraft:lake_lava_surface"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "novamterram:calcite_boulder_aegean",
+      "novamterram:aegean_ruins",
+      "novamterram:aegean_sunken_ruins"
     ],
     [
       "minecraft:monster_room",
@@ -80,14 +83,15 @@
     ],
     [
       "minecraft:glow_lichen",
-      "novamterram:aegean_sunflower",
-      "novamterram:aegean_sugar_cane",
-      "novamterram:lavender_placed",
-      "novamterram:lavender_petals_placed",
-      "novamterram:calcite_boulder_placed",
-      "novamterram:mediterranean_grass_placed",
-      "minecraft:flower_meadow",
-      "novamterram:olive_tree_placed"
+      "minecraft:seagrass_warm",
+      "minecraft:sea_pickle",
+      "novamterram:aegean_olive_groves",
+      "novamterram:aegean_cypresses",
+      "novamterram:aegean_olive_scrub",
+      "novamterram:aegean_lavender",
+      "novamterram:aegean_lavender_petals",
+      "novamterram:aegean_wildflowers",
+      "novamterram:aegean_dry_grass"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -135,6 +139,12 @@
         "maxCount": 4,
         "minCount": 2,
         "weight": 18
+      },
+      {
+        "type": "minecraft:goat",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 8
       }
     ],
     "misc": [],

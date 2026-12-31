@@ -17,6 +17,8 @@ public final class NTTreeGrowers {
 
     // ---- Single trees (one sapling grows one shape) ----
     public static final TreeGrower TEAK = single("teak", NTConfiguredFeatures.TEAK_TREE_KEY);
+    public static final TreeGrower PALM = single("palm", NTConfiguredFeatures.PALM_TREE_KEY);
+    public static final TreeGrower SPOREWOOD = single("sporewood", NTConfiguredFeatures.SPOREWOOD_TREE_KEY);
     public static final TreeGrower BALSA = single("balsa", NTConfiguredFeatures.BALSA_TREE_KEY);
     public static final TreeGrower MAHOGANY = single("mahogany", NTConfiguredFeatures.MAHOGANY_SHRUB_KEY);
     public static final TreeGrower ASPEN = single("aspen", NTConfiguredFeatures.SILVER_ASPEN_KEY);

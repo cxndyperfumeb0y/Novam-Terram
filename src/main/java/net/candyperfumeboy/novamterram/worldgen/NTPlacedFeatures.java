@@ -201,12 +201,8 @@ public class NTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> CALCITE_BOULDER_PLACED     = registerKey("calcite_boulder_placed");
     public static final ResourceKey<PlacedFeature> MEDITERRANEAN_GRASS_PLACED = registerKey("mediterranean_grass_placed");
     public static final ResourceKey<PlacedFeature> AEGEAN_SUNFLOWER           = registerKey("aegean_sunflower");
-    public static final ResourceKey<PlacedFeature> AEGEAN_SUGAR_CANE          = registerKey("aegean_sugar_cane");
 
     // --- MAQUIS ---
-    public static final ResourceKey<PlacedFeature> MAQUIS_SHRUB_PLACED_KEY = registerKey("maquis_shrub_placed");
-    public static final ResourceKey<PlacedFeature> MAQUIS_SUNFLOWER        = registerKey("maquis_sunflower");
-    public static final ResourceKey<PlacedFeature> MAQUIS_SUGAR_CANE       = registerKey("maquis_sugar_cane");
     public static final ResourceKey<PlacedFeature> RIVERINE_SHRUB_PLACED = registerKey("riverine_shrub_placed");
     // --- ANDEAN HILLS ---
     // Note: ANDEAN_VEGETATION height clamp (Y 80-180) is intentional — andesite surface rules
@@ -217,7 +213,7 @@ public class NTPlacedFeatures {
 
     private static java.util.Map<String, ResourceKey<PlacedFeature>> villageTrees() {
         java.util.Map<String, ResourceKey<PlacedFeature>> map = new java.util.LinkedHashMap<>();
-        for (String name : new String[]{"teak", "balsa", "mahogany", "miombo", "willow", "rosewood", "poplar", "hickory", "red_spruce", "maple", "cypress", "alder"}) {
+        for (String name : new String[]{"teak", "palm", "sporewood", "balsa", "mahogany", "miombo", "willow", "rosewood", "poplar", "hickory", "red_spruce", "maple", "cypress", "alder"}) {
             map.put(name, registerKey("village_tree_" + name));
         }
         return java.util.Collections.unmodifiableMap(map);
@@ -532,8 +528,7 @@ public class NTPlacedFeatures {
         AlderCarrFeatures.placed(context);
         SilverbirchTaigaFeatures.placed(context);
         LarchMuskegFeatures.placed(context);
-        gateSource = "landmarks";
-        net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Landmarks.placed(context);
+        gateSource = "terrain";
         net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveEntrance.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.shore.ShoreGrowth.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.meadow.MeadowFeatures.placed(context);
@@ -554,6 +549,10 @@ public class NTPlacedFeatures {
         net.candyperfumeboy.novamterram.worldgen.biome.features.mire.MirrorMireFeatures.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.cypressfen.CypressFenFeatures.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.stonyshore.StonyShoreFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.aegean.AegeanFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.maquis.MaquisFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.volcanic.VolcanicIslandFeatures.placed(context);
+        net.candyperfumeboy.novamterram.worldgen.biome.features.whitesand.WhiteSandShoreFeatures.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.icespikes.IceSpikesFeatures.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.mushroomfields.MushroomFieldsFeatures.placed(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveBiomes.placed(context);
@@ -599,15 +598,15 @@ public class NTPlacedFeatures {
         return group.toString();
     }
 
+    /** Names of the big surface formations that each biome adds itself. */
+    private static final String FORMATION =
+            ".*(_arch|_hoodoo|_spire|_butte|_tor|_cairn|_column|_dome|_umbrella|_pinnacle|_stack|_needle|_stub|_twin|giant_bones|cliff_spike)(_[a-z0-9]+)*_placed";
+
     private static String baseGroup(ResourceKey<PlacedFeature> key) {
         if ("trees".equals(gateSource) || "plants".equals(gateSource) || "mushroom".equals(gateSource)) {
             return gateSource;
         }
         String name = key.location().getPath();
-        if ("landmarks".equals(gateSource)
-                || name.matches(".*(_arch|_hoodoo|_spire|_butte|_tor|_cairn|_column|_dome|_umbrella|_pinnacle|_stack|_needle|_stub|_twin|giant_bones|cliff_spike)(_[a-z0-9]+)*_placed")) {
-            return "landmarks";
-        }
         if (name.matches(".*(pool|pond|tarn|spring|sinkhole|oasis|stream|lake|bog|waterfall).*")) {
             return "water";
         }
@@ -644,11 +643,12 @@ public class NTPlacedFeatures {
             gated.add(NTPlacementFilter.config(groupFor(key)));   // a plain config read: first, so a switched-off group costs nothing
             gated.addAll(modifiers);
             cheapestFirst(gated);
-            // Update 152: every surface landmark (buttes, spires, arches, hoodoos...) not already on the landmark grid is five times rarer
-            // and only stands on dry, open, level ground: never in the sea, in a tree or beside another feature's trunk
+            // Update 152: every big surface formation (buttes, spires, arches, hoodoos...) is five times rarer and only stands on dry,
+            // open, level ground: never in the sea, in a tree or beside another feature's trunk (update 161: the world-wide landmark
+            // system is gone; this stays for the formations each biome adds itself)
             boolean surface = modifiers.stream().anyMatch(m -> m instanceof net.minecraft.world.level.levelgen.placement.HeightmapPlacement);
-            boolean placedBySite = modifiers.stream().anyMatch(m -> m instanceof NTPlacementFilter f && f.isSiteOrGrid());
-            if (surface && !placedBySite && "landmarks".equals(baseGroup(key))) {
+            boolean placedBySite = modifiers.stream().anyMatch(m -> m instanceof NTPlacementFilter f && f.isSite());
+            if (surface && !placedBySite && key.location().getPath().matches(FORMATION)) {
                 gated.add(1, net.minecraft.world.level.levelgen.placement.RarityFilter.onAverageOnceEvery(5));
                 gated.add(NTPlacementFilter.site());
             }
@@ -695,9 +695,9 @@ public class NTPlacedFeatures {
     }
 
     /** On the top solid block. */
-    /** A landmark: at most one per cell of the world (see NTPlacementFilter.landmark), only on dry, level ground inside one biome. */
-    public static List<PlacementModifier> landmarkSpot(int index, int count) {
-        return List.of(NTPlacementFilter.landmark(index, count), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID,
+    /** A big formation: on dry, level ground inside one biome (not by the sea, a river or another biome's edge). */
+    public static List<PlacementModifier> formationSpot(PlacementModifier howOften) {
+        return List.of(howOften, InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID,
                 BiomeFilter.biome(), NTPlacementFilter.site());
     }
 

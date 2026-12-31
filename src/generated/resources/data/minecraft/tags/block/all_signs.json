@@ -37,6 +37,10 @@
     "novamterram:poplar_sign",
     "novamterram:poplar_wall_sign",
     "novamterram:cypress_sign",
-    "novamterram:cypress_wall_sign"
+    "novamterram:cypress_wall_sign",
+    "novamterram:palm_sign",
+    "novamterram:palm_wall_sign",
+    "novamterram:sporewood_sign",
+    "novamterram:sporewood_wall_sign"
   ]
 }

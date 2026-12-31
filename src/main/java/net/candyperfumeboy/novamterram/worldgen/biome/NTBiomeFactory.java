@@ -2,6 +2,8 @@ package net.candyperfumeboy.novamterram.worldgen.biome;
 
 import net.candyperfumeboy.novamterram.entities.NTEntities;
 import net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.aegean.AegeanFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.bayou.CypressBayouFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.bottomland.WillowBottomlandFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.carr.AlderCarrFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.cranberrybog.CranberryBogFeatures;
@@ -9,6 +11,7 @@ import net.candyperfumeboy.novamterram.worldgen.biome.features.fjord.FjordCoastF
 import net.candyperfumeboy.novamterram.worldgen.biome.features.joshua.JoshuaTreeMesaFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.karst.KarstJungleFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.larchmuskeg.LarchMuskegFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.maquis.MaquisFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.miombo.MiomboFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.monsoon.MonsoonForestFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.moraine.MoraineHillsFeatures;
@@ -16,13 +19,15 @@ import net.candyperfumeboy.novamterram.worldgen.biome.features.piedmont.Piedmont
 import net.candyperfumeboy.novamterram.worldgen.biome.features.prairie.PrairieScrubFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.sahel.SahelFeatures;
 import net.candyperfumeboy.novamterram.worldgen.biome.features.silverbirch.SilverbirchTaigaFeatures;
-import net.candyperfumeboy.novamterram.worldgen.biome.features.bayou.CypressBayouFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.volcanic.VolcanicIslandFeatures;
+import net.candyperfumeboy.novamterram.worldgen.biome.features.whitesand.WhiteSandShoreFeatures;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.worldgen.placement.AquaticPlacements;
 import net.minecraft.data.worldgen.placement.MiscOverworldPlacements;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
@@ -75,6 +80,7 @@ public class NTBiomeFactory {
         context.register(NTBiomes.APPALACHIAN_HIGHLANDS, createAppalachianHighlands(features, carvers));
         context.register(NTBiomes.ADIRONDACK_HIGHLANDS,  createAdirondackHighlands(features, carvers));
         context.register(NTBiomes.CLOUD_FOREST,          createCloudForest(features, carvers));
+        context.register(NTBiomes.WHITESAND_SHORE,       createWhitesandShore(features, carvers));
 
         context.register(NTBiomes.RIVERINE_OASIS,        createRiverineOasis(features, carvers));
         context.register(NTBiomes.THAW_MEADOWS,          createThawMeadows(features, carvers));
@@ -296,8 +302,6 @@ public class NTBiomeFactory {
             gen.addFeature(Decoration.VEGETAL_DECORATION, key);
         }
 
-        spawn(spawns, MobCategory.CREATURE, NTEntities.DAPPLED_MOOSHROOM.get(), 8, 2, 3);
-
         return biome(climate(false, 0.9f, 1.0f),
                 colors(0x5B4BA8, 0x1B1236, 0x2A1E4A, 0x7D6FB8, 0x6E5BA0, 0x5B7F5B)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_LUSH_CAVES)),
@@ -325,7 +329,7 @@ public class NTBiomeFactory {
         spawn(spawns, MobCategory.CREATURE, EntityType.BEE, 5, 1, 2);
 
         return biome(climate(true, 0.6f, 0.85f),
-                colors(0x4A90C8, 0x123B5A, 0xDCE4EE, 0x86B3F0, 0x6BC26F, 0x5EB86A)
+                colors(0x4A90C8, 0x123B5A, 0xDCE4EE, 0x86B3F0, 0x7CC464, 0x6CB85A)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_MEADOW)),
                 spawns, gen);
     }
@@ -363,7 +367,12 @@ public class NTBiomeFactory {
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("rhyolite"));
 
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.PERIDOT_SPRING_PLACED);
+        // Update 159: this biome is only the crater floor now: lakes in the basalt, young scoria cones, lava rock
+        add(gen, Decoration.LAKES, VolcanicIslandFeatures.CRATER_LAKES);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, VolcanicIslandFeatures.CRATER_CONES,
+                VolcanicIslandFeatures.CRATER_LAVA_POOLS, VolcanicIslandFeatures.CRATER_COLUMNS);
         add(gen, Decoration.VEGETAL_DECORATION,
+                VolcanicIslandFeatures.CRATER_LAVA_ROCK,
                 NTPlacedFeatures.CALDERA_SPIKE_PLACED,
                 NTPlacedFeatures.OBSIDIAN_COLUMN_PLACED,
                 NTPlacedFeatures.GEOTHERMAL_VENT_PLACED,
@@ -470,23 +479,29 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
+        // Update 159: groves, cypresses, olive scrub, lavender and wildflowers, white outcrops and marble ruins (AegeanFeatures)
+        add(gen, Decoration.LOCAL_MODIFICATIONS, AegeanFeatures.OUTCROPS, AegeanFeatures.RUINS);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, AegeanFeatures.SUNKEN_RUINS);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTPlacedFeatures.AEGEAN_SUNFLOWER,
-                NTPlacedFeatures.AEGEAN_SUGAR_CANE,
-                NTPlacedFeatures.LAVENDER_PATCH_PLACED,
-                NTPlacedFeatures.LAVENDER_PETALS_PLACED,
-                NTPlacedFeatures.CALCITE_BOULDER_PLACED,
-                NTPlacedFeatures.MEDITERRANEAN_GRASS_PLACED,
-                VegetationPlacements.FLOWER_MEADOW,
-                NTPlacedFeatures.OLIVE_TREE_PLACED_KEY);
+                AquaticPlacements.SEAGRASS_WARM,
+                AquaticPlacements.SEA_PICKLE,
+                AegeanFeatures.OLIVE_GROVES,
+                AegeanFeatures.CYPRESSES,
+                AegeanFeatures.SCRUB,
+                AegeanFeatures.LAVENDER,
+                AegeanFeatures.LAVENDER_PETALS,
+                AegeanFeatures.WILDFLOWERS,
+                AegeanFeatures.GRASS);
 
         spawn(spawns, MobCategory.WATER_CREATURE, EntityType.DOLPHIN, 12, 1, 3);
         spawn(spawns, MobCategory.CREATURE, EntityType.TURTLE, 18, 2, 4);
         spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.TROPICAL_FISH, 25, 4, 8);
         spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.PUFFERFISH, 10, 1, 3);
+        spawn(spawns, MobCategory.CREATURE, EntityType.GOAT, 8, 1, 3);
 
+        // the foliage is the grey-green of the olive leaves, so oak-leaved holm oaks and the olive trees read as one landscape
         return biome(climate(true, 0.8f, 0.4f),
-                colors(0x3196C9, 0x052D3D, 0xC0D8FF, 0x88BBFF, 0x6AB25C, 0x558C50)
+                colors(0x3196C9, 0x052D3D, 0xC0D8FF, 0x88BBFF, 0x99AC5C, 0x7E9C6B)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_FLOWER_FOREST)),
                 spawns, gen);
     }
@@ -495,20 +510,23 @@ public class NTBiomeFactory {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
+        // Update 159: dense olive-leaf thickets, holm oaks, cypresses, lavender and wildflowers (MaquisFeatures)
+        add(gen, Decoration.LOCAL_MODIFICATIONS, MaquisFeatures.OUTCROPS);
         add(gen, Decoration.VEGETAL_DECORATION,
-                NTPlacedFeatures.MAQUIS_SUNFLOWER,
-                NTPlacedFeatures.MAQUIS_SUGAR_CANE,
-                NTPlacedFeatures.LAVENDER_PATCH_PLACED,
-                NTPlacedFeatures.LAVENDER_PETALS_PLACED,
-                NTPlacedFeatures.CALCITE_BOULDER_PLACED,
-                NTPlacedFeatures.MEDITERRANEAN_GRASS_PLACED,
-                NTPlacedFeatures.OLIVE_TREE_PLACED_KEY,
-                NTPlacedFeatures.MAQUIS_SHRUB_PLACED_KEY);
+                MaquisFeatures.THICKETS,
+                MaquisFeatures.HOLM_OAKS,
+                MaquisFeatures.CYPRESSES,
+                MaquisFeatures.WILD_OLIVES,
+                MaquisFeatures.LAVENDER,
+                MaquisFeatures.LAVENDER_PETALS,
+                MaquisFeatures.WILDFLOWERS,
+                MaquisFeatures.GRASS);
 
         spawn(spawns, MobCategory.CREATURE, EntityType.OCELOT, 15, 2, 4);
+        spawn(spawns, MobCategory.CREATURE, EntityType.GOAT, 10, 1, 3);
 
         return biome(climate(true, 0.9f, 0.3f),
-                colors(0x3196C9, 0x050533, 0xE7D9B1, 0x78A7FF, 0x91BD59, 0x77AB2F)
+                colors(0x3196C9, 0x050533, 0xE7D9B1, 0x78A7FF, 0x98A857, 0x7E9C6B)
                         .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_GROVE)),
                 spawns, gen);
     }
@@ -1044,9 +1062,45 @@ public class NTBiomeFactory {
                 spawns, gen);
     }
 
+    /** The white-sand beach and shallows round the wet volcanic island (update 159). */
+    private static Biome createWhitesandShore(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
+        add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("rhyolite"));
+        // update 161: a vibrant shore: palms, flowers and beach grass above the tide line, and a coral reef with seagrass and
+        // sea pickles under the water (vanilla's warm-ocean vegetation, plus a second, denser pass of coral of our own)
+        add(gen, Decoration.VEGETAL_DECORATION,
+                WhiteSandShoreFeatures.PALMS,
+                WhiteSandShoreFeatures.PALM_GROVES,
+                WhiteSandShoreFeatures.SHORE_FLORA,
+                WhiteSandShoreFeatures.BEACH_GRASS,
+                AquaticPlacements.WARM_OCEAN_VEGETATION,
+                WhiteSandShoreFeatures.REEF,
+                AquaticPlacements.SEAGRASS_WARM,
+                AquaticPlacements.SEA_PICKLE,
+                VolcanicIslandFeatures.SHORE_SHINGLE);
+        MobSpawnSettings.Builder spawns = baseSpawns();
+
+        spawn(spawns, MobCategory.CREATURE, EntityType.TURTLE, 25, 2, 5);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.TROPICAL_FISH, 60, 4, 8);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.PUFFERFISH, 14, 1, 3);
+        spawn(spawns, MobCategory.WATER_AMBIENT, EntityType.COD, 6, 3, 6);
+        spawn(spawns, MobCategory.WATER_CREATURE, EntityType.SQUID, 8, 1, 2);
+        spawn(spawns, MobCategory.WATER_CREATURE, EntityType.DOLPHIN, 8, 1, 2);
+        spawn(spawns, MobCategory.CREATURE, NTEntities.SONGBIRD.get(), 6, 2, 4);
+
+        // warm, clear, turquoise water over white sand
+        return biome(climate(false, 0.95f, 0.8f),
+                colors(0x1FD6E0, 0x0A4D55, 0xD6EDF0, 0x78C2FF, 0x6FBF4D, 0x4DAA45)
+                        .backgroundMusic(calmMusic(SoundEvents.MUSIC_BIOME_JUNGLE)),
+                spawns, gen);
+    }
+
     private static Biome createCloudForest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder gen = baseGen(features, carvers);
         add(gen, Decoration.LOCAL_MODIFICATIONS, NTPlacedFeatures.ROCK_BOULDERS.get("serpentinite"));
+        // Update 159: the island is a volcano, so there are scoria cones on the flanks, lava rock in the moss and steaming vents
+        add(gen, Decoration.LOCAL_MODIFICATIONS, VolcanicIslandFeatures.CLOUD_CONES,
+                VolcanicIslandFeatures.CLOUD_LAVA_POOLS, VolcanicIslandFeatures.CLOUD_COLUMNS);
         MobSpawnSettings.Builder spawns = baseSpawns();
 
         // Mossy boulders and little mossy pools, then the giants, the gnarled elfin trees and tree ferns under them,
@@ -1059,6 +1113,8 @@ public class NTBiomeFactory {
                 NTPlacedFeatures.CLOUD_ELFIN_PLACED,
                 NTPlacedFeatures.CLOUD_TREE_FERN_PLACED,
                 NTPlacedFeatures.CLOUD_UNDERGROWTH_PLACED,
+                VolcanicIslandFeatures.CLOUD_LAVA_ROCK,
+                VolcanicIslandFeatures.CLOUD_FUMAROLES,
                 VegetationPlacements.VINES);
 
         spawn(spawns, MobCategory.CREATURE, EntityType.PARROT, 20, 1, 2);
@@ -1068,7 +1124,7 @@ public class NTBiomeFactory {
 
         // The pale grey-green fog is what makes it feel like standing in cloud
         return biome(climate(true, 0.8f, 1.0f),
-                colors(0x2f5a5a, 0x0c1a1a, 0x7ea3a3, 0x94b8b8, 0x4d8a5a, 0x3b7546)
+                colors(0x2FA8B5, 0x0C3A3F, 0xB8E6EC, 0x58B8F2, 0x4FA05A, 0x3E8A4A)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_JUNGLE)),
                 spawns, gen);
     }

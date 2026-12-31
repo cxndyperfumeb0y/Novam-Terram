@@ -38,6 +38,8 @@
     "novamterram:alder_button",
     "novamterram:rosewood_button",
     "novamterram:poplar_button",
-    "novamterram:cypress_button"
+    "novamterram:cypress_button",
+    "novamterram:palm_button",
+    "novamterram:sporewood_button"
   ]
 }

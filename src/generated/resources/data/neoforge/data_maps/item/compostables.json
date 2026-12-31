@@ -153,6 +153,9 @@
     "novamterram:frosted_spruce_leaves": {
       "chance": 0.3
     },
+    "novamterram:ghost_fern": {
+      "chance": 0.5
+    },
     "novamterram:glacier_lily": {
       "chance": 0.65
     },
@@ -273,6 +276,12 @@
     "novamterram:pale_stalks": {
       "chance": 0.5
     },
+    "novamterram:palm_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:palm_sapling": {
+      "chance": 0.3
+    },
     "novamterram:pampas_grass": {
       "chance": 0.5
     },
@@ -302,6 +311,9 @@
     },
     "novamterram:pearl_cap_block": {
       "chance": 0.85
+    },
+    "novamterram:pearl_clover": {
+      "chance": 0.5
     },
     "novamterram:pineapple": {
       "chance": 0.5
@@ -413,6 +425,15 @@
     },
     "novamterram:spore_sprout": {
       "chance": 0.5
+    },
+    "novamterram:sporebell": {
+      "chance": 0.65
+    },
+    "novamterram:sporewood_leaves": {
+      "chance": 0.3
+    },
+    "novamterram:sporewood_sapling": {
+      "chance": 0.3
     },
     "novamterram:striped_squash": {
       "chance": 0.65

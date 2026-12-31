@@ -38,6 +38,8 @@
     "novamterram:alder_pressure_plate",
     "novamterram:rosewood_pressure_plate",
     "novamterram:poplar_pressure_plate",
-    "novamterram:cypress_pressure_plate"
+    "novamterram:cypress_pressure_plate",
+    "novamterram:palm_pressure_plate",
+    "novamterram:sporewood_pressure_plate"
   ]
 }

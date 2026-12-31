@@ -48,7 +48,7 @@ import java.util.List;
  * as they are; this layer puts on top of them: a few ancient emergent trees (kapoks) and tall emergent trees that rise
  * above the canopy (the same hand-built trees the Sparse Jungle uses), a richer floor (large ferns, bushes, tropical
  * blooms, podzol and moss patches), ponds, streams, mossy boulders and fallen logs, and mossy standing stones and
- * clefts from {@link Landmarks}. The Bamboo Jungle gets the floor features only. Colours: only the water changes
+ * clefts. The Bamboo Jungle gets the floor features only. Colours: only the water changes
  * (data/minecraft/worldgen/biome/jungle.json), grass and foliage keep vanilla's.
  */
 public final class JungleFeatures {

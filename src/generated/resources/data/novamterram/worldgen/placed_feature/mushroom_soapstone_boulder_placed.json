@@ -1,0 +1,27 @@
+{
+  "feature": "novamterram:mushroom_soapstone_boulder",
+  "placement": [
+    {
+      "type": "novamterram:placement_filter",
+      "group": "mushroom"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 14
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "vanilla"
+    }
+  ]
+}

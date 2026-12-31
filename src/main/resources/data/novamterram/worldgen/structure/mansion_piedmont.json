@@ -1,0 +1,22 @@
+{
+  "type": "novamterram:reskin",
+  "biomes": "#novamterram:has_structure/mansion_piedmont",
+  "step": "surface_structures",
+  "base": "woodland_mansion",
+  "palette": {
+    "from": [
+      "dark_oak"
+    ],
+    "to": "poplar",
+    "frame": "hickory",
+    "trim": "hickory",
+    "rock": "gneiss",
+    "other_from": [
+      "birch",
+      "oak"
+    ],
+    "other_to": "spruce"
+  },
+  "spawn_overrides": {},
+  "max_slope": 12
+}

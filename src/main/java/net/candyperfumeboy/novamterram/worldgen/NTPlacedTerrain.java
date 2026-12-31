@@ -220,6 +220,8 @@ final class NTPlacedTerrain {
 
         // The trees of the villages (see VillageWoodProcessor and the village template pools)
         villageTree(context, configured, "teak", NTConfiguredFeatures.TEAK_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.TEAK);
+        villageTree(context, configured, "palm", NTConfiguredFeatures.PALM_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.PALM);
+        villageTree(context, configured, "sporewood", NTConfiguredFeatures.SPOREWOOD_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.SPOREWOOD);
         villageTree(context, configured, "balsa", NTConfiguredFeatures.BALSA_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.BALSA);
         villageTree(context, configured, "mahogany", NTConfiguredFeatures.MAHOGANY_SHRUB_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.MAHOGANY);
         villageTree(context, configured, "miombo", NTConfiguredFeatures.MIOMBO_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.MIOMBO);
@@ -275,7 +277,7 @@ final class NTPlacedTerrain {
                 onSurface(CountPlacement.of(4)));
 
         register(context, CLOUD_UNDERGROWTH_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_UNDERGROWTH_KEY),
-                onSurface(CountPlacement.of(8)));
+                onSurface(CountPlacement.of(6)));
 
         register(context, RIVERINE_UNDERGROWTH_PLACED, configured.getOrThrow(NTConfiguredFeatures.RIVERINE_UNDERGROWTH_KEY),
                 onSurface(CountPlacement.of(10)));

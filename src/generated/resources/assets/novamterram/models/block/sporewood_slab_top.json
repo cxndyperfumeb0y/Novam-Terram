@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "novamterram:block/sporewood_planks",
+    "side": "novamterram:block/sporewood_planks",
+    "top": "novamterram:block/sporewood_planks"
+  }
+}

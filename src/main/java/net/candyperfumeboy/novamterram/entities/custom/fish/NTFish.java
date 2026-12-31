@@ -113,7 +113,7 @@ public final class NTFish {
         add("grouper", false, 0.37F, 0.26F, 1.5F, 12, 1, 0x7A5B3A, 0xC9B48A, 5, 1, 1,
                 keys(Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN));
         add("blue_tang", false, 0.2F, 0.15F, 0.75F, 3, 5, 0x1F57C9, 0xF2D13A, 10, 3, 6,
-                keys(Biomes.WARM_OCEAN));
+                keys(Biomes.WARM_OCEAN, NTBiomes.WHITESAND_SHORE));
     }
 
     private static boolean entitiesDone, itemsDone;

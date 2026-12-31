@@ -271,6 +271,10 @@ public class NTBlocks {
             () -> new net.minecraft.world.level.block.HugeMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM_BLOCK).mapColor(MapColor.WARPED_NYLIUM).lightLevel(state -> 11)));
     /** Ground plants of the mushroom fields: a short tuft of sprouts, and a tall stand of pale stalks. */
     public static final DeferredBlock<Block> SPORE_SPROUT = NTFlora.cross("spore_sprout", MobEffects.SATURATION, Blocks.FERN, 0.5F);
+    // update 161: plants of the mushroom islands that root in mycelium
+    public static final DeferredBlock<Block> SPOREBELL = NTFlora.cross("sporebell", MobEffects.NIGHT_VISION, Blocks.DANDELION, 0.65F);
+    public static final DeferredBlock<Block> PEARL_CLOVER = NTFlora.cross("pearl_clover", MobEffects.SATURATION, Blocks.FERN, 0.5F);
+    public static final DeferredBlock<Block> GHOST_FERN = NTFlora.cross("ghost_fern", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     public static final DeferredBlock<Block> PALE_STALKS = NTFlora.tall("pale_stalks", 0.5F);
     public static final DeferredBlock<Block> ROSEMARY = NTFlora.cross("rosemary", MobEffects.SATURATION, Blocks.FERN, 0.5F);
     public static final DeferredBlock<Block> PRAIRIE_CLOVER = NTFlora.cross("prairie_clover", MobEffects.SATURATION, Blocks.POPPY, 0.65F);
@@ -421,7 +425,14 @@ public class NTBlocks {
     public static final NTWoodSet CYPRESS = new NTWoodSet("cypress", NTWoodTypes.CYPRESS_SET, NTWoodTypes.CYPRESS,
             NTTreeGrowers.CYPRESS, Blocks.MANGROVE_LOG, Blocks.MANGROVE_PLANKS, null);
 
-    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB, MIOMBO, WILLOW, ALDER, ROSEWOOD, POPLAR, CYPRESS);
+    /** Palm: the pale, sun-bleached timber of the White Sand Shore's palms, with long green fronds. */
+    public static final NTWoodSet PALM = new NTWoodSet("palm", NTWoodTypes.PALM_SET, NTWoodTypes.PALM,
+            NTTreeGrowers.PALM, Blocks.JUNGLE_LOG, Blocks.JUNGLE_PLANKS, null);
+    /** Sporewood: the mauve-grey wood of the mushroom islands' toadstool-crowned trees, with soft violet caps for leaves. */
+    public static final NTWoodSet SPOREWOOD = new NTWoodSet("sporewood", NTWoodTypes.SPOREWOOD_SET, NTWoodTypes.SPOREWOOD,
+            NTTreeGrowers.SPOREWOOD, Blocks.BIRCH_LOG, Blocks.BIRCH_PLANKS, null);
+
+    public static final List<NTWoodSet> WOOD_SETS = List.of(BLUE_SPRUCE, TEAK, BALSA, MAHOGANY, ASPEN, HICKORY, RED_CEDAR, MAPLE, ALMOND, PISTACHIO, LARCH, RED_SPRUCE, BAOBAB, MIOMBO, WILLOW, ALDER, ROSEWOOD, POPLAR, CYPRESS, PALM, SPOREWOOD);
 
     /** A flower-pot version of every sapling, so they can be potted like the vanilla ones. (No items: the pot is the block.) */
     public static final List<DeferredBlock<FlowerPotBlock>> POTTED_SAPLINGS = pottedSaplings();

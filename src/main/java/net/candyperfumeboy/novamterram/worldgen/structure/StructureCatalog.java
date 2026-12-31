@@ -73,12 +73,14 @@ public final class StructureCatalog {
         add("village_amber_sands", Kind.VILLAGE, "amber_sands", "Amber Sands", "novamterram:amber_sands");
         add("village_bayou", Kind.VILLAGE, "bayou", "the Cypress Fen", "novamterram:cypress_fen");
         add("village_swamp", Kind.VILLAGE, "swamp", "the cool Swamp", "minecraft:swamp");
+        add("village_whitesand", Kind.VILLAGE, "whitesand", "the White Sand Shore (palm, limestone and white sandstone)", "novamterram:whitesand_shore");
+        add("village_sporewood", Kind.VILLAGE, "sporewood", "the Mushroom Fields (sporewood and soapstone)", "minecraft:mushroom_fields");
 
         // woodland mansions
-        add("mansion_blue_grove", Kind.MANSION, "mansion_blue_grove", "the Blue Grove (blue spruce and slate)", "novamterram:blue_grove");
-        add("mansion_blackwood", Kind.MANSION, "mansion_blackwood", "the Blackwood Forest (red spruce and slate)", "novamterram:blackwood_forest");
-        add("mansion_autumnal", Kind.MANSION, "mansion_autumnal", "the Autumnal Taiga (maple, larch and slate)", "novamterram:autumnal_taiga");
-        add("mansion_ozark", Kind.MANSION, "mansion_ozark", "the Ozark Forest (hickory and limestone)", "novamterram:ozark_forest");
+        add("mansion_blue_grove", Kind.MANSION, "mansion_blue_grove", "the Blue Grove (blue spruce, spruce and slate)", "novamterram:blue_grove");
+        add("mansion_blackwood", Kind.MANSION, "mansion_blackwood", "the Blackwood Forest (red spruce, spruce and slate)", "novamterram:blackwood_forest");
+        add("mansion_autumnal", Kind.MANSION, "mansion_autumnal", "the Autumnal Taiga (maple, larch, spruce and slate)", "novamterram:autumnal_taiga");
+        add("mansion_piedmont", Kind.MANSION, "mansion_piedmont", "the Piedmont (poplar, hickory and gneiss)", "novamterram:piedmont");
 
         // desert temples
         add("desert_temple_amber_sands", Kind.DESERT_TEMPLE, "desert_temple_amber_sands", "Amber Sands (amber sandstone)", "novamterram:amber_sands");

@@ -9,7 +9,13 @@
     ],
     "to": "maple",
     "rock": "slate",
-    "frame": "larch"
+    "frame": "larch",
+    "other_from": [
+      "birch",
+      "oak"
+    ],
+    "other_to": "spruce"
   },
-  "spawn_overrides": {}
+  "spawn_overrides": {},
+  "max_slope": 12
 }

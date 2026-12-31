@@ -163,9 +163,6 @@ final class NTPlacedPlants {
         register(context, AEGEAN_SUNFLOWER, configured.getOrThrow(VegetationFeatures.PATCH_SUNFLOWER),
                 onSurface(RarityFilter.onAverageOnceEvery(2)));
 
-        register(context, AEGEAN_SUGAR_CANE, configured.getOrThrow(VegetationFeatures.PATCH_SUGAR_CANE),
-                onSurface(CountPlacement.of(10)));
-
         register(context, HEATH_SCRUB_PLACED, configured.getOrThrow(NTConfiguredFeatures.HEATH_SCRUB_PATCH),
                 onGround(RarityFilter.onAverageOnceEvery(2)));
         register(context, CHAPARRAL_POPPY_FIELD_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHAPARRAL_POPPY_FIELD),
@@ -174,12 +171,6 @@ final class NTPlacedPlants {
                 onGround(RarityFilter.onAverageOnceEvery(2)));
         register(context, CHAPARRAL_FLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.CHAPARRAL_FLOWERS),
                 onGround(RarityFilter.onAverageOnceEvery(2)));
-        register(context, MAQUIS_SUNFLOWER, configured.getOrThrow(VegetationFeatures.PATCH_SUNFLOWER),
-                onSurface(RarityFilter.onAverageOnceEvery(8)));
-
-        register(context, MAQUIS_SUGAR_CANE, configured.getOrThrow(VegetationFeatures.PATCH_SUGAR_CANE),
-                onSurface(CountPlacement.of(8)));
-
         register(context, RAINFOREST_MELON, configured.getOrThrow(VegetationFeatures.PATCH_MELON),
                 onSurface(RarityFilter.onAverageOnceEvery(2)));
 
@@ -611,7 +602,7 @@ final class NTPlacedPlants {
                 List.of(RarityFilter.onAverageOnceEvery(5), square, SurfaceWaterDepthFilter.forMaxDepth(0),
                         heightmap(Heightmap.Types.OCEAN_FLOOR), wouldSurvive(Blocks.OAK_SAPLING), biome));
         register(context, PLAINS_WILDFLOWERS_PLACED, configured.getOrThrow(NTConfiguredFeatures.PLAINS_WILDFLOWERS),
-                List.of(NoiseBasedCountPlacement.of(4, 120.0D, -0.1D), square, surface, biome));
+                List.of(RarityFilter.onAverageOnceEvery(3), square, surface, biome));   // update 159: far fewer flowers
         register(context, PLAINS_TALL_GRASS, vanilla(configured, "patch_tall_grass"),
                 List.of(RarityFilter.onAverageOnceEvery(4), square, surface, biome));
         register(context, PLAINS_BERRIES, vanilla(configured, "patch_berry_bush"),

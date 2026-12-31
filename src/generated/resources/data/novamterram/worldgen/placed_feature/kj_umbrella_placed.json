@@ -7,6 +7,10 @@
     },
     {
       "type": "minecraft:rarity_filter",
+      "chance": 5
+    },
+    {
+      "type": "minecraft:rarity_filter",
       "chance": 6
     },
     {
@@ -26,6 +30,10 @@
     {
       "type": "novamterram:placement_filter",
       "mode": "vanilla"
+    },
+    {
+      "type": "novamterram:placement_filter",
+      "mode": "site"
     }
   ]
 }

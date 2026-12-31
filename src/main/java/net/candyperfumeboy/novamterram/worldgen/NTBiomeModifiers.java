@@ -111,7 +111,6 @@ public class NTBiomeModifiers {
         net.candyperfumeboy.novamterram.worldgen.biome.features.mushroomfields.MushroomFieldsFeatures.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveBiomes.modifiers(context, biomes, placedFeatures);
         net.candyperfumeboy.novamterram.worldgen.biome.features.den.BurrowFeatures.modifiers(context, biomes, placedFeatures);
-        net.candyperfumeboy.novamterram.worldgen.biome.features.landmark.Landmarks.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.cave.CaveEntrance.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.shore.ShoreGrowth.modifiers(context);
         net.candyperfumeboy.novamterram.worldgen.biome.features.meadow.MeadowFeatures.modifiers(context);

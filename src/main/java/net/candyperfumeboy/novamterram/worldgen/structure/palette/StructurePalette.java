@@ -24,12 +24,15 @@ import java.util.Map;
 
 /**
  * What a structure is built of in one biome: the single place that knows how a vanilla block becomes ours. Villages
- * (through {@code VillageWoodProcessor}) and re-skinned vanilla structures (mansions, temples, huts: see {@code ReskinPiece})
+ * (through {@code VillageWoodProcessor}) and re-skinned vanilla structures (mansions, temples, huts: see {@code ReskinStructure})
  * both read the same data, so a wood, rock or sandstone is described once and means the same everywhere.
  * <ul>
  *   <li>{@code from}: vanilla woods to replace ("oak", "spruce", "dark_oak"...); {@code to}: our wood set for planks, stairs,
  *       slabs and leaves; {@code frame}: wood of logs (default {@code to}); {@code trim}: wood of fences, gates, doors,
  *       trapdoors, buttons and plates (default {@code to})</li>
+ *   <li>{@code other_from} / {@code other_to}: vanilla woods that become ANOTHER VANILLA wood, set by set (planks, stairs, slabs, logs,
+ *       fences, doors, trapdoors, buttons, plates), for the structure's secondary woods ("birch" and "oak" become "spruce" in a
+ *       mansion whose main wood is a blue spruce)</li>
  *   <li>{@code rock}: one of our rocks; cobblestone, stone bricks and stone become that rock</li>
  *   <li>{@code sandstone}: one of our sandstones ("amber", "white", "olivine") or a vanilla one ("red")</li>
  *   <li>{@code pots}: our potted plants, placed where a village would have a flower pot</li>
@@ -57,6 +60,8 @@ public final class StructurePalette {
             Codec.STRING.optionalFieldOf("to", "").forGetter(p -> p.to),
             Codec.STRING.optionalFieldOf("frame", "").forGetter(p -> p.frame),
             Codec.STRING.optionalFieldOf("trim", "").forGetter(p -> p.trim),
+            Codec.STRING.listOf().optionalFieldOf("other_from", List.of()).forGetter(p -> p.otherFrom),
+            Codec.STRING.optionalFieldOf("other_to", "").forGetter(p -> p.otherTo),
             Codec.STRING.optionalFieldOf("rock", "").forGetter(p -> p.rock),
             Codec.STRING.optionalFieldOf("sandstone", "").forGetter(p -> p.sandstone),
             Codec.STRING.listOf().optionalFieldOf("pots", List.of()).forGetter(p -> p.pots),
@@ -73,6 +78,8 @@ public final class StructurePalette {
     private final String to;
     private final String frame;
     private final String trim;
+    private final List<String> otherFrom;
+    private final String otherTo;
     private final String rock;
     private final String sandstone;
     private final List<String> pots;
@@ -81,12 +88,14 @@ public final class StructurePalette {
     private volatile Map<Block, Mix> mixes;
     private volatile List<Block> potBlocks;
 
-    public StructurePalette(List<String> from, String to, String frame, String trim, String rock, String sandstone,
+    public StructurePalette(List<String> from, String to, String frame, String trim, List<String> otherFrom, String otherTo, String rock, String sandstone,
                             List<String> pots, List<Weather> weather) {
         this.from = from;
         this.to = to;
         this.frame = frame;
         this.trim = trim;
+        this.otherFrom = otherFrom;
+        this.otherTo = otherTo;
         this.rock = rock;
         this.sandstone = sandstone;
         this.pots = pots;
@@ -119,6 +128,7 @@ public final class StructurePalette {
         if (map == null) {
             map = new IdentityHashMap<>();
             addWoods(map);
+            addOtherWoods(map);
             addRock(map);
             addSandstone(map);
             this.swaps = map;
@@ -153,6 +163,26 @@ public final class StructurePalette {
                 add(map, wood + "_pressure_plate", trimSet.pressurePlate.get());
             }
         }
+    }
+
+    /** Vanilla wood to vanilla wood, set by set: every block the first has, the second's block of the same kind. */
+    private void addOtherWoods(Map<Block, Block> map) {
+        if (this.otherTo.isEmpty()) {
+            return;
+        }
+        String[] kinds = {"planks", "stairs", "slab", "log", "wood", "fence", "fence_gate", "door", "trapdoor", "button", "pressure_plate"};
+        for (String wood : this.otherFrom) {
+            for (String kind : kinds) {
+                add(map, wood + "_" + kind, vanilla(this.otherTo + "_" + kind));
+                if (kind.equals("log") || kind.equals("wood")) {
+                    add(map, "stripped_" + wood + "_" + kind, vanilla("stripped_" + this.otherTo + "_" + kind));
+                }
+            }
+        }
+    }
+
+    private static Block vanilla(String name) {
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(name));
     }
 
     private void addRock(Map<Block, Block> map) {
@@ -204,7 +234,7 @@ public final class StructurePalette {
 
     private static void add(Map<Block, Block> map, String vanillaName, Block ours) {
         Block vanilla = BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(vanillaName));
-        if (vanilla != Blocks.AIR) map.put(vanilla, ours);
+        if (vanilla != Blocks.AIR && ours != Blocks.AIR) map.put(vanilla, ours);
     }
 
     /** Our block of that name, or the vanilla one ("red_sandstone" is vanilla, "amber_sandstone" is ours). */

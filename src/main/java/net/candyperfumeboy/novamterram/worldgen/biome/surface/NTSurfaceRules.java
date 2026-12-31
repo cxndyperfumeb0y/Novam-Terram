@@ -65,6 +65,7 @@ public class NTSurfaceRules {
     private static final RuleSource RED_PODZOL       = block(NTBlocks.RED_PODZOL.get());
     private static final RuleSource WHITE_SAND       = block(NTBlocks.WHITE_SAND.get());
     private static final RuleSource PEAT             = block(NTBlocks.PEAT.get());
+    private static final RuleSource WHITE_SANDSTONE  = block(NTBlocks.WHITE_SANDSTONE.get());
 
     /** Stripes of amber sandstone, red sandstone and terracotta for the Amber Sands cliffs. */
     private static final RuleSource AMBER_BANDS = amberBands();
@@ -202,6 +203,7 @@ public class NTSurfaceRules {
                 forBiome(NTBiomes.BLACKWOOD_FOREST, when(aboveDeepslate, graded(NTBlocks.SLATE, NTBlocks.GNEISS, "nt_blackwood_gneiss", 16, 24))),
                 forBiome(NTBiomes.THAW_MEADOWS,   when(aboveDeepslate, graded(NTBlocks.CHALK, NTBlocks.LIMESTONE, "nt_thaw_limestone", 40, 48))),
                 // serpentinite: green highland rock
+                // (the Cloud Forest's volcanic basalt and tuff are surface layers only, so ores still replace this rock)
                 forBiome(NTBiomes.CLOUD_FOREST,   when(aboveDeepslate, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_cloud_soapstone", 20, 28))),
                 forBiome(NTBiomes.ROYAL_FOREST,   when(aboveDeepslate, graded(NTBlocks.SERPENTINITE, NTBlocks.SOAPSTONE, "nt_royal_soapstone", 20, 28))),
                 // rhyolite: pink volcanic and sun-baked rock
@@ -363,6 +365,7 @@ public class NTSurfaceRules {
                     forBiome(NTBiomes.PIEDMONT,      piedmont()),
                     forBiome(NTBiomes.AMBER_SANDS,   amberSands()),
                     forBiome(NTBiomes.CALDERA_GROTTO, calderaGrotto()),
+                    forBiome(NTBiomes.WHITESAND_SHORE, whitesandShore()),
                     forBiome(NTBiomes.FUNGAL_REACH,  fungalReach()),
                     caveBiomes(),
                     forBiome(NTBiomes.BLUEBELL_WOODS, bluebellWoods()),
@@ -388,9 +391,10 @@ public class NTSurfaceRules {
                     forBiome(NTBiomes.MIOMBO_WOODLAND, miombo())
                 )),
                 // Vanilla biomes we give a floor of our own
-                when(SurfaceRules.isBiome(Biomes.BIRCH_FOREST, Biomes.DESERT, Biomes.FLOWER_FOREST, Biomes.FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.RIVER, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.TAIGA), sequence(
+                when(SurfaceRules.isBiome(Biomes.BIRCH_FOREST, Biomes.DESERT, Biomes.FLOWER_FOREST, Biomes.FOREST, Biomes.MUSHROOM_FIELDS, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.RIVER, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.TAIGA), sequence(
                     forBiome(Biomes.DESERT, desert()),
                     forBiome(Biomes.TAIGA, taiga()),
+                    forBiome(Biomes.MUSHROOM_FIELDS, mushroomFields()),
                     forBiome(Biomes.RIVER,           riverBed()),
                     forBiome(Biomes.SAVANNA,         savannaFloor()),
                     forBiome(Biomes.SAVANNA_PLATEAU, savannaFloor()),
@@ -427,7 +431,7 @@ public class NTSurfaceRules {
                                         forBiome(NTBiomes.MAQUIS, marble()),
                                         forBiome(NTBiomes.ANDEAN_HILLS, sequence(when(noise(Noises.SURFACE, 0.0), rock(NTBlocks.GNEISS)), ANDESITE)),
                                         forBiome(NTBiomes.BLUE_GROVE, rock(NTBlocks.SLATE)),
-                                        forBiome(NTBiomes.CLOUD_FOREST, rock(NTBlocks.SERPENTINITE)),
+                                        forBiome(NTBiomes.CLOUD_FOREST, sequence(when(noise(Noises.SURFACE, 0.15), TUFF), BASALT)),
                                         forBiome(NTBiomes.HEATH, rock(NTBlocks.GNEISS)),
                                         forBiome(NTBiomes.FUNGAL_REACH, rock(NTBlocks.SLATE)),
                                         forBiome(NTBiomes.CYPRESS_FEN, rock(NTBlocks.LIMESTONE)),
@@ -657,7 +661,12 @@ public class NTSurfaceRules {
                         rock(NTBlocks.GNEISS)))),
                 when(noise(Noises.PATCH, 0.5), MOSS_BLOCK),
                 when(noise(Noises.PATCH, 0.3, 0.6), PODZOL),
-                GRASS), DIRT);
+                GRASS),
+                // under the bare part it is gneiss all the way down, not dirt (the same heights and noise as the top rules above)
+                sequence(
+                        when(atOrAbove(160), rock(NTBlocks.GNEISS)),
+                        when(atOrAbove(108), when(noise(Noises.SURFACE, 0.2), rock(NTBlocks.GNEISS))),
+                        DIRT));
     }
 
     // ---- Taiga: podzol, moss and coarse dirt patches in the grass, like a real boreal floor ----
@@ -787,6 +796,14 @@ public class NTSurfaceRules {
         return landSurface(sequence(
                 when(noise(Noises.SURFACE, 0.7), COARSE_DIRT),
                 GRASS), DIRT);
+    }
+
+    // ---- Mushroom Fields (update 161): mycelium all over, never grass, with patches of moss and coarse dirt ----
+    private static RuleSource mushroomFields() {
+        return landSurface(sequence(
+                when(noise(Noises.SURFACE, 0.45, 1.0), MOSS_BLOCK),
+                when(noise(Noises.PATCH, 0.35, 1.0), COARSE_DIRT),
+                MYCELIUM), DIRT);
     }
 
     // ---- Heath: narrow mud tracks through coarse dirt and gravel moorland ---------------------
@@ -919,7 +936,22 @@ public class NTSurfaceRules {
                 // Rarest first, otherwise the rarer one can never be reached
                 when(noise(Noises.PATCH, 0.7), WHITE_SAND),
                 when(noise(Noises.PATCH, 0.6), OLIVINE_SAND),
+                // the crater floor is old lava: basalt flows and tuff patches between the grass (update 159)
+                when(noise(Noises.SURFACE, 0.15), BASALT),
+                when(noise(Noises.GRAVEL, 0.3), TUFF),
                 GRASS), ROOTED_DIRT);
+    }
+
+    // ---- White Sand Shore: white sand above and below the water, a few black basalt stones, white sandstone under it ----
+    private static RuleSource whitesandShore() {
+        return surface(sequence(
+                when(noise(Noises.PATCH, 0.62), BASALT),
+                // update 161: grassy dunes above the tide line, so the palms and the shore flowers have soil to grow in
+                when(atOrAbove(67), when(noise(Noises.SURFACE, 0.38), GRASS)),
+                WHITE_SAND),
+                sequence(
+                        when(SurfaceRules.stoneDepthCheck(2, false, CaveSurface.FLOOR), WHITE_SAND),
+                        WHITE_SANDSTONE));
     }
 
     // ---- Bluebell Woods: podzol and bare roots in the shade, like the ground under big old oaks -
@@ -934,14 +966,16 @@ public class NTSurfaceRules {
     // ---- Cloud Forest: mossy and wet low down, bare earth and stone on the upper slopes -------
     private static RuleSource cloudForest() {
         return landSurface(sequence(
-                // High: stone showing through
+                // High (the cone and the rim): bare volcanic rock showing through the moss
                 when(atOrAbove(98), sequence(
-                        when(noise(Noises.SURFACE, 0.0), STONE),
+                        when(noise(Noises.SURFACE, 0.0), BASALT),
+                        when(noise(Noises.GRAVEL,  0.1), TUFF),
                         when(noise(Noises.PATCH,   0.0), MOSS_BLOCK),
                         GRASS)),
-                // Middle: roots and bare earth
+                // Middle: roots, ash-dark earth and tuff
                 when(atOrAbove(92), sequence(
                         when(noise(Noises.PATCH,   0.2), ROOTED_DIRT),
+                        when(noise(Noises.SURFACE, 0.3), TUFF),
                         when(noise(Noises.SURFACE, 0.2), COARSE_DIRT),
                         GRASS)),
                 // Low: damp ground, moss and mud
@@ -1035,9 +1069,6 @@ public class NTSurfaceRules {
                         when(ceiling, sequence(when(noise(Noises.GRAVEL, 0.3, 1.0), rock(NTBlocks.GNEISS)), rock(NTBlocks.SLATE))))),
                 forBiome(NTBiomes.ROOTMIRE, sequence(
                         when(floor, sequence(when(noise(Noises.SWAMP, 0.1, 1.0), MUD), when(noise(Noises.PATCH, 0.3, 1.0), ROOTED_DIRT), when(noise(Noises.GRAVEL, 0.4, 1.0), PODZOL), MUD)),
-                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.2, 1.0), ROOTED_DIRT), MUD)))),
-                forBiome(NTBiomes.HONEYCOMB_HOLLOW, sequence(
-                        when(floor, sequence(when(noise(Noises.PATCH, 0.5, 1.0), block(Blocks.HONEYCOMB_BLOCK)), when(noise(Noises.GRAVEL, 0.3, 1.0), MOSS_BLOCK), GRASS)),
-                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.1, 1.0), block(Blocks.HONEYCOMB_BLOCK)), MOSS_BLOCK)))));
+                        when(ceiling, sequence(when(noise(Noises.PATCH, 0.2, 1.0), ROOTED_DIRT), MUD)))));
     }
 }

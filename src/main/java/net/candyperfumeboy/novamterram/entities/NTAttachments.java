@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 
 /**
  * This mod's entity attachments:
- * the pumpkin/squash a snow golem wears, the bell on a goat and the biome coat of vanilla mobs.
+ * the pumpkin/squash a snow golem wears, the bell on a goat, the biome coat of vanilla mobs and the kind of a mooshroom.
  */
 public class NTAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
@@ -33,6 +33,13 @@ public class NTAttachments {
 
     /** Biome coat of a turtle or wolf (see MobCoats): -1 not rolled, 0 vanilla. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> MOB_COAT = ATTACHMENTS.register("mob_coat",
+            () -> AttachmentType.builder((Supplier<Integer>) () -> -1)
+                    .serialize(com.mojang.serialization.Codec.INT)
+                    .sync(net.minecraft.network.codec.ByteBufCodecs.VAR_INT)
+                    .build());
+
+    /** Which of the mod's mooshroom kinds a vanilla mooshroom is (see MooshroomKinds): -1 is an ordinary red or brown one. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> MOOSHROOM_KIND = ATTACHMENTS.register("mooshroom_kind",
             () -> AttachmentType.builder((Supplier<Integer>) () -> -1)
                     .serialize(com.mojang.serialization.Codec.INT)
                     .sync(net.minecraft.network.codec.ByteBufCodecs.VAR_INT)

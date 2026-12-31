@@ -4,7 +4,7 @@
     "base_height": 30,
     "bee_chance": 0.0,
     "leaves": {
-      "Name": "novamterram:mahogany_leaves",
+      "Name": "novamterram:teak_leaves",
       "Properties": {
         "distance": "7",
         "persistent": "false",
@@ -12,7 +12,7 @@
       }
     },
     "log": {
-      "Name": "novamterram:mahogany_log",
+      "Name": "novamterram:teak_log",
       "Properties": {
         "axis": "y"
       }

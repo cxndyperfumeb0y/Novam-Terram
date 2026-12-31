@@ -220,10 +220,6 @@
     {
       "id": "novamterram:rootmire",
       "required": false
-    },
-    {
-      "id": "novamterram:honeycomb_hollow",
-      "required": false
     }
   ]
 }
