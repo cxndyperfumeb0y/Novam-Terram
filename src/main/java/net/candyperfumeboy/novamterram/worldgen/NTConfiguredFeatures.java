@@ -44,6 +44,8 @@ public class NTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PALM_TREE_KEY             = registerKey("palm_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPOREWOOD_TREE_KEY        = registerKey("sporewood_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TEAK_TREE_KEY             = registerKey("teak_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUD_SLIM_KEY = registerKey("cloud_slim_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VILLAGE_JUNGLE_KEY = registerKey("village_jungle_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BALSA_TREE_KEY            = registerKey("balsa_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAHOGANY_SHRUB_KEY        = registerKey("mahogany_shrub");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVER_ASPEN_KEY          = registerKey("silver_aspen");

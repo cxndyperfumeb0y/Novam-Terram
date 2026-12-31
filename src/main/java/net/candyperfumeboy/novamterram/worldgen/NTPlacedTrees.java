@@ -433,7 +433,7 @@ public final class NTPlacedTrees {
         // Cloud Forest: a few huge mahogany giants, with slim balsa trees filling in beneath them
         register(context, CLOUD_GIANT_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_GIANT_TREE_KEY),
                 spacedDryGround(PlacementUtils.countExtra(1, 0.2f, 1)));
-        register(context, CLOUD_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.BALSA_TREE_KEY),
+        register(context, CLOUD_TREE_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_SLIM_KEY),
                 spacedDryGround(PlacementUtils.countExtra(2, 0.5f, 1)));   // fewer slim balsas now that the elfin trees fill the gaps (a little thinner again in update 161)
         register(context, CLOUD_ELFIN_PLACED, configured.getOrThrow(NTConfiguredFeatures.CLOUD_ELFIN_KEY),
                 spacedDryGround(PlacementUtils.countExtra(2, 0.5f, 1)));

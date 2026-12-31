@@ -72,11 +72,9 @@
         "acacia"
       ],
       "to": "palm",
-      "trim": "balsa",
       "rock": "limestone",
       "pots": [
-        "novamterram:potted_palm_sapling",
-        "novamterram:potted_balsa_sapling"
+        "novamterram:potted_palm_sapling"
       ],
       "sandstone": "white"
     }

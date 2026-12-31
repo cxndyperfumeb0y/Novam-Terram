@@ -214,7 +214,7 @@ public class NTPlacedFeatures {
 
     private static java.util.Map<String, ResourceKey<PlacedFeature>> villageTrees() {
         java.util.Map<String, ResourceKey<PlacedFeature>> map = new java.util.LinkedHashMap<>();
-        for (String name : new String[]{"teak", "palm", "sporewood", "balsa", "mahogany", "miombo", "willow", "rosewood", "poplar", "hickory", "red_spruce", "maple", "cypress", "alder"}) {
+        for (String name : new String[]{"teak", "palm", "sporewood", "balsa", "mahogany", "miombo", "willow", "rosewood", "poplar", "hickory", "red_spruce", "maple", "cypress", "alder", "jungle"}) {
             map.put(name, registerKey("village_tree_" + name));
         }
         return java.util.Collections.unmodifiableMap(map);

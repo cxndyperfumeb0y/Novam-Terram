@@ -524,11 +524,15 @@ final class NTConfiguredTrees {
         // Cloud Forest emergent giants: dark mahogany, tall enough to rise out of the mist
         // Cloud Forest: gnarled moss-hung elfin trees and tree ferns grow under the giants
         register(context, CLOUD_ELFIN_KEY, NTFeatures.CLOUD_ELFIN.get(),
-                hand(NTBlocks.MAHOGANY.log.get(), Blocks.AZALEA_LEAVES, 9, 3.8F, 0F));
+                hand(Blocks.JUNGLE_LOG, Blocks.AZALEA_LEAVES, 9, 3.8F, 0F));
         register(context, CLOUD_TREE_FERN_KEY, NTFeatures.CLOUD_TREE_FERN.get(),
                 hand(Blocks.DARK_OAK_WOOD, Blocks.JUNGLE_LEAVES, 4, 2.0F, 0F));
         register(context, CLOUD_GIANT_TREE_KEY, NTFeatures.CANOPY_TREE.get(),
-                hand(NTBlocks.MAHOGANY.log.get(), NTBlocks.MAHOGANY.leaves.get(), 20, 4.6F, 0F));
+                hand(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 20, 4.6F, 0F));
+        // the slim trees under the giants (update 164: vanilla jungle wood; balsa and mahogany belong to the rainforest)
+        register(context, CLOUD_SLIM_KEY, NTFeatures.CANOPY_TREE.get(), hand(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 11, 3.2F, 0F));
+        // the jungle village's tree (vanilla jungle wood)
+        register(context, VILLAGE_JUNGLE_KEY, NTFeatures.CANOPY_TREE.get(), hand(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, 10, 3.4F, 0F));
         // Riverine Oasis: riverside trees with wide, flat, umbrella-shaped crowns in acacia wood (not the tall jungle teak
         // and balsa of the rainforest). Leafy vines hang from them. The "fig" has a forking trunk, the "crown" a thick one.
         register(context, RIVERINE_FIG_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(

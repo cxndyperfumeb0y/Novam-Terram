@@ -84,7 +84,7 @@ public final class MonsoonCanopyFeatures {
         NTPlacedFeatures.register(context, TALL_PLACED, c.getOrThrow(TALL), NTPlacedTrees.spacedTallDryGround(RarityFilter.onAverageOnceEvery(3)));
         NTPlacedFeatures.register(context, LEANER_PLACED, c.getOrThrow(LEANER), NTPlacedTrees.spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
         NTPlacedFeatures.register(context, YOUNG_PLACED, c.getOrThrow(YOUNG), NTPlacedTrees.spacedDryGround(CountPlacement.of(UniformInt.of(1, 2))));
-        NTPlacedFeatures.register(context, TEAK_PLACED, c.getOrThrow(NTConfiguredFeatures.TEAK_TREE_KEY),
+        NTPlacedFeatures.register(context, TEAK_PLACED, c.getOrThrow(NTConfiguredFeatures.ROSEWOOD_TREE_KEY),
                 NTPlacedTrees.spacedDryGround(RarityFilter.onAverageOnceEvery(2)));
         NTPlacedFeatures.register(context, BANANA_PLACED, c.getOrThrow(BANANA), NTPlacedTrees.spacedDryGround(RarityFilter.onAverageOnceEvery(4)));
         NTPlacedFeatures.gate("plants");

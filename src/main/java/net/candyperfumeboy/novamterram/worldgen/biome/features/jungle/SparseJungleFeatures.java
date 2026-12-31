@@ -1,6 +1,5 @@
 package net.candyperfumeboy.novamterram.worldgen.biome.features.jungle;
 
-import net.candyperfumeboy.novamterram.block.NTBlocks;
 import net.candyperfumeboy.novamterram.worldgen.NTBiomeModifiers;
 import net.candyperfumeboy.novamterram.worldgen.NTConfiguredFeatures;
 import net.candyperfumeboy.novamterram.worldgen.NTFeatures;
@@ -75,7 +74,7 @@ public final class SparseJungleFeatures {
         configure(context, "emergent", NTFeatures.SJ_EMERGENT.get(), hand(log, leaves, 14, 4.5F));
         configure(context, "bent", NTFeatures.SJ_BENT.get(), hand(log, leaves, 9, 4.0F));
         configure(context, "thicket", NTFeatures.SJ_THICKET.get(), hand(log, leaves, 7, 3.4F));
-        configure(context, "teak", NTFeatures.SJ_TEAK.get(), hand(NTBlocks.TEAK.log.get(), NTBlocks.TEAK.leaves.get(), 13, 5.0F));
+        configure(context, "teak", NTFeatures.SJ_TEAK.get(), hand(log, leaves, 13, 5.0F));
         configure(context, "giant", NTFeatures.SJ_GIANT.get(), hand(log, leaves, 22, 7.5F));
 
         // Wildflowers and a few tall blooms, scattered over the grass

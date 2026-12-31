@@ -730,3 +730,6 @@ Java root `src/main/java/...`, resources `src/main/resources`, generated data `s
 - Camel coats removed (`MobCoats.CAMEL*`, the layer in `NovamTerramClient`, the four `camel_*.png` coats); camels are vanilla again (armor and herd markings stay).
 - `GoatBellLayer`: collar 4x1x3, bell 2x2x2 pixels.
 - Bears: Sun bear gained follow-the-mother and cubs riding on the back (same rules as brown); spectacled gained follow-the-mother; cubs never mount a mother in the water and dismount when she swims (all four bears plus panda).
+
+## Update 165: teak, balsa and mahogany back to the rainforest
+- Non-rainforest biomes no longer use them: Sparse Jungle, Karst Jungle (vanilla jungle wood; new configured `karst canopy`), Cloud Forest (`CLOUD_SLIM_KEY`, jungle-wood giants and elfin trees), Monsoon Forest (rosewood instead of teak), jungle and sparse jungle villages (vanilla jungle wood via `other_from/other_to`, `village_tree_jungle` from `VILLAGE_JUNGLE_KEY`), monsoon village (rosewood only), White Sand village (no balsa trim), village banner posts. Rainforest keeps teak/balsa/mahogany; their saplings, growers and the rainforest village are unchanged.

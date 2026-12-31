@@ -4,6 +4,6 @@
     "pattern": "novamterram:sparse_jungle",
     "base": "lime",
     "color": "orange",
-    "post": "novamterram:stripped_balsa_log"
+    "post": "minecraft:stripped_jungle_log"
   }
 }

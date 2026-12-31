@@ -24,8 +24,13 @@ import static net.candyperfumeboy.novamterram.worldgen.NTPlacedFeatures.*;
 final class NTPlacedTerrain {
     private static void villageTree(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configured, String name,
                                     net.minecraft.resources.ResourceKey<ConfiguredFeature<?, ?>> tree, net.candyperfumeboy.novamterram.block.NTWoodSet wood) {
+        villageTree(context, configured, name, tree, wood.sapling.get());
+    }
+
+    private static void villageTree(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configured, String name,
+                                    net.minecraft.resources.ResourceKey<ConfiguredFeature<?, ?>> tree, net.minecraft.world.level.block.Block sapling) {
         context.register(VILLAGE_TREES.get(name), new PlacedFeature(configured.getOrThrow(tree),
-                List.of(PlacementUtils.filteredByBlockSurvival(wood.sapling.get()))));
+                List.of(PlacementUtils.filteredByBlockSurvival(sapling))));
     }
 
     static void bootstrap(BootstrapContext<PlacedFeature> context) {
@@ -222,6 +227,7 @@ final class NTPlacedTerrain {
         villageTree(context, configured, "teak", NTConfiguredFeatures.TEAK_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.TEAK);
         villageTree(context, configured, "palm", NTConfiguredFeatures.PALM_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.PALM);
         villageTree(context, configured, "sporewood", NTConfiguredFeatures.SPOREWOOD_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.SPOREWOOD);
+        villageTree(context, configured, "jungle", NTConfiguredFeatures.VILLAGE_JUNGLE_KEY, net.minecraft.world.level.block.Blocks.JUNGLE_SAPLING);
         villageTree(context, configured, "balsa", NTConfiguredFeatures.BALSA_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.BALSA);
         villageTree(context, configured, "mahogany", NTConfiguredFeatures.MAHOGANY_SHRUB_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.MAHOGANY);
         villageTree(context, configured, "miombo", NTConfiguredFeatures.MIOMBO_TREE_KEY, net.candyperfumeboy.novamterram.block.NTBlocks.MIOMBO);

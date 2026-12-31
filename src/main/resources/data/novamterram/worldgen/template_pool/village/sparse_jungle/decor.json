@@ -12,15 +12,7 @@
     {
       "element": {
         "element_type": "minecraft:feature_pool_element",
-        "feature": "novamterram:village_tree_teak",
-        "projection": "rigid"
-      },
-      "weight": 4
-    },
-    {
-      "element": {
-        "element_type": "minecraft:feature_pool_element",
-        "feature": "novamterram:village_tree_balsa",
+        "feature": "novamterram:village_tree_jungle",
         "projection": "rigid"
       },
       "weight": 4
