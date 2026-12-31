@@ -972,23 +972,27 @@ public class NTSurfaceRules {
 
     // ---- Volcanic Jungle: mossy and wet low down, bare black earth and stone on the upper slopes -------
     private static RuleSource volcanicJungle() {
+        // update 166: black ash, basalt and tuff are the ground; grass and moss only grow in patches between them
         return landSurface(sequence(
-                // High (the cone and the rim): bare volcanic rock showing through the moss
-                when(atOrAbove(104), sequence(
-                        when(noise(Noises.SURFACE, 0.0), BASALT),
-                        when(noise(Noises.GRAVEL,  0.1), TUFF),
-                        when(noise(Noises.PATCH,   0.0), MOSS_BLOCK),
+                // the cone and the rim: mostly bare volcanic rock
+                when(atOrAbove(100), sequence(
+                        when(noise(Noises.PATCH,   0.75), block(Blocks.MAGMA_BLOCK)),
+                        when(noise(Noises.SURFACE, -0.2), BASALT),
+                        when(noise(Noises.GRAVEL,  -0.1), TUFF),
+                        when(noise(Noises.PATCH,   0.2),  block(Blocks.BLACKSTONE)),
                         GRASS)),
-                // Middle: roots, ash-dark earth and tuff
-                when(atOrAbove(96), sequence(
-                        when(noise(Noises.PATCH,   0.2), ROOTED_DIRT),
-                        when(noise(Noises.SURFACE, 0.3), TUFF),
-                        when(noise(Noises.SURFACE, 0.2), COARSE_DIRT),
+                // the flanks: ash-dark earth, tuff and basalt with grassy patches
+                when(atOrAbove(88), sequence(
+                        when(noise(Noises.SURFACE, 0.1), BASALT),
+                        when(noise(Noises.GRAVEL,  0.0), TUFF),
+                        when(noise(Noises.PATCH,   0.1), COARSE_DIRT),
+                        when(noise(Noises.SURFACE, 0.3), ROOTED_DIRT),
                         GRASS)),
-                // Low: damp ground, moss and mud
-                when(noise(Noises.SWAMP,   0.45), MUD),
+                // the foot: damp black soil, moss and the odd basalt slab
+                when(noise(Noises.SWAMP,   0.5), MUD),
+                when(noise(Noises.SURFACE, 0.35), BASALT),
                 when(noise(Noises.PATCH,   0.3),  MOSS_BLOCK),
-                when(noise(Noises.SURFACE, 0.4),  PODZOL),
+                when(noise(Noises.GRAVEL,  0.3), COARSE_DIRT),
                 GRASS), DIRT);
     }
 

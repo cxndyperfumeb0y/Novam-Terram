@@ -46,9 +46,9 @@ public final class WhiteSandShoreFeatures {
 
         NTPlacedFeatures.gate("trees");
         NTPlacedFeatures.register(context, PALMS, c.getOrThrow(NTConfiguredFeatures.PALM_TREE_KEY),
-                spaced(PlacementUtils.countExtra(2, 0.25F, 1)));
+                spaced(PlacementUtils.countExtra(0, 0.5F, 1)));
         NTPlacedFeatures.register(context, PALM_GROVES, c.getOrThrow(NTConfiguredFeatures.PALM_TREE_KEY),
-                spaced(NoiseBasedCountPlacement.of(5, 60.0D, 0.0D)));
+                spaced(NoiseBasedCountPlacement.of(2, 60.0D, 0.0D)));
 
         NTPlacedFeatures.gate("plants");
         NTPlacedFeatures.register(context, SHORE_FLORA, inline(Feature.RANDOM_PATCH, patch(16, 5, 2, mix()

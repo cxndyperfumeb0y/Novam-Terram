@@ -40,14 +40,16 @@ public final class NTSpecialPlacement {
     // a rim, and the crater in the middle. The crater is found from the island noise itself (see islandNoiseAt): the crater floor
     // and the outer slopes are at the same heights, so the height alone cannot tell them apart.
     private static final float SHORE_TOP_LIFT = 0.265F;          // up to about y=69: the beach and the shallows
-    private static final float CRATER_MIN_NOISE = 0.54F;         // the rim crest is at island noise 0.46; the inner wall and the floor are beyond 0.54
+    // Update 166: the volcano is shaped by volcano_coord.json = 0.7 x island noise + 1.6 x (continentalness + 0.78), so every wet island
+    // has a cone: the rim crest is at 0.33, the inner wall falls to 0.50 and the crater floor lies beyond it
+    private static final float CRATER_MIN_COORD = 0.44F;
     // Which kind of island a place is (island_kind.json): beyond +KIND_EDGE it is a wet volcano, beyond -KIND_EDGE a dry Aegean island,
     // and in between there is open sea, so the two kinds never touch. KIND_EDGE is where the terrain masks start to rise.
     /** The jungle becomes Cloud Forest where the kind noise is above this (about 8% of the land). */
     private static final float CLOUD_MIN_KIND = 0.38F;
     private static final float KIND_EDGE = 0.14F;
     // The caldera only where the island is wholly a wet volcano: past the kind and climate ramps and inside the full continent band
-    private static final float CALDERA_MIN_KIND = 0.24F, CALDERA_MIN_TEMP = 0.28F, CALDERA_C_MIN = -0.78F, CALDERA_C_MAX = -0.60F;
+    private static final float CALDERA_MIN_KIND = 0.24F, CALDERA_MIN_TEMP = 0.28F;
     private static final ResourceKey<NormalNoise.NoiseParameters> KIND_NOISE =
             ResourceKey.create(Registries.NOISE, ResourceLocation.fromNamespaceAndPath(NovamTerram.MOD_ID, "island_kind"));
     private static final ResourceKey<NormalNoise.NoiseParameters> ISLAND_NOISE =
@@ -273,7 +275,7 @@ public final class NTSpecialPlacement {
         if (!Config.ENABLE_CALDERA_GROTTO.get() || !Config.ENABLE_CAVE_BIOMES.get() || !Config.ENABLE_EMBER_CAVERNS.get() || !Config.ENABLE_NEW_BIOMES.get()) return null;
         float kind = islandKindAt(sampler, quartX, quartZ);
         float noise = islandNoiseAt(sampler, quartX, quartZ);
-        if (Float.isNaN(kind) || Float.isNaN(noise) || kind < KIND_EDGE || noise < 0.12F) return null;
+        if (Float.isNaN(kind) || Float.isNaN(noise) || kind < KIND_EDGE || 0.7F * noise + 1.6F * (c + 0.78F) < 0.0F) return null;
         return lookup(source, NTBiomes.EMBER_CAVERNS);
     }
 
@@ -405,8 +407,9 @@ public final class NTSpecialPlacement {
                     return Config.ENABLE_WHITESAND_SHORE.get() ? NTBiomes.WHITESAND_SHORE : NTBiomes.CALDERA_GROTTO;
                 }
                 if (!Config.ENABLE_VOLCANIC_JUNGLE.get()) return NTBiomes.CALDERA_GROTTO;
-                boolean whole = Float.isNaN(kind) || (kind >= CALDERA_MIN_KIND && t >= CALDERA_MIN_TEMP && c >= CALDERA_C_MIN && c <= CALDERA_C_MAX);
-                if (island >= CRATER_MIN_NOISE && whole) return NTBiomes.CALDERA_GROTTO;
+                boolean whole = Float.isNaN(kind) || (kind >= CALDERA_MIN_KIND && t >= CALDERA_MIN_TEMP);
+                float coord = 0.7F * island + 1.6F * (c + 0.78F);
+                if (coord >= CRATER_MIN_COORD && whole) return NTBiomes.CALDERA_GROTTO;
                 return NTBiomes.VOLCANIC_JUNGLE;
             }
             // (with the wet islands switched off, they fall back to Aegean so the land is not left bare)

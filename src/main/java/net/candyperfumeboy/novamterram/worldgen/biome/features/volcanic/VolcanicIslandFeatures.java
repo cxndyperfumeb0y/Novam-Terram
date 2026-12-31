@@ -64,21 +64,21 @@ public final class VolcanicIslandFeatures {
                         .add(s(Blocks.SMOOTH_BASALT), 2)
                         .add(s(Blocks.TUFF), 1))),
                 NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(3)));
-        NTPlacedFeatures.register(context, CLOUD_LAVA_ROCK, lavaRock, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(3)));
+        NTPlacedFeatures.register(context, CLOUD_LAVA_ROCK, lavaRock, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(1)));
         NTPlacedFeatures.register(context, CRATER_LAVA_ROCK, lavaRock, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(2)));
 
         NTPlacedFeatures.gate("terrain");
         // cones are landforms, placed before the trees (decoration step LOCAL_MODIFICATIONS), so no tree stands inside one
-        NTPlacedFeatures.register(context, CLOUD_CONES, cone, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(34)));
+        NTPlacedFeatures.register(context, CLOUD_CONES, cone, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(12)));
         NTPlacedFeatures.register(context, CRATER_CONES, cone, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(7)));
         var pool = inline(NTFeatures.LAVA_POOL.get(), NoneFeatureConfiguration.INSTANCE);
         var columns = inline(NTFeatures.BASALT_COLUMNS.get(), NoneFeatureConfiguration.INSTANCE);
-        NTPlacedFeatures.register(context, CLOUD_LAVA_POOLS, pool, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(7)));
+        NTPlacedFeatures.register(context, CLOUD_LAVA_POOLS, pool, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(5)));
         NTPlacedFeatures.register(context, CRATER_LAVA_POOLS, pool, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(3)));
-        NTPlacedFeatures.register(context, CLOUD_COLUMNS, columns, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(18)));
+        NTPlacedFeatures.register(context, CLOUD_COLUMNS, columns, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(8)));
         NTPlacedFeatures.register(context, CRATER_COLUMNS, columns, NTPlacedFeatures.onGround(RarityFilter.onAverageOnceEvery(4)));
         NTPlacedFeatures.register(context, CLOUD_FUMAROLES, c.getOrThrow(NTConfiguredFeatures.GEOTHERMAL_VENT_CONFIGURED),
-                NTPlacedFeatures.onSurface(RarityFilter.onAverageOnceEvery(40)));
+                NTPlacedFeatures.onSurface(RarityFilter.onAverageOnceEvery(14)));
         // the crater lake: a sealed pool of water in a basalt rim, big enough to be a lake
         NTPlacedFeatures.register(context, CRATER_LAKES, inline(NTFeatures.SEALED_POOL.get(),
                         new DeltaFeatureConfiguration(Blocks.WATER.defaultBlockState(), Blocks.BASALT.defaultBlockState(),

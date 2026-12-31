@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": 0.7,
+        "argument2": "novamterram:island_noise"
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": 1.6,
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": "minecraft:overworld/continents",
+          "argument2": 0.78
+        }
+      }
+    }
+  }
+}
